@@ -8,6 +8,9 @@ import { ACTIONS, bind, keyName, keyOf, unbind, type Layer } from './keys'
 import { MOMENTS } from './moments'
 import { oneThumb, prefs, setPref, setVolume, type VolumeBus } from './prefs'
 import { forget } from '../core/rescue'
+import { weather } from '../weather/api'
+import { MONTHS, SEASONS, type Season } from '../weather/climate'
+import { KINDS, words, type Kind } from '../weather/plan'
 
 type Tab = 'ride' | 'stamps' | 'picture' | 'sound' | 'controls' | 'journal' | 'credits'
 const TABS: [Tab, string][] = [['ride', 'Ride'], ['stamps', 'Stamps'], ['picture', 'Picture'], ['sound', 'Sound'], ['controls', 'Controls'], ['journal', 'Journal'], ['credits', 'Credits']]
@@ -20,7 +23,6 @@ const VEHICLES: [string, string, string, string][] = [
   ['bullet', 'Motorbike', 'Gears and noise, up to 115 km/h', `<svg viewBox="0 0 120 76">${wheel(26, 55, 16, 6)}${wheel(97, 55, 16, 6)}<path class="fill" d="M52 27q14-9 28-3l3 9q-14 7-29 4Z"/><path class="fat" d="M22 31q14 5 32 3"/><path d="M26 55 45 36M84 22l13 33M84 22l-3-8h-9M82 34 70 58H50l-6-20"/><path class="fill" d="M52 41h18v15H52Z"/><path class="thin" d="M52 45h18M52 49h18M52 53h18"/><path class="fat" d="M66 60H22"/><circle class="solid" cx="90" cy="25" r="4.5"/><path class="thin" d="M12 40q12-8 28 1M82 42q14-9 30 4"/></svg>`],
 ]
 const VOL: [VolumeBus, string][] = [['master', 'Everything'], ['vehicle', 'Your ride'], ['world', 'Traffic, horns and voices'], ['ambience', 'Birds, wind and rain'], ['ui', 'Clicks and chimes']]
-const SKY: [string, string, { cloud: number; rain: number; mist: number }][] = [['clear', 'Clear', { cloud: .12, rain: 0, mist: .08 }], ['haze', 'Hazy', { cloud: .36, rain: 0, mist: .4 }], ['cloud', 'Cloudy', { cloud: .85, rain: 0, mist: .2 }], ['rain', 'Rain', { cloud: .94, rain: .8, mist: .45 }]]
 /** Where the code of this very version lies. The AGPL wants every player to find it: whoever publishes a changed copy puts their own address here. */
 const SOURCE = 'https://github.com/Saimanish123/ride-hyderabad'
 interface Credit { title: string; author: string; source: string; licence: string; licenceUrl: string; changes: string }
@@ -72,10 +74,15 @@ export class Menu implements Layer {
   }
   private picture() {
     const e = this.ctx.env, q = this.ctx.quality; this.fps = h('p.fps', { role: 'status' }, ' ')
-    const sky = SKY.reduce((a, b) => Math.abs(b[2].cloud - e.cloud) + Math.abs(b[2].rain - e.rain) < Math.abs(a[2].cloud - e.cloud) + Math.abs(a[2].rain - e.rain) ? b : a)[0]
     return [this.fps, this.pick('Quality', [[-1, 'Auto'], [0, 'Low'], [1, 'Medium'], [2, 'High'], [3, 'Very high']], prefs.quality < 0 ? -1 : q.level, v => { setPref('quality', v); if (q.lean && v > 0) { forget(); q.on(q.device, 0) } else q.choose(v); api()?.set({ quality: v < 0 && !q.device ? q.best : Math.max(0, v) }) }), this.tick_('Draw fewer pixels when frames run long', q.auto, v => { setPref('adapt', v); q.auto = v; if (!v) { q.scale = 1; api()?.set({ quality: q.level }) } }), ...(api()?.engine.blur && q.p.blur ? [this.tick_('Motion blur', prefs.blur, v => setPref('blur', v))] : []),
       ...this.hour(),
-      this.pick('Time passes', FLOW, FLOW.reduce((a, b) => Math.abs(b[0] - this.day.pace) < Math.abs(a[0] - this.day.pace) ? b : a)[0], v => { this.day.pace = v }), this.pick('Weather', SKY.map(s => [s[0], s[1]] as [string, string]), sky, v => { const w = SKY.find(s => s[0] === v)![2]; e.set({ ...w, wet: w.rain ? 1 : 0 }); this.ctx.bus.emit('weather', { wet: w.rain ? 1 : 0 }) })]
+      this.pick('Time passes', FLOW, FLOW.reduce((a, b) => Math.abs(b[0] - this.day.pace) < Math.abs(a[0] - this.day.pace) ? b : a)[0], v => { this.day.pace = v }), ...this.weather()]
+  }
+  /** The weather and, while it comes as it likes, the season it comes from. */
+  private weather() {
+    const say = h('p.note', { role: 'status' }), box = h('div'), tell = () => { say.textContent = `${words(weather.now)}.` + (weather.kind === 'live' ? ` ${MONTHS[weather.month]} in Hyderabad.` : ''); box.replaceChildren(...(weather.kind === 'live' ? [this.pick('Season', SEASONS.map(s => [s[0], s[1]] as [Season, string]), weather.season, v => { weather.choose('live', v); tell() })] : [])) }
+    if (weather.job) return [h('p.note', 'This job brings its own weather.')]
+    const pick = this.pick('Weather', KINDS.map(k => [k[0], k[1]] as [Kind, string]), weather.on ? weather.kind : null, v => { weather.choose(v, weather.season); tell() }); if (weather.on) tell(); return [pick, box, say]
   }
   private sound() { return VOL.map(([b, name]) => this.slide(name, 0, 100, 1, Math.round((prefs.vol[b] ?? audio.volume(b)) * 100), v => v ? v + '%' : 'Off', v => { setVolume(b, v / 100); audio.volume(b, v / 100) })) }
   private controls() {

@@ -1,7 +1,7 @@
 // The look of the sky for any direction, as shader nodes: air, sun, clouds, moon, stars, rainbow. The visible dome, the
 // ambient light and the haze all read these, so they always agree.
 import { ClampToEdgeWrapping, Color, DataTexture, DataUtils, HalfFloatType, LinearFilter, RGBAFormat, Vector3 } from 'three/webgpu'
-import { Fn, If, atan, clamp, cross, dot, exp, float, floor, fract, max, mix, normalize, output, positionWorld, cameraPosition, pow, renderGroup, sin, smoothstep, sqrt, texture, texture3D, time, uniform, vec2, vec3, vec4 } from 'three/tsl'
+import { Fn, If, atan, clamp, cross, dot, exp, float, floor, fract, max, min, mix, normalize, output, positionWorld, cameraPosition, pow, renderGroup, sin, smoothstep, sqrt, texture, texture3D, time, uniform, vec2, vec3, vec4 } from 'three/tsl'
 import type { Env } from '../core/env'
 import { LIGHT } from '../core/env'
 import { smooth } from '../core/geo'
@@ -21,7 +21,7 @@ export class Air {
     if (on > 0) { const w = C.setRGB(glow(0.02, 0), glow(0.02, 1), glow(0.02, 2)).multiplyScalar(LIGHT); for (const c of [U.hazeAway.value, U.hazeSun.value, e.hazeColor]) c.lerp(w, dark).add(D.copy(w).multiplyScalar(on - dark)); U.hazeGlow.value.multiplyScalar(1 - dark) }
     const s = this.env.air.sky, h = this.half, f = DataUtils.toHalfFloat, over = Math.min(1, Math.max(0, (this.env.cloud - 0.62) / 0.36)) * 0.96
     for (let i = 0, q = 0; i < EL; i++) for (let j = 0; j < AZ; j++, q += 6) {
-      const a = (i * AZ * 2 + j) * 4, b = a + AZ * 4, g = (s[q] + s[q + 1] + s[q + 2]) / 3 * 0.9 * over, k = 1 - over, y = (i / (EL - 1)) ** 2, m = (v: number, c: number) => v * (1 - dark) + glow(y, c) * on, kd = k * (1 - dark)
+      const T = e.tone, a = (i * AZ * 2 + j) * 4, b = a + AZ * 4, g = (s[q] + s[q + 1] + s[q + 2]) / 3 * 0.9 * over, k = 1 - over, y = (i / (EL - 1)) ** 2, m = (v: number, c: number) => (v * (1 - dark) + glow(y, c) * on) * T[c]!, kd = k * (1 - dark) * (1 - 0.8 * e.fog)
       h[a] = f(m(s[q] * k + g * 0.98, 0) * LIGHT); h[a + 1] = f(m(s[q + 1] * k + g, 1) * LIGHT); h[a + 2] = f(m(s[q + 2] * k + g * 1.02, 2) * LIGHT); h[a + 3] = 15360; h[b] = f(s[q + 3] * kd * LIGHT); h[b + 1] = f(s[q + 4] * kd * LIGHT); h[b + 2] = f(s[q + 5] * kd * LIGHT); h[b + 3] = 15360
     }
     this.tex.needsUpdate = true
@@ -72,6 +72,10 @@ export class Air {
       // Full overcast is one lit sheet, not a torn one: pale at first, slate under heavy rain.
       const ov = smoothstep(0.62, 0.96, u.cloud).mul(photo ? mix(0.8, 0.94, photo.on) : 0.8), soft = n2.r.mul(0.5).add(n.r.mul(0.2)).add(0.9), sheet = (u.hazeAway as any).mul(photo ? mix(soft, float(1.2), photo.on).mul(photo.deck(p4, d)) : soft).mul(float(1).sub((u.rain as any).mul(0.35).mul(smoothstep(0, 0.5, d.y)))); col.assign(mix(col, sheet, ov)); col.addAssign(vec3(0.62, 0.70, 1).mul(spark).mul(cover.a.mul(0.7).add(0.1)).mul(exp(d.y.mul(-2))))
     }
+    // While it pours no gap in the cloud is bright: the sky keeps its shapes but nothing outshines the haze below it, except lightning.
+    If(u.rain.greaterThan(0.2), () => { col.assign(mix(col, min(col, (u.hazeAway as any).mul(1.12).add(vec3(0.62, 0.70, 1).mul((u.flash as any).mul(0.45)))), smoothstep(0.2, 0.5, u.rain as any))) })
+    // Fog and flying dust lie between the eye and all of that, thickest at the horizon.
+    const thick = (u.fog as any).mul(2).add((u.dust as any).mul(0.8)) /* fog some 150 m deep; guess for dust */; If(thick.greaterThan(0.003), () => { col.assign(mix(col, this.haze(vec3(d.x, 0, d.z)), exp(thick.div(max(d.y, 0.05)).negate()).oneMinus())) })
     return col
   }
   /** What the ambient light sees: the sky above, sunlit ground below. */

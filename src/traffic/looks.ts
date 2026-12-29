@@ -42,6 +42,10 @@ export function foodSeed(seed: number, shirts: readonly number[]) {
 export function dressBox(P: Uint8Array, r: number, k: number) { const o = r * PAL * 4; P.fill(0, o, o + PAL * 4); put(P, o, ink(FOOD_PAINT[k]), 150); P[o + 7] = 40 }
 /** How smooth the paint is, 0 mirror to 1 chalk. guess: lacquer of cars and two-wheelers, duller with the years; buses, lorries and rickshaws are painted plainly. */
 const gloss = (t: VType, u: number) => t.car ? 0.09 + 0.13 * u * u : t.two ? 0.13 + 0.15 * u * u : t.key === 'bus' || t.key === 'van' ? 0.24 : 0.3
+/** Share of cars (first) and of two-wheelers sprayed with a paint that holds metal flakes, by colour. guess: silver and grey always, white hardly ever, the others in between; nobody has counted. */
+const FLAKES: Record<string, readonly [number, number]> = { '#e9e9e6': [0.1, 0], '#ecece9': [0, 0], '#b9bcbe': [1, 1], '#7d8285': [1, 1], '#6f7377': [1, 1], '#1b3a6b': [0.6, 0], '#2f5f93': [0.9, 0], '#16407c': [0, 0.6], '#8a1518': [0.5, 0], '#7d0f12': [0, 0.5], '#101113': [0.6, 0], '#0f1012': [0, 0.4], '#5b2a22': [0.8, 0], '#a8481c': [0.7, 0], '#c04a10': [0, 0.5], '#c8b99a': [1, 0], '#c9b48e': [0, 1], '#2c4a34': [0.7, 0], '#2a4a34': [0, 0.6] }, METAL = new Map(Object.entries(FLAKES).map(([c, q]) => [ink(c).join(), q]))
+/** How much metal is in the paint, 0 to 1. Buses, lorries, vans and rickshaws have none. */
+export const flakes = (t: VType, colour: readonly number[], u: number) => { const q = METAL.get(colour.slice(0, 3).join()), share = !q ? 0 : t.car ? q[0] : t.two ? q[1] : 0; return u < share ? 0.6 + 0.4 * u / share : 0 }
 /** Paint, dust and livery of one vehicle into row `r` of the palette. */
 export function dressVehicle(P: Uint8Array, r: number, t: VType, seed: number, tag: number) {
   const o = r * PAL * 4, u = h(seed, 1), e = !!(tag & TAG.ELECTRIC); P.fill(0, o, o + PAL * 4); let c = CAR(u)
@@ -51,7 +55,7 @@ export function dressVehicle(P: Uint8Array, r: number, t: VType, seed: number, t
     else if (u < 0.65) { put(P, o, ink('#e8e2d0')); bands(P, o, '#1c2c55', 0.66, '#e8e2d0', 3.9, 3.95) /* photo wc_Hitec_City__Hyderabad__82499_: only the bumper is navy */ } else { put(P, o, ink('#e8e2d0')); bands(P, o, '#1f5fa8', 1.05, '#1f5fa8', 2.7, 3.9) }
   } else if (t.key === 'van' && u < 0.5) bands(P, o, u < 0.25 ? '#1f4f86' : '#7a1f24', 0.9, '#e9e7e0', 3.9, 3.95) // guess: company buses, invented colours
   // Eight in ten carry a film of dust.
-  P[o + 7] = Math.round((h(seed, 2) < 0.8 ? 0.25 + 0.55 * h(seed, 3) : 0.06) * (t.key === 'truck' || t.key === 'lcv' ? 1.25 : 1) * 200); P[o + 3] = Math.round(gloss(t, h(seed, 4)) * 255)
+  P[o + 7] = Math.round((h(seed, 2) < 0.8 ? 0.25 + 0.55 * h(seed, 3) : 0.06) * (t.key === 'truck' || t.key === 'lcv' ? 1.25 : 1) * 200); P[o + 3] = Math.round(gloss(t, h(seed, 4)) * 255); P[o + 4] = Math.round(flakes(t, c, h(seed, 5)) * 255)
 }
 /** The body colour of row `r`, linear light 0 to 1 (a bus: its main colour without the bands). */
 export function paintAt(P: Uint8Array, r: number, out: number[]) { const o = r * PAL * 4; for (let k = 0; k < 3; k++) out[k] = (P[o + k] / 255) ** 2; return true }

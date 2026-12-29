@@ -139,7 +139,7 @@ On the two lightest roads the lane paint is worn further (05: hardly any dash le
 |---|---|---|
 | `fit` | near ground follows the ridden grid | tested offline only |
 | `gx=aerial` | colours above | types only |
-| `gx=rain` | soft puddle rims, darker wet road, none on paint or slopes over 2 %, and since 25 December far puddles mirror a ragged line of trees and houses (guess: 2 to 15 m high, 22 m away) instead of white sky; with `glass=map` added they ask the map of the city instead | the first three seen on 24 December, the last not |
+| `gx=rain`, on by itself from quality 2 since 29 December (`gx=norain` switches it off) | soft puddle rims, darker wet road, none on paint or slopes over 2 %, and since 25 December far puddles mirror a ragged line of trees and houses (guess: 2 to 15 m high, 22 m away) instead of white sky; with `glass=map` added they ask the map of the city instead | the first three seen on 24 December, the last not |
 | `gx=dark` | night road: road class counts for lamps only, shade under people and vehicles | looks right in three pictures; +0.04 ms at the start at 20 h, -0.07 ms by day (noise about 0.08) |
 | `soft=new`, `soft=lean` | sun shadows soften with the distance of the caster, no saw teeth on grazed rails; `lean` reads the near map 4 times instead of 9 | `new`: bicycle, rail and stays look right; start -0.28, Inorbit +0.14, bridge +0.14 ms, over the aim of +0.05. `lean` never drawn |
 | `mirror=share&woods=1` | lake mirror with trees and the scene's own pipelines | looks right by day and night; cost not measured |
