@@ -400,3 +400,21 @@ Wanted were three alternating pairs; the battery and the queue did not allow it.
 | strong | 17.1 | 17.8 | one pair, two to three foreign cores: no gain shown |
 
 Not done: a longer ride to look for leaks, causes of the long tasks during the ride, whether the picture's targets are let go when the resolution changes, real phones and weak computers.
+
+## 29 December 2026: the pictures of the plants packed in blocks (on a cloud computer without a graphics card)
+The leaves, bark and far trees were the largest pictures in graphics memory: plain RGBA, 204 MB with their smaller sizes (51 on phones). Now they lie there in blocks of 4x4 texels, BC7 on computers and ASTC on phones: 51 and 13 MB.
+They still travel as WebP, 4.3 MB (3.0 on phones). The same pictures as finished BC7 files would be 51 MB. So they are packed while the game loads, in the plants' worker, by `src/veg/squeeze.wasm` (23 kB, 7 zipped), made from `tools/assets-veg/squeeze.c`.
+
+| | before | now |
+|---|---|---|
+| all textures in graphics memory at the start, quality 1, WebGL 2 (`renderer.info.memory`) | 571 MB | 418 MB |
+| the same on phones (`small=1`, ASTC) | 335 MB | 297 MB |
+| handed over by the plants' worker, waiting in main memory to be sent up | 153 MB | 51 MB |
+| the plants' worker, computers | 1.0 s | 1.2 s, as two workers side by side (2.0 in one) |
+| the plants' worker, phones | 0.49 s | 0.79 s, one worker, for the sake of memory |
+
+- **Looks:** root of the mean square error of 255, texel by texel: leaves 1.5 to 2.5, far trees 2 to 3, normals and shade 4 to 5. Most blocks are BC7 mode 6; with that alone white bougainvillea got grey squares where flower, leaf and gap meet, so there alpha gets steps of its own (mode 5; in ASTC the second plane).
+  Whole pictures, WebGL 2, wind stopped: start 0.28 of 255 on the mean, hitec 0.70, phone 0.52 and 0.17. Both looked at side by side: no difference seen.
+- **WebGPU:** the four sheets drawn by three.js from the packed and from the plain pile and read back, both kinds, four sizes: the same small differences, no error from the device. The whole game could not be pictured: on this machine it stays black on WebGPU, with the plain pictures as well.
+- **Not measured: frame time and the start on a real chip.** Blocks are kinder to a chip's texture cache, and 153 MB less has to be sent up, but nobody has timed either. `npm run perf` with and without `?vegoff=squeeze` would tell.
+- `?vegoff=squeeze` leaves the pictures plain; `?vegoff=bc7` takes ASTC where the chip has both. A chip that knows neither, or a browser that cannot run the packer, gets plain pictures as before.
