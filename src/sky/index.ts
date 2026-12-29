@@ -10,8 +10,9 @@ import { put, tint, warm } from './atmo'
 import { CITY, Clouds } from './clouds'
 import { DAY, expose, film } from './tone'
 import { Air, NIGHT } from './dome'
+import { Photo } from './photo'
 import { Rain } from './rain'
-let dome: Mesh, air: Air, clouds: Clouds | null = null, amb: Ambient, rain: Rain | null = null, seen = -1, since = 0, cold = true, cover = 0, wetSky = 0, bolt = 9, next = 6, lastX = 0, lastZ = 0, jump = false, skipped = false, baker: Worker | null = null, was = { hour: -1, cloud: -1, rain: -1, mist: -1 }
+let dome: Mesh, air: Air, clouds: Clouds | null = null, amb: Ambient, rain: Rain | null = null, photo: Photo | null = null, seen = -1, since = 0, cold = true, cover = 0, wetSky = 0, bolt = 9, next = 6, lastX = 0, lastZ = 0, jump = false, skipped = false, baker: Worker | null = null, was = { hour: -1, cloud: -1, rain: -1, mist: -1 }
 const under = (ctx: Ctx, x: number, y: number, z: number) => +(ctx.ground.at(x, z, 1e9).y > y + 3.2)
 const sys: System = {
   name: 'sky', first: true,
@@ -24,6 +25,7 @@ const sys: System = {
     // The other sun heights are worked out beside the game; one of them costs 11 ms, which would be a dropped frame each. Without a worker `warm` does it, now and then.
     try { const w = baker = new Worker(new URL('./atmo.worker.ts', import.meta.url), { type: 'module' }); w.onmessage = ev => { if (ev.data) put(ev.data); else w.terminate() }; w.onerror = () => { baker = null }; w.postMessage(Math.asin(e.sunDir.y) * 57.2958) } catch { baker = null }
     if (!off.includes('clouds')) try { const b = await fetch(new URL('./noise.bin', import.meta.url)); if (!b.ok) throw new Error('noise.bin ' + b.status); clouds = new Clouds(e, new Uint8Array(await b.arrayBuffer()), ctx.quality.level) } catch (err) { console.error('[sky] no clouds', err) }
+    if (clouds && !off.includes('photo')) { photo = air.photo = new Photo(e); void photo.load(ctx.assets, ctx.renderer, ctx.quality.level >= 3) }
     const m = new MeshBasicNodeMaterial(); m.name = 'sky'; m.side = BackSide; m.depthWrite = false; m.fog = false; m.colorNode = air.dome(normalize((positionWorld as any).sub(cameraPosition)), clouds)
     dome = new Mesh(new SphereGeometry(6000, 48, 24), m); dome.name = 'sky'; dome.frustumCulled = false; dome.renderOrder = 1000; dome.matrixAutoUpdate = false; if (!off.includes('dome')) ctx.scene.add(dome)
     amb = new Ambient(ctx.renderer, e, air, clouds); ctx.scene.environmentNode = amb.node; if (!off.includes('fog')) ctx.scene.fogNode = air.fog(ctx.params.get('near') === '1') as any
@@ -42,7 +44,7 @@ const sys: System = {
     const storm = smooth(0.55, 0.95, e.rain) * smooth(0.6, 0.9, e.cloud); bolt += dt
     if (storm > 0.05 && dt > 0 && (next -= dt * storm) < 0) { next = 7 + 16 * Math.abs(Math.sin(ctx.time * 12.9898)); bolt = 0; const far = 900 + 5200 * Math.abs(Math.sin(ctx.time * 78.233)); setTimeout(() => ctx.bus.emit('sound', { id: 'thunder', gain: clamp(1400 / far, 0.15, 1) }), far / 0.343) }
     e.flash = bolt < 0.7 ? Math.max(0, Math.exp(-bolt * 14) + 0.8 * Math.exp(-Math.abs(bolt - 0.16) * 22) + 0.4 * Math.exp(-Math.abs(bolt - 0.33) * 16)) * storm : 0
-    amb.gain.value = 1 + e.flash * (0.6 + 2.4 * e.night); amb.tall.value = 0.62 * e.night * e.pale
+    photo?.step(dt); amb.gain.value = 1 + e.flash * (0.6 + 2.4 * e.night); amb.tall.value = 0.62 * e.night * e.pale
     wetSky += (Math.max(e.rain, wetSky * 0.96) - wetSky) * ease(dt, 4); const alt = Math.asin(e.sunDir.y) * 180 / Math.PI
     air.rainbow.value = smooth(0.08, 0.3, Math.max(e.rain, wetSky * 0.8)) * smooth(0.85, 0.6, e.cloud) * smooth(1, 5, alt) * smooth(42, 34, alt) * smooth(0.3, 0.8, e.sunVis); air.thin.value = 0.62 * smooth(0.02, 0.3, e.cloud) * smooth(0.95, 0.6, e.cloud) + 0.02; air.blue.value = smooth(4, 20, alt) * smooth(0.95, 0.6, e.cloud)
     const dh = Math.abs(e.hour - was.hour); jump = cold || (!e.skipping && !skipped && Math.min(dh, 24 - dh) > 0.04) || Math.abs(e.cloudNow - was.cloud) > 0.06 || Math.abs(e.rain - was.rain) > 0.1 || Math.abs(e.mist - was.mist) > 0.06; skipped = e.skipping; was.hour = e.hour; was.cloud = e.cloudNow; was.rain = e.rain; was.mist = e.mist
@@ -51,7 +53,7 @@ const sys: System = {
     rain?.update(dt, ctx)
     if (!baker && !cold && ctx.frame % 40 === 0) warm()
   },
-  stats: () => ({ envMaps: amb?.done ?? 0, cloudPasses: clouds?.renders ?? 0, cloudSkies: clouds?.cycles ?? 0, strikes: +(bolt < 1), drops: rain?.count ?? 0 }),
+  stats: () => ({ envMaps: amb?.done ?? 0, cloudPasses: clouds?.renders ?? 0, cloudSkies: clouds?.cycles ?? 0, photo: photo?.on.value ?? 0, strikes: +(bolt < 1), drops: rain?.count ?? 0 }),
 }
 /** Runs at the head of the frame's drawing, so its cost shows up in the GPU time. */
 function paint(ctx: Ctx) {
