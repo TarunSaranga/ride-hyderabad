@@ -14,6 +14,7 @@ game uses them, which numbers are guesses, and how to connect to it.
 | `marks.ts` | the common form of the landmarks' marks for people and vehicles, shared with the traffic |
 | `animals.ts`, `beasts.ts`, `standbeasts.ts` | dogs, cows, pigeons, crows, mynas, kites, egrets |
 | `pack.ts`, `extra.ts`, `gear.ts`, `bag.ts`, `looks.ts` | bodies and clips from `public/assets/people`, clips made from them, carried things, backpack and lanyard laid on the body, clothes and their patterns |
+| `life.ts` | wind in clothes, blinking, talking lips: what is worked out from the bodies while loading, who blinks and talks when, and the shader parts for both drawers |
 | `render.ts`, `index.ts`, `riders.ts` | GPU skinning, level of detail, shadows; the System; bodies for the riders of the traffic |
 | `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs: the numbers (tested in node), and the few lines of shader that use them |
 | `talk.ts`, `lines.json` | what they say (120 lines of `chatter.md`, made by `bake/lines.mjs`) |
@@ -86,6 +87,10 @@ game uses them, which numbers are guesses, and how to connect to it.
 | Helpers after a fall | the two nearest with a free way within 32 m of where the bike will come to rest; run at up to 4.2 m/s, bend down 2.2 to 3.2 s, talk 1.8 to 3 s | choice; speeds guess |
 | Who complains about a stall | only its vendor, within reach | choice |
 | On a bridge | people stay 0.5 m either side of the footpath's middle line and only visit places on their own side | walkway 1.8 m wide with rails on both edges (`decks.json`, `cable-bridge/frame.ts`) |
+| Blinks a minute | women 19, men 11; half as many again while talking | Sforza and others 2008, https://pubmed.ncbi.nlm.nih.gov/18565090/ ; talking: guess |
+| One blink | 76 ms down, about 0.3 s in all; one in eight is double | Kwon and others 2013, https://pmc.ncbi.nlm.nih.gov/articles/PMC4043155 ; share of the times and doubles: guess |
+| Lips in talk | 4 to 5.2 syllables a second, phrases of 1.6 to 3 s with a rest between them | 2 to 7 a second: Chandrasekaran and others 2009, https://pmc.ncbi.nlm.nih.gov/articles/PMC2700967/ ; the rest guess |
+| Wind in clothes | a free end is blown aside by up to 0.3 m, half of that at 2.5 m/s; ripples up to 5 cm. Sarees and long skirts 100 %, lungi and abaya 68 %, kurtas 47 %, shirts worn outside 26 %, trousers, sleeves and tucked shirts 20 % or less | guess, by eye |
 | Knocked down above | 3.6 m/s relative speed, else a stumble | guess |
 
 ## Feet
@@ -116,6 +121,12 @@ bones to the finished pose, from a small table (96 people); who needs none keeps
 - The baked occlusion in the pack is 0 on the throat under every collar. The shader lifts it to at least 0.45 on skin and 0.2 elsewhere, or there is a black hole in the shade.
 - Carried things (`gear.ts`) are laid out in the pose of the clip they belong to and taken back to the rest pose, so phone, cup and umbrella sit in the hand.
   The shopping bag hangs plumb from the grip whatever the arm does (`plumb()`, a bit in the zone byte of its vertices).
+- Clothes move in the wind of `ctx.env` with the gusts of the leaves, at every distance and in the shadow. How loose a point hangs is worked out from the bodies when they
+  are loaded (`enliven()` in `life.ts`, by connected pieces of cloth) and sits in the spare byte of the vertex. Points move away from the middle of the body and not along their
+  normals: the two sides of a pleat face opposite ways and went through each other.
+- Eyes and lips move only at the finest level (a person about 250 pixels tall or more), the only one with eyeballs. The eye and mouth openings are found as the open edges of the skin. The lid is
+  painted on the eyeball; the jaw takes the lower lip and the chin down; teeth and a dark mouth are 36 triangles behind the lips. Before, the sky showed through a gap between some lips.
+- `?cut=wind` and `?cut=faces` leave either out, to compare. `node tests/people-wgsl.mjs` builds the WebGPU shaders without a browser and shows what each adds.
 - A sleeping dog that hears something lifts its head (`wake()` in `extra.ts`, 13 cm) before it turns it, so the head does not go through the body.
 
 ## Debug

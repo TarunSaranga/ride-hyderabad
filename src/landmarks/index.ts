@@ -6,6 +6,7 @@ import type { Solids } from '../core/solids'
 import { HAND, trim } from './hand'
 import { LIMIT, covers, next, owed as owes, plan, spot, type Eye, type Spot } from './plan'
 import { Massings } from './massing'
+import { veil } from '../core/veil.ts'
 /**
  * A hand-modelled place. Lives in src/landmarks/<id>/index.ts as the default export and is picked up by itself.
  * Model in local metres round `at` (x east, y up from the ground height at `at`, z south).
@@ -32,7 +33,7 @@ const all: Live[] = []
 const group = (ctx: Ctx, l: Landmark, y: number, f: (m: Mesher) => void, name: string, shadow: number) => { const m = new Mesher(); f(m); return grouped(ctx, l, y, m, name, shadow) }
 const grouped = (ctx: Ctx, l: Landmark, y: number, m: Mesher, name: string, shadow: number) => {
   const g = new Group(); g.name = name; g.position.set(l.at[0], y, l.at[1]); g.updateMatrixWorld(true); g.matrixAutoUpdate = false
-  for (const k of ctx.mats.meshes(m.out(), name)) { k.layers.enable(shadow); if (shadow === LAYER.SHADOW_NEAR) k.layers.enable(LAYER.SHADOW_FAR); g.add(k); k.updateMatrixWorld(true) } return { g, tris: m.tris }
+  for (const k of ctx.mats.meshes(m.out(), name)) { k.layers.enable(shadow); if (shadow === LAYER.SHADOW_NEAR) k.layers.enable(LAYER.SHADOW_FAR); g.add(k); k.updateMatrixWorld(true); veil(k) } return { g, tris: m.tris }
 }
 const SLICE = 2, frame = () => new Promise<void>(f => requestAnimationFrame(() => f()))
 /** During the ride: the geometry a slice a frame, then the materials beside the ride. What it replaces stays until this is done. */
@@ -91,7 +92,7 @@ const sys: System = {
       let mod; try { mod = await found[p]() } catch (e) { console.error(`[landmark ${id}]`, e); continue }
       for (const l of mod.each ?? [mod.default]) try { const y = ctx.ground.base(l.at[0], l.at[1]), f = group(ctx, l, y, m => l.far(m, ctx, y), l.id + ':far', LAYER.SHADOW_FAR); ctx.scene.add(f.g); if (most) { f.g.visible = false; far.push(f.g) } ctx.solids.begin('lm:' + l.id); l.solids?.(ctx.solids, ctx, y); ctx.solids.end(); all.push({ l, pieces: [l.near.bind(l), ...l.parts ?? []], more: [...l.close ? [l.close.bind(l)] : [], ...l.closeParts ?? []], y, far: f.g, near: null, close: null, level: 0, busy: false, ms: 0, tris: [f.tris, 0, 0], cells: most ? covers((f.g.children as Mesh[]).map(k => ({ pos: k.geometry.attributes.position.array, index: k.geometry.index!.array })), l.at[0], l.at[1]) : [] }) } catch (e) { ctx.solids.end(); console.error(`[landmark ${l?.id ?? id}]`, e) }
     }
-    if (most) { await null; massings = new Massings(ctx, far) } // hidden until here, so nothing was sent to the GPU yet; the cable bridge finds its massing in the scene and paints it a moment after it was made
+    if (most) { await null; massings = new Massings(ctx, far); massings.veil(ctx) } // hidden until here, so nothing was sent to the GPU yet; the cable bridge finds its massing in the scene and paints it a moment after it was made
   },
   update(dt, ctx) {
     if (massings) return steer(dt, ctx)

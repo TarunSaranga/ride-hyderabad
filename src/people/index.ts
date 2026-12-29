@@ -20,6 +20,7 @@ import { drawer } from './drawer'
 import { Feet, pack, tread } from './feet'
 import { dress } from './looks'
 import { ROLE } from './day'
+import { BLINKS, face, lids, MOUTH, mouth } from './life'
 import { Spots } from './spots'
 import { Links } from './links'
 import { Animals, BEAST, BODY, MAXA } from './animals'
@@ -119,6 +120,16 @@ function setPieces(ctx: Ctx, d: CrowdDraw, shade: boolean) {
   const sk = P.skels[0], ra = sk.row0 + sk.clips.find(q => q.name === 'idle')!.row0, m = P.meshes.findIndex(q => q.skel === 0), cam = ctx.camera.position; let k = 0
   for (const q of l) { if (k >= SETS || Math.hypot(q.x - cam.x, q.z - cam.z) > 70) continue; const row = SET0 + k++, o = row * 32; X.fill(0, o, o + 32); if (!shade && d.palette[row * 64] !== 255) { d.palette.fill(255, row * 64, row * 64 + 64); d.palDirty = true } X[o + 10] = pivot[ra * 2]; X[o + 11] = pivot[ra * 2 + 1]; X[o] = q.x; X[o + 1] = q.y; X[o + 2] = q.z; X[o + 3] = q.h; X[o + 4] = X[o + 5] = ra; X[o + 6] = 1; X[o + 7] = 1; X[o + 9] = 1; X[o + 12] = 1; d.packet(P.pieces[things[m][q.what === 'cycle' ? THING.CYCLE : THING.STACK]], 0, row) }
 }
+/** Who talks now: whoever has a bubble, by what the body does, on the phone in turns, and friends on the way one after the other (guess: seven tenths of the time). */
+let until = 0
+function says(c: Crowd, i: number) {
+  if (i === speaker && c.time < until) return MOUTH.TALK; const a = c.mix[i] > 0.5 ? c.ca[i] : c.cb[i], turn = Math.floor(c.time / 4.5 + c.lead[i] * 0.61)
+  if (a === CLIP.TALK) return MOUTH.TALK; if (a === CLIP.LAUGH) return MOUTH.LAUGH; if (a === CLIP.ANGRY || a === CLIP.CHEER) return MOUTH.SHOUT
+  if (a === CLIP.CALL || a === CLIP.CALL_WALK) return (turn * 7 + i) % 5 < 3 ? MOUTH.TALK : MOUTH.SHUT
+  return c.st[i] === ST.WALK && c.size[i] > 1 && (turn * 7 + c.lead[i]) % 10 < 7 && c.talks(i) ? MOUTH.TALK : MOUTH.SHUT
+}
+/** Lids and lips of person i; `limp` 0..1: a body that has gone limp has its eyes shut. */
+function features(c: Crowd, i: number, t: number, limp: number) { const what = limp > 0.5 ? MOUTH.SHUT : says(c, i), s = c.seed[i]; return face(Math.max(limp, lids(t, s, (c.fem[i] ? BLINKS.f : BLINKS.m) * (what ? BLINKS.talk : 1))), mouth(t, s, what)) }
 /** How much the legs of person i follow the ground: not while they sit, fall, climb out of a bus or stand on a floor that is level, and not where nobody sees it. guess: from which distance on. */
 function footing(c: Crowd, i: number, dist: number, far: number) { const st = c.st[i]; return dist > far || st === ST.FALL || c.rise[i] > 0 || c.floor[i] === c.floor[i] || st === ST.AT && c.act[i] === ACT.SIT || L && L.row(i) >= 0 || beyond(c.x[i], c.z[i]) > -1 ? 0 : Math.min(1, (far - dist) / 6) }
 function draw(ctx: Ctx, dt: number) {
@@ -135,7 +146,7 @@ function draw(ctx: Ctx, dt: number) {
     X[o + 28] = c.hurt[i]; X[o + 29] = c.seed[i] % 997 / 997; X[o + 30] = nose[mesh[i] * 2]; X[o + 31] = nose[mesh[i] * 2 + 1]
     const flat = c.st[i] === ST.FALL && c.act[i] > 0 && c.act[i] !== 4; X[o + 12] = dist < 60 ? 1 : 0.7; X[o + 13] = flat ? 0.75 : 0.42 * c.tall[i]; X[o + 14] = flat ? 1.3 : 1
     if (seen) {
-      const px1 = 1.7 * H / Math.max(0.5, dist) * K; let l = px1 > 250 ? 0 : px1 > 105 ? 1 : px1 > 42 ? 2 : 3; if (lodOf[i] < 4 && l !== lodOf[i]) { const u = px1 * (l > lodOf[i] ? 1.12 : 0.9), l2 = u > 250 ? 0 : u > 105 ? 1 : u > 42 ? 2 : 3; if (l2 === lodOf[i]) l = l2 } lodOf[i] = l; l = Math.min(l, m.lods.length - 1)
+      const px1 = 1.7 * H / Math.max(0.5, dist) * K; let l = px1 > 250 ? 0 : px1 > 105 ? 1 : px1 > 42 ? 2 : 3; if (lodOf[i] < 4 && l !== lodOf[i]) { const u = px1 * (l > lodOf[i] ? 1.12 : 0.9), l2 = u > 250 ? 0 : u > 105 ? 1 : u > 42 ? 2 : 3; if (l2 === lodOf[i]) l = l2 } lodOf[i] = l; l = Math.min(l, m.lods.length - 1); X[o + 19] = l ? 0 : features(c, i, ctx.env.u.time.value, doll >= 0 ? X[o + 6] : 0) // nobody sees a blink from farther away
       if (l >= 2) d.packet(m, l, i); else d.add(d.kind(mesh[i], l), i); if (px1 > 30) carry(c, d, i, dist)
       if (dist < 90) blob[nb++] = i
     }
@@ -152,7 +163,7 @@ function vehicles(ctx: Ctx, c: Crowd) {
 function noises(ctx: Ctx, a: Animals) { for (let k = 0; k < a.nNoise; k++) { const o = k * 4, n = a.noise; ctx.bus.emit('sound', { id: n[o] === 1 ? 'dog' : 'wings', x: n[o + 1], y: n[o + 2] + 0.4, z: n[o + 3], gain: 0.9 }) } a.nNoise = 0 }
 function speak(ctx: Ctx, c: Crowd, dt: number) {
   for (let k = 0; k < c.nSaid; k++) if (c.said[k * 2 + 1] === SAY.WHISTLE) { const i = c.said[k * 2]; ctx.bus.emit('sound', { id: 'whistle', x: c.x[i], y: c.y[i] + 1.6, z: c.z[i], gain: 0.9 }); break }
-  const p = ctx.player, o = talk.step(c, dt, { speed: R.speed, vehicle: p.mode === 'walk' ? 'walk' : p.vehicle, free: R.free }); if (!o) return; said++; speaker = o.i
+  const p = ctx.player, o = talk.step(c, dt, { speed: R.speed, vehicle: p.mode === 'walk' ? 'walk' : p.vehicle, free: R.free }); if (!o) return; said++; speaker = o.i; until = c.time + Math.max(1.2, Math.min(5, 0.5 + o.line[3].length * 0.07)) // guess: 14 letters a second
   ctx.bus.emit('chat', { x: c.x[o.i], y: c.y[o.i] + 1.85 * c.tall[o.i], z: c.z[o.i], text: o.line[3], roman: o.line[4] || undefined, mean: o.line[5] }); c.look(o.i, R.x, R.z, 3, 1); if (o.line[2] === 'cycle') c.gesture(o.i, 2.4, R.x, R.z)
 }
 let rows: Quarrels | null = null
