@@ -58,6 +58,11 @@ Kerb faces are part of this mesh. Lane paint is in `paint/t_i_j.bin` with the sa
 What the game reads instead of the full list, cut from it by `node src/build/pack.mjs` (all areas; the last step after anything that writes `all.json` or `towers.json`; `--check` only says whether it was forgotten, as `tests/build-blocks.test.ts` does). One file for each square of 1024 m, `x = -256 + 1024 i`, `z = -512 + 1024 j`, with the same records in the same order. A record with `rim: 1` is at home in a neighbouring block and is there only because a wall looks up to 14 m out. So a new area can change block files of the area beside it. `index.json` has `blocks` (`[i, j, buildings]`), `special` (buildings with a name, a shop or a landmark: their lettering is one texture for the whole map) and `looks` (one building for each look, for reflections).
 `src/build/blocks.ts` decides from where the rider is, how fast they ride and how fast their vehicle can go what each block is: whole near by, one light mesh of outlines and flat roofs up to 3.5 to 6 km away, and beyond that not there.
 
+### `light/b_i_j.bin`: baked light, 512 m blocks
+Written by `node tools/bake-lightmap.mjs` (15 s, needs nothing but `public/world`; run it after every change of buildings, towers or heights), read by `src/core/lightmap.ts`. `u32 'LGT1'`, then 17 planes of bytes, each
+stored as differences to the texel left and above: 128 x 128 (4 m) share of the sky that level ground sees; 64 x 64 (8 m) the same for walls facing +x, +z, -x, -z at 2, 12 and 36 m above the street, then the
+square root of the mean colour of the walls round about (r, g, b, unused). `src/core/lightmap-file.ts` has the code. The sun is not in it: hour and weather are put on in the shader. The game holds 4 x 4 blocks round the rider.
+
 ### `scatter/t_i_j.json`: things that stand still
 `[[kind, x, y, z, heading, scale, seed]...]`. Kinds are in `src/core/kinds.ts` (trees, lamps, poles, signs, stalls, ...).
 

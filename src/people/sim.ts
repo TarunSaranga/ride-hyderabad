@@ -776,7 +776,7 @@ export class Crowd {
   /** Through the door of a vehicle: up to it, then in; the body hides who has arrived inside. */
   private into(i: number, x: number, z: number, ix: number, iz: number, rise = 0.3) { this.leaveSlot(i); this.rise[i] = rise; this.path(i, 3); this.way(i, x - ix * 0.45, z - iz * 0.45, 0); this.way(i, x + ix * 1.35, z + iz * 1.35, 3) }
   /** where somebody was at the last look three seconds ago, and how many looks they have been stuck */ private markX = new Float32Array(MAXP); private markZ = new Float32Array(MAXP); private markT = new Float32Array(MAXP); private jam = new Uint8Array(MAXP)
-  private inDir = new Float32Array(2); /** height of the floor of the vehicle one gets into or out of */ private rise = new Float32Array(MAXP)
+  private inDir = new Float32Array(2); /** height of the floor of the vehicle one gets into or out of */ rise = new Float32Array(MAXP)
   /** The steps at the door: how far above the road somebody is who gets in or out. The side of the body is 0.35 m behind the door point, 1 m before the end of the way in. */
   private climb(i: number) { const k = i * 18 + this.wi[i] * 3, inn = this.then[i] === 3; if (this.st[i] !== ST.PATH || !inn && this.wi[i] > 0) { this.rise[i] = 0; return 0 } if (this.wi[i] >= this.wn[i]) return this.rise[i]; if (this.wp[k + 2] !== 3) return 0
     const L = Math.hypot(this.wp[k] - this.x[i], this.wp[k + 1] - this.z[i]), t = inn ? 1 - (L - 0.7) / 0.8 : (L - 0.7) / 0.8; return this.rise[i] * (t < 0 ? 0 : t > 1 ? 1 : t) }

@@ -6,9 +6,11 @@ Ride a bicycle, a scooter or a motorbike through HITEC City, Mindspace, Knowledg
 
 **The top priority: accurate buildings.** Every building must stand where it really stands, with its real outline, height, number of floors and front. This comes before everything else here. A beautiful building that is wrong does not go in. [What that means for you](CONTRIBUTING.md#the-top-priority-accurate-buildings)
 
-**[Play it](https://ride-hyderabad.pages.dev)** (best on a computer)
+This is a fork of [Ride Hyderabad](https://github.com/Saimanish123/ride-hyderabad) by [Saimanish123](https://github.com/Saimanish123) and its contributors, changed here since 29 December 2026.
 
-[![check](https://github.com/Saimanish123/ride-hyderabad/actions/workflows/check.yml/badge.svg)](https://github.com/Saimanish123/ride-hyderabad/actions/workflows/check.yml)
+**[Play the original](https://ride-hyderabad.pages.dev)** (best on a computer). This fork is not online yet: to play it with its changes, [run it yourself](#run-it).
+
+[![check](https://github.com/TarunSaranga/ride-hyderabad/actions/workflows/check.yml/badge.svg)](https://github.com/TarunSaranga/ride-hyderabad/actions/workflows/check.yml)
 
 ![The road past Inorbit Mall and Knowledge City by day](docs/pictures/inorbit-road.webp)
 
@@ -27,7 +29,7 @@ Ride a bicycle, a scooter or a motorbike through HITEC City, Mindspace, Knowledg
 You need [Node.js](https://nodejs.org) 24, Git and about 1 GB of free disk space. On Windows, run the commands below in PowerShell. You can play and edit the game without WSL.
 
 ```sh
-git clone --depth 1 https://github.com/Saimanish123/ride-hyderabad.git
+git clone --depth 1 https://github.com/TarunSaranga/ride-hyderabad.git
 cd ride-hyderabad
 npm ci
 npm run dev
