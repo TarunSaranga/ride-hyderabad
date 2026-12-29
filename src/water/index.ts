@@ -20,7 +20,7 @@ function material(ctx: Ctx, d: Uint8Array) {
   const P = T(varying(positionGeometry, 'vWp')), wn = T(property('vec3', 'wNor')), wr = T(property('float', 'wRou')), wa = T(property('float', 'wAlp')), sl = T(property('vec2', 'wSlo')), refl = T(property('vec4', 'wRef')), under = T(property('vec3', 'wUnd')), dome = (ctx.scene as any).environmentNode as any
   const waves = texture(wave) as any, deep = texture(dt) as any
   const main = Fn(() => {
-    const q = T(vec2(P.x, P.z)).toVar(), V = T(cameraPosition).sub(P).toVar(), dist = T(V.length()).toVar(), t = T(e.time), w = T(e.wind), speed = T(w.length()).toVar(), dir = T(w.div(max(speed, 0.05))).toVar()
+    const q = T(vec2(P.x, P.z)).toVar(), V = T(cameraPosition).sub(P).toVar(), dist = T(V.length()).toVar(), t = T(e.time), w = T(e.wind), speed = T(w.length()).toVar(), dir = T(e.swell).toVar()
     const depth = T(deep.sample(q.sub(vec2(g.x0, g.z0)).div(g.step).add(0.5).div(vec2(g.nx, g.nz))).level(0).x.mul(FULL)).toVar()
     // Wind frame. Four sizes of wave, each running at its own speed (deep water: sqrt(g L / 2 pi)); the tile holds waves of L/2 down to L/24.
     const a = T(vec2(dot(q, dir), dot(q, vec2(dir.y.negate(), dir.x)))).toVar(), s = T(vec2(0)).toVar()

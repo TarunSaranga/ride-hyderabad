@@ -55,7 +55,7 @@ const GAIT_M = [CLIP.WALK, CLIP.STROLL, CLIP.BRISK], GAIT_F = [CLIP.WALK_F, CLIP
 export const VEH = 7 // floats per vehicle: x z heading halfLength halfWidth vx vz
 
 export class Crowd {
-  net: Net; w: SimWorld; max: number; R: number; n = 0; time = 0; frame = 0; hour = 12; rain = 0
+  net: Net; w: SimWorld; max: number; R: number; n = 0; time = 0; frame = 0; hour = 12; rain = 0; /** 0..1, set by index.ts: fewer people out, and some under an umbrella for shade */ heat = 0; /** 0..1, set by index.ts */ fog = 0
   // --- state, one entry per person
   st = new Uint8Array(MAXP); x = new Float32Array(MAXP); y = new Float32Array(MAXP); z = new Float32Array(MAXP); vx = new Float32Array(MAXP); vz = new Float32Array(MAXP)
   h = new Float32Array(MAXP); face = new Float32Array(MAXP).fill(NaN); pace = new Float32Array(MAXP); gx = new Float32Array(MAXP); gz = new Float32Array(MAXP)
@@ -121,7 +121,7 @@ export class Crowd {
 
   // ------------------------------------------------------------------ thinking
   private decide(i: number, dt: number, r: Rider) {
-    if (this.rain > 0.15 ? !(this.gear[i] & GEAR.UMBRELLA) && this.owns(i) && this.act[i] !== ACT.SIT && this.rnd() < dt * 0.5 : this.gear[i] & GEAR.UMBRELLA && !this.shade(i) && this.rnd() < dt * 0.12) this.gear[i] ^= GEAR.UMBRELLA
+    if (this.rain > 0.15 || this.heat > 0.5 && i % 3 === 0 /* guess: a third of those who have one */ ? !(this.gear[i] & GEAR.UMBRELLA) && this.owns(i) && this.act[i] !== ACT.SIT && this.rnd() < dt * 0.5 : this.gear[i] & GEAR.UMBRELLA && !this.shade(i) && this.rnd() < dt * 0.12) this.gear[i] ^= GEAR.UMBRELLA
     const st = this.st[i]; let gx = 0, gz = 0, v = this.pace[i] * this.hurryOf(i); if (st === ST.WALK && this.gear[i] & GEAR.PHONE) v = Math.min(v, 1.4 * this.stride[i * CLIPS + CLIP.PHONE_WALK] / this.secs[i * CLIPS + CLIP.PHONE_WALK])
     if (st === ST.WALK) {
       const s = this.net.get(this.strip[i]); if (!s) { this.gone(i, 0.5); return }
@@ -690,7 +690,7 @@ export class Crowd {
       if (!N.has(e)) { if (!all) { this.toMake.push(e); continue } if (!N.build(e)) continue; made++; for (const id of E.cls === 'foot' ? [e * 2] : [e * 2, e * 2 + 1]) { const s = N.get(id); if (s) N.fit(s) } }
       for (const id of E.cls === 'foot' ? [e * 2] : [e * 2, e * 2 + 1]) {
         const s = N.get(id); if (!s) continue; const m = s.n >> 1; if (!s.inf) { s.inf = new Float32Array(PLACES); this.w.feel(s.x[m], s.z[m], E.cls, s.elevated, this.feel); s.inf.set(this.feel) }
-        let rho = 0; for (let k = 0; k < PLACES; k++) if (s.inf[k] > 0) rho += s.inf[k] * RATE[k] * busy(k, this.hour); rho *= this.rain > 0.2 ? 0.55 : 1
+        let rho = 0; for (let k = 0; k < PLACES; k++) if (s.inf[k] > 0) rho += s.inf[k] * RATE[k] * busy(k, this.hour); rho *= (this.rain > 0.2 ? 0.55 : 1) * (1 - 0.45 * this.heat) * (1 - 0.3 * this.fog) /* guess: heat and fog */
         // the part of the strip inside the window
         let len = 0, good = 0; for (let k = 0; k < s.n; k += 2) if (s.kind[k] && (s.x[k] - r.x) ** 2 + (s.z[k] - r.z) ** 2 < R * R) { len += s.ds * 2; good += s.ds * 2 * this.worth(s.x[k], s.z[k], r) } if (!len) continue
         this.expected += len * rho; acc += good * rho; if (n < 2048) { this.live.push(s); this.cum[n++] = acc }
