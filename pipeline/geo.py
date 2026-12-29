@@ -1,5 +1,5 @@
 """Shared constants, projection, caching and small geometry helpers for the ground pipeline. Same numbers as src/core/geo.ts."""
-import os, json, math, hashlib, pickle, time
+import gzip, os, json, math, hashlib, pickle, time
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -9,6 +9,10 @@ MX, MZ, Y0_ASL = 106212.0, 110668.0, 560.0
 with open(f'{ROOT}/src/core/areas.json') as f: AREAS = json.load(f)
 LAT0, LON0, AREA = AREAS['lat'], AREAS['lon'], os.environ.get('HYD_AREA', 'hitec')
 _area = next(a for a in AREAS['areas'] if a['id'] == AREA)
+def raw(f):
+    """A file of the game. Some areas keep theirs compressed."""
+    with open(f, 'rb') as h: b = h.read()
+    return gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b
 def area_raw(i): return f'{ROOT}/data/raw' if i == 'hitec' else f'{ROOT}/data/raw/{i}'
 def area_build(i): return f'{ROOT}/data/build' if i == 'hitec' else f'{ROOT}/data/build/{i}'
 RAW, BUILD = area_raw(AREA), os.path.join(ROOT, os.environ['HYD_BUILD']) if 'HYD_BUILD' in os.environ else area_build(AREA)

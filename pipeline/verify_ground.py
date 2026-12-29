@@ -26,7 +26,7 @@ def is_hole(x, z):
     x, z = np.ravel(x), np.ravel(z); i, j = np.floor(x / TILE).astype(int), np.floor(z / TILE).astype(int); out = np.zeros(len(x), bool)
     for t in {(int(a), int(b)) for a, b in zip(i, j)}:
         f = f'{TILES}/surf/t_{t[0]}_{t[1]}.bin'
-        if t not in _mm: _mm[t] = np.memmap(f, np.uint8, 'r', shape=(1024, 1024)) if os.path.exists(f) else None
+        if t not in _mm: _mm[t] = np.frombuffer(raw(f), np.uint8).reshape(1024, 1024) if os.path.exists(f) else None
         k = (i == t[0]) & (j == t[1])
         if _mm[t] is not None: out[k] = _mm[t][((z[k] - t[1] * TILE) * 4).astype(int).clip(0, 1023), ((x[k] - t[0] * TILE) * 4).astype(int).clip(0, 1023)] == HOLE
     return out
@@ -123,7 +123,7 @@ def ride(part=None):
         i, j = np.floor(x / TILE).astype(int), np.floor(z / TILE).astype(int); out = np.zeros(len(x), np.uint8)
         for t in {(int(a), int(b)) for a, b in zip(i, j)}:
             f = f'{TILES}/surf/t_{t[0]}_{t[1]}.bin'
-            if t not in mm: mm[t] = np.memmap(f, np.uint8, 'r', shape=(1024, 1024)) if os.path.exists(f) else None
+            if t not in mm: mm[t] = np.frombuffer(raw(f), np.uint8).reshape(1024, 1024) if os.path.exists(f) else None
             k = (i == t[0]) & (j == t[1])
             if mm[t] is not None: out[k] = mm[t][((z[k] - t[1] * TILE) * 4).astype(int).clip(0, 1023), ((x[k] - t[0] * TILE) * 4).astype(int).clip(0, 1023)]
         return out
@@ -158,8 +158,8 @@ def init():
     D = js('decks'); G['g'] = height()[0]; G['rib'] = [LineString(np.array(d['pts'])[:, [0, 2]]).buffer(d['w'] / 2 + .3, cap_style='square' if d['kind'] == 'underpass' else 'flat', join_style='mitre') for d in D if d['kind'] not in ('metro', 'foot')]; G['rt'] = STRtree(G['rib']); W = js('water'); G['wat'] = [(w['y'], shapely.union_all([Polygon(w['rings'][0], w['rings'][1:]).buffer(0)])) for w in W if len(w['rings'][0]) > 2]
 def tile(ij):
     i, j = ij; g = G['g']; x0, z0 = i * TILE, j * TILE; f = f'{TILES}/ground/t_{i}_{j}.bin'; v, t, y0, ys = read_mesh(f); rng = np.random.default_rng(abs(i * 97 + j)); x, z, y = v['x'] / 65535 * 256 + x0, v['z'] / 65535 * 256 + z0, v['y'] * ys + y0; s = v['s'][t[:, 0]]
-    o = dict(ij=ij, tris=len(t), gz=len(gzip.compress(open(f, 'rb').read(), 6)), sgz=0); A, B, C = (np.stack([x[t[:, k]], z[t[:, k]]], 1) for k in range(3)); cr = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1]); area = np.abs(cr) / 2; face = area < 1e-5; dy = np.ptp(y[t], axis=1); wall = face & (dy > .04); flat = ~face
-    o['up'] = int((cr[flat] > 1e-4).sum()); sr = np.fromfile(f'{TILES}/surf/t_{i}_{j}.bin', np.uint8).reshape(1024, 1024); o['sgz'] = len(gzip.compress(sr.tobytes(), 6)); o['none'] = int((sr == 0).sum()); hole = sr == HOLE; o['area'] = float(area[flat].sum() + hole.sum() / 16 - TILE * TILE); o['hole'] = float(hole.sum() / 16)
+    o = dict(ij=ij, tris=len(t), gz=len(gzip.compress(raw(f), 6)), sgz=0); A, B, C = (np.stack([x[t[:, k]], z[t[:, k]]], 1) for k in range(3)); cr = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1]); area = np.abs(cr) / 2; face = area < 1e-5; dy = np.ptp(y[t], axis=1); wall = face & (dy > .04); flat = ~face
+    o['up'] = int((cr[flat] > 1e-4).sum()); sr = np.frombuffer(raw(f'{TILES}/surf/t_{i}_{j}.bin'), np.uint8).reshape(1024, 1024); o['sgz'] = len(gzip.compress(sr.tobytes(), 6)); o['none'] = int((sr == 0).sum()); hole = sr == HOLE; o['area'] = float(area[flat].sum() + hole.sum() / 16 - TILE * TILE); o['hole'] = float(hole.sum() / 16)
     # mesh against bilinear(height) + raise, at three random points in every triangle over 0.02 m2
     k = np.flatnonzero(flat & (area > .02)); r = rng.random((3, len(k), 2)); m = r.sum(2) > 1; r[m] = 1 - r[m]; e = np.zeros(len(k))
     for q in r: u, w = q[:, :1], q[:, 1:]; p = A[k] * (1 - u - w) + B[k] * u + C[k] * w; yy = y[t[k, 0]] * (1 - u - w)[:, 0] + y[t[k, 1]] * u[:, 0] + y[t[k, 2]] * w[:, 0]; e = np.maximum(e, np.abs(yy - RAISE[s[k]] - g.at(p[:, 0], p[:, 1])))

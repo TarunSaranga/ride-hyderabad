@@ -4,7 +4,7 @@ The neighbours stay as they are. Inside their boxes everything is theirs: roads 
 All of it is read from the published files (public/world), so a section can be baked on any computer: the stages' own results (data/build) of the areas before it
 are not in the repository. Those files hold metres to 1 cm, the ground's corners on its grid of 1/256 m."""
 from geo import *
-import gzip, struct
+import struct
 import shapely
 from shapely import LineString, Point, STRtree
 
@@ -13,11 +13,6 @@ SHORT = 12.     # some of their roads were moved after they were cut at the bord
 NEAR = 60.      # metres beyond our tiles up to which a neighbour's roads still matter
 SURF = surfaces(); KEY = {v[0]: k for k, v in SURF.items()}
 _dt = np.dtype([('x', '<u2'), ('z', '<u2'), ('y', '<u2'), ('s', 'u1'), ('ao', 'u1'), ('nx', 'i1'), ('nz', 'i1'), ('u', 'u1'), ('w', 'u1')])
-
-def raw(f):
-    """Some areas keep their files compressed."""
-    with open(f, 'rb') as h: b = h.read()
-    return gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b
 
 class Side:
     """One neighbour, read from its published files."""

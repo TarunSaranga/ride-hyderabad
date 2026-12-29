@@ -1,9 +1,9 @@
 """Puts a section of pipeline/sections.json into the game, and settles what it shares with the areas that are there already.
 
-    python pipeline/section/join.py start <id>     first of all: its entry goes into src/core/areas.json, and flyovers that the neighbours carried on past their border end at it
+    python pipeline/section/join.py start <id>     first of all: its entry goes into src/core/areas.json, and what the neighbours drew inside it goes: ends of flyovers, and Miyapur's roads and houses (trim.py)
     python pipeline/section/join.py finish <id>    last of all: the lists of files of all areas are made again (their tiles changed at the border), and what the game loads piece by piece
 
-Both may be run again at any time, and have to be after `main` was merged: then take main's version of src/core/areas.json, public/world/decks.json, public/world/areas/<other>/ and every
+Both may be run again at any time, and have to be after `main` was merged: then take main's version of src/core/areas.json, public/world/*.json, public/world/areas/<other>/ and every
 manifest.json, and run both. Nothing of that is ever merged by hand."""
 import json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); F = f'{ROOT}/src/core/areas.json'
@@ -20,6 +20,7 @@ def start(i):
     os.environ['HYD_AREA'] = i; sys.path.insert(0, f'{ROOT}/pipeline')
     from geo import AREAS, borders
     from section.seam import PUB, stub
+    from section.trim import trim
     x0, z0, x1, z1 = borders(a); n = 0
     for b in AREAS['areas']:
         f = PUB + ('' if b['id'] == 'hitec' else f"/areas/{b['id']}") + '/decks.json'
@@ -28,6 +29,8 @@ def start(i):
         if len(keep) < len(D):
             with open(f, 'w') as h: json.dump(keep, h, separators=(',', ':'), ensure_ascii=False)
             n += len(D) - len(keep); print('  ', b['id'], 'gives up', [d['id'] for d in D if d not in keep])
+        said = trim(os.path.dirname(f), borders(b), (x0, z0, x1, z1), ROOT)
+        if said: print('  ', b['id'], 'gives up what it drew here:', ', '.join(f'{v} {k}' for k, v in said.items()))
     print(n, 'ends of flyovers taken out of the neighbours')
 
 def finish(i):
