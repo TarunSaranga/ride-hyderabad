@@ -1,5 +1,6 @@
 import type { Ahead, Early } from './ahead'
 import { dated } from './dated.ts'
+import { readIndex, type Town } from '../build/blocks.ts'
 import { crowds, heights, JOINED, joined, sounds } from './join.ts'
 import { open, openJson } from './pack.ts'
 const base = import.meta.env.BASE_URL
@@ -26,6 +27,8 @@ export class Assets {
   /** One file by its real path, for join.ts. */
   private piece = <T = any>(p: string, kind: 'json' | 'bin'): Promise<T> => this.get(p).then(r => r.arrayBuffer()).then((b): Promise<any> => { this.bytes += b.byteLength; return kind === 'json' ? openJson<T>(b) : open(b) })
   heights() { return heights(this.piece) }
+  /** Which blocks of buildings there are, and what must be known of all of them (build/blocks.ts). */
+  town(): Promise<Town> { return this.once('town', () => readIndex(this.piece)) }
   crowds() { return crowds(this.piece) }
   sounds() { return sounds(this.piece) }
   image(p: string, flipY = false): Promise<ImageBitmap> { return this.once('i' + p, async () => { const b = await (await this.get(p)).blob(); this.bytes += b.size; return createImageBitmap(b, { imageOrientation: flipY ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) }) }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// After `vite build`: every .bin in dist, and the four large JSON tables, are written in place (same name) the way they travel best: sorted by column where the format is known (tools/pack-codec.mjs), then gzipped.
+// After `vite build`: every .bin in dist, and the large JSON tables, are written in place (same name) the way they travel best: sorted by column where the format is known (tools/pack-codec.mjs), then gzipped.
 // Loaders recognise both by the first bytes (src/core/pack.ts), so any static host works. Every file written by column is unpacked again with the game's own reader and compared.  node tools/pack-dist.mjs [dir]
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -10,15 +10,15 @@ import { packBytes, packJson, parts } from './pack-codec.mjs'
 import { inArea } from '../src/core/join.ts'
 import { unpackBytes, unpackJson } from '../src/core/pack.ts'
 const dir = process.argv[2] ?? 'dist', gz = promisify(gzip), sum = {}, walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]), json = p => JSON.parse(readFileSync(join(dir, p), 'utf8'))
-const files = walk(dir), name = f => f.slice(dir.length + 1).split(sep).join('/'), TABLES = new Set(['world/roads.json', 'world/buildings/all.json', 'world/towers.json', 'world/decks.json']) // read through openJson everywhere
+const files = walk(dir), name = f => f.slice(dir.length + 1).split(sep).join('/'), TABLES = new Set(['world/roads.json', 'world/buildings/all.json', 'world/towers.json', 'world/decks.json']), table = n => TABLES.has(n) || /^world\/buildings\/(b_-?\d+_-?\d+|index)\.json$/.test(n) // read through openJson everywhere
 // The tables of an area have the form of the first one's: world/areas/miyapur/x like world/x, its map like assets/ui, its sounds like assets/audio (inArea in src/core/join.ts).
 const AREA = /^world\/areas\/([^/]+)\/(.*)$/, like = n => { const a = AREA.exec(n); return !a ? n : a[2].startsWith('audio/') ? 'assets/' + a[2] : /^(map\.json|footprints\.bin)$/.test(a[2]) ? 'assets/ui/' + a[2] : 'world/' + a[2] }, place = n => { const a = AREA.exec(n); return a ? p => json(inArea(p, a[1])) : json }
 const zipped = b => b[0] === 0x1f && b[1] === 0x8b, own = b => b.buffer.slice(b.byteOffset, b.byteOffset + b.length)
 // Files directly in assets/ are bundled from src/ by Vite and read as they are; everything from public/ goes through loaders that know a packed file.
-const todo = files.filter(f => TABLES.has(like(name(f))) || /\.bin(\.gz)?$/.test(f) && !/^assets\/[^/]+$/.test(name(f))); let at = 0, before = 0, after = 0, checked = 0, columns = 0
+const todo = files.filter(f => table(like(name(f))) || /\.bin(\.gz)?$/.test(f) && !/^assets\/[^/]+$/.test(name(f))); let at = 0, before = 0, after = 0, checked = 0, columns = 0
 await Promise.all(Array.from({ length: 4 }, async () => { while (at < todo.length) { const f = todo[at++], was = await readFile(f), n = name(f), b = zipped(was) ? gunzipSync(was) : was; before += b.length
   let best = zipped(was) ? was : null
-  if (TABLES.has(like(n))) { let v; try { v = JSON.parse(b) } catch { after += was.length; continue /* packed already */ } const p = packJson(v); if (!isDeepStrictEqual(unpackJson(own(p)), v)) throw new Error('does not come out the same: ' + n); best = await gz(p, { level: 9 }); columns++; checked++ }
+  if (table(like(n))) { let v; try { v = JSON.parse(b) } catch { after += was.length; continue /* packed already */ } const p = packJson(v); if (!isDeepStrictEqual(unpackJson(own(p)), v)) throw new Error('does not come out the same: ' + n); best = await gz(p, { level: 9 }); columns++; checked++ }
   else {
     const s = b.length > 24 && b.readUInt32LE(0) !== 0x314b5048 ? parts(like(n), b, place(n)) : null
     if (s) { const p = packBytes(b, s); if (!Buffer.from(unpackBytes(own(p))).equals(b)) throw new Error('does not come out the same: ' + n); const z = await gz(p, { level: 9 }), old = best ?? await gz(b, { level: 9 }); checked++; if (z.length < old.length) { best = z; columns++ } else best = old }

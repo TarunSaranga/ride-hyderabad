@@ -60,6 +60,7 @@ const OWN: Record<string, [string, string, string, number, number, number, numbe
     w852979201: ['curtain', '#4a6a94', N, 3.97, 1.2, 0.85], w852979202: ['curtain', '#4a6a94', N, 3.97, 1.03, 0.85], w793742588: ['curtain', '#7d88a0', N, 3.97, 1.3, 0.85], w1496345306: ['curtain', '#7d88a0', N, 3.97, 1.3, 0.85], w558351785: ['curtain', '#4a5160', N, 3.97, 1.4, 0.8], w558276571: ['ribbon', '#c9d3d6', '#2a588a', 3.97, 1.4, 0.8, [0, 2.8]], w122796947: ['sheet', '#6e7a9e', B, 6, 4, 0.3],
   }
 })()
+/** Buildings whose look does not follow from their style: the pack of the bake lists them (build/pack.mjs). */ export const OWN_LOOKS: ReadonlySet<string> = new Set(Object.keys(OWN))
 const UNLIT = new Set(['tin_shed', 'canopy', 'site_net', 'brick_bare'])
 export function lookOf(b: House, r?: any): Look {
   const S = STYLES[b.style] ?? STYLES.house, P = S.palettes[(b.col ?? 0) % S.palettes.length], lit = UNLIT.has(b.style) ? 0.12 : S.lit
@@ -117,24 +118,27 @@ const PYLONS: House[] = [[632.3, 724.1], [858.9, 666.4]].map(([x, z], i) => { co
 /** Texels round a piece that are looked at as well: the stack knows of houses up to 142 m away. */ const RIM = 144 / STEP
 const high = (v: number) => { const q = Math.round((v - HIGH.lo) * HIGH.per); return q < 0 ? 0 : q > 255 ? 255 : q }
 /** A list in 512 m squares, by the middle or the box of each thing. */
-class Squares { private m = new Map<number, number[]>(); put(n: number, x0: number, z0: number, x1: number, z1: number) { for (let j = Math.floor(z0 / BLOCK); j <= Math.floor(z1 / BLOCK); j++) for (let i = Math.floor(x0 / BLOCK); i <= Math.floor(x1 / BLOCK); i++) { const k = (j + 512) * 1024 + i + 512, l = this.m.get(k); if (l) l.push(n); else this.m.set(k, [n]) } }
+class Squares { private m = new Map<number, number[]>(); out(gone: ReadonlySet<number>) { for (const [k, l] of this.m) { const rest = l.filter(n => !gone.has(n)); if (rest.length) this.m.set(k, rest); else this.m.delete(k) } }
+  put(n: number, x0: number, z0: number, x1: number, z1: number) { for (let j = Math.floor(z0 / BLOCK); j <= Math.floor(z1 / BLOCK); j++) for (let i = Math.floor(x0 / BLOCK); i <= Math.floor(x1 / BLOCK); i++) { const k = (j + 512) * 1024 + i + 512, l = this.m.get(k); if (l) l.push(n); else this.m.set(k, [n]) } }
   /** Everything whose square touches the box, each once, in the order of the list. */
   in(x0: number, z0: number, x1: number, z1: number) { const s = new Set<number>(); for (let j = Math.floor(z0 / BLOCK); j <= Math.floor(z1 / BLOCK); j++) for (let i = Math.floor(x0 / BLOCK); i <= Math.floor(x1 / BLOCK); i++) for (const n of this.m.get((j + 512) * 1024 + i + 512) ?? []) s.add(n); return [...s].sort((a, b) => a - b) } }
 interface Home { E: Float64Array; x0: number; x1: number; z0: number; z1: number; top: number; look: number }
 /** A landmark as it is drawn, ready to be laid over the map: metres to its nearest wall, roof and look, in texels of the world. */
 interface Print { i: number; j: number; w: number; h: number; d: Float32Array; top: Uint8Array; look: Uint8Array }
 
-/** Everything the map is made of, gathered once; then `piece` bakes any part of it by itself. `at`: where the lattice of texels begins, for comparing with other maps. */
+/** Everything the map is made of; `piece` bakes any part of it by itself. `at`: where the lattice of texels begins, for comparing with other maps. With `looksOnly` the houses given at the start only
+ * fill the table of looks, one for each look is enough, and the houses that stand there come and go in lots: `add` and `drop`. */
 export class CityPlan {
   looks: Uint8Array; nLooks = 0; ms: Record<string, number> = {}
-  private g: Heights; private homes: Home[] = []; private by = new Squares(); private prints: Print[] = []; private byPrint = new Squares(); private trees: { x: Float64Array; y: Float64Array; z: Float64Array; h: Float64Array; r: Float64Array }; private byTree = new Squares(); private at: { x: number; z: number }
-  constructor(houses: House[], towers: { id: string; r: any }[], veg: ArrayBuffer | null, g: Heights, models: Model[] = [], natural: number[][] = [], now = () => performance.now(), at = { x: 0, z: 0 }) {
+  private g: Heights; private homes: Home[] = []; private lots = new Map<string, number[]>(); private number!: (b: House) => number; private put!: (b: House, look: (o: Home) => void) => number; private by = new Squares(); private prints: Print[] = []; private byPrint = new Squares(); private trees: { x: Float64Array; y: Float64Array; z: Float64Array; h: Float64Array; r: Float64Array }; private byTree = new Squares(); private at: { x: number; z: number }
+  constructor(houses: House[], towers: { id: string; r: any }[], veg: ArrayBuffer | null, g: Heights, models: Model[] = [], natural: number[][] = [], now = () => performance.now(), at = { x: 0, z: 0 }, looksOnly = false) {
     this.g = g; this.at = at; let t = now(); const lap = (k: string) => { const q = now(); this.ms[k] = Math.round(q - t); t = q }
     // Looks: the same few hundred again and again. When all 255 numbers are taken the nearest one has to do. Numbered here for the whole city, so every piece reads the same table,
     // and area by area, first what landmarks show and then the houses, so that an area that is added leaves the looks of those before it as they were.
     const recipe = new Map(towers.map(q => [q.id, q.r])), made: Look[] = [], byKey = new Map<string, number>(), key = (l: Look) => [...l.wall, ...l.glass].map(v => Math.round(Math.sqrt(v) * 24)).join() + `|${l.floor.toFixed(1)}|${l.bay.toFixed(1)}|${l.w.toFixed(1)}|${l.h.toFixed(1)}|${Math.round(l.mirror * 4)}`
     const gap = (a: Look, b: Look) => { let s = 0; for (let i = 0; i < 3; i++) s += (Math.sqrt(a.wall[i]) - Math.sqrt(b.wall[i])) ** 2 * 4 + (Math.sqrt(a.glass[i]) - Math.sqrt(b.glass[i])) ** 2 * 2; return s + (a.w - b.w) ** 2 + (a.h - b.h) ** 2 + ((a.bay - b.bay) * 0.1) ** 2 + ((a.floor - b.floor) * 0.2) ** 2 + (a.mirror - b.mirror) ** 2 }
-    const number = (l: Look) => { const k = key(l); let n = byKey.get(k); if (n === undefined) { if (made.length < LOOKS - 1) { made.push(l); n = made.length } else { let best = 1e9; made.forEach((m, i) => { const d = gap(l, m); if (d < best) { best = d; n = i + 1 } }) } byKey.set(k, n!) } return n! }
+    let full = false // the table has been handed over
+    const number = (l: Look) => { const k = key(l); let n = byKey.get(k); if (n === undefined) { if (!full && made.length < LOOKS - 1) { made.push(l); n = made.length } else { let best = 1e9; made.forEach((m, i) => { const d = gap(l, m); if (d < best) { best = d; n = i + 1 } }) } byKey.set(k, n!) } return n! }
     const turn: (() => void)[][] = AREAS.map(() => []), later = (x: number, z: number, f: () => void) => { const a = areaAt(x, z), k = a ? AREAS.indexOf(a) : 0; turn[k].push(f) }
     // Landmarks as they are drawn: the plan of their roofs says what is inside, their upright faces where the walls stand and what they look like.
     const street = (x: number, z: number) => this.street(x, z), lmOf = (b: House) => (b as { lm?: string }).lm, names = [...new Set(models.map(m => m.id))], ids = names.filter(id => houses.some(b => { const l = lmOf(b); return !!l && (l === id || id.startsWith(l + '-')) })), taken = new Set<string>()
@@ -157,18 +161,24 @@ export class CityPlan {
     }
     lap('models')
     const gone = [...taken], drawn = (b: House) => { const l = lmOf(b); return !!l && gone.some(t => t === l || t.startsWith(l + '-')) }
-    for (const b of [...houses, ...PYLONS]) {
-      if (drawn(b)) continue
-      const rings = [b.p, ...(b.holes ?? [])].filter(r => r.length > 2); if (!rings.length) continue; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of b.p) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z }
+    this.put = (b, look) => {
+      if (drawn(b)) return -1
+      const rings = [b.p, ...(b.holes ?? [])].filter(r => r.length > 2); if (!rings.length) return -1; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of b.p) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z }
       let n = 0; for (const r of rings) n += r.length; const E = new Float64Array(n * 5); n = 0; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++, n += 5) { const ax = r[j][0], az = r[j][1], ex = r[i][0] - ax, ez = r[i][1] - az; E[n] = ax; E[n + 1] = az; E[n + 2] = ex; E[n + 3] = ez; E[n + 4] = 1 / (ex * ex + ez * ez || 1) }
-      this.by.put(this.homes.length, x0 - FAR, z0 - FAR, x1 + FAR, z1 + FAR); const o: Home = { E, x0, x1, z0, z1, top: high(b.y + b.h), look: 0 }; this.homes.push(o); later((x0 + x1) / 2, (z0 + z1) / 2, () => { o.look = number(lookOf(b, recipe.get(b.id))) })
+      const o: Home = { E, x0, x1, z0, z1, top: high(b.y + b.h), look: 0 }, at = this.homes.length; this.by.put(at, x0 - FAR, z0 - FAR, x1 + FAR, z1 + FAR); this.homes.push(o); look(o); return at
     }
+    const lookNo = this.number = (b: House) => number(lookOf(b, recipe.get(b.id)))
+    if (looksOnly) for (const b of houses) { if (drawn(b)) continue; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of b.p) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z) } later((x0 + x1) / 2, (z0 + z1) / 2, () => { lookNo(b) }) }
+    for (const b of looksOnly ? PYLONS : [...houses, ...PYLONS]) this.put(b, o => later((o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2, () => { o.look = lookNo(b) }))
     for (const l of turn) for (const f of l) f()
     lap('houses')
     const T: number[][] = [[], [], [], [], []]; if (veg) plants(veg, (x, y, z, h, r) => { r = Math.max(r, 1.5); this.byTree.put(T[0].length, x - r, z - r, x + r, z + r); T[0].push(x); T[1].push(y); T[2].push(z); T[3].push(h); T[4].push(r) }); const [x, y, z, h, r] = T.map(l => Float64Array.from(l)); this.trees = { x, y, z, h, r }
     lap('trees')
-    const looks = new Uint8Array(LOOKS * 4 * 3), c8 = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 255); made.forEach((l, k) => { const o = (k + 1) * 4; for (let i = 0; i < 3; i++) { looks[o + i] = c8(Math.sqrt(l.wall[i])); looks[LOOKS * 4 + o + i] = c8(Math.sqrt(l.glass[i])) } looks[o + 3] = c8(l.floor / 8); looks[LOOKS * 4 + o + 3] = c8(l.bay / 8); looks.set([l.w, l.h, l.mirror, l.lit].map(c8), LOOKS * 8 + o) }); this.looks = looks; this.nLooks = made.length
+    const looks = new Uint8Array(LOOKS * 4 * 3), c8 = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 255); made.forEach((l, k) => { const o = (k + 1) * 4; for (let i = 0; i < 3; i++) { looks[o + i] = c8(Math.sqrt(l.wall[i])); looks[LOOKS * 4 + o + i] = c8(Math.sqrt(l.glass[i])) } looks[o + 3] = c8(l.floor / 8); looks[LOOKS * 4 + o + 3] = c8(l.bay / 8); looks.set([l.w, l.h, l.mirror, l.lit].map(c8), LOOKS * 8 + o) }); this.looks = looks; this.nLooks = made.length; full = true
   }
+  /** Houses that stand together, under a name by which they go again. */
+  add(lot: string, houses: readonly House[]) { this.drop(lot); this.lots.set(lot, houses.map(b => this.put(b, o => { o.look = this.number(b) })).filter(n => n >= 0)) }
+  drop(lot: string) { const l = this.lots.get(lot); if (!l) return; this.lots.delete(lot); this.by.out(new Set(l)); for (const n of l) delete this.homes[n] }
   private street(x: number, z: number) { const g = this.g; if (!g.h.length) return 0; const gx = (x - g.x0) / g.step, gz = (z - g.z0) / g.step, a = Math.min(g.nx - 2, Math.max(0, Math.floor(gx))), b = Math.min(g.nz - 2, Math.max(0, Math.floor(gz))), u = gx - a, v = gz - b, s = b * g.nx + a; return ((g.h[s] * (1 - u) + g.h[s + 1] * u) * (1 - v) + (g.h[s + g.nx] * (1 - u) + g.h[s + g.nx + 1] * u) * v) / 100 }
 
   /** w x h texels from texel (i0, j0) on, all even numbers. Baked with a rim, so that pieces fit together as if the whole city had been baked at once. */
