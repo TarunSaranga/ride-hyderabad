@@ -418,3 +418,37 @@ They still travel as WebP, 4.3 MB (3.0 on phones). The same pictures as finished
 - **WebGPU:** the four sheets drawn by three.js from the packed and from the plain pile and read back, both kinds, four sizes: the same small differences, no error from the device. The whole game could not be pictured: on this machine it stays black on WebGPU, with the plain pictures as well.
 - **Not measured: frame time and the start on a real chip.** Blocks are kinder to a chip's texture cache, and 153 MB less has to be sent up, but nobody has timed either. `npm run perf` with and without `?vegoff=squeeze` would tell.
 - `?vegoff=squeeze` leaves the pictures plain; `?vegoff=bc7` takes ASTC where the chip has both. A chip that knows neither, or a browser that cannot run the packer, gets plain pictures as before.
+
+## 29 December 2026: a first visit, shaders while the files still come
+
+**Everything here is modelled, nothing was timed on a graphics chip.** Cloud machine, 4 cores, no graphics chip, Chromium at 640x360, finished builds of main (b46c4bb) and of this change. WebGPU runs in software there: calls that draw were left out, and each shader took a set
+time (five at once, 10 ms per KB; close to what the M4 needed on 24 December). The cores are slower than an M4's, so the second row slows the line and the shaders three times as well: divided by three, main comes to 14.8 s, inside the 13 to 17 s seen on the M4.
+
+| ready, s | main | now |
+|---|---|---|
+| 50 Mbit/s, shaders 10 ms per KB (two visits of main, two of now) | 24.9, 25.1 | 16.3, 16.9 |
+| all three times slower: 17 Mbit/s, 30 ms per KB (two pairs) | 44.4, 44.5 | 29.0, 29.4 |
+| phone size, 12 Mbit/s, three at once, 20 ms per KB (one pair) | 47.6 | 35.0 |
+| fast line, shaders as fast as the software makes them, near to a second visit (two pairs) | 21.0, 20.9 | 16.0, 16.2 |
+
+**Where the time went.** All 80 shaders were asked for after the last system had started and the tiles were in, at second 15 of 25. Now each system's materials are begun as soon as it has started, against the real scene, the real target and the
+real shadow maps (`Engine.begin`, `CityShadow.trial`); when the first picture is asked for, all but a few are there.
+
+**What had them made twice.** An early shader is only worth something if nothing changes its key afterwards. Three things did:
+- The lamp of the bike joined the scene in the middle of the start. Each light is part of every shader. So there is `System.lights`, called before any system starts.
+- The node for the light of the sky (`around.ts`) got another cache key at every forced recomputation: all 174 things made early were thrown away and made again. It keeps its first key now.
+- The ground had no tile yet to make its shaders with. Two hidden triangles laid out like a tile stand in.
+
+**The street furniture held up everybody.** Vehicles, people and plants wait for it, and it handed over its shapes only when the picture atlas was painted as well (7.4 of 8.5 s here). Shapes come first now, the pictures follow; the loading screen waits for them (`Engine.need`).
+
+**Files ahead of need** (`ahead.ts`) on computers too, not only on phones: the people's 3.7 MB came at second 11, on an idle line.
+
+**Is anything missing at the start?** The things in the scene at "ready" and 6 s later, by name, number and triangles: the same on main and now, and nothing came afterwards, with traffic and people. The baked light had fully come in (1.0; main 0.78). The far shadow map is drawn anew right before the ride,
+because the first one was drawn before every landmark stood.
+Pictures: WebGPU in software, read back from the scene's target (184x103, the start, same number of blocks and shadow maps): largest difference 2 of 255. WebGL 2, 512x300, start by day and hitec at 20:30, before main was merged in: largest difference 11 and 15 of 255, 0.08 and 0.01 on the mean.
+WebGL 2 at q=1: ready after 41.7 s instead of 45.3 (one pair, software, the unit tests ran beside the first).
+
+**Traps when measuring without a chip.** Software takes a second for a picture, so the 8 s limit of "first pictures" ends the loading screen after a dozen of them: landmarks, one a frame, are then missing on any version. And the canvas reads black, so the game thinks nothing was drawn and starts again.
+
+**Not done, by size:** the files. 40 MB before the ride against a goal of 22: textures of the ground and walls 9.2, plants 5.2, people 5.0, vehicles 3.4. Nearly three quarters of a .ktx2 are its largest picture; fetched after "ready", the road would be soft for a moment. `roads.json` and
+its two sisters are asked for three times, twice at the same moment, and travel each time (1.0 MB for nothing).

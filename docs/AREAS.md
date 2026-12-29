@@ -15,3 +15,6 @@ Ride Hyderabad has one map. It is made of areas that touch each other, and one r
 - The game joins two road ends of different areas when they lie within 0.3 m of each other.
 - A tile that both areas touch belongs to the later one, which draws the neighbour's part of it from the neighbour's own results.
 - Buildings belong to the area that holds their centre.
+- What an area set down past its border (trees, lamps, a last row of houses) stays as long as nothing is built there. Then trees and street furniture inside the neighbour's box are left out when the game joins the areas (`givesWay` in `src/core/geo.ts`), and of the houses only those within 40 m of the border stay.
+
+**Adding one.** [The sections](SECTIONS.md) lists the parts that are not built yet, with their boxes and the order in which they can be built at the same time. [Adding a section](NEW-AREA.md) has the steps.

@@ -11,6 +11,11 @@ class Around extends (Node as any) {
   static get type() { return 'LightAround' }
   sky: N; night: N; up = U(1.15, 1.19, 1.26); side = U(0.96, 0.95, 0.94); down = U(0.58, 0.52, 0.43)
   constructor(sky: N, env: Env) { super('vec3'); this.sky = sky; this.night = env.u.night }
+  /**
+   * This light is in the key of every shader. three.js works the key out anew whenever somebody asks for one by force, and gets another number then, because parts that were met before on that way are left out: all
+   * materials made before the first picture were thrown away and made again. Nothing in here changes its form, so the first number stays; a new sky brings a new node.
+   */
+  getCacheKey(force?: boolean, ignores?: N) { return this.key ??= super.getCacheKey(force, ignores) } private key: number | null = null
   setup(b: N) {
     const c = b.context, y = (c.getUV ? c.getUV(this, b) : normalWorld).y.toVar(), rough = c.getTextureLevel ? c.getTextureLevel(this) : float(1)
     const f = this.side.add(this.up.sub(this.side).mul(max(y, 0))).add(this.down.sub(this.side).mul(max(y.negate(), 0)))

@@ -362,7 +362,7 @@ def beside_ramps(E, pos, c):
             L = cum(e['p'])[-1]
             for u, v in ((e['a'], e['b']), (e['b'], e['a'])):
                 if u in dist and dist[u] + L < dist.get(v, 1e9): dist[v] = dist[u] + L
-    ls = [LineString(e['p']) for e in S]; tr = STRtree(ls); onS = {n for e in S for n in (e['a'], e['b'])}; node = {}; job = []; n = 0
+    ls = [LineString(e['p']) for e in S]; tr = STRtree(ls); onS = {n for e in S for n in (e['a'], e['b'])}; held = {n for e in E if e.get('given') for n in (e['a'], e['b'])}; node = {}; job = []; n = 0
     for i, e in enumerate(E):
         if not low(e) or e['fix']: continue
         q = shapely.get_coordinates(LineString(e['p']).segmentize(4.0)); sc = cum(q); le = LineString(q); d = np.gradient(q, axis=0); d /= np.maximum(np.hypot(*d.T), 1e-6)[:, None]; P = shapely.points(q); push = np.zeros((len(q), 2)); we = min(e['w'], max(e['lanes'], 1) * 3.0 + .4)
@@ -383,6 +383,7 @@ def beside_ramps(E, pos, c):
         ds = np.abs(sc[:, None] - sc[I][None]); k = ds.argmin(1); push = push[I[k]] * np.clip(1 - ds[np.arange(len(q)), k] / 18, 0, 1)[:, None]
         for z, key in ((0, 'a'), (-1, 'b')):
             if e[key] in onS: push = push * np.clip((sc if z == 0 else sc[-1] - sc) / 3, 0, 1)[:, None]
+            elif e[key] in held: push = push * np.clip((sc if z == 0 else sc[-1] - sc) / 20, 0, 1)[:, None]      # it goes on as a neighbouring area's road
             elif np.hypot(*push[z]) > np.hypot(*node.get(e[key], (0, 0))): node[e[key]] = push[z].copy()
         job.append((i, q, push, sc)); n += 1
     bad = settle(E, pos, job, node)

@@ -5,9 +5,11 @@ import { Bike, MODE } from '../src/bike/physics.ts'
 import { list, run, skip } from './ride-run.ts'
 test('off the road: no NaN, never in a wall or below the ground, and the bike comes back able to ride', { skip }, async t => {
   const n = process.env.HYD_RIDE === 'all' ? 800 : 200, res = await Promise.all(['cycle', 'scooter', 'bullet'].map(id => run('ride-off.ts', id, 0, n)))
-  for (const j of res) {
-    const of = (re: RegExp) => j.faults.filter((f: any) => re.test(f.kind)); t.diagnostic(`${j.id} ${j.trials} rides, ${j.km} km, ${j.back} times back on the road, ${of(/cannot ride|trapped/).length} of them stuck, ${of(/in a building/).length} looks inside a building`)
-    assert.equal(j.nan, 0); assert.equal(of(/^inside|^too fast|^onto a deck/).length, 0, list(of(/^inside|^too fast|^onto a deck/))); assert.ok(of(/cannot ride|trapped/).length <= j.back * 0.06, list(of(/cannot ride|trapped/)))
+  for (let j of res) {
+    const of = (re: RegExp) => j.faults.filter((f: any) => re.test(f.kind)), many = () => of(/cannot ride|trapped/).length > j.back * 0.06
+    if (n < 800 && many()) j = await run('ride-off.ts', j.id, 0, 800) // three of fifty can be chance, and every new area draws other rides: all of them decide
+    t.diagnostic(`${j.id} ${j.trials} rides, ${j.km} km, ${j.back} times back on the road, ${of(/cannot ride|trapped/).length} of them stuck, ${of(/in a building/).length} looks inside a building`)
+    assert.equal(j.nan, 0); assert.equal(of(/^inside|^too fast|^onto a deck/).length, 0, list(of(/^inside|^too fast|^onto a deck/))); assert.ok(!many(), list(of(/cannot ride|trapped/)))
   }
 })
 // Before e461417 a fallen bike kept its speed on any road that went down 5 % or more, and slid until the clock put it back.

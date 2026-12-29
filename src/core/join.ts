@@ -1,6 +1,6 @@
 // Puts the tables of the areas together into those of the one map (docs/AREAS.md). HITEC City's lie in public/world, those of the others in public/world/areas/<id>; the game asks for `world/roads.json` as if there were one.
 // Pure code without three.js or DOM: the page, the workers and the tests use the same.
-import { AREAS } from './geo.ts'
+import { AREAS, givesWay, TILE } from './geo.ts'
 import { PROP, PROPS, PROP0 } from './kinds.ts'
 import { NODE } from './roads.ts'
 export type Get = <T = any>(path: string, kind: 'json' | 'bin') => Promise<T>
@@ -52,8 +52,14 @@ export function joinNames(list: ({ names: [string, string, string?][] } | null)[
 export function joinProps(list: (ArrayBuffer | null)[], shifts: Shift[], names: number[][] = []): ArrayBuffer {
   const own = list.map((b, k) => ({ b: b!, k })).filter(q => q.b); if (own.length === 1 && !own[0].k) return own[0].b
   const P = own.map(({ b, k: area }) => { const d = new DataView(b); if (d.getUint32(0, true) !== 0x31505250) throw new Error('props.bin: not a PRP1 file'); const n = d.getUint32(4, true), nt = d.getUint32(8, true), t: [string, number, number][] = []; let at = 0; for (let k = 0, o = 12; k < nt; k++, o += 8) { const c = d.getUint32(o + 4, true); t.push([d.getInt16(o, true) + '_' + d.getInt16(o + 2, true), at, c]); at += c } return { n, t, cols: 12 + nt * 8, b, area } })
-  const parts = new Map<string, [number, number, number][]>(); P.forEach((p, k) => { for (const [key, at, c] of p.t) { const l = parts.get(key); if (l) l.push([k, at, c]); else parts.set(key, [[k, at, c]]) } })
-  const n = P.reduce((s, p) => s + p.n, 0), out = new ArrayBuffer(12 + parts.size * 8 + n * 20), D = new DataView(out); D.setUint32(0, 0x31505250, true); D.setUint32(4, n, true); D.setUint32(8, parts.size, true)
+  const parts = new Map<string, [number, number, number][]>(); let n = 0
+  P.forEach((p, k) => { const X = new Uint16Array(p.b, p.cols + p.n * 6, p.n), Z = new Uint16Array(p.b, p.cols + p.n * 8, p.n)
+    for (const [key, at, c] of p.t) { // runs of things that stay: what stands in a neighbour's area gives way
+      const [i, j] = key.split('_').map(Number), l = parts.get(key) ?? []; let from = at
+      for (let q = at; q <= at + c; q++) if (q === at + c || givesWay(p.area, (i + X[q] / 65535) * TILE, (j + Z[q] / 65535) * TILE)) { if (q > from) { l.push([k, from, q - from]); n += q - from } from = q + 1 }
+      if (l.length) parts.set(key, l)
+    } })
+  const out = new ArrayBuffer(12 + parts.size * 8 + n * 20), D = new DataView(out); D.setUint32(0, 0x31505250, true); D.setUint32(4, n, true); D.setUint32(8, parts.size, true)
   let o = 12; for (const [key, l] of parts) { const [i, j] = key.split('_').map(Number); D.setInt16(o, i, true); D.setInt16(o + 2, j, true); D.setUint32(o + 4, l.reduce((s, q) => s + q[2], 0), true); o += 8 }
   const F = new Float32Array(out, o, n), U = Array.from({ length: 8 }, (_, c) => new Uint16Array(out, o + n * 4 + c * n * 2, n)); let w = 0
   for (const l of parts.values()) for (const [k, at, c] of l) {
@@ -80,18 +86,19 @@ function readPlants(raw: ArrayBuffer): Plants {
   return out
 }
 export function joinPlants(all: (ArrayBuffer | null)[]): ArrayBuffer {
-  const list = all.filter(b => b) as ArrayBuffer[]
-  if (list.length === 1) return list[0]
-  const P = list.map(readPlants), x0 = Math.min(...P.map(p => p.x0)), z0 = Math.min(...P.map(p => p.z0)), nx = Math.round((Math.max(...P.map(p => p.x0 + p.nx * CELL)) - x0) / CELL), nz = Math.round((Math.max(...P.map(p => p.z0 + p.nz * CELL)) - z0) / CELL), cells = nx * nz, n = P.reduce((s, p) => s + p.n, 0)
+  const own = all.map((b, k) => ({ b: b!, k })).filter(q => q.b); if (own.length === 1) return own[0].b
+  const P = own.map(q => readPlants(q.b)), x0 = Math.min(...P.map(p => p.x0)), z0 = Math.min(...P.map(p => p.z0)), nx = Math.round((Math.max(...P.map(p => p.x0 + p.nx * CELL)) - x0) / CELL), nz = Math.round((Math.max(...P.map(p => p.z0 + p.nz * CELL)) - z0) / CELL), cells = nx * nz
   for (const p of P) if ((p.x0 - x0) % CELL || (p.z0 - z0) % CELL) throw new Error('the plant lattices of the areas do not fall together')
-  const ring = P.reduce((s, p) => s + p.rings.length, 0), pav = P.reduce((s, p) => s + p.pavedN, 0), green = nx * 2 * nz * 2, bare = 24 + 2 * cells + 7 * n + green + 2 + ring, first = P.map(p => { const f = new Uint32Array(p.nx * p.nz + 1); for (let c = 0; c < p.many.length; c++) f[c + 1] = f[c] + p.many[c]; return f })
+  const ring = P.reduce((s, p) => s + p.rings.length, 0), pav = P.reduce((s, p) => s + p.pavedN, 0), green = nx * 2 * nz * 2, first = P.map(p => { const f = new Uint32Array(p.nx * p.nz + 1); for (let c = 0; c < p.many.length; c++) f[c + 1] = f[c] + p.many[c]; return f })
+  // what stands in a neighbour's area gives way
+  const gone = P.map((p, k) => { const g = new Uint8Array(p.n); for (let c = 0, q = 0; c < p.many.length; c++) for (const X = p.x0 + (c % p.nx) * CELL, Z = p.z0 + Math.floor(c / p.nx) * CELL; q < first[k][c + 1]; q++) if (givesWay(own[k].k, X + (p.planes[0][q] + 0.5) / 256 * CELL, Z + (p.planes[1][q] + 0.5) / 256 * CELL)) g[q] = 1; return g })
+  const n = P.reduce((s, p) => s + p.n, 0) - gone.reduce((s, g) => { for (const v of g) s += v; return s }, 0), bare = 24 + 2 * cells + 7 * n + green + 2 + ring
   const many = new Uint16Array(cells), body = new Uint8Array(7 * n), to = P.map(p => new Uint32Array(p.n)); let i = 0, was = 0
   for (let r = 0; r < nz; r++) for (let c = 0; c < nx; c++) for (let k = 0; k < P.length; k++) {
     const p = P[k], a = c - (p.x0 - x0) / CELL, b = r - (p.z0 - z0) / CELL; if (a < 0 || b < 0 || a >= p.nx || b >= p.nz) continue; const cell = b * p.nx + a
-    for (let q = first[k][cell]; q < first[k][cell + 1]; q++, i++) { const d = p.y[q] - was, z = (d < 0 ? -2 * d - 1 : 2 * d) & 0xffff; was = p.y[q]; for (const w of [0, 1, 4, 5, 6]) body[w * n + i] = p.planes[w][q]; body[2 * n + i] = z & 255; body[3 * n + i] = z >> 8; to[k][q] = i }
-    many[r * nx + c] += p.many[cell]
+    for (let q = first[k][cell]; q < first[k][cell + 1]; q++) { if (gone[k][q]) continue; const d = p.y[q] - was, z = (d < 0 ? -2 * d - 1 : 2 * d) & 0xffff; was = p.y[q]; for (const w of [0, 1, 4, 5, 6]) body[w * n + i] = p.planes[w][q]; body[2 * n + i] = z & 255; body[3 * n + i] = z >> 8; to[k][q] = i++; many[r * nx + c]++ }
   }
-  const lop = P.flatMap((p, k) => p.lop.map(([q, a, b]) => [to[k][q], a, b])).sort((a, b) => a[0] - b[0]), wide: number[][] = []; let last = 0
+  const lop = P.flatMap((p, k) => p.lop.filter(([q]) => !gone[k][q]).map(([q, a, b]) => [to[k][q], a, b])).sort((a, b) => a[0] - b[0]), wide: number[][] = []; let last = 0
   for (const [q, a, b] of lop) { wide.push([q - last, a, b]); last = q }
   const out = new Uint8Array(bare + 8 + 5 * wide.length + (pav ? 8 + 36 * pav : 0)), v = new DataView(out.buffer); v.setUint32(0, PLT3, true); v.setUint32(4, n, true); v.setFloat32(8, x0, true); v.setFloat32(12, z0, true); v.setFloat32(16, nx * CELL, true); v.setFloat32(20, nz * CELL, true)
   out.set(new Uint8Array(many.buffer), 24); let o = 24 + 2 * cells; out.set(body, o); o += 7 * n; out.fill(110, o, o + green)

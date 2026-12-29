@@ -555,6 +555,7 @@ def main():
     if HITEC:
         import ground_sattva; T['bare'], FRONT = ground_sattva.level(T['bare']); import ground_mindspace; T['bare'] = ground_mindspace.circle(T['bare']); import ground_podium; T['bare'], pod = ground_podium.lower(T['bare'], E); T['bare'] = ground_mindspace.dig(T['bare']); import ground_kcroad; T['bare'] = ground_kcroad.level(T['bare']); water = T['water'] + [ground_mindspace.pond()]
         c(f'Cyber Towers podium site at {pod:.2f} m')
+    if hasattr(OWN, 'water'): water = OWN.water(water)
     bare = Grid(T['bare']); GIVEN = OWN.decks(E) if OWN else []      # decks of the neighbouring areas: solved already
     c('tiny bridges turned into road:', demote(E))
     c('embankments that are plain road:', plain_banks(E)); E = name_lake_crossing(E, nodes) if HITEC else E
@@ -605,7 +606,7 @@ def main():
                 if kind == 'cable':                                     # measured
                     if e.get('stay'): tgt, tw = np.interp(p[:, 0], BRIDGE_X, BRIDGE_Y), np.full(len(p), 6.0)
                     elif 'Approach' in e['name']: tgt, tw = (np.interp(p[:, 0], (950, 1054, 1144), (22.3, 18.07, 14.88)) if p[:, 0].max() > 900 else np.interp(p[:, 0], (p[:, 0].min(), 538), (float(g.at(*p[p[:, 0].argmin()])), 21.32))), np.full(len(p), .5)
-                X = under.crossing(p, deck_width(e, kind), skip, tuple(n in ny and n in grade_nodes for n in (e['a'], e['b'])))
+                X = under.crossing(p, deck_width(e, kind), skip | {id(d['e']) for d in GIVEN if d['e'] and d['level'] > lv}, tuple(n in ny and n in grade_nodes for n in (e['a'], e['b'])))
                 lo, hi_ = [], []
                 if tun: hi_ = [(k, y - CLEAR - th) for k, y, f in X if f['cls'] != 'foot']
                 else: lo = [(k, y + (3.0 if f['cls'] == 'foot' else 2.9 if small else 3.6 if minor and f['cls'] in ('residential', 'service') else CLEAR) + (.5 if small else 1.1 if minor else th)) for k, y, f in X if f['cls'] != 'foot' or not (foot or small)]   # guess: low headroom under car ramps (2.9 m) and over colony lanes (3.6 m) + [(k, gy[k]) for k in range(len(p))]

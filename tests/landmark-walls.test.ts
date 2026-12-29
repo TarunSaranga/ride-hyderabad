@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 import { Solids } from '../src/core/solids.ts'
-import { within } from '../src/core/geo.ts'
+import { reach, within } from '../src/core/geo.ts'
 import { hasWorld, loadWorld, where } from './ride-world.ts'
 
 const LONGEST = 300
@@ -30,7 +30,8 @@ class Calls extends Solids {
 test('the check itself sees a runaway wall, a NaN and a wall outside the map', () => {
   const bad = (f: (s: Calls) => void) => { const s = new Calls('trial'); f(s); return s.faults.length }
   assert.equal(bad(s => s.addWall(0, 0, 20, 0, 0, 3)), 0); assert.equal(bad(s => s.addWall(0, 0, 301, 0, 0, 3)), 1); assert.equal(bad(s => s.addWall(0, NaN, 20, 0, 0, 3)), 1)
-  assert.equal(bad(s => s.addWall(0, 0, 20, 0, 0, Infinity)), 1); assert.equal(bad(s => s.addWall(2220, 0, 2240, 0, 0, 3)), 1); assert.equal(bad(s => s.addCircle(0, -2436, 0.3, 0, 3)), 1); assert.equal(bad(s => s.addCircle(-1776, -2436, 0.3, 0, 3)), 0, 'the road to Miyapur begins there')
+  assert.equal(bad(s => s.addWall(0, 0, 20, 0, 0, Infinity)), 1); const east = reach(0, 0, false, true), north = reach(0, 0, true, false) // the end of the map moves with every new area
+  assert.equal(bad(s => s.addWall(east - 10, 0, east + 10, 0, 0, 3)), 1); assert.equal(bad(s => s.addCircle(0, -north - 1, 0.3, 0, 3)), 1); assert.equal(bad(s => s.addCircle(-1776, -2436, 0.3, 0, 3)), 0, 'the road to Miyapur begins there')
 })
 
 test('no landmark has a runaway wall', { skip: !hasWorld && 'public/world is not baked' }, async t => {
