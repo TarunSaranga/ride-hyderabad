@@ -51,7 +51,7 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 
 | File | For | Bake from |
 |---|---|---|
-| `facts.py` | Lanes, widths, names, layers and bridges of roads; signals; levels that were measured (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
+| `facts.py` | Lanes, widths, names, layers and bridges of roads; signals; levels that were measured; stations of the metro (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
 | `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places | `polys` |
 | `readings.json`, `boards.json`, `laser.json`, `towers.json` | Floors, colours and shops of single buildings; shop boards; measured roofs; the shape of towers (`pipeline/section/buildings.py`) | `buildings` |
 | `streets.json` | Street signs in Telugu, trees and things seen on the spot (`pipeline/section/streets.py`) | `streets` |
@@ -60,7 +60,25 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 
 Landmarks are models in `src/landmarks/<id>/` with a file of facts in `docs/research/landmarks/<id>.json`, as everywhere ([how](../src/landmarks/README.md)). Places to visit, awards and jobs stand in `src/game/`.
 
-**Not made by the common steps:** the viaducts and stations of the metro (`src/landmarks/metro-line` and `metro-stations` cover HITEC City, `miyapur-metro` the end of the Red Line), and all landmarks.
+**Landmarks are not made by the common steps.** Give a model the OpenStreetMap ids it draws in its file of facts (`"osm": ["way/…"]`); the common building step then leaves these houses to it. Outlines that OpenStreetMap does not know go into `gone` in `readings.json`.
+
+### Laser heights
+
+```sh
+HYD_AREA=<id> data/.venv/bin/python pipeline/section/laser.py fetch    # every pass of NASA's ICESat-2 over the section; the server is slow, a quarter of an hour or more, goes on where it stopped
+HYD_AREA=<id> data/.venv/bin/python pipeline/section/laser.py make     # roofs under a track into pipeline/<id>/laser.json, a second
+```
+
+A track is a single line, so a section gets a handful of roofs. They also show how good the open height map is there. A height in OpenStreetMap that cannot belong to its own number of storeys is left out when the height map knows the house: one mapper in Yousufguda had written 90 m at houses of five floors.
+
+### Metro lines
+
+`pipeline/section/metro.py` lays a viaduct along every line that OpenStreetMap has in the section, from the end of the neighbour's viaduct to 100 m past the border. What it needs from you, in `facts.py`: `METRO` (the ends of the stations, where the line runs straight and level), `OVERHEAD` (outlines of stations, which stand over the road and not in it) and, if the carriageways are mapped beside the viaduct instead of on both sides of it, `shape()`. `pipeline/yousufguda/facts.py` shows all three.
+
+- **Every piece of a line has the same `name`.** Where the ends of two pieces meet, the game makes one line of them (`joinMetro` in `src/core/join.ts`).
+- **A line with a gap in it** has its trains per piece: `LINES` in `src/traffic/places.ts`. A piece without a terminus says `through`. When a section closes the gap, take its piece out and add its stations to the line it now belongs to.
+- **Wires and masts** are cut into blocks along the line by hand: `CUTS` in `src/landmarks/metro-line/index.ts`. When a line grows, look at its blocks again.
+- **Stations** are models: `src/landmarks/metro-stations/<name>.ts` on a site in `line.ts`; names in four scripts come from `tools/metro-names.py`. Keep the facts in a file of their own, `docs/research/landmarks/metro-<name>.json`: `metro-stations.json` sets the levels of HITEC City's part of the line.
 
 ## 4. Files that everybody changes
 
@@ -82,7 +100,7 @@ data/.venv/bin/python pipeline/section/make.py <id> publish
 
 `publish` takes the bake that is still in `data/build/world`. It has to be baked again only if a neighbour of yours changed. If the map has not grown since, it does not download anything.
 
-Lists in `src/game/places.ts`, `src/game/awards.ts` and `credits/` are ordinary text: put your entries in a block of their own at the end, and keep both sides when they clash.
+Places to visit go into `src/areas/<id>/places.json`, with one line for the file in `src/game/places.ts`, their names in `live/look.js` and their sources in `docs/research/places.md`. These lists, `src/game/awards.ts` and `credits/` are ordinary text: put your entries at the end, and keep both sides when they clash.
 
 One pull request at a time can be merged this way; the next one runs the three commands again. That is about five minutes of computer time and no thinking.
 

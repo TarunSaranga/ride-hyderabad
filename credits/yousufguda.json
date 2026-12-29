@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Yousufguda and Krishna Nagar: streets, buildings, parks, metro tracks and names",
+  "author": "OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/yousufguda and the area's tiles in public/world under ODbL 1.0."
+ },
+ {
+  "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+  "author": "Google Research",
+  "source": "https://sites.research.google/gr/open-buildings/temporal/",
+  "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Percentiles inside each outline; the shape of the stadium's roof"
+ },
+ {
+  "title": "ICESat-2 ATL03 v7 Global Geolocated Photon Data over Yousufguda",
+  "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+  "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+  "licence": "Public domain (NASA open data)",
+  "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+  "changes": "Roof heights of five buildings derived; photons themselves are not shipped"
+ },
+ {
+  "title": "Street photos of Yousufguda, February 2020 and August 2022 (drives 2080250, 2080478, 2078402, 2078398, 5988313)",
+  "author": "KartaView contributors",
+  "source": "https://kartaview.org/details/2080250",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: floors, colours, words on boards, places and sizes of the station, the stadium and the temple. No picture is shipped"
+ },
+ {
+  "title": "Noto Sans Telugu, Noto Sans Devanagari, Noto Nastaliq Urdu, Overpass",
+  "author": "The Noto Project Authors; Red Hat, Inc.",
+  "source": "https://github.com/google/fonts",
+  "licence": "SIL Open Font License 1.1",
+  "licenceUrl": "https://openfontlicense.org/open-font-license-official-text/",
+  "changes": "The name of Yusufguda station as outlines (tools/metro-names.py); the font files themselves are not shipped"
+ }
+]

@@ -1,0 +1,145 @@
+{
+ "_": "Telugu of the street signs: numbers and words of the roads as OpenStreetMap names them, written out by hand; the state's signs were not seen. guess: which part of town an unnamed lane belongs to.",
+ "names": {
+  "Yousufguda Main Road": [
+   "యూసుఫ్‌గూడ మెయిన్ రోడ్డు",
+   "Yousufguda Main Road"
+  ],
+  "Yousufguda Basti": [
+   "యూసుఫ్‌గూడ బస్తీ",
+   "Yousufguda Basti"
+  ],
+  "Road No. 36, Jubilee Hills": [
+   "రోడ్ నం. 36, జూబ్లీ హిల్స్",
+   "Road No. 36, Jubilee Hills"
+  ],
+  "Madhuranagar Main Road": [
+   "మధురానగర్ మెయిన్ రోడ్డు",
+   "Madhuranagar Main Road"
+  ],
+  "Siddartha Nagar Road Number 3": [
+   "సిద్ధార్థ నగర్ రోడ్ నం. 3",
+   "Siddartha Nagar Road No. 3"
+  ],
+  "Navodaya Colony Road": [
+   "నవోదయ కాలనీ రోడ్డు",
+   "Navodaya Colony Road"
+  ],
+  "Road No. 10": [
+   "రోడ్ నం. 10",
+   "Road No. 10"
+  ],
+  "Road No. 10A": [
+   "రోడ్ నం. 10A",
+   "Road No. 10A"
+  ],
+  "Road No. 10B": [
+   "రోడ్ నం. 10B",
+   "Road No. 10B"
+  ],
+  "Road No. 10C": [
+   "రోడ్ నం. 10C",
+   "Road No. 10C"
+  ],
+  "Road No. 13": [
+   "రోడ్ నం. 13",
+   "Road No. 13"
+  ],
+  "Road No. 22": [
+   "రోడ్ నం. 22",
+   "Road No. 22"
+  ],
+  "Road No. 23": [
+   "రోడ్ నం. 23",
+   "Road No. 23"
+  ],
+  "Road No. 23A": [
+   "రోడ్ నం. 23A",
+   "Road No. 23A"
+  ],
+  "Road No. 24": [
+   "రోడ్ నం. 24",
+   "Road No. 24"
+  ],
+  "Road No. 25": [
+   "రోడ్ నం. 25",
+   "Road No. 25"
+  ],
+  "Road No. 27": [
+   "రోడ్ నం. 27",
+   "Road No. 27"
+  ],
+  "Road No. 29": [
+   "రోడ్ నం. 29",
+   "Road No. 29"
+  ],
+  "Road No. 31": [
+   "రోడ్ నం. 31",
+   "Road No. 31"
+  ],
+  "Road No. 32": [
+   "రోడ్ నం. 32",
+   "Road No. 32"
+  ],
+  "Road No. 5": [
+   "రోడ్ నం. 5",
+   "Road No. 5"
+  ],
+  "Street No. 1": [
+   "వీధి నం. 1",
+   "Street No. 1"
+  ],
+  "Street No. 4": [
+   "వీధి నం. 4",
+   "Street No. 4"
+  ],
+  "Cross Road 6": [
+   "క్రాస్ రోడ్ 6",
+   "Cross Road 6"
+  ],
+  "Cross Road 7": [
+   "క్రాస్ రోడ్ 7",
+   "Cross Road 7"
+  ],
+  "Cross Road 8": [
+   "క్రాస్ రోడ్ 8",
+   "Cross Road 8"
+  ],
+  "Cross Road 10": [
+   "క్రాస్ రోడ్ 10",
+   "Cross Road 10"
+  ]
+ },
+ "places": [
+  [
+   "యూసుఫ్‌గూడ",
+   "Yousufguda",
+   4900,
+   60
+  ],
+  [
+   "యూసుఫ్‌గూడ బస్తీ",
+   "Yousufguda Basti",
+   5250,
+   330
+  ],
+  [
+   "జూబ్లీ హిల్స్",
+   "Jubilee Hills",
+   2700,
+   150
+  ],
+  [
+   "జూబ్లీ హిల్స్",
+   "Jubilee Hills",
+   3400,
+   -150
+  ],
+  [
+   "జూబ్లీ హిల్స్",
+   "Jubilee Hills",
+   3300,
+   350
+  ]
+ ]
+}
