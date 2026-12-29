@@ -4,7 +4,7 @@
   "solidAboveWhy": "Low parts up to 8.8 m high stand on three sides of the hall. Two of them are not in OpenStreetMap; the measurement plane passes above them.",
   "osm": ["way/417154055"],
   "parts": [
-    { "name": "Hall", "osm": "way/417154055", "height": 25, "evidence": "measured", "source": "KartaView 2080250, picture 231, and the open height map of 2023" }
+    { "name": "Hall", "osm": "way/417154055", "height": 21, "heightWhy": "The roof is folded, 13 to 25 m. The tool compares the level that a fifth of the roof lies above; in the height map, 3 m inside the outline, that is 21.0 m. The highest edge, 25 m, is a fact below.", "evidence": "measured", "source": "Open Buildings 2.5D Temporal, mid 2023" }
   ],
   "facts": [
     { "what": "Outline 87.1 m by 60.4 m, long side at 158 degrees", "value": "way/417154055", "evidence": "measured", "source": "https://www.openstreetmap.org/way/417154055" },

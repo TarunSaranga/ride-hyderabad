@@ -1,5 +1,5 @@
 {
-"_": "Read on open street photos (KartaView, February 2020) where the height map of mid 2023 says that the same house still stands. lv: storeys counted. style, look and col: the nearest wall of the building kit to the colour that was seen. gone: outlines of Yusufguda metro station and of low parts of the indoor stadium, which are models of its own (src/landmarks/metro-stations).",
+"_": "Read on open street photos (KartaView, February 2020) where the height map of mid 2023 says that the same house still stands. lv: storeys counted. style, look and col: the nearest wall of the building kit to the colour that was seen. gone: outlines of Yusufguda metro station and of low parts of the indoor stadium, which are models of their own; s...: what trace.py took for houses at the station, the viaduct, the temple's front and the stadium.",
 "buildings": {
 "w356459554": {"lv": 4, "col": 3, "use": "shop", "style": "mixed_shop"},
 "w356459398": {"lv": 4, "col": 3, "use": "shop", "style": "mixed_shop"},
@@ -31,5 +31,6 @@
 "w383578056": {"lv": 2, "col": 3, "look": "shop_paint", "use": "shop", "style": "mixed_shop"},
 "w356435956": {"use": "shed", "style": "canopy", "h": 5.6, "lv": 1}
 },
-"gone": ["w635428048", "w635428048.part1", "w635428048.part2", "w310477385", "w310477385.part1", "v2fea08a14e", "ve19717947e"]
+"gone": ["w635428048", "w635428048.part1", "w635428048.part2", "w310477385", "w310477385.part1", "v2fea08a14e", "ve19717947e",
+ "s4582x340", "s4633x280", "s4635x516", "s4651x443", "s4655x413", "s4658x344", "s4662x292", "s4668x317", "s4672x427", "s4688x383", "s4699x354", "s4711x318", "s4720x295", "s4731x273", "s4742x244"]
 }

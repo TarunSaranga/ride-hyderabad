@@ -36,8 +36,8 @@ const LINK = { k: -1, s0: PASS.s0, s1: PASS.s0 + 2.6, v1: PASS.v0, col: false } 
 const BOARD: Lines = { left: [['yusufguda_te', 0.33, -1.2], ['yusufguda_hi', 0.4, -1.95]], right: [['yusufguda_en', 0.34, -1.2], ['yusufguda_ur', 0.36, -2.0]], bar: [-2.2, -0.78], badge: 0.32 }
 const nameAt = (part: 'front' | 'sides') => (S: Spec) => (m: Mesher) => { for (const d of [-1, 1] as const) { across(m, d * S.f.L / 2, d, d * 7.32, -0.3, () => names(m, BOARD, part)); if (part === 'front') across(m, d * S.f.L / 2, d, d * 7.35, 0, () => lit(m, S)) } }
 const OPEN: EndHole[] = [[2.1, 5.1, -5.6, -3.85, 'open'], [5.5, 9.5, -5.6, -3.85, 'open']], SMALL: EndHole[] = [[2.65, 3.3, -5.25, -4.6, 'louvre'], [3.9, 4.55, -5.25, -4.6, 'louvre'], [5.15, 5.8, -5.25, -4.6, 'louvre']]
-/** Railing on the kerb of the west footpath, open where the stairs come down; cabinets and a white room in the median behind the last piers. */
-const FENCE: [number, number][] = [[at(6), at(52)], [at(61), at(121)]], GEN = [at(122.8), at(130.6)] as const, ROOM = [at(140.5), at(149)] as const
+/** Railing on the kerb of the west footpath, open where the stairs come down and at the drive of the stadium; cabinets and a white room in the median behind the last piers. */
+const FENCE: [number, number][] = [[at(6), at(37.6)], [at(44.6), at(52)], [at(61), at(121)]], GEN = [at(122.8), at(130.6)] as const, ROOM = [at(140.5), at(149)] as const
 const fences = (S: Spec) => (m: Mesher) => { for (const [a, b] of FENCE) { const n = Math.round((b - a) / 6), P = Array.from({ length: n + 1 }, (_, i) => { const s = a + (b - a) * i / n; return [s, -9.55, S.f.low(s, -9.55)] as const }); railing(m, P, 1.1, 2) } }
 export const yusufguda: Station = {
   site: SITES.yusufguda, ways: ARMS.map(a => a.F), drains: [[at(16), at(110)], [at(16), at(75)]],

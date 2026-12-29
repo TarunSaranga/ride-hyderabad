@@ -62,7 +62,7 @@ No deep knowledge of the code needed.
 ## Tests that fail
 
 - `tests/build-detail.test.ts`, "every 7th building of the real city": ordinary buildings average more than 900 triangles near by.
-- `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s": 484,000 triangles at 17.434825, 78.383517; the limit is 480,000.
+- `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s": 484,000 triangles at 17.434825, 78.383517; the limit is 480,000. Which streets it rides changes with every section that is added. With Yousufguda one ride passes the tube bridge at 17.435307, 78.384669 and sees it turn from massing to detail at 148 m instead of 150.
 
 The automatic check leaves out these two by name (`.github/workflows/check.yml`). Whoever repairs one takes its name out there.
 

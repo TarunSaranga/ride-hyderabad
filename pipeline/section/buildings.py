@@ -38,7 +38,9 @@ def read(name):
 
 
 SEEN = read('readings.json')
-MODELS = city.landmark_ids()
+for _i, _r in read('towers.json').items():      # a tower's recipe says how high it is and how many storeys it has
+    if 'h' in _r and 'floors' in _r: SEEN.setdefault('buildings', {})[_i] = {'lv': _r['floors'], 'h': _r['h'], **{k: _r[k] for k in ('name',) if k in _r}, **SEEN.get('buildings', {}).get(_i, {})}
+TRACED = {i: p for i, p in read('traced.json').items() if i != '_'}      # buildings that no map has, from the height map (trace.py)
 
 
 class Heights(Measured):
@@ -93,7 +95,7 @@ def footprints(water):
     zone = BOX.buffer(BEYOND, join_style='mitre')
     bs = [b for b in bs if zone.contains(b['poly'].representative_point())]
     bs.sort(key=lambda b: b['id'])
-    ours = {i: Polygon(p) for i, p in SEEN.get('outlines', {}).items()}
+    ours = {i: Polygon(p) for i, p in {**TRACED, **SEEN.get('outlines', {})}.items() if i not in gone}
     if ours:            # nothing else stands under an outline that was set by hand
         hand = shapely.STRtree(list(ours.values()))
         bs = [dict(b, poly=ours[b['id']]) if b['id'] in ours else b for b in bs if b['id'] in ours or not any(b['poly'].intersection(hand.geometries[i]).area > .4*b['poly'].area for i in hand.query(b['poly'], predicate='intersects'))]
@@ -117,7 +119,7 @@ def footprints(water):
             if k and q.area < 100: continue
             q = lib.tidy(q, .18)
             q = lib.on_grid(q) if q is not None and q.area >= 15 else None
-            if q is None or not q.is_valid or q.area < 30 and lib.width(q) < 2.75: continue
+            if q is None or not q.is_valid or q.area < 30 and lib.width(q) < 2.75 or b['id'] in TRACED and q.area < 50: continue
             out.append(dict(b, poly=q, id=b['id']+(f'.part{k}' if k else ''), dos={}))
     return out
 
@@ -136,6 +138,7 @@ def choose(b, rng, h):
     if area < 36 and h < 6 and not b['named']: return 'shed', 'tin_shed'
     if use == 'office' or area > 650 and b['front'] == 'main' and use != 'apartments' and h < 45: return 'office', 'office_small' if h < 22 else rng.choice(['it_acp_ribbon', 'it_beige', 'it_glass_blue'])
     if use == 'apartments' and h > 24: return 'apartments', 'apt_tower'
+    if h > 25 and use != 'office': return 'apartments', 'apt_tower'      # nobody builds a shop house of eight storeys; its ground floor still takes the shops
     if use == 'shop' or b['named'] or b['pl'] or b['front'] in ('main', 'mid') and rng.random() < .71: return 'shop', 'mixed_shop'
     if h > 25 or area > 750 and h > 17: return 'apartments', 'apt_tower'
     if h > 10 or use == 'apartments' or area > 200: return 'apartments', 'apt_balcony'
@@ -184,6 +187,9 @@ def make(b, styles, sizes, g, shares):
     return o
 
 
+MODELS = city.landmark_ids()      # {building: the landmark that draws it}
+
+
 def main():
     level = geo.load('level') if (Path(geo.BUILD)/'level.pkl').exists() else None
     g = geo.Grid(level['h']/100) if level else None
@@ -208,7 +214,7 @@ def main():
     (out/'buildings/all.json').write_text('['+','.join(map(city.fmt, rows))+']')
     by = {o['id']: o for o in rows}
     towers = [{**{k: by[i][k] for k in ('id', 'name', 'p', 'h', 'y', 'dy', 'lv', 'use', 'seed') if k in by[i]}, 'r': r} for i, r in read('towers.json').items() if i in by]
-    (out/'towers.json').write_text(json.dumps(dict(v=1, towers=towers), ensure_ascii=False, separators=(',', ':')))
+    (out/'towers.json').write_text(json.dumps(dict(v=1, towers=towers), ensure_ascii=False, separators=(',', ':'), default=lambda a: np.asarray(a).round(2).tolist()))
     city.log(len(rows), 'buildings', dict(Counter(r['src'] for r in rows)), len(towers), 'towers')
     city.log('names left out', dict(Counter(why.values()).most_common(8)))
     city.log('styles', dict(Counter(r['style'] for r in rows)))

@@ -25,3 +25,5 @@ export const CORNER: Row = [11.3, 61.4, 9.2], END: Row = [-0.2, 67.5, 9.9]
 export const beam = (u: number) => u >= FOOT[0] ? FOOT[2] : FOOT[2] + (FOLD[2] - FOOT[2]) * (FOOT[0] - u) / (FOOT[0] - FOLD[0])
 /** The ribbed wall leans out by 1.6 m on its way up. */
 export const lean = (h: number) => 59 + (h - 7) * 0.085
+/** Map place seen from the model's own frame, the way back from world(). */
+export const local = (x: number, z: number): [number, number] => { const a = HEAD * Math.PI / 180, dx = x - AT[0], dz = z - AT[1]; return [dx * Math.cos(a) + dz * Math.sin(a), dz * Math.cos(a) - dx * Math.sin(a)] }

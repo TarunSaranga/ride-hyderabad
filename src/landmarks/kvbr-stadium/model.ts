@@ -3,7 +3,7 @@ import { TEX } from '../../core/texindex.ts'
 import { words } from '../../build/letters.ts'
 import { beam, CORNER, eave, EAST, END, FOLD, FOOT, lean, LONG, MID, P, TIP, WEST, type Row } from './shape.ts'
 
-const WHITE = { tex: TEX.plaster_clean, col: 0xc9d2d4, rough: 0.8, age: 0.5 }, RIB = { tex: TEX.plaster_clean, col: 0x7d8a88, rough: 0.6, metal: 0.1, age: 0.45 }
+const WHITE = { tex: TEX.plaster_clean, col: 0xc9d2d4, rough: 0.8, age: 0.5 }, RIB = { tex: TEX.plaster_clean, col: 0x6f7c79, rough: 0.6, metal: 0.1, age: 0.45 }
 const EDGE = { tex: TEX.acp_panel, col: 0xb9c3c8, rough: 0.5, age: 0.4 }, DARK = { col: 0x23282b, rough: 0.35, age: 0.2 }
 /** guess: colour of the roof and of the three sides that no photo shows; they carry the grey of the ribs. */
 const SHEET = { tex: TEX.corrugated, col: 0x929b9c, rough: 0.6, metal: 0.2, age: 0.5 }, ROOF = { tex: TEX.corrugated, col: 0x9aa2a4, rough: 0.6, metal: 0.25, age: 0.55 }
@@ -40,7 +40,7 @@ export const ribs = (from: number, to: number) => (m: Mesher) => {
   for (let u = Math.max(FOLD[0] + 0.6, from); u < to - 0.2; u += 1.05) {
     const a = u, b = Math.min(u + 0.8, to), c = Math.min(u + 1.05, to), y = (q: number) => beam(q) + (q < FOOT[0] ? 0.3 : 0), t = (q: number) => eave(q) - 0.4, d = 0.24; if (t(a) - y(a) < 0.4) continue
     m.look(RIB); m.quad(P(b, lean(y(b)), y(b)), P(a, lean(y(a)) - d, y(a)), P(a, lean(t(a)) - d, t(a)), P(b, lean(t(b)), t(b)))
-    m.look({ ...RIB, col: 0xa9b4b1 }); m.quad(P(c, lean(y(c)) - d, y(c)), P(b, lean(y(b)), y(b)), P(b, lean(t(b)), t(b)), P(c, lean(t(c)) - d, t(c)))
+    m.look({ ...RIB, col: 0x9da9a5 }); m.quad(P(c, lean(y(c)) - d, y(c)), P(b, lean(y(b)), y(b)), P(b, lean(t(b)), t(b)), P(c, lean(t(c)) - d, t(c)))
   }
 }
 /** Seams of the sheets across the broad sides, 1.9 m apart. */

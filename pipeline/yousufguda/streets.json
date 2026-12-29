@@ -141,5 +141,54 @@
    3300,
    350
   ]
+ ],
+ "_bare": "Between the temple and the first stairs of the station the street photos of February 2020 show an iron fence and hedges, no trees; the stadium is seen over them.",
+ "bare": [
+  [
+   [
+    4665.1,
+    403.5
+   ],
+   [
+    4682.2,
+    358.7
+   ],
+   [
+    4647.3,
+    345.3
+   ],
+   [
+    4630.2,
+    390.2
+   ]
+  ]
+ ],
+ "rows": [
+  [
+   "duranta",
+   [
+    4660.4,
+    400.1
+   ],
+   [
+    4667.7,
+    381.0
+   ],
+   1.5,
+   1.0
+  ],
+  [
+   "oleander",
+   [
+    4652.8,
+    391.3
+   ],
+   [
+    4665.7,
+    354.5
+   ],
+   2.6,
+   0.9
+  ]
  ]
 }
