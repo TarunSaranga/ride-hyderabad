@@ -27,7 +27,7 @@ If a building is too heavy for the time budget, leave out small detail. Never ch
 
 ## Most wanted
 
-1. **More of Hyderabad.** The game covers HITEC City and the road through Kondapur and Hafeezpet to Miyapur so far. Next could come Gachibowli, the Financial District, Jubilee Hills, Charminar, Tank Bund, or the part of the city you know best.
+1. **More of Hyderabad.** The game covers HITEC City and the road through Kondapur and Hafeezpet to Miyapur so far. Next could come Gachibowli, the Financial District, Jubilee Hills, Charminar, Tank Bund, or the part of the city you know best. [The sections](docs/SECTIONS.md) shows what is open and in which order, [Adding a section](docs/NEW-AREA.md) how it is done.
 2. **A faster game.** Smoother frames, a shorter wait before the ride begins, less memory, above all on phones.
 3. **More side quests and fun things to do.** New jobs, races, challenges, surprises and silly things to try on a bike.
 

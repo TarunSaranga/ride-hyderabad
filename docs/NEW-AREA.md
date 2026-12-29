@@ -2,7 +2,7 @@
 
 How to build a part of Hyderabad that the map does not have yet, from an empty Linux or Mac computer to a pull request. Read [One map, made of areas](AREAS.md) first: it says how areas fit together. Which parts there are, and in which order, is in [The sections](SECTIONS.md).
 
-The common steps (`pipeline/section/`) make a complete first version of any section from open data: ground, roads, flyovers, buildings, street furniture, trees, map, crowd, sounds and the view from afar, joined to the neighbours to the centimetre. That takes about a quarter of an hour. **It is the beginning, not the result.** What makes a section worth having is what comes after: the real heights, fronts, names and landmarks ([Contributing](../CONTRIBUTING.md), [accuracy](ACCURACY.md)).
+The common steps (`pipeline/section/`) make a complete first version of any section from open data: ground, roads, flyovers, buildings, street furniture, trees, map, crowd, sounds and the view from afar, joined to the neighbours to the centimetre. That takes about ten minutes. **It is the beginning, not the result.** What makes a section worth having is what comes after: the real heights, fronts, names and landmarks ([Contributing](../CONTRIBUTING.md), [accuracy](ACCURACY.md)).
 
 ## 1. Set up
 
@@ -21,8 +21,8 @@ Write the id of your section ([list](SECTIONS.md)) for `<id>`.
 
 | Step | Command | Time | What it does |
 |---|---|---|---|
-| Start | `data/.venv/bin/python pipeline/section/join.py start <id>` | 1 s | Copies the section from `pipeline/sections.json` into `src/core/areas.json`. Takes ends of flyovers that a neighbour had drawn into your section out of its `decks.json`; you build them properly |
-| Fetch | `data/.venv/bin/python pipeline/section/make.py <id> fetch` | 1 to 5 min | OpenStreetMap, Overture, heights of ground and buildings, satellite picture, into `data/raw/<id>` (not in git) |
+| Start | `data/.venv/bin/python pipeline/section/join.py start <id>` | 1 s | Copies the section from `pipeline/sections.json` into `src/core/areas.json`. What the neighbours had drawn inside your section goes, because you build it properly: ends of flyovers, and the roads and houses of Miyapur, which goes on for up to 300 m past its border |
+| Fetch | `data/.venv/bin/python pipeline/section/make.py <id> fetch` | 1 min | OpenStreetMap, Overture, heights of ground and buildings, satellite picture, into `data/raw/<id>` (not in git) |
 | Bake | `data/.venv/bin/python pipeline/section/make.py <id> bake` | 3 min | Everything of the section, aside in `data/build/world`; ends with the checks at the border |
 | Publish | `data/.venv/bin/python pipeline/section/make.py <id> publish` | 4 min | Copies it into `public/world`, then makes what depends on the whole map (below) |
 | Look | `npm run dev`, then `http://127.0.0.1:5199/?ll=<lat>,<lon>,<heading>` | | `&view=free` flies, `&gl=1` runs without WebGPU |
@@ -36,6 +36,14 @@ for p in tables slope ride tiles; do HYD_AREA=<id> data/.venv/bin/python pipelin
 ```
 
 These checks do not all pass for HITEC City either. A road that is too steep or a bridge that is too low is worth a look at the real place: usually the level of a flyover is missing in OpenStreetMap.
+
+### What two trials showed
+
+Gachibowli and Khanamet were built this way on an empty Linux machine to test the steps, and thrown away again. Both fitted their neighbours (82 of 82 and 75 of 77 roads go through, no step above 2 cm, heights on the border equal), and Gachibowli was looked at in the game. What a section still needs after that:
+
+- **Gachibowli:** the PJR Flyover passes 2.1 to 2.5 m above a lane at about (-2384, 454), the ends of a foot bridge hang 0.6 m in the air at (-3514, -778).
+- **Khanamet:** a step of 2.2 m where the Hitec–Kukatpally Main Road goes under the railway, at about (152, -3732); this road needs its levels in `facts.py` before anything else. Ground steeper than 1 in 3 at (723, -4276).
+- **Everywhere:** heights of buildings come from an open height map of 2023, which knows no floors; fronts, colours, shop names and landmarks are missing.
 
 ## 3. Add what you know
 
@@ -60,7 +68,7 @@ Sections are built at the same time, so nothing that two of them write is ever m
 
 | File | What to do when `main` has moved |
 |---|---|
-| `src/core/areas.json`, the neighbours' `decks.json` and `buildings/`, every `manifest.json` | Take the version of `main` |
+| `src/core/areas.json`, the tables of the neighbours (`public/world/*.json`, `public/world/buildings/`, `public/world/areas/<other>/`), every `manifest.json` | Take the version of `main` |
 | `src/ground/far/*`, `public/world/around.*`, `public/world/light/*` | Take the version of `main`. They show the whole map, and the game refuses to start with a view from afar that was made for other areas |
 | Tiles in `public/world/ground`, `paint`, `surf` | Yours where your section lies, those of `main` elsewhere. Sections of one round share no tile |
 

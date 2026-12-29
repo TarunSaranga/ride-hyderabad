@@ -21,28 +21,49 @@ Q = {
     'green': f'(way["landuse"~"^(forest|grass|recreation_ground|cemetery|military)$"]({BB});way["leisure"~"^(park|golf_course|pitch|garden)$"]({BB});way["natural"~"^(wood|scrub|bare_rock|grassland)$"]({BB});relation["natural"~"^(wood|scrub|bare_rock)$"]({BB});relation["leisure"~"^(park|golf_course)$"]({BB}););out tags geom;',
 }
 MIRRORS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
+def shapes(k):
+    """The same things of OpenStreetMap out of Overture's store, in the form that Overpass gives: for hours when its public servers are too busy. True if there are any."""
+    c = duck(); c.execute('INSTALL spatial; LOAD spatial'); L = {'roads': [('transportation', 'segment')], 'water': [('base', 'water')], 'green': [('base', 'land_use'), ('base', 'land')]}[k]; out = []
+    LEISURE, LAND, NATURAL, ROAD = {'park', 'golf_course', 'pitch', 'garden'}, {'forest', 'grass', 'recreation_ground', 'cemetery', 'military'}, {'wood', 'scrub', 'bare_rock', 'grassland'}, {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential'}
+    for theme, kind in L:
+        link = 'subclass' if k == 'roads' else 'NULL'
+        for sub, cl, more, g in c.execute(f"""SELECT subtype, class, {link}, ST_AsGeoJSON(geometry) FROM read_parquet('{STORE}/theme={theme}/type={kind}/*', hive_partitioning=1)
+          WHERE bbox.xmin < {E} AND bbox.xmax > {W} AND bbox.ymin < {N} AND bbox.ymax > {S}""").fetchall():
+            if k == 'roads': tags = {'railway': 'subway' if cl == 'subway' else 'light_rail' if cl in ('light_rail', 'monorail') else 'rail'} if sub == 'rail' else {'highway': cl + ('_link' if more == 'link' and cl in ('motorway', 'trunk', 'primary') else '')} if cl in ROAD else None
+            elif k == 'water': tags = {'natural': 'water'} if cl not in ('swimming_pool', 'wastewater', 'fountain') else None
+            else: tags = {'leisure': cl} if cl in LEISURE else {'landuse': cl} if cl in LAND else {'natural': cl} if cl in NATURAL else None
+            if not tags: continue
+            g = json.loads(g); p = g['coordinates']; lines = {'LineString': lambda: [p] if k == 'roads' else [], 'Polygon': lambda: [p[0]], 'MultiPolygon': lambda: [q[0] for q in p]}.get(g['type'], list)()
+            out += [{'type': 'way', 'tags': tags, 'geometry': [{'lon': u[0], 'lat': u[1]} for u in l]} for l in lines]
+    if out:
+        with open(f'{OUT}/osm_{k}.json', 'w') as h: json.dump({'elements': out}, h, separators=(',', ':'))
+        done(k); print(k, len(out), 'elements from Overture', flush=True)
+    return bool(out)
+STORE = 's3://overturemaps-us-west-2/release/2026-12-16.0'
+def duck():
+    import duckdb
+    for v in ('AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN'): os.environ.pop(v, None)      # the bucket is public and refuses keys it does not know
+    c = duckdb.connect(); c.execute("SET memory_limit='1200MB'; SET threads=4; INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'"); return c
 def osm():
     for k, q in Q.items():
         f = f'{OUT}/osm_{k}.json'
         if have(k) and os.path.exists(f): print(k, 'have'); continue
-        for t in range(9):
+        for t in range(4):      # each server once and one of them again; many sections may ask at the same time
             u = MIRRORS[t % len(MIRRORS)]; t0 = time.time()
             try:
                 r = urllib.request.Request(u, data=('data=' + urllib.parse.quote(f'[out:json][timeout:110];{q}')).encode(), headers={'User-Agent': 'city-ride-build/0.1', 'Content-Type': 'application/x-www-form-urlencoded'})
                 s = urllib.request.urlopen(r, timeout=120).read(); n = len(json.loads(s)['elements'])
                 if n: open(f, 'wb').write(s); done(k); print(k, n, 'elements', round(len(s) / 1e6, 1), 'MB', round(time.time() - t0), 's', flush=True); break
             except Exception as e: print(k, 'retry', type(e).__name__, u, flush=True); time.sleep(2 * (t + 1))
-        else: print(k, 'FAILED'); sys.exit(1)
+        else:
+            if not shapes(k): print(k, 'FAILED'); sys.exit(1)
 def overture():
     """Boxes only (position, size, height): enough for blocks seen from kilometres away."""
     if have('overture') and os.path.exists(f'{OUT}/ov_boxes_0.parquet'): print('overture have'); return
-    import duckdb; t0 = time.time()
-    for v in ('AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN'): os.environ.pop(v, None)      # the bucket is public and refuses keys it does not know
-    c = duckdb.connect()
-    c.execute("SET memory_limit='1200MB'; SET threads=4; INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'")
+    t0 = time.time(); c = duck()
     c.execute(f"""COPY (SELECT (bbox.xmin+bbox.xmax)/2 AS lon, (bbox.ymin+bbox.ymax)/2 AS lat,
       (bbox.xmax-bbox.xmin)*{MX} AS w, (bbox.ymax-bbox.ymin)*{MZ} AS d, height AS h, num_floors AS f
-      FROM read_parquet('s3://overturemaps-us-west-2/release/2026-12-16.0/theme=buildings/type=building/*', hive_partitioning=1)
+      FROM read_parquet('{STORE}/theme=buildings/type=building/*', hive_partitioning=1)
       WHERE bbox.xmin < {E} AND bbox.xmax > {W} AND bbox.ymin < {N} AND bbox.ymax > {S})
       TO '{OUT}/ov_boxes_0.parquet' (FORMAT PARQUET)""")
     done('overture'); print(c.execute(f"SELECT count(*), count(h), count(f), max(h), max(f), sum((h>=30)::int), sum((f>=9)::int) FROM read_parquet('{OUT}/ov_boxes_0.parquet')").fetchall(), round(time.time() - t0), 's')

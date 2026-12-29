@@ -20,7 +20,7 @@ This is what the project is open source for. Today the map is HITEC City (4.5 by
 - **Say which area, and collect what belongs there:** the ten places nobody may leave out, your own photos, how the traffic behaves. This needs no code.
 - **Model a place** in code, one folder each: [how to make one](../src/landmarks/README.md). A place inside today's map can go in at once.
 - **Make the map able to grow.** The limits stand in `src/core/geo.ts` and `pipeline/geo.py`, and once more in `pipeline/buildings_fetch_overture.py`, `src/ui/build/mapdata.mjs` and `src/people/bake/places.mjs`. They should stand in one place. Ordinary buildings are loaded only round the rider since 29 December 2026 (`src/build/blocks.ts`). Still loaded for the whole map at the start: `roads.json`, the heights, the list of plants, the meshes of flyovers and decks (the largest: about 34 MB), the far models of towers and landmarks, and the one texture with all names of shops and buildings, which is full (662 of 1,574 real names have no room). **This is the step that everything else waits for.**
-- **Write down the bake from nothing,** so that others can make a new area too (see "Tools" below).
+- **Build a section.** The city inside the ring from Miyapur to Secunderabad and Santoshnagar is divided into 51 sections, and those of one round can be built at the same time: [the list](SECTIONS.md), [the steps](NEW-AREA.md). They run on an empty Linux or Mac computer with open data.
 
 ### 2. A faster game
 
@@ -85,5 +85,5 @@ The automatic check leaves out these two by name (`.github/workflows/check.yml`)
 
 ## Tools
 
-- **Baking from nothing is not written down.** The bake has only been run on one computer.
+- **Baking HITEC City, Kondapur and Miyapur from nothing is not written down.** Their bakes have only been run on one computer. New sections have [their own steps](NEW-AREA.md), which were tried on an empty one.
 - Several tools assume macOS (`tools/*.sh` use zsh; screenshots start Chromium with Metal, see `tools/browser.mjs`).
