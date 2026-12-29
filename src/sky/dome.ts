@@ -6,10 +6,10 @@ import type { Env } from '../core/env'
 import { LIGHT } from '../core/env'
 import { smooth } from '../core/geo'
 import { AZ, DUSK, EL } from './atmo'
+import { dustPhase } from './phase.ts'
 import type { Clouds } from './clouds'
 import type { Photo } from './photo'
-const lobe = (c: any, g: number): any => { const x = float(1 + g * g).sub(c.mul(2 * g)).max(1e-4); return float((1 - g * g) / 12.566371).div(x.mul(sqrt(x))) }
-export const dustPhase = (c: any): any => lobe(c, 0.8).mul(0.62).add(lobe(c, 0.2).mul(0.38))
+export { dustPhase }
 export class Air {
   /** left half: air and many bounces; right half: dust, to be multiplied by its phase function */ tex: DataTexture; private half: Uint16Array; private env: Env; rainbow = uniform(0).setGroup(renderGroup); /** which way the tower clusters lie (x, z) and how much brighter the night sky is there */ city = (uniform(new Vector3()) as any).setGroup(renderGroup); /** strength of the high thin cloud */ thin = uniform(0.4).setGroup(renderGroup); /** how much bluer the sky is overhead than the air tables have it */ blue = uniform(0).setGroup(renderGroup); /** share of the sky's colour in street light, see `tint` */ warm = uniform(0.46).setGroup(renderGroup); /** photographed clouds, set before the first shader is made */ photo: Photo | null = null
   constructor(env: Env) { this.env = env; this.half = new Uint16Array(AZ * 2 * EL * 4); const t = this.tex = new DataTexture(this.half, AZ * 2, EL, RGBAFormat, HalfFloatType); t.minFilter = t.magFilter = LinearFilter; t.wrapS = t.wrapT = ClampToEdgeWrapping; t.generateMipmaps = false; t.name = 'air' }
