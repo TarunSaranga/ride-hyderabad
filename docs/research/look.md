@@ -34,6 +34,10 @@ Sun against shade on a level road at 15.4 h: 4.3 to 1 (from the air model; wall 
   stars in the whole sky, none under 25 degrees.
 - **Clouds**: one 64 cubed noise, ray-marched into a panorama, a strip every few frames. The noise repeats every 10.4 km; past 3 km a second, tilted
   reading pushes it about so no rows form.
+- **Photographed clouds** (29 Dec 2026, `photo.ts`, `photo-pack.ts`): three of the five HDRI scans in `public/assets/sky`. `cloudy` gives the far heaps low over the horizon, `monsoon` the
+  closed deck in bad weather, `night` the murk of a cloudy night. Only shapes are taken: heaps are cut out by colour and lit by the game's own sun and sky, the other two are light over the
+  mean at that height, so the sky keeps the lightness and colour fitted below. The game's own clouds stay in front, since they drift, throw shadows and hide the sun. `?cut=photo` shows the sky without.
+  `haze` and `warm` stay unused: there is no cloud in them, only the smooth sky of another country, with the sun fixed at 40 and 10 degrees. guess: how much of each shows at which cloud cover, and how high the far heaps reach.
 - **Film**: AgX with gain 1.45, contrast 1.4 and colour 1.15 by day (sun above 9 degrees), 1.15, 1.24 and 1.32 below 1 degree; blended between (`expose` in `tone.ts`).
 
 ## Haze over distance (24 Dec 2026)
