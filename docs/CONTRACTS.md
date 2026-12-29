@@ -129,7 +129,7 @@ Smoothness is judged by finished pictures at a 120 Hz pace (`npm run perf`: p50,
 
 ## Debug surface (`window.__hyd`, always present)
 `ready: Promise`, `stats()`, `teleport({lat,lon,heading})`, `drive({throttle,brake,steer})`, `step(seconds)`, `freeze(bool)`, `set({hour,wet,quality})`.
-URL: `?ll=lat,lon,heading&hour=17.5&wet=0&view=ride|chase|free&alt=2&pitch=-5&ui=0&q=2&freeze=1&seed=1`.
+URL: `?ll=lat,lon,heading&hour=17.5&wet=0&view=ride|chase|free&alt=2&pitch=-5&ui=0&q=2&freeze=1&seed=1`. `blur=0` switches motion blur off, `blur=1` on at any quality.
 
 ## Lamps of landmarks: `src/landmarks/<id>/lamps.ts`
 Lights the ground, people, plants and cars beside a landmark at night. `export function lamps(g: Ground): Lamp[]`, type from `src/props/lightgrid`. Found by file name, asked once at the first dusk; a failing file loses only its own lamps.
