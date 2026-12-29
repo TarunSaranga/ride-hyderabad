@@ -15,6 +15,7 @@ Code: `src/traffic/`. Facts about the real traffic: `docs/research/street/traffi
 | `api.ts` | for the others: `signalState`, `walkState`, `trains`, `METRO`, `busesAt`, `cabsAt` |
 | `library.ts`, `glb.ts`, `draw.ts`, `pal.ts`, `looks.ts`, `riders.ts` | one packet draw for all bodies, one for shadows, one for light and contact shade |
 | `near.ts`, `near.worker.ts` | finest level of a vehicle (`near/<id>.glb`), fetched after the start, unpacked in a worker, copied into the textures |
+| `springs.ts` | the body over its wheels: bounce, pitch and roll over breakers, waves in the road, braking and bends |
 | `index.ts` | the System: puts it together, movers, horns, lamps |
 
 ## Rules of the simulation
@@ -25,7 +26,7 @@ Code: `src/traffic/`. Facts about the real traffic: `docs/research/street/traffi
 - Links shorter than 4 m after trimming are swallowed by their junction (Mindspace). A left and a right stream into one road get half of it each.
 - Two streams that run side by side into one road zip together; nobody stops at a line for that. (As a stop line it jammed Mindspace for 165 s.)
 - At red, cars stop 1.7 to 2.6 m short and keep lanes; two-wheelers go up between standing cars with 0.1 m to spare on each side, below 7 m/s, and gather in front.
-- Wheels stand on the ground that is drawn: height and tilt come from the terrain under the wheels, not from the middle line of the road. Braking dips the nose by 1.7 degrees at most.
+- Wheels stand on the ground that is drawn: height and tilt come from the terrain under the wheels, not from the middle line of the road. Braking holds the nose at most 1.7 degrees down; on the way there it swings a little further.
 - Wedged vehicles shuffle sideways or back, whichever eases the pressure; an overlap may shrink but never grow.
 - Behind a rider who stands in the way a car waits, honks, then works its way round after 9 to 16 s.
 - Beside the player cars keep 1 m or fall back behind; nobody rides level for long.
@@ -39,10 +40,30 @@ Code: `src/traffic/`. Facts about the real traffic: `docs/research/street/traffi
 - A long vehicle is given the width it sweeps in a turn. A rider wedged for 5 s walks the machine aside. A two-wheeler pushed off its way in a junction pauses and falls back into line.
 - Far vehicles think every second or fourth step.
 
+## Springs (`springs.ts`)
+Only for the eye: the simulation knows nothing of it, so places, speeds and gaps are the same with and without it.
+- The wheels roll over the breakers of `bumps.json` with their real height, front axle first. Before, they went through them.
+- The body has three springs with dampers: up and down, nose, side to side. Each is solved exactly for the length of a picture, so slow pictures cannot make it swing out. A bicycle has none.
+- What moves it: breakers, slopes and bends of the ground, waves in the road, braking and pulling away (`dive` in types.ts), bends, a blow with the bat.
+- Waves: noise fixed to the place, 3, 6.5 and 14 m long. Heights come from `rough` and `wavelength` in `src/core/surfaces.ts` and grow with the square root of the length, as in ISO 8608 [1]. The wheels do not show them, because the drawn road does not have them either.
+- The road shakes vehicles up to 95 m from the eye, fading from 70 m on.
+- Time: 0.3 to 0.5 µs a vehicle and picture (node, cloud machine), under 0.1 ms for 150 vehicles.
+
+| | bounces a second | source |
+|---|---|---|
+| scooter, motorbike | 2.2 | springs and masses of the player's machines, `src/bike/params.ts` |
+| cars | 1.5 to 1.6 | 0.5 to 1.5 Hz for passenger cars [2]; one measured car 1.75 Hz up and down, 2 Hz nose, 2.5 Hz side to side [3] (these ratios are used for everybody) |
+| lorries | 2.8 | about 3 Hz [4] |
+| city bus, staff bus | 1.6, 1.8 | guess: between 1.0 Hz on air springs [4] and lorries |
+| auto, small goods vehicles | 2.3 | guess: short, stiff springs |
+
+guess: damping of everything with more than two wheels (0.2 to 0.3 of critical), how far each wheel can go up (5.5 to 8 cm).
+
 ## Tests that take less than a minute each
 - `traffic-start`: 20 starts of 60 s without touching a key, no contact.
 - `traffic-street`: buses call, four falls, horns by place.
 - `traffic-models`: per file, wheels on the road within 1 cm, ground clearance within its class.
+- `traffic-springs`: over a breaker, on the brakes, standing, at 4 to 240 pictures a second, and half a minute in a real street.
 
 ## Horns heard within 90 m, a minute (simulation, 18 h)
 Cyber Towers 51, Madhapur road 35, metro foot 18, Mindspace 21, Inorbit 11, bridge 4. sound.md wants 30 to 50, -, -, 10 to 20, 5 to 10, 3 to 6. The aim for Cyber Towers and Inorbit was lowered after this count.
@@ -73,3 +94,9 @@ A post shows the light its own drivers obey (`approach` in api.ts; `node tests/t
 
 ## Known faults
 See the end of the last report; the ones that matter are: people react to vehicles on a flyover above them (their list has no height), and a vehicle may stand up to 1.5 m into a verge inside big junctions.
+
+## Sources of the springs
+1. ISO 8608 as quoted in "Use of generated artificial road profiles in road roughness evaluation": exponent 2, reference 0.1 waves a metre, https://scispace.com/pdf/use-of-generated-artificial-road-profiles-in-road-roughness-2ev4obbzdg.pdf
+2. OptimumG, Springs & Dampers, part one, https://optimumg.com/wp-content/uploads/2020/01/SpringsDampers_Tech_Tip_1.pdf
+3. Oxford Brookes University, "Predictive vehicle ride discomfort model based on in-situ ...", table 3, https://radar.brookes.ac.uk/radar/file/35d638a2-a9db-46e7-bbcb-4e742570ade5/1/fulltext.pdf
+4. Caltrans, Preliminary Investigation on the natural frequency of trucks, https://dot.ca.gov/-/media/dot-media/programs/research-innovation-system-information/documents/preliminary-investigations/truck-natural-frequency-pi-a11y.pdf
