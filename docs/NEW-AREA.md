@@ -42,7 +42,7 @@ These checks do not all pass for HITEC City either. A road that is too steep or 
 Gachibowli and Khanamet were built this way on an empty Linux machine to test the steps, and thrown away again. Both fitted their neighbours (82 of 82 and 75 of 77 roads go through, no step above 2 cm, heights on the border equal), and Gachibowli was looked at in the game. What a section still needs after that:
 
 - **Gachibowli:** the PJR Flyover passes 2.1 to 2.5 m above a lane at about (-2384, 454), the ends of a foot bridge hang 0.6 m in the air at (-3514, -778).
-- **Khanamet:** a step of 2.2 m where the Hitec–Kukatpally Main Road goes under the railway, at about (152, -3732); this road needs its levels in `facts.py` before anything else. Ground steeper than 1 in 3 at (723, -4276).
+- **Khanamet:** a step of 2.2 m where the Hitec–Kukatpally Main Road goes under the railway, at about (152, -3732); this road needs its levels in `facts.py` before anything else. A quarry with banks 5 m high at (320, -2560). Two tests fail because of these two places (`ground-mesh`, `ground-far`), all others pass.
 - **Everywhere:** heights of buildings come from an open height map of 2023, which knows no floors; fronts, colours, shop names and landmarks are missing.
 
 ## 3. Add what you know
