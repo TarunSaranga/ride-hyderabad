@@ -217,8 +217,8 @@ export class Mats {
       const was = this.E; this.useSky(b); const c = vec3(0).toVar(), o = P.sub(this.cityAt).toVar(), near = smoothstep(90, 60, length(o)).mul(this.cityOn).toVar()
       If(near.greaterThan(0), () => {
         // One texel is 0.0041 radians wide. The picture is blurred by what a pixel spans and by the roughness.
-        const lod = log2(max(max(turn, ro.mul(ro).mul(3)).div(0.0041), 1)).toVar(), s = this.city.sample(R).level(lod).toVar(), t = select(R.y.lessThan(-0.02), P.y.sub(this.floorY).max(0.1).div(max(R.y.negate(), 0.02)), select(s.a.greaterThan(1 / 400), float(1).div(max(s.a, 1e-4)), 0)).toVar()
-        If(t.greaterThan(0).and(t.lessThan(300)), () => { s.assign(this.city.sample(o.add(R.mul(t))).level(lod)) }); c.assign(s.rgb)
+        const lod = log2(max(max(turn, ro.mul(ro).mul(3)).div(0.0041), 1)).toVar(), s = this.city.sample(R).level(lod).toVar(), t = min(float(1).div(max(s.a, 1e-4)), P.y.sub(this.floorY).max(0.1).div(max(R.y.negate(), 1e-4))).toVar() // whichever comes first, what the cube saw there or the road
+        If(t.lessThan(300), () => { s.assign(this.city.sample(o.add(R.mul(t))).level(lod)) }); c.assign(s.rgb)
       })
       If(near.lessThan(1), () => { c.assign(mix(this.farSky(R, ro), c, near)) }); this.E = was; return c
     })(p, r, rough, wide)
