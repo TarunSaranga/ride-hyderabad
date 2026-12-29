@@ -51,7 +51,8 @@ async function boot() {
   env.hour = num('hour', back?.hour ?? 16.4); engine.chipLost = why => { visit.lost(); rescue.lost(why) }; env.wet = num('wet', 0); env.rain = num('rain', 0); env.cloud = num('cloud', 0.35)
   const ctx = { scene: engine.scene, camera: engine.camera, quality, bus: new Bus(), input: new Input(canvas), assets, env, ground, solids: new Solids(), roads, movers: new Movers(), mats: new Mats(env), rng: (s: number) => new Rng(s), time: 0, frame: 0, alpha: 1, params, player: { x: 0, y: 0, z: 0, heading: 0, speed: 0, lean: 0, vehicle: 'bullet', mode: 'ride', vx: 0, vy: 0, vz: 0 } } as unknown as Ctx & { mats: Mats }
   const soon = params.get('early') !== '0' // while the systems start: shaders (Engine.begin), and files nobody has asked for yet, on computers too. ?early=0 is the old way
-  if ((hand || soon) && !lean && !params.has('only') && num('ahead', 4) > 0) assets.ahead = new Ahead(quality.small, (params.get('skip') ?? '').split(','), p => assets.early(p), num('ahead', 4)) // four files at once ahead of need; ?ahead=0 without, ?ahead=8 so many at once
+  const ll = (params.get('ll') ?? back?.ll ?? '').split(',').map(Number), placed = ll.length >= 2 && ll.every(Number.isFinite)
+  if ((hand || soon) && !lean && !params.has('only') && num('ahead', 4) > 0) assets.ahead = new Ahead(quality.small, (params.get('skip') ?? '').split(','), p => assets.early(p), num('ahead', 4), placed ? { x: toX(ll[1]), z: toZ(ll[0]) } : { x: toX(START.lon), z: toZ(START.lat) }) // four files at once ahead of need; ?ahead=0 without, ?ahead=8 so many at once
   // Map data and graphics start together.
   const soft = async (k: string, f: () => Promise<void>) => { try { await f() } catch (e) { errors.push(`${k}: ${e}`); console.warn(`[data] ${k} missing`, e) } }
   await Promise.all([
@@ -61,9 +62,9 @@ async function boot() {
     soft('decks', async () => { ground.setDecks(await assets.json('world/decks.json')) }),
   ])
   ;(ctx as any).renderer = engine.renderer; (ctx as any).mats.attach?.(ctx); mark('data')
-  const p = ctx.player, ll = (params.get('ll') ?? back?.ll ?? '').split(',').map(Number); rescue.where = () => Number.isFinite(p.x) && (p.x || p.z) ? { ll: [toLat(p.z).toFixed(6), toLon(p.x).toFixed(6), p.heading.toFixed(0)].join(), y: +p.y.toFixed(1), hour: +env.hour.toFixed(2) } : {}
+  const p = ctx.player; rescue.where = () => Number.isFinite(p.x) && (p.x || p.z) ? { ll: [toLat(p.z).toFixed(6), toLon(p.x).toFixed(6), p.heading.toFixed(0)].join(), y: +p.y.toFixed(1), hour: +env.hour.toFixed(2) } : {}
   const put = (lat: number, lon: number, heading: number, yHint = 1e9) => { const at = within(toX(lon), toZ(lat), 5); p.x = at.x; p.z = at.z; p.heading = heading; p.y = ground.at(p.x, p.z, yHint).y; p.vx = p.vy = p.vz = p.speed = 0; p.mode = view === 'free' ? 'free' : 'ride' }
-  let view = params.get('view') ?? 'ride'; if (ll.length >= 2 && ll.every(Number.isFinite)) put(ll[0], ll[1], ll[2] ?? 0, num('y', params.has('ll') ? 1e9 : back?.y ?? 1e9)); else put(START.lat, START.lon, START.heading)
+  let view = params.get('view') ?? 'ride'; if (placed) put(ll[0], ll[1], ll[2] ?? 0, num('y', params.has('ll') ? 1e9 : back?.y ?? 1e9)); else put(START.lat, START.lon, START.heading)
   env.update(0, 0)
   const loaded: Loaded[] = await loadSystems(ctx, (d, n, name) => { part(0, 25, d / n, name); if (soon) try { engine.begin() } catch (e) { console.warn('[start] materials are made later', e) } }, () => assets.ahead?.start()); mark('systems'); part(25, 31, 0, 'streets')
   const systems = loaded.filter(l => l.ok && l.sys).map(l => l.sys!) as System[], stream = new Stream(ctx); stream.systems = systems.filter(s => s.tile)

@@ -70,15 +70,13 @@ export function lookOf(b: House, r?: any): Look {
   return look(side.sys, hex(side.col ?? P.wall), hex(side.trim ?? P.trim), hex(side.tint ?? G[0]), floor, Math.max(1, side.bay ?? S.bay), win, side.mirror ?? G[1], r.night?.lit ?? lit)
 }
 
-/** Trees and tall shrubs out of the packed plant list (format: pack() in pipeline/scatter_plants.py). */
-export function plants(raw: ArrayBuffer, put: (x: number, y: number, z: number, h: number, r: number) => void) {
-  const v = new DataView(raw); if (v.getUint32(0, true) !== 0x33544c50) return
-  const n = v.getUint32(4, true), x0 = v.getFloat32(8, true), z0 = v.getFloat32(12, true), nx = Math.round(v.getFloat32(16, true) / 32), nz = Math.round(v.getFloat32(20, true) / 32), many = new Uint16Array(raw, 24, nx * nz), P = (k: number) => new Uint8Array(raw, 24 + 2 * nx * nz + k * n, n), px = P(0), pz = P(1), lo = P(2), hi = P(3), kind = P(4), sc = P(6)
+/** Height and half width of the crown of a tree or tall shrub (kind: core/kinds.ts, scale as in src/veg/plot.ts); null: too low to be mirrored. */
+export const crown = (() => {
   // guess: crowns as wide as the usual shape of the species; the maker of the models may know better
   const slim: Record<string, number> = { ashoka: 0.13, royalpalm: 0.24, coconut: 0.26, foxtail: 0.24, mantaly: 0.3, alstonia: 0.27, conocarpus: 0.28, raintree: 0.62, gulmohar: 0.6, banyan: 0.6 }, H = new Float32Array(256), R = new Float32Array(256)
   for (const k of PLANTS) { H[k.id] = k.h; R[k.id] = k.h * (slim[k.key] ?? (k.tree ? 0.42 : 0.5)) }
-  let i = 0, y = 0; for (let c = 0; c < nx * nz; c++) for (const end = i + many[c]; i < end; i++) { const d = lo[i] | hi[i] << 8, s = (sc[i] & 127) / 25; y += d & 1 ? -(d + 1 >> 1) : d >> 1; if (H[kind[i]] * s > 1.8) put(x0 + (c % nx) * 32 + (px[i] + 0.5) / 8, y / 50, z0 + Math.floor(c / nx) * 32 + (pz[i] + 0.5) / 8, H[kind[i]] * s, R[kind[i]] * s) }
-}
+  return (kind: number, scale: number): [number, number] | null => H[kind] * scale > 1.8 ? [H[kind] * scale, Math.max(1.5, R[kind] * scale)] : null
+})()
 
 interface Wall { ax: number; az: number; bx: number; bz: number; top: number; look: Look }
 /** Walls of a landmark out of its triangles: those in one plane belong together; along the wall they are looked at every 3 m, up and down as one mean storey. */
@@ -130,8 +128,8 @@ interface Print { i: number; j: number; w: number; h: number; d: Float32Array; t
  * fill the table of looks, one for each look is enough, and the houses that stand there come and go in lots: `add` and `drop`. */
 export class CityPlan {
   looks: Uint8Array; nLooks = 0; ms: Record<string, number> = {}
-  private g: Heights; private homes: Home[] = []; private lots = new Map<string, number[]>(); private number!: (b: House) => number; private put!: (b: House, look: (o: Home) => void) => number; private by = new Squares(); private prints: Print[] = []; private byPrint = new Squares(); private trees: { x: Float64Array; y: Float64Array; z: Float64Array; h: Float64Array; r: Float64Array }; private byTree = new Squares(); private at: { x: number; z: number }
-  constructor(houses: House[], towers: { id: string; r: any }[], veg: ArrayBuffer | null, g: Heights, models: Model[] = [], natural: number[][] = [], now = () => performance.now(), at = { x: 0, z: 0 }, looksOnly = false) {
+  private g: Heights; private homes: Home[] = []; private lots = new Map<string, number[]>(); private number!: (b: House) => number; private put!: (b: House, look: (o: Home) => void) => number; private by = new Squares(); private prints: Print[] = []; private byPrint = new Squares(); private trees!: { x: Float64Array; y: Float64Array; z: Float64Array; h: Float64Array; r: Float64Array }; private byTree = new Squares(); private at: { x: number; z: number }
+  constructor(houses: House[], towers: { id: string; r: any }[], /** as `plant` takes them */ trees: readonly number[][] | null, g: Heights, models: Model[] = [], natural: number[][] = [], now = () => performance.now(), at = { x: 0, z: 0 }, looksOnly = false) {
     this.g = g; this.at = at; let t = now(); const lap = (k: string) => { const q = now(); this.ms[k] = Math.round(q - t); t = q }
     // Looks: the same few hundred again and again. When all 255 numbers are taken the nearest one has to do. Numbered here for the whole city, so every piece reads the same table,
     // and area by area, first what landmarks show and then the houses, so that an area that is added leaves the looks of those before it as they were.
@@ -172,10 +170,12 @@ export class CityPlan {
     for (const b of looksOnly ? PYLONS : [...houses, ...PYLONS]) this.put(b, o => later((o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2, () => { o.look = lookNo(b) }))
     for (const l of turn) for (const f of l) f()
     lap('houses')
-    const T: number[][] = [[], [], [], [], []]; if (veg) plants(veg, (x, y, z, h, r) => { r = Math.max(r, 1.5); this.byTree.put(T[0].length, x - r, z - r, x + r, z + r); T[0].push(x); T[1].push(y); T[2].push(z); T[3].push(h); T[4].push(r) }); const [x, y, z, h, r] = T.map(l => Float64Array.from(l)); this.trees = { x, y, z, h, r }
+    this.plant(trees ?? [])
     lap('trees')
     const looks = new Uint8Array(LOOKS * 4 * 3), c8 = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 255); made.forEach((l, k) => { const o = (k + 1) * 4; for (let i = 0; i < 3; i++) { looks[o + i] = c8(Math.sqrt(l.wall[i])); looks[LOOKS * 4 + o + i] = c8(Math.sqrt(l.glass[i])) } looks[o + 3] = c8(l.floor / 8); looks[LOOKS * 4 + o + 3] = c8(l.bay / 8); looks.set([l.w, l.h, l.mirror, l.lit].map(c8), LOOKS * 8 + o) }); this.looks = looks; this.nLooks = made.length; full = true
   }
+  /** The trees for the next piece, in place of those there were: x, y, z, height and half width of each. */
+  plant(l: readonly number[][]) { this.byTree = new Squares(); const n = l.length, [x, y, z, h, r] = Array.from({ length: 5 }, (_, k) => Float64Array.from({ length: n }, (_, i) => l[i][k])); this.trees = { x, y, z, h, r }; for (let i = 0; i < n; i++) this.byTree.put(i, x[i] - r[i], z[i] - r[i], x[i] + r[i], z[i] + r[i]) }
   /** Houses that stand together, under a name by which they go again. */
   add(lot: string, houses: readonly House[]) { this.drop(lot); this.lots.set(lot, houses.map(b => this.put(b, o => { o.look = this.number(b) })).filter(n => n >= 0)) }
   drop(lot: string) { const l = this.lots.get(lot); if (!l) return; this.lots.delete(lot); this.by.out(new Set(l)); for (const n of l) delete this.homes[n] }
