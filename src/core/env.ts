@@ -61,7 +61,7 @@ export class Env {
     wind: U(new Vector2(1.6, 0.7)), /** the rider, for bending grass and fading what is close */ eye: U(new Vector3()),
     /** where light and shadows come from, sun or moon */ lightDir: U(new Vector3(0, 1, 0)), moonDir: U(new Vector3(0, 1, 0)), sunVis: U(1), flash: U(0), mist: U(0), exposure: U(1),
     /** haze seen away from the sun, towards it, and the glow round it; per-metre dimming by colour */ hazeAway: U(new Color()), hazeSun: U(new Color()), hazeGlow: U(new Color()), dim: U(new Vector3()), /** dawn mist over the lake: dimming per metre at the water */ low: U(0),
-    /** sunlight at cloud height and the sun's own disc */ high: U(new Color()), disc: U(new Color()), /** share of the sky dome a street sees, scales all ambient light */ ambient: U(0.47), /** light on level ground, for bounce */ ground: U(new Color()),
+    /** sunlight at cloud height and the sun's own disc */ high: U(new Color()), disc: U(new Color()), /** share of the sky dome a street sees, scales all ambient light */ ambient: U(0.47), /** light on level ground, for bounce */ ground: U(new Color()), /** light that a white wall across a street throws back, for the baked light (lightmap.ts) */ bounce: U(new Color()),
   }
   private was = { alt: 99, mist: 9, night: 9, cloud: 9 }; private goal: (Weather & { left: number }) | null = null
   /** Goes to a ready-made moment, at once or over some seconds (the hour jumps only when at once). */
@@ -104,6 +104,7 @@ export class Env {
       u.high.value.setRGB(a.high[0] * S, a.high[1] * S, a.high[2] * S).add(D.setRGB(0.5, 0.68, 1).multiplyScalar(0.10 * moon)); u.disc.value.setRGB(a.high[0], a.high[1], a.high[2]).multiplyScalar(S * clear); if (this.hour > 12) u.disc.value.lerp(D.setRGB(0.2, 0.098, 0.014), smooth(9, 3.5, alt) * clear) // through the smoke the low sun is a small yellow disc one can look at
       const h = Math.max(0, this.lightDir.y); this.ratio = a.dome[1] ? 1 + a.sun[1] * Math.max(0, s.y) / (a.dome[1] * u.ambient.value) : 1
       u.ground.value.setRGB(C.r * h * 0.7 + a.dome[0] * S * a.lift, C.g * h * 0.7 + a.dome[1] * S * a.lift, C.b * h * 0.7 + a.dome[2] * S * a.lift)
+      u.bounce.value.copy(C).multiplyScalar(0.12 / Math.PI).add(D.setRGB(a.dome[0], a.dome[1], a.dome[2]).multiplyScalar(S * u.ambient.value * 0.5 / Math.PI)) // guess: an eighth of the walls that stand in the way is in the sun, all of them get half the light of the sky
     }
     const b = loss(M, 1 + (stirred(this.hour) - 1) * this.pale) + 0.00034 * this.rain; this.haze = b * 1.3
     const wt = Math.min(1, M * 0.6 + this.rain * 1.5); u.dim.value.set(b * (0.84 + 0.13 * wt) + 4e-6, b + 1.1e-5, b * (1.18 - 0.14 * wt) + 2.7e-5 * (1 - 0.6 * wt)) // drops dim all colours alike

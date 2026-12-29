@@ -309,6 +309,8 @@ export function makeMaterials(ctx: Ctx, fade: CellFade, signs: Texture) {
       })
       // Street lamps reach the lowest storeys, as on everything else.
       if (!(trial & 128)) If(night.greaterThan(0.02).and(y.lessThan(13)), () => { oE.addAssign(col.mul(oM.oneMinus()).mul((lampLight as any)(positionWorld, N, night)).mul(smoothstep(13, 4, y))) })
+      // The sky that the houses across the street leave over, and the light those throw back.
+      if (!(trial & 8192)) { const bk: any = (ctx.mats as any).baked.wall(positionWorld, N, y, thin).toVar(); oA.mulAssign(bk.w); oE.addAssign(col.mul(oM.oneMinus()).mul(bk.xyz)) }
       If(frontFacing.not(), () => { oE.assign(vec3(0)); col.assign(select(M.equal(int(MODE.CLOTH)).or(M.equal(int(MODE.SIGN))), col, mix(cWall, vec3(0.3, 0.29, 0.27), 0.45).mul(n1.r.mul(0.4).add(0.75)))); oR.assign(0.9); oM.assign(0) })
       if (trial & 2) { col.assign(cWall); oE.assign(vec3(0)); oR.assign(0.9); oM.assign(0); oT.assign(vec3(0)); oA.assign(1) }
       return vec4(col, 1)
