@@ -6,11 +6,12 @@ import type { Env } from '../core/env'
 import { LIGHT } from '../core/env'
 import { smooth } from '../core/geo'
 import { AZ, DUSK, EL } from './atmo'
+import { dustPhase } from './phase.ts'
 import type { Clouds } from './clouds'
-const lobe = (c: any, g: number): any => { const x = float(1 + g * g).sub(c.mul(2 * g)).max(1e-4); return float((1 - g * g) / 12.566371).div(x.mul(sqrt(x))) }
-export const dustPhase = (c: any): any => lobe(c, 0.8).mul(0.62).add(lobe(c, 0.2).mul(0.38))
+import type { Photo } from './photo'
+export { dustPhase }
 export class Air {
-  /** left half: air and many bounces; right half: dust, to be multiplied by its phase function */ tex: DataTexture; private half: Uint16Array; private env: Env; rainbow = uniform(0).setGroup(renderGroup); /** which way the tower clusters lie (x, z) and how much brighter the night sky is there */ city = (uniform(new Vector3()) as any).setGroup(renderGroup); /** strength of the high thin cloud */ thin = uniform(0.4).setGroup(renderGroup); /** how much bluer the sky is overhead than the air tables have it */ blue = uniform(0).setGroup(renderGroup); /** share of the sky's colour in street light, see `tint` */ warm = uniform(0.46).setGroup(renderGroup)
+  /** left half: air and many bounces; right half: dust, to be multiplied by its phase function */ tex: DataTexture; private half: Uint16Array; private env: Env; rainbow = uniform(0).setGroup(renderGroup); /** which way the tower clusters lie (x, z) and how much brighter the night sky is there */ city = (uniform(new Vector3()) as any).setGroup(renderGroup); /** strength of the high thin cloud */ thin = uniform(0.4).setGroup(renderGroup); /** how much bluer the sky is overhead than the air tables have it */ blue = uniform(0).setGroup(renderGroup); /** share of the sky's colour in street light, see `tint` */ warm = uniform(0.46).setGroup(renderGroup); /** photographed clouds, set before the first shader is made */ photo: Photo | null = null
   constructor(env: Env) { this.env = env; this.half = new Uint16Array(AZ * 2 * EL * 4); const t = this.tex = new DataTexture(this.half, AZ * 2, EL, RGBAFormat, HalfFloatType); t.minFilter = t.magFilter = LinearFilter; t.wrapS = t.wrapT = ClampToEdgeWrapping; t.generateMipmaps = false; t.name = 'air' }
   /** Copies the present air into the texture; about 0.1 ms, only when the light has changed. */
   upload() {
@@ -41,11 +42,11 @@ export class Air {
   dome(dir: any, clouds: Clouds | null): any { return Fn(() => this.sky(dir.toVar(), clouds, true))() }
   /** Call inside Fn(). */
   sky(d: any, clouds: Clouds | null, eye: boolean): any {
-    const u = this.env.u, s = u.sunDir as any, cs = dot(d, s), col = this.clear(d).toVar(), left = float(1).toVar(), cover = vec4(0).toVar()
+    const u = this.env.u, s = u.sunDir as any, cs = dot(d, s), col = this.clear(d).toVar(), left = float(1).toVar(), cover = vec4(0).toVar(), photo = clouds ? this.photo : null, p4 = photo ? photo.read(d, eye).toVar() : null
     if (clouds) { cover.assign(clouds.sample(d)); left.assign(cover.a.oneMinus()) }
     // The tables are fitted to the sky up to some 25 degrees, which is what photos show. Above that it goes on getting bluer; seen by the eye only, so the light on the street stays as measured. guess: amounts
     if (eye) col.mulAssign(vec3(1).sub(vec3(0.42, 0.24, 0.06).mul(smoothstep(0.3, 0.95, d.y).mul(this.blue as any))))
-    const c = this.city, to = max(d.x.mul(c.x).add(d.z.mul(c.y)), 0); col.mulAssign(to.mul(to).mul(c.z).mul(exp(max(d.y, 0).mul(-5))).add(1)); const plain = col.toVar()
+    const c = this.city, to = max(d.x.mul(c.x).add(d.z.mul(c.y)), 0); col.mulAssign(to.mul(to).mul(c.z).mul(exp(max(d.y, 0).mul(-5))).add(1)); if (photo) { col.mulAssign(photo.murk(p4, d)); col.assign(photo.far(col, p4, d, clouds!)) } const plain = col.toVar()
     if (eye) {
       If(u.night.greaterThan(0.02), () => {
         // One star per cell of a grid laid on the six sides of a cube; the city's own light drowns all but some sixty in the whole sky, none of them low.
@@ -69,7 +70,7 @@ export class Air {
       // Until the sun is some 7 degrees down the west still glows behind them and they stand dark against it.
       const own = mix(cover.rgb, plain.mul(cover.a).mul(n2.r.mul(0.35).add(0.18).mul(cover.a).add(1)).add((cover.rgb as any).mul(pow(max(dot(d, u.moonDir as any), 0), float(60)))), smoothstep(-0.182, -0.113, s.y).oneMinus()); col.assign(col.mul(left).add(own))
       // Full overcast is one lit sheet, not a torn one: pale at first, slate under heavy rain.
-      const ov = smoothstep(0.62, 0.96, u.cloud).mul(0.8), sheet = (u.hazeAway as any).mul(n2.r.mul(0.5).add(n.r.mul(0.2)).add(0.9)).mul(float(1).sub((u.rain as any).mul(0.35).mul(smoothstep(0, 0.5, d.y)))); col.assign(mix(col, sheet, ov)); col.addAssign(vec3(0.62, 0.70, 1).mul(spark).mul(cover.a.mul(0.7).add(0.1)).mul(exp(d.y.mul(-2))))
+      const ov = smoothstep(0.62, 0.96, u.cloud).mul(photo ? mix(0.8, 0.94, photo.on) : 0.8), soft = n2.r.mul(0.5).add(n.r.mul(0.2)).add(0.9), sheet = (u.hazeAway as any).mul(photo ? mix(soft, float(1.2), photo.on).mul(photo.deck(p4, d)) : soft).mul(float(1).sub((u.rain as any).mul(0.35).mul(smoothstep(0, 0.5, d.y)))); col.assign(mix(col, sheet, ov)); col.addAssign(vec3(0.62, 0.70, 1).mul(spark).mul(cover.a.mul(0.7).add(0.1)).mul(exp(d.y.mul(-2))))
     }
     return col
   }
