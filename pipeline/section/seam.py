@@ -4,7 +4,7 @@ The neighbours stay as they are. Inside their boxes everything is theirs: roads 
 All of it is read from the published files (public/world), so a section can be baked on any computer: the stages' own results (data/build) of the areas before it
 are not in the repository. Those files hold metres to 1 cm, the ground's corners on its grid of 1/256 m."""
 from geo import *
-import struct
+import gzip, struct
 import shapely
 from shapely import LineString, Point, STRtree
 
@@ -13,6 +13,11 @@ SHORT = 12.     # some of their roads were moved after they were cut at the bord
 NEAR = 60.      # metres beyond our tiles up to which a neighbour's roads still matter
 SURF = surfaces(); KEY = {v[0]: k for k, v in SURF.items()}
 _dt = np.dtype([('x', '<u2'), ('z', '<u2'), ('y', '<u2'), ('s', 'u1'), ('ao', 'u1'), ('nx', 'i1'), ('nz', 'i1'), ('u', 'u1'), ('w', 'u1')])
+
+def raw(f):
+    """Some areas keep their files compressed."""
+    with open(f, 'rb') as h: b = h.read()
+    return gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b
 
 class Side:
     """One neighbour, read from its published files."""
@@ -24,7 +29,7 @@ class Side:
             with open(f'{s.dir}/{name}.json') as f: s._[name] = json.load(f)
         return s._[name]
     def grid(s):
-        m = s('height'); return Grid(np.fromfile(f"{s.dir}/{m.get('file', 'height.bin')}", '<i2').reshape(m['nz'], m['nx']) / 100., m['x0'], m['z0'], m['step'])
+        m = s('height'); return Grid(np.frombuffer(raw(f"{s.dir}/{m.get('file', 'height.bin')}"), '<i2').reshape(m['nz'], m['nx']) / 100., m['x0'], m['z0'], m['step'])
 
 _S = []
 def sides():
@@ -85,7 +90,7 @@ def _mesh(kind, i, j):
     """(vertices x, z in metres; their surface or colour; u; wear; triangles) of a published tile, or None."""
     f = f'{PUB}/{kind}/t_{i}_{j}.bin'
     if not os.path.exists(f): return None
-    b = open(f, 'rb').read(); magic, nv, ni, y0, ys = struct.unpack('<4sIIff', b[:20]); assert magic == b'HGR1', f
+    b = raw(f); magic, nv, ni, y0, ys = struct.unpack('<4sIIff', b[:20]); assert magic == b'HGR1', f
     if not nv: return None
     v = np.frombuffer(b, _dt, nv, 20); T = np.frombuffer(b, '<u4' if nv > 65535 else '<u2', ni, 20 + nv * 12).reshape(-1, 3).astype(np.int64)
     return np.stack([np.rint(v['x'].astype(float) * 65536 / 65535) * QU + i * TILE, np.rint(v['z'].astype(float) * 65536 / 65535) * QU + j * TILE], 1), v['s'], v['u'], v['w'], T

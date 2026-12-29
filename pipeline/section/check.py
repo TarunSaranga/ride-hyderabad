@@ -15,7 +15,7 @@ def rim(world, i, j, axis, at):
     try: m = seam._mesh('ground', i, j)
     finally: seam.PUB = keep
     if m is None: return None
-    import struct; b = open(f'{world}/ground/t_{i}_{j}.bin', 'rb').read(); _, nv, _, y0, ys = struct.unpack('<4sIIff', b[:20]); v = np.frombuffer(b, seam._dt, nv, 20); X = m[0]; rise = np.array([next((r for q, r in seam.SURF.values() if q == s), 0) for s in range(256)])
+    import struct; b = seam.raw(f'{world}/ground/t_{i}_{j}.bin'); _, nv, _, y0, ys = struct.unpack('<4sIIff', b[:20]); v = np.frombuffer(b, seam._dt, nv, 20); X = m[0]; rise = np.array([next((r for q, r in seam.SURF.values() if q == s), 0) for s in range(256)])
     k = (np.abs(X[:, axis] - at) < 1e-6) & (np.abs(v['nx'].astype(int)) + np.abs(v['nz'].astype(int)) < 120) & np.isin(v['s'], [seam.SURF[n][0] for n in ('asphalt', 'asphalt_old', 'concrete', 'dirt', 'soil', 'scrub', 'plot', 'plaza', 'shoulder', 'path', 'rock')]); o = np.argsort(X[k, 1 - axis]); return X[k, 1 - axis][o], (v['y'][k] * ys + y0)[o]
 
 def main():
@@ -24,13 +24,13 @@ def main():
     T = np.vstack(theirs) if theirs else np.zeros((0, 4)); line = shapely.boundary(seam.built()); on = [i for i in mine if S and line.distance(Point(N[i, 0], N[i, 2])) < seam.SHORT]
     d = [np.abs(T[:, [0, 2]] - N[i, [0, 2]]).max(1) for i in on]; lost = [N[i, [0, 2]].tolist() for i, q in zip(on, d) if not ((q < .3) & (np.abs(T[:, 1] - N[i, 1]) < 1)).any()]; say(len(lost) <= .05 * len(on), f'roads that go through at the borders: {len(on) - len(lost)} of {len(on)}', 'without a partner:', lost[:8])
     dy = [float(np.abs(T[q.argmin(), 1] - N[i, 1])) for i, q in zip(on, d) if q.min() < .3]; say(max(dy, default=0) < .03, f'steps in the road there: at most {max(dy, default=0) * 100:.1f} cm')
-    h = np.fromfile(f'{WORLD}/height.bin', '<i2').reshape(NZ, NX) / 100.; q, own_ = seam.heights()[:2]; e = float(np.abs(h - q)[own_].max(initial=0)); say(e < .011, f'heights inside the neighbours\' borders: off by at most {e * 100:.1f} cm')
+    h = np.frombuffer(seam.raw(f'{WORLD}/height.bin'), '<i2').reshape(NZ, NX) / 100.; q, own_ = seam.heights()[:2]; e = float(np.abs(h - q)[own_].max(initial=0)); say(e < .011, f'heights inside the neighbours\' borders: off by at most {e * 100:.1f} cm')
     Far = seam.far(); n = same = 0
     if not Far.is_empty:
         shapely.prepare(Far)
         for i, j in tiles():
             if not Far.intersects(shapely.box(i * TILE, j * TILE, (i + 1) * TILE, (j + 1) * TILE)): continue
-            a, b = (np.fromfile(f'{w}/surf/t_{i}_{j}.bin', np.uint8).reshape(1024, 1024) for w in (TILES, seam.PUB)); x, z = np.meshgrid(i * TILE + (np.arange(1024) + .5) / 4, j * TILE + (np.arange(1024) + .5) / 4); k = shapely.contains_xy(Far, x, z); n += k.sum(); same += (a[k] == b[k]).sum()
+            a, b = (np.frombuffer(seam.raw(f'{w}/surf/t_{i}_{j}.bin'), np.uint8).reshape(1024, 1024) for w in (TILES, seam.PUB)); x, z = np.meshgrid(i * TILE + (np.arange(1024) + .5) / 4, j * TILE + (np.arange(1024) + .5) / 4); k = shapely.contains_xy(Far, x, z); n += k.sum(); same += (a[k] == b[k]).sum()
         say(same > .995 * n, f'surfaces inside the neighbours\' borders: {same / max(n, 1):.3%} the same')
     worst, where = 0., None      # the outer edges of our tiles against the tiles beside them that stay as they are
     for i, j in tiles():
