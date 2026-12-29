@@ -292,4 +292,5 @@ class Town:
 
 def pillars(area):
     """Bridge pillars as the game puts them: [[x, z, radius], ...]."""
-    return json.loads(subprocess.check_output(['node', str(Path(__file__).with_name(area) / 'posts.mjs')], stderr=subprocess.DEVNULL))
+    own = Path(__file__).with_name(area) / 'posts.mjs'; run = [str(own)] if own.exists() else [str(Path(__file__).with_name('section') / 'posts.mjs'), str(WORLD)]
+    return json.loads(subprocess.check_output(['node', *run], stderr=subprocess.DEVNULL))

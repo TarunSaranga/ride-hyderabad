@@ -35,7 +35,9 @@ def osm():
         else: print(k, 'FAILED'); sys.exit(1)
 def overture():
     """Boxes only (position, size, height): enough for blocks seen from kilometres away."""
-    import duckdb; t0 = time.time(); c = duckdb.connect()
+    import duckdb; t0 = time.time()
+    for v in ('AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN'): os.environ.pop(v, None)      # the bucket is public and refuses keys it does not know
+    c = duckdb.connect()
     c.execute("SET memory_limit='1200MB'; SET threads=4; INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'")
     c.execute(f"""COPY (SELECT (bbox.xmin+bbox.xmax)/2 AS lon, (bbox.ymin+bbox.ymax)/2 AS lat,
       (bbox.xmax-bbox.xmin)*{MX} AS w, (bbox.ymax-bbox.ymin)*{MZ} AS d, height AS h, num_floors AS f

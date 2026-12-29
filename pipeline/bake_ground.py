@@ -32,6 +32,23 @@ def deck_ids(decks):
             if i not in taken: ids[k] = i; taken.add(i)
     return ids
 
+def water_boxes(W):
+    """x0, z0, x1, z1, level of every lake, a metre round it, apart from each other. Where a lake's box reaches into another's, both are cut into strips along their shores."""
+    import shapely
+    def boxes(w, strip):
+        x0, z0, x1, z1 = w['poly'].bounds
+        if not strip: return [[r2(x0 - 1), r2(z0 - 1), r2(x1 + 1), r2(z1 + 1), w['y']]]
+        out = []
+        for z in np.arange(z0, z1, strip):
+            for g in shapely.get_parts(shapely.union_all([p.envelope for p in shapely.get_parts(shapely.clip_by_rect(w['poly'], x0, z, x1, min(z + strip, z1)).buffer(.3))])): a, _, b, _ = g.bounds; out.append([r2(a - .7), r2(z - 1 if z == z0 else z), r2(b + .7), r2(z + strip if z + strip < z1 else z1 + 1), w['y']])
+        return out
+    clash = lambda a, b: a[4] != b[4] and not (a[0] >= b[2] or a[2] <= b[0] or a[1] >= b[3] or a[3] <= b[1]); part = [0.] * len(W)
+    for strip in (0., 16., 4., 1.):
+        B = [boxes(w, s) for w, s in zip(W, part)]; bad = {k for i in range(len(W)) for j in range(i) if any(clash(a, b) for a in B[i] for b in B[j]) for k in (i, j)}
+        if not bad: break
+        part = [{0.: 16., 16.: 4.}.get(s, 1.) if k in bad else s for k, s in enumerate(part)]
+    assert not bad, ('lakes too close to each other', [W[k]['name'] for k in bad]); return [b for q in B for b in q]
+
 def tables():
     c = Clock(); L, P = load('level'), load('polys'); os.makedirs(WORLD, exist_ok=True)
     P['decks'] = [d for d in P['decks'] if not d.get('given')]      # those of a neighbouring area stand in its own table
@@ -40,13 +57,7 @@ def tables():
     if AREA != 'hitec':
         # The surface tiles identify water precisely. The non-overlapping
         # boxes select its elevation, even before any renderer has started.
-        bounds = []
-        for w in L['water']:
-            if w.get('given') or w['poly'].is_empty: continue
-            x0,z0,x1,z1 = w['poly'].bounds
-            b = [r2(x0-1),r2(z0-1),r2(x1+1),r2(z1+1),w['y']]
-            assert all(b[0]>q[2] or b[2]<q[0] or b[1]>q[3] or b[3]<q[1] for q in bounds)
-            bounds.append(b)
+        bounds = water_boxes([w for w in L['water'] if not w.get('given') and not w['poly'].is_empty])
         heights['waters'] = bounds
     dump('height.json', heights)
     W = []
@@ -102,7 +113,9 @@ def tables():
         for (k, q), sg in zip(L_, (1, -1)):
             p = D[k]['pts']; J = p[q]; nx = p[1 if q == 0 else -2]; w = .5 / max(math.hypot(nx[0] - J[0], nx[2] - J[2]), .6); new = [round(J[0] + sg * m[0] * .5, 3), round(J[1] + (nx[1] - J[1]) * w, 3), round(J[2] + sg * m[1] * .5, 3)]; p.insert(1 if q == 0 else len(p) - 1, new)
     dump('decks.json', D)
-    dump('bumps.json', load('paint')['bumps'] if os.path.exists(f'{BUILD}/paint.pkl') else [])
+    B = load('paint')['bumps'] if os.path.exists(f'{BUILD}/paint.pkl') else []
+    if AREA not in ('hitec', 'miyapur', 'kondapur'): B = [b for b in B if not any(q[0] <= b[0] <= q[2] and q[1] <= b[1] <= q[3] for q in map(borders, (a for a in AREAS['areas'] if a['id'] != AREA)))]      # those of a neighbour stand in its own table
+    dump('bumps.json', B)
     c(f'tables: {len(N)} nodes, {len(out)} edges, {len(D)} decks')
 
 THICK = {'cable': 1.9, 'flyover': 1.7, 'underpass': 0.9, 'metro': 2.1, 'foot': 0.5, 'ramp': 0.9}
@@ -134,7 +147,7 @@ def publish():
     print('  published', n, 'files')
 
 def main():
-    a = sys.argv[1:]; mine = sorted(str(p) for p in __import__('pathlib').Path(f'{ROOT}/pipeline/{AREA}').glob('*.py')) if own('roads') else []      # an area's own recipes count for every stage
+    a = sys.argv[1:]; mine = sorted(str(p) for d in (AREA, 'section') if d == AREA or AREA not in ('hitec', 'miyapur', 'kondapur') for p in __import__('pathlib').Path(f'{ROOT}/pipeline/{d}').glob('*.py')) if own('roads') else []      # an area's own recipes count for every stage
     if a == ['publish']: publish(); subprocess.run([sys.executable, __file__, 'manifest'], check=True, env={k: v for k, v in os.environ.items() if k not in ('HYD_WORLD', 'HYD_BUILD')}); return
     if not a:
         rerun = False

@@ -1,0 +1,69 @@
+"""Heights of a new section at its borders; called by roads_profile.py. A section's own readings go into pipeline/<area>/facts.py: known(E), pins(E, e, p), survey(), each as described there; all optional."""
+from geo import *
+import shapely
+from shapely import LineString, Point
+from scipy.ndimage import distance_transform_edt
+from . import seam
+
+FACTS = own('facts')
+BLEND = 52.      # metres over which the ground passes from the neighbours' heights to ours
+
+def water(W):
+    """Lakes that a border cuts have one level, the neighbour's; what lies inside its borders is in its own tables."""
+    R = seam.far(); out = []
+    theirs = [(shapely.Polygon(w['rings'][0]).buffer(0), w) for s in seam.sides() for w in s('water')]
+    for w in W:
+        if R.is_empty or not w['poly'].intersects(R): out.append(w); continue
+        q = w['poly'].difference(R.buffer(.01)); hit = sorted(((g.intersection(w['bed'].buffer(2)).area, o['y']) for g, o in theirs if g.intersects(w['bed'].buffer(2))), reverse=True); w = dict(w, y=hit[0][1] if hit else w['y'])
+        if q.area > 60: out.append(dict(w, poly=q)); print(f"    {w['name']} goes on beyond the border, level {w['y']}")
+    return out
+
+def known(E):
+    """Heights of the neighbours' roads, vertex by vertex: they are not solved again."""
+    out = [(i, float(k), float(y), 60.) for i, e in enumerate(E) if e.get('given') and not (e['bridge'] or e['tunnel'] or e['emb']) for k, y in zip(cum(e['p']), e['y0'])]
+    return out + (FACTS.known(E) if hasattr(FACTS, 'known') else [])
+
+_H = {}
+def _theirs():
+    if 'h' not in _H: _H['h'], _H['own'] = seam.heights(); _H['d'] = distance_transform_edt(~_H['own']) * STEP if _H['own'].any() else np.full((NZ, NX), 1e9)
+    return _H['h'], _H['own'], _H['d']
+
+def hold(E, goal, wr, near):
+    h, own_, d = _theirs(); t = np.clip(1 - d / BLEND, 0, 1); w = np.where(np.isnan(h), 0, 400 * t ** 3 * (near > 5.7)); m = (w > wr) & ~own_
+    goal[m], wr[m] = h[m], w[m]; goal[own_], wr[own_] = h[own_], 1e7
+
+def force(h):
+    q, own_, _ = _theirs(); out = np.where(own_, q, h)
+    if own_.any(): print(f'    heights inside the borders kept; largest change undone {np.abs(out - h).max():.2f} m')
+    return out
+
+_D = {}
+def decks(E):
+    _D['d'] = seam.decks(E); return list(_D['d'])
+
+def ends(E, st):
+    """Heights where our decks go on from a neighbour's deck."""
+    return {n: float(d['y'][0 if d['e']['a'] == n else -1]) for s in st for n in (s['a'], s['b']) for d in _D.get('d', []) if d['e'] is not None and n in (d['e']['a'], d['e']['b'])}
+
+def pins(E, e, p):
+    """The same slope behind the border as in front of it: the first two samples of ours lie on the tangent of their last ones."""
+    out = list(FACTS.pins(E, e, p)) if hasattr(FACTS, 'pins') else []; sc = cum(p)
+    for d in _D.get('d', []):
+        f = d['e']
+        if f is None or e.get('given'): continue
+        for n, k, m in ((f['a'], 0, 1), (f['b'], -1, -2)):
+            if n not in (e['a'], e['b']): continue
+            u = np.hypot(*(d['p'][k] - d['p'][m])); g = (d['y'][k] - d['y'][m]) / u; q = range(1, min(3, len(p))) if e['a'] == n else range(len(p) - 2, max(len(p) - 4, -1), -1)
+            for i in q: a = min(i, len(p) - 2); s = sc[i] if e['a'] == n else sc[-1] - sc[i]; out.append((a, float(i - a), float(d['y'][k] + g * s), 8000.))
+    return out
+
+def survey(): return FACTS.survey() if hasattr(FACTS, 'survey') else []
+
+def below(under, g):
+    """Railway tracks count as something to pass over: 6.5 m free height (guess: electrified line, 6.25 m is the least the railway asks for)."""
+    for e in load_osm('roads'):
+        if e['tags'].get('railway') != 'rail' or len(e.get('geometry', [])) < 2 or e['tags'].get('bridge') or e['tags'].get('tunnel'): continue
+        p = resample(way_xz(e), 8.); k = np.flatnonzero((p[:, 0] > TX0) & (p[:, 0] < TX1) & (p[:, 1] > TZ0) & (p[:, 1] < TZ1))
+        if len(k) < 2: continue
+        p = p[k[0]:k[-1] + 1]; under.items.append((LineString(p), p, g.at(p[:, 0], p[:, 1]) + 1.0, 3.2, {'cls': 'rail', 'w': 3.2, 'a': None, 'b': None}, 0.0))
+    under.t = None

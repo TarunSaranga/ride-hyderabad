@@ -19,16 +19,22 @@ else: PLAY = (LAT0 - _area['box'][3] / MZ, LON0 + _area['box'][0] / MX, LAT0 - _
 PX0, PX1 = (PLAY[1] - LON0) * MX, (PLAY[3] - LON0) * MX     # play area in metres
 PZ0, PZ1 = -(PLAY[2] - LAT0) * MZ, -(PLAY[0] - LAT0) * MZ
 HITEC = AREA == 'hitec'       # steps with coordinates and lists of HITEC City run only there
-if AREA == 'kondapur': PZ1 = -(AREAS['areas'][0]['fetch'][2] - LAT0) * MZ      # the line where HITEC City's roads really end: -2434.696, in the table of areas rounded to -2435
+_h = AREAS['areas'][0]['fetch']; HITEC_EDGES = ((_h[1] - LON0) * MX, (_h[3] - LON0) * MX), (-(_h[2] - LAT0) * MZ, -(_h[0] - LAT0) * MZ)
+def borders(a):
+    """x0, z0, x1, z1 of an area. HITEC City's roads really end at x +-2230.452 and z +-2434.696, in the tables of areas rounded to whole metres: a border that lies there is moved onto that line."""
+    if a['id'] == 'hitec': (x0, x1), (z0, z1) = HITEC_EDGES; return x0, z0, x1, z1
+    return tuple(next((q for q in HITEC_EDGES[k % 2] if abs(q - v) < 1), float(v)) for k, v in enumerate(a['box']))
+if not HITEC: PX0, PZ0, PX1, PZ1 = borders(_area)
 def own(part):
-    """The module pipeline/<area>/<part>.py with what only this area needs, or None."""
+    """The module pipeline/<area>/<part>.py with what only this area needs; a new section without one gets pipeline/section/<part>.py; or None."""
     import importlib, importlib.util
-    try: found = importlib.util.find_spec(f'{AREA}.{part}')
-    except ModuleNotFoundError: found = None
-    return importlib.import_module(f'{AREA}.{part}') if found else None
+    for d in (AREA,) if AREA in ('hitec', 'miyapur', 'kondapur') else (AREA, 'section'):
+        try: found = importlib.util.find_spec(f'{d}.{part}')
+        except ModuleNotFoundError: found = None
+        if found: return importlib.import_module(f'{d}.{part}')
 TILE = 256.0
-TI0, TI1 = math.floor(PX0 / TILE), math.floor(PX1 / TILE)   # inclusive tile range
-TJ0, TJ1 = math.floor(PZ0 / TILE), math.floor(PZ1 / TILE)
+TI0, TI1 = math.floor(PX0 / TILE), math.ceil(PX1 / TILE) - 1   # inclusive tile range; a border on a tile's edge does not start another tile (hasTile in src/core/geo.ts)
+TJ0, TJ1 = math.floor(PZ0 / TILE), math.ceil(PZ1 / TILE) - 1
 TX0, TX1, TZ0, TZ1 = TI0 * TILE, (TI1 + 1) * TILE, TJ0 * TILE, (TJ1 + 1) * TILE
 STEP = 4.0
 NX, NZ = int((TX1 - TX0) / STEP) + 1, int((TZ1 - TZ0) / STEP) + 1
