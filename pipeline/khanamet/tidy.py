@@ -2,7 +2,8 @@
 
     HYD_AREA=khanamet HYD_WORLD=$PWD/data/build/world data/.venv/bin/python pipeline/khanamet/tidy.py
 
-Left out: what stands in place of a building that is known better (measured by laser, with floors on the map, set by hand, or a landmark), the tents of a fair on HITEX's yard, and what lies on a road.
+Left out: what stands in place of a building that is known better (measured by laser, with floors on the map, set by hand, or a landmark), the rim of a large building that the height map shows wider than
+its outline, the tents of a fair on HITEX's yard, and what lies on a road.
 Cut: the lanes; and in the crowded quarter north of the railway a closed block into houses of about 15 by 17 m, because the height map does not show where one house ends. guess: those houses' sizes."""
 import json, math, os, sys
 from pathlib import Path
@@ -35,12 +36,14 @@ def houses(p):
 def main():
     raw = read(HERE / 'traced.json'); head = raw.pop('_'); T = {k: Polygon(p) for k, p in raw.items()}
     if head.get('sorted'): sys.exit('already sorted: run trace.py first')
-    known = set(read(HERE / 'readings.json')['buildings']) | set(read(HERE / 'laser.json')); better = [Polygon(b['p']) for b in read(f'{WORLD}/buildings/all.json') if b['id'].split('.')[0] in known or b.get('lm') or b['src'] in ('tag', 'dossier', 'laser')]
+    rows = read(f'{WORLD}/buildings/all.json'); known = set(read(HERE / 'readings.json')['buildings']) | set(read(HERE / 'laser.json')); better = [Polygon(b['p']) for b in rows if b['id'].split('.')[0] in known or b.get('lm') or b['src'] in ('tag', 'dossier', 'laser')]
     tree = shapely.STRtree(better); roads = shapely.union_all([LineString([(q[0], q[2]) for q in e['pts']]).buffer(e['w'] / 2 + .6, cap_style='flat') for e in read(f'{WORLD}/roads.json')['edges'] if e['cls'] != 'foot' and len(e['pts']) > 1])
-    out = {}; why = dict(better=0, fair=0, road=0)
+    olds = shapely.STRtree(list(T.values())); L = list(T.values()); large = [p for p in (Polygon(b['p']) for b in rows) if p.area > 450 and not any(L[k].intersection(p).area > .4 * p.area for k in olds.query(p, predicate='intersects'))]; halo = shapely.STRtree(large)
+    out = {}; why = dict(better=0, rim=0, fair=0, road=0)
     for i, p in T.items():
         if p.intersects(FAIR): why['fair'] += 1; continue
         if any(better[k].intersection(p).area > .25 * min(p.area, better[k].area) for k in tree.query(p, predicate='intersects')): why['better'] += 1; continue
+        if any(large[k].buffer(7).intersection(p).area > .5 * p.area for k in halo.query(p, predicate='dwithin', distance=6)): why['rim'] += 1; continue
         q = p.difference(roads); q = largest(q) if q.area else q
         if q.area < .6 * p.area or q.area < 60 or lib.width(q) < 6: why['road'] += 1; continue
         q = largest(q.simplify(.4)); L = houses(q) if q.area > 700 and CROWDED.contains(q.centroid) else [Polygon(q.exterior)]

@@ -22,7 +22,7 @@ The "quarry" at (320, -2560) is a pond (OpenStreetMap way 1199771915) at the foo
 - Towers checked against pictures and against what the builders say: Kohinoor (7 towers), Indis One City (5 towers of 32 floors).
 
 ## Houses that no map has
-OpenStreetMap and Overture lack many newer buildings, above all in the crowded quarter north of the railway. `pipeline/section/trace.py` found 812 blocks in the height map of 2023; `tidy.py` leaves out 118 of them (where a better known building stands, tents on HITEX's yard, blocks that lie on roads) and cuts large closed blocks north of the railway into houses. That gives 853 outlines, 20 hectares of roofs, in `traced.json`. Place and height are good to a few metres. guess: where one house ends and the next begins.
+OpenStreetMap and Overture lack many newer buildings, above all in the crowded quarter north of the railway. `pipeline/section/trace.py` found 812 blocks in the height map of 2023; `tidy.py` leaves out 169 of them (where a better known building stands, the rims of large buildings, tents on HITEX's yard, blocks that lie on roads) and cuts large closed blocks north of the railway into houses. That gives 797 outlines, 19 hectares of roofs, in `traced.json`. Place and height are good to a few metres. guess: where one house ends and the next begins.
 
 Order: bake once without `traced.json`, `trace.py`, `tidy.py`, then `bake from buildings`.
 
