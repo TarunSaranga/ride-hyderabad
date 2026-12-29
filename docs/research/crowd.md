@@ -16,6 +16,7 @@ game uses them, which numbers are guesses, and how to connect to it.
 | `pack.ts`, `extra.ts`, `gear.ts`, `bag.ts`, `looks.ts` | bodies and clips from `public/assets/people`, clips made from them, carried things, backpack and lanyard laid on the body, clothes and their patterns |
 | `life.ts` | wind in clothes, blinking, talking lips: what is worked out from the bodies while loading, who blinks and talks when, and the shader parts for both drawers |
 | `render.ts`, `index.ts`, `riders.ts` | GPU skinning, level of detail, shadows; the System; bodies for the riders of the traffic |
+| `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs: the numbers (tested in node), and the few lines of shader that use them |
 | `talk.ts`, `lines.json` | what they say (120 lines of `chatter.md`, made by `bake/lines.mjs`) |
 | `standin.ts` | plain figures, only when the pack cannot be read |
 
@@ -98,6 +99,16 @@ A walk clip is moved on by the distance walked, not by time: `phase += metres / 
 The recorded jog is corrected when it is loaded (`calm()`): the women's standing foot hung about 5 cm over the ground, one hand rose above the shoulder, and
 the ground speed is now that of the planted foot (men 2.57, women 2.34 m/s). One frame of the push-off still dips 2.6 cm into the ground.
 
+**Slopes and kerbs** (`feet.ts`). The clips know only level floors and a person has one height. For people within 36 m (times the factor of the quality) each foot gets the height
+and tilt of the ground under it: the knee bends, the body comes down until the lower foot reaches, saree and kurta follow the knees. The shader adds these turns and shifts of the leg
+bones to the finished pose, from a small table (96 people); who needs none keeps the clip as it is.
+- A foot in the air knows from its clip where it will come down. It rises early to get onto a kerb and stays up long to get off one. If the edge would lie under the shoe, the step gets up to 5 cm longer or shorter.
+- The game's ground knows kerbs in squares of 25 cm, whose edge is 8 cm (median) and 21 cm (worst tenth) off the drawn one, measured at 321 places round (-60, 255). For feet, `tread()` lets the 4 x 4 squares round a point vote: 4 and 8 cm.
+- Not for who sits, lies, gets off a bus or stands on a raised floor. More than 45 cm up or down is a wall or a drop, no step (guess); a foot tilts by 45 % at most (guess).
+- In the tests, on a slope of 12 %, the standing foot of a walker was up to 3.6 to 7.2 cm off the ground (by clip, up and down the slope) and is at most 1.2 cm off now; at a kerb of 17 cm the body moved up at 2.4 m/s and now at 0.5 to 1.2.
+- The clips `brisk` and `phone_walk` slide back about 12 cm where their end meets their beginning; there a foot is now and then wrong at an edge (18 of 119,000 pictures).
+- Main thread: 0.12 ms a picture for 45 people in reach, 0.14 ms for 60 (29 December 2026, software-drawn browser on a cloud machine). The cost on a graphics chip is not measured.
+
 ## Drawing
 - One data row per person (8 texels), one animation texture, one atlas. Near people: one instanced draw per body and level. Far people, carried
   things and shadows: one shared draw each that pulls triangles in packets of the index buffer, so the number of draws does not grow with the number
@@ -119,7 +130,7 @@ the ground speed is now that of the planted foot (men 2.57, women 2.34 m/s). One
 - A sleeping dog that hears something lifts its head (`wake()` in `extra.ts`, 13 cm) before it turns it, so the head does not go through the body.
 
 ## Debug
-`?people=lineup` puts bodies and clips in rows. `?beasts=0` leaves the animals out. `?skip=people` turns the system off.
+`?people=lineup` puts bodies and clips in rows. `?beasts=0` leaves the animals out. `?feet=0` leaves the feet as the clip has them. `?skip=people` turns the system off.
 In the console: `(await import('/src/people/index.ts')).crowd`, `.animals`, `.spots`.
 
 ## Measured (24 December 2026, `npm run perf -- --ab skip=people`, exclusive slot, other agents' work on the machine)

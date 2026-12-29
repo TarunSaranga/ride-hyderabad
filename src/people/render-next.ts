@@ -12,6 +12,7 @@ import { HURT, wound } from './wounds'
 import { scatter } from './scatter'
 import { columns, fold, TALL } from './fold'
 import { look, paint, shade, speak, stir } from './life'
+import { legTable, plant, shift } from './feet-shader'
 import { WEAVES } from './looks'
 
 export const ROWS = 384, COLS = 8, PKT = 64 // people rows, texels per person, triangles per packet
@@ -21,7 +22,7 @@ const N: any = null; void N
 /** Everything on the GPU for one pack: textures, materials and the two ways of drawing. */
 export class CrowdDraw {
   pack: PackData; /** per person: see fill() in index.ts */ data = new Float32Array(ROWS * COLS * 4); palette = new Uint8Array(ROWS * 16 * 4); ids = new Float32Array(IDS * 4); packets = new Float32Array(PK * 4)
-  tData: DataTexture; tPal: DataTexture; tIds: DataTexture; tPk: DataTexture; tAnim: DataTexture; /** eight rows for limp bodies */ tDoll: DataTexture; readonly dolls = new Float32Array(64 * 8 * 4); dollDirty = false; tVert: DataTexture; tIdx: DataTexture; tColor: Texture
+  tData: DataTexture; tPal: DataTexture; tIds: DataTexture; tPk: DataTexture; tAnim: DataTexture; /** eight rows for limp bodies */ tDoll: DataTexture; readonly dolls = new Float32Array(64 * 8 * 4); dollDirty = false; /** legs that fit the ground (feet.ts) */ readonly tLegs = legTable(); legs = 0; tVert: DataTexture; tIdx: DataTexture; tColor: Texture
   kinds: Kind[] = []; far!: Mesh; cast!: Mesh; blobs!: Mesh; mat: MeshStandardNodeMaterial; matFar: MeshStandardNodeMaterial; /** with bruises and blood */ matHurt: MeshStandardNodeMaterial | null = null; nIds = 0; nPk = 0; palDirty = true; tris = 0; /** What differs between people, riders and animals is a number here, not another shader text: three keeps one GPU program for each text, and compiling one takes half a second. */ private u = { rows: uniform(1), /** texels across the table of poses */ wide: uniform(64), beast: uniform(0), four: uniform(0) }; private weaves = uniformArray(WEAVES.flatMap(w => [0, 4, 8].map(k => new Vector4(w[k], w[k + 1], w[k + 2], w[k + 3]))), 'vec4') as any; private lamp: ((p: any, n: any, night: any) => any) | null = null
   constructor(ctx: Ctx, pack: PackData, name: string, o: { /** four legs: other bones turn with the head */ beast?: boolean; tilt?: boolean; lamp?: ((p: any, n: any, night: any) => any) | null; /** use the big textures of another draw of the same pack */ share?: CrowdDraw; /** only the two shared draws, for riders */ pulled?: boolean; /** four bones a vertex in the shared draw too */ exact?: boolean; /** can be hurt */ wounds?: boolean } = {}) {
     this.pack = pack; this.u.rows.value = pack.rows; this.u.wide.value = 64 * columns(pack.rows); this.u.beast.value = o.beast ? 1 : 0; this.u.four.value = o.exact ? 1 : 0; this.lamp = o.lamp ?? null; { const cut = (ctx.params.get('cut') ?? '').split(','); this.life = { wind: !cut.includes('wind'), face: !cut.includes('faces') } } const data = (a: any, w: number, h: number, f: any, t: any, filter: any = NearestFilter) => { const x = new DataTexture(a, w, h, f, t); x.minFilter = x.magFilter = filter; x.wrapS = x.wrapT = ClampToEdgeWrapping; x.generateMipmaps = false; x.colorSpace = NoColorSpace; x.needsUpdate = true; return x }
@@ -74,6 +75,7 @@ export class CrowdDraw {
     p.assign(vec3(q.x.mul(cy).sub(q.y.mul(sy)).add(d2.z), p.y, q.x.mul(sy).add(q.y.mul(cy)).add(d2.w))); n.assign(vec3(n.x.mul(cy).sub(n.z.mul(sy)), n.y, n.x.mul(sy).add(n.z.mul(cy))))
     p.mulAssign(d1.w)
     if (this.life.wind) stir(E, p, n, loose.div(255).mul(select(own.and(zone.greaterThan(0.5)).and(zone.lessThan(3.5)), float(1), float(0))).toVar(), d0.xyz, d0.w)
+    plant(this.tLegs, (D(3) as any).w.toVar(), J, W, exact || (this.u.four as any).greaterThan(0.5), p, n)
     { // nose up by x, right wing down by y, about a point z metres above the ground
       const t4: any = D(4).toVar(), cp = cos(t4.x), sp = sin(t4.x), cr = cos(t4.y), sr = sin(t4.y), lean = (v: any): any => { const a = vec3(v.x.mul(cr).sub(v.y.mul(sr).negate()), v.y.mul(cr).sub(v.x.mul(sr)), v.z).toVar(); return vec3(a.x, a.y.mul(cp).sub(a.z.mul(sp)), a.y.mul(sp).add(a.z.mul(cp))) }
       const up = vec3(0, t4.z, 0); p.assign(lean(p.sub(up)).add(up)); n.assign(lean(n))
@@ -127,7 +129,7 @@ export class CrowdDraw {
     const m = new MeshBasicNodeMaterial(); m.name = 'people-blob'; m.transparent = true; m.depthWrite = false; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; m.fog = false
     const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array([-1, 0, -1, -1, 0, 1, 1, 0, 1, 1, 0, -1]), 3)); g.setAttribute('uv', new BufferAttribute(new Float32Array([0, 0, 0, 1, 1, 1, 1, 0]), 2)); g.setIndex([0, 1, 2, 0, 2, 3]); g.boundingSphere = new Sphere(new Vector3(), 1e9)
     const base = uniform(0).onObjectUpdate(({ object }: any) => object.userData.base) as any, a = varying(float(0), 'v_blob')
-    m.positionNode = Fn(() => { const i = int(base).add(int(instanceIndex)), row = int((textureLoad(this.tIds, ivec2(i.bitAnd(int(255)), i.shiftRight(int(8)))) as any).x), d0: any = textureLoad(this.tData, ivec2(int(0), row)), d1: any = textureLoad(this.tData, ivec2(int(1), row)), d2: any = textureLoad(this.tData, ivec2(int(2), row)), d3: any = textureLoad(this.tData, ivec2(int(3), row)); a.assign(d2.y.mul(d3.x)); const p: any = positionLocal.mul(d3.y), c = cos(d0.w), s = sin(d0.w), z = p.z.mul(d3.z); return vec3(p.x.mul(c).sub(z.mul(s)), 0.025, p.x.mul(s).add(z.mul(c))).add(d0.xyz) })()
+    m.positionNode = Fn(() => { const i = int(base).add(int(instanceIndex)), row = int((textureLoad(this.tIds, ivec2(i.bitAnd(int(255)), i.shiftRight(int(8)))) as any).x), d0: any = textureLoad(this.tData, ivec2(int(0), row)), d1: any = textureLoad(this.tData, ivec2(int(1), row)), d2: any = textureLoad(this.tData, ivec2(int(2), row)), d3: any = textureLoad(this.tData, ivec2(int(3), row)); a.assign(d2.y.mul(d3.x)); const p: any = positionLocal.mul(d3.y), c = cos(d0.w), s = sin(d0.w), z = p.z.mul(d3.z); return vec3(p.x.mul(c).sub(z.mul(s)), float(0.025).sub(shift(d3.w)), p.x.mul(s).add(z.mul(c))).add(d0.xyz) })()
     const r = length(uv().sub(0.5)).mul(2); m.colorNode = vec4(0, 0, 0, smoothstep(1, 0.1, r).mul(a).mul(0.64)); const d = new Mesh(g, m); d.name = name + '-blobs'; d.frustumCulled = false; d.matrixAutoUpdate = false; d.renderOrder = 2; d.count = 0; d.visible = false; d.userData.base = 0; ctx.scene.add(d); return d
   }
   begin() { this.nIds = 0; this.nPk = 0; this.tris = 0; for (const k of this.kinds) k.n = 0; this.farStart = 0 }
@@ -146,7 +148,7 @@ export class CrowdDraw {
     let o = 0; for (const k of this.kinds) { const d = k.draw; d.visible = k.n > 0; d.count = k.n; if (!k.n) continue; if (this.matHurt) d.material = this.anyHurt(k) ? this.matHurt : this.mat; d.userData.base = o; for (let i = 0; i < k.n && o < IDS; i++) this.ids[o++ * 4] = k.list[i]; this.tris += k.n * k.mesh.lods[k.lod].ni / 3 }
     const b = this.blobs; b.userData.base = o; let n = 0; for (; n < nBlob && o < IDS; n++) this.ids[o++ * 4] = blob[n]; b.count = n; b.visible = n > 0
     const c = this.cast; c.count = this.nPk - this.farStart; c.visible = c.count > 0; c.userData.base = this.farStart
-    this.tData.needsUpdate = true; this.tIds.needsUpdate = true; if (this.nPk) this.tPk.needsUpdate = true; if (this.dollDirty) { this.dollDirty = false; this.tDoll.needsUpdate = true } if (this.palDirty) { this.palDirty = false; this.tPal.needsUpdate = true }
+    this.tData.needsUpdate = true; this.tIds.needsUpdate = true; if (this.legs) this.tLegs.needsUpdate = true; if (this.nPk) this.tPk.needsUpdate = true; if (this.dollDirty) { this.dollDirty = false; this.tDoll.needsUpdate = true } if (this.palDirty) { this.palDirty = false; this.tPal.needsUpdate = true }
   }
   get draws() { let n = 0; for (const k of this.kinds) if (k.n) n++; return n + (this.far.visible ? 1 : 0) + (this.blobs.visible ? 1 : 0) }
 }
