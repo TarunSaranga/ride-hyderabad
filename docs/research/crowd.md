@@ -99,6 +99,7 @@ the ground speed is now that of the planted foot (men 2.57, women 2.34 m/s). One
   of bodies.
 - There are no picture impostors: the coarsest body has about 470 triangles, still walks, and costs less than the switch to a card would show.
 - Patterns on cloth are computed in the shader from the place on the body in its rest pose (`WEAVES`, `cover()` in `looks.ts`), averaged over the pixel, so stripes
+- Light spreads in skin (`scatter.ts`): the edge between light and shade is softened by how far red, green and blue travel in skin against how round the body is there (`bend.ts`, worked out once at the start), and ears and fingers let light from behind through. Walkers, riders and the player share it. `?cut=skin` shows people without it.
   do not shimmer. One shader text
   (`render-next.ts`) draws people, riders and animals; on WebGL2 the older one (`render.ts`) stays until the new one has been looked at there (`?cloth=0`, `?cloth=1` choose by hand).
 - The baked occlusion in the pack is 0 on the throat under every collar. The shader lifts it to at least 0.45 on skin and 0.2 elsewhere, or there is a black hole in the shade.
