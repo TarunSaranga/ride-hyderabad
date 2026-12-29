@@ -52,7 +52,11 @@ Kerb faces are part of this mesh. Lane paint is in `paint/t_i_j.bin` with the sa
 ### `buildings/t_i_j.json`
 `[{ id, p: [[x,z]...], holes?, y, h, lv, use, style, seed, col, name?, lm?, shop? }]`, footprints counter-clockwise seen from above.
 `use`: it|office|apartments|house|shop|mall|hotel|hospital|school|worship|industrial|shed|site.
-`style` is an id from `src/build/styles.ts`. `lm` names the landmark module that replaces the generic building. `src` tells where `h` came from (dossier|tag|laser|raster|guess). `h` counts from `y`, the lowest ground along the outline; `dy` is how far the ground rises along it. Ids `g<x>_<z>` are outlines traced from the height raster, `<id>.b` is the second part of a split building. The game reads the pack `buildings/all.json`, which `pipeline/bake_buildings.py` writes last; bake buildings, then towers, again after every ground bake.
+`style` is an id from `src/build/styles.ts`. `lm` names the landmark module that replaces the generic building. `src` tells where `h` came from (dossier|tag|laser|raster|guess). `h` counts from `y`, the lowest ground along the outline; `dy` is how far the ground rises along it. Ids `g<x>_<z>` are outlines traced from the height raster, `<id>.b` is the second part of a split building. `buildings/all.json` is the full list of an area; the bake, the tools and the tests read it, the game does not. Bake buildings, then towers, again after every ground bake.
+
+### `buildings/b_i_j.json` and `buildings/index.json`
+What the game reads instead of the full list, cut from it by `node src/build/pack.mjs` (all areas; the last step after anything that writes `all.json` or `towers.json`; `--check` only says whether it was forgotten, as `tests/build-blocks.test.ts` does). One file for each square of 1024 m, `x = -256 + 1024 i`, `z = -512 + 1024 j`, with the same records in the same order. A record with `rim: 1` is at home in a neighbouring block and is there only because a wall looks up to 14 m out. So a new area can change block files of the area beside it. `index.json` has `blocks` (`[i, j, buildings]`), `special` (buildings with a name, a shop or a landmark: their lettering is one texture for the whole map) and `looks` (one building for each look, for reflections).
+`src/build/blocks.ts` decides from where the rider is, how fast they ride and how fast their vehicle can go what each block is: whole near by, one light mesh of outlines and flat roofs up to 3.5 to 6 km away, and beyond that not there.
 
 ### `light/b_i_j.bin`: baked light, 512 m blocks
 Written by `node tools/bake-lightmap.mjs` (15 s, needs nothing but `public/world`; run it after every change of buildings, towers or heights), read by `src/core/lightmap.ts`. `u32 'LGT1'`, then 17 planes of bytes, each
@@ -97,6 +101,8 @@ One default export per system, registered in `src/core/registry.ts` (the lead ad
 - Merge or instance everything. No system adds more than its budget of draw calls. Static meshes: `matrixAutoUpdate = false`.
 - Geometry work over 2 ms goes to a worker. Uploads are spread out: at most 2 MB a frame while riding.
 - No allocations in `fixed` or `update`. Reuse vectors.
+- What stands wholly behind houses is not drawn: `src/core/hidden.ts` finds it on the main thread, `src/core/veil.ts` leaves it out of the main camera (never out of shadow maps or the lake's mirror). A mesh that stands still joins with `veil(mesh)`,
+  a joined mesh of many buildings with `new Sieve(...)`. Only what is closed from the ground to the roof may be entered as hiding others (`hidden.add`), and it must leave (`hidden.drop`) when it is no longer drawn. `?hidden=0` draws everything.
 - Every system supports `quality.level` 0 (phone), 1 (medium), 2 (high), 3 (ultra).
 
 ## Budgets (M4, 1512x893 at pixel ratio 1.5, quality 2, busiest junction)

@@ -8,6 +8,7 @@ import { around } from './around.ts'
 import { typedNumbers } from './typed.ts'
 import { develop, film } from '../sky/tone.ts'
 import { Glow } from '../sky/glow.ts'
+import { Shafts } from '../sky/shafts.ts'
 /** The buffers behind a geometry, each once. */
 const buffers = (g: any): Set<any> => { const s = new Set<any>(); if (g.index) s.add(g.index); for (const k in g.attributes) { const a = g.attributes[k]; s.add(a.isInterleavedBufferAttribute ? a.data : a) } return s }
 /** The one that runs, for systems that bring new things during the ride (`prepare`, `pending`). */
@@ -20,6 +21,7 @@ const UNSEEN = new Set(['people-blood', 'blast-fire', 'blast-scorch', 'bike-shar
 export class Engine {
   /** soft contact shading, by default only at quality 3 (Preset.ao); ?ao=0 without, ?ao=1 full, ?ao=2 the cheaper form (?ao=debug, ?ao=debug2) */ ao: Ao | null = null
   /** what goes by is smeared, from quality 2 (Preset.blur); ?blur=0 without, ?blur=1 at any quality */ blur: Blur | null = null
+  /** sunlight in the air between houses and trees (Preset.shafts); ?shafts=0 without, ?shafts=1 at any quality */ shafts: Shafts | null = null
   /** told when the chip is gone or has no room left (rescue.ts) */ chipLost: (why: string) => void = () => {}
   renderer!: WebGPURenderer; scene = new Scene(); camera = new PerspectiveCamera(68, 1, 0.1, 7000); sun = new DirectionalLight(0xffffff, 3); shadow!: CityShadow
   pipe!: RenderPipeline; scenePass!: PassNode; bloomAmt = uniform(0); backend = ''; /** median of the newest 31 measurements: loading spikes leave no trace */ gpuMs = 0; /** newest single measurement */ gpuLast = 0; private gpuRing = new Float32Array(31); private gpuN = 0; cpuMs = 0; private timer: any = null; private timing = false; canvas: HTMLCanvasElement; film = film; /** parts switched off with ?cut=a,b for measuring */ cut: string[] = []; private env!: Ctx['env']; private fresh: { g: any; at: number }[] = []; /** megabytes of geometry let go after upload */ freed = 0; /** drawn again after that, a fault of whoever drew it */ lost: string[] = []
@@ -36,6 +38,7 @@ export class Engine {
     const cut = this.cut = (ctx.params.get('cut') ?? '').split(','); this.shadow = new CityShadow(this.sun, shadowSpec(q.shadow), ctx.quality.level >= 2 && !cut.includes('soft')); this.shadow.env = ctx.env; for (let i = 0; i < 3; i++) if (cut.includes('c' + i)) this.shadow.skip.add(i); if (cut.includes('shadow')) this.sun.castShadow = false; this.env = ctx.env; (this.sun.shadow as any).shadowNode = this.shadow
     const how = ctx.params.get('ao'); if ((how === null ? q.ao : how !== '0') && !cut.includes('ao')) this.ao = new Ao(r, this.camera, ctx.env, ctx.quality, how ?? '')
     const smear = ctx.params.get('blur'); if ((smear === null ? q.blur : smear !== '0') && !cut.includes('blur')) this.blur = new Blur(r, this.camera, ctx.quality.level, smear !== null)
+    const rays = ctx.params.get('shafts'); if ((rays === null ? q.shafts : rays !== '0') && this.sun.castShadow && !cut.includes('shafts')) this.shafts = new Shafts(r, this.camera, ctx.env, ctx.quality, this.shadow, rays ?? '')
     if (ctx.params.get('shade') !== '0') around(this.scene, ctx.env, ctx.params.get('shade'))
     this.scene.matrixWorldAutoUpdate = true; this.build(q.samples, q.bloom && !cut.includes('bloom'))
     if (!cut.includes('lean')) { this.lean(); this.shed() }
@@ -44,11 +47,11 @@ export class Engine {
     this.resize(ctx.quality.p.pixelRatio * ctx.quality.scale)
   }
   private glow: Glow | null = null
-  /** The game lowered its own quality in the ride (Quality.tune): what can go without a new shader. The middle shadow map, 26 to 110 m away, is drawn half as often; no glow at the lowest level. */
-  ease(level: number) { for (const c of this.shadow.cs.slice(1)) { const o = c as typeof c & { usual?: number }; o.usual ??= c.every; c.every = level < 2 ? o.usual * 2 : o.usual } if (this.glow) this.glow.off = level < 1 }
+  /** The game lowered its own quality in the ride (Quality.tune): what can go without a new shader. The middle shadow map, 26 to 110 m away, is drawn half as often; no shafts of sunlight below level 2, no glow at the lowest. */
+  ease(level: number) { for (const c of this.shadow.cs.slice(1)) { const o = c as typeof c & { usual?: number }; o.usual ??= c.every; c.every = level < 2 ? o.usual * 2 : o.usual } if (this.glow) this.glow.off = level < 1; if (this.shafts) this.shafts.off = level < 2 }
   build(samples: number, glow: boolean) {
     this.pipe = new RenderPipeline(this.renderer); const p = this.scenePass = pass(this.scene, this.camera, { samples } as any) as any
-    const c: any = (p as any).getTextureNode('output'), seen = this.blur ? this.blur.over(p, c) : c; const base = this.ao ? this.ao.over(p, seen) : seen.rgb, lit = glow ? base.add(((this.glow = new Glow(c)) as any).rgb.mul(this.bloomAmt)) : base; this.pipe.outputNode = vec4(this.cut.includes('film') ? lit.mul(0.25) : develop(lit, this.env.u.exposure), 1) as any
+    const c: any = (p as any).getTextureNode('output'), seen = this.blur ? this.blur.over(p, c) : c; const solid = this.ao ? this.ao.over(p, seen) : seen.rgb, base = this.shafts ? this.shafts.over(p, solid) : solid, lit = glow ? base.add(((this.glow = new Glow(c)) as any).rgb.mul(this.bloomAmt)) : base; this.pipe.outputNode = vec4(this.cut.includes('film') ? lit.mul(0.25) : develop(lit, this.env.u.exposure), 1) as any
   }
   /** things still being built or compiled beside the ride; pictures wait until it is 0 */ get pending() { return this.jobs + this.making + this.later.size } set pending(n: number) { this.jobs = n - this.making - this.later.size } /** the same without the shaders */ jobs = 0
   /** pipelines (a shader with its state) being compiled beside the game, and those finished so far */ making = 0; made = 0; /** of those, how many the browser refused: what they draw stays away (Rescue.refused) */ refused = 0; /** ?beside=0 is the old way, one after the other at first use */ beside = false
@@ -151,7 +154,7 @@ export class Engine {
   private releaseOne() {
     const q = this.fresh, f = q[0]; if (!f || performance.now() - f.at < 4000) return; q.shift(); const A = (this.renderer as any)._attributes, g = f.g; if (g.userData.keep) return; let wait = false
     if (!g.boundingSphere && !g.isInstancedBufferGeometry && g.attributes.position?.array?.length) g.computeBoundingSphere() // somebody may ask later
-    for (const b of buffers(g)) { if (!b.array.length || b.usage !== StaticDrawUsage || b.version !== 0 || (this.users.get(b) ?? 0) > 1) continue; if (!A.has(b)) { wait = true; continue } this.freed += b.array.byteLength / 1e6; b.array = new b.array.constructor(0) }
+    for (const b of buffers(g)) { if (!b.array.length || b.usage !== StaticDrawUsage || b.version !== 0 || (this.users.get(b) ?? 0) > (g.userData.users ?? 1)) continue; if (!A.has(b)) { wait = true; continue } this.freed += b.array.byteLength / 1e6; b.array = new b.array.constructor(0) }
     if (wait && (this.renderer as any)._geometries.has(g)) q.push({ g, at: performance.now() })
   }
   resize(ratio: number) { const w = innerWidth, h = innerHeight; this.renderer.setPixelRatio(Math.min(ratio, 3)); this.renderer.setSize(w, h, false); this.canvas.style.width = '100%'; this.canvas.style.height = '100%'; this.camera.aspect = w / h; this.camera.updateProjectionMatrix() }

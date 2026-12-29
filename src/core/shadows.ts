@@ -81,6 +81,16 @@ export class CityShadow extends (ShadowBaseNode as any) {
       if (this.env?.clouds) out.mulAssign(this.env.clouds.shadow(pos)); return vec3(out)
     })()
   }
+  /** The maps exist and have been drawn. */ get drawn() { return !!this.rt && this.cs.every(c => c.ready) }
+  /** For a point in the air (sky/shafts.ts): 1 where the sun gets to it, one read. Asks the middle map and beyond it the far one; the near one's fine detail would not show. Only once `drawn`. */
+  open(): (pos: any) => any {
+    const n = this.cs.length, first = Math.min(1, n - 1), M = uniformArray(this.mats as any, 'mat4') as any
+    return pos => {
+      const c = vec3(0).toVar(), layer = int(-1).toVar(), out = float(1).toVar(), into = (i: number) => { const q = M.element(int(i)).mul(vec4(pos, 1)).toVar(); If(max(abs(q.x.sub(0.5)), abs(q.y.sub(0.5))).lessThan(0.49), () => { layer.assign(i); c.assign(vec3(q.x, q.y.oneMinus(), clamp(q.z, 0, 1))) }) }
+      into(first); for (let i = first + 1; i < n; i++) If(layer.lessThan(0), () => into(i))
+      If(layer.greaterThanEqual(0), () => { out.assign((texture(this.depth, c.xy) as any).depth(layer).compare(c.z)) }); return out
+    }
+  }
   updateBefore(frame: any) {
     if (frame.renderer._precompilationState !== null || !this.rt || this.frame === frame.frameId) return
     this.frame = frame.frameId; const L = (this as any).light as DirectionalLight, dir = p.copy(L.position).sub(L.target.position).normalize(), fx = Math.sin(this.heading), fz = -Math.cos(this.heading); side.crossVectors(dir, up).normalize()

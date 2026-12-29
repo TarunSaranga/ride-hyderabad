@@ -14,7 +14,7 @@ export class Mirror {
     this.chosen = 0; ctx.scene.traverse((o: Object3D) => {
       const m = o as any; if (m.isLight) { if (this.shared) o.layers.enable(LAYER_MIRROR); else if (o !== this.sun) { if (m.castShadow) o.layers.disable(LAYER_MIRROR); else o.layers.enable(LAYER_MIRROR) } return } if (!m.isMesh) return
       let on = false; const mat = Array.isArray(m.material) ? m.material[0] : m.material, g = m.geometry
-      if (mat && !mat.transparent && !m.isSkinnedMesh && !NOT.test(m.name) && !/warm/.test(m.parent?.name ?? '')) {
+      if (mat && !m.userData.sieve /* the whole mesh it is taken from is mirrored */ && !mat.transparent && !m.isSkinnedMesh && !NOT.test(m.name) && !/warm/.test(m.parent?.name ?? '')) {
         if (g && !g.boundingSphere && !m.isInstancedMesh && !g.isInstancedBufferGeometry) g.computeBoundingSphere(); const q = m.boundingSphere ?? g?.boundingSphere; on = !!q && q.radius > this.least && q.radius < 1e5
         if (on && !all && /^(ground -?\d|deck)/.test(m.name)) on = by(q.center.x, q.center.z, q.radius + 60)
       }

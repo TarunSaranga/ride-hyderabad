@@ -1,6 +1,8 @@
 // The massings of all places in one mesh per material: 40 places that stand far away are 3 draws instead of 80. A place that comes in detail has its triangles there folded to nothing.
-import { BufferAttribute, type Group, type InterleavedBufferAttribute, type Mesh } from 'three/webgpu'
+import { Box3, BufferAttribute, type Group, type InterleavedBufferAttribute, type Mesh, Vector3 } from 'three/webgpu'
 import type { Built } from '../core/mesh'
+import { ballOf, Sieve, type Share as Stand } from '../core/veil.ts'
+import { HIDING } from '../core/hidden.ts'
 import { LAYER, type Ctx } from '../core/types'
 interface Share { bucket: number; from: number; n: number }
 /** Joins buffers of the same layout. `at` is what to add to the positions of each: afterwards they are world metres. */
@@ -11,7 +13,9 @@ export function join(list: { b: Pick<Built, 'pos' | 'att' | 'index'>; at: readon
     att.set(b.att, v * 16); for (let k = 0; k < b.index.length; k++) index[i + k] = b.index[k] + v; v += b.pos.length / 3; i += b.index.length }
   return { pos, att, index, nv, ni, box, from }
 }
+const at = new Vector3()
 export class Massings {
+  /** the joined meshes, one for each material */ readonly meshes: Mesh[] = []
   private whole: (Uint32Array | null)[] = [null, null, null]; private index: (BufferAttribute | null)[] = [null, null, null]; private shares = new Map<Group, Share[]>()
   /** Takes the groups whose meshes have the shared far materials out of the scene; one with a material of its own (the painted cable bridge) is left in it. `show` works for both. */
   constructor(ctx: Ctx, groups: Group[]) {
@@ -20,8 +24,15 @@ export class Massings {
       this.shares.set(g, []); for (const k of l) { const G = k.geometry; lists[k.userData.bucket].push({ g, b: { pos: G.attributes.position.array as Float32Array, att: (G.attributes.normal as InterleavedBufferAttribute).data.array as Int8Array, index: G.index!.array as Uint16Array }, at: k.matrixWorld.elements.slice(12, 15) }) } }
     const all = lists.map(l => join(l as Parameters<typeof join>[0]))
     for (const k of M.meshes(all, 'landmarks far', true)) { const b = k.userData.bucket as number, a = new BufferAttribute(all[b].index, 1); a.needsUpdate = true; k.geometry.setIndex(a); this.index[b] = a; this.whole[b] = all[b].index.slice() as Uint32Array // no longer version 0: the engine keeps its copy in memory (Engine.lean). Not DynamicDrawUsage: three.js would send all of it again in every pass
-      k.layers.enable(LAYER.SHADOW_FAR); k.updateMatrixWorld(true); ctx.scene.add(k); lists[b].forEach((s, i) => this.shares.get(s.g)!.push({ bucket: b, from: all[b].from[i], n: s.b.index.length })) }
+      k.layers.enable(LAYER.SHADOW_FAR); k.updateMatrixWorld(true); ctx.scene.add(k); this.meshes.push(k); lists[b].forEach((s, i) => this.shares.get(s.g)!.push({ bucket: b, from: all[b].from[i], n: s.b.index.length })) }
     for (const g of groups) { g.visible = true; if (this.shares.has(g)) { ctx.scene.remove(g); for (const k of g.children as Mesh[]) k.geometry.dispose() } }
+  }
+  /** For the eye only the places in view, each from the untouched index; the meshes made above go on for shadows and reflections. */
+  veil(ctx: Ctx) {
+    if (!HIDING) return
+    for (const m of this.meshes) { const b = m.userData.bucket as number, P = m.geometry.attributes.position.array as Float32Array, I = this.whole[b]!, groups: Group[] = [], list: Stand[] = []
+      for (const [g, l] of this.shares) for (const s of l) if (s.bucket === b && s.n) { const box = new Box3(); for (let i = s.from; i < s.from + s.n; i++) { const v = I[i] * 3; box.expandByPoint(at.set(P[v], P[v + 1], P[v + 2])) } groups.push(g); list.push({ from: s.from, n: s.n, ...ballOf(box) }) }
+      ctx.scene.add(new Sieve(m, I, list, i => groups[i].visible).mesh) }
   }
   show(g: Group, on: boolean) {
     if (g.visible === on) return; g.visible = on

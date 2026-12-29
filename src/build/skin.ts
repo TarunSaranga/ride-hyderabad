@@ -3,10 +3,10 @@
 //   i8  x4  normal and mode                                                          u8  x8  A and B, meaning by mode
 // Wall uv: x in bays / 256, y = (metres above the ground floor + 8) / 256.
 import { cellHash, CELL, type P2, type Plan, type Wall, plantRoom } from './plan.ts'
-export const LV = { CITY: 0, NEAR: 1, CLOSE: 2, EXTRA: 3 } as const
+export const LV = { CITY: 0, NEAR: 1, CLOSE: 2, EXTRA: 3, /** the light mesh of a far block: always shown whole, its cell does not count (far.ts) */ FAR: 4 } as const
 /** 0..10 wall with drawn openings by pattern, 32..42 the same wall when its openings are real holes. */
 export const MODE = { HOLES: 32, PANE: 17, SHOPS: 18, STILT: 19, LOBBY: 20, ROOF: 21, SIGN: 22, PAINT: 23, SHEET: 24, CLOTH: 25, NET: 26, SHUTTER: 27, PLINTH: 28 } as const
-export interface SkinOut { a: Uint16Array; n: Int8Array; c: Uint8Array; index: Uint16Array | Uint32Array; nv: number; ni: number; o: [number, number, number]; s: number; sphere: [number, number, number, number]; /** pieces of 256 m: [first index, count, x, y, z, radius] each */ split?: number[]; /** the same for the rooftop clutter */ clutter?: number[]; /** index count of walls and roofs; rooftop clutter follows */ base?: number }
+export interface SkinOut { a: Uint16Array; n: Int8Array; c: Uint8Array; index: Uint16Array | Uint32Array; nv: number; ni: number; o: [number, number, number]; s: number; sphere: [number, number, number, number]; /** pieces of 128 m: [first index, count, x, y, z, radius] each */ split?: number[]; /** highest point of each */ tops?: number[]; /** the same for the rooftop clutter */ clutter?: number[]; clutterTops?: number[]; /** index count of walls and roofs; rooftop clutter follows */ base?: number }
 const grow = <T extends Float32Array | Uint16Array | Uint8Array | Int8Array | Uint32Array>(a: T, n: number): T => { if (n <= a.length) return a; const b = new (a.constructor as any)(Math.max(n, a.length * 2)) as T; b.set(a as any); return b }
 export class Skin {
   p = new Float32Array(3 * 4096); q = new Uint16Array(3 * 4096); n = new Int8Array(4 * 4096); c = new Uint8Array(8 * 4096); idx = new Uint32Array(6 * 4096); nv = 0; ni = 0
@@ -50,6 +50,8 @@ export class Skin {
   get tris() { return this.ni / 3 }
   /** Bounding ball of everything from vertex v0 on. */
   ball(v0: number) { const p = this.p, b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (let i = v0 * 3; i < this.nv * 3; i += 3) for (let k = 0; k < 3; k++) { const v = p[i + k]; if (v < b[k]) b[k] = v; if (v > b[k + 3]) b[k + 3] = v } return [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2, Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]) / 2] }
+  /** Highest point from vertex v0 on. */
+  top(v0: number) { let y = -1e9; for (let i = v0 * 3 + 1; i < this.nv * 3; i += 3) if (this.p[i] > y) y = this.p[i]; return y }
   out(): SkinOut | null {
     const n = this.nv; if (!this.ni) return null; const p = this.p; let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9
     for (let i = 0; i < n * 3; i += 3) { const x = p[i], y = p[i + 1], z = p[i + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z }

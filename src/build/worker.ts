@@ -1,15 +1,18 @@
-// Geometry worker. Holds every footprint, builds the skyline once, then near parts (128 m squares) and close relief (64 m cells)
-// on request. Nothing here touches the DOM or three.js.
+// Geometry worker. Holds the footprints of the blocks near the rider that it was given (blocks.ts), builds their walls, then near parts (128 m squares) and close relief (64 m cells)
+// on request; of far blocks it makes the light mesh and forgets them. Nothing here touches the DOM or three.js.
 import { dated } from '../core/dated.ts'
-import { fetcher, joined } from '../core/join.ts'
+import { fetcher, joined, type Get } from '../core/join.ts'
+import { wallBuffers, WallList, type Walls } from '../core/hidden.ts'
 import { open, openJson } from '../core/pack.ts'
 import { Mesher } from '../core/mesh.ts'
 import { RoadGraph } from '../core/roads.ts'
-import { cityBuilding, cityClutter, posts } from './city.ts'
+import { cityBuilding, cityClutter, eave, posts } from './city.ts'
 import { leftOut } from './claims.ts'
 import type { Claim } from '../towers/claims.ts'
 import { detail, type Env } from './detail.ts'
-import { cellOf, CELLS, City, CNX } from './plan.ts'
+import { readBlock, type FileRec } from './blocks.ts'
+import { farBuilding } from './far.ts'
+import { City, clean, type Plan } from './plan.ts'
 import { lettering } from './names.ts'
 import { drawAtlas } from './signs.ts'
 import { buffersOf, Skin, type SkinOut } from './skin.ts'
@@ -17,11 +20,15 @@ import { towerIds } from './tower-ids.ts'
 import { fence, fenceSolids, flight, flightSolids } from './street.ts'
 import type { BuildingRec } from './styles.ts'
 
-export interface Init { t: 'init'; base: string; dir: string; index: number; of: number; tiles: string[]; letters: number; h: { x0: number; z0: number; nx: number; nz: number; step: number; data: Int16Array } | null }
-/** What the landmarks take over: worker 0 says which of them carry buildings, the page answers every worker (claims.ts). */
-export interface Carry { t: 'carry'; lm: string[] }
+/** `letters`: size of the lettering, 0 for a worker that does not draw it. */
+export interface Init { t: 'init'; base: string; letters: number; special: BuildingRec[]; h: { x0: number; z0: number; nx: number; nz: number; step: number; data: Int16Array } | null }
+/** What the landmarks take over (claims.ts). */
 export interface Claims { t: 'claims'; list: Claim[] }
-export interface Ask { t: 'near' | 'close' | 'solids'; id: number; key: number; list: number[] }
+/** Work on a block that is whole in this worker. */
+export interface Ask { t: 'near' | 'close' | 'solids'; id: number; block: string; key: number; list: number[] }
+/** A block, whole (it stays in this worker until `drop`) or as the light mesh. */
+export interface Fetch { t: 'whole' | 'far'; block: string; files: string[]; slot: number }
+export interface Drop { t: 'drop'; block: string }
 export interface PartsOut { built: ReturnType<Mesher['out']>; codes: Uint16Array; /** the first so many indices throw shadows */ cast: number }
 /** Sorts the triangles so that those wide enough to throw a visible shadow come first; bars and wires have none. */
 function castFirst(b: { pos: Float32Array; index: Uint16Array | Uint32Array; ni: number }) {
@@ -29,51 +36,76 @@ function castFirst(b: { pos: Float32Array; index: Uint16Array | Uint32Array; ni:
   for (let i = 0; i < b.ni; i += 3) { const e = V(i, i + 1), f = V(i + 1, i + 2), g = V(i + 2, i), h = (e + f + g) / 2, wide = 2 * Math.sqrt(Math.max(0, h * (h - e) * (h - f) * (h - g))) / Math.max(e, f, g, 1e-6), q = [x[i], x[i + 1], x[i + 2]]; if (wide > 0.05) { x[n++] = q[0]; x[n++] = q[1]; x[n++] = q[2] } else thin.push(...q) }
   for (let i = 0; i < thin.length; i++) x[n + i] = thin[i]; return n
 }
-export interface Ready { t: 'ready'; n: number; left: number; ms: number; cells: Float32Array; count: Uint16Array; /** which cell of the map each short number stands for */ raw: Uint32Array; blocks: { key: number; skin: SkinOut; cells: number[] }[] }
+/** Names and claims are known: blocks can be built. */
+export interface Ready { t: 'ready'; ms: number }
+/** A quarter of a whole block (512 m), or a light one. */
+export interface Quarter { skin: SkinOut; cells: number[]; /** what its houses hide (core/hidden.ts) */ walls: Walls }
+export interface Whole { t: 'whole'; block: string; /** box of each of the 256 cells, NaN where nothing stands, and how many buildings are in it */ cells: Float32Array; count: Uint16Array; n: number; left: number; quarters: Quarter[]; ms: number }
+export interface Far { t: 'far'; block: string; skin: SkinOut | null; ms: number }
+export interface Lost { t: 'lost'; block: string; error: string }
 export interface Letters { t: 'letters'; data: Uint8Array; w: number; h: number; telugu: boolean; ms: number; real: number }
 export interface Made { t: 'made'; id: number; kind: string; key: number; skin: SkinOut | null; parts: PartsOut | null; walls: Float32Array | null; ms: number; tris: number }
 
-const city = new City(), byCell = new Map<number, number[]>(); let ground: Init['h'] = null
+interface Town { city: City; /** the buildings of each cell, by its short number */ byCell: Map<number, number[]> }
+const towns = new Map<string, Town>(); let ground: Init['h'] = null, roads: RoadGraph | null = null, towers = new Set<string>(), claims: Claim[] = [], carried: BuildingRec[] = [], get: Get
 /** Ground height under a point, for compound walls and steps. */
 const groundAt = (x: number, z: number) => { const g = ground; if (!g) return 0; let u = (x - g.x0) / g.step, v = (z - g.z0) / g.step; u = Math.min(g.nx - 1.001, Math.max(0, u)); v = Math.min(g.nz - 1.001, Math.max(0, v)); const i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * g.nx + i, h = g.data; return ((h[k] * (1 - a) + h[k + 1] * a) * (1 - b) + (h[k + g.nx] * (1 - a) + h[k + g.nx + 1] * a) * b) * 0.01 }
 const env: Env = { ground: groundAt, names: { big: [], small: [], real: [], cells: new Map(), at: new Map(), over: 0 } }
-const getJson = async (url: string) => { const r = await fetch(url); if (!r.ok || (r.headers.get('content-type') ?? '').startsWith('text/html')) return null; return openJson(await r.arrayBuffer()) }
+const said = new Set<string>(), breath = () => new Promise<void>(f => setTimeout(f, 0))
+/** Which of these buildings are drawn by a landmark or by src/towers. A finished landmark takes its buildings together, wherever they stand, so all that carry one are asked with them. */
+function away(recs: BuildingRec[]) {
+  const mine = new Set(recs.map(r => r.id)), { gone, note } = leftOut([...recs, ...carried.filter(r => !mine.has(r.id))], claims); for (const n of note) if (mine.has(n.slice(0, n.indexOf(' '))) && !said.has(n)) { said.add(n); console.warn('[build]', n) }
+  return (r: BuildingRec) => gone.has(r.id) || towers.has(r.id)
+}
 
+/** Within this many metres of the eye parking and shops under a house can be modelled as rooms (index.ts: rClose + 14), and at a corner one can look through them. */
+const OPEN = 85
+/** A house nobody can look through: walls all round, not posts, a bare frame or a hall that is open below. */
+const shut = (pl: Plan) => pl.st.pattern !== 'open' && pl.st.pattern !== 'net' && pl.st.ground !== 'open'
 async function init(m: Init) {
-  ground = m.h; if (m.h) city.ground = groundAt
-  const get = fetcher(p => m.base + dated(p), open, openJson), own = m.dir === 'world/buildings/', [all, roads, towers] = await Promise.all([(own ? joined('world/buildings/all.json', get).catch(() => null) : getJson(m.base + dated(m.dir + 'all.json'))) as Promise<BuildingRec[] | null>, joined('world/roads.json', get).catch(() => null), joined('world/towers.json', get).catch(() => null)])
-  if (roads) { city.roads = new RoadGraph(); city.roads.load(roads) }
-  if (all) city.add(all); else { const got: (BuildingRec[] | null)[] = []; let at = 0; await Promise.all(Array.from({ length: 12 }, async () => { while (at < m.tiles.length) { const k = at++; got[k] = await getJson(m.base + dated(`${m.dir}t_${m.tiles[k]}.json`)).catch(() => null) } })); for (const g of got) if (g) city.add(g) }
-  const t1 = performance.now(), ids = towerIds(towers); if (m.index === 0) postMessage({ t: 'carry', lm: [...new Set(city.recs.flatMap(r => r.lm ? [r.lm] : []))] } satisfies Carry)
-  const { gone, note } = leftOut(city.recs, await told), away = (r: BuildingRec) => gone.has(r.id) || ids.has(r.id), blocks = new Map<number, number[]>(), cells = new Float32Array(CELLS * 4).fill(NaN), count = new Uint16Array(CELLS); let left = 0
-  if (m.index === 0) for (const n of note) console.warn('[build]', n)
+  const t0 = performance.now(); ground = m.h; get = fetcher(p => m.base + dated(p), open, openJson)
+  const [r, t, list] = await Promise.all([joined('world/roads.json', get).catch(() => null), joined('world/towers.json', get).catch(() => null), told]); if (r) { roads = new RoadGraph(); roads.load(r) }
+  towers = towerIds(t); claims = list; carried = m.special.filter(r => r.lm); const gone = away(m.special), names = env.names = lettering(m.special, r => !gone(r))
+  if (m.letters > 0) { if (names.over) console.warn(`[build] no room for ${names.over} of ${names.real.length} real names`); try { const t = performance.now(), a = drawAtlas(names.big, names.small, names.real, m.letters); postMessage({ t: 'letters', ...a, real: names.real.length, ms: performance.now() - t } satisfies Letters, [a.data.buffer] as any) } catch (e) { console.warn('[build] lettering', e) } }
+  postMessage({ t: 'ready', ms: performance.now() - t0 } satisfies Ready)
+}
+let bad = 0
+/** Sorted by piece (128 m, far away 256 m), so each is one run of the index and can be culled by itself. With the highest point of each. */
+function pieces(s: Skin, list: { at: number; draw: () => void; id: string }[]) {
+  const split: number[] = [], tops: number[] = []; let now = -1, v0 = s.nv, i0 = s.ni; const close = () => { if (s.ni > i0) { split.push(i0, s.ni - i0, ...s.ball(v0)); tops.push(s.top(v0)) } v0 = s.nv; i0 = s.ni }
+  for (const q of list) { if (q.at !== now) { close(); now = q.at } try { q.draw() } catch (e) { if (bad++ < 5) console.warn('[build] building', q.id, e) } } close(); return { split, tops }
+}
+const mean = (p: readonly (readonly number[])[]) => { let x = 0, z = 0; for (const q of p) { x += q[0] / p.length; z += q[1] / p.length } return [x, z] }
+/** The far block: one mesh, from the records alone. They are not kept. */
+async function far(m: Fetch) {
+  const recs = (await readBlock(m, get)).filter(r => !r.rim), t0 = performance.now(), gone = away(recs), s = new Skin()
+  const list = recs.flatMap(r => { if (gone(r)) return []; const { p } = clean(r.p); if (p.length < 3) return []; const [x, z] = mean(p); return [{ at: (Math.floor(z / 256) & 3) * 4 + (Math.floor(x / 256) & 3), id: r.id, draw: () => farBuilding(s, r) }] }).sort((a, b) => a.at - b.at)
+  const { split, tops } = pieces(s, list), skin = s.out(); if (skin) { skin.split = split; skin.tops = tops; skin.base = skin.ni } postMessage({ t: 'far', block: m.block, skin, ms: performance.now() - t0 } satisfies Far, buffersOf(skin) as any)
+}
+/** The whole block. Built a quarter at a time: in between, detail that is wanted near the rider has its turn. */
+async function whole(m: Fetch) {
+  const recs = await readBlock(m, get); let t0 = performance.now(), ms = 0; const gone = away(recs), city = new City(m.slot), byCell: Town['byCell'] = new Map(), cells = new Float32Array(256 * 4).fill(NaN), count = new Uint16Array(256), parts: number[][] = [[], [], [], []]; let left = 0, n = 0
+  city.roads = roads; if (ground) city.ground = groundAt; city.add(recs)
   // Landmarks and towers draw and collide for themselves. Their footprints stay in `city`, so neighbours still see a wall there.
-  city.recs.forEach((r, n) => {
-    if (away(r)) { left++; return }
-    const p = city.polys[n]; let cx = 0, cz = 0, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const q of p) { cx += q[0] / p.length; cz += q[1] / p.length; x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); z0 = Math.min(z0, q[1]); z1 = Math.max(z1, q[1]) }
-    const at = cellOf(cx, cz), ci = at % CNX, cj = Math.floor(at / CNX), c = city.cell(cx, cz), l = byCell.get(c); if (l) l.push(n); else byCell.set(c, [n]); count[c]++
-    const o = c * 4; if (cells[o] !== cells[o]) { cells[o] = x0; cells[o + 1] = z0; cells[o + 2] = x1; cells[o + 3] = z1 } else { cells[o] = Math.min(cells[o], x0); cells[o + 1] = Math.min(cells[o + 1], z0); cells[o + 2] = Math.max(cells[o + 2], x1); cells[o + 3] = Math.max(cells[o + 3], z1) }
-    const b = Math.floor(cj / 16) * (CNX / 16) + Math.floor(ci / 16), q = blocks.get(b); if (q) q.push(n); else blocks.set(b, [n])
+  city.recs.forEach((r, k) => {
+    if ((r as FileRec).rim) return; n++; if (gone(r)) { left++; return }
+    const p = city.polys[k], [cx, cz] = mean(p); let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const q of p) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); z0 = Math.min(z0, q[1]); z1 = Math.max(z1, q[1]) }
+    const c = city.cell(cx, cz), l = byCell.get(c), a = c & 255, o = a * 4; if (l) l.push(k); else byCell.set(c, [k]); count[a]++; parts[(a >> 7) * 2 + (a >> 3 & 1)].push(k)
+    if (cells[o] !== cells[o]) { cells[o] = x0; cells[o + 1] = z0; cells[o + 2] = x1; cells[o + 3] = z1 } else { cells[o] = Math.min(cells[o], x0); cells[o + 1] = Math.min(cells[o + 1], z0); cells[o + 2] = Math.max(cells[o + 2], x1); cells[o + 3] = Math.max(cells[o + 3], z1) }
   })
-  const names = env.names = lettering(city.recs, r => !away(r)); if (names.over && m.index === 0) console.warn(`[build] no room for ${names.over} of ${names.real.length} real names`)
-  if (m.index === m.of - 1 && m.letters > 0) try { const t = performance.now(), a = drawAtlas(names.big, names.small, names.real, m.letters); postMessage({ t: 'letters', ...a, real: names.real.length, ms: performance.now() - t } satisfies Letters, [a.data.buffer] as any) } catch (e) { console.warn('[build] lettering', e) }
-  const out: Ready['blocks'] = []; let k = 0, bad = 0
-  for (const [key, list] of [...blocks].sort((a, b) => b[1].length - a[1].length)) {
-    if (k++ % m.of !== m.index) continue; const s = new Skin(), cs = new Set<number>(), split: number[] = []
-    // Sorted by piece (256 m), so each is one run of the index and can be culled by itself. Rooftop clutter comes last.
-    const place = (n: number) => { const c = city.raw[city.plan(n).cell], i = c % CNX % 16, j = Math.floor(c / CNX) % 16; return (j >> 3) * 8 + (i >> 3) * 4 + (j >> 2 & 1) * 2 + (i >> 2 & 1) }, order = list.map(n => [place(n), n]).sort((a, b) => a[0] - b[0])
-    let now = -1, v0 = 0, i0 = 0; const close = () => { if (s.ni > i0) split.push(i0, s.ni - i0, ...s.ball(v0)); v0 = s.nv; i0 = s.ni }
-    for (const [p, n] of order) { if (p !== now) { close(); now = p } const pl = city.plan(n); cs.add(pl.cell); try { cityBuilding(s, pl) } catch (e) { if (bad++ < 5) console.warn('[build] building', city.recs[n].id, e) } }
-    close(); const base = s.ni, walls = split.splice(0); now = -1
-    for (const [p, n] of order) { if (p !== now) { close(); now = p } cityClutter(s, city.plan(n)) } close()
-    const o = s.out(); if (o) { o.split = walls; o.clutter = split; o.base = base } if (o) out.push({ key, skin: o, cells: [...cs] })
+  towns.set(m.block, { city, byCell }); const out: Quarter[] = []; ms += performance.now() - t0
+  for (const part of parts) {
+    if (!part.length) continue; await breath(); if (!towns.has(m.block)) return; t0 = performance.now(); const s = new Skin(), cs = new Set<number>(), solid = new WallList()
+    const list = part.map(k => { const c = city.plan(k).cell; cs.add(c); return { k, at: (c >> 6 & 1) * 8 + (c >> 2 & 1) * 4 + (c >> 5 & 1) * 2 + (c >> 1 & 1), id: city.recs[k].id } }).sort((a, b) => a.at - b.at)
+    // Rooftop clutter comes last: a run of its own, drawn only near by.
+    const raise = (pl: Plan) => { cityBuilding(s, pl); if (shut(pl)) solid.add(pl.poly, Math.min(pl.roof, eave(pl)), pl.walls.some(w => w.ground === 'stilt' || w.ground === 'shops') ? OPEN : 0) }
+    const { split, tops } = pieces(s, list.map(q => ({ ...q, draw: () => raise(city.plan(q.k)) }))), base = s.ni, clutter = pieces(s, list.map(q => ({ ...q, draw: () => cityClutter(s, city.plan(q.k)) }))), skin = s.out()
+    if (skin) { skin.split = split; skin.tops = tops; skin.clutter = clutter.split; skin.clutterTops = clutter.tops; skin.base = base; out.push({ skin, cells: [...cs], walls: solid.out() }) } ms += performance.now() - t0
   }
-  const raw = Uint32Array.from(city.raw); if (raw.length >= CELLS && m.index === 0) console.warn('[build] more cells with buildings than there are numbers')
-  const msg: Ready = { t: 'ready', n: city.recs.length, left, ms: performance.now() - t1, cells, count, raw, blocks: out }
-  postMessage(msg, [cells.buffer, count.buffer, raw.buffer, ...out.flatMap(b => buffersOf(b.skin))] as any)
+  postMessage({ t: 'whole', block: m.block, cells, count, n, left, quarters: out, ms } satisfies Whole, [cells.buffer, count.buffer, ...out.flatMap(q => [...buffersOf(q.skin), ...wallBuffers(q.walls)])] as any)
 }
 function make(a: Ask) {
-  const t0 = performance.now(); let skin: SkinOut | null = null, parts: PartsOut | null = null, walls: Float32Array | null = null, tris = 0
+  const t0 = performance.now(), town = towns.get(a.block), { city, byCell } = town ?? { city: null as unknown as City, byCell: new Map<number, number[]>() } /* left behind in the meantime: nothing */; let skin: SkinOut | null = null, parts: PartsOut | null = null, walls: Float32Array | null = null, tris = 0
   if (a.t === 'solids') {
     const w: number[] = []; for (const c of a.list) for (const n of byCell.get(c) ?? []) { const pl = city.plan(n); if (pl.st.pattern === 'open') { for (const [x, z] of posts(pl)) w.push(1, x, z, 0.24, 0, pl.foot, pl.top); continue } for (const e of pl.walls) w.push(0, e.ax, e.az, e.bx, e.bz, pl.foot, pl.top); const f = fence(city, pl); if (f) fenceSolids(pl, f, w); const u = flight(pl); if (u) flightSolids(pl, u, w) }
     walls = new Float32Array(w)
@@ -87,4 +119,8 @@ function make(a: Ask) {
   postMessage(msg, [...tr] as any)
 }
 let ready: Promise<void>, tell: (l: Claim[]) => void; const told = new Promise<Claim[]>(ok => { tell = ok })
-onmessage = (e: MessageEvent<Init | Claims | Ask>) => { const m = e.data; if (m.t === 'init') ready = init(m).catch(err => { console.error('[build] worker init', err); postMessage({ t: 'failed', error: String(err?.stack ?? err) }) }); else if (m.t === 'claims') tell(m.list); else ready.then(() => make(m)) }
+const block = (m: Fetch) => (m.t === 'whole' ? whole(m) : far(m)).catch(e => { if (m.t === 'whole') towns.delete(m.block); postMessage({ t: 'lost', block: m.block, error: String(e?.stack ?? e) } satisfies Lost) })
+onmessage = (e: MessageEvent<Init | Claims | Ask | Fetch | Drop>) => {
+  const m = e.data
+  if (m.t === 'init') { ready = init(m); ready.catch(err => { console.error('[build] worker init', err); postMessage({ t: 'failed', error: String(err?.stack ?? err) }) }) } else if (m.t === 'claims') tell(m.list); else void ready.then(() => { if (m.t === 'whole' || m.t === 'far') void block(m as Fetch); else if (m.t === 'drop') towns.delete(m.block); else make(m as Ask) }, () => {})
+}
