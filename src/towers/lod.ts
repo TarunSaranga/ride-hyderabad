@@ -1,7 +1,7 @@
 // Materials that let one level melt into the next: a fixed screen pattern, so that two levels never leave a hole between them.
 import { BufferAttribute, type Material, type Mesh, type MeshStandardNodeMaterial, type Object3D } from 'three/webgpu'
-import { attribute, dot, float, fract, positionLocal, screenCoordinate, select, uniformArray, userData, varying, vec2, vec3 } from 'three/tsl'
-const noise = (): any => fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715)))))
+import { attribute, positionLocal, select, uniformArray, userData, varying, vec3 } from 'three/tsl'
+import { dither as noise } from '../core/dither.ts'
 const soft = new Map<Material, MeshStandardNodeMaterial>(), back = new Map<Material, MeshStandardNodeMaterial>()
 /** The same material with a share `mesh.userData.fade` of its pixels drawn. */
 export function fading(m: Material) { let c = soft.get(m); if (!c) { c = (m as MeshStandardNodeMaterial).clone() as MeshStandardNodeMaterial; const f: any = userData('fade', 'float'), old = (m as any).maskNode, mask = noise().lessThan(f); c.maskNode = old ? old.and(mask) : mask; c.name = m.name + '-fade'; soft.set(m, c) } return c }
