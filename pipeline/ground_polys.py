@@ -263,6 +263,7 @@ def main():
         from kondapur.rail import yard, front
         bed, paved, _ = yard(); F = front(); land['scrub'] += [(g.difference(unary_union([paved, F['all']])), t) for g, t in land['ballast']]; land['ballast'] = [(bed, {})]
         land['plaza'] += [(paved, {}), (F['paved'], {})]; land['soil'].append((F['beds'], {})); land['grass'].append((F['lawns'], {}))
+    if hasattr(OWN, 'land'): OWN.land(land)      # what a section knows better than the map
     small = lambda k: U([g for g, t in land[k] if g.area < 2.5e5])
     from terrain_dem import contour
     nd = cover(); gx, gz = np.meshgrid(TX0 + np.arange(NX) * STEP, TZ0 + np.arange(NZ) * STEP); h = Grid(L['h'] / 100.0); sl_ = np.hypot(h.at(gx + 6, gz) - h.at(gx - 6, gz), h.at(gx, gz + 6) - h.at(gx, gz - 6)) / 12

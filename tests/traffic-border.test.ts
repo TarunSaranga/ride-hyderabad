@@ -2,7 +2,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { loadGraph, soak, worldFile } from './traffic-soak.ts'
-import { BOUNDS } from '../src/core/geo.ts'
+import { AREAS } from '../src/core/geo.ts'
+
+/** The table that is read here is HITEC City's alone, so its own box counts, not that of the whole map. */
+const BOUNDS = { x1: AREAS[0].box[2], z1: AREAS[0].box[3] }
 
 test('vehicles drive out over the border, none stops there', { skip: !worldFile }, () => {
   const g = loadGraph(worldFile!), n = g.nodes.map((q: any, i: number) => ({ q, i })).filter(({ q }: any) => q[3] & 8), wide = (i: number) => g.edges.reduce((a: number, e: any) => e.b === i || e.a === i && !e.oneway ? Math.max(a, e.cls === 'foot' ? 0 : e.w) : a, 0), at = n.sort((a: any, b: any) => wide(b.i) - wide(a.i))[0].q

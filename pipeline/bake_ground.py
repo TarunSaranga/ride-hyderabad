@@ -81,7 +81,7 @@ def tables():
         if e.get('park'): o['park'] = e['park']      # width of the strip for parked cars along the left edge, inside w
         out.append(o)
     dump('roads.json', {'nodes': [[n[0], r2(ny[order[k]]), n[1], n[2]] for k, n in enumerate(N)], 'edges': out})
-    D = []; names = deck_ids(P['decks'])
+    D = []; names = deck_ids(P['decks']); MORE = getattr(own('facts'), 'deck_more', None)      # what an area knows of the cross-section of a deck
     from ground_polys import deck_holes
     past = lambda d: d['e'] is not None and d['e'].get('out') and any(a['id'] != AREA and a['box'][0] < d['p'][len(d['p']) // 2][0] < a['box'][2] and a['box'][1] < d['p'][len(d['p']) // 2][1] < a['box'][3] for a in AREAS['areas'])      # a stub past our border, where another area has the whole deck
     names = [i for i, d in zip(names, P['decks']) if not past(d)]; P['decks'] = [d for d in P['decks'] if not past(d)]
@@ -95,7 +95,7 @@ def tables():
             first, then = (w_, e_) if q[0, 0] < 488 else (e_, w_); o['surf'] = first; o['surfs'] = [[0, first], [round(float(at), 1), then]]
         if o['id'] in FLYOVER: o['paint'] = 2      # green and white, see ground_kerbs.py
         if d['fill']: o['fill'] = d['fill']
-        if AREA == 'kondapur': from kondapur.facts import deck_more; deck_more(o)
+        if MORE: MORE(o)
         if d['cover']: o['cover'] = [[round(a, 2), round(b, 2)] for a, b in d['cover']]
         D.append(o)
     # where exactly two decks meet, both get half a metre of the same heading, so that their square ends touch along one line

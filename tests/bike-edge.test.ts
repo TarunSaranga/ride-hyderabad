@@ -16,10 +16,10 @@ const go = (b: Bike, w: ReturnType<typeof world>, s: number, steer = 0) => { let
 for (const id of IDS) for (const wet of [0, 1]) test(`${id}: flat out at the border, ${wet ? 'wet' : 'dry'}: stops short of it and can turn round`, t => {
   for (const [x, z, h] of [[0, north(0, 0) + 700, 0], [east(0, 300) - 700, 300, 90], [CORNER[0] - 420, CORNER[1] - 420, 135], [west(0, -900) + 300, -900, -60], [-2000, north(-2000, -6000) + 700, 0], [west(-2000, -4000) + 500, -4000, -90]] as const) {
     const w = world({ wet }), b = new Bike(id); b.reset(w, x, z, h * Math.PI / 180, 1e9, 6); const low = go(b, w, 150); assert.ok(low > 5, `came to ${low.toFixed(2)} m from the border at heading ${h}`); assert.ok(dist(b) < 30, 'gets close to it all the same')
-    // now round: bars over until it points inwards, then straight on
-    const inward = () => { const hx = Math.sin(b.out.heading), hz = -Math.cos(b.out.heading), l = Math.hypot(b.out.x, b.out.z); return -(hx * b.out.x + hz * b.out.z) / l }
-    let back = 1e9, n = 0; while (inward() < 0.8 && n++ < 60) back = Math.min(back, go(b, w, 0.5, 1)); assert.ok(n < 60, 'turned round within 30 s'); assert.ok(back > 0.5, `turning round came to ${back.toFixed(2)} m`)
-    go(b, w, 12); assert.ok(dist(b) > 40, `rides away again: ${dist(b).toFixed(0)} m`); t.diagnostic(`heading ${h}: stops at ${low.toFixed(1)} m, ${back.toFixed(1)} m while turning (${(n / 2).toFixed(0)} s)`)
+    // now round: bars over until it points back to where it came from, then straight on. (Not to the middle of the map: from the corner of a long narrow section that is along its edge.)
+    const inward = () => { const hx = Math.sin(b.out.heading), hz = -Math.cos(b.out.heading), l = Math.hypot(b.out.x - x, b.out.z - z); return -(hx * (b.out.x - x) + hz * (b.out.z - z)) / l }
+    let back = 1e9, n = 0; while (inward() < 0.97 && n++ < 150) back = Math.min(back, go(b, w, 0.2, 1)); assert.ok(n < 150, 'turned round within 30 s'); assert.ok(back > 0.5, `turning round came to ${back.toFixed(2)} m`)
+    go(b, w, 12); assert.ok(dist(b) > 40, `rides away again: ${dist(b).toFixed(0)} m`); t.diagnostic(`heading ${h}: stops at ${low.toFixed(1)} m, ${back.toFixed(1)} m while turning (${(n / 5).toFixed(0)} s)`)
   }
 })
 test('no hindrance away from the border or along it', () => {
