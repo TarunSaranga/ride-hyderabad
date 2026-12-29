@@ -10,3 +10,7 @@ test('one mesh of every kind is shown, hidden ones too, and everything is put ba
   await shown(list, () => { assert.ok(far.visible && hid.visible && !far.frustumCulled) }); assert.ok(!far.visible && !hid.visible && far.frustumCulled)
   await assert.rejects(shown(list, () => { throw new Error('x') })); assert.ok(!hid.visible)
 })
+test('asked again, only the kinds that came in the meantime', () => {
+  const s = new Scene(), a = new MeshBasicMaterial(), g = new BoxGeometry(), seen = new Map(); s.add(new Mesh(g, a)); assert.equal(samples(s, seen).length, 1)
+  s.add(new Mesh(g, a)); assert.equal(samples(s, seen).length, 0); const other = new Mesh(new SphereGeometry(), new MeshBasicMaterial()); s.add(other); assert.deepEqual(samples(s, seen), [other]); assert.equal(samples(s).length, 2)
+})

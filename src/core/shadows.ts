@@ -109,6 +109,12 @@ export class CityShadow extends (ShadowBaseNode as any) {
       const l = c.light; l.target.position.copy(v); l.position.copy(v).addScaledVector(dir, 800); l.updateMatrixWorld(true); l.target.updateMatrixWorld(true); this.draw(frame, i)
     }
   }
+  /** Draws one map of each kind with what is in the scene now, only so that the shaders for it are begun (Engine.begin). Every map is drawn again at its turn. False: there is no map yet. */
+  trial(renderer: any, scene: any) {
+    if (!this.rt) return false; const kinds = new Set<number>(); turned.copy(up)
+    this.cs.forEach((c, i) => { if (kinds.has(c.layer) || this.skip.has(i)) return; kinds.add(c.layer); const l = c.light; l.target.position.set(0, 0, 0); l.position.set(400, 560, 400); l.updateMatrixWorld(true); l.target.updateMatrixWorld(true); this.draw({ renderer, scene }, i) }); return true
+  }
+  /** Every map is drawn anew with the next picture, whatever its turn. */ again() { for (const c of this.cs) c.ready = false }
   private draw(frame: any, i: number) {
     const { renderer: r, scene } = frame, c = this.cs[i], s = c.light.shadow, fn = r.getRenderObjectFunction(), U = RendererUtils as any; this.state = U.resetRendererAndSceneState(r, scene, this.state)
     scene.overrideMaterial = (this as any).getShadowMaterial(); r.setRenderObjectFunction((this as any).getShadowRenderObjectFunction(r, s)); r.setClearColor(0, 0); r.setRenderTarget(this.rt, i); const auto = scene.matrixWorldAutoUpdate, name = scene.name; scene.matrixWorldAutoUpdate = false; scene.name = c.light.name

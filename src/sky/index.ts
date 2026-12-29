@@ -30,7 +30,8 @@ const sys: System = {
     dome = new Mesh(new SphereGeometry(6000, 48, 24), m); dome.name = 'sky'; dome.frustumCulled = false; dome.renderOrder = 1000; dome.matrixAutoUpdate = false; if (!off.includes('dome')) ctx.scene.add(dome)
     amb = new Ambient(ctx.renderer, e, air, clouds); ctx.scene.environmentNode = amb.node; if (!off.includes('fog')) ctx.scene.fogNode = air.fog(ctx.params.get('near') === '1') as any
     e.clouds = clouds; if (!off.includes('rain')) { rain = new Rain(ctx); }
-    e.before.push(() => paint(ctx)); if (ctx.params.has('stage')) (await import('./stage')).stage(ctx)
+    e.before.push(() => paint(ctx)); jump = true; paint(ctx); cold = true // once now, so that its shaders are made while the city loads; the first picture draws all of it again
+    if (ctx.params.has('stage')) (await import('./stage')).stage(ctx)
   },
   update(dt, ctx) {
     const e = ctx.env, p = ctx.player, c = ctx.camera.position; dome.position.copy(c); dome.updateMatrix(); dome.updateMatrixWorld()

@@ -130,6 +130,7 @@ at Mindspace Junction and on the bridge stays under 8.3 ms with it; otherwise it
 GPU times count only in a perf slot; in a `gpu` slot a second browser may share the GPU.
 First ride within 8 s on 50 Mbit/s, with at most 22 MB needed before riding. That is the goal; on 24 December a first visit (`node tools/cold.mjs`, empty shader cache)
 is "ready" after 13 to 17 s with 116 pipelines (goal 70), a second visit after 6 to 12 s. `?beside=0` is the old way of loading (25 to 28 s).
+Since 29 December the shaders are begun while files still come (`Engine.begin`); a modelled first visit took a third less, on a real machine it has not been timed. For that to work a system adds its lights in `lights(ctx)`, not in `init`, and does not change the key of a material after its start: either has shaders made twice. `?early=0` is the old way.
 At "ready" nothing solid may be missing; only grass, overhead cables, rain, spray and the lake's mirror may follow within 5 s. Goal, not proven on a first visit yet: no picture later than 50 ms after the one before, counted from "ready".
 Smoothness is judged by finished pictures at a 120 Hz pace (`npm run perf`: p50, p95, p99, longest, missed). JS heap under 500 MB.
 
