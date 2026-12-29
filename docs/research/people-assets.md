@@ -26,7 +26,7 @@ Status: format v1, in use by crowd and bike since 2026-12-24: eighteen people, 4
 | 6 | u8 | zone (which tint pair of the palette) |
 | 7 | u8 | baked ambient occlusion, 255 = open, never below 0.42 (107): the game multiplies all sky light with it |
 | 8 | u16 x2 | uv in the atlas, 0..65535, origin at the top left (`flipY = false`) |
-| 12 | i8 x3 + i8 | normal; the fourth byte is reserved (0) |
+| 12 | i8 x3 + i8 | normal; the fourth byte is 0 in the file. `src/people/life.ts` fills it in the game: on cloth how loosely it hangs, on eyeballs the height between the lids |
 | 16 | u8 x4 | bone indices |
 | 20 | u8 x4 | bone weights, sum 255 |
 

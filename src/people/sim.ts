@@ -369,7 +369,7 @@ export class Crowd {
     }
   }
   /** One of a circle speaks at a time; the turn passes every few seconds. */
-  private talks(i: number) { const n = Math.max(1, this.size[i]), L = this.lead[i]; return Math.floor(this.time / 4.5 + L * 0.61) % n === this.rank[i] % n }
+  /** whose turn it is to talk in a group */ talks(i: number) { const n = Math.max(1, this.size[i]), L = this.lead[i]; return Math.floor(this.time / 4.5 + L * 0.61) % n === this.rank[i] % n }
   private follow(i: number, dt: number) {
     const l = this.lead[i], x = this.x[i], z = this.z[i]; if (!this.st[l] || this.lead[l] !== l) { this.lead[i] = i; this.size[i] = 1; this.rank[i] = 0; this.strip[i] = -1; this.backToStrip(i); return }
     const ls = this.st[l], n = this.size[l], k = this.rank[i], act = this.act[l]; let tx: number, tz: number
