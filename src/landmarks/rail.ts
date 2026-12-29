@@ -1,7 +1,8 @@
 // A railway on its bank, for any section: tracks, stones, sleepers, bridges over what passes below, overhead line, plain platforms. The line itself (place, height of the rails, crossings,
 // platforms) comes from pipeline/section/rail.py: OpenStreetMap for the plan, NASA laser points for the height. Broad gauge, 1.676 m.
-// guess, everywhere: sleepers .6 m apart (Indian Railways lays 1,660 a kilometre on main lines), slope of the bank 1 in 1.5, masts 58 m apart (measured 56 to 60 m at Hafeezpet), wires as at Hafeezpet.
+// guess, everywhere: sleepers .6 m apart (Indian Railways lays 1,660 a kilometre on main lines), slope of the bank 1 in 1.5 with dry grass on it, masts 58 m apart (measured 56 to 60 m at Hafeezpet), wires as at Hafeezpet.
 import type { Look, Mesher, V3 } from '../core/mesh.ts'
+import { inside } from '../core/geo.ts'
 import { TEX } from '../core/texindex.ts'
 import type { Ctx } from '../core/types.ts'
 import type { Solids } from '../core/solids.ts'
@@ -15,7 +16,7 @@ interface Stop { x: number; y: number; z: number; s: number }
 type Q = readonly Stop[]
 
 const HALF = .838 + .036, TOP = .19, BED = 2.6, SLOPE = 1.5
-const stones: Look = { tex: TEX.stone_rubble, col: 0x77736c, rough: .96, bump: .5, age: .3 }, earth: Look = { tex: TEX.dust_gravel, col: 0x8d7b62, rough: .97, age: .5 }, sleeper: Look = { tex: TEX.concrete, col: 0x8f8b81, rough: .92, age: .55 }
+const stones: Look = { tex: TEX.stone_rubble, col: 0x77736c, rough: .96, bump: .5, age: .3 }, earth: Look = { tex: TEX.grass_dry, col: 0x6e6747, rough: .97, age: .5 }, sleeper: Look = { tex: TEX.concrete, col: 0x8f8b81, rough: .92, age: .55 }
 const web: Look = { col: 0x53392b, rough: .88, age: .4 }, head: Look = { col: 0xaaa9a5, metal: .65, rough: .28, age: .2 }, grey: Look = { tex: TEX.concrete, col: 0xa19c92, rough: .9, age: .75 }
 export const steel: Look = { col: 0x9da2a3, metal: .5, rough: .5, age: .5 }
 const wire: Look = { col: 0x4a4643, rough: .6, metal: .4 }
@@ -88,7 +89,7 @@ export function railway(line: Line, id: string, name: string, o: { length?: numb
     m.look(steel); for (const s of STAND) if (s >= a && s < b) for (const { v, c } of posts(s)) { const [x, , z] = c.at(v, 0); m.box(x, c.p.y - .4, z, .2, 7.9, .3) }
   }
   function solids(s: Solids, ctx: Ctx, a: number, b: number) {
-    for (const [u, v] of solid(a, b)) { const S = ends(u, v, 14), R = S.map(k => shape(ctx, k)); for (let i = 1; i < R.length; i++) for (const [f, e] of [[0, 1], [5, 4]]) { const w = (r: V3[]) => { const k = Math.min(1, .45 / Math.max(.45, r[e][1] - r[f][1])); return [r[f][0] + (r[e][0] - r[f][0]) * k, r[f][2] + (r[e][2] - r[f][2]) * k] as const }, p = w(R[i - 1]), q = w(R[i]); s.addWall(...p, ...q, Math.min(R[i - 1][f][1], R[i][f][1]) - 1, Math.max(R[i - 1][e][1], R[i][e][1]) + .3) }
+    for (const [u, v] of solid(a, b)) { const S = ends(u, v, 10), R = S.map(k => shape(ctx, k)); /* the last ones at the edge of the map stand beyond it */ for (let i = 1; i < R.length; i++) for (const [f, e] of [[0, 1], [5, 4]]) { const w = (r: V3[]) => { const k = Math.min(1, .45 / Math.max(.45, r[e][1] - r[f][1])); return [r[f][0] + (r[e][0] - r[f][0]) * k, r[f][2] + (r[e][2] - r[f][2]) * k] as const }, p = w(R[i - 1]), q = w(R[i]); if (inside(...p) && inside(...q)) s.addWall(...p, ...q, Math.min(R[i - 1][f][1], R[i][f][1]) - 1, Math.max(R[i - 1][e][1], R[i][e][1]) + .3) }
       for (const [e, r] of [[u, R[0]], [v, R[R.length - 1]]] as const) if (cuts.some(c => Math.abs(c.a - e) < .01 || Math.abs(c.b - e) < .01)) s.addWall(r[0][0], r[0][2], r[5][0], r[5][2], Math.min(r[0][1], r[5][1]) - 4, r[2][1]) }
     for (const k of STAND) if (k >= a && k < b) for (const { v, c } of posts(k)) { const [x, , z] = c.at(v, 0); s.addCircle(x, z, .4, c.p.y - 3, c.p.y + 7) }
   }

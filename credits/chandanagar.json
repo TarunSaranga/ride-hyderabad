@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Chandanagar and Madinaguda: streets, buildings, greenery, lakes, railway, businesses",
+    "author": "OpenStreetMap contributors",
+    "source": "https://www.openstreetmap.org/copyright",
+    "licence": "ODbL 1.0",
+    "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/chandanagar and the area's tiles in public/world under ODbL 1.0."
+  },
+  {
+    "title": "Overture Maps buildings 2026-12-16.0: Google Open Buildings v3 outlines",
+    "author": "Google, via Overture Maps Foundation",
+    "source": "https://docs.overturemaps.org/attribution/",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Outlines in Chandanagar that OpenStreetMap does not have."
+  },
+  {
+    "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+    "author": "Google Research",
+    "source": "https://sites.research.google/gr/open-buildings/temporal/",
+    "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Percentiles inside each Chandanagar outline; outlines of 439 buildings that no map has, traced from it; places of the two foot bridges over the highway and of the roofs at the station."
+  },
+  {
+    "title": "ICESat-2 ATL03 Global Geolocated Photon Data (14 days, window 17.4847..17.5086 N, 78.3263..78.347 E)",
+    "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+    "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+    "licence": "Public domain (NASA open data)",
+    "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+    "changes": "1,356 heights of the ground, 50 roofs and 8 places of the railway in Chandanagar, as numbers."
+  },
+  {
+    "title": "KartaView street photographs, sequences 2056794, 2060454, 2060458, 2079926 (2019), 2437302, 2437310 (2020) and 11700486 (2026)",
+    "author": "KartaView contributors",
+    "source": "https://kartaview.org",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Looked at for storeys, colours, names on shop boards, trees and lanes in Chandanagar. No picture and no part of one is in the game."
+  }
+]

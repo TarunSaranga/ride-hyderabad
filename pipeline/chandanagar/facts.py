@@ -16,6 +16,8 @@ TREE = (-5745., -5668.)                                  # the big tree with a s
 WAYS = {w: dict(lanes=LANES, w=W, fix=True, name=NH) for w in (310904466, 310919322, 311690841, 702376526, 1203853288, 1203856052)}
 WAYS[656504197] = dict(lanes=2, w=7.6)                   # a gap in the divider; the map gives it the six lanes of the highway
 WAYS[1040420624] = dict(tunnel=False, layer=0)          # a lane through the railway bank: the laser saw the land beside it 3.5 m below the rails, so it runs level
+STAIRS = {351897593: 10.72, 351897594: 10.58}           # the stairs of the station's foot bridge lead down on to the two platforms; height of the ground at their feet, below the platforms' floor
+for w in STAIRS: WAYS[w] = dict(bridge=True, layer=1, keep=True)
 
 GANGARAM = (-5380.4, -6319.9), (-5377.0, -6336.0)        # MMTS Road comes out here; the two halves of the highway were cut at these points in the map
 SIGNALS = [((-5380, -6328), 16, 'Gangaram junction: signals on arms in the divider on both sides of the opening, KartaView 2437302_0036 to 0040 and 2437310_0000')]
@@ -62,6 +64,12 @@ def shape(E, pos, split, c):
 # The covered cycle and foot path below the railway west of the station (ways 1273618025, 846896037, 846896041). guess: 2.7 m of headroom below a deck of .9 m;
 # the rails lie at 8.2 there. The northern ramp is 20 m long on the map ("cutting"), the southern one 65 m.
 PASS, FLOOR = {1273618025, 846896037, 846896041, 1273618024}, 4.6
+
+
+def pins(E, e, p):
+    """Where a deck is held: (sample, share of the way to the next one, height, weight)."""
+    foot = next((STAIRS[w] for w in e['ways'] if w in STAIRS), None)
+    return [] if foot is None else [(len(p)-2, 1., foot, 6000.)]
 
 
 def known(E):
