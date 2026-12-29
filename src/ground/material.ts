@@ -67,6 +67,8 @@ export function groundMaterials(ctx: Ctx): GroundMats {
   const barCol = (light: any) => mix(select(abs(vC.z.sub(0.5)).lessThan(0.2), vec3(0.055, 0.155, 0.075), vec3(0.024, 0.023, 0.022)), paintCol(step(0.75, vC.z)), light)
   /** Paint of a kerb block from its class (build.ts, KERB_PAINT): the dark one, then the light one. */
   const kerbCol = (light: any) => { const cls = floor(vA.w.mul(255).add(0.5)).sub(64); return mix(select(cls.greaterThan(1.5), vec3(0.055, 0.155, 0.075), vec3(0.024, 0.023, 0.022)), paintCol(cls.lessThan(0.5).select(1, 0)), light) }
+  /** Baked light (core/lightmap.ts) is that of the street; what passes high over it is in the open. */
+  const lifted = T(varying(smoothstep(1.5, 4, T(mats.over(positionGeometry, float(0)))), 'vLift')), baked = (p: any) => T(mix(T(mats.baked.street(p)), vec4(0, 0, 0, 1), lifted))
   /** Two shaders out of one text: tiles know kerbs and borders, decks know barriers, panels and steel. What one never shows is left out of it. */
   const main = (deck: boolean) => Fn(() => {
     const P = vP, N = T(normalize(vN)).toVar(), V = T(cameraPosition).sub(P), dist = T(length(V)).toVar(), dir = V.div(dist)
@@ -286,12 +288,14 @@ const R = T(dir.negate().reflect(normalize(vec3(0, 1, 0).add(look.sub(N).mul(0.3
         emi.addAssign(alb.mul(vec3(1, 0.95, 0.86)).mul(u.head).mul(cone.mul(low)).mul(float(150).div(l.mul(l).add(60))))
       })
     })
+    // Between houses the ground sees less of the sky, and some light from their walls.
+    if (!off.has('nobake')) { const bk = T(baked(P)).toVar(); emi.addAssign(gCol.mul(met.oneMinus()).mul(bk.xyz).mul(gAo)); gAo.mulAssign(bk.w) }
     gEmi.assign(emi); void dir; void pow; void clamp; void cos; void close
     return vec4(gCol, 1)
   })
   // ---- the same ground from more than about 200 m: one colour a surface, the slow drift, paint, stripes, wet and night. No texture layers.
   const Tm = uniformArray(looks.map((l, k) => { const c = meanColour(k); return new Vector4(c[0], c[1], c[2], Math.min(1, LAYER_OF[l.a].rough * (l.rough ?? 1))) }), 'vec4').setGroup(renderGroup) as any, dustC = meanColour(SURF.shoulder)
-  const mCol = T(property('vec3', 'mCol')), mEmi = T(property('vec3', 'mEmi')), mRou = T(property('float', 'mRou')), mNor = T(property('vec3', 'mNor')), mEye = T(property('vec3', 'mEye')), mid = lit({ col: mCol, nor: mNor, rou: mRou, ao: float(1), met: float(0), eye: mEye }, 'ground-mid')
+  const mCol = T(property('vec3', 'mCol')), mEmi = T(property('vec3', 'mEmi')), mRou = T(property('float', 'mRou')), mNor = T(property('vec3', 'mNor')), mEye = T(property('vec3', 'mEye')), mAo = T(property('float', 'mAo')), mid = lit({ col: mCol, nor: mNor, rou: mRou, ao: mAo, met: float(0), eye: mEye }, 'ground-mid')
   const farMain = Fn(() => {
     const raw = T(floor(vA.x.mul(255).add(0.5))).toVar(), over = T(raw.greaterThan(31.5)).toVar(), id = T(select(over, floor(vA.w.mul(255).add(0.5)), raw)).toVar(), t = T(Tm.element(int(id))).toVar(), N = T(normalize(vN)).toVar(), col = T(t.xyz).toVar(), dist = T(length(T(cameraPosition).sub(vP))).toVar()
     const edge = min(vB.x, float(1).sub(vB.x)).mul(vB.y).mul(32), paint = over.and(raw.lessThan(35.5)), high = vB.w.greaterThan(0.5), tar = id.greaterThan(0.5).and(id.lessThan(2.5))
@@ -304,9 +308,10 @@ const R = T(dir.negate().reflect(normalize(vec3(0, 1, 0).add(look.sub(N).mul(0.3
     col.mulAssign(drift(vec2(vP.x, vP.z.negate())).mul(mix(float(1), vA.y, 0.6)))
     const wet = T(e.wet), up = smoothstep(0.75, 0.97, N.y), n = T(e.night), alb = T(col.mul(mix(float(1), float(0.6), smoothstep(0, 0.45, wet).mul(up)))).toVar()
     mNor.assign(N); mEye.assign(normalize(T(cameraPosition).sub(vP))); mCol.assign(alb); mRou.assign(mix(t.w, float(0.42), smoothstep(0, 0.5, wet).mul(up))); mEmi.assign(select(id.equal(ST.LIGHT), vec3(1, 0.93, 0.8).mul(3.2), dimLight((dark ? alb : alb.mul(tarNight(id, vB.w.greaterThan(0.9), mEye.y))).mul(tarDay(id)), T(T(lampLight(vP, N, n)).mul(dark ? tarNight(id, vB.w.greaterThan(0.9), mEye.y).mul(0.6) : 0.6).add(CITY.mul(n))).toVar())))
+    const bk = T(baked(vP)).toVar(); mAo.assign(bk.w); mEmi.addAssign(alb.mul(bk.xyz))
     return vec4(mCol, 1)
   })
-  mid.positionNode = m.positionNode; mid.colorNode = farMain(); mid.roughnessNode = mRou; mid.emissiveNode = mEmi; mid.normalNode = transformNormalToView(normalize(vN))
+  mid.positionNode = m.positionNode; mid.colorNode = farMain(); mid.roughnessNode = mRou; mid.emissiveNode = mEmi; if (std) mid.aoNode = mAo; mid.normalNode = transformNormalToView(normalize(vN))
   const md = lit(surf, 'ground-deck'); for (const [t, deck] of [[m, false], [md, true]] as const) { t.colorNode = main(deck)(); t.roughnessNode = gRou; t.metalnessNode = gMet; if (std) t.aoNode = gAo; t.emissiveNode = gEmi; t.normalNode = transformNormalToView(gNor) }
   return { ground: m, deck: md, mid, u, shade: dark ? shade : null, info: infoTex, drift, full: on => late.set(on), setNoise: d => { (noiseTex.image as any).data = d; noiseTex.needsUpdate = true } }
 }

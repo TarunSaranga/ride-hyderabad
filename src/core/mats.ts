@@ -6,6 +6,7 @@ import * as TSL from 'three/tsl'
 import { lampLight } from '../props/lightgrid'
 import type { Env } from './env'
 import type { Built } from './mesh'
+import { Lightmap } from './lightmap'
 import { CityMirror } from './reflect'
 import type { Ctx } from './types'
 import { SOLIDS, TEX_SETS, TexArrays } from './texindex'
@@ -133,6 +134,7 @@ export class Mats {
   private city: N = cubeTexture(flatCube()); private cityAt = uniform(new Vector3()).setGroup(renderGroup); private cityOn = uniform(0).setGroup(renderGroup)
   private trial = typeof location === 'undefined' ? [] : (new URLSearchParams(location.search).get('glass') ?? '').split(',')
   /** `?glass=map`: glass follows its mirrored rays across a map of the city (reflect.ts) instead of reading the cube. On trial. */ readonly mapped = this.trial.includes('map'); readonly mirror: CityMirror
+  /** what houses leave of the sky's light, and what they throw back */ readonly baked: Lightmap
   /** `?glass=deep`: light comes back out of the rooms, rays going down meet ground instead of haze, the coating mirrors a little less and greyer: docs/research/glass.md. On trial. */ readonly deep = this.trial.includes('deep')
   /** `?glass=panels`: clad walls differ a little in tone, gloss and tilt from panel to panel. On trial. */ readonly panels = this.trial.includes('panels')
   private u: Record<string, N>; /** the sky, by direction and roughness, as the sky system lights everything else with it */ private E: (dir: N, rough: N) => N = () => vec3(0.4)
@@ -140,7 +142,7 @@ export class Mats {
     this.env = env; const t0 = performance.now(), ru = (v: N, f: (fr: N) => N): N => (uniform(v) as N).setGroup(renderGroup).onRenderUpdate(f)
     this.wx = texture(weather()); this.rnd = texture(white()); this.room = texture(rooms()); this.times.textures = performance.now() - t0
     this.u = { night: ru(0, () => env.night), late: ru(new Vector4(1, 1, 1, 1), () => lateAt(env.hour, lateNow)), wet: ru(0, () => env.wet), open: ru(1, () => env.u.ambient ? 1 / env.u.ambient.value : 1), haze: ru(new Color(), () => env.hazeColor), hazeK: ru(0, () => env.haze), floor: ru(new Color(), () => env.u.ground.value), sunDir: ru(new Vector3(), () => env.lightDir), sun: ru(new Color(), () => sunNow.copy(env.sunColor).multiplyScalar(env.sunPower)) }
-    this.mirror = new CityMirror({ ...this.u, rnd: this.rnd, wx: this.wx } as N)
+    this.baked = new Lightmap(env.u.bounce, typeof location === 'undefined' ? '0' : new URLSearchParams(location.search).get('light')); this.mirror = new CityMirror({ ...this.u, rnd: this.rnd, wx: this.wx } as N)
     this.solid = new CityMaterial(this, 'solid'); this.solidFar = new CityMaterial(this, 'solidFar'); this.glass = new CityMaterial(this, 'glass'); this.glassFar = new CityMaterial(this, 'glassFar'); this.cut = new CityMaterial(this, 'cut'); (env as N).before?.push(() => this.tick())
   }
   times: Record<string, number> = {}; off = ''
@@ -278,9 +280,10 @@ export class Mats {
     if (!far && !this.off.includes('city')) If(this.cityOn.greaterThan(0.5).and(rough.lessThan(0.4)), () => { env.assign(mix(this.citySky(p, r, N0, rough.mul(6)).rgb, env, smoothstep(0.2, 0.4, rough))) }) // painted walls show a broad sheen, never the outline of a cloud
     if (!far && this.mapped) If(rough.lessThan(0.4), () => { env.assign(mix(this.mapSky(p, r, N0, sqrt(dot(p.sub(cameraPosition), p.sub(cameraPosition))), h, irr, 8, rough.mul(rough).mul(0.8)).rgb, env, smoothstep(0.2, 0.4, rough))) })
     const horizon = sat(dot(r, N0).mul(4).add(1)), spec = env.mul(f0.mul(ab.x).add(ab.y)).mul(ao).mul(horizon).toVar(), top = max(vCol.x, max(vCol.y, vCol.z)), glow = vCol.rgb.mul(vCol.a).mul(u.night.mul(mix(float(0.95), float(1.75), min(vCol.x, min(vCol.y, vCol.z)).div(top.max(0.01)))).add(0.12)).mul(mix(vec3(1), tex.rgb, vMore.z)).mul(kind !== 'cut' && (mat as N).emissiveNode !== this.nodes().emissive ? 0 : 1).toVar(); void b; void foot
+    const bk = this.baked.wall(p, N0, h, far).toVar(), shone = irr.mul(bk.w).add(bk.xyz)
     // Street lamps and lit stalls on the lowest storeys.
     If(u.night.greaterThan(0.02).and(h.lessThan(13)), () => { glow.addAssign(base.mul(metal.oneMinus()).mul(lampLight(p, n, u.night)).mul(smoothstep(13, 4, h))) })
-    return { base: base.mul(metal.oneMinus()).toVar(), n, v: V, rough, gloss: rough, f0, ao, glow, spec, irr, far }
+    return { base: base.mul(metal.oneMinus()).toVar(), n, v: V, rough, gloss: rough, f0, ao, glow, spec, irr: shone.toVar(), far }
   }
   /**
    * Share of a pixel that a railing, net or mesh covers. Not looked up but worked out: the exact average of the pattern over the
@@ -474,7 +477,7 @@ export class Mats {
   private tick() {
     // Hand the layers over even when nothing textured is in view: the copies in main memory are let go soon after.
     if (this.tex) { const t = this.tex, done = t.pump(), R = this.ctx!.renderer as N; if (done) this.tex = null; else { R.initTexture(t.a); R.initTexture(t.b) } }
-     if (!this.ctx) { const c = (globalThis as N).__hyd?.ctx; if (c) this.attach(c) } if (this.ctx?.renderer && (this.ctx.scene.environmentNode || this.ctx.scene.environment)) try { this.mirrorStep(this.ctx) } catch (e) { console.error('[mats] reflections off:', e); this.mirrorEvery = 0 } }
+     if (!this.ctx) { const c = (globalThis as N).__hyd?.ctx; if (c) this.attach(c) } if (this.ctx?.renderer) this.baked.tick(this.ctx); if (this.ctx?.renderer && (this.ctx.scene.environmentNode || this.ctx.scene.environment)) try { this.mirrorStep(this.ctx) } catch (e) { console.error('[mats] reflections off:', e); this.mirrorEvery = 0 } }
 }
 const sunNow = new Color(), v3 = new Vector3()
 export { LinearFilter, LinearMipmapLinearFilter, RepeatWrapping }

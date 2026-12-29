@@ -5,6 +5,8 @@ import { BufferAttribute, BufferGeometry, DoubleSide, LinearFilter, LinearMipmap
 import { Fn, abs, attribute, bool, cross, dFdx, dFdy, dot, float, frontFacing, highpModelViewMatrix, max, mix, modelNormalMatrix, positionGeometry, positionLocal, positionView, positionViewDirection, positionWorld, select, smoothstep, texture, transformNormalToView, uv, varying, vec2, vec3, vec4 } from 'three/tsl'
 import { lampLight } from '../props/lightgrid'
 import { dull, fabricTile, FOLD } from '../people/fabric'
+import { bends, ROUND } from '../people/bend'
+import { scatter } from '../people/scatter'
 import { PARTS } from './cycle'
 import { ARM, B, BONES, NB, Rig } from './rig.ts'
 import type { Look } from './view'
@@ -57,7 +59,7 @@ export async function readPerson(bytes: ArrayBuffer, small = false): Promise<Per
       if (id === 'backpack') bag = ix.length // follows the body at the very end of own
       for (let i = 0; i < ix.length; i += 3) { const a = ix[i] + base, b = ix[i + 1] + base, c = ix[i + 2] + base; (id === 'helmet' ? hat : id === 'helmet_full' ? full : Math.max(near[a], near[b], near[c]) <= LOW ? own : keep).push(a, b, c) }
     }
-    if (!P.length) return null; const g = new BufferGeometry(), all = [...full, ...keep, ...own, ...hat], n0 = full.length, n1 = n0 + keep.length; g.setAttribute('position', new BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new BufferAttribute(new Int8Array(N), 4, true)); g.setAttribute('uv', new BufferAttribute(new Uint16Array(U), 2, true)); g.setAttribute('bone', new BufferAttribute(new Uint8Array(J), 4, true)); g.setAttribute('wgt', new BufferAttribute(new Uint8Array(W), 4, true)); g.setAttribute('look', new BufferAttribute(new Uint8Array(L), 4, true))
+    if (!P.length) return null; const g = new BufferGeometry(), all = [...full, ...keep, ...own, ...hat], n0 = full.length, n1 = n0 + keep.length; bends(P.length / 3, P, N.filter((_, i) => i % 4 < 3).map(v => v / 127), all).forEach((k, i) => { L[i * 4 + 2] = Math.round(k / ROUND * 255) }); g.setAttribute('position', new BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new BufferAttribute(new Int8Array(N), 4, true)); g.setAttribute('uv', new BufferAttribute(new Uint16Array(U), 2, true)); g.setAttribute('bone', new BufferAttribute(new Uint8Array(J), 4, true)); g.setAttribute('wgt', new BufferAttribute(new Uint8Array(W), 4, true)); g.setAttribute('look', new BufferAttribute(new Uint8Array(L), 4, true))
     g.userData.bag = bag
     g.setIndex(new BufferAttribute(new Uint16Array(all), 1)); g.boundingSphere = new Sphere(new Vector3(0, .8, 0), 2.2); return { g, range: [n0, n1, n1 + own.length, all.length] as Range }
   }
@@ -86,5 +88,7 @@ export function personMaterial(look: Look, maps: Person['maps'] | null) {
   const rim: any = real ? (float(1) as any).sub(abs(dot(N, positionViewDirection as any) as any)).clamp(0, 1).toVar() : float(0), base = c.rgb.mul((float(1) as any).sub(wet.mul(.3))).mul(real ? mix(float(1), tl.z.sub(.5).mul(.35).add(1).mul(rim.mul(rim).mul(rim).mul(.35).add(.98)), cloth) : float(1))
   // seen from the saddle, the inside of a sleeve is dark cloth, never skin: should an opening get into the picture it reads as a fold
   const skinless: any = select((look.air as any).z.greaterThan(.5).and((frontFacing as any).not()), mix(vec3(.012, .012, .014), base.mul(.2), cloth), base); if (real) dull(m, mix(mix(.03, .018, cloth), float(.04), wet), mix(mix(.8, .3, cloth), float(1), wet)); m.colorNode = vec4(skinless, c.a) as any; m.alphaTest = .5; m.maskNode = (look.air as any).z.lessThan(.5).or((varying((attribute('look', 'vec4') as any).y.sub(select((positionGeometry as any).x.lessThan(0), (look.arms as any).x, (look.arms as any).y)), 'v_arm') as any).greaterThan(0)) as any; m.maskShadowNode = bool(true) as any /* the shadow keeps the whole man */; m.aoNode = o.r; m.roughnessNode = (mix(real ? mix(o.g, (o.g as any).max(.9), cloth) : o.g, o.g.mul(.6), wet) as any).max(.08); m.metalnessNode = float(0) as any
+  // Only skin has this roughness in the picture (0.62; hair 0.70, cloth from 0.85, helmets 0.30).
+  if (!(look.ctx.params.get('cut') ?? '').split(',').includes('skin')) scatter(m, smoothstep(.55, .6, o.g).mul((smoothstep(.645, .685, o.g) as any).oneMinus()), varying((attribute('look', 'vec4') as any).z, 'v_bend'))
   m.emissiveNode = skinless.mul(lampLight(positionWorld, wn, E.night)).mul(o.r) as any; return m
 }
