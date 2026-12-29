@@ -92,6 +92,8 @@ One default export per system, registered in `src/core/registry.ts` (the lead ad
 - Merge or instance everything. No system adds more than its budget of draw calls. Static meshes: `matrixAutoUpdate = false`.
 - Geometry work over 2 ms goes to a worker. Uploads are spread out: at most 2 MB a frame while riding.
 - No allocations in `fixed` or `update`. Reuse vectors.
+- What stands wholly behind houses is not drawn: `src/core/hidden.ts` finds it on the main thread, `src/core/veil.ts` leaves it out of the main camera (never out of shadow maps or the lake's mirror). A mesh that stands still joins with `veil(mesh)`,
+  a joined mesh of many buildings with `new Sieve(...)`. Only what is closed from the ground to the roof may be entered as hiding others (`hidden.add`), and it must leave (`hidden.drop`) when it is no longer drawn. `?hidden=0` draws everything.
 - Every system supports `quality.level` 0 (phone), 1 (medium), 2 (high), 3 (ultra).
 
 ## Budgets (M4, 1512x893 at pixel ratio 1.5, quality 2, busiest junction)

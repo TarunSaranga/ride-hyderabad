@@ -2,14 +2,15 @@
 // on request. Nothing here touches the DOM or three.js.
 import { dated } from '../core/dated.ts'
 import { fetcher, joined } from '../core/join.ts'
+import { wallBuffers, WallList, type Walls } from '../core/hidden.ts'
 import { open, openJson } from '../core/pack.ts'
 import { Mesher } from '../core/mesh.ts'
 import { RoadGraph } from '../core/roads.ts'
-import { cityBuilding, cityClutter, posts } from './city.ts'
+import { cityBuilding, cityClutter, eave, posts } from './city.ts'
 import { leftOut } from './claims.ts'
 import type { Claim } from '../towers/claims.ts'
 import { detail, type Env } from './detail.ts'
-import { cellOf, CELLS, City, CNX } from './plan.ts'
+import { cellOf, CELLS, City, CNX, type Plan } from './plan.ts'
 import { lettering } from './names.ts'
 import { drawAtlas } from './signs.ts'
 import { buffersOf, Skin, type SkinOut } from './skin.ts'
@@ -29,7 +30,7 @@ function castFirst(b: { pos: Float32Array; index: Uint16Array | Uint32Array; ni:
   for (let i = 0; i < b.ni; i += 3) { const e = V(i, i + 1), f = V(i + 1, i + 2), g = V(i + 2, i), h = (e + f + g) / 2, wide = 2 * Math.sqrt(Math.max(0, h * (h - e) * (h - f) * (h - g))) / Math.max(e, f, g, 1e-6), q = [x[i], x[i + 1], x[i + 2]]; if (wide > 0.05) { x[n++] = q[0]; x[n++] = q[1]; x[n++] = q[2] } else thin.push(...q) }
   for (let i = 0; i < thin.length; i++) x[n + i] = thin[i]; return n
 }
-export interface Ready { t: 'ready'; n: number; left: number; ms: number; cells: Float32Array; count: Uint16Array; /** which cell of the map each short number stands for */ raw: Uint32Array; blocks: { key: number; skin: SkinOut; cells: number[] }[] }
+export interface Ready { t: 'ready'; n: number; left: number; ms: number; cells: Float32Array; count: Uint16Array; /** which cell of the map each short number stands for */ raw: Uint32Array; blocks: { key: number; skin: SkinOut; cells: number[]; /** what its houses hide (core/hidden.ts) */ walls: Walls }[] }
 export interface Letters { t: 'letters'; data: Uint8Array; w: number; h: number; telugu: boolean; ms: number; real: number }
 export interface Made { t: 'made'; id: number; kind: string; key: number; skin: SkinOut | null; parts: PartsOut | null; walls: Float32Array | null; ms: number; tris: number }
 
@@ -39,6 +40,10 @@ const groundAt = (x: number, z: number) => { const g = ground; if (!g) return 0;
 const env: Env = { ground: groundAt, names: { big: [], small: [], real: [], cells: new Map(), at: new Map(), over: 0 } }
 const getJson = async (url: string) => { const r = await fetch(url); if (!r.ok || (r.headers.get('content-type') ?? '').startsWith('text/html')) return null; return openJson(await r.arrayBuffer()) }
 
+/** Within this many metres of the eye parking and shops under a house can be modelled as rooms (index.ts: rClose + 14), and at a corner one can look through them. */
+const OPEN = 85
+/** A house nobody can look through: walls all round, not posts, a bare frame or a hall that is open below. */
+const shut = (pl: Plan) => pl.st.pattern !== 'open' && pl.st.pattern !== 'net' && pl.st.ground !== 'open'
 async function init(m: Init) {
   ground = m.h; if (m.h) city.ground = groundAt
   const get = fetcher(p => m.base + dated(p), open, openJson), own = m.dir === 'world/buildings/', [all, roads, towers] = await Promise.all([(own ? joined('world/buildings/all.json', get).catch(() => null) : getJson(m.base + dated(m.dir + 'all.json'))) as Promise<BuildingRec[] | null>, joined('world/roads.json', get).catch(() => null), joined('world/towers.json', get).catch(() => null)])
@@ -59,18 +64,18 @@ async function init(m: Init) {
   if (m.index === m.of - 1 && m.letters > 0) try { const t = performance.now(), a = drawAtlas(names.big, names.small, names.real, m.letters); postMessage({ t: 'letters', ...a, real: names.real.length, ms: performance.now() - t } satisfies Letters, [a.data.buffer] as any) } catch (e) { console.warn('[build] lettering', e) }
   const out: Ready['blocks'] = []; let k = 0, bad = 0
   for (const [key, list] of [...blocks].sort((a, b) => b[1].length - a[1].length)) {
-    if (k++ % m.of !== m.index) continue; const s = new Skin(), cs = new Set<number>(), split: number[] = []
-    // Sorted by piece (256 m), so each is one run of the index and can be culled by itself. Rooftop clutter comes last.
-    const place = (n: number) => { const c = city.raw[city.plan(n).cell], i = c % CNX % 16, j = Math.floor(c / CNX) % 16; return (j >> 3) * 8 + (i >> 3) * 4 + (j >> 2 & 1) * 2 + (i >> 2 & 1) }, order = list.map(n => [place(n), n]).sort((a, b) => a[0] - b[0])
-    let now = -1, v0 = 0, i0 = 0; const close = () => { if (s.ni > i0) split.push(i0, s.ni - i0, ...s.ball(v0)); v0 = s.nv; i0 = s.ni }
-    for (const [p, n] of order) { if (p !== now) { close(); now = p } const pl = city.plan(n); cs.add(pl.cell); try { cityBuilding(s, pl) } catch (e) { if (bad++ < 5) console.warn('[build] building', city.recs[n].id, e) } }
-    close(); const base = s.ni, walls = split.splice(0); now = -1
+    if (k++ % m.of !== m.index) continue; const s = new Skin(), cs = new Set<number>(), split: number[] = [], tall: number[] = [], solid = new WallList()
+    // Sorted by piece (128 m), so each is one run of the index and can be culled by itself. Rooftop clutter comes last.
+    const place = (n: number) => { const c = city.raw[city.plan(n).cell], i = c % CNX % 16, j = Math.floor(c / CNX) % 16; let k = 0; for (const b of [3, 2, 1]) k = k * 4 + (j >> b & 1) * 2 + (i >> b & 1); return k }, order = list.map(n => [place(n), n]).sort((a, b) => a[0] - b[0])
+    let now = -1, v0 = 0, i0 = 0; const close = () => { if (s.ni > i0) { split.push(i0, s.ni - i0, ...s.ball(v0)); tall.push(s.top(v0)) } v0 = s.nv; i0 = s.ni }
+    for (const [p, n] of order) { if (p !== now) { close(); now = p } const pl = city.plan(n); cs.add(pl.cell); try { cityBuilding(s, pl); if (shut(pl)) solid.add(pl.poly, Math.min(pl.roof, eave(pl)), pl.walls.some(w => w.ground === 'stilt' || w.ground === 'shops') ? OPEN : 0) } catch (e) { if (bad++ < 5) console.warn('[build] building', city.recs[n].id, e) } }
+    close(); const base = s.ni, walls = split.splice(0), tops = tall.splice(0); now = -1
     for (const [p, n] of order) { if (p !== now) { close(); now = p } cityClutter(s, city.plan(n)) } close()
-    const o = s.out(); if (o) { o.split = walls; o.clutter = split; o.base = base } if (o) out.push({ key, skin: o, cells: [...cs] })
+    const o = s.out(); if (o) { o.split = walls; o.tops = tops; o.clutter = split; o.clutterTops = tall; o.base = base } if (o) out.push({ key, skin: o, cells: [...cs], walls: solid.out() })
   }
   const raw = Uint32Array.from(city.raw); if (raw.length >= CELLS && m.index === 0) console.warn('[build] more cells with buildings than there are numbers')
   const msg: Ready = { t: 'ready', n: city.recs.length, left, ms: performance.now() - t1, cells, count, raw, blocks: out }
-  postMessage(msg, [cells.buffer, count.buffer, raw.buffer, ...out.flatMap(b => buffersOf(b.skin))] as any)
+  postMessage(msg, [cells.buffer, count.buffer, raw.buffer, ...out.flatMap(b => [...buffersOf(b.skin), ...wallBuffers(b.walls)])] as any)
 }
 function make(a: Ask) {
   const t0 = performance.now(); let skin: SkinOut | null = null, parts: PartsOut | null = null, walls: Float32Array | null = null, tris = 0

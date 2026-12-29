@@ -9,6 +9,8 @@ import type { Built } from '../core/mesh.ts'
 import { geometry } from '../core/mats.ts'
 import { Blocks, cellAttr, fading } from './lod.ts'
 import { Mesher } from '../core/mesh.ts'
+import { HIDING, hidden } from '../core/hidden.ts'
+import { Sieve, veil, type Share } from '../core/veil.ts'
 import type { Landmark } from '../landmarks/index.ts'
 import { claims, known } from './claims.ts'
 import { running } from '../core/engine.ts'
@@ -29,7 +31,7 @@ function pour() {
     const q = S.queue[0], s = q.s; if (!s.want) { S.queue.shift(); clear(s); continue } while (q.k < 3 && !q.built[q.k]?.ni) q.k++
     if (q.k < 3) {
       const one = q.built.map((b, i) => i === q.k ? b : { ...b, ni: 0 }), bytes = sizeOf([q.built[q.k]]); if (bytes > room && room < MB2) return; room -= bytes; s.bytes += bytes
-      for (const m of S.ctx.mats.meshes(one, `tower-${s.kind}`)) { m.castShadow = q.k === 0 && s.kind === 'near' && s.d < CAST; m.layers.set(LAYER.MAIN); if (q.k === 0 && s.kind === 'near') m.layers.enable(LAYER.SHADOW_NEAR); m.userData.casts = q.k === 0 && s.kind === 'near'; m.renderOrder = q.k === 1 ? 120 : 100; m.position.set(s.x0, 0, s.z0); m.updateMatrix(); m.updateMatrixWorld(true); m.matrixWorldAutoUpdate = false; m.userData.fade = s.f; m.userData.fine = m.material; m.userData.cheap = q.k === 0 ? S.ctx.mats.solidFar : q.k === 1 ? S.ctx.mats.glassFar : m.material; m.userData.hard = s.plain ? m.userData.cheap : m.userData.fine; m.material = fading(m.userData.hard as Material); m.visible = false; s.g!.add(m) }
+      for (const m of S.ctx.mats.meshes(one, `tower-${s.kind}`)) { m.castShadow = q.k === 0 && s.kind === 'near' && s.d < CAST; m.layers.set(LAYER.MAIN); if (q.k === 0 && s.kind === 'near') m.layers.enable(LAYER.SHADOW_NEAR); m.userData.casts = q.k === 0 && s.kind === 'near'; m.renderOrder = q.k === 1 ? 120 : 100; m.position.set(s.x0, 0, s.z0); m.updateMatrix(); m.updateMatrixWorld(true); m.matrixWorldAutoUpdate = false; veil(m); m.userData.fade = s.f; m.userData.fine = m.material; m.userData.cheap = q.k === 0 ? S.ctx.mats.solidFar : q.k === 1 ? S.ctx.mats.glassFar : m.material; m.userData.hard = s.plain ? m.userData.cheap : m.userData.fine; m.material = fading(m.userData.hard as Material); m.visible = false; s.g!.add(m) }
       q.k++
     }
     if (q.k >= 3) { S.queue.shift(); s.state = 2; for (const m of s.g!.children) m.visible = true; for (const f of s.wait) f(); s.wait.length = 0 }
@@ -63,6 +65,11 @@ function beacons(ctx: Ctx, l: number[]) {
   m.positionNode = (positionLocal as any).add(o.xyz.mul(max(0.16, distance(cameraPosition, positionLocal as any).mul(ctx.env.u.night as any).mul(0.0016).div((cameraProjectionMatrix as any).element(1).y)))); m.colorNode = vec3(1, 0.045, 0.02).mul(on.mul(ctx.env.u.night).mul(5).add(0.12)) as any; m.name = 'tower-lights'
   const b = new Mesh(g, m); b.name = 'tower lights'; b.frustumCulled = false; b.matrixAutoUpdate = false; ctx.scene.add(b)
 }
+/** Of the towers seen from afar only those in view, and none whose block stands there in detail. */
+function sift(ctx: Ctx, m: Mesh, at: number[]) {
+  const list: Share[] = [], block: number[] = []; for (let i = 0; i < at.length; i += 8) { block.push(at[i + 1]); list.push({ from: at[i + 2], n: at[i + 3], x: at[i + 4], z: at[i + 5], r: at[i + 6], top: at[i + 7] }) }
+  ctx.scene.add(new Sieve(m, m.geometry.index!.array as Uint32Array, list, i => S.blocks.v[block[i]] < 1).mesh)
+}
 const sys: System = {
   name: 'towers', first: true,
   async init(ctx) {
@@ -73,7 +80,7 @@ const sys: System = {
     const st = await new Promise<Started>((ok, no) => { S.worker.onmessage = e => e.data.type === 'started' ? ok(e.data) : no(new Error(e.data.error)); S.worker.onerror = e => no(new Error('towers worker: ' + e.message)); S.worker.postMessage(msg) })
     S.worker.onmessage = e => { if (e.data.type === 'done') done(e.data) }; S.info = st.info; S.startMs = st.ms; S.bad = st.bad.length; S.gone = st.gone; for (const n of st.note) console.warn('[towers]', n); if (st.bad.length) console.warn('[towers] left out:', st.bad.slice(0, 5).join(' | '))
     S.blocks = new Blocks(st.blocks.length); st.blocks.forEach((b, i) => S.slots.push(slot('base', 1, b.list, i))); for (const c of st.cells) S.slots.push(slot('near', 2, c.list)); st.info.forEach((_, i) => S.slots.push(slot('close', 3, [i]))); for (const c of st.leaves) S.slots.push({ ...slot('leaf', 3, c.list), x0: c.x, z0: c.z, x1: c.x + LEAF, z1: c.z + LEAF })
-    let bi = 0; const cells = st.farCell.filter((_, i) => st.far[i].ni); for (const m of ctx.mats.meshes(st.far, 'tower-far', true)) { cellAttr(m.geometry, cells[bi++]); m.material = S.blocks.far(m.material as Material); m.frustumCulled = false; m.castShadow = false; m.renderOrder = 130; ctx.scene.add(m); S.far.push(m) }
+    let bi = 0; hidden.add(st.solid); const cells = st.farCell.filter((_, i) => st.far[i].ni); for (const m of ctx.mats.meshes(st.far, 'tower-far', true)) { cellAttr(m.geometry, cells[bi++]); m.material = S.blocks.far(m.material as Material); m.frustumCulled = false; m.castShadow = false; m.renderOrder = 130; ctx.scene.add(m); S.far.push(m); if (HIDING) sift(ctx, m, st.farAt[m.userData.bucket]) }
     for (const m of ctx.mats.meshes(st.hull, 'tower-shadow')) { m.layers.set(LAYER.SHADOW_NEAR); m.layers.enable(LAYER.SHADOW_FAR); m.castShadow = true; m.frustumCulled = false; ctx.scene.add(m) }
     st.info.forEach((q, i) => { const k = `${Math.floor(q.x / TILE)}_${Math.floor(q.z / TILE)}`; const l = S.byTile.get(k); if (l) l.push(i); else S.byTile.set(k, [i]) })
     if (st.lights.length) beacons(ctx, st.lights); const nc = st.cranes.length / 5

@@ -3,6 +3,7 @@ import { BufferAttribute, BufferGeometry, Box3, DataTexture, Frustum, LinearFilt
 import { isolate, Fn, If, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, max, mix, normalize, positionGeometry, property, sin, smoothstep, sqrt, texture, transformNormalToView, uniform, uniformArray, varying, vec2, vec3, vec4, specularColor, specularColorBlended, specularF90 } from 'three/tsl'
 import type { Ctx, System } from '../core/types'
 import { ripples } from '../sky/wet'
+import { mirror as mirrored } from '../core/veil.ts'
 import { Mirror } from './mirror'
 import { depths, inside, sheet, type Body, type Sheet } from './shape'
 import { waveTile } from './waves'
@@ -94,8 +95,8 @@ function reflectNow(ctx: Ctx) {
   if (!mirror) return; const c = ctx.camera, e = c.position; pm.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); fr.setFromProjectionMatrix(pm, c.coordinateSystem, (c as any).reversedDepth)
   let best = -1, near = 1e9; for (let i = 0; i < sheets.length; i++) { const s = sheets[i], dx = Math.max(s.box[0] - e.x, 0, e.x - s.box[2]), dz = Math.max(s.box[1] - e.z, 0, e.z - s.box[3]), d = Math.hypot(dx, dz); if (d > 700 || d >= near || e.y < s.y + 0.2 || !meshes[i].visible) continue; const P = s.parts; for (let k = 0; k < P.length; k += 2) { ball.center.set(P[k], s.y, P[k + 1]); if (fr.intersectsSphere(ball)) { best = i; near = d; break } } }
   const hidden = best < 0 || ctx.quality.level < 2 /* lowered in the ride */ || ctx.frame - seen[best] > 12 // the last frames had not one visible pixel of this water
-  if (hidden) { asked = busy = false; share = count = cell = 0; fresh = -1; return }
-  look(ctx, best); if (!old) busy = share > (busy ? 0.013 : 0.022); asked = old || busy; if (!asked) { fresh = -1; mirror.draws = 0; return }
+  if (hidden) { asked = busy = mirrored.on = false; share = count = cell = 0; fresh = -1; return }
+  look(ctx, best); if (!old) busy = share > (busy ? 0.013 : 0.022); asked = old || busy; mirrored.on = asked; if (!asked) { fresh = -1; mirror.draws = 0; return }
   // Every second frame is enough: the shader looks the picture up through the camera it was taken with, and waves smear it anyway.
   if (!old && fresh === best && (turn ^= 1)) { mirror.draws = 0; return } fresh = best; mirrorY.value = sheets[best].y; mirror.render(ctx, sheets[best].y, sheets[best].parts); mirrorVP.value.multiplyMatrices(mirror.cam.projectionMatrix, mirror.cam.matrixWorldInverse)
 }

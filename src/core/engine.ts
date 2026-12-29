@@ -148,7 +148,7 @@ export class Engine {
   private releaseOne() {
     const q = this.fresh, f = q[0]; if (!f || performance.now() - f.at < 4000) return; q.shift(); const A = (this.renderer as any)._attributes, g = f.g; if (g.userData.keep) return; let wait = false
     if (!g.boundingSphere && !g.isInstancedBufferGeometry && g.attributes.position?.array?.length) g.computeBoundingSphere() // somebody may ask later
-    for (const b of buffers(g)) { if (!b.array.length || b.usage !== StaticDrawUsage || b.version !== 0 || (this.users.get(b) ?? 0) > 1) continue; if (!A.has(b)) { wait = true; continue } this.freed += b.array.byteLength / 1e6; b.array = new b.array.constructor(0) }
+    for (const b of buffers(g)) { if (!b.array.length || b.usage !== StaticDrawUsage || b.version !== 0 || (this.users.get(b) ?? 0) > (g.userData.users ?? 1)) continue; if (!A.has(b)) { wait = true; continue } this.freed += b.array.byteLength / 1e6; b.array = new b.array.constructor(0) }
     if (wait && (this.renderer as any)._geometries.has(g)) q.push({ g, at: performance.now() })
   }
   resize(ratio: number) { const w = innerWidth, h = innerHeight; this.renderer.setPixelRatio(Math.min(ratio, 3)); this.renderer.setSize(w, h, false); this.canvas.style.width = '100%'; this.canvas.style.height = '100%'; this.camera.aspect = w / h; this.camera.updateProjectionMatrix() }

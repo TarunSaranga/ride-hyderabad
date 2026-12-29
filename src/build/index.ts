@@ -1,11 +1,13 @@
 // System 'build': the generic buildings. Three workers hold the footprints. The whole city is always present as plain walls drawn
 // by the facade shader; 128 m squares near the rider get projecting parts, the nearest 64 m cells get full relief.
 // Buildings that a landmark really stands on (claims.ts) or with a recipe in world/towers.json are left out everywhere (docs/TOWERS.md).
-import { BufferAttribute, BufferGeometry, DataTexture, Group as Node3, InterleavedBuffer, InterleavedBufferAttribute, LinearFilter, LinearMipmapLinearFilter, Mesh, RGFormat, Sphere, Vector3, type Material } from 'three/webgpu'
+import { Box3, BufferAttribute, BufferGeometry, DataTexture, Group as Node3, InterleavedBuffer, InterleavedBufferAttribute, LinearFilter, LinearMipmapLinearFilter, Mesh, RGFormat, Sphere, Vector3, type Material } from 'three/webgpu'
 import { LAYER, type Ctx, type System, type TileKey } from '../core/types.ts'
 import { running } from '../core/engine.ts'
 import { BOUNDS, clamp, hasTile, TILE, tileKey } from '../core/geo.ts'
 import { Mesher } from '../core/mesh.ts'
+import { hidden } from '../core/hidden.ts'
+import { hideStats, hideStep, hiding, mirror, veil } from '../core/veil.ts'
 import type { Landmark } from '../landmarks/index.ts'
 import { askLandmarks } from './claims.ts'
 import { known } from '../towers/claims.ts'
@@ -24,12 +26,13 @@ export const S = { mats: null as unknown as BuildMats, fade: null as unknown as 
 function skinGeometry(s: SkinOut) {
   const g = new BufferGeometry(), a = new InterleavedBuffer(s.a, 6), n = new InterleavedBuffer(s.n, 4), c = new InterleavedBuffer(s.c, 8)
   g.setAttribute('position', new InterleavedBufferAttribute(a, 4, 0, true)); g.setAttribute('cell2', new InterleavedBufferAttribute(a, 2, 2, true)); g.setAttribute('uv', new InterleavedBufferAttribute(a, 2, 4, true)); g.setAttribute('normal', new InterleavedBufferAttribute(n, 4, 0, true)); g.setAttribute('nm4', new InterleavedBufferAttribute(n, 4, 0, true)); g.setAttribute('bA', new InterleavedBufferAttribute(c, 4, 0, true)); g.setAttribute('bB', new InterleavedBufferAttribute(c, 4, 4, true))
-  g.setIndex(new BufferAttribute(s.index, 1)); g.boundingSphere = new Sphere(new Vector3((s.sphere[0] - s.o[0]) / s.s, (s.sphere[1] - s.o[1]) / s.s, (s.sphere[2] - s.o[2]) / s.s), s.sphere[3] / s.s); return g
+  g.setIndex(new BufferAttribute(s.index, 1)); const [cx, cy, cz] = s.sphere, [ox, oy, oz] = s.o; g.boundingBox = new Box3(new Vector3(), new Vector3(2 * (cx - ox) / s.s, 2 * (cy - oy) / s.s, 2 * (cz - oz) / s.s)); g.boundingSphere = new Sphere(new Vector3((s.sphere[0] - s.o[0]) / s.s, (s.sphere[1] - s.o[1]) / s.s, (s.sphere[2] - s.o[2]) / s.s), s.sphere[3] / s.s); return g
 }
 function skinMesh(s: SkinOut, name: string) {
   const m = new Mesh(skinGeometry(s), S.mats.hard); m.name = name; m.matrixAutoUpdate = false; m.matrix.makeScale(s.s, s.s, s.s).setPosition(s.o[0], s.o[1], s.o[2]); m.updateMatrixWorld(true); m.matrixWorldAutoUpdate = false; m.castShadow = m.receiveShadow = true; return m
 }
-interface Block { shade: Mesh; base: Mesh; /** what is in view beyond the widest gap of the run */ tail: Mesh; extra: Mesh | null; sp: number[]; cl: number[]; ni: number; d: number }
+interface Block { shade: Mesh; base: Mesh; /** what is in view beyond the widest gaps of the run */ tail: Mesh[]; extra: Mesh | null; sp: number[]; cl: number[]; /** highest points of the pieces in `sp` and `cl`; without them middle and radius do */ tops?: number[]; clTops?: number[]; ni: number; d: number }
+const TAILS = 2
 /** A skyline block as meshes over one set of buffers: walls and rooftop clutter for the camera, all walls for the far shadow, the run of pieces round the rider for the near shadows. */
 function cityMeshes(ctx: Ctx, s: SkinOut, name: string): Block {
   const g = skinGeometry(s), sp = s.split!, base = s.base!, piece = (a: number, n: number, layer: number) => {
@@ -37,27 +40,27 @@ function cityMeshes(ctx: Ctx, s: SkinOut, name: string): Block {
     const m = new Mesh(p, S.mats.hard); m.matrixAutoUpdate = false; m.matrix.makeScale(s.s, s.s, s.s).setPosition(s.o[0], s.o[1], s.o[2]); m.updateMatrixWorld(true); m.matrixWorldAutoUpdate = false; m.receiveShadow = true; m.castShadow = layer !== LAYER.MAIN; m.name = name; m.layers.set(layer); ctx.scene.add(m); return m
   }
   const shade = piece(0, base, LAYER.SHADOW_NEAR); shade.visible = false
-  piece(0, base, LAYER.SHADOW_FAR); const b = piece(0, base, LAYER.MAIN); b.frustumCulled = false; const tail = piece(0, 0, LAYER.MAIN); tail.frustumCulled = false; tail.visible = false; return { shade, base: b, tail, extra: s.ni > base ? piece(base, s.ni - base, LAYER.MAIN) : null, sp, cl: s.clutter ?? [], ni: base, d: 0 }
+  piece(0, base, LAYER.SHADOW_FAR); const b = piece(0, base, LAYER.MAIN); b.frustumCulled = false; const tail = Array.from({ length: TAILS }, () => { const t = piece(0, 0, LAYER.MAIN); t.frustumCulled = false; t.visible = false; return t }); return { shade, base: b, tail, tops: s.tops, clTops: s.clutterTops, extra: s.ni > base ? piece(base, s.ni - base, LAYER.MAIN) : null, sp, cl: s.clutter ?? [], ni: base, d: 0 }
 }
 function hide(off: number) { S.off = off; for (const [l, b] of [[S.near, 2], [S.close, 4]] as const) for (const s of l) if (s.g) for (const q of s.g.meshes) { q.m.visible = !(off & b); q.m.castShadow = q.part && !(off & 8) } }
+/** Runs of the index that are to be drawn, [begin, end] each. */ const runs: number[] = []
 const eye = new Vector3(), ax = new Vector3(), ay = new Vector3(), az = new Vector3()
-/** Cuts each block to the run of pieces the camera can see. Tested by hand, 20 m generous, because the camera may still turn this frame. */
+/** Cuts each block to the runs of pieces the camera can see: in its view, 20 m generous, and not behind houses (core/hidden.ts). The lake's mirror sees more, and it draws the same meshes. */
 function cull(ctx: Ctx) {
   const off = S.off, c = ctx.camera as any, ty = Math.tan(c.fov * Math.PI / 360) / (c.zoom || 1), tx = ty * c.aspect, hx = 1 / Math.hypot(1, tx), hy = 1 / Math.hypot(1, ty); c.matrixWorld.extractBasis(ax, ay, az); eye.setFromMatrixPosition(c.matrixWorld)
   S.mats.high.value = eye.y - ctx.ground.base(eye.x, eye.z) > 5 ? 1 : 0
-  const seen = (p: number[], i: number) => { const x = p[i + 2] - eye.x, y = p[i + 3] - eye.y, z = p[i + 4] - eye.z, r = p[i + 5] + 20, f = -(x * az.x + y * az.y + z * az.z); return f < -r || (Math.abs(x * ax.x + y * ax.y + z * ax.z) - f * tx) * hx > r || (Math.abs(x * ay.x + y * ay.y + z * ay.z) - f * ty) * hy > r ? 1e9 : Math.hypot(x, y, z) - r }
+  const hide = hiding() && !mirror.on, seen = (p: number[], i: number, tops?: number[]) => { const x = p[i + 2] - eye.x, y = p[i + 3] - eye.y, z = p[i + 4] - eye.z, r = p[i + 5] + 20, f = -(x * az.x + y * az.y + z * az.z); return f < -r || (Math.abs(x * ax.x + y * ax.y + z * ax.z) - f * tx) * hx > r || (Math.abs(x * ay.x + y * ay.y + z * ay.z) - f * ty) * hy > r ? 1e9 : hide && hidden.covers(p[i + 2], p[i + 4], p[i + 5], tops ? tops[i / 6] : p[i + 3] + p[i + 5]) ? 1e9 : Math.hypot(x, y, z) - r }
   for (const b of S.city) {
-    let a = -1, e = 0, near = 1e9, sa = -1, se = 0, gap = 2400, ga = -1, gb = 0; const p = b.sp, P = ctx.player
+    let a = -1, e = 0, near = 1e9, sa = -1, se = 0; const p = b.sp, P = ctx.player; runs.length = 0
     for (let i = 0; i < p.length; i += 6) {
       if (Math.hypot(p[i + 2] - P.x, p[i + 4] - P.z) < p[i + 5] + 175) { if (sa < 0) sa = p[i]; se = p[i] + p[i + 1] }
-      const d = seen(p, i); if (d === 1e9) continue
-      if (a < 0) a = p[i]; else if (p[i] - e > gap) { gap = p[i] - e; ga = e; gb = p[i] } e = p[i] + p[i + 1]; near = Math.min(near, d)
+      const d = seen(p, i, b.tops); if (d === 1e9) continue; near = Math.min(near, d); const n = runs.length; if (n && p[i] - runs[n - 1] < 600) runs[n - 1] = p[i] + p[i + 1]; else runs.push(p[i], p[i] + p[i + 1])
     }
+    while (runs.length > 2 + 2 * TAILS) { let k = 2; for (let i = 4; i < runs.length; i += 2) if (runs[i] - runs[i - 1] < runs[k] - runs[k - 1]) k = i; runs.splice(k - 1, 2) } // the narrowest gap is drawn after all
     b.shade.visible = sa >= 0 && !(off & 8); if (sa >= 0) b.shade.geometry.setDrawRange(sa, se - sa)
-    b.base.visible = a >= 0 && !(off & 1); b.base.renderOrder = -18 + Math.min(9, Math.max(0, near) / 200 | 0); if (a >= 0) b.base.geometry.setDrawRange(a, (ga < 0 ? e : ga) - a)
-    b.tail.visible = ga >= 0 && !(off & 1); b.tail.renderOrder = b.base.renderOrder; if (ga >= 0) b.tail.geometry.setDrawRange(gb, e - gb); if (!b.extra) continue
+    const order = -18 + Math.min(9, Math.max(0, near) / 200 | 0); for (let k = 0; k <= TAILS; k++) { const m = k ? b.tail[k - 1] : b.base, on = runs.length > k * 2; m.visible = on && !(off & 1); m.renderOrder = order; if (on) m.geometry.setDrawRange(runs[k * 2], runs[k * 2 + 1] - runs[k * 2]) } if (!b.extra) continue
     // Rooftop clutter: only the pieces that are near enough to be made out.
-    a = -1; if (near < S.clutter && !(off & 1)) for (let i = 0; i < b.cl.length; i += 6) if (seen(b.cl, i) < S.clutter) { if (a < 0) a = b.cl[i]; e = b.cl[i] + b.cl[i + 1] }
+    a = -1; if (near < S.clutter && !(off & 1)) for (let i = 0; i < b.cl.length; i += 6) if (seen(b.cl, i, b.clTops) < S.clutter) { if (a < 0) a = b.cl[i]; e = b.cl[i] + b.cl[i + 1] }
     b.extra.visible = a >= 0; if (a >= 0) b.extra.geometry.setDrawRange(a, e - a)
   }
 }
@@ -105,7 +108,7 @@ function arrive(ctx: Ctx, s: Square, m: Made) {
   const meshes: Group['meshes'] = [], name = `build-${s.kind}-${s.key}`; if (m.skin) meshes.push({ m: skinMesh(m.skin, name), part: false }); const casters: Mesh[] = []; if (m.parts) for (const k of partMeshes(ctx, m.parts, name)) { meshes.push({ m: k, part: false }); if (!m.parts.cast || +(ctx.params.get('bx') ?? 0) & 4) continue; const g = new BufferGeometry(); for (const a in k.geometry.attributes) g.setAttribute(a, k.geometry.attributes[a]); g.setIndex(k.geometry.index); g.boundingSphere = k.geometry.boundingSphere; g.setDrawRange(0, m.parts.cast); const c = new Mesh(g, k.material); c.name = name; c.matrixAutoUpdate = false; c.matrix.copy(k.matrix); c.updateMatrixWorld(true); c.matrixWorldAutoUpdate = false; casters.push(c) }
   // The plain block goes on casting the shadow of the walls; only what stands out of them adds its own.
   // Nearest first, so that what they hide is not shaded.
-  for (const q of meshes) { q.m.renderOrder = s.kind === 'close' ? -20 : -19; q.m.layers.set(LAYER.MAIN); q.m.castShadow = false; ctx.scene.add(q.m) }
+  for (const q of meshes) { q.m.renderOrder = s.kind === 'close' ? -20 : -19; q.m.layers.set(LAYER.MAIN); q.m.castShadow = false; veil(q.m); ctx.scene.add(q.m) }
   s.g = groupOf(s.cells, m.tris, meshes); for (const c of casters) { c.layers.set(LAYER.SHADOW_NEAR); c.castShadow = true; s.g.meshes.push({ m: c, part: true }); ctx.scene.add(c) } s.state = 2; for (const c of s.cells) if (S.active.has(c)) setSoft(s.g, 1); else begin(c)
   S.upBytes += s.g.bytes; return s.g.bytes
 }
@@ -136,13 +139,14 @@ const sys: System = {
       const m: Init = { t: 'init', base, dir, index, of: n, tiles, h, letters: ctx.quality.level > 1 ? 1 : 0.5 }; w.postMessage(m)
     })))
     S.cityMs = performance.now() - t0; S.count = first[0].n - first[0].left; S.left = first[0].left
-    for (const r of first) for (const b of r.blocks) { const k = cityMeshes(ctx, b.skin, 'build-city-' + b.key); S.city.push(k); for (const c of b.cells) S.ofBlock[c] = S.blocks.length; S.blocks.push(groupOf(b.cells, b.skin.ni / 3, [k.base, k.tail, k.extra].flatMap(m => m ? [{ m, part: false }] : []))) }
+    for (const r of first) for (const b of r.blocks) { const k = cityMeshes(ctx, b.skin, 'build-city-' + b.key); S.city.push(k); hidden.add(b.walls); for (const c of b.cells) S.ofBlock[c] = S.blocks.length; S.blocks.push(groupOf(b.cells, b.skin.ni / 3, [k.base, ...k.tail, k.extra].flatMap(m => m ? [{ m, part: false }] : []))) }
     const b0 = first.flatMap(r => r.blocks)[0]; if (b0) standIns(ctx, b0.skin)
     const { cells, count, raw } = first[0], quads = new Map<number, Square>()
     for (let c = 0; c < raw.length; c++) { numbers.set(raw[c], c); if (!count[c]) continue; const o = c * 4, b = { x0: cells[o], z0: cells[o + 1], x1: cells[o + 2], z1: cells[o + 3] }, i = raw[c] % CNX, j = Math.floor(raw[c] / CNX), k = (j >> 1) * CNX + (i >> 1)
       S.ofClose[c] = S.close.length; S.close.push({ key: c, cells: [c], ...b, state: 0, g: null, want: false, d: 0, kind: 'close', n: count[c] })
       const q = quads.get(k); if (q) { q.cells.push(c); q.n += count[c]; q.x0 = Math.min(q.x0, b.x0); q.z0 = Math.min(q.z0, b.z0); q.x1 = Math.max(q.x1, b.x1); q.z1 = Math.max(q.z1, b.z1) } else quads.set(k, { key: k, cells: [c], ...b, state: 0, g: null, want: false, d: 0, kind: 'near', n: count[c] }) }
     for (const q of quads.values()) { for (const c of q.cells) S.ofNear[c] = S.near.length; S.near.push(q) }
+    ctx.env.before.unshift(() => { hideStep(ctx); cull(ctx) }) // when the camera stands where the picture is taken from, and before the mirror is drawn
     want(ctx, ctx.player.x, ctx.player.z); S.px = ctx.player.x; S.pz = ctx.player.z; pumpAsks()
   },
   async tile(t: TileKey, on, ctx) {
@@ -163,9 +167,9 @@ const sys: System = {
       if (a !== n || b !== k) continue
       S.active.delete(c); eachGroup(c, -1); for (const s of [S.near[S.ofNear[c]], S.close[S.ofClose[c]]]) if (s?.g && s.state === 0 && s.cells.every(q => !S.active.has(q))) { drop(ctx, s.g); s.g = null }
     }
-    if (ctx.params.has('boff')) hide(+ctx.params.get('boff')!); cull(ctx); if (S.dirty) { S.dirty = false; S.fade.tex.needsUpdate = true }
+    if (ctx.params.has('boff')) hide(+ctx.params.get('boff')!); if (S.dirty) { S.dirty = false; S.fade.tex.needsUpdate = true }
     const hr = ctx.env.hour < 12 ? ctx.env.hour + 24 : ctx.env.hour, eve = (a: number, b: number) => clamp(hr - a, 0, 1) * clamp(b - hr, 0, 1); S.mats.lit.value.set(Math.min(1, eve(17, 21.5) * 0.95 + eve(20.5, 32) * 0.3), Math.min(1, eve(17.5, 23.5) + eve(22.5, 31) * 0.1), Math.min(1, eve(17, 23) + eve(22, 32) * 0.12), Math.min(1, eve(17, 24) * 0.9 + eve(23, 31) * 0.35))
   },
-  stats: () => ({ buildings: S.count, realNames: S.real, leftOut: S.left, cityMs: Math.round(S.cityMs), lettersMs: Math.round(S.lettersMs), near: S.near.filter(s => s.g).length, close: S.close.filter(s => s.g).length, closeTris: S.close.reduce((n, s) => n + (s.g?.tris ?? 0), 0), nearTris: S.near.reduce((n, s) => n + (s.g?.tris ?? 0), 0), cityTris: S.blocks.reduce((n, g) => n + g.tris, 0), workAvg: +(S.workMs / Math.max(1, S.workN)).toFixed(1), workMax: +S.workMax.toFixed(1), waiting: S.queue.length + S.asks.length + S.pend.size, mbUp: +(S.upBytes / 1e6).toFixed(1) }),
+  stats: () => ({ buildings: S.count, realNames: S.real, leftOut: S.left, cityMs: Math.round(S.cityMs), lettersMs: Math.round(S.lettersMs), near: S.near.filter(s => s.g).length, close: S.close.filter(s => s.g).length, closeTris: S.close.reduce((n, s) => n + (s.g?.tris ?? 0), 0), nearTris: S.near.reduce((n, s) => n + (s.g?.tris ?? 0), 0), cityTris: S.blocks.reduce((n, g) => n + g.tris, 0), workAvg: +(S.workMs / Math.max(1, S.workN)).toFixed(1), workMax: +S.workMax.toFixed(1), waiting: S.queue.length + S.asks.length + S.pend.size, mbUp: +(S.upBytes / 1e6).toFixed(1), ...hideStats() }),
 }
 export default sys
