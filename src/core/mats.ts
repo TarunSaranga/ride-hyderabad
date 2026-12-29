@@ -4,6 +4,7 @@
 import { Box3, BufferAttribute, BufferGeometry, Color, CubeCamera, CubeRenderTarget, CubeTexture, DataArrayTexture, DataTexture, DataUtils, DoubleSide, HalfFloatType, InterleavedBuffer, InterleavedBufferAttribute, LightingModel, LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, LinearSRGBColorSpace, Mesh, NearestFilter, NodeMaterial, NoColorSpace, RedFormat, RendererUtils, RepeatWrapping, RGBAFormat, Scene, Sphere, SphereGeometry, SRGBColorSpace, BackSide, UnsignedByteType, Vector2, Vector3, Vector4, type Texture } from 'three/webgpu'
 import * as TSL from 'three/tsl'
 import { lampLight } from '../props/lightgrid'
+import { crown, crownAt, Crowns, type Trees } from './crowns'
 import type { Env } from './env'
 import type { Built } from './mesh'
 import { CityMirror } from './reflect'
@@ -11,7 +12,7 @@ import type { Ctx } from './types'
 import { SOLIDS, TEX_SETS, TexArrays } from './texindex'
 type N = any
 // The typings of the shading language reject most vector maths, so the functions are taken untyped.
-const { abs, attribute, cameraPosition, cameraWorldMatrix, clamp, cross, cubeTexture, diffuseColor, dFdx, dFdy, dot, exp, exp2, float, floor, fract, If, int, inverseSqrt, ivec2, log2, max, min, mix, modelWorldMatrix, normalize, positionGeometry, positionView, positionWorld, pow, reflect, renderGroup, select, sign, Fn, bool, property, transformNormalToView, smoothstep, sqrt, step, texture, uniform, uniformArray, varying, vec2, vec3, vec4, normalWorldGeometry, normalViewGeometry, frontFacing, isolate, pmremTexture, screenCoordinate } = TSL as N
+const { abs, attribute, cameraPosition, cameraWorldMatrix, clamp, cross, cubeTexture, diffuseColor, dFdx, dFdy, dot, exp, exp2, float, floor, fract, If, int, inverseSqrt, ivec2, length, log2, max, min, mix, modelWorldMatrix, normalize, positionGeometry, positionView, positionWorld, pow, reflect, renderGroup, select, sign, Fn, bool, property, transformNormalToView, smoothstep, sqrt, step, texture, uniform, uniformArray, varying, vec2, vec3, vec4, normalWorldGeometry, normalViewGeometry, frontFacing, isolate, pmremTexture, screenCoordinate } = TSL as N
 const PI = Math.PI, LAYERS = 64
 /** Wraps the two buffers of a Bucket. No copying, no loop over vertices. */
 export function geometry(b: Built) {
@@ -113,9 +114,9 @@ class CityMaterial extends NodeMaterial {
 }
 /** Paints the small reflection cube: plain light, no shadows; alpha holds one over the distance. `back` is the sky and the open ground. */
 class MirrorMaterial extends NodeMaterial {
-  mats: Mats; back: boolean; constructor(mats: Mats, back: boolean) { super(); this.mats = mats; this.back = back; this.name = 'city-mirror' + (back ? '-back' : ''); this.lights = false; this.fog = !back; (this as N).colorNode = vec4(1); if (back) { this.side = BackSide; this.depthTest = this.depthWrite = false } }
+  mats: Mats; back: boolean; trees: boolean; constructor(mats: Mats, back: boolean, trees = false) { super(); this.mats = mats; this.back = back; this.trees = trees; this.name = 'city-mirror' + (back ? '-back' : trees ? '-trees' : ''); if (trees) (this as N).positionNode = crownAt(); this.lights = false; this.fog = !back; (this as N).colorNode = vec4(1); if (back) { this.side = BackSide; this.depthTest = this.depthWrite = false } }
   customProgramCacheKey() { return this.name }
-  setupDiffuseColor(b: N) { this.mats.useSky(b); (diffuseColor as N).assign(this.back ? this.mats.mirrorBack() : this.mats.mirrorCity()) }
+  setupDiffuseColor(b: N) { this.mats.useSky(b); (diffuseColor as N).assign(this.back ? this.mats.mirrorBack() : this.trees ? this.mats.mirrorTrees() : this.mats.mirrorCity()) }
 }
 const paint: N = property('vec4', 'cityPaint')
 const at = (n: string): N => attribute(n, 'vec4')
@@ -204,6 +205,21 @@ export class Mats {
         c.assign(vec4(t.rgb.sub(sky.mul(t.a.oneMinus())).sub(shown.mul(t.a)), t.a).mul(on))
       }); return c
     })(p, r, n, dist, rough)
+  }
+  /**
+   * What smooth things of other systems mirror (car paint, windows, chrome): sky, houses, trees and road out of the cube that is drawn for the glass anyway, so it costs one look, two where
+   * something stands in the way. `r`: mirrored direction, `wide`: how far it turns from one pixel to the next, radians. From 60 to 90 m off, and at quality 0 and 1, the sky over a made-up skyline.
+   */
+  gloss(p: N, r: N, rough: N, wide: N): N {
+    return Fn(([P, R, ro, turn]: N, b: N) => {
+      const was = this.E; this.useSky(b); const c = vec3(0).toVar(), o = P.sub(this.cityAt).toVar(), near = smoothstep(90, 60, length(o)).mul(this.cityOn).toVar()
+      If(near.greaterThan(0), () => {
+        // One texel is 0.0041 radians wide. The picture is blurred by what a pixel spans and by the roughness.
+        const lod = log2(max(max(turn, ro.mul(ro).mul(3)).div(0.0041), 1)).toVar(), s = this.city.sample(R).level(lod).toVar(), t = select(R.y.lessThan(-0.02), P.y.sub(this.floorY).max(0.1).div(max(R.y.negate(), 0.02)), select(s.a.greaterThan(1 / 400), float(1).div(max(s.a, 1e-4)), 0)).toVar()
+        If(t.greaterThan(0).and(t.lessThan(300)), () => { s.assign(this.city.sample(o.add(R.mul(t))).level(lod)) }); c.assign(s.rgb)
+      })
+      If(near.lessThan(1), () => { c.assign(mix(this.farSky(R, ro), c, near)) }); this.E = was; return c
+    })(p, r, rough, wide)
   }
   /** Up to 150 m the real surroundings, beyond that the sky with a made-up skyline. */
   private nearSky(p: N, r: N, n: N, dist: N): N {
@@ -438,6 +454,8 @@ export class Mats {
     const pane = this.farSky(r, float(0)).mul(mix(vec3(1), hue, 0.35)).mul(more.w.mul(more.w).mul(0.5).add(0.1)).add(this.E(n, float(1)).mul(0.05)).add(mix(vec3(1, 0.86, 0.68), vec3(0.9, 0.97, 1), z.y).mul(lit))
     return vec4(mix(wall, pane, this.isGlass), float(1).div(d))
   }
+  /** What stands round a point, from src/veg: the crowns in the cube. */ trees: Trees | null = null; private crowns: Crowns | null = null
+  mirrorTrees(): N { return crown({ sky: n => this.E(n, float(1)), sun: this.u.sun, sunDir: this.u.sunDir, night: this.u.night }, air => air.discard()) }
   private mirrorInit(ctx: Ctx) {
     const size = 384, rt = [0, 1].map(() => { const t = new CubeRenderTarget(size, { type: HalfFloatType, format: RGBAFormat, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter } as N); t.texture.name = 'city reflection'; return t })
     const scene = new Scene(), cams = new CubeCamera(0.4, 7000, rt[0]), mat = new MirrorMaterial(this, false), back = new Mesh(new SphereGeometry(5, 32, 16), new MirrorMaterial(this, true) as N); scene.name = 'city reflection'; scene.matrixWorldAutoUpdate = false; back.frustumCulled = false; back.renderOrder = -1; back.matrixAutoUpdate = false; scene.add(back)
@@ -463,7 +481,7 @@ export class Mats {
     // A jump in time or weather: one quick round, a little later, when the sky has caught up. While the clock runs forward and with slow change: a slow round now and then.
     const change = Math.abs((((e.hour - this.seen.hour) % 24) + 36) % 24 - 12) + 2 * Math.abs(e.cloud - this.seen.cloud); if (change > 0.5 && this.mirrors >= 3 && !e.skipping) { this.mirrors = 2; c.face = 0; c.age = 0; this.seen.hour = e.hour; this.seen.cloud = e.cloud }
     const busy = !!((globalThis as N).__hyd?.engine?.pending); if (this.coming && !busy) this.again = true; this.coming = busy
-    if (c.face === 0) { const far = p.distanceTo(c.at); if (this.mirrors < 3 ? c.age < 12 : !this.again && far < 12 && c.age < (change > 0.12 ? 120 : 900)) return; this.again = false; this.seen.hour = e.hour; this.seen.cloud = e.cloud; this.mirrorSync(); c.at.copy(p); c.at.y = Math.max(p.y, ctx.player.y + 2); this.floorY.value = ctx.player.y; c.back.matrixWorld.makeTranslation(c.at.x, c.at.y, c.at.z); c.cams.position.copy(c.at); c.cams.updateMatrixWorld(true); c.scene.environmentNode = ctx.scene.environmentNode; c.scene.environment = ctx.scene.environment; c.scene.fogNode = ctx.scene.fogNode; c.age = 0 }
+    if (c.face === 0) { const far = p.distanceTo(c.at); if (this.mirrors < 3 ? c.age < 12 : !this.again && far < 12 && c.age < (change > 0.12 ? 120 : 900)) return; this.again = false; this.seen.hour = e.hour; this.seen.cloud = e.cloud; this.mirrorSync(); if (this.trees) { if (!this.crowns) c.scene.add((this.crowns = new Crowns(new MirrorMaterial(this, false, true) as N)).mesh); this.crowns.fill(p.x, p.z, this.trees) } c.at.copy(p); c.at.y = Math.max(p.y, ctx.player.y + 2); this.floorY.value = ctx.player.y; c.back.matrixWorld.makeTranslation(c.at.x, c.at.y, c.at.z); c.cams.position.copy(c.at); c.cams.updateMatrixWorld(true); c.scene.environmentNode = ctx.scene.environmentNode; c.scene.environment = ctx.scene.environment; c.scene.fogNode = ctx.scene.fogNode; c.age = 0 }
     // Behind the loading screen a round is drawn at once; after a jump two faces a frame, while riding one face every few frames. The pair is swapped when all six are new.
     const first = this.mirrors < 3; if (!first && c.age % this.mirrorEvery) return; let many = !first ? 1 : (globalThis as N).__hyd ? 2 : 6
     const t = c.rt[c.show ^ 1], S = RendererUtils as N; c.state = S.resetRendererState(r, c.state)

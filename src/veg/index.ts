@@ -4,6 +4,7 @@ import { VEG } from '../core/ahead'
 import { early } from '../core/early'
 import { BufferAttribute, DynamicDrawUsage, InstancedBufferGeometry, InstancedInterleavedBuffer, InterleavedBufferAttribute, Mesh, Vector3 } from 'three/webgpu'
 import { LAYER, type Ctx, type System, type TileKey } from '../core/types'
+import { EACH } from '../core/crowns'
 import { PLANTS } from '../core/kinds'
 import { CHUNK } from './expand'
 import { Grass, lawn, type Ring } from './grass'
@@ -56,7 +57,7 @@ class Veg implements System {
       if (this.pics) { F.mesh.layers.enable(LAYER.SHADOW_NEAR); F.mesh.onBeforeRender = (_r, _s, c) => { const h = half(c); F.g.instanceCount = h < 40 ? 0 : h < 200 ? this.inMid : F.n }; F.mesh.onAfterRender = () => { F.g.instanceCount = F.n } }
     }
     for (const o of [this.chunks.mesh, this.shade.mesh, this.far.mesh, this.farShade.mesh, this.grass.mesh]) ctx.scene.add(o)
-    ctx.bus.on('tile', (t: any) => { if (t.on) this.grass.forget(t.i * 256, t.j * 256, (t.i + 1) * 256, (t.j + 1) * 256) }); this.ready = true; this.refresh(ctx, true)
+    ctx.bus.on('tile', (t: any) => { if (t.on) this.grass.forget(t.i * 256, t.j * 256, (t.i + 1) * 256, (t.j + 1) * 256) }); this.ready = true; if (ctx.mats) ctx.mats.trees = this.stand; this.refresh(ctx, true)
   }
   /** Reads the packed list and works out, per plant, which model it is and how far each level reaches. */
   private read(raw: ArrayBuffer, k: number) {
@@ -146,6 +147,12 @@ class Veg implements System {
     if (this.culls && !this.off.has('shadow') && (all || !odd)) { const f = this.fwd, l = Math.hypot(f.x, f.z) || 1, s = ctx.env.lightDir; HERE.set(p.x + f.x / l * 18, p.y, p.z + f.z / l * 18); if (all || HERE.distanceToSquared(this.cAt) > 25 || s.dot(this.sun) < 0.9997 /* 1.4 degrees */) { this.cAt.copy(HERE); this.sun.copy(s); this.casters(cam, s) } }
     if (all || (!odd && p.distanceToSquared(this.sAt) > 64)) { this.sAt.copy(p); if (!this.off.has('shadow')) { if (!this.culls) this.shadows(cam); if (ctx.quality.p.shadow[2]) this.farShadows(p.x, p.z) } }
     const ms = performance.now() - t; this.stat.ms = this.stat.ms * 0.98 + ms * 0.02; if (!all) this.stat.worst = Math.max(this.stat.worst, ms)
+  }
+  /** Trees round a point for the reflections (core/crowns.ts), the nearest cells first: foot, height, half width of the crown, a tone of its own. */
+  private stand = (x: number, z: number, out: Float32Array, most: number) => {
+    const o = this.order, M = this.d.meta.plants, ci = Math.floor((x - this.x0) / CELL), cj = Math.floor((z - this.z0) / CELL); let n = 0
+    for (let k = 0; k < o.length && n < most; k += 2) { const i = ci + o[k], j = cj + o[k + 1]; if (i < 0 || j < 0 || i >= this.nx || j >= this.nz) continue; const c = j * this.nx + i; for (let q = this.start[c]; q < this.start[c + 1] && n < most && this.hh[q] >= 3; q++) { const e = n++ * EACH; out[e] = this.x[q]; out[e + 1] = this.y[q]; out[e + 2] = this.z[q]; out[e + 3] = this.hh[q]; out[e + 4] = M[this.vr[q]].box[0] * this.sc[q] * 0.85; out[e + 5] = this.own[q] % 1 } }
+    return n
   }
   update(_dt: number, ctx: Ctx) { if (this.ready) this.refresh(ctx) }
   tile(t: TileKey, on: boolean, ctx: Ctx) {
