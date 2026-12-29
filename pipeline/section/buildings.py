@@ -259,7 +259,7 @@ def main():
     (out/'buildings/all.json').write_text('['+','.join(map(city.fmt, rows))+']')
     by = {o['id']: o for o in rows}
     towers = [{**{k: by[i][k] for k in ('id', 'name', 'p', 'h', 'y', 'dy', 'lv', 'use', 'seed') if k in by[i]}, 'r': r} for i, r in read('towers.json').items() if i in by]
-    (out/'towers.json').write_text(json.dumps(dict(v=1, towers=towers), ensure_ascii=False, separators=(',', ':')))
+    (out/'towers.json').write_text(json.dumps(dict(v=1, towers=towers), ensure_ascii=False, separators=(',', ':'), default=lambda a: np.asarray(a).round(1).tolist()))
     city.log(len(rows), 'buildings', dict(Counter(r['src'] for r in rows)), len(towers), 'towers')
     city.log('names left out', dict(Counter(why.values()).most_common(8)))
     city.log('styles', dict(Counter(r['style'] for r in rows)))

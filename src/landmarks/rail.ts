@@ -33,6 +33,8 @@ const dir = (q: Q, s: number) => { const a = on(q, Math.max(0, s - 2)), b = on(q
 /** Nearest place on a track: metres along it, and how far to the right of it. */
 function beside(q: Q, x: number, z: number) { let best = { s: 0, v: 1e9 }; for (let i = 1; i < q.length; i++) { const a = q[i - 1], b = q[i], dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz), f = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / (l * l))), v = Math.hypot(a.x + dx * f - x, a.z + dz * f - z); if (v < Math.abs(best.v)) best = { s: a.s + l * f, v: v * Math.sign(dx * (z - a.z) - dz * (x - a.x) || 1) } } return best }
 
+/** A part drawn in the coordinates of the whole map, for a landmark that stands at `at`. */
+export const world = (at: readonly [number, number], f: (m: Mesher, ctx: Ctx) => void): Part => (m, ctx, y) => { m.push().move(-at[0], -y, -at[1]); f(m, ctx); m.pop() }
 export function railway(line: Line, id: string, name: string, o: { length?: number; low?: number } = {}) {
   const T = line.tracks.map(t => ({ id: t.id, q: stops(t.p) })), M = T[0].q, END = M[M.length - 1].s
   /** At a place of the main track: its point, the way across, and the outermost tracks beside it, to the right of the direction east. */
@@ -44,7 +46,6 @@ export function railway(line: Line, id: string, name: string, o: { length?: numb
   const contact = (s: number) => HANG.contact - .3 * under(s)
   /** Stretches of a main-track range that lie on the bank. */
   const solid = (a: number, b: number) => { const o: [number, number][] = []; let u = a; for (const c of [...cuts].sort((p, q) => p.a - q.a)) { if (c.b < a || c.a > b) continue; if (c.a > u) o.push([u, c.a]); u = Math.max(u, c.b) } if (u < b) o.push([u, b]); return o }
-  const world = (at: readonly [number, number], f: (m: Mesher, ctx: Ctx) => void): Part => (m, ctx, y) => { m.push().move(-at[0], -y, -at[1]); f(m, ctx); m.pop() }
   /** Cross-section of the bank: foot, edge, edge, foot. */
   const shape = (ctx: Ctx, s: number) => { const c = across(s), y = c.p.y - TOP - .012, side = (e: number, d: number): V3 => { const top = y - .12; for (let r = .2; r < 9; r += .4) { const p = c.at(e + d * r, 0), g = ctx.ground.base(p[0], p[2]); if (top - r / SLOPE <= g + .02) return [p[0], Math.min(top, g) - .12, p[2]] } const p = c.at(e + d * 9, 0); return [p[0], Math.min(top - 6, ctx.ground.base(p[0], p[2])) - .1, p[2]] }
     return [side(c.lo - BED, -1), c.at(c.lo - BED, y - .12), c.at(c.lo - BED + 1, y), c.at(c.hi + BED - 1, y), c.at(c.hi + BED, y - .12), side(c.hi + BED, 1)] }
@@ -95,5 +96,5 @@ export function railway(line: Line, id: string, name: string, o: { length?: numb
     const a = END * i / n, b = END * (i + 1) / n, p = on(M, (a + b) / 2), at: [number, number] = [Math.round(p.x), Math.round(p.z)]
     return { id: `${id}-${i + 1}`, name, at, r: (b - a) / 2 + 16, reach: 260, far: world(at, (m, ctx) => far(m, ctx, a, b)), near: world(at, (m, ctx) => { bank(m, ctx, a, b, 8); decks(m, a, b) }),
       parts: [...T.map(t => world(at, m => rails(m, part(t, a, b)))), world(at, (m, ctx) => masts(m, ctx, a, b)), world(at, m => wires(m, a, b))], solids: (s, ctx) => solids(s, ctx, a, b) } })
-  return { each, main: M, on, dir, beside, world, across, cuts }
+  return { each, main: M, on, dir, beside, across, cuts }
 }

@@ -6,7 +6,7 @@ import { TEX } from '../../core/texindex.ts'
 import type { Ctx } from '../../core/types.ts'
 import type { Solids } from '../../core/solids.ts'
 import { word } from '../metro-stations/boards.ts'
-import { railway, steel, type Line, type Row } from '../rail.ts'
+import { railway, steel, world, type Line, type Row } from '../rail.ts'
 import line from './line.json' with { type: 'json' }
 import names from './words.json' with { type: 'json' }
 import { AT, BOARDS, LAMPS, ROOFS, at as spot } from './site.ts'
@@ -47,7 +47,7 @@ function boards(m: Mesher, text: boolean) {
 function lampPosts(m: Mesher) { for (const l of LAMPS) { const p = spot(l.k, l.s), w = 5.4, x = p.x + p.dx * w, z = p.z + p.dz * w; m.look(steel).bar([x, p.y, z], [x, p.y + 6, z], .07, .045, 8); for (const d of [-1, 1]) { const [ex, ez] = [x + p.dx * d * 1.1, z + p.dz * d * 1.1]; m.look(steel).bar([x, p.y + 5.9, z], [ex, p.y + 6.15, ez], .03, .03, 5); m.look({ col: 0xe9edf0, rough: .5, glow: .9 }).box(ex, p.y + 6.08, ez, .5, .06, .2, '') } } }
 const station: Landmark = {
   id: 'chandanagar-station', name: 'Chandanagar railway station', at: AT, r: 165, reach: 260, closeReach: 60,
-  far: R.world(AT, (m, ctx) => { slabs(m, ctx); roofs(m, true); boards(m, false) }), near: R.world(AT, (m, ctx) => slabs(m, ctx)), parts: [R.world(AT, m => roofs(m, false)), R.world(AT, m => { boards(m, false); boards(m, true); lampPosts(m) })],
+  far: world(AT, (m, ctx) => { slabs(m, ctx); roofs(m, true); boards(m, false) }), near: world(AT, (m, ctx) => slabs(m, ctx)), parts: [world(AT, m => roofs(m, false)), world(AT, m => { boards(m, false); boards(m, true); lampPosts(m) })],
   solids: (s: Solids, ctx) => { P.forEach(rows => { for (let i = 1; i < rows.length; i++) { const a = rows[i - 1], b = rows[i]; s.addWall(a[0], a[1], b[0], b[1], a[4] - 1.6, a[4]); s.addWall(a[2], a[3], b[2], b[3], Math.min(a[4] - .4, ctx.ground.base(a[2], a[3]) - .5), a[4]) } for (const r of [rows[0], rows[rows.length - 1]]) s.addWall(r[0], r[1], r[2], r[3], r[4] - 2.5, r[4]) })
     for (const l of LAMPS) { const p = spot(l.k, l.s); s.addCircle(p.x + p.dx * 5.4, p.z + p.dz * 5.4, .1, p.y, p.y + 6) } },
 }

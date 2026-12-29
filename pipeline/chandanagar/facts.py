@@ -19,12 +19,16 @@ WAYS[1040420624] = dict(tunnel=False, layer=0)          # a lane through the rai
 
 GANGARAM = (-5380.4, -6319.9), (-5377.0, -6336.0)        # MMTS Road comes out here; the two halves of the highway were cut at these points in the map
 SIGNALS = [((-5380, -6328), 16, 'Gangaram junction: signals on arms in the divider on both sides of the opening, KartaView 2437302_0036 to 0040 and 2437310_0000')]
+# One road under several spellings in the map: the one with the most metres is kept.
+SPELL = {'Manjeera Pipe Line Road': 'Manjeera Pipeline Road', 'Manjira Pipeline Road': 'Manjeera Pipeline Road', 'Deepthisree Nagar Road': 'Deepthi Sree Nagar Road', 'Aparna Hill Park Approach Road': 'Aparna Hillpark Approach Road', 'Allwyn - Gangaram Road Mumbai Highway': 'Allwyn - Gangaram Road'}
 STUBS = {721534567, 1459522938}                          # a private lane of the houses next door that swings 3 m over the border and back
 
 
 def shape(E, pos, split, c):
     n = len(E); E = [e for e in E if e.get('given') or not (set(e['ways']) <= STUBS and LineString(e['p']).length < 60)]
     c('stubs of a private lane left out:', n-len(E))
+    for e in E:
+        if not e.get('given'): e['name'] = SPELL.get(e['name'], e['name'])
     trunk = [e for e in E if e['cls'] == 'trunk' and not e.get('given')]
     side = lambda e: e['p'][-1, 0] > e['p'][0, 0]        # going east, the northern half
     lines = {s: shapely.union_all([LineString(e['p']) for e in E if e['cls'] == 'trunk' and side(e) == s]) for s in (True, False)}
