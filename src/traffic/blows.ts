@@ -33,7 +33,7 @@ export class Hurts implements Blows {
   /** Moves a pose (x y z heading, grade, lean, body pitch, body roll) to where the vehicle really is. */
   bend(t: State, v: Float32Array) {
     const f = t.fall, q = t.hop, c = Math.cos(v[3]), s = Math.sin(v[3])
-    if (f) { v[0] += c * f.u + s * f.f; v[2] += s * f.u - c * f.f; v[1] += f.y; v[3] += f.yaw; v[5] = f.a; v[6] = v[7] = 0 }
+    if (f) { v[0] += c * f.u + s * f.f; v[2] += s * f.u - c * f.f; v[1] += f.y; v[3] += f.yaw; v[5] = f.a; v[6] = v[7] = v[11] = 0 }
     if (q) { v[1] += q.y; v[3] += q.yaw; v[4] += q.pitch; v[5] += q.roll } v[1] -= t.sink
   }
   /** Lies, or has burnt out: no lamps, no engine. */ dead(t: State | undefined) { return !!t && (t.burnt || !!t.fall && !t.fall.up) }

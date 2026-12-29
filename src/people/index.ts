@@ -15,7 +15,9 @@ import type { Thrown } from '../traffic/api'
 import { clipTable, read, type PackData } from './pack'
 import { lend, thePack } from './riders'
 import { CrowdDraw, ROWS } from './render'
+import { beyond } from './net'
 import { drawer } from './drawer'
+import { Feet, pack, tread } from './feet'
 import { dress } from './looks'
 import { ROLE } from './day'
 import { Spots } from './spots'
@@ -25,7 +27,7 @@ import { BeastDraw, box } from './beasts'
 import { Talk, type Line } from './talk'
 import lineData from './lines.json'
 
-let C: Crowd | null = null, D: CrowdDraw | null = null, P: PackData, table: Int16Array[] = [], pivot: Float32Array, mesh = new Int16Array(MAXP), lodOf = new Uint8Array(MAXP), dressed = new Uint32Array(MAXP), blob = new Int16Array(MAXP), simMs = 0, drawMs = 0, test = '', S: Spots | null = null, A: Animals | null = null, B: BeastDraw | null = null, talk = new Talk(lineData as unknown as Line[]), nextSpots = 0, size = new Float32Array(MAXP).fill(1), jx = 1e9, jz = 1e9, said = 0, speaker = -1, things: number[][] = [], K = new Links(), L: Dolls | null = null, lid = new Uint8Array(MAXP), nose: Float32Array = new Float32Array(0), blood: Blood | null = null
+let C: Crowd | null = null, D: CrowdDraw | null = null, P: PackData, table: Int16Array[] = [], pivot: Float32Array, mesh = new Int16Array(MAXP), lodOf = new Uint8Array(MAXP), dressed = new Uint32Array(MAXP), blob = new Int16Array(MAXP), simMs = 0, drawMs = 0, test = '', S: Spots | null = null, A: Animals | null = null, B: BeastDraw | null = null, talk = new Talk(lineData as unknown as Line[]), nextSpots = 0, size = new Float32Array(MAXP).fill(1), jx = 1e9, jz = 1e9, said = 0, speaker = -1, things: number[][] = [], K = new Links(), L: Dolls | null = null, F: Feet | null = null, lid = new Uint8Array(MAXP), nose: Float32Array = new Float32Array(0), blood: Blood | null = null
 const R: Rider = { x: 0, y: 0, z: 0, vx: 0, vz: 0, speed: 0, heading: 0, crash: false, free: false, cx: 0, cz: 0, fx: 0, fz: -1 }, fwd = new Vector3()
 const RADIUS = [90, 115, 135, 150]
 
@@ -117,9 +119,11 @@ function setPieces(ctx: Ctx, d: CrowdDraw, shade: boolean) {
   const sk = P.skels[0], ra = sk.row0 + sk.clips.find(q => q.name === 'idle')!.row0, m = P.meshes.findIndex(q => q.skel === 0), cam = ctx.camera.position; let k = 0
   for (const q of l) { if (k >= SETS || Math.hypot(q.x - cam.x, q.z - cam.z) > 70) continue; const row = SET0 + k++, o = row * 32; X.fill(0, o, o + 32); if (!shade && d.palette[row * 64] !== 255) { d.palette.fill(255, row * 64, row * 64 + 64); d.palDirty = true } X[o + 10] = pivot[ra * 2]; X[o + 11] = pivot[ra * 2 + 1]; X[o] = q.x; X[o + 1] = q.y; X[o + 2] = q.z; X[o + 3] = q.h; X[o + 4] = X[o + 5] = ra; X[o + 6] = 1; X[o + 7] = 1; X[o + 9] = 1; X[o + 12] = 1; d.packet(P.pieces[things[m][q.what === 'cycle' ? THING.CYCLE : THING.STACK]], 0, row) }
 }
-function draw(ctx: Ctx) {
+/** How much the legs of person i follow the ground: not while they sit, fall, climb out of a bus or stand on a floor that is level, and not where nobody sees it. guess: from which distance on. */
+function footing(c: Crowd, i: number, dist: number, far: number) { const st = c.st[i]; return dist > far || st === ST.FALL || c.rise[i] > 0 || c.floor[i] === c.floor[i] || st === ST.AT && c.act[i] === ACT.SIT || L && L.row(i) >= 0 || beyond(c.x[i], c.z[i]) > -1 ? 0 : Math.min(1, (far - dist) / 6) }
+function draw(ctx: Ctx, dt: number) {
   const c = C!, d = D!, cam = ctx.camera, e = cam.matrixWorld.elements, X = d.data, px = cam.position.x, py = cam.position.y, pz = cam.position.z, th = Math.tan(cam.fov * Math.PI / 360), tw = th * cam.aspect, H = ctx.renderer.domElement.height / (2 * th), q = ctx.quality.level, K = q === 0 ? 0.55 : q === 1 ? 0.8 : q === 3 ? 1.3 : 1; let nb = 0
-  d.begin(); const casters = near; let nc = 0
+  d.begin(); F?.begin(); const casters = near, sure = 36 * K; let nc = 0
   for (let i = 0; i < c.max; i++) {
     if (!c.st[i]) continue; if (dressed[i] !== c.serial[i]) newLook(i, d); if (c.fade[i] <= 0) continue
     const x = c.x[i], y = c.y[i], z = c.z[i], dx = x - px, dy = y + 0.9 - py, dz = z - pz, depth = -(dx * e[8] + dy * e[9] + dz * e[10]), sx = Math.abs(dx * e[0] + dy * e[1] + dz * e[2]), sy = Math.abs(dx * e[4] + dy * e[5] + dz * e[6]), dist = Math.hypot(dx, dy, dz)
@@ -127,6 +131,7 @@ function draw(ctx: Ctx) {
     const m = P.meshes[mesh[i]], sk = P.skels[m.skel], T = table[m.skel], a = sk.clips[T[c.ca[i]]], b = sk.clips[T[c.cb[i]]], o = i * 32, ra = sk.row0 + a.row0 + c.pa[i] * (a.loop ? a.n : a.n - 1), rb = sk.row0 + b.row0 + c.pb[i] * (b.loop ? b.n : b.n - 1), t = c.mix[i], pv = Math.round(ra) * 2
     X[o] = x; X[o + 1] = y; X[o + 2] = z; X[o + 3] = c.h[i]; X[o + 4] = ra; X[o + 5] = rb; X[o + 6] = t * t * (3 - 2 * t); X[o + 7] = size[i]; X[o + 8] = c.yaw[i]; X[o + 9] = c.fade[i]; X[o + 10] = pivot[pv]; X[o + 11] = pivot[pv + 1]
     const doll = L ? L.row(i) : -1; if (doll >= 0) { const w = L!.out(i), u = w * w * (3 - 2 * w); X[o + 4] = c.mix[i] > 0.5 || w <= 0 ? ra : rb; X[o + 5] = P.rows + doll; X[o + 6] = u; if (w <= 0) X[o + 4] = X[o + 5]; X[o + 8] *= u }
+    X[o + 15] = 0; if (F) { X[o + 15] = pack(F.step(i, c, sk, a, b, c.pa[i], c.pb[i], ra, rb, X[o + 6], size[i], footing(c, i, dist, sure), dt), F.y - y); X[o + 1] = F.y }
     X[o + 28] = c.hurt[i]; X[o + 29] = c.seed[i] % 997 / 997; X[o + 30] = nose[mesh[i] * 2]; X[o + 31] = nose[mesh[i] * 2 + 1]
     const flat = c.st[i] === ST.FALL && c.act[i] > 0 && c.act[i] !== 4; X[o + 12] = dist < 60 ? 1 : 0.7; X[o + 13] = flat ? 0.75 : 0.42 * c.tall[i]; X[o + 14] = flat ? 1.3 : 1
     if (seen) {
@@ -136,7 +141,7 @@ function draw(ctx: Ctx) {
     }
     if (shade) casters[nc++] = i
   }
-  setPieces(ctx, d, false); d.endFar(); if (ctx.env.night < 0.97) setPieces(ctx, d, true); if (ctx.env.night < 0.97) for (let k = 0; k < nc; k++) { const i = casters[k], far = Math.hypot(c.x[i] - px, c.z[i] - pz) > 16; d.packet(P.meshes[mesh[i]], far ? 3 : 2, i) } d.end(blob, nb)
+  if (F) d.legs = F.n; setPieces(ctx, d, false); d.endFar(); if (ctx.env.night < 0.97) setPieces(ctx, d, true); if (ctx.env.night < 0.97) for (let k = 0; k < nc; k++) { const i = casters[k], far = Math.hypot(c.x[i] - px, c.z[i] - pz) > 16; d.packet(P.meshes[mesh[i]], far ? 3 : 2, i) } d.end(blob, nb)
 }
 const near = new Int16Array(MAXP)
 function vehicles(ctx: Ctx, c: Crowd) {
@@ -165,6 +170,7 @@ const sys: System = {
     D = new (drawer(ctx))(ctx, P, 'people', { lamp, wounds: true }); D.start(); lend(D); S = new Spots(C, placeData, ctx.ground); await K.find(ctx, C)
     if (ctx.params.get('beasts') !== '0') { A = new Animals(C, ctx.quality.level === 0 ? 0.5 : 1); A.shore = placeData.shore; B = new BeastDraw(ctx, A, await read(ctx.assets, 'animals').catch(e => (console.warn('[people] plain animals:', e), null)), lamp) }
     if (ctx.params.get('limp') !== '0') limp(ctx, C, D)
+    if (ctx.params.get('feet') !== '0' && P.name !== 'standin') F = new Feet(P, MAXP, tread(ctx.ground, C.w.pads), D.tLegs.image.data as Float32Array)
     const c = C; void import('../traffic/api').then(t => { rows = new Quarrels(c, { car: t.carOf, hold: t.holdCar, release: t.releaseCar, empty: t.emptyCar, lift: t.liftBike, bail: t.bailOut }, s => ctx.bus.emit('chat', s)); rows.cry = (id, x, y, z, gain) => ctx.bus.emit('sound', { id, x, y, z, gain }); rows.bleed = (...a) => blood?.burst(...a) }).catch(() => {}); blood = new Blood(ctx); ctx.bus.on('blast', e => rows?.panic(e.x, e.z, 45))
     ctx.bus.on('bat', e => { if (e.person !== undefined) rows?.hitPerson(e.person, e.dx, e.dz, e.x, e.z, e.y, e.power, e.fist); else { c.scare(e.x, e.z, 6); if (e.car && !e.thrown?.length) rows?.hitCar(e.car, e.x, e.z); if (e.thrown?.length) rows?.unseat(e.car ?? 0, e.thrown as Thrown[], { x: e.x, y: e.y, z: e.z, dx: e.dx, dy: 0, dz: e.dz, power: e.power ?? 1 }) } })
     ctx.bus.on('horn', e => { c.horn(e.x, e.z, ctx.player.heading * Math.PI / 180, e.by === 'player', e.by === 'player' ? 28 : 16); if (e.by === 'player') A?.startle(e.x, e.z, 22, R) }); ctx.bus.on('bell', e => { c.horn(e.x, e.z, ctx.player.heading * Math.PI / 180, true, 14); A?.startle(e.x, e.z, 9, R) })
@@ -182,7 +188,7 @@ const sys: System = {
     }
     for (let i = 0; i < c.max; i++) if (c.st[i] && c.fadeTo[i]) ctx.movers.add(c.x[i], c.y[i], c.z[i], c.h[i], 0.2, 0.26, 1.72 * c.tall[i], c.vx[i], c.vz[i], MOVER.PERSON, 70, i)
     if (A) for (let i = 0; i < MAXA; i++) { const k = A.kind[i]; if ((k === BEAST.DOG || k === BEAST.COW) && A.fadeTo[i]) { const b = BODY[k]; ctx.movers.add(A.x[i], A.y[i], A.z[i], A.h[i], b[0], b[1], b[2], Math.sin(A.h[i]) * A.v[i], -Math.cos(A.h[i]) * A.v[i], MOVER.ANIMAL, b[3], 2000 + i) } }
-    const t1 = performance.now(); draw(ctx); B?.draw(ctx); blood?.update(); const t2 = performance.now(); simMs = simMs * 0.95 + (t1 - t0) * 0.05; drawMs = drawMs * 0.95 + (t2 - t1) * 0.05
+    const t1 = performance.now(); draw(ctx, dt); B?.draw(ctx); blood?.update(); const t2 = performance.now(); simMs = simMs * 0.95 + (t1 - t0) * 0.05; drawMs = drawMs * 0.95 + (t2 - t1) * 0.05
   },
   stats: (): Record<string, number> => C && D ? { n: C.n, want: Math.round(C.wanted), simMs: +simMs.toFixed(3), drawMs: +drawMs.toFixed(3), draws: D.draws + (B?.d.draws ?? 0), tris: Math.round(D.tris + (B?.d.tris ?? 0)), animals: A?.n ?? 0, anchors: C.anchors.length, said, strips: C.net.strips.size, crossings: C.crossings, dodges: C.dodges, hits: C.hits } : { n: 0 },
 }
