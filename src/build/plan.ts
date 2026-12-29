@@ -19,6 +19,10 @@ export const CELLS = 8192, FADE = 128
 export const cellOf = (x: number, z: number) => {
   const i = Math.min(CNX - 1, Math.max(0, Math.floor((x - CX0) / CELL))), j = Math.min(CNZ - 1, Math.max(0, Math.floor((z - CZ0) / CELL))); return j * CNX + i
 }
+/** A block of the city (blocks.ts) has 16 x 16 cells, so 32 whole ones can be in at once, each in a place of its own. A place is used again when its block has gone: the numbers do not run out, however large the map. */
+export const SLOTS = CELLS / 256
+/** Short number of a cell (cellOf) in the block at this place. */
+export const slotCell = (slot: number, c: number) => slot << 8 | (Math.floor(c / CNX) & 15) << 4 | c % CNX & 15
 export const FRONT = 0, OPEN = 1, NARROW = 2, BLIND = 3
 export const WIN = 0, BALC = 1, VENT = 2, BLANK = 3
 export const PATTERNS: Pattern[] = ['curtain', 'fins', 'ribbon', 'punched', 'balcony', 'bare', 'sheet', 'open', 'big', 'arches', 'net']
@@ -67,9 +71,11 @@ const area2 = (p: P2[]) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.
 export class City {
   recs: BuildingRec[] = []; polys: P2[][] = []; private grid = new Map<number, number[]>(); roads: RoadGraph | null = null; /** terrain height; without it no plinths */ ground: ((x: number, z: number) => number) | null = null; private plans = new Map<number, Plan>()
   /** edge index of each cleaned polygon corner in the original outline, for shop spans */ private from: number[][] = []
+  /** one of the SLOTS places for whole blocks: its cells then have fixed numbers (slotCell). -1: the list is a whole map, as in the tests */ readonly slot: number
+  constructor(slot = -1) { this.slot = slot }
   /** the cells that hold buildings, by their short number: 0 to CELLS - 1 in the order of the list */ readonly raw: number[] = []; private short = new Map<number, number>()
   /** Short number of the cell round a point; a new one for a cell nobody has asked for yet. */
-  cell(x: number, z: number) { const c = cellOf(x, z); let n = this.short.get(c); if (n === undefined) { n = Math.min(CELLS - 1, this.raw.length); this.short.set(c, n); this.raw.push(c) } return n }
+  cell(x: number, z: number) { const c = cellOf(x, z); if (this.slot >= 0) return slotCell(this.slot, c); let n = this.short.get(c); if (n === undefined) { n = Math.min(CELLS - 1, this.raw.length); this.short.set(c, n); this.raw.push(c) } return n }
   add(list: BuildingRec[]) {
     for (const r of list) {
       const n = this.recs.length, { p, from } = clean(r.p); if (p.length < 3) continue; this.recs.push(r); this.polys.push(p); this.from.push(from)
@@ -86,11 +92,8 @@ export class City {
   private stepRoom(rec: BuildingRec) { let room = 9; for (const s of rec.shop ?? []) { const a = rec.p[s.side], b = rec.p[(s.side + 1) % rec.p.length]; if (!a || !b || !this.roads) continue; const t = (s.from + s.to) / 2, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, r = this.roads.nearest(x, z, 12, undefined, e => e.cls !== 'foot' && !e.bridge && !e.tunnel); if (r) room = Math.min(room, Math.hypot(r.x - x, r.z - z) - this.roads.edges[r.edge].w / 2) } return Math.max(0.16, Math.min(0.48, Math.floor((room - 0.4) / 0.25) * 0.16)) }
   plan(n: number): Plan {
     const old = this.plans.get(n); if (old) return old
-    const rec = this.recs[n], own = lookOf(rec), st = own?.st ?? styleOf(rec.style), poly = this.polys[n], seed = rec.seed & 0xffff, H0 = rec.h, dy = rec.dy ?? 0
-    const h1 = cellHash(seed, 7, 1), room = plantRoom(rec), up = Math.min(dy, Math.max(0, H0 - 2.6)), [l0, l1] = room ? [0.12, 0.2] : LIFT[st.id] ?? [0.3, 0.6], yb = rec.y + up + Math.min(rec.shop?.length ? this.stepRoom(rec) : 9, l0 + (l1 - l0) * (h1 >>> 9 & 255) / 255, Math.max(0, H0 - up - 2.6)), H = H0 - (yb - rec.y), par = Math.min(room ? 0.25 : st.parapet, H * 0.3)
-    let lv = Math.max(1, Math.min(250, Math.round(rec.lv || 1))), body = Math.max(2.2, H - par)
-    if (lv > 1) { const s = body / (st.groundH + (lv - 1) * st.floorH); if (s < 0.8 || s > 1.3) lv = Math.max(1, 1 + Math.round((body - st.groundH) / st.floorH)) }
-    let gh = body, fh = st.floorH; if (lv > 1) { const s = body / (st.groundH + (lv - 1) * st.floorH); gh = Math.min(7.8, st.groundH * s); fh = Math.min(7.9, (body - gh) / (lv - 1)); gh = body - fh * (lv - 1) } else fh = Math.min(7.9, body)
+    const rec = this.recs[n], own = lookOf(rec), st = own?.st ?? styleOf(rec.style), poly = this.polys[n], seed = rec.seed & 0xffff
+    const { h1, room, yb, H, par, lv, gh, fh, body } = storeys(rec, st, rec.shop?.length ? this.stepRoom(rec) : 9)
     const walls: Wall[] = [], m = poly.length; let cx = 0, cz = 0; for (const q of poly) { cx += q[0] / m; cz += q[1] / m }
     let front = 0, best = 1e9, long = 0, street = cellHash(Math.floor(cx / 220), Math.floor(cz / 220), 5) & 0xffff; const names: string[] = []
     for (let i = 0; i < m; i++) {
@@ -119,6 +122,14 @@ export class City {
     this.plans.set(n, pl); return pl
   }
   forget() { this.plans.clear() }
+}
+/** Ground floor, storeys and parapet of a record, fitted to its height. `step`: how high its shops may stand above the street. */
+export function storeys(rec: BuildingRec, st: Style, step: number) {
+  const H0 = rec.h, dy = rec.dy ?? 0, h1 = cellHash(rec.seed & 0xffff, 7, 1), room = plantRoom(rec), up = Math.min(dy, Math.max(0, H0 - 2.6)), [l0, l1] = room ? [0.12, 0.2] : LIFT[st.id] ?? [0.3, 0.6], yb = rec.y + up + Math.min(step, l0 + (l1 - l0) * (h1 >>> 9 & 255) / 255, Math.max(0, H0 - up - 2.6)), H = H0 - (yb - rec.y), par = Math.min(room ? 0.25 : st.parapet, H * 0.3)
+  let lv = Math.max(1, Math.min(250, Math.round(rec.lv || 1))), body = Math.max(2.2, H - par)
+  if (lv > 1) { const s = body / (st.groundH + (lv - 1) * st.floorH); if (s < 0.8 || s > 1.3) lv = Math.max(1, 1 + Math.round((body - st.groundH) / st.floorH)) }
+  let gh = body, fh = st.floorH; if (lv > 1) { const s = body / (st.groundH + (lv - 1) * st.floorH); gh = Math.min(7.8, st.groundH * s); fh = Math.min(7.9, (body - gh) / (lv - 1)); gh = body - fh * (lv - 1) } else fh = Math.min(7.9, body)
+  return { h1, room, yb, H, par, lv, gh, fh, body }
 }
 /** Drops double and in-line corners; keeps for each edge the number of the original edge it came from. Always counter-clockwise from above. */
 export function clean(src: P2[]): { p: P2[]; from: number[] } {
