@@ -36,6 +36,16 @@ The stage also keeps `one/<id>.glb` with all levels in one file, for pictures on
 - Paint edges bent by less than 40 degrees are shaded smooth, in every level; sharper ones and borders between materials stay creases.
 - // guess: the amber and reversing sections in `near` follow common practice for the class, not a photo of each car.
 
+## Paint
+Two layers, as it is sprayed (`src/traffic/coat.ts`), at quality 2 and up; `?coat=0` and quality 0 and 1 show the plain material.
+- Lacquer: index of refraction 1.5, so 4 % of the light straight on and nearly all of it at a flat angle. It mirrors the small cube of the city that is
+  drawn for the glass fronts anyway (`Mats.gloss`): sky, houses, trees, road. Other vehicles and people are not in it. Beyond 60 to 90 m from the middle
+  of that cube the sky with a made-up skyline takes over. Panes and chrome use the same look-up.
+- Colour: lit through the lacquer. Flakes are a second, rougher metallic lobe (roughness 0.42): silver is bright towards the light and dark at a slant.
+  Which vehicle has them is drawn from its seed in `looks.ts` and stands in the palette, texel 1.x. // guess: the shares by colour, and the look of the flakes.
+- Buses, lorries, vans and rickshaws have a duller lacquer and no flakes. Dust makes it rough. Cloth and plastic (roughness 0.45 and up) and places that
+  are scratched through, holed or burnt have none.
+
 ## The finest level of the cars
 - Rubber round windows and lamps is dark grey, 6 to 8 mm; shut lines are 3.5 mm dark with a soft shadow of 6.5 mm on each side (paint only).
 - Headlamps are sunk housings 35 mm deep with chrome ring, reflector and lens, without cover glass, because glass there could not be told from windows.
