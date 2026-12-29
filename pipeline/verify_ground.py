@@ -26,7 +26,7 @@ def is_hole(x, z):
     x, z = np.ravel(x), np.ravel(z); i, j = np.floor(x / TILE).astype(int), np.floor(z / TILE).astype(int); out = np.zeros(len(x), bool)
     for t in {(int(a), int(b)) for a, b in zip(i, j)}:
         f = f'{TILES}/surf/t_{t[0]}_{t[1]}.bin'
-        if t not in _mm: _mm[t] = np.memmap(f, np.uint8, 'r', shape=(1024, 1024)) if os.path.exists(f) else None
+        if t not in _mm: _mm[t] = np.frombuffer(raw(f), np.uint8).reshape(1024, 1024) if os.path.exists(f) else None
         k = (i == t[0]) & (j == t[1])
         if _mm[t] is not None: out[k] = _mm[t][((z[k] - t[1] * TILE) * 4).astype(int).clip(0, 1023), ((x[k] - t[0] * TILE) * 4).astype(int).clip(0, 1023)] == HOLE
     return out
@@ -38,6 +38,9 @@ def tables():
         return a
     drive = [i for i, e in enumerate(E) if e['cls'] != 'foot']
     for i in drive: par[find(E[i]['a'])] = find(E[i]['b'])
+    if not HITEC:      # what is cut apart by a border hangs together on its other side
+        rim = [i for i, n in enumerate(N) if n[3] & 8 and par[i] != i or n[3] & 8 and any(i in (E[k]['a'], E[k]['b']) for k in drive)]
+        for i in rim[1:]: par[find(i)] = find(rim[0])
     comp = {}
     for i in drive: r = find(E[i]['a']); comp[r] = comp.get(r, 0) + L[i]
     share = max(comp.values()) / sum(comp.values()); say(share > .97, 'largest connected part of the road network', f'{share:.1%} of {sum(comp.values()) / 1000:.0f} km, {len(comp)} parts', '> 97 %')
@@ -77,9 +80,10 @@ def tables():
     low.sort(); big = [v for v in low if v[2] not in ('residential', 'service') and not v[1].startswith('flyover') and not v[1].startswith('ramp')]; say(not big, 'headroom under decks', f'{n} crossings, {len(low)} under 5.45 m, {len(big)} of them on named roads', '>= 5.5 m')
     for v in low[:12]: print('   low:', v)
     # ends of decks
+    inner = lambda o: PX0 + 5.452 < o[0] < PX1 - 5.452 and PZ0 + 4.696 < o[1] < PZ1 - 4.696      # what goes on past the border is not judged here
     ends = [(p[q][[0, 2]], p[q][1], k, q) for k, p in enumerate(d2) for q in (0, -1)]; et = STRtree([Point(e[0]) for e in ends]); loose = []; gs = []
     for (o, y, k, q) in ends:
-        if D[k]['kind'] == 'metro' or not (abs(o[0]) < 2225 and abs(o[1]) < 2430): continue
+        if D[k]['kind'] == 'metro' or not inner(o): continue
         mates = [abs(ends[j][1] - y) for j in et.query(Point(o), predicate='dwithin', distance=1.9 if D[k]['kind'] == 'foot' else 1.2) if ends[j][2] != k]; gr = abs(float(g.at(*o)) - y)
         if mates and min(mates) <= .03 and gr > .03: continue
         gs.append(gr)
@@ -90,7 +94,7 @@ def tables():
     step = []; under = []; hidden = []; cnt = 0
     for (o, y, k, q) in ends:
         d, p = D[k], d2[k]; hw = d['w'] / 2 - .1
-        if d['kind'] in ('metro', 'underpass') or not (abs(o[0]) < 2225 and abs(o[1]) < 2430): continue      # a trench has no ground above it, see the check for holes
+        if d['kind'] in ('metro', 'underpass') or not inner(o): continue      # a trench has no ground above it, see the check for holes
         out_ = o - p[1 if q == 0 else -2][[0, 2]]; out_ = out_ / max(np.hypot(*out_), 1e-6); n_ = np.array([-out_[1], out_[0]]); lat = np.linspace(-hw, hw, 2 * int(np.ceil(hw / .5)) + 1); joined = any(ends[j][2] != k and D[ends[j][2]]['kind'] != 'metro' for j in et.query(Point(o), predicate='dwithin', distance=1.2)); name = (d['id'], [round(float(v)) for v in o]); cnt += 1
         if joined:
             a = np.arange(.25, 5, .5); yy = np.interp(a, cum(p[:, [0, 2]]) if q == 0 else cum(p[::-1][:, [0, 2]]), p[:, 1] if q == 0 else p[::-1][:, 1]); hi = hid = -9.
@@ -98,10 +102,10 @@ def tables():
             if hi > .03: under.append((round(hi, 2), *name))
             if hid > .03: hidden.append((round(hid, 2), *name))
         elif abs(float(g.at(*o)) - y) < .5: r = g.at(*(o[:, None] + out_[:, None] * .1 + n_[:, None] * lat)) - y; step.append((round(float(np.abs(r).max()), 3), *name))
-    step.sort(reverse=True); under.sort(reverse=True); badly = [v for v in step if v[0] > .03]; say(not badly and not under, 'deck ends across their whole width', f'{cnt} ends, {len(badly)} with a step over 3 cm, worst {step[0][0] * 100:.1f} cm; ground above a joint of decks at {len(under)} (and at {len(hidden)} under a hole, where the game has no ground, worst {max([v[0] for v in hidden], default=0)} m)', '<= 3 cm')
+    step.sort(reverse=True); under.sort(reverse=True); badly = [v for v in step if v[0] > .03]; say(not badly and not under, 'deck ends across their whole width', f'{cnt} ends, {len(badly)} with a step over 3 cm, worst {(step[0][0] if step else 0) * 100:.1f} cm; ground above a joint of decks at {len(under)} (and at {len(hidden)} under a hole, where the game has no ground, worst {max([v[0] for v in hidden], default=0)} m)', '<= 3 cm')
     for v in badly[:14]: print('   step at a deck end:', v)
     for v in under[:8]: print('   ground above a joint:', v)
-    W = js('water'); hj = js('height'); lake = next(w for w in W if w['name'] == 'Durgam Cheruvu'); say(abs(lake['y'] - hj['lakeY']) < 1e-6, 'lake level', f"{hj['lakeY']} m ({560 + hj['lakeY']:.1f} m above sea level), {len(W)} water bodies")
+    W = js('water'); hj = js('height'); lake = next((w for w in W if not HITEC or w['name'] == 'Durgam Cheruvu'), None); lake and say(abs(lake['y'] - hj['lakeY']) < 1e-6, 'lake level', f"{hj['lakeY']} m ({560 + hj['lakeY']:.1f} m above sea level), {len(W)} water bodies")
     B = js('bumps'); m = [min(float(ln[at[j]].distance(Point(b[:2]))) for j in tr.query_nearest(Point(b[:2]))) for b in B]; say(len(B) > 0 and max(m, default=9) < .1, 'speed breakers', f'{len(B)}, farthest from a centre line {max(m, default=9):.2f} m')
 
 def ride(part=None):
@@ -119,7 +123,7 @@ def ride(part=None):
         i, j = np.floor(x / TILE).astype(int), np.floor(z / TILE).astype(int); out = np.zeros(len(x), np.uint8)
         for t in {(int(a), int(b)) for a, b in zip(i, j)}:
             f = f'{TILES}/surf/t_{t[0]}_{t[1]}.bin'
-            if t not in mm: mm[t] = np.memmap(f, np.uint8, 'r', shape=(1024, 1024)) if os.path.exists(f) else None
+            if t not in mm: mm[t] = np.frombuffer(raw(f), np.uint8).reshape(1024, 1024) if os.path.exists(f) else None
             k = (i == t[0]) & (j == t[1])
             if mm[t] is not None: out[k] = mm[t][((z[k] - t[1] * TILE) * 4).astype(int).clip(0, 1023), ((x[k] - t[0] * TILE) * 4).astype(int).clip(0, 1023)]
         return out
@@ -154,8 +158,8 @@ def init():
     D = js('decks'); G['g'] = height()[0]; G['rib'] = [LineString(np.array(d['pts'])[:, [0, 2]]).buffer(d['w'] / 2 + .3, cap_style='square' if d['kind'] == 'underpass' else 'flat', join_style='mitre') for d in D if d['kind'] not in ('metro', 'foot')]; G['rt'] = STRtree(G['rib']); W = js('water'); G['wat'] = [(w['y'], shapely.union_all([Polygon(w['rings'][0], w['rings'][1:]).buffer(0)])) for w in W if len(w['rings'][0]) > 2]
 def tile(ij):
     i, j = ij; g = G['g']; x0, z0 = i * TILE, j * TILE; f = f'{TILES}/ground/t_{i}_{j}.bin'; v, t, y0, ys = read_mesh(f); rng = np.random.default_rng(abs(i * 97 + j)); x, z, y = v['x'] / 65535 * 256 + x0, v['z'] / 65535 * 256 + z0, v['y'] * ys + y0; s = v['s'][t[:, 0]]
-    o = dict(ij=ij, tris=len(t), gz=len(gzip.compress(open(f, 'rb').read(), 6)), sgz=0); A, B, C = (np.stack([x[t[:, k]], z[t[:, k]]], 1) for k in range(3)); cr = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1]); area = np.abs(cr) / 2; face = area < 1e-5; dy = np.ptp(y[t], axis=1); wall = face & (dy > .04); flat = ~face
-    o['up'] = int((cr[flat] > 1e-4).sum()); sr = np.fromfile(f'{TILES}/surf/t_{i}_{j}.bin', np.uint8).reshape(1024, 1024); o['sgz'] = len(gzip.compress(sr.tobytes(), 6)); o['none'] = int((sr == 0).sum()); hole = sr == HOLE; o['area'] = float(area[flat].sum() + hole.sum() / 16 - TILE * TILE); o['hole'] = float(hole.sum() / 16)
+    o = dict(ij=ij, tris=len(t), gz=len(gzip.compress(raw(f), 6)), sgz=0); A, B, C = (np.stack([x[t[:, k]], z[t[:, k]]], 1) for k in range(3)); cr = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1]); area = np.abs(cr) / 2; face = area < 1e-5; dy = np.ptp(y[t], axis=1); wall = face & (dy > .04); flat = ~face
+    o['up'] = int((cr[flat] > 1e-4).sum()); sr = np.frombuffer(raw(f'{TILES}/surf/t_{i}_{j}.bin'), np.uint8).reshape(1024, 1024); o['sgz'] = len(gzip.compress(sr.tobytes(), 6)); o['none'] = int((sr == 0).sum()); hole = sr == HOLE; o['area'] = float(area[flat].sum() + hole.sum() / 16 - TILE * TILE); o['hole'] = float(hole.sum() / 16)
     # mesh against bilinear(height) + raise, at three random points in every triangle over 0.02 m2
     k = np.flatnonzero(flat & (area > .02)); r = rng.random((3, len(k), 2)); m = r.sum(2) > 1; r[m] = 1 - r[m]; e = np.zeros(len(k))
     for q in r: u, w = q[:, :1], q[:, 1:]; p = A[k] * (1 - u - w) + B[k] * u + C[k] * w; yy = y[t[k, 0]] * (1 - u - w)[:, 0] + y[t[k, 1]] * u[:, 0] + y[t[k, 2]] * w[:, 0]; e = np.maximum(e, np.abs(yy - RAISE[s[k]] - g.at(p[:, 0], p[:, 1])))

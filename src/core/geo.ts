@@ -47,3 +47,5 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 export const smooth = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
 /** Frame-rate independent approach: fraction to move towards a target in dt with time constant tau. */
 export const ease = (dt: number, tau: number) => 1 - Math.exp(-dt / tau)
+/** True where area number `k` ends and another one is built: what `k` set down there (HITEC City planted trees up to 74 m past its border) gives way to what the neighbour has. */
+export const givesWay = (k: number, x: number, z: number): boolean => { const b = R[k]; return !(x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3]) && inside(x, z) }

@@ -2,6 +2,7 @@
 import duckdb, sys, time, json, os
 T = {'building': 'buildings', 'building_part': 'buildings', 'place': 'places', 'infrastructure': 'base', 'land_cover': 'base', 'water': 'base'}
 k = sys.argv[1]; t0 = time.time()
+for v in ('AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN'): os.environ.pop(v, None)      # the bucket is public and refuses keys it does not know
 c = duckdb.connect(); c.execute("SET memory_limit='1200MB'; SET threads=6; INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial; SET s3_region='us-west-2';")
 area = next((a[7:] for a in sys.argv if a.startswith('--area=')), 'hitec')      # the areas stand in src/core/areas.json
 s, w, n, e = next(a for a in json.load(open('src/core/areas.json'))['areas'] if a['id'] == area)['fetch']

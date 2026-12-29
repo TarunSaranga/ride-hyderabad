@@ -1,5 +1,6 @@
 # For the bake (pipeline/) and the fetch scripts in tools/. Versions of the last bake, Python 3.13.
 certifi==2026.11.20
+contourpy==1.4.0
 duckdb==2.0.1
 mapbox_earcut==2.1.0
 numpy==2.5.5
