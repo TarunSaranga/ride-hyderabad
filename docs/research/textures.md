@@ -26,6 +26,7 @@ These statements are from general knowledge of the city, not from a survey. No p
 - Decals: mix colour, normal, roughness by alpha. `wrap` names the axis that repeats.
 - Leaf cards: alpha test near 0.4 to 0.5; the mips keep their cover, so far trees do not thin out.
 - Skies: the sun is at +x (u = 0.5) in all of them. Turn the map by the sun bearing you want.
+- The game uses the backgrounds of `cloudy`, `monsoon` and `night`, for cloud shapes only (`src/sky/photo.ts`, [look.md](look.md)). `haze`, `warm` and the `.hdr` files are not loaded.
 
 ## Layers
 

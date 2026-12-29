@@ -1,10 +1,10 @@
 import type { Device } from './device.ts'
-export interface Preset { pixelRatio: number; samples: number; shadow: [number, number, number]; near: number; mid: number; far: number; people: number; cars: number; trees: number; bloom: boolean; /** contact shading (core/ao.ts): looks better, but on 25 December it was not shown to stay within 0.6 ms at quality 2, so only 3 has it; ?ao=1 elsewhere */ ao: boolean }
+export interface Preset { pixelRatio: number; samples: number; shadow: [number, number, number]; near: number; mid: number; far: number; people: number; cars: number; trees: number; bloom: boolean; /** contact shading (core/ao.ts): looks better, but on 25 December it was not shown to stay within 0.6 ms at quality 2, so only 3 has it; ?ao=1 elsewhere */ ao: boolean; /** motion blur (core/blur.ts), while the menu does not say no. guess: 2 and 3 can afford it, not measured on a graphics chip yet */ blur: boolean }
 const P: Preset[] = [
-  { pixelRatio: 1, samples: 1, shadow: [1024, 1024, 0], near: 160, mid: 420, far: 1800, people: 40, cars: 40, trees: 0.45, bloom: false, ao: false },
-  { pixelRatio: 1.15, samples: 4, shadow: [1536, 1536, 1024], near: 230, mid: 620, far: 3000, people: 80, cars: 70, trees: 0.7, bloom: true, ao: false },
-  { pixelRatio: 1.5, samples: 4, shadow: [2048, 2048, 2048], near: 300, mid: 850, far: 5000, people: 140, cars: 110, trees: 1, bloom: true, ao: false },
-  { pixelRatio: 2, samples: 4, shadow: [3072, 2048, 2048], near: 380, mid: 1100, far: 6000, people: 200, cars: 150, trees: 1.2, bloom: true, ao: true },
+  { pixelRatio: 1, samples: 1, shadow: [1024, 1024, 0], near: 160, mid: 420, far: 1800, people: 40, cars: 40, trees: 0.45, bloom: false, ao: false, blur: false },
+  { pixelRatio: 1.15, samples: 4, shadow: [1536, 1536, 1024], near: 230, mid: 620, far: 3000, people: 80, cars: 70, trees: 0.7, bloom: true, ao: false, blur: false },
+  { pixelRatio: 1.5, samples: 4, shadow: [2048, 2048, 2048], near: 300, mid: 850, far: 5000, people: 140, cars: 110, trees: 1, bloom: true, ao: false, blur: true },
+  { pixelRatio: 2, samples: 4, shadow: [3072, 2048, 2048], near: 380, mid: 1100, far: 6000, people: 200, cars: 150, trees: 1.2, bloom: true, ao: true, blur: true },
 ]
 /**
  * A phone or tablet starts at level 0 with these on top: fewer pixels, one shadow map, shorter reach of everything. Its owner may pick a higher level in the menu; the pixels stay capped.
