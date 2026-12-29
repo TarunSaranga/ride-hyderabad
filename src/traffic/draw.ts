@@ -11,7 +11,7 @@ import { PAL } from './pal'
 import { BLOWS, HURT, STATE, TORN, type Harm } from './harm'
 import { K } from './types'
 
-/** A row is one body in this frame. Texels: 0 place and heading; 1 grade, lean, body pitch, body roll; 2 metres rolled, steer, shape, palette row x 2 + fade; 3 seat offset, size; 4 lights: tail, head, left, right (people: helmet, scarf, bag) */
+/** A row is one body in this frame. Texels: 0 place and heading; 1 grade, lean, body pitch, body roll; 2 metres rolled, steer, shape + half + how far the body stands up on its springs, palette row x 2 + fade; 3 seat offset, size; 4 lights: tail, head, left, right (people: helmet, scarf, bag) */
 export const COLS = 5, ROWS = 1024, PKT = 128, FXC = 4
 const PK = 3072, FX = 1024
 const tex = (a: any, w: number, h: number, f: any, t: any) => { const x = new DataTexture(a, w, h, f, t); x.minFilter = x.magFilter = NearestFilter; x.wrapS = x.wrapT = ClampToEdgeWrapping; x.generateMipmaps = false; x.colorSpace = NoColorSpace; x.needsUpdate = true; return x }
@@ -41,11 +41,11 @@ export class TrafficDraw {
     const a = tex(n.verts, VW, hv, RGBAIntegerFormat, UnsignedIntType), b = tex(n.index, IW, hi, RedIntegerFormat, UnsignedIntType); renderer.copyTextureToTexture(a, this.tVert, null, new Vector2(0, this.rowV)); renderer.copyTextureToTexture(b, this.tIdx, null, new Vector2(0, this.rowI)); a.dispose(); b.dispose(); this.rowV += hv; this.rowI += hi
     if (n.driver) { const k = this.lib.byId.get(s.id + '-driver'); if (k !== undefined) { const d = { v0: v0 + n.driver.v0, i0: i0 + n.driver.i0, ni: n.driver.ni, g0: 0, ng: 0 }; this.lib.shapes[k].lods = [d, d, d]; s.driver = k } } s.close = { v0, i0, ni: n.ni, g0: i0 + n.ni, ng: n.ng }; return true
   }
-  /** Moves a point and a normal from the vehicle's own space to the world. `body` = 1 for what sits on the springs. */
-  private place(row: any, p: any, n: any, body: any) {
+  /** Moves a point and a normal from the vehicle's own space to the world. `body` = 1 for what sits on the springs, `rise` = how far they have lifted it. */
+  private place(row: any, p: any, n: any, body: any, rise: any) {
     const D = (k: number): any => textureLoad(this.tRow, ivec2(int(k), row)), d0 = D(0).toVar(), d1 = D(1).toVar(), d3 = D(3).toVar(); p.assign(p.mul(d3.w).add(d3.xyz))
     const turnX = (v: any, a: any) => { const c = cos(a), s = sin(a); return vec3(v.x, v.y.mul(c).sub(v.z.mul(s)), v.y.mul(s).add(v.z.mul(c))) }, turnZ = (v: any, a: any) => { const c = cos(a), s = sin(a); return vec3(v.x.mul(c).add(v.y.mul(s)), v.y.mul(c).sub(v.x.mul(s)), v.z) }, turnY = (v: any, a: any) => { const c = cos(a), s = sin(a); return vec3(v.x.mul(c).sub(v.z.mul(s)), v.y, v.x.mul(s).add(v.z.mul(c))) }
-    const up = vec3(0, 0.35, 0), bp = d1.z.mul(body).toVar(), br = d1.w.mul(body).toVar(); p.assign(turnZ(turnX(p.sub(up), bp), br).add(up)); n.assign(turnZ(turnX(n, bp), br))
+    const up = vec3(0, 0.35, 0), bp = d1.z.mul(body).toVar(), br = d1.w.mul(body).toVar(); p.assign(turnZ(turnX(p.sub(up), bp), br).add(up)); p.y.addAssign(rise.mul(body)); n.assign(turnZ(turnX(n, bp), br))
     p.assign(turnY(turnX(turnZ(p, d1.y), d1.x), d0.w).add(d0.xyz)); n.assign(turnY(turnX(turnZ(n, d1.y), d1.x), d0.w))
   }
   /** Pushes a point of the body in where it was hit. A number plate goes with the metal it is screwed to. */
@@ -101,7 +101,7 @@ export class TrafficDraw {
       const at = int(k.y).add(select(dead, int(0), q)).toVar(), v = int((textureLoad(this.tIdx, ivec2(at.bitAnd(int(2047)), at.shiftRight(int(11)))) as any).x).add(int(k.w)).toVar(), w: any = textureLoad(this.tVert, ivec2(v.bitAnd(int(1023)), v.shiftRight(int(10)))).toVar()
       const lo = (x: any) => float(x.bitAnd(uint(65535))), bits = (x: any, s: number, n: number) => float(x.shiftRight(uint(s)).bitAnd(uint(n))), ou = bits(w.z, 0, 4095).sub(2048).div(2047).toVar(), ov = bits(w.z, 12, 4095).sub(2048).div(2047).toVar(), oz = float(1).sub(abs(ou)).sub(abs(ov)).toVar(), ot = max(oz.negate(), 0).toVar()
       const p = vec3(lo(w.x), float(w.x.shiftRight(uint(16))), lo(w.y)).sub(32768).div(2048).toVar(), n = normalize(vec3(ou.sub(select(ou.lessThan(0), ot.negate(), ot)), ov.sub(select(ov.lessThan(0), ot.negate(), ot)), oz)).toVar(), wheel = int(bits(w.y, 16, 15)).toVar(), kind = bits(w.y, 20, 15).toVar(), ao = bits(w.z, 24, 255).div(255), c = vec3(bits(w.w, 0, 255), bits(w.w, 8, 255), bits(w.w, 16, 255)).div(255).toVar(); c.assign(c.mul(c)); loc.assign(p); 
-      const d2: any = textureLoad(this.tRow, ivec2(int(2), row)).toVar(), pw = floor(d2.w.mul(0.5)).toVar(), hr = floor(pw.div(4096)).toVar(), pr = int(pw.sub(hr.mul(4096))).toVar(), fade = d2.w.sub(pw.mul(2)), d4: any = textureLoad(this.tRow, ivec2(int(4), row)).toVar(), body = float(1).toVar()
+      const d2: any = textureLoad(this.tRow, ivec2(int(2), row)).toVar(), rise = fract(d2.z).sub(0.5).toVar(), pw = floor(d2.w.mul(0.5)).toVar(), hr = floor(pw.div(4096)).toVar(), pr = int(pw.sub(hr.mul(4096))).toVar(), fade = d2.w.sub(pw.mul(2)), d4: any = textureLoad(this.tRow, ivec2(int(4), row)).toVar(), body = float(1).toVar(); d2.z.assign(floor(d2.z))
       If(wheel.greaterThan(int(0)), () => {
         const h: any = textureLoad(this.tWheel, ivec2(wheel.sub(int(1)), int(d2.z))).toVar(), r = abs(h.w), leaf = wheel.greaterThan(int(DOOR)), k = floor(d2.y.add(2).div(4)).toVar() /* the steering carries how far the bus's door is open: + 4 for every 64th */, a = select(leaf, float(0), d2.x.div(max(r, 0.05))).toVar(), ca = cos(a), sa = sin(a), o = p.sub(h.xyz).toVar(), st = select(leaf, h.w.mul(k).div(-64), select(h.w.lessThan(0), d2.y.sub(k.mul(4)), float(0))).toVar(), cs = cos(st), ss = sin(st)
         const roll = (x: any) => vec3(x.x, x.y.mul(ca).add(x.z.mul(sa)), x.z.mul(ca).sub(x.y.mul(sa))), steer = (x: any) => vec3(x.x.mul(cs).sub(x.z.mul(ss)), x.y, x.x.mul(ss).add(x.z.mul(cs))); p.assign(steer(roll(o)).add(h.xyz)); n.assign(steer(roll(n))); body.assign(select(leaf, 1, 0))
@@ -120,7 +120,7 @@ export class TrafficDraw {
         })
       // Dust climbs up from the wheels.
       const dust = float(P(1).w).mul(smoothstep(1.15, 0.15, p.y)).mul(select(kind.equal(KIND.GLASS).or(kind.greaterThanEqual(KIND.SHIRT)), 0, 1)); c.assign(mix(c, vec3(0.19, 0.145, 0.1), dust.mul(0.6)))
-      alb.assign(vec4(c, ao)); /* The moon is two points wide in the map of the sky: smooth panes showed it as a white square. At night everything mirrors softly. */ mat.assign(vec4(max(mix(rough, 0.85, dust.mul(0.7)), (E.night as any).mul(0.4).min(0.2)), bits(w.y, 28, 15).div(15), kind, fade)); who.assign(float(pr)); glow.assign(light); { const h: any = (textureLoad(this.tRow, ivec2(int(0), row)) as any).w; hurt.assign(vec3(hr, sin(h), cos(h))) } If(hr.greaterThan(0.5).and(wheel.equal(int(0))), () => { this.dent(row, hr, p, kind, d2.z) }); If(hr.greaterThan(0.5), () => { const e: any = this.state(int(hr)).w.toVar(); If(e.greaterThan(0.5), () => { p.x.addAssign(p.z.mul(p.z).mul(e.sub(2)).mul(0.75)) }) }); this.place(row, p, n, body); nor.assign(n)
+      alb.assign(vec4(c, ao)); /* The moon is two points wide in the map of the sky: smooth panes showed it as a white square. At night everything mirrors softly. */ mat.assign(vec4(max(mix(rough, 0.85, dust.mul(0.7)), (E.night as any).mul(0.4).min(0.2)), bits(w.y, 28, 15).div(15), kind, fade)); who.assign(float(pr)); glow.assign(light); { const h: any = (textureLoad(this.tRow, ivec2(int(0), row)) as any).w; hurt.assign(vec3(hr, sin(h), cos(h))) } If(hr.greaterThan(0.5).and(wheel.equal(int(0))), () => { this.dent(row, hr, p, kind, d2.z) }); If(hr.greaterThan(0.5), () => { const e: any = this.state(int(hr)).w.toVar(); If(e.greaterThan(0.5), () => { p.x.addAssign(p.z.mul(p.z).mul(e.sub(2)).mul(0.75)) }) }); this.place(row, p, n, body, rise); nor.assign(n)
       dead.assign(dead.or(fade.lessThan(0.995).and(fract(float(q.div(int(3)).add(int(k.y).mul(int(7)))).mul(0.618034)).greaterThan(fade))))
       return select(dead, vec3(0, -1e4, 0), p)
     })()
@@ -161,12 +161,12 @@ export class TrafficDraw {
   // ---- filling, once a frame ------------------------------------------------------------------------------------------------------
   begin() { this.hurt = 0; if (this.harm.dirty) { this.harm.dirty = false; this.tHarm.needsUpdate = true } this.nPane = this.nGlass = this.nPk = this.nFx = this.nMain = this.tris = this.full = this.nRow = 0 }
   /**
-   * The next body, filled in by the caller: x y z heading, grade lean pitch roll, turn of the wheels, steering, how much of it is there (0 to 1), -, then
+   * The next body, filled in by the caller: x y z heading, grade lean pitch roll, turn of the wheels, steering, how much of it is there (0 to 1), metres the body stands up on its springs, then
    * where a rider or plate sits on it (x y z) and its size, and four lamp levels. Angles in radians. An array, because twenty floats as arguments are garbage.
    */
   readonly v = new Float32Array(20)
   /** Adds the body in `v`; returns its row, or -1 if there is no room. */
-  put(shape: number, pal: number) { if (this.nRow >= ROWS) return -1; const r = this.nRow++, R = this.row, v = this.v, o = r * COLS * 4, f = v[10]; for (let k = 0; k < 20; k++) R[o + k] = v[k]; R[o + 10] = shape; R[o + 11] = (pal + this.hurt * 4096) * 2 + (f < 1 ? Math.max(0, f) : 1); return r }
+  put(shape: number, pal: number) { if (this.nRow >= ROWS) return -1; const r = this.nRow++, R = this.row, v = this.v, o = r * COLS * 4, f = v[10]; for (let k = 0; k < 20; k++) R[o + k] = v[k]; R[o + 10] = shape + 0.5 + Math.max(-0.4, Math.min(0.4, v[11])); R[o + 11] = (pal + this.hurt * 4096) * 2 + (f < 1 ? Math.max(0, f) : 1); return r }
   add(row: number, shape: number, lod: number) { this.lodded(row, this.lib.shapes[shape].lods[lod]) }
   /** The first `n` triangles of a level whose triangles are in order of weight. */
   first(row: number, l: Lod, n: number) { this.cut(row, l, l.i0, Math.min(n, l.ni / 3)) }

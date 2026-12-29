@@ -28,6 +28,7 @@ This is what the project is open source for. Today the map is HITEC City (4.5 by
 - **Frames:** the slowest one percent takes 15 to 16 ms on an M4 Mac at the start and on the bridge. The goal is under 12.
 - **Loading on a computer:** the first visit takes 13 to 17 s until the ride begins. The goal is 8.
 - **Memory:** 614 to 1,041 MB of JavaScript heap were measured. The goal is under 500.
+- **Shafts of sunlight** (`src/sky/shafts.ts`, quality 2 and 3) were never timed on a graphics chip. Compare `npm run perf` with and without `?shafts=0`.
 
 Measure before and after: `npm run perf`. The time budget of each system is in [CONTRACTS.md](CONTRACTS.md).
 

@@ -9,7 +9,8 @@ import { CHUNK } from './expand'
 import { Grass, lawn, type Ring } from './grass'
 import { LESS, PICTURED, has, inCascade, limits, sunAxes } from './limits'
 import { shrubMark, shrubsReset } from './shrubs'
-import type { VegData } from './load.worker'
+import { kindFor } from './squeeze'
+import type { Ask, Far, VegData } from './load.worker'
 import { HEAD, vegMaterials, type VegMats } from './material'
 const CELL = 32, S = 8, MAXC = [2600, 5200, 8192, 10500], MAXF = [16000, 30000, 48000, 64000]
 /** A list of instances rebuilt when the view has moved. */
@@ -39,11 +40,13 @@ class Veg implements System {
   private key = new Float64Array(6000); private low = new Uint32Array(6000); private ax = new Float64Array(5); /** pieces in the near shadow map, pictures in the middle one */ private inNear = 0; private inMid = 0; private cAt = new Vector3(1e9, 0, 0); private sun = new Vector3()
   private stat = { draws: 0, tris: 0, shadowTris: 0, plants: 0, near: 0, mid: 0, far: 0, grass: 0, over: 0, bytes: 0, rebuilds: 0, ms: 0, worst: 0 }
   async init(ctx: Ctx) {
-    const q = ctx.quality.level, w = new Worker(new URL('./load.worker.ts', import.meta.url), { type: 'module' }), base = new URL(ctx.assets.url('assets/veg/'), location.href).href
-    const half = ctx.quality.small, held = await ctx.assets.handed(VEG(half)) // what came ahead goes along with the message
-    const [d, raw] = await Promise.all([new Promise<VegData>((ok, no) => { w.onmessage = e => e.data.error ? no(new Error(e.data.error)) : ok(e.data); w.onerror = e => no(new Error('veg worker: ' + e.message)); w.postMessage({ base, half: half ? 2 : 1, held }, Object.values(held)) }), ctx.assets.bin((import.meta.env.DEV && ctx.params.get('vegfile')) /* a trial planting, for looking at before it is published */ || 'world/scatter/plants_all.bin')]); w.terminate()
-    // ?vegoff=grass,models,far,shadow leaves parts out, for measuring; ?vegoff=free keeps the sources of the textures in memory
-    this.d = d; this.off = new Set((ctx.params.get('vegoff') ?? '').split(',')); const on = this.trial = new Set((ctx.params.get('veg') ?? '').split(',')); this.lv = limits(on); this.sorts = has(on, 'sort'); this.culls = !has(on, 'whole'); this.pics = has(on, 'pic') && this.culls && ctx.quality.p.shadow[2] > 0; this.part = has(on, 'less') ? LESS : 1; this.read(raw, ctx.quality.p.trees); this.stat.bytes = d.bytes + raw.byteLength
+    const q = ctx.quality.level, half = ctx.quality.small, base = new URL(ctx.assets.url('assets/veg/'), location.href).href, held = await ctx.assets.handed(VEG(half)) // what came ahead goes along with the message
+    const off = this.off = new Set((ctx.params.get('vegoff') ?? '').split(',')), kind = off.has('squeeze') || off.has('new') ? '' : kindFor(f => !(off.has('bc7') && f === 'texture-compression-bc') && (ctx.renderer as any).hasFeature(f)), two = !half && kind !== ''
+    const ask = <T>(part?: Ask['part'], held: Record<string, ArrayBuffer> = {}) => new Promise<T>((ok, no) => { const w = new Worker(new URL('./load.worker.ts', import.meta.url), { type: 'module' }), end = (f: () => void) => { w.terminate(); f() }; w.onmessage = e => end(() => e.data.error ? no(new Error(e.data.error)) : ok(e.data)); w.onerror = e => end(() => no(new Error('veg worker: ' + e.message))); const a: Ask = { base, half: half ? 2 : 1, kind, part, held }; w.postMessage(a, Object.values(held)) })
+    const mine = (far: boolean) => Object.fromEntries(Object.entries(held).filter(([f]) => /\/imp-/.test(f) === far))
+    const [d, far, raw] = await Promise.all([two ? ask<VegData>('leaf', mine(false)) : ask<VegData>(undefined, held), two ? ask<Far>('imp', mine(true)) : null, ctx.assets.bin((import.meta.env.DEV && ctx.params.get('vegfile')) /* a trial planting, for looking at before it is published */ || 'world/scatter/plants_all.bin')]); if (far) { d.bytes += far.bytes; d.impCol = far.impCol; d.impDat = far.impDat; d.impKind = far.impKind }
+    // ?vegoff=grass,models,far,shadow leaves parts out, for measuring; ?vegoff=free keeps the sources of the textures in memory, ?vegoff=squeeze leaves them unpacked, ?vegoff=bc7 packs them as phones do, where the chip can read that
+    this.d = d; const on = this.trial = new Set((ctx.params.get('veg') ?? '').split(',')); this.lv = limits(on); this.sorts = has(on, 'sort'); this.culls = !has(on, 'whole'); this.pics = has(on, 'pic') && this.culls && ctx.quality.p.shadow[2] > 0; this.part = has(on, 'less') ? LESS : 1; this.read(raw, ctx.quality.p.trees); this.stat.bytes = d.bytes + raw.byteLength
     const W = 1024, V = d.meta.plants.length, head = HEAD.at = Math.ceil(this.n * 2 / W) * W, table = new Float32Array(W * (head / W + Math.ceil(V / W)) * 4)
     for (let i = 0; i < this.n; i++) { const o = i * 8; table[o] = this.x[i]; table[o + 1] = this.y[i]; table[o + 2] = this.z[i]; table[o + 3] = this.sc[i]; table[o + 4] = this.vr[i]; table[o + 5] = this.yaw[i]; table[o + 6] = this.own[i]; table[o + 7] = this.farD[i] }
     for (let i = 0; i < V; i++) { const p = d.meta.plants[i], o = (head + i) * 4; table[o] = p.box[0]; table[o + 1] = p.box[1]; table[o + 2] = p.box[2]; table[o + 3] = p.H } // no closure: it would keep the table alive
