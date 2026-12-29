@@ -19,7 +19,7 @@ This is what the project is open source for. Today the map is HITEC City (4.5 by
 
 - **Say which area, and collect what belongs there:** the ten places nobody may leave out, your own photos, how the traffic behaves. This needs no code.
 - **Model a place** in code, one folder each: [how to make one](../src/landmarks/README.md). A place inside today's map can go in at once.
-- **Make the map able to grow.** The limits stand in `src/core/geo.ts` and `pipeline/geo.py`, and once more in `pipeline/buildings_fetch_overture.py`, `src/ui/build/mapdata.mjs` and `src/people/bake/places.mjs`. They should stand in one place, and the game should load only the part of the city that is near: today every building of the map is loaded at the start, which cannot work for a whole city. **This is the step that everything else waits for.**
+- **Make the map able to grow.** The limits stand in `src/core/geo.ts` and `pipeline/geo.py`, and once more in `pipeline/buildings_fetch_overture.py`, `src/ui/build/mapdata.mjs` and `src/people/bake/places.mjs`. They should stand in one place. Ordinary buildings are loaded only round the rider since 29 December 2026 (`src/build/blocks.ts`). Still loaded for the whole map at the start: `roads.json`, the heights, the list of plants, the meshes of flyovers and decks (the largest: about 34 MB), the far models of towers and landmarks, and the one texture with all names of shops and buildings, which is full (662 of 1,574 real names have no room). **This is the step that everything else waits for.**
 - **Write down the bake from nothing,** so that others can make a new area too (see "Tools" below).
 
 ### 2. A faster game
@@ -28,6 +28,7 @@ This is what the project is open source for. Today the map is HITEC City (4.5 by
 - **Frames:** the slowest one percent takes 15 to 16 ms on an M4 Mac at the start and on the bridge. The goal is under 12.
 - **Loading on a computer:** the first visit takes 13 to 17 s until the ride begins. The goal is 8.
 - **Memory:** 614 to 1,041 MB of JavaScript heap were measured. The goal is under 500.
+- **Shafts of sunlight** (`src/sky/shafts.ts`, quality 2 and 3) were never timed on a graphics chip. Compare `npm run perf` with and without `?shafts=0`.
 
 Measure before and after: `npm run perf`. The time budget of each system is in [CONTRACTS.md](CONTRACTS.md).
 

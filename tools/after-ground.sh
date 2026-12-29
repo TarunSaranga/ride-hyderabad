@@ -4,6 +4,7 @@
 set -e; cd ${0:A:h:h}; P=data/.venv/bin/python
 $P pipeline/bake_buildings.py | tail -3
 $P pipeline/towers_bake.py | head -1
+node src/build/pack.mjs | tail -1 # the index of the blocks knows which buildings are towers
 $P pipeline/verify_buildings.py | tail -1
 $P - <<'PY'
 import json,glob,sys

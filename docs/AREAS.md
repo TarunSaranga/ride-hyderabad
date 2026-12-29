@@ -8,7 +8,7 @@ Ride Hyderabad has one map. It is made of areas that touch each other, and one r
 
 **One grid of tiles.** 256 m tiles `i_j`, `i = floor(x / 256)`, `j = floor(z / 256)`. Their files lie together, whichever area made them: `public/world/ground`, `paint`, `surf`.
 
-**Tables of an area.** HITEC City's lie in `public/world/` (it was the first), those of the others in `public/world/areas/<id>/`, with the same names and forms: `height.json` + `height.bin`, `roads.json`, `decks.json`, `water.json`, `bumps.json`, `towers.json`, `buildings/all.json`, `scatter/plants_all.bin`, `scatter/props.bin`, `scatter/props_places.json`. Numbers of road edges and nodes inside a table count within that area; the game shifts them when it joins the areas (`src/core/join.ts`).
+**Tables of an area.** HITEC City's lie in `public/world/` (it was the first), those of the others in `public/world/areas/<id>/`, with the same names and forms: `height.json` + `height.bin`, `roads.json`, `decks.json`, `water.json`, `bumps.json`, `towers.json`, `buildings/all.json` (and the blocks cut from it by `node src/build/pack.mjs`), `scatter/plants_all.bin`, `scatter/props.bin`, `scatter/props_places.json`. Numbers of road edges and nodes inside a table count within that area; the game shifts them when it joins the areas (`src/core/join.ts`).
 
 **Where two areas meet**
 - The boxes share a border line. The later area is fitted to the earlier one, which stays as it is: roads begin at exactly the point, height and width where the neighbour's road ends, and the ground takes the neighbour's heights along the line and blends into its own.

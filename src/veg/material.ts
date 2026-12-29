@@ -1,12 +1,13 @@
 // Shading of plants: one light model for leaves and bark, one for far pictures, one for grass. All vertices come from a texture,
 // so near trees, middle trees, far trees, shrubs and hedges of every species are one draw.
-import { DataArrayTexture, DataTexture, DoubleSide, LightingModel, LinearFilter, LinearMipmapLinearFilter, MeshBasicNodeMaterial, MeshStandardNodeMaterial, NearestFilter, NoColorSpace, RGBAFormat, RGBAIntegerFormat, SRGBColorSpace, UnsignedByteType, UnsignedIntType, FloatType, type Texture } from 'three/webgpu'
+import { CompressedArrayTexture, DataArrayTexture, DataTexture, DoubleSide, LightingModel, LinearFilter, LinearMipmapLinearFilter, MeshBasicNodeMaterial, MeshStandardNodeMaterial, NearestFilter, NoColorSpace, RGBAFormat, RGBAIntegerFormat, RGBA_ASTC_4x4_Format, RGBA_BPTC_Format, SRGBColorSpace, UnsignedByteType, UnsignedIntType, FloatType, type Texture } from 'three/webgpu'
 import { BRDF_Lambert, Discard, Fn, If, abs, attribute, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, clamp, cos, dFdx, dFdy, diffuseColor, dot, float, floor, fract, fwidth, int, ivec2, length, log2, max, min, mix, normalView, normalize, positionViewDirection, positionWorld, pow, screenCoordinate, select, sin, smoothstep, step, sqrt, texture, textureLoad, transformNormalToView, uint, uniform, varying, vec2, vec3, vec4 } from 'three/tsl'
 import type { Env } from '../core/env'
 import { lampLight } from '../props/lightgrid'
 import { BOX, LIFT } from './expand'
 import type { VegData } from './load.worker'
 import { CAP, PAINT, PIVOT } from './paint'
+import { levels, type Kind } from './squeeze'
 type N = any
 /** Sun with a soft edge, sun shining through thin leaves towards the eye, sky light dimmed inside the crown, a little sheen. */
 class LeafLight extends (LightingModel as any) {
@@ -33,18 +34,19 @@ const flecks = () => {
   for (let k = 0; k < 520; k++) { const x = r() * N, y = r() * N, L = 3 + r() * 6, W = L * 0.5, t = r() * 6.283, c = Math.cos(t), q = Math.sin(t), v = r(); for (let j = -9; j <= 9; j++) for (let i = -9; i <= 9; i++) { const u = (i * c + j * q) / L, w = (j * c - i * q) / W; if (u * u + w * w < 1) f[((y | 0) + j + N) % N * N + ((x | 0) + i + N) % N] = v * (1 - 0.35 * (u * u + w * w)) } }
   let m = 0; for (const v of f) m += v / f.length; for (let i = 0; i < f.length; i++) a[i * 4] = a[i * 4 + 1] = a[i * 4 + 2] = Math.max(0, Math.min(255, (f[i] - m + 0.5) * 255)); const t = new DataTexture(a, N, N, RGBAFormat); t.wrapS = t.wrapT = 1000 as any; t.magFilter = LinearFilter; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 2; t.needsUpdate = true; return t
 }
-const array = (d: Uint8Array, w: number, h: number, n: number, srgb: boolean, repeat = false) => { const t = new DataArrayTexture(d as any, w, h, n); t.format = RGBAFormat; t.type = UnsignedByteType; t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; t.magFilter = LinearFilter; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = srgb ? 4 : 1; if (repeat) t.wrapS = t.wrapT = 1000 as any; t.needsUpdate = true; return t as unknown as Texture }
+/** A pile of pictures: plain ones get their smaller sizes from the graphics chip, packed ones bring them along. */
+const array = (d: Uint8Array, kind: Kind, w: number, h: number, n: number, srgb: boolean, repeat = false) => { const t = (kind ? new CompressedArrayTexture(levels(w, h).map(l => ({ data: d.subarray(l.at * n, (l.at + l.bytes) * n), width: l.w, height: l.h })) as any, w, h, n, kind === 'astc' ? RGBA_ASTC_4x4_Format : RGBA_BPTC_Format, UnsignedByteType) : new DataArrayTexture(d as any, w, h, n)) as DataArrayTexture; if (!kind) { t.format = RGBAFormat; t.type = UnsignedByteType } t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; t.magFilter = LinearFilter; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = !kind; t.anisotropy = srgb ? 4 : 1; if (repeat) t.wrapS = t.wrapT = 1000 as any; t.needsUpdate = true; return t as unknown as Texture }
 /** Noise that hides the hand-over between two levels of detail; both use the same pattern, one the rest of the other. */
 const ign = () => fract(fract(dot((floor as N)(screenCoordinate.xy), vec2(0.06711056, 0.00583715))).mul(52.9829189)) as N
 const rnd = (v: N) => fract(sin(v.mul(91.345)).mul(4375.85)) as N
 export interface VegMats { leaves: PlantMaterial; leavesShadow: MeshBasicNodeMaterial; far: PlantMaterial; farShadow: MeshBasicNodeMaterial; grass: PlantMaterial; plantTex: DataTexture; /** what a phone sends up at once (core/early.ts) */ early?: Texture[]; u: { push: N; near: N; fade: N; lampOn: N }; dispose(): void }
 export function vegMaterials(d: VegData, env: Env, plantData: Float32Array, plantW: number, msaa: boolean, keep = false, trial: ReadonlySet<string> = new Set()): VegMats {
-  const e = env.u as N, M = d.meta; LeafLight.sky = e.skyColor; const h = d.half, col = array(d.col, M.size / h, M.size / h, M.layers.length, true, true), dat = array(d.dat, M.size / 2 / h, M.size / 2 / h, M.layers.length, false, true), ic = array(d.impCol, M.imp.w / h, M.imp.h / h, M.imp.n, true), id = array(d.impDat, M.imp.w / 2 / h, M.imp.h / 2 / h, M.imp.n, false)
+  const e = env.u as N, M = d.meta; LeafLight.sky = e.skyColor; const h = d.half, col = array(d.col, d.kind, M.size / h, M.size / h, M.layers.length, true, true), dat = array(d.dat, d.kind, M.size / 2 / h, M.size / 2 / h, M.layers.length, false, true), ic = array(d.impCol, d.impKind, M.imp.w / h, M.imp.h / h, M.imp.n, true), id = array(d.impDat, d.impKind, M.imp.w / 2 / h, M.imp.h / 2 / h, M.imp.n, false)
   const vt = new DataTexture(d.verts as any, d.texW, d.texH, RGBAIntegerFormat, UnsignedIntType); vt.minFilter = vt.magFilter = NearestFilter; vt.generateMipmaps = false; vt.needsUpdate = true
   const pt = new DataTexture(plantData as any, plantW, plantData.length / 4 / plantW, RGBAFormat, FloatType); pt.minFilter = pt.magFilter = NearestFilter; pt.generateMipmaps = false; pt.needsUpdate = true
-  // About 135 MB of pictures and tables: once the GPU has a texture (three calls onUpdate after copy and mip levels) its source goes. Nobody writes to them again;
+  // About 51 MB of pictures (153 if they are plain), and the tables: once the GPU has a texture (three calls onUpdate after copy and mip levels) its source goes. Nobody writes to them again;
   // after a lost device they would have to be loaded anew, which the game does not do for any system.
-  if (!keep) { for (const t of [col, dat, ic, id, vt, pt] as any[]) t.onUpdate = () => { t.image.data = null; t.onUpdate = null }; d.col = d.dat = d.impCol = d.impDat = new Uint8Array(0); d.verts = new Uint32Array(0) }
+  if (!keep) { for (const t of [col, dat, ic, id, vt, pt] as any[]) t.onUpdate = () => { if (t.isCompressedTexture) for (const m of t.mipmaps) m.data = new Uint8Array(0); else t.image.data = null; t.onUpdate = null }; d.col = d.dat = d.impCol = d.impDat = new Uint8Array(0); d.verts = new Uint32Array(0) }
   const u = { push: uniform(1), near: uniform(1), fade: uniform(1), lampOn: uniform(1) }, time = e.time as N, wind = (e.wind as N).mul((e.rain as N).mul(0.9).add(1)) as N
   /** Movement of a point: whole plant, branch, leaf. h: height above the foot (m), k: branch share, f: leaf share, ph: 0..1 of the branch, id: 0..1 of the plant. */
   const blow = (foot: N, h: N, k: N, f: N, ph: N, idn: N, p: N) => {
