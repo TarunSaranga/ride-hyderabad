@@ -1,0 +1,272 @@
+{
+ "places": [
+  {
+   "id": "lanco-hills",
+   "name": "Lanco Hills",
+   "te": "ల్యాంకో హిల్స్",
+   "kind": "homes",
+   "x": -750,
+   "z": 3080,
+   "r": 150,
+   "src": "w626630204"
+  },
+  {
+   "id": "hussain-shah-wali",
+   "name": "Dargah Hussain Shah Wali",
+   "te": "హుస్సేన్ షా వలీ దర్గా",
+   "kind": "seen",
+   "x": 709,
+   "z": 2967,
+   "r": 30,
+   "src": "n4472294393"
+  },
+  {
+   "id": "khajaguda-rocks",
+   "name": "Khajaguda Rocks (Fakhruddin Gutta)",
+   "te": "ఖాజాగూడ కొండలు",
+   "kind": "seen",
+   "x": -1860,
+   "z": 3090,
+   "r": 150,
+   "src": "w789317820"
+  },
+  {
+   "id": "manikonda-cheruvu",
+   "name": "Manikonda Cheruvu",
+   "te": "మణికొండ చెరువు",
+   "kind": "lake",
+   "x": -933,
+   "z": 2682,
+   "r": 110,
+   "src": "r1988401"
+  },
+  {
+   "id": "khajaguda-lake",
+   "name": "Khajaguda Lake",
+   "te": "ఖాజాగూడ చెరువు",
+   "kind": "lake",
+   "x": -2180,
+   "z": 2730,
+   "r": 80,
+   "src": "w661188648"
+  },
+  {
+   "id": "marri-chettu",
+   "name": "Marri Chettu, the old banyan",
+   "te": "మర్రి చెట్టు",
+   "kind": "seen",
+   "x": -718,
+   "z": 3521,
+   "r": 30,
+   "src": "n2803543809"
+  },
+  {
+   "id": "golden-temple-puppalaguda",
+   "name": "Golden Temple, Puppalaguda",
+   "te": "గోల్డెన్ టెంపుల్, పుప్పాలగూడ",
+   "kind": "temple",
+   "x": 41,
+   "z": 4228,
+   "r": 35,
+   "src": "n6853049417"
+  },
+  {
+   "id": "anantha-padmanabha",
+   "name": "Sri Anantha Padmanabha Swamy Temple",
+   "te": "శ్రీ అనంత పద్మనాభ స్వామి ఆలయం",
+   "kind": "temple",
+   "x": -2132,
+   "z": 3123,
+   "r": 35,
+   "src": "n12685247353"
+  },
+  {
+   "id": "shivalayam-alkapoor",
+   "name": "Shivalayam",
+   "te": "శివాలయం",
+   "kind": "temple",
+   "x": -799,
+   "z": 4623,
+   "r": 30,
+   "src": "w356419228"
+  },
+  {
+   "id": "hanuman-lanco",
+   "name": "Hanuman Temple",
+   "te": "హనుమాన్ ఆలయం",
+   "kind": "temple",
+   "x": -897,
+   "z": 3330,
+   "r": 30,
+   "src": "n5279264313"
+  },
+  {
+   "id": "durga-chitrapuri",
+   "name": "Durga Temple",
+   "te": "దుర్గ ఆలయం",
+   "kind": "temple",
+   "x": -112,
+   "z": 2633,
+   "r": 25,
+   "src": "w1473553063"
+  },
+  {
+   "id": "saviours-church",
+   "name": "Saviour's Lutheran Church",
+   "te": "సేవియర్స్ లూథరన్ చర్చి",
+   "kind": "church",
+   "x": -632,
+   "z": 4757,
+   "r": 30,
+   "src": "w356419831"
+  },
+  {
+   "id": "umar-farooq",
+   "name": "Masjid-e-Umar Farooq",
+   "te": "మసీదు-ఎ-ఉమర్ ఫారూఖ్",
+   "kind": "mosque",
+   "x": 760,
+   "z": 3420,
+   "r": 30,
+   "src": "w357043488"
+  },
+  {
+   "id": "vivekananda-park",
+   "name": "Swami Vivekananda Park",
+   "te": "స్వామి వివేకానంద పార్కు",
+   "kind": "park",
+   "x": -1155,
+   "z": 5079,
+   "r": 40,
+   "src": "w210393778"
+  },
+  {
+   "id": "alkapoor-park",
+   "name": "Alkapoor Park",
+   "te": "అల్కాపూర్ పార్కు",
+   "kind": "park",
+   "x": -687,
+   "z": 4818,
+   "r": 40,
+   "src": "w798336246"
+  },
+  {
+   "id": "kalam-park",
+   "name": "Abdul Kalam Park",
+   "te": "అబ్దుల్ కలాం పార్కు",
+   "kind": "park",
+   "x": -1182,
+   "z": 4752,
+   "r": 40,
+   "src": "w798336250"
+  },
+  {
+   "id": "mount-litera",
+   "name": "Mount Litera Zee School",
+   "te": "మౌంట్ లిటెరా జీ స్కూల్",
+   "kind": "school",
+   "x": -1091,
+   "z": 3831,
+   "r": 40,
+   "src": "w940065269"
+  },
+  {
+   "id": "govt-school-manikonda",
+   "name": "Government School, Manikonda",
+   "te": "ప్రభుత్వ పాఠశాల, మణికొండ",
+   "kind": "school",
+   "x": -642,
+   "z": 3927,
+   "r": 30,
+   "src": "n8113828214"
+  },
+  {
+   "id": "prolife",
+   "name": "Prolife Hospital",
+   "te": "ప్రోలైఫ్ హాస్పిటల్",
+   "kind": "hospital",
+   "x": 683,
+   "z": 4165,
+   "r": 25,
+   "src": "n6811749040"
+  },
+  {
+   "id": "amvi",
+   "name": "AMVI Hospital",
+   "te": "ఆమ్వి హాస్పిటల్",
+   "kind": "hospital",
+   "x": -1881,
+   "z": 4333,
+   "r": 25,
+   "src": "n8739430485"
+  },
+  {
+   "id": "greenspace-prime",
+   "name": "Greenspace Prime bus stop",
+   "te": "గ్రీన్‌స్పేస్ ప్రైమ్ బస్ స్టాప్",
+   "kind": "bus",
+   "x": -1828,
+   "z": 3908,
+   "r": 30,
+   "src": "n4158652390"
+  }
+ ],
+ "areas": [
+  {
+   "name": "Manikonda",
+   "te": "మణికొండ",
+   "x": -560,
+   "z": 3760
+  },
+  {
+   "name": "Puppalaguda",
+   "te": "పుప్పాలగూడ",
+   "x": 352,
+   "z": 4000
+  },
+  {
+   "name": "Alkapoor Township",
+   "te": "అల్కాపూర్ టౌన్‌షిప్",
+   "x": -1000,
+   "z": 4930
+  },
+  {
+   "name": "Chitrapuri Colony",
+   "te": "చిత్రపురి కాలనీ",
+   "x": -300,
+   "z": 2560
+  }
+ ],
+ "streets": {
+  "Lanco Hills Road": "ల్యాంకో హిల్స్ రోడ్డు",
+  "Neknampur Road": "నెక్నాంపూర్ రోడ్డు",
+  "Puppalaguda - Narsingi Road": "పుప్పాలగూడ - నార్సింగి రోడ్డు",
+  "Golden Temple Road": "గోల్డెన్ టెంపుల్ రోడ్డు",
+  "Manikonda Road": "మణికొండ రోడ్డు",
+  "Puppalaguda - Manikonda Road": "పుప్పాలగూడ - మణికొండ రోడ్డు",
+  "Puppalaguda - Dargah Road": "పుప్పాలగూడ - దర్గా రోడ్డు",
+  "Puppalaguda - Shaikpet Road": "పుప్పాలగూడ - షేక్‌పేట రోడ్డు",
+  "HUDA Colony Main Road": "హుడా కాలనీ మెయిన్ రోడ్డు",
+  "Manikonda Village": "మణికొండ గ్రామం",
+  "Chitrapuri Colony": "చిత్రపురి కాలనీ",
+  "Ibrahim Bagh Road": "ఇబ్రహీం బాగ్ రోడ్డు",
+  "Hanuman Temple Road": "హనుమాన్ ఆలయం రోడ్డు",
+  "Hanuman Nagar Road": "హనుమాన్ నగర్ రోడ్డు",
+  "Sri Ram Nagar Colony": "శ్రీరాంనగర్ కాలనీ",
+  "Shivalayam Temple Road": "శివాలయం రోడ్డు",
+  "Chaitanya Colony": "చైతన్య కాలనీ",
+  "Santosh Nagar Colony": "సంతోష్ నగర్ కాలనీ",
+  "Lanco Hills Rd": "ల్యాంకో హిల్స్ రోడ్డు",
+  "Manikonda To Lanco Hills": "ల్యాంకో హిల్స్ రోడ్డు",
+  "Manikonda Rd": "మణికొండ రోడ్డు",
+  "Puppalaguda - Manikonda": "పుప్పాలగూడ - మణికొండ రోడ్డు",
+  "Puppalaguda - Dargha RD": "పుప్పాలగూడ - దర్గా రోడ్డు",
+  "Pupplaguda-Shaikpet Road": "పుప్పాలగూడ - షేక్‌పేట రోడ్డు",
+  "Huda Colony Main Road": "హుడా కాలనీ మెయిన్ రోడ్డు",
+  "Chitrapuri Villas Road": "చిత్రపురి కాలనీ",
+  "Hig Chitrapuri Road": "చిత్రపురి కాలనీ",
+  "Hanuman Nagar Rd": "హనుమాన్ నగర్ రోడ్డు",
+  "Sri Ram Nagar Colony Road": "శ్రీరాంనగర్ కాలనీ",
+  "Chaitanya Colony Road": "చైతన్య కాలనీ"
+ }
+}

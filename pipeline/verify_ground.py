@@ -50,7 +50,8 @@ def tables():
         if e.get('steps') or e['tunnel'] or L[i] < 3: continue
         s = np.r_[0, np.cumsum(np.hypot(np.diff(P[i][:, 0]), np.diff(P[i][:, 2])))]; q = np.linspace(0, s[-1], max(2, int(s[-1] / 3) + 1)); y = np.interp(q, s, P[i][:, 1]); gr = np.abs(np.diff(y)) / (q[1] - q[0]); k = 'deck' if e['bridge'] else e['cls']; m = float(gr.max()) - .012 / (q[1] - q[0])
         if m > worst.get(k, (0,))[0]: worst[k] = (round(m, 3), e['name'], [round(float(v)) for v in P[i][gr.argmax() * (len(P[i]) - 1) // max(len(gr), 1)][[0, 2]]])
-    over = {k: v for k, v in worst.items() if k != 'deck' and v[0] > LIMIT[k] + .004}; say(not over, 'steepest road by class', {k: v[0] for k, v in worst.items() if k != 'deck'}, 'limits ' + str(LIMIT) if over else 'within limits')
+    steep = [w['grade'] for w in getattr(own('facts'), 'WAYS', {}).values() if 'grade' in w] if not HITEC else []; lim = {**LIMIT, 'residential': max([LIMIT['residential'], *steep])}      # lanes that a section's facts.py allows to be steeper
+    over = {k: v for k, v in worst.items() if k != 'deck' and v[0] > lim[k] + .004}; say(not over, 'steepest road by class', {k: v[0] for k, v in worst.items() if k != 'deck'}, 'limits ' + str(lim) if over else 'within limits')
     if over: print('   over the limit:', over)
     # steps at nodes and between road heights and the raster everything drives on
     st = max(max(abs(P[i][0, 1] - N[e['a']][1]), abs(P[i][-1, 1] - N[e['b']][1])) for i, e in enumerate(E)); say(st <= .03, 'largest step where edges meet', f'{st * 100:.1f} cm', '<= 3 cm')

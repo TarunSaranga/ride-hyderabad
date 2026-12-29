@@ -1,0 +1,14 @@
+{
+ "id": "khajaguda-rocks",
+ "iouGate": false,
+ "osm": ["way/789317820", "node/7380335856"],
+ "parts": [],
+ "facts": [
+  { "what": "Edge of the bare rock", "value": "78,167 m2, natural=bare_rock", "evidence": "measured", "source": "https://www.openstreetmap.org/way/789317820" },
+  { "what": "Peak", "value": "Fakhruddin Gutta, at x -1892, z 3122", "evidence": "measured", "source": "https://www.openstreetmap.org/node/7380335856" },
+  { "what": "Height of the hill", "value": "About 50 to 60 m above Lanco Hills Road (Copernicus, one height every 30 m)", "evidence": "measured", "source": "https://doi.org/10.5270/ESA-c5d3d65" },
+  { "what": "Shape, size and colour of the boulders", "value": "Rounded grey-brown granite of two to about twelve metres, in heaps on the tops and strewn over the slopes, dry grass and shrubs between them", "evidence": "estimated", "source": "https://commons.wikimedia.org/wiki/File:Khajagudahyderabad.jpg" },
+  { "what": "Place and size of each single boulder", "value": "Laid out by pipeline/manikonda/rocks.py: more on the tops, clear of houses and lanes", "evidence": "guess" }
+ ],
+ "unknown": ["Where the single boulders lie", "The old quarry face in the photo", "The caves and the temple between the rocks"]
+}
