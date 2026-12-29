@@ -4,7 +4,7 @@ heights from the open height map of mid 2023.
     HYD_AREA=<id> python pipeline/section/buildings.py      -> buildings/all.json and towers.json of the area
 
 What is known of single buildings goes into files in pipeline/<area>/, all optional: readings.json {'buildings': {id: what was seen}, 'outlines': {id: corners set by hand},
-'gone': [ids]}, boards.json (shop boards read from the street, see miyapur/boards.py), laser.json (roofs measured by laser), towers.json {id: recipe}."""
+'gone': [ids]}, outlines.json (buildings on no map, traced by this script the first time it runs), boards.json (shop boards read from the street, see miyapur/boards.py), laser.json (roofs measured by laser), towers.json {id: recipe}."""
 from collections import Counter
 import json
 import os
@@ -79,6 +79,64 @@ def corridors():
     return shapely.STRtree(out)
 
 
+def trace(bs):
+    """Outlines of what stands in the open height map away from every mapped footprint, on its own grid of 1 m: a rectangle where the region is nearly one, else its simplified edge.
+    Finer than from_raster() of buildings_lib.py, which works on 2 m and leaves the size of a house free round every mapped one."""
+    from PIL import Image, ImageDraw
+    from scipy import ndimage as nd
+    R, out = lib.Raster(), []
+    H, B = nd.uniform_filter(R.h, 3), BOX.buffer(BEYOND)
+    im = Image.new('L', (H.shape[1], H.shape[0]))
+    d = ImageDraw.Draw(im)
+    draw = lambda q: d.polygon([(x-R.x0, z-R.z0) for x, z in q.exterior.coords], fill=1, outline=1)
+    for q in [b['poly'] for b in bs]+neighbours(): draw(q)
+    disc = lambda r: np.hypot(*np.mgrid[-r:r+1, -r:r+1]) <= r+.3
+    for lo in (24, 13, 7, 4.5):         # towers first, so that what is lower beside them does not swallow them
+        m = np.asarray(im) > 0
+        free = (H > lo) & ~nd.binary_dilation(m, disc(1)) & ~nd.binary_dilation(m & (H > 25), disc(4))      # tall buildings lean and bleed in the height map
+        core = nd.binary_opening(free, disc(4))
+        lab, n = nd.label(nd.binary_dilation(core, disc(3), mask=free))
+        for k, sl in enumerate(nd.find_objects(lab), 1):
+            z, x = np.nonzero(lab[sl] == k)
+            if len(z) < 110: continue
+            if lo > 8:      # a real tower stands above what is round it; a step in the threshold does not
+                a, b = (slice(max(v.start-4, 0), v.stop+4) for v in sl)
+                me = lab[a, b] == k
+                ring = nd.binary_dilation(me, disc(3)) & ~nd.binary_dilation(me, disc(1)) & ~m[a, b]
+                if ring.any() and np.median(H[a, b][ring]) > .72*np.percentile(H[a, b][me], 75): continue
+            X, Z, h = R.x0+sl[1].start+x, R.z0+sl[0].start+z, H[sl][z, x]
+            on = h > .5*np.percentile(h, 75)        # the edge of a wall lies where the blurred map is at half its height
+            g = lib.biggest(shapely.union_all(shapely.box(X[on], Z[on], X[on]+1, Z[on]+1)).buffer(1.5, join_style='mitre').buffer(-1.5, join_style='mitre'))
+            r = g.minimum_rotated_rectangle
+            fill = g.area/r.area
+            q = r.buffer(-(1-fill)*lib.width(r)/4, join_style='mitre') if fill > .74 else g.simplify(2.2)
+            q = lib.tidy(lib.biggest(q if q.is_valid else shapely.make_valid(q)), .6)
+            if q is None or q.area < 90 or lib.width(q) < 7 or not B.contains(q.representative_point()): continue
+            draw(q)
+            out.append(('g%d_%d' % (round(q.centroid.x), round(q.centroid.y)), q))
+    return out
+
+
+def traced(bs):
+    """Buildings that stood in mid 2023 and are on no map. Traced once into pipeline/<area>/outlines.json (position good to about 3 m, shape approximate), so that their
+    ids stay; one drops out as soon as a map has the building."""
+    f = HERE/'outlines.json'
+    if not f.exists():
+        rows = [f'"{k}": {json.dumps(np.round(np.asarray(q.exterior.coords)[:-1], 1).tolist())}' for k, q in trace(bs)]
+        HERE.mkdir(exist_ok=True)
+        f.write_text('{\n"_": "Buildings that stood in mid 2023 and that neither OpenStreetMap nor Overture has, traced from the open height map (Google Research, Open Buildings 2.5D Temporal, CC BY 4.0) by section/buildings.py. Position about 3 m good, shape approximate.",\n'+',\n'.join(rows)+'\n}\n')
+    tree, out = shapely.STRtree([b['poly'] for b in bs]), []
+    for k, ring in json.loads(f.read_text()).items():
+        if k[0] == '_' or k in SEEN.get('gone', []): continue
+        q = Polygon(ring)
+        near = shapely.union_all([bs[i]['poly'] for i in tree.query(q, predicate='intersects')])
+        if near.intersection(q).area > .25*q.area: continue
+        q = lib.tidy(lib.biggest(q.difference(near.buffer(.3)))) if near.intersects(q) else q
+        if q is not None: out.append(dict(id=k, src='raster', tags={}, poly=q, part=False, n=0, conf=1))
+    city.log('on no map, traced from the height map', len(out))
+    return out
+
+
 def footprints(water):
     seen, gone = SEEN.get('buildings', {}), set(SEEN.get('gone', []))
     keep = set(seen)
@@ -93,6 +151,7 @@ def footprints(water):
         have = {b['id'] for b in bs}
         bs += [dict(id=i, src='dossier', tags={}, poly=p, part=False, n=0, conf=1) for i, p in ours.items() if i not in have]
     bs = lib.merge(bs, keep | set(ours), city.log)
+    bs += [b for b in traced(bs) if zone.contains(b['poly'].representative_point())]
     old = neighbours()
     tree = shapely.STRtree(old)
     n = len(bs)

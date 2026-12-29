@@ -4,6 +4,7 @@
   "areas": [
     { "id": "hitec", "name": "HITEC City", "box": [-2230, -2435, 2230, 2435], "fetch": [17.416, 78.362, 17.46, 78.404] },
     { "id": "miyapur", "name": "Miyapur", "box": [-3958.452, -7316.076, -502.452, -5300.076], "fetch": [17.478, 78.34, 17.51, 78.383] },
-    { "id": "kondapur", "name": "Kondapur and Hafeezpet", "box": [-3070, -5300.076, -1282, -2435], "fetch": [17.455, 78.349, 17.491, 78.376] }
+    { "id": "kondapur", "name": "Kondapur and Hafeezpet", "box": [-3070, -5300.076, -1282, -2435], "fetch": [17.455, 78.349, 17.491, 78.376] },
+    { "id": "chandanagar", "name": "Chandanagar and Madinaguda", "box": [-5888, -7680, -3958.452, -5300.076], "fetch": [17.4847, 78.3263, 17.5086, 78.347] }
   ]
 }
