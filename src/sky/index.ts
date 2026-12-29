@@ -42,8 +42,8 @@ const sys: System = {
     const w = ctx.camera.matrixWorld.elements, toSun = Math.max(0, -(w[8] * e.sunDir.x + w[9] * e.sunDir.y + w[10] * e.sunDir.z)), glare = toSun ** 3 * smooth(-0.06, 0.03, e.sunDir.y) * (0.35 + 0.65 * e.sunVis) * (1 - e.cover); e.glare += (glare - e.glare) * ease(dt || 0.02, glare > e.glare ? 1.4 : 2.2)
     if (clouds && ctx.frame % 3 === 0) { const v = clouds.light(c.x, c.z); e.sunVis += (v - e.sunVis) * ease((dt || 0.016) * 3, 0.6) }
     // Lightning in heavy rain: two or three flickers, thunder follows at the speed of sound.
-    const storm = smooth(0.55, 0.95, e.rain) * smooth(0.6, 0.9, e.cloud); bolt += dt
-    if (storm > 0.05 && dt > 0 && (next -= dt * storm) < 0) { next = 7 + 16 * Math.abs(Math.sin(ctx.time * 12.9898)); bolt = 0; const far = 900 + 5200 * Math.abs(Math.sin(ctx.time * 78.233)); setTimeout(() => ctx.bus.emit('sound', { id: 'thunder', gain: clamp(1400 / far, 0.15, 1) }), far / 0.343) }
+    const storm = e.storm >= 0 ? e.storm : smooth(0.55, 0.95, e.rain) * smooth(0.6, 0.9, e.cloud); bolt += dt
+    if (storm > 0.05 && dt > 0 && (next -= dt * storm) < 0) { next = 7 + 16 * Math.abs(Math.sin(ctx.time * 12.9898)); bolt = 0; const far = 900 + 5200 * Math.abs(Math.sin(ctx.time * 78.233)); e.strike.n++; e.strike.far = far; e.strike.az = Math.abs(Math.sin(ctx.time * 39.425)) * 6.2832; setTimeout(() => ctx.bus.emit('sound', { id: 'thunder', gain: clamp(1400 / far, 0.15, 1) }), far / 0.343) }
     e.flash = bolt < 0.7 ? Math.max(0, Math.exp(-bolt * 14) + 0.8 * Math.exp(-Math.abs(bolt - 0.16) * 22) + 0.4 * Math.exp(-Math.abs(bolt - 0.33) * 16)) * storm : 0
     photo?.step(dt); amb.gain.value = 1 + e.flash * (0.6 + 2.4 * e.night); amb.tall.value = 0.62 * e.night * e.pale
     wetSky += (Math.max(e.rain, wetSky * 0.96) - wetSky) * ease(dt, 4); const alt = Math.asin(e.sunDir.y) * 180 / Math.PI

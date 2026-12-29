@@ -50,7 +50,7 @@ export function vegMaterials(d: VegData, env: Env, plantData: Float32Array, plan
   const u = { push: uniform(1), near: uniform(1), fade: uniform(1), lampOn: uniform(1) }, time = e.time as N, wind = (e.wind as N).mul((e.rain as N).mul(0.9).add(1)) as N
   /** Movement of a point: whole plant, branch, leaf. h: height above the foot (m), k: branch share, f: leaf share, ph: 0..1 of the branch, id: 0..1 of the plant. */
   const blow = (foot: N, h: N, k: N, f: N, ph: N, idn: N, p: N) => {
-    const W = length(wind), dir = wind.div(max(W, 0.001)), gust = sin(dot(foot.xz, dir).mul(-0.07).add(time.mul(0.9))).mul(0.35).add(sin(dot(foot.xz, vec2(0.031, -0.043)).add(time.mul(0.37))).mul(0.25)).add(0.75) as N, a = W.mul(gust)
+    const W = length(wind), dir = wind.div(max(W, 0.001)), gust = sin(dot(foot.xz, vec2(0.916, 0.401) /* fixed: far from the origin a turning wind would race through the phases */).mul(-0.07).add(time.mul(0.9))).mul(0.35).add(sin(dot(foot.xz, vec2(0.031, -0.043)).add(time.mul(0.37))).mul(0.25)).add(0.75) as N, a = W.mul(gust)
     const s1 = sin(time.mul(1.25).add(idn.mul(43))), lean = a.mul(h.mul(h)).mul(0.00055).mul(s1.mul(0.45).add(1)) as N
     const s2 = sin(time.mul(2.1).add(ph.mul(39)).add(idn.mul(17))) as N, s3 = sin(time.mul(3.3).add(ph.mul(71))) as N, br = a.mul(k).mul(0.028) as N
     const s4 = sin(time.mul(7.5).add(ph.mul(113)).add(dot(p, vec3(3.1, 2.3, 2.7)))) as N, fl = a.mul(f).mul(0.0105) as N

@@ -1,5 +1,6 @@
 // Reasons to ride. This file joins the pure parts of the game layer (jobs, trials, places, awards, first ride) to the running city
 // and fills the store the interface reads. Rule of the house: nothing here may stop anybody from simply riding around.
+import { weather } from '../weather/api'
 import { toEnd, toX, toZ, toLat, toLon } from '../core/geo.ts'
 import type { Ctx, System } from '../core/types'
 import { MOVER } from '../core/movers'
@@ -53,9 +54,9 @@ function moment(j: Job) {
   const e = C.env; homeHour = e.hour; before.rate = e.rate; before.on = true; before.rain = e.rain; before.cloud = e.cloud
   if (j.hours && !within(e.hour, j.hours)) { const a = hourGap(j.hours[0] % 24), b = hourGap(j.hours[1] % 24); goHour(j.until !== undefined || Math.abs(a) <= Math.abs(b) ? j.hours[0] % 24 : j.hours[1] % 24, 3.5) }
   if (j.until !== undefined) e.rate = 0
-  if (j.rain) { sky.rain = j.rain; sky.cloud = 0.93; sky.secs = 9 }
+  if (j.rain) { weather.job = true; sky.rain = j.rain; sky.cloud = 0.93; sky.secs = 9 }
 }
-function moreOver(j: Job) { if (!before.on) return; before.on = false; C.env.rate = before.rate; if (j.rain) { sky.rain = before.rain; sky.cloud = before.cloud; sky.secs = 25 } }
+function moreOver(j: Job) { if (!before.on) return; before.on = false; C.env.rate = before.rate; if (j.rain && weather.on) { weather.job = false; sky.secs = 0 } else if (j.rain) { weather.job = false; sky.rain = before.rain; sky.cloud = before.cloud; sky.secs = 25 } }
 
 // ---- goal
 let routes = 0

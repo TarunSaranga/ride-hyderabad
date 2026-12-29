@@ -44,18 +44,29 @@ export const pace = (h: number) => 1 - 0.5 * (between(5.7, 7.3, h) + between(16.
 const dayCloud = (h: number) => 0.13 * Math.exp(-(((h - 14.2) / 1.6) ** 2)) - 0.1 * (1 - smooth(7, 11.5, h)) - 0.1 * smooth(18.6, 20.5, h)
 /** Slow, repeatable change from hour to hour and day to day, -1..1, 0 at the start. */
 const drift = (t: number, k: number) => { const f = (i: number) => { if (i < 1) return 0; const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return (v - Math.floor(v)) * 2 - 1 }, i = Math.floor(t), q = t - i; return f(i) + (f(i + 1) - f(i)) * q * q * (3 - 2 * q) }
+/** Rain falling now (0..1) as millimetres an hour: 0.3 is a drizzle of 2, 0.5 a shower of 11, 0.8 a downpour of 50, 1 a cloudburst of 100. */
+export const rainRate = (rain: number) => 100 * Math.max(0, rain) ** 3.2, rainOf = (mmh: number) => Math.min(1, (Math.max(0, mmh) / 100) ** (1 / 3.2))
+/** How much of the light rain takes, per metre: 1.076 R^0.67 dB/km (ITU-R P.1814, table 2). A cloudburst leaves some 700 m of sight, a drizzle over 10 km. */
+export const rainLoss = (rain: number) => rain > 0 ? 1.076 * rainRate(rain) ** 0.67 / 4343 : 0
+/** Loss per metre in full fog: sight ends at 300 m, as at the airport on 25 December 2023; and in a full dust squall at some 650 m (guess). */
+const FOG = 3.91 / 300, DUST = 0.006
 export class Env {
   hour = 16.2; /** game hours per real second */ rate = 0; wet = 0; /** 0..1 rain falling now */ rain = 0; cloud = 0.24; /** 0 clear air .. 1 thick morning mist */ mist = 0.15
   /** `cloud` with the day's own slow change on top; what the sky shows. Never rain. */ cloudNow = 0.24; /** true while `skip` runs */ skipping = false; /** hours gone by since the start */ passed = 0; /** 0..1 air washed clean by rain, back to dusty over a day */ washed = 0; /** midnights gone by */ days = 0; /** 1 = the ordinary day is pale and dusty; ?pale=0 shows the look before 24 December, for one day */ pale = 1; /** 1 = trial of a greyer twilight, ?dusk=1 */ dusk = 0
   night = 0; sunDir = new Vector3(0, 1, 0); moonDir = new Vector3(0, 1, 0); /** direction light comes from: the sun by day, the moon at night */ lightDir = new Vector3(0, 1, 0)
   sunColor = new Color(1, 1, 1); sunPower = 3; skyColor = new Color(0.55, 0.68, 0.85); hazeColor = new Color(0.72, 0.76, 0.8); /** dimming of light per metre of air near the ground */ haze = 1 / 3200
   wind = new Vector2(1.6, 0.7); version = 0
+  // Written by src/weather; all 0 without it, and then nothing below looks any different.
+  /** 0..1 dust in the air before a storm */ dust = 0; /** 0..1 winter fog, 1 = 300 m of sight */ fog = 0; /** 0..1 daylight taken by a thundercloud overhead */ gloom = 0; /** 0..1 hailstones falling */ hail = 0; /** 0..1 heat of the day, 1 from about 42 degrees */ heat = 0
+  /** 0..1 water standing on roads that drain badly */ flood = 0; /** 0..1 lightning about; below 0 it is taken from the rain */ storm = -1; /** the last stroke: number, distance in metres, bearing in radians */ readonly strike = { n: 0, far: 0, az: 0 }
   /** 0..1, how much of the sun gets past the clouds at the rider (written by the sky) */ sunVis = 1; /** 0..1, the rider is under a deck or inside (written by the sky) */ cover = 0; /** lightning, 0..1 */ flash = 0; /** 0..1, looking into the sun (written by the sky) */ glare = 0
   exposure = 1; /** sunlight against skylight on level ground in the open */ ratio = 5
   /** drying and filling of wet roads by itself; off while a test holds `wet` */ drying = true
   /** set by the sky: shade of passing clouds for a world position, read by the sun's shadow */ clouds: { shadow(pos: any): any } | null = null
   readonly air = airNow(); /** work the sky wants done inside the timed part of a frame */ readonly before: (() => void)[] = []
+  /** what dust and storm clouds do to the colour of sky and haze */ readonly tone = [1, 1, 1]
   readonly u = {
+    dust: U(0), fog: U(0), heat: U(0), flood: U(0), /** direction of the waves: water follows a turning wind only slowly */ swell: U(new Vector2(0.916, 0.401)), /** how far falling rain has drifted, metres */ drift: U(new Vector2()),
     time: U(0), night: U(0), wet: U(0), rain: U(0), hour: U(12), cloud: U(0.35),
     sunDir: U(new Vector3(0, 1, 0)), sunColor: U(new Color(1, 1, 1)), skyColor: U(new Color()), hazeColor: U(new Color()), haze: U(1 / 3200),
     wind: U(new Vector2(1.6, 0.7)), /** the rider, for bending grass and fading what is close */ eye: U(new Vector3()),
@@ -63,12 +74,17 @@ export class Env {
     /** haze seen away from the sun, towards it, and the glow round it; per-metre dimming by colour */ hazeAway: U(new Color()), hazeSun: U(new Color()), hazeGlow: U(new Color()), dim: U(new Vector3()), /** dawn mist over the lake: dimming per metre at the water */ low: U(0),
     /** sunlight at cloud height and the sun's own disc */ high: U(new Color()), disc: U(new Color()), /** share of the sky dome a street sees, scales all ambient light */ ambient: U(0.47), /** light on level ground, for bounce */ ground: U(new Color()), /** light that a white wall across a street throws back, for the baked light (lightmap.ts) */ bounce: U(new Color()),
   }
-  private was = { alt: 99, mist: 9, night: 9, cloud: 9 }; private goal: (Weather & { left: number }) | null = null
+  private was = { alt: 99, mist: 9, night: 9, cloud: 9, veil: 9 }; private goal: (Weather & { left: number }) | null = null
   /** Goes to a ready-made moment, at once or over some seconds (the hour jumps only when at once). */
   preset(name: string, seconds = 0) { const p = PRESETS[name]; if (!p) return false; if (seconds <= 0) { this.set(p); this.version++ } else { const { hour: _h, ...w } = p; this.goal = { ...w, left: seconds } } return true }
   private run: { from: number; span: number; t: number; T: number } | null = null
   /** Runs the clock forward to `hour`, past midnight if need be, within `seconds`, with a soft start and end. `rate` stays as it is. A second call goes on from the hour reached. */
   skip(hour: number, seconds: number) { const span = (((hour - this.hour) % 24) + 24) % 24; if (!Number.isFinite(span) || span < 1e-4) return; if (!(seconds > 0)) { this.passed += span; this.set({ hour: hour % 24 }); return } this.run = { from: this.hour, span, t: 0, T: seconds }; this.skipping = true }
+  /** Waves turn after the wind by a few degrees a minute, or their pattern would sweep across the lake; rain drifts by what the wind did, not by what it does now times all the time gone by. */
+  private turn(dt: number) {
+    const s = this.u.swell.value, w = this.wind, d = this.u.drift.value; d.x = (d.x + w.x * 1.1 * dt) % 26e3; d.y = (d.y + w.y * 1.1 * dt) % 26e3
+    const a = Math.atan2(s.x * w.y - s.y * w.x, s.x * w.x + s.y * w.y), k = clamp(a, -0.0015 * dt, 0.0015 * dt), c = Math.cos(k), n = Math.sin(k); if (w.lengthSq() > 0.01) s.set(s.x * c - s.y * n, s.x * n + s.y * c)
+  }
   set(w: Weather) { if (w.hour !== undefined) { this.hour = w.hour; this.run = null; this.skipping = false } if (w.cloud !== undefined) this.cloud = w.cloud; if (w.rain !== undefined) this.rain = w.rain; if (w.wet !== undefined) this.wet = w.wet; if (w.mist !== undefined) this.mist = w.mist }
   update(dt: number, time: number) {
     const go = this.run, h0 = this.hour
@@ -78,17 +94,19 @@ export class Env {
     this.cloudNow = this.cloud < 0.6 ? clamp(this.cloud + (dayCloud(this.hour) + 0.1 * drift(this.passed / 4, 1)) * smooth(0.02, 0.1, this.cloud) * smooth(0.6, 0.45, this.cloud), 0.02 * +(this.cloud > 0.02), 0.6) : this.cloud
     const g = this.goal; if (g) { const k = Math.min(1, dt / Math.max(1e-3, g.left)); g.left -= dt; this.cloud += (g.cloud! - this.cloud) * k; this.rain += (g.rain! - this.rain) * k; this.mist += (g.mist! - this.mist) * k; if (g.left <= 0) this.goal = null }
     // Roads get wet within a minute of rain and dry over several, faster in the sun.
-    if (this.drying && dt > 0) { if (this.rain > 0.02) this.wet += (Math.min(1, 0.35 + this.rain) - this.wet) * ease(dt, 45) * +(this.wet < Math.min(1, 0.35 + this.rain)); else if (this.wet > 0) this.wet = Math.max(0, this.wet - dt / (this.sunPower > 1 ? 260 : 520)) }
+    if (this.drying && dt > 0) { if (this.rain > 0.02) this.wet += (Math.min(1, 0.35 + this.rain) - this.wet) * ease(dt, 45) * +(this.wet < Math.min(1, 0.35 + this.rain)); else if (this.wet > 0) this.wet = Math.max(this.flood > 0.05 ? 0.6 : 0, this.wet - dt * (1 + this.heat) / (this.sunPower > 1 ? 260 : 520))
+      // Drains take about 15 mm an hour (guess); what falls beyond that stands in the low places and runs off within minutes.
+      const over = rainRate(this.rain) - 15; this.flood = clamp(this.flood + dt * (over > 0 ? over / 85 / 30 : over / 15 / 200), 0, 1) }
     const s = sunAt(this.hour, -13.85, this.sunDir), alt = Math.asin(s.y) * 180 / Math.PI; sunAt(this.hour + 12, 13.85, this.moonDir)
     this.night = 1 - smooth(-7, 1.5, alt); const n = this.night, over = smooth(0.62, 0.98, this.cloudNow), dusty = this.pale * smooth(0.09, 0.14, this.mist) * (1 - Math.max(this.washed * (1 - this.rain), blueDay(this.days * 24 + this.hour))), M = clamp(this.mist + Math.max(dayHaze(this.hour), dusty * dayPale(this.hour) + 0.4 * Math.exp(-(((this.hour - 6.3) / 1.1) ** 2))) + 0.06 * drift(this.passed / 5, 2), 0, 1), u = this.u, w = this.was
     if (alt > -1) this.lightDir.copy(s); else this.lightDir.copy(this.moonDir)
     if (this.lightDir.y < 0.035) { this.lightDir.y = 0.035; this.lightDir.normalize() }
-    if (Math.abs(alt - w.alt) > 0.03 || Math.abs(M - w.mist) > 0.004 || Math.abs(n - w.night) > 0.004 || Math.abs(this.cloudNow - w.cloud) > 0.004) {
-      w.alt = alt; w.mist = M; w.night = n; w.cloud = this.cloudNow; this.version++; const a = look(alt, M, this.air, over, (this.hour > 12 ? 1 : 0.45) * Math.min(1, 0.45 + M), this.pale, this.dusk), S = LIGHT, dark = smooth(-3, -10, alt)
+    if (Math.abs(alt - w.alt) > 0.03 || Math.abs(M - w.mist) > 0.004 || Math.abs(n - w.night) > 0.004 || Math.abs(this.cloudNow - w.cloud) > 0.004 || Math.abs(this.dust + this.fog * 2 + this.gloom * 4 - w.veil) > 0.008) {
+      w.alt = alt; w.mist = M; w.night = n; w.cloud = this.cloudNow; w.veil = this.dust + this.fog * 2 + this.gloom * 4; this.version++; const t = this.tone, dim = 1 - 0.42 * this.gloom, q = this.dust; t[0] = dim * (1 + 0.06 * q); t[1] = dim * (1 - 0.1 * q); t[2] = dim * (1 - 0.36 * q); const a = look(alt, M, this.air, over, (this.hour > 12 ? 1 : 0.45) * Math.min(1, 0.45 + M), this.pale, this.dusk), S = LIGHT, dark = smooth(-3, -10, alt)
       // Night has its own light: the moon, a faint sky and the glow of the city on the haze.
       for (let i = 0; i < a.sky.length; i += 6) { const v = Math.floor(i / 6 / AZ) / 47, e = v * v, c = Math.exp(-e * 5.5) * dark * (1 + M); a.sky[i] += (0.0088 * c + 0.0022 * dark); a.sky[i + 1] += (0.0064 * c + 0.0024 * dark); a.sky[i + 2] += (0.0049 * c + 0.0036 * dark) }
       a.dome[0] += 0.011 * dark; a.dome[1] += 0.0095 * dark; a.dome[2] += 0.0125 * dark
-      const moon = dark * smooth(0.02, 0.35, this.moonDir.y), clear = 1 - 0.9 * over
+      const moon = dark * smooth(0.02, 0.35, this.moonDir.y), clear = (1 - 0.9 * over) * (1 - 0.75 * this.fog) * (1 - 0.5 * this.dust)
       if (alt > -1) C.setRGB(a.sun[0], a.sun[1], a.sun[2]).multiplyScalar(S * clear); else C.setRGB(0.55, 0.72, 1).multiplyScalar(0.12 * moon * clear)
       // The last light is orange, not the pure red of the sum: haze all round adds its own warm share. guess: 0.42 and 0.14.
       if (alt > -1) { C.g = Math.max(C.g, C.r * 0.42); C.b = Math.max(C.b, C.r * 0.14) }
@@ -98,7 +116,8 @@ export class Env {
       const grey = over * 0.96, row = 7 * AZ, at = (j: number, k: number) => { const q = (row + j) * 6; return a.sky[q + k] * S }
       // The horizon as the haze sees it: two ends and a glow. `dome.ts` uses the same three so far towers melt into the sky.
       const mid = (at(AZ - 1, 0) + at(AZ - 1, 1) + at(AZ - 1, 2)) / 3 * 0.9; u.hazeAway.value.setRGB(at(AZ - 1, 0), at(AZ - 1, 1), at(AZ - 1, 2)).lerp(D.setRGB(mid * 0.98, mid, mid * 1.02), grey)
-      u.hazeSun.value.setRGB(at(2, 0), at(2, 1), at(2, 2)).lerp(D, grey); u.hazeGlow.value.setRGB(at(3, 3), at(3, 4), at(3, 5)).multiplyScalar(1 - over)
+      u.hazeSun.value.setRGB(at(2, 0), at(2, 1), at(2, 2)).lerp(D, grey); u.hazeGlow.value.setRGB(at(3, 3), at(3, 4), at(3, 5)).multiplyScalar((1 - over) * (1 - 0.8 * this.fog))
+      D.setRGB(t[0], t[1], t[2]); u.hazeAway.value.multiply(D); u.hazeSun.value.multiply(D); u.hazeGlow.value.multiply(D)
       this.hazeColor.copy(u.hazeAway.value).lerp(u.hazeSun.value, 0.5).add(D.copy(u.hazeGlow.value).multiplyScalar(phase(0)))
       const z = (47 * AZ) * 6, ph = phase(s.y); this.skyColor.setRGB((a.sky[z] + a.sky[z + 3] * ph) * S, (a.sky[z + 1] + a.sky[z + 4] * ph) * S, (a.sky[z + 2] + a.sky[z + 5] * ph) * S)
       u.high.value.setRGB(a.high[0] * S, a.high[1] * S, a.high[2] * S).add(D.setRGB(0.5, 0.68, 1).multiplyScalar(0.10 * moon)); u.disc.value.setRGB(a.high[0], a.high[1], a.high[2]).multiplyScalar(S * clear); if (this.hour > 12) u.disc.value.lerp(D.setRGB(0.2, 0.098, 0.014), smooth(9, 3.5, alt) * clear) // through the smoke the low sun is a small yellow disc one can look at
@@ -106,14 +125,15 @@ export class Env {
       u.ground.value.setRGB(C.r * h * 0.7 + a.dome[0] * S * a.lift, C.g * h * 0.7 + a.dome[1] * S * a.lift, C.b * h * 0.7 + a.dome[2] * S * a.lift)
       u.bounce.value.copy(C).multiplyScalar(0.12 / Math.PI).add(D.setRGB(a.dome[0], a.dome[1], a.dome[2]).multiplyScalar(S * u.ambient.value * 0.5 / Math.PI)) // guess: an eighth of the walls that stand in the way is in the sun, all of them get half the light of the sky
     }
-    const b = loss(M, 1 + (stirred(this.hour) - 1) * this.pale) + 0.00034 * this.rain; this.haze = b * 1.3
-    const wt = Math.min(1, M * 0.6 + this.rain * 1.5); u.dim.value.set(b * (0.84 + 0.13 * wt) + 4e-6, b + 1.1e-5, b * (1.18 - 0.14 * wt) + 2.7e-5 * (1 - 0.6 * wt)) // drops dim all colours alike
+    const b = loss(M, 1 + (stirred(this.hour) - 1) * this.pale) + (rainLoss(this.rain) + FOG * this.fog + DUST * this.dust) / 1.3 /* what `haze` and the fog of dome.ts put back near the ground */; this.haze = b * 1.3
+    const wt = Math.min(1, M * 0.6 + this.rain * 1.5 + this.fog * 2); u.dim.value.set(b * (0.84 + 0.13 * wt) + 4e-6, b + 1.1e-5, b * (1.18 - 0.14 * wt) + 2.7e-5 * (1 - 0.6 * wt)) // drops dim all colours alike
     u.low.value = 0.011 * Math.exp(-(((this.hour - 6.15) / 0.62) ** 2)) * (1 - Math.min(1, this.rain * 2)) // guess: amount; gone by about 7.30 h
     // A camera opens up a little under cover, in heavy cloud and after dusk, and does so gently (`cover` is already smoothed).
     // Looking into a low sun it closes only a little: in photos at 17.59 and 18.07 h the road stays a readable grey.
     this.exposure = 1 + 0.75 * this.cover * (1 - n) + 0.45 * over * (1 - n) + 0.25 * Math.max(n, smooth(13, 2, alt)) - 0.12 * this.glare * (1 - over)
     u.time.value = time; u.night.value = n; u.wet.value = this.wet; u.rain.value = this.rain; u.hour.value = this.hour; u.cloud.value = this.cloudNow; u.mist.value = M
     u.sunDir.value.copy(this.sunDir); u.moonDir.value.copy(this.moonDir); u.lightDir.value.copy(this.lightDir); u.sunColor.value.copy(this.sunColor).multiplyScalar(this.sunPower); u.skyColor.value.copy(this.skyColor); u.hazeColor.value.copy(this.hazeColor); u.haze.value = this.haze; u.wind.value.copy(this.wind)
+    u.dust.value = this.dust; u.fog.value = this.fog; u.heat.value = this.heat; u.flood.value = this.flood; this.turn(dt)
     u.sunVis.value = this.sunVis; u.flash.value = this.flash; u.exposure.value = this.exposure
   }
 }

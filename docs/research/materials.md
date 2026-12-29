@@ -41,7 +41,7 @@ and a floor in metres is worked out by the shader, so rooms have true depth.
 - In `far()` use joints 1 to 3 instead of mullion geometry. In `near()` model mullions that stand proud, and set `joints: 0` or 1.
 - Rooms are drawn from v = 0 (floor) to 1 - spandrel (ceiling). With wrong uv (metres instead of bays) you get rooms 1 m wide: divide by the bay and floor height.
 - Ready types against the photos: Sattva and JP Morgan towers `PANE.petrol`; Galaxy `PANE.greyGreen`; other neutral towers `grey`; older Mindspace blocks `blueGreen`; shop fronts and lobbies `clear` with `ROOMS.shop` or `ROOMS.lobby`; flats `clear` or `grey` with `ROOMS.flat`.
-- Glass mirrors the houses around the rider (a small picture of the city, renewed as you ride) and the sky further off. Trees, people and traffic are not in it. Trial `?glass=map` (off): mirrored rays walk across a map of the whole city (`reflect.ts`, `citymap.ts`), with trees and what moves within 42 m. Trial `?glass=deep` (off): see `glass.md`.
+- Glass mirrors the houses around the rider (a small picture of the city, renewed as you ride) and the sky further off. Trees are lumps with a frayed edge (`crowns.ts`); people and traffic are not in it. Car paint, windows and chrome take the same picture through `Mats.gloss`. Trial `?glass=map` (off): mirrored rays walk across a map of the whole city (`reflect.ts`, `citymap.ts`), with trees and what moves within 42 m. Trial `?glass=deep` (off): see `glass.md`.
 - Shadows do not fall on glass. Glass is never see-through: put no geometry behind it. Curved facades are fine as flat strips, one bay wide.
 
 ## Cut: `m.look({ tex, pitch, fill, col, ... }, BUCKET.CUT)`
