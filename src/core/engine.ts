@@ -1,16 +1,19 @@
-import { DoubleSide, DirectionalLight, DynamicDrawUsage, GPUTimer, NoToneMapping, PCFShadowMap, PerspectiveCamera, RenderPipeline, Scene, StaticDrawUsage, WebGPURenderer, type PassNode } from 'three/webgpu'
+import { DoubleSide, DirectionalLight, DynamicDrawUsage, GPUTimer, NoToneMapping, Object3D, PCFShadowMap, PerspectiveCamera, RenderPipeline, Scene, StaticDrawUsage, Vector2, WebGPURenderer, type Mesh, type PassNode } from 'three/webgpu'
 import { pass, uniform, vec4 } from 'three/tsl'
 import type { Ctx } from './types'
 import { CityShadow, shadowSpec } from './shadows.ts'
 import { Ao } from './ao.ts'
 import { Blur } from './blur.ts'
 import { around } from './around.ts'
+import { samples } from './warm.ts'
 import { typedNumbers } from './typed.ts'
 import { develop, film } from '../sky/tone.ts'
 import { Glow } from '../sky/glow.ts'
 import { Shafts } from '../sky/shafts.ts'
 /** The buffers behind a geometry, each once. */
 const buffers = (g: any): Set<any> => { const s = new Set<any>(); if (g.index) s.add(g.index); for (const k in g.attributes) { const a = g.attributes[k]; s.add(a.isInterleavedBufferAttribute ? a.data : a) } return s }
+/** Shows things wherever they stand, for one call of the renderer; what it returns puts them back as they were. */
+const bare = (list: readonly Object3D[]) => { const was = new Map<Object3D, [boolean, boolean]>(), keep = (o: Object3D) => { if (!was.has(o)) was.set(o, [o.visible, o.frustumCulled]) }; for (const o of list) { keep(o); o.frustumCulled = false; for (let p: Object3D | null = o; p; p = p.parent) { keep(p); p.visible = true } } return () => { for (const [o, [v, f]] of was) { o.visible = v; o.frustumCulled = f } } }
 /** The one that runs, for systems that bring new things during the ride (`prepare`, `pending`). */
 export const running: { engine: Engine | null } = { engine: null }
 /** Renderer, camera, sun, picture pipeline and timing. */
@@ -54,6 +57,9 @@ export class Engine {
     const c: any = (p as any).getTextureNode('output'), seen = this.blur ? this.blur.over(p, c) : c; const solid = this.ao ? this.ao.over(p, seen) : seen.rgb, base = this.shafts ? this.shafts.over(p, solid) : solid, lit = glow ? base.add(((this.glow = new Glow(c)) as any).rgb.mul(this.bloomAmt)) : base; this.pipe.outputNode = vec4(this.cut.includes('film') ? lit.mul(0.25) : develop(lit, this.env.u.exposure), 1) as any
   }
   /** things still being built or compiled beside the ride; pictures wait until it is 0 */ get pending() { return this.jobs + this.making + this.later.size } set pending(n: number) { this.jobs = n - this.making - this.later.size } /** the same without the shaders */ jobs = 0
+  /** how long each of the larger ones took, ms */ private took: number[] = []
+  /** The browser has the shaders from an earlier visit: then some of the larger ones come within milliseconds, however busy the page is. New ones take 60 ms and more each (M4, docs/research/perf-log.md). */
+  get known() { const t = this.took.sort((a, b) => a - b); return t.length > 4 && t[t.length >> 3] < 25 }
   /** pipelines (a shader with its state) being compiled beside the game, and those finished so far */ making = 0; made = 0; /** of those, how many the browser refused: what they draw stays away (Rescue.refused) */ refused = 0; /** ?beside=0 is the old way, one after the other at first use */ beside = false
   /** Those that are only for cross-fades, and UNSEEN, come after the loading screen; ?few=0 without. Not on WebGL 2: linking holds up the pictures there, and put off it made the first three seconds jerk (28 December). The street furniture has fewer of them too (props/index.ts). */ few = false; /** ?few=1, a trial until it has been looked at: `onePass` */ private flat = false; private melt = new Set<object>()
   /** false while the pipelines for cross-fades are still missing: until then change from one level to the next at once, a thing that fades would not be drawn */ get fades() { return !this.melt.size }
@@ -67,13 +73,15 @@ export class Engine {
    * light, what glass mirrors) still wait for theirs; far shadows and reflections are drawn again afterwards.
    */
   private compileBeside() {
-    this.beside = true; const r = this.renderer as any, B = r.backend, P = r._pipelines, make = B.isWebGPUBackend ? B.createRenderPipeline.bind(B) : this.linked(B), ready = P.isReady.bind(P)
+    this.beside = true; const r = this.renderer as any, B = r.backend, P = r._pipelines, make = B.isWebGPUBackend ? B.createRenderPipeline.bind(B) : this.linked(B), ready = P.isReady.bind(P), hidden = r.isOccluded.bind(r)
+    r.isOccluded = (o: any) => r._currentRenderContext?.camera ? hidden(o) : false // the water asks while its shader is made, and that can be before any picture
     const inPicture = (o: any) => { const t = o.context?.textures; return o.scene === this.scene && (!t?.length || t[0] === (this.scenePass as any).renderTarget.texture) } // or in its shadows, whose map has no colour texture; not in the lake's mirror
     const melts = (o: any) => this.few && /-fade$/.test(o.material?.name ?? ''), soft = (o: any) => !inPicture(o) || SOFT.has(o.object?.name) || this.few && UNSEEN.has(o.object?.name) || melts(o) // may come in during the first seconds of the ride; nothing solid may be missing, so that is waited for
+    const never = (o: any) => this.few && (UNSEEN.has(o.object?.name) || melts(o) && o.object?.name === 'warm-build') // the only ones that can wait while there is time
     B.createRenderPipeline = (o: any, list: Promise<void>[] | null) => {
       const glass = !this.first && o.scene?.name === 'city reflection'; if (!list && o.scene !== this.scene && !glass) return make(o, null) // behind the loading screen the glass takes its reflections once: without a shader it would mirror black
-      const key = o.pipeline, go = (l: Promise<void>[]) => { const n = l.length; make(o, l); for (let i = n; i < l.length; i++) { this.making++; const end = () => { this.made++; if (B.get(key).error) this.refused++; this.melt.delete(key); if (!--this.making) for (const c of this.shadow.cs) c.due = true; this.next() }; l[i].then(end, end) } }
-      if (this.first && soft(o) && (this.spare || !list && !inPicture(o))) { if (melts(o)) this.melt.add(key); this.later.set(key, () => { try { go([]) } catch (e) { this.melt.delete(key); console.warn('[engine] no longer needed:', o.object?.name, e) } }) } else go(list ?? [])
+      const key = o.pipeline, go = (l: Promise<void>[]) => { const n = l.length, big = (key.fragmentProgram?.code?.length ?? 0) > 2e4, from = performance.now(); make(o, l); for (let i = n; i < l.length; i++) { this.making++; const end = () => { this.made++; if (big) this.took.push(performance.now() - from); if (B.get(key).error) this.refused++; this.melt.delete(key); if (!--this.making) for (const c of this.shadow.cs) c.due = true; this.next() }; l[i].then(end, end) } }
+      if (this.first && (this.ahead ? never(o) : soft(o) && (this.spare || !list && !inPicture(o)))) { if (melts(o)) this.melt.add(key); this.later.set(key, () => { try { go([]) } catch (e) { this.melt.delete(key); console.warn('[engine] no longer needed:', o.object?.name, e) } }) } else go(list ?? [])
     }
     P.isReady = (o: any) => { if (ready(o)) return true; const q = P.get(o).pipeline, job = this.later.get(q); if (job && !this.spare && inPicture(o)) { this.later.delete(q); job() } return false }
   }
@@ -94,6 +102,28 @@ export class Engine {
       try { make(o, null) } finally { B._completeCompile = end } if (!on) { on = true; setTimeout(look, 8) }
     }
   }
+  private kinds = new Map<string, Mesh>(); private casters: Mesh[] = []; /** true while the systems start: nothing is drawn yet, and there is time for what else would come in during the ride */ private ahead = false
+  /**
+   * While files are still on their way and the systems work in their workers, the page and the graphics driver have little to do. So the shaders of each system are begun as soon as it has started, and not all of
+   * them after the last one. Called with every system that has; begins with the sky, whose light and haze are in every shader (and so are lamps: System.lights). What is made here is what the first picture uses:
+   * whatever changes the key of a material afterwards has it made twice. ?early=0 is the old way.
+   */
+  begin() {
+    const r = this.renderer as any, P = this.scenePass as any, S = this.scene as any; if (!this.beside || !this.first || !S.environmentNode || !S.fogNode || this.cut.includes('warm')) return
+    this.ahead = true; this.onePass(S); const fresh = samples(S, this.kinds), list = fresh.filter(o => o.layers.test(this.camera.layers)); this.casters.push(...fresh.filter(o => o.castShadow))
+    if (list.length) {
+      const bag = new Object3D(); bag.matrixWorldAutoUpdate = false; bag.children = list // a list for the renderer to walk through: nobody gets another parent
+      const t = r.getRenderTarget(), mrt = r.getMRT(), node = r.contextNode, d = r.getDrawingBufferSize(new Vector2()), back = bare(list)
+      try { P._setupRenderTarget(r); P.setSize(d.x, d.y); r.setRenderTarget(P.renderTarget); r.setMRT(P._mrt); if (P.contextNode !== null) r.contextNode = P._getContextNode(r); r.compileAsync(bag, this.camera, S).catch((e: unknown) => console.warn('[engine] made at first use instead', e)) } // takes the list at once, and works through it a few milliseconds at a time
+      finally { r.setRenderTarget(t); r.setMRT(mrt); r.contextNode = node; back() }
+    }
+    if (this.casters.length && this.sun.castShadow) { const back = bare(this.casters); try { if (this.shadow.trial(r, S)) this.casters.length = 0 } finally { back() } }
+  }
+  /** From here on pictures are drawn. */ drawing() { this.ahead = false }
+  /** What a system goes on making after its start and the first picture must have. */
+  need(p: Promise<unknown>) { this.jobs++; const end = () => { this.jobs-- }; p.then(end, end); this.needs.push(p.catch(() => {})) } private needs: Promise<unknown>[] = []
+  /** Until all of that is there, for 30 s at most. */
+  async needed() { await Promise.race([Promise.all(this.needs), new Promise(f => setTimeout(f, 30000))]) }
   /** while true, what is asked for is not in view now: the soft part of it is made after the loading screen has gone */ private spare = false
   /** Those put off are begun one by one, 150 ms apart and at most three at a time: four begun together kept the picture waiting for 80 ms. */
   private next() { if (this.first || !this.later.size || this.making > 2 || performance.now() < this.begun + 150) return; this.begun = performance.now(); let k: object = this.later.keys().next().value!; for (const f of this.melt) if (this.later.has(f)) { k = f; break } const job = this.later.get(k)!; this.later.delete(k); job(); setTimeout(() => this.next(), 160) } private begun = 0

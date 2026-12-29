@@ -36,6 +36,7 @@ export interface System {
   name: string
   /** systems it needs initialised first, by name */ after?: string[]
   /** true if the player must wait for it before riding */ first?: boolean
+  /** Before any system starts: adds its lights to the scene. Each of them is part of every shader, so one that comes later has all of them made again (Engine.begin) */ lights?(ctx: Ctx): void
   init(ctx: Ctx): Promise<void> | void
   fixed?(dt: number, ctx: Ctx): void
   update?(dt: number, ctx: Ctx): void

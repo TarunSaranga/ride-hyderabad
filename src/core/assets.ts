@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL
 /** Files by path under public/, each fetched once. */
 export class Assets {
   bytes = 0; pending = 0; failed: string[] = []; private c = new Map<string, Promise<any>>()
-  /** Phones only: files that are fetched before anybody asks (ahead.ts). */ ahead: Ahead | null = null
+  /** Files that are fetched before anybody asks (ahead.ts). */ ahead: Ahead | null = null
   url(p: string) { return base + dated(p) }
   /** False only once a request for this file has failed for good; it never asks the server. */
   has(p: string) { return !this.failed.includes(p) }

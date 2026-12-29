@@ -219,6 +219,7 @@ function rumble(k: number, ms: number) { const g = C.input.analogue && !C.input.
 
 const sys: System = {
   name: 'bike', first: true,
+  lights(ctx) { lamp = new HeadLamp(); if (!(ctx.params.get('cut') ?? '').includes('lamp')) ctx.scene.add(lamp, lamp.target) },
   async init(ctx) {
     C = ctx; const p = ctx.player, want = (ctx.params.get('vehicle') || prefs.vehicle || p.vehicle || 'bullet') as VehicleId, id = IDS.includes(want) ? want : 'bullet'
     const [list, bumps, dec, who] = await Promise.all([ctx.assets.json('assets/vehicles/vehicles.json').catch(() => null), ctx.assets.json('world/bumps.json').catch(() => []), import('three/addons/libs/meshopt_decoder.module.js').catch(() => null), ctx.params.get('rider') === 'old' ? null : ctx.assets.bin('assets/people/rider.glb').then(b => readPerson(b as any, !!ctx.quality.small)).catch(e => { console.warn('[bike] rider.glb', e); return null })])
@@ -227,7 +228,7 @@ const sys: System = {
     world = { ground: ctx.ground, solids: ctx.solids, movers: ctx.movers, roads: ctx.roads as any, bumps: new Bumps(Array.isArray(bumps) ? bumps : []), moverAge: 0, wet: 0, windX: 0, windZ: 0 }
     bike = new Bike(id); cam = new CameraRig(); seen = Object.create(bike.out, { riderOff: { value: true }, riderX: { value: 0, writable: true }, riderY: { value: 0, writable: true }, riderZ: { value: 0, writable: true } })
     // after a fall physics.ts puts the bike on the nearest road by itself. Here he gets up where he lies; that jump is kept for the lake and for places with no way on
-    jump = bike.recover.bind(bike); bike.recover = () => { if (bike.out.mode !== MODE.CRASH || bike.out.cause === CAUSE.WATER) jump() }; man = new RiderPose(who?.rig); if (who) { man.eyeAt[0] = .038; man.eyeAt[1] = .072 } doll = new Ragdoll(man.rig); fx = new Fx(ctx); lamp = new HeadLamp(); if (!(ctx.params.get('cut') ?? '').includes('lamp')) ctx.scene.add(lamp, lamp.target); look = new Look(ctx); mat = look.material(); matB = look.material(true)
+    jump = bike.recover.bind(bike); bike.recover = () => { if (bike.out.mode !== MODE.CRASH || bike.out.cause === CAUSE.WATER) jump() }; man = new RiderPose(who?.rig); if (who) { man.eyeAt[0] = .038; man.eyeAt[1] = .072 } doll = new Ragdoll(man.rig); fx = new Fx(ctx); look = new Look(ctx); mat = look.material(); matB = look.material(true)
     let g: BufferGeometry, skin = mat
     let spare: Rig | undefined
     rider.showPose = (frame, pose) => {
