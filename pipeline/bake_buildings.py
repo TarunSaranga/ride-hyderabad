@@ -730,7 +730,7 @@ def write(rows):
     for f in glob.glob(f'{OUT}/t_*.json'):
         if f not in names: os.remove(f)
     log('tiles', len(tiles))
-    # The game reads all.json when it is there, so it must be packed anew with every bake.
+    # The game reads the blocks that pack.mjs cuts from all.json, so they must be packed anew with every bake; once more after the towers (tools/after-ground.sh).
     if os.path.realpath(geo.WORLD) == os.path.realpath(f'{geo.ROOT}/public/world'):
         log('packed', subprocess.run(['node', f'{geo.ROOT}/src/build/pack.mjs'], cwd=geo.ROOT, check=True, capture_output=True, text=True).stdout.strip())
     else:                                                     # a test bake aside (HYD_WORLD): pack.mjs reads public/world only
