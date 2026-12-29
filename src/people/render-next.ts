@@ -9,6 +9,7 @@ import type { MeshInfo, PackData } from './pack'
 import { GEAR_BOX } from './gear'
 import { dull, fabricTile, FOLD, tilt } from './fabric'
 import { HURT, wound } from './wounds'
+import { scatter } from './scatter'
 import { columns, fold, TALL } from './fold'
 import { look, paint, shade, speak, stir } from './life'
 import { WEAVES } from './looks'
@@ -82,7 +83,7 @@ export class CrowdDraw {
     const pal = (k: number): any => textureLoad(this.tPal, ivec2(int(zone).mul(2).add(k), row)), main0: any = pal(0).toVar()
     // for woven patterns: the place in the rest pose and whether it is an arm; the rest is done for each pixel, so that sleeve and trunk meet in a clean seam
     const arm = J[0].greaterThan(6.5).and(J[0].lessThan(11.5)).or(J[0].greaterThan(13.5).and(J[0].lessThan(18.5))), cloth = vec4(rest, select(arm, 1, 0)), sleeve = vec3(bmin.w, bsize.w, select(thing.or(plain), 0, float(255).sub(main0.w.mul(255))))
-    return { cloth, sleeve, ink: (textureLoad(this.tPal, ivec2(int(9), row)) as any).xyz, world, nw, tuv, ao: this.life.face && exact ? shade(ao, row19, eye) : ao, zone: zoneIn, fade: d2.y, seed: d7.y, wound: vec4(rest.x, rest.y.sub(d7.z), rest.z.sub(d7.w), select(thing, 0, d7.x)), main: main0.xyz.mul(select(thing, vec3(u8(va.z, 0), u8(va.z, 1), u8(va.z, 2)).div(255), vec3(1))), second: this.life.face && exact ? select(eye, (textureLoad(this.tPal, ivec2(int(0), row)) as any).xyz, pal(1).xyz) : pal(1).xyz, life: this.life.face && exact ? look(row19, loose, eye, gum, J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, 0))), float(0)).mul(select(thing, 0, 1))) : float(0) }
+    return { bend: u8(vb.x, 3).div(255), cloth, sleeve, ink: (textureLoad(this.tPal, ivec2(int(9), row)) as any).xyz, world, nw, tuv, ao: this.life.face && exact ? shade(ao, row19, eye) : ao, zone: zoneIn, fade: d2.y, seed: d7.y, wound: vec4(rest.x, rest.y.sub(d7.z), rest.z.sub(d7.w), select(thing, 0, d7.x)), main: main0.xyz.mul(select(thing, vec3(u8(va.z, 0), u8(va.z, 1), u8(va.z, 2)).div(255), vec3(1))), second: this.life.face && exact ? select(eye, (textureLoad(this.tPal, ivec2(int(0), row)) as any).xyz, pal(1).xyz) : pal(1).xyz, life: this.life.face && exact ? look(row19, loose, eye, gum, J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, 0))), float(0)).mul(select(thing, 0, 1))) : float(0) }
   }
   /** Woven patterns: cover() of looks.ts. Stripes are averaged over the pixel, so that nothing shimmers far away. */
   private cover(p: any, sl: any): any {
@@ -94,7 +95,7 @@ export class CrowdDraw {
     return pick(sl.z.greaterThan(0.5), s.mul(a.z).add(t.mul(b.z)).add(s.mul(t).mul(c.w)).add(fine).clamp(0, 1), 0)
   }
   private material(ctx: Ctx, far: boolean, hurt = false) {
-    const m = new MeshStandardNodeMaterial(); m.name = far ? 'people-far' : 'people'; const pos = varying(vec3(0), 'v_pos' + (far ? 'F' : '')), nor = varying(vec4(0, 1, 0, 0), 'v_nor' + (far ? 'F' : '')), c0 = varying(vec4(0), 'v_c0' + (far ? 'F' : '')), c1 = varying(vec4(0), 'v_c1' + (far ? 'F' : '')), tu = varying(vec4(0), 'v_tu' + (far ? 'F' : '')), sd = tu.w, wo = varying(vec4(0), 'v_wo' + (far ? 'F' : '')), cl = varying(vec4(0), 'v_cl' + (far ? 'F' : '')), sl = varying(vec3(0), 'v_sl' + (far ? 'F' : '')), ink = varying(vec3(0), 'v_ink' + (far ? 'F' : ''))
+    const m = new MeshStandardNodeMaterial(); m.name = far ? 'people-far' : 'people'; const pos = varying(vec3(0), 'v_pos' + (far ? 'F' : '')), nor = varying(vec4(0, 1, 0, 0), 'v_nor' + (far ? 'F' : '')), c0 = varying(vec4(0), 'v_c0' + (far ? 'F' : '')), c1 = varying(vec4(0), 'v_c1' + (far ? 'F' : '')), tu = varying(vec4(0), 'v_tu' + (far ? 'F' : '')), sd = tu.w, wo = varying(vec4(0), 'v_wo' + (far ? 'F' : '')), cl = varying(vec4(0), 'v_cl' + (far ? 'F' : '')), sl = varying(vec4(0), 'v_sl' + (far ? 'F' : '')) as any /* w: how round the skin is there */, ink = varying(vec3(0), 'v_ink' + (far ? 'F' : ''))
     const base = uniform(0).onObjectUpdate(({ object }: any) => object.userData.base) as any, E = ctx.env.u
     m.positionNode = Fn(() => {
       let row: any, va: any, vb: any, dead: any = null
@@ -102,7 +103,7 @@ export class CrowdDraw {
       else { // packet: person, first index, triangles, first vertex
         const i = int(base).add(int(instanceIndex)), k: any = textureLoad(this.tPk, ivec2(i.bitAnd(int(255)), i.shiftRight(int(8)))).toVar(), q = int(vertexIndex); row = int(k.x); dead = q.greaterThanEqual(int(k.z).mul(3))
         const at = int(k.y).add(select(dead, int(0), q)).toVar(), v = int((textureLoad(this.tIdx, ivec2(at.bitAnd(int(2047)), at.shiftRight(int(11)))) as any).x).add(int(k.w)).mul(3).toVar(), rec = (o: number): any => { const c = v.add(o); return (textureLoad(this.tVert, ivec2(c.mod(int(1536)), c.div(int(1536)))) as any).xy }, a = rec(0).toVar(), b = rec(1).toVar(), c = rec(2).toVar(); va = { x: a.x, y: a.y, z: b.x }; vb = { x: b.y, y: c.x, z: c.y } }
-      const s = this.skin(row, va, vb, !far, E); nor.assign(vec4(s.nw, s.life)); c0.assign(vec4(s.main, s.ao)); c1.assign(vec4(s.second, s.zone)); tu.assign(vec4(s.tuv, s.fade, s.seed)); wo.assign(s.wound); cl.assign(s.cloth); sl.assign(s.sleeve); ink.assign(s.ink); pos.assign(s.world)
+      const s = this.skin(row, va, vb, !far, E); nor.assign(vec4(s.nw, s.life)); c0.assign(vec4(s.main, s.ao)); c1.assign(vec4(s.second, s.zone)); tu.assign(vec4(s.tuv, s.fade, s.seed)); wo.assign(s.wound); cl.assign(s.cloth); sl.assign(vec4(s.sleeve, s.bend)); ink.assign(s.ink); pos.assign(s.world)
       return dead ? select(dead, vec3(0, -1e4, 0), s.world) : s.world
     })()
     const raw = floor(c1.w.add(0.5)), plain = raw.greaterThan(15.5), zone = raw.sub(select(plain, 16, 0)), tex: any = this.pack.color ? mix(texture(this.tColor, tu.xy), vec4(1), select(plain, float(1), float(0))) : vec4(1), hair = zone.equal(4).and(plain.not()), own = select(hair, c0.xyz.mul(c0.xyz), mix(c1.xyz.mul(c1.xyz), c0.xyz.mul(c0.xyz), tex.a)), bare = tex.rgb.mul(mix(own, ink.mul(ink), this.cover(cl, sl).mul(tex.a))), plainly: any = far || !this.life.face ? bare : paint(bare, nor.w, c1.xyz.mul(c1.xyz), zone.greaterThan(6.5).and(plain.not()), faceDirection)
@@ -116,6 +117,7 @@ export class CrowdDraw {
     m.colorNode = vec4(lit, 1); m.normalNode = real ? Fn(() => { const n = view.normalize().toVar(); return tilt(n, tu.xy, tl.xy.sub(0.5).mul(2).mul(select(cloth, float(0.36), select(hair, float(0.5), select(skin, float(0.12), float(0)))))) })() : view
     m.roughnessNode = mix(select(skin, real ? tl.w.mul(0.22).add(0.5) : float(0.58), select(hair, float(0.8), select(shoe, float(0.55), select(zone.lessThan(0.5), float(0.58), float(0.92))))), float(0.42), wet)
     dull(m, mix(select(cloth, float(0.018), select(hair, mix(0.022, 0.03, smoothstep(0.02, 0.3, grey)), select(skin, float(0.028), float(0.04)))), float(0.04), wet), mix(select(cloth.or(hair), float(0.3), float(0.8)), float(1), wet))
+    if (!(ctx.params.get('cut') ?? '').split(',').includes('skin')) scatter(m, select(skin, float(1), float(0)), sl.w)
     if (this.lamp) m.emissiveNode = alb.mul(this.lamp(pos, out, E.night)).mul(c0.w)
     const drawn = tu.z.greaterThan(0.995).or(fract(float(52.9829189).mul(fract(dot(floor(screenCoordinate.xy), vec2(0.06711056, 0.00583715))))).lessThan(tu.z)); m.maskNode = (this.pack.color ? drawn.and(hair.not().or(tex.a.greaterThan(0.45))) : drawn) as any
     return m

@@ -4,7 +4,7 @@
 //   zone 7 on an eyeball  fourth byte of the normal    height in the opening between the lids, 0 = no eyeball (glasses, badges)
 //   head, finest level    lowest 3 bits of x and of y  how far the point goes down with the jaw, 0..63; the point itself moves by 0.2 mm at most
 // The finest level also gets teeth and a dark mouth, 36 triangles behind the lips (zone 23: 7, and 16 for a plain colour).
-// The fourth byte on skin (zone 0) belongs to somebody else and is left alone.
+// The fourth byte on skin (zone 0) belongs to bend.ts and is left alone.
 // Lids and mouth of one person travel in one number, float 19 of the row in CrowdDraw.data, see `face()`.
 import { Fn, If, cos, dot, float, length, max, mix, normalize, select, sin, smoothstep, vec2, vec3 } from 'three/tsl'
 import type { MeshInfo, PackData } from './pack.ts'

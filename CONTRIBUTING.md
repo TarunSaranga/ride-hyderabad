@@ -89,6 +89,8 @@ data/.venv/bin/python tools/fetch-dem.py
 npm run bake
 ```
 
+If only buildings changed, `node tools/bake-lightmap.mjs` renews the baked light between them. It takes 15 seconds and downloads nothing.
+
 **This list is not complete.** The bake was only ever run on one computer, and some inputs in `data/raw` (satellite scenes, canopy heights, laser tracks) have their own scripts in `pipeline/`. Writing down the whole way from nothing to a finished bake is open work.
 
 ## Behaviour

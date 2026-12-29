@@ -15,12 +15,13 @@ import { CrowdDraw } from './render'
 import { drawer } from './drawer'
 import { enliven } from './life'
 import { box } from './beasts'
+import { bend } from './bend'
 // road helmets, square root of linear light as in the palette texture; shares are a guess: black 45 %, then grey, white, red, blue, a few loud ones
 const enc = (c: number) => [16, 8, 0].map(k => { const v = (c >> k & 255) / 255; return Math.round(Math.sqrt(v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4) * 255) })
 const LIDS = [0x15161a, 0x3a3d42, 0x3a3d42, 0xe4e4e0, 0xe4e4e0, 0x9c1f22, 0x9c1f22, 0x23457f, 0x23457f, 0xd8b21e, 0x2f7a45, 0xc65a86].map(enc)
 let shared: Promise<{ pack: PackData; things: number[][] }> | null = null; let first: CrowdDraw | null = null
 /** The pack with everything added to it; loaded once for crowd and traffic. */
-export const thePack = (ctx: Ctx) => shared ??= load(ctx.assets, !!ctx.quality.small).then(p => p.name === 'standin' ? { pack: p, things: [] } : gear(enliven(p)))
+export const thePack = (ctx: Ctx) => shared ??= load(ctx.assets, !!ctx.quality.small).then(p => p.name === 'standin' ? { pack: p, things: [] } : gear(enliven(bend(p))))
 /** The crowd's own draw lends its textures. */
 export const lend = (d: CrowdDraw) => { first = d }
 export async function riders(ctx: Ctx, max = 120) { const p = await thePack(ctx); if (p.pack.name === 'standin') return null; const lamp = await import('../props/lightgrid').then(m => m.lampLight, () => null); return new Riders(ctx, p.pack, p.things, Math.min(380, max), lamp) }
