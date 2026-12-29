@@ -3,6 +3,7 @@ import { pass, uniform, vec4 } from 'three/tsl'
 import type { Ctx } from './types'
 import { CityShadow, shadowSpec } from './shadows.ts'
 import { Ao } from './ao.ts'
+import { Blur } from './blur.ts'
 import { around } from './around.ts'
 import { typedNumbers } from './typed.ts'
 import { develop, film } from '../sky/tone.ts'
@@ -18,6 +19,7 @@ const SOFT = new Set(['grass', 'props cables', 'rain', 'rain crowns', 'road spra
 const UNSEEN = new Set(['people-blood', 'blast-fire', 'blast-scorch', 'bike-shards', 'cable-bridge floor glow'])
 export class Engine {
   /** soft contact shading, by default only at quality 3 (Preset.ao); ?ao=0 without, ?ao=1 full, ?ao=2 the cheaper form (?ao=debug, ?ao=debug2) */ ao: Ao | null = null
+  /** what goes by is smeared, from quality 2 (Preset.blur); ?blur=0 without, ?blur=1 at any quality */ blur: Blur | null = null
   /** told when the chip is gone or has no room left (rescue.ts) */ chipLost: (why: string) => void = () => {}
   renderer!: WebGPURenderer; scene = new Scene(); camera = new PerspectiveCamera(68, 1, 0.1, 7000); sun = new DirectionalLight(0xffffff, 3); shadow!: CityShadow
   pipe!: RenderPipeline; scenePass!: PassNode; bloomAmt = uniform(0); backend = ''; /** median of the newest 31 measurements: loading spikes leave no trace */ gpuMs = 0; /** newest single measurement */ gpuLast = 0; private gpuRing = new Float32Array(31); private gpuN = 0; cpuMs = 0; private timer: any = null; private timing = false; canvas: HTMLCanvasElement; film = film; /** parts switched off with ?cut=a,b for measuring */ cut: string[] = []; private env!: Ctx['env']; private fresh: { g: any; at: number }[] = []; /** megabytes of geometry let go after upload */ freed = 0; /** drawn again after that, a fault of whoever drew it */ lost: string[] = []
@@ -33,6 +35,7 @@ export class Engine {
     this.scene.add(this.sun, this.sun.target); this.sun.castShadow = true
     const cut = this.cut = (ctx.params.get('cut') ?? '').split(','); this.shadow = new CityShadow(this.sun, shadowSpec(q.shadow), ctx.quality.level >= 2 && !cut.includes('soft')); this.shadow.env = ctx.env; for (let i = 0; i < 3; i++) if (cut.includes('c' + i)) this.shadow.skip.add(i); if (cut.includes('shadow')) this.sun.castShadow = false; this.env = ctx.env; (this.sun.shadow as any).shadowNode = this.shadow
     const how = ctx.params.get('ao'); if ((how === null ? q.ao : how !== '0') && !cut.includes('ao')) this.ao = new Ao(r, this.camera, ctx.env, ctx.quality, how ?? '')
+    const smear = ctx.params.get('blur'); if ((smear === null ? q.blur : smear !== '0') && !cut.includes('blur')) this.blur = new Blur(r, this.camera, ctx.quality.level, smear !== null)
     if (ctx.params.get('shade') !== '0') around(this.scene, ctx.env, ctx.params.get('shade'))
     this.scene.matrixWorldAutoUpdate = true; this.build(q.samples, q.bloom && !cut.includes('bloom'))
     if (!cut.includes('lean')) { this.lean(); this.shed() }
@@ -45,7 +48,7 @@ export class Engine {
   ease(level: number) { for (const c of this.shadow.cs.slice(1)) { const o = c as typeof c & { usual?: number }; o.usual ??= c.every; c.every = level < 2 ? o.usual * 2 : o.usual } if (this.glow) this.glow.off = level < 1 }
   build(samples: number, glow: boolean) {
     this.pipe = new RenderPipeline(this.renderer); const p = this.scenePass = pass(this.scene, this.camera, { samples } as any) as any
-    const c: any = (p as any).getTextureNode('output'); const base = this.ao ? this.ao.over(p, c) : c.rgb, lit = glow ? base.add(((this.glow = new Glow(c)) as any).rgb.mul(this.bloomAmt)) : base; this.pipe.outputNode = vec4(this.cut.includes('film') ? lit.mul(0.25) : develop(lit, this.env.u.exposure), 1) as any
+    const c: any = (p as any).getTextureNode('output'), seen = this.blur ? this.blur.over(p, c) : c; const base = this.ao ? this.ao.over(p, seen) : seen.rgb, lit = glow ? base.add(((this.glow = new Glow(c)) as any).rgb.mul(this.bloomAmt)) : base; this.pipe.outputNode = vec4(this.cut.includes('film') ? lit.mul(0.25) : develop(lit, this.env.u.exposure), 1) as any
   }
   /** things still being built or compiled beside the ride; pictures wait until it is 0 */ get pending() { return this.jobs + this.making + this.later.size } set pending(n: number) { this.jobs = n - this.making - this.later.size } /** the same without the shaders */ jobs = 0
   /** pipelines (a shader with its state) being compiled beside the game, and those finished so far */ making = 0; made = 0; /** of those, how many the browser refused: what they draw stays away (Rescue.refused) */ refused = 0; /** ?beside=0 is the old way, one after the other at first use */ beside = false
@@ -157,7 +160,7 @@ export class Engine {
     this.shadow.eye.copy(ctx.camera.position); const d = ctx.camera.matrixWorld.elements; this.shadow.heading = Math.atan2(-d[8], d[10]); this.bloomAmt.value = this.glow?.off ? 0 : 0.25 + 0.75 * e.night; film.contrast.value = 1.24 - 0.14 * e.night; film.colour.value = 1.32 - 0.2 * e.night
     this.renderer.info.reset(); const t = this.timer && !this.timing && ctx.frame % 4 === 0; if (t) try { this.timer.begin() } catch { this.timer = null }
     for (let i = 0; i < e.before.length; i++) e.before[i]()
-    this.pipe.render(); this.release()
+    this.blur?.look(ctx); this.pipe.render(); this.release()
     if (t && this.timer) { this.timing = true; Promise.resolve(this.timer.end()).then((v: any) => { const ms = v?.delta ?? 0; if (ms > 0) { this.gpuLast = ms; this.gpuRing[this.gpuN++ % 31] = ms; const n = Math.min(this.gpuN, 31); this.gpuMs = this.gpuRing.slice(0, n).sort()[n >> 1] } this.timing = false }, () => { this.timer = null; this.timing = false }) }
   }
 }

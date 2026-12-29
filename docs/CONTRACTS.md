@@ -54,6 +54,11 @@ Kerb faces are part of this mesh. Lane paint is in `paint/t_i_j.bin` with the sa
 `use`: it|office|apartments|house|shop|mall|hotel|hospital|school|worship|industrial|shed|site.
 `style` is an id from `src/build/styles.ts`. `lm` names the landmark module that replaces the generic building. `src` tells where `h` came from (dossier|tag|laser|raster|guess). `h` counts from `y`, the lowest ground along the outline; `dy` is how far the ground rises along it. Ids `g<x>_<z>` are outlines traced from the height raster, `<id>.b` is the second part of a split building. The game reads the pack `buildings/all.json`, which `pipeline/bake_buildings.py` writes last; bake buildings, then towers, again after every ground bake.
 
+### `light/b_i_j.bin`: baked light, 512 m blocks
+Written by `node tools/bake-lightmap.mjs` (15 s, needs nothing but `public/world`; run it after every change of buildings, towers or heights), read by `src/core/lightmap.ts`. `u32 'LGT1'`, then 17 planes of bytes, each
+stored as differences to the texel left and above: 128 x 128 (4 m) share of the sky that level ground sees; 64 x 64 (8 m) the same for walls facing +x, +z, -x, -z at 2, 12 and 36 m above the street, then the
+square root of the mean colour of the walls round about (r, g, b, unused). `src/core/lightmap-file.ts` has the code. The sun is not in it: hour and weather are put on in the shader. The game holds 4 x 4 blocks round the rider.
+
 ### `scatter/t_i_j.json`: things that stand still
 `[[kind, x, y, z, heading, scale, seed]...]`. Kinds are in `src/core/kinds.ts` (trees, lamps, poles, signs, stalls, ...).
 
@@ -126,7 +131,7 @@ Smoothness is judged by finished pictures at a 120 Hz pace (`npm run perf`: p50,
 
 ## Debug surface (`window.__hyd`, always present)
 `ready: Promise`, `stats()`, `teleport({lat,lon,heading})`, `drive({throttle,brake,steer})`, `step(seconds)`, `freeze(bool)`, `set({hour,wet,quality})`.
-URL: `?ll=lat,lon,heading&hour=17.5&wet=0&view=ride|chase|free&alt=2&pitch=-5&ui=0&q=2&freeze=1&seed=1`.
+URL: `?ll=lat,lon,heading&hour=17.5&wet=0&view=ride|chase|free&alt=2&pitch=-5&ui=0&q=2&freeze=1&seed=1`. `blur=0` switches motion blur off, `blur=1` on at any quality.
 
 ## Lamps of landmarks: `src/landmarks/<id>/lamps.ts`
 Lights the ground, people, plants and cars beside a landmark at night. `export function lamps(g: Ground): Lamp[]`, type from `src/props/lightgrid`. Found by file name, asked once at the first dusk; a failing file loses only its own lamps.

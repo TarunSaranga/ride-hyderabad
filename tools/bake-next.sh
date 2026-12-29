@@ -1,6 +1,6 @@
 #!/bin/zsh
 # New ground and everything that stands on it, in one command. Start it in the background: it takes longer than the ten minutes of a foreground call.
-#   tools/bake-next.sh           ground aside -> checks -> publish -> buildings, towers -> plants -> street furniture -> tests
+#   tools/bake-next.sh           ground aside -> checks -> publish -> buildings, towers, baked light -> plants -> street furniture -> tests
 #   tools/bake-next.sh ground    only the ground aside and its checks; nothing is published
 #   tools/bake-next.sh from X    goes on with step X after a repair (names: tools/bake-next.sh steps)
 #   tools/bake-next.sh back      puts back the world as it was before the ground was published
@@ -64,7 +64,7 @@ E
   HYD_WORLD=$NW $CPU node --test tests/ride-scan.test.ts      # closed roads, things on roads, holes; houses, plants and furniture are still the old ones
 }
 publish() { touch $D/published; HYD_WORLD=$NW HYD_BUILD=$NB $BAKE $PY pipeline/bake_ground.py publish }
-houses() { $BAKE tools/after-ground.sh }
+houses() { $BAKE tools/after-ground.sh && node tools/bake-lightmap.mjs }
 manifest1() { $PY pipeline/bake_ground.py manifest }
 plants() { sh tools/assets-veg/plant.sh }                # takes its own places in the queue
 props() { $BAKE $PY pipeline/scatter_props.py && grep -q 'standing on a carriageway: 0' $D/props.txt || { print 'not finished, or something stands on a carriageway'; return 1 } }
