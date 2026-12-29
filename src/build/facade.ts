@@ -54,8 +54,8 @@ export function makeMaterials(ctx: Ctx, fade: CellFade, signs: Texture) {
   const signNode: any = texture(signs), /** full height of the lettering, texels */ signH: any = uniform(2048), /** 1 when the camera is high enough to look into roofs */ high: any = uniform(0)
   const u = ctx.env.u as any, tab = table(), noise = noiseTex(), lit = uniform(new Vector4(0.6, 0.6, 1, 0.8))
   const c2: any = attribute<'vec2'>('cell2', 'vec2'), code = c2.y.mul(65535).add(0.5).toUint()
-  const weight = (off = false) => { const id = code.bitAnd(uint(8191)), t: any = textureLoad(fade.tex, ivec2(id.mod(uint(FADE)).toInt(), id.div(uint(FADE)).toInt())), l = code.shiftRight(uint(13)); void off; return select(l.equal(uint(0)), t.x, select(l.equal(uint(1)), t.y, select(l.equal(uint(2)), t.z, t.w))) as any }
-  const inv = code.shiftRight(uint(13)).equal(uint(0)).or(code.shiftRight(uint(13)).equal(uint(3)))
+  const weight = (off = false) => { const id = code.bitAnd(uint(8191)), t: any = textureLoad(fade.tex, ivec2(id.mod(uint(FADE)).toInt(), id.div(uint(FADE)).toInt())), l = code.shiftRight(uint(13)); void off; return select(l.equal(uint(0)), t.x, select(l.equal(uint(1)), t.y, select(l.equal(uint(2)), t.z, select(l.equal(uint(3)), t.w, float(1))))) as any }
+  const inv = code.shiftRight(uint(13)).equal(uint(0)).or(code.shiftRight(uint(13)).greaterThanEqual(uint(3)))
   const dither: any = fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715)))))
   /** Hides cells that another level draws. */
   const shown = (pos: any, soft: boolean) => select(weight().lessThan(soft ? 0.002 : 0.5), vec3(0), pos)

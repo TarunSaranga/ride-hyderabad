@@ -3,7 +3,7 @@
 //   i8  x4  normal and mode                                                          u8  x8  A and B, meaning by mode
 // Wall uv: x in bays / 256, y = (metres above the ground floor + 8) / 256.
 import { cellHash, CELL, type P2, type Plan, type Wall, plantRoom } from './plan.ts'
-export const LV = { CITY: 0, NEAR: 1, CLOSE: 2, EXTRA: 3 } as const
+export const LV = { CITY: 0, NEAR: 1, CLOSE: 2, EXTRA: 3, /** the light mesh of a far block: always shown whole, its cell does not count (far.ts) */ FAR: 4 } as const
 /** 0..10 wall with drawn openings by pattern, 32..42 the same wall when its openings are real holes. */
 export const MODE = { HOLES: 32, PANE: 17, SHOPS: 18, STILT: 19, LOBBY: 20, ROOF: 21, SIGN: 22, PAINT: 23, SHEET: 24, CLOTH: 25, NET: 26, SHUTTER: 27, PLINTH: 28 } as const
 export interface SkinOut { a: Uint16Array; n: Int8Array; c: Uint8Array; index: Uint16Array | Uint32Array; nv: number; ni: number; o: [number, number, number]; s: number; sphere: [number, number, number, number]; /** pieces of 256 m: [first index, count, x, y, z, radius] each */ split?: number[]; /** the same for the rooftop clutter */ clutter?: number[]; /** index count of walls and roofs; rooftop clutter follows */ base?: number }
