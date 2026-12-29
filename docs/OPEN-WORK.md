@@ -26,7 +26,7 @@ This is what the project is open source for. Today the map is HITEC City (4.5 by
 
 - **Phones first.** On simulated mobile data (12 Mbit/s) the ride begins after 30 s or more. Every megabyte and every second less counts.
 - **Frames:** the slowest one percent takes 15 to 16 ms on an M4 Mac at the start and on the bridge. The goal is under 12.
-- **Loading on a computer:** the first visit takes 13 to 17 s until the ride begins. The goal is 8.
+- **Loading on a computer:** the first visit took 13 to 17 s on an M4 Mac until the ride begins. On 29 December a modelled visit got a third shorter (`?early=0` against without, see the [log](research/perf-log.md)); somebody with a graphics chip should time it. The goal is 8. What is left is mostly the 40 MB of files.
 - **Memory:** 614 to 1,041 MB of JavaScript heap were measured. The goal is under 500.
 - **Shafts of sunlight** (`src/sky/shafts.ts`, quality 2 and 3) were never timed on a graphics chip. Compare `npm run perf` with and without `?shafts=0`.
 
