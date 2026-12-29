@@ -21,13 +21,15 @@ import { Parked } from './parked'
 import { loadMarks, VEHICLE_KINDS } from '../people/marks'
 import { sortMarks } from './stands'
 import { Signals } from './signals'
-import { AREA, K, TYPES, dive } from './types'
+import { AREA, K, TYPES } from './types'
+import { Springs } from './springs'
+import { Bumps } from '../bike/physics'
 import { MODE, TrafficSim } from './sim'
 
 const SEATS = 3, NK = TYPES.length, TWO_PI = Math.PI * 2, HORN: Record<string, string> = { hatch: 'car', sedan: 'car', suv: 'car', lcv: 'car', van: 'bus' }, HUM: Record<string, EngineKind> = { hatch: 'car', sedan: 'car', suv: 'car', lcv: 'car', van: 'bus' }
 let S: TrafficSim | null = null, D: TrafficDraw | null = null, L: Library, cap = 0, drawMs = 0, jx = 1e9, jz = 1e9, frameNo = 0, setHum: ((id: number, k: EngineKind) => void) | null = null, sound: AudioApi | null = null, M: Metro | null = null, cab = -1, mid2 = -1, /** boards and numbers of the trains, train.ts */ signs: number[] = [], /** open cars and their two sets of leaves: cab right, cab left, middle */ openCar = new Int16Array(9), signalT = 0
 /** what the springs and the eye remember of each vehicle */
-let fresh: Fresh, head: Float32Array, turn: Float32Array, bp: Float32Array, br: Float32Array, lean: Float32Array, rolled: Float32Array, steer: Float32Array, brake: Float32Array, lodOf: Uint8Array, /** drawn with the finest model now */ fine: Uint8Array, /** packets of the thinned level it was drawn with */ bits: Uint8Array
+let fresh: Fresh, head: Float32Array, turn: Float32Array, /** how far the body stands off its wheels: springs.ts */ sp: Springs, bp: Float32Array, br: Float32Array, lean: Float32Array, rolled: Float32Array, steer: Float32Array, brake: Float32Array, lodOf: Uint8Array, /** drawn with the finest model now */ fine: Uint8Array, /** packets of the thinned level it was drawn with */ bits: Uint8Array
 /** its row in the damage table, and who is out: 1 the driver, 2 everybody */ let hurtOf: Uint8Array, away: Uint8Array; const harm = new Harm(); /** what lies on the road or has burnt out */ let W: Hurts | null = null
 /** people on it: shape, seat and headgear, SEATS a vehicle */
 let who: Int16Array, seat: Int8Array, gear: Uint8Array, /** how far a bus's front door is open, 0 to 1 */ door: Float32Array
@@ -43,7 +45,7 @@ function body(o: number, u: number) {
 }
 /** Where a point of the vehicle is in the world: the same turns as in the shader. */
 const at = { x: 0.5, y: 0.5, z: 0.5 }
-function place(v: Float32Array, c: { x: number; y: number; z: number }) { const cx = c.x, cy = c.y, cz = c.z, h = v[3], g = v[4] + v[6], lean = v[5] + v[7], cl = Math.cos(lean), sl = Math.sin(lean), cg = Math.cos(g), sg = Math.sin(g), ch = Math.cos(h), sh = Math.sin(h), a = cx * cl + cy * sl, b = cy * cl - cx * sl, e = b * cg - cz * sg, f = b * sg + cz * cg; at.x = v[0] + a * ch - f * sh; at.y = v[1] + e; at.z = v[2] + a * sh + f * ch }
+function place(v: Float32Array, c: { x: number; y: number; z: number }) { const cx = c.x, cy = c.y, cz = c.z, h = v[3], g = v[4] + v[6], lean = v[5] + v[7], cl = Math.cos(lean), sl = Math.sin(lean), cg = Math.cos(g), sg = Math.sin(g), ch = Math.cos(h), sh = Math.sin(h), a = cx * cl + cy * sl, b = cy * cl - cx * sl + v[11], e = b * cg - cz * sg, f = b * sg + cz * cg; at.x = v[0] + a * ch - f * sh; at.y = v[1] + e; at.z = v[2] + a * sh + f * ch }
 const cam = { px: 0.5, py: 0.5, pz: 0.5, m: new Float32Array(16), th: 0.5, tw: 0.5 }
 const RIDER: Record<string, string> = { scooter: 'p-scooter', bike_commuter: 'p-bike', bike_classic: 'p-classic', bicycle: 'p-cycle', auto: 'p-auto' } // not the goods three-wheeler: its cab is closed and its panes are dark, as on every lorry; a driver nobody can see only put his toes through the sheet metal
 
@@ -59,7 +61,7 @@ function fill(i: number, ctx: Ctx) {
 /** A new vehicle in place i: paint, plate, and who sits on it. */
 function dress(i: number, ctx: Ctx) {
   const s = S!, d = D!, t = TYPES[s.type[i]], u = s.seed[i], r = (k: number) => { const v = Math.sin(u * 613.7 + k * 41.17) * 24634.63; return v - Math.floor(v) }, sh = L.shapes[s.type[i]], side = s.area[s.sg[i * 4]] === AREA.SIDE, hot = ctx.env.hour > 10 && ctx.env.hour < 17
-  harm.clear(hurtOf[i]); hurtOf[i] = away[i] = 0; W?.forget(i); head[i] = Math.atan2(s.hx[i], -s.hz[i]); turn[i] = bp[i] = br[i] = lean[i] = steer[i] = brake[i] = door[i] = 0; rolled[i] = r(1) * 3; lodOf[i] = 9; dressVehicle(d.pal, i, t, u, s.tag[i]); for (const k of [0, 1]) { const q = k ? sh.plates.rear : sh.plates.front; if (q) dressPlate(d.pal, cap * (1 + SEATS + k) + i, t, u, s.tag[i], q.w / q.h < 3) } d.palDirty = true
+  harm.clear(hurtOf[i]); hurtOf[i] = away[i] = 0; W?.forget(i); head[i] = Math.atan2(s.hx[i], -s.hz[i]); sp.forget(i); turn[i] = lean[i] = steer[i] = brake[i] = door[i] = 0; rolled[i] = r(1) * 3; lodOf[i] = 9; dressVehicle(d.pal, i, t, u, s.tag[i]); for (const k of [0, 1]) { const q = k ? sh.plates.rear : sh.plates.front; if (q) dressPlate(d.pal, cap * (1 + SEATS + k) + i, t, u, s.tag[i], q.w / q.h < 3) } d.palDirty = true
   for (let k = 0; k < SEATS; k++) who[i * SEATS + k] = slot[i * SEATS + k] = -1; const pose = RIDER[t.model]; if (t.car) dressPerson(d.pal, cap + i * SEATS, u, r(9) < 0.12, 0, side, hot); /* who drives it */ if (!pose) return
   const c = crewOf(t, u, ctx.env.hour, sh.seats.length > 1, !!sh.box); sit(ctx, i, 0, 0, pose, c.woman, t.key === 'auto' || t.key === 'lcv' ? 2 : c.food ? 4 : 0); if (c.pillion) sit(ctx, i, 1, 1, c.pillion === 3 ? 'p-aside' : 'p-pillion', c.pillion > 1, 1)
   if (t.key === 'auto') fill(i, ctx)
@@ -81,7 +83,7 @@ function pool(d: TrafficDraw, i: number, t: (typeof TYPES)[number]) {
   for (let q = 0; q < N; q++) { const a = a0 + st * (q + 1), yb = G0.at(x + sn * a, z - cs * a, ya + 0.5).y, m = a - st / 2; w[0] = x + sn * m; w[1] = (ya + yb) / 2; w[2] = z - cs * m; w[7] = (yb - ya) / st; w[12] = -1 + 2 * q / N; w[13] = -1 + 2 * (q + 1) / N; d.strip(FXK.POOL); ya = yb }
 }
 /** One glowing lamp; size and colour are in d.w. `mid`: far away the pair melts into one in the middle. */
-function glow(d: TrafficDraw, l: { x: number; y: number; z: number }, mid: boolean) { const v = d.v, w = d.w, h = v[3], sn = Math.sin(h), cs = Math.cos(h), lx = mid ? 0 : l.x; w[0] = v[0] + lx * cs - l.z * sn; w[1] = v[1] + l.y - Math.tan(v[4]) * l.z; w[2] = v[2] + lx * sn + l.z * cs; d.quad(FXK.GLOW) }
+function glow(d: TrafficDraw, l: { x: number; y: number; z: number }, mid: boolean) { const v = d.v, w = d.w, h = v[3], sn = Math.sin(h), cs = Math.cos(h), lx = mid ? 0 : l.x; w[0] = v[0] + lx * cs - l.z * sn; w[1] = v[1] + v[11] + l.y - Math.tan(v[4] + v[6]) * l.z; w[2] = v[2] + lx * sn + l.z * cs; d.quad(FXK.GLOW) }
 /** Glow round lamps and the light they throw on the road. By day only brake lights and indicators glow, faintly. */
 function lights(d: TrafficDraw, i: number, sh: number, seen: boolean, ind: number) {
   const q = L.shapes[sh], t = TYPES[sh], v = d.v, w = d.w, dist = P[pDIST], fade = P[pFADE], night = nightF, brk = brake[i], dim = 0.18 + 0.82 * night; if (night > 0.3 && dist < 75 && t.key !== 'cycle') pool(d, i, t); if (!seen || dist > 260) return
@@ -93,11 +95,11 @@ function lights(d: TrafficDraw, i: number, sh: number, seen: boolean, ind: numbe
 }
 /** Body movement: eased, so that thinking every other frame does not show. */
 function sway(i: number, t: (typeof TYPES)[number]) {
-  const s = S!, dt = dtF, v = s.v[i], e = 1 - Math.exp(-dt * 7), e2 = 1 - Math.exp(-dt * 11), rate = Math.max(-1.6, Math.min(1.6, P[pDH] / dt)); turn[i] += (rate - turn[i]) * e2; rolled[i] += v * dt; const lat = turn[i] * v, a = Math.max(-6, Math.min(4, s.acc[i]))
+  const s = S!, dt = dtF, v = s.v[i], e2 = 1 - Math.exp(-dt * 11), rate = Math.max(-1.6, Math.min(1.6, P[pDH] / dt)); turn[i] += (rate - turn[i]) * e2; rolled[i] += v * dt; const lat = turn[i] * v
   const lock = t.two ? 0.12 + Math.min(v, 3) * 0.08 : 0.6 /* the hands of a rider do not follow the bars: 4 cm off at 0.12 */
   steer[i] += (Math.max(-lock, Math.min(lock, Math.atan2(t.wb * turn[i], Math.max(v, 0.7)))) - steer[i]) * e2
-  if (!t.two) lean[i] = Math.atan(s.bank[i])
-  if (t.two) lean[i] += (Math.max(-0.6, Math.min(0.6, Math.atan(lat / 9.8))) - lean[i]) * e; else { bp[i] += (dive(a, t.big) - bp[i]) * e; br[i] += (Math.max(-0.07, Math.min(0.07, -lat * (t.key === 'auto' ? 0.02 : 0.013))) - br[i]) * e }
+  sp.step(i, s.type[i], s, Math.hypot(s.x[i] - cam.px, s.y[i] - cam.py, s.z[i] - cam.pz), Math.max(-0.07, Math.min(0.07, -lat * (t.key === 'auto' ? 0.02 : 0.013))))
+  if (t.two) lean[i] += (Math.max(-0.6, Math.min(0.6, Math.atan(lat / 9.8))) - lean[i]) * (1 - Math.exp(-dt * 7)); else lean[i] = Math.atan(s.bank[i] + sp.cant[i])
   brake[i] += ((s.acc[i] < -0.35 || v < 0.15 && (s.seed[i] * 7 % 1) < 0.6 ? 1 : 0) - brake[i]) * Math.min(1, dt * 14)
 }
 function caster(row: number, shape: number, lod: number) { if (nCast < CAST) { cast[nCast * 2] = row; cast[nCast++ * 2 + 1] = lod + shape * 4 } }
@@ -143,10 +145,10 @@ function shell(d: TrafficDraw, row: number, sh: number, l: number, px: number, h
   const q = l > 0 ? L.shapes[sh].thin : undefined, raw = q ? packets(q.need, px) : -1; if (raw < 0) { d.add(row, sh, l); return 0 } const n = had && Math.abs(raw - had) < 0.7 ? had : Math.round(raw); d.first(row, q!.lod, n * 128); return n
 }
 function vehicle(i: number) {
-  const s = S!, d = D!, sh = s.type[i], t = TYPES[sh], x = s.x[i], y = s.y[i], z = s.z[i], h = Math.atan2(s.hx[i], -s.hz[i]); let dh = h - head[i]; if (dh > Math.PI) dh -= TWO_PI; else if (dh < -Math.PI) dh += TWO_PI; head[i] = h; if (dtF > 0) { P[pDH] = dh; sway(i, t) }
-  const dx = x - cam.px, dy = y + 0.8 - cam.py, dz = z - cam.pz, dist = Math.sqrt(dx * dx + dy * dy + dz * dz), R = s.hl[i] + 0.4, seen = inView(x, y + t.H / 2, z, R), shade = dist < 46 + R; if (!seen && !shade) return
+  const s = S!, d = D!, sh = s.type[i], t = TYPES[sh], x = s.x[i], z = s.z[i], h = Math.atan2(s.hx[i], -s.hz[i]); let dh = h - head[i]; if (dh > Math.PI) dh -= TWO_PI; else if (dh < -Math.PI) dh += TWO_PI; head[i] = h; if (dtF > 0) { P[pDH] = dh; sway(i, t) }
+  const y = s.y[i] + sp.lift[i], dx = x - cam.px, dy = y + 0.8 - cam.py, dz = z - cam.pz, dist = Math.sqrt(dx * dx + dy * dy + dz * dz), R = s.hl[i] + 0.4, seen = inView(x, y + t.H / 2, z, R), shade = dist < 46 + R; if (!seen && !shade) return
   const fade = Math.min(1, (s.time - s.born[i]) / 0.9), st = W?.state[i], dead = W!.dead(st), ind = dead ? 0 : s.ind[i], on = ind !== 0 && (s.time * 1.4 + s.seed[i] * 3) % 1 < 0.5 ? 1.8 : 0, v = d.v; P[pDIST] = dist; P[pFADE] = fade; P[pON] = on
-  v[0] = x; v[1] = y; v[2] = z; v[3] = h; v[4] = Math.atan(s.pitch[i]); v[5] = lean[i]; v[6] = bp[i]; v[7] = br[i]; v[8] = rolled[i]; v[9] = steer[i]; if (L.shapes[sh].doors?.length) { const open = s.mode[i] === MODE.DWELL && s.until[i] - s.time > 1 ? 1 : 0; door[i] = Math.max(0, Math.min(1, door[i] + (open ? dtF : -dtF) / 0.9)); v[9] += 4 * Math.round(door[i] * 64) } v[10] = fade; v[12] = v[13] = v[14] = 0; v[15] = 1
+  v[0] = x; v[1] = y; v[2] = z; v[3] = h; v[4] = Math.atan(s.pitch[i] + sp.grade[i]); v[5] = lean[i]; v[6] = bp[i]; v[7] = br[i]; v[11] = sp.up[i]; v[8] = rolled[i]; v[9] = steer[i]; if (L.shapes[sh].doors?.length) { const open = s.mode[i] === MODE.DWELL && s.until[i] - s.time > 1 ? 1 : 0; door[i] = Math.max(0, Math.min(1, door[i] + (open ? dtF : -dtF) / 0.9)); v[9] += 4 * Math.round(door[i] * 64) } v[10] = fade; v[12] = v[13] = v[14] = 0; v[15] = 1
   v[16] = (litF ? 0.4 : 0) + brake[i] * 1.3; v[17] = litF ? 2.4 : t.two && t.key !== 'cycle' ? 0.5 : 0; /* two-wheelers burn their headlamp by day too */ v[18] = ind === -1 || ind === 2 ? on : 0; v[19] = ind > 0 ? on : 0; if (st) { W!.bend(st, v); if (dead) v[16] = v[17] = 0 } d.hurt = hurtOf[i]; const row = d.put(sh, i); d.hurt = 0; if (row < 0) return
   // Level of detail by size on the screen, with some slack so that it does not flicker.
   const px = Math.max(t.H, t.L * 0.5) * HF / Math.max(1, dist), l0 = lodOf[i]; let l = px > nearF ? 0 : px > midF ? 1 : 2; if (l0 < 3 && l !== l0) { const u = l > l0 ? px * 1.12 : px * 0.9; if ((u > nearF ? 0 : u > midF ? 1 : 2) === l0) l = l0 } lodOf[i] = l
@@ -155,7 +157,7 @@ function vehicle(i: number) {
   if (seen && dist < 110) { const w = d.w, m = st && dead ? W!.aside(st) : 0; w[0] = v[0] + Math.cos(v[3]) * m; w[1] = y; w[2] = v[2] + Math.sin(v[3]) * m; w[4] = m ? 0.62 : t.W * 0.625 + 0.05; w[5] = s.hl[i] * 1.12; w[6] = v[3]; w[7] = v[4]; w[8] = w[9] = w[10] = 0; w[11] = (m ? 0.6 : t.two ? 0.42 : 0.9) * Math.min(1, (110 - dist) / 30) * fade * (st?.hop ? Math.max(0.1, 1 - st.hop.y) : 1); d.quad(FXK.SHADE) }
 }
 function draw(dt: number, ctx: Ctx) {
-  const s = S!, d = D!, q = ctx.quality.level; dtF = dt; nightF = ctx.env.night; HF = ctx.renderer.domElement.height / (2 * cam.th); nearF = [70, 95, 125, 150][q]; midF = [16, 20, 24, 28][q]; realF = REAL[q]; litF = nightF > 0.3 || ctx.env.rain > 0.4 || ctx.env.mist > 0.6
+  const s = S!, d = D!, q = ctx.quality.level; dtF = dt; sp.begin(dt); nightF = ctx.env.night; HF = ctx.renderer.domElement.height / (2 * cam.th); nearF = [70, 95, 125, 150][q]; midF = [16, 20, 24, 28][q]; realF = REAL[q]; litF = nightF > 0.3 || ctx.env.rain > 0.4 || ctx.env.mist > 0.6
   fineAt[3] = fineAt[2]; fineAt[0] = fineAt[1] = fineAt[2] = 1e9; if (wantK >= 0) fetchNear(ctx); wantD = 70; wantK = -1
   d.begin(); nCast = 0; dressed = 0; try { bodies?.begin() } catch (e) { lost(e) }
   for (let i = 0; i < cap; i++) if (s.on[i]) { const f = fresh.ask(s, i); if (f === NEW) dress(i, ctx); else if (f === SEATED && TYPES[s.type[i]].key === 'auto') fill(i, ctx); vehicle(i) }
@@ -208,7 +210,7 @@ function fallen(ctx: Ctx, s: TrafficSim, dt: number) {
 /** The player's own machine while nobody sits on it (src/bike). */ const OWN = 1
 /** Who sits on two-wheeler i, as they are drawn at this moment, for src/people: they are thrown off. The bodies belong to src/people/riders.ts; what they wear is read from its fields. */
 function riders(i: number): Thrown[] {
-  const s = S!, sh = s.type[i], t = TYPES[sh], out: Thrown[] = [], v = D!.v, R = bodies as any; v.fill(0); v[0] = s.x[i]; v[1] = s.y[i]; v[2] = s.z[i]; v[3] = head[i]; v[4] = Math.atan(s.pitch[i]); v[5] = lean[i]; v[6] = bp[i]; v[7] = br[i]; if (!R) return out
+  const s = S!, sh = s.type[i], t = TYPES[sh], out: Thrown[] = [], v = D!.v, R = bodies as any; v.fill(0); v[0] = s.x[i]; v[1] = s.y[i] + sp.lift[i]; v[2] = s.z[i]; v[3] = head[i]; v[4] = Math.atan(s.pitch[i] + sp.grade[i]); v[5] = lean[i]; v[6] = bp[i]; v[7] = br[i]; v[11] = sp.up[i]; if (!R) return out
   for (let k = 0; k < 2; k++) {
     const o = i * SEATS + k, w = who[o]; if (w < 0) break; const c = L.shapes[sh].seats[seat[o]] ?? L.shapes[sh].seats[0], b = body(o, s.seed[i]); if (!c || b < 0) continue; if (R.who?.[b] && clip[w] !== 'pillion_side') R.dress(b, R.who[b], true)
     const food = !!(gear[o] & 8), seed = Math.floor(s.seed[i] * 0x3fffffff) + k * 7919; place(v, c); out.push({ x: at.x, y: at.y, z: at.z, h: v[3], pitch: v[4] + v[6], roll: v[5] + v[7], vx: s.vx[i], vz: s.vz[i], clip: clip[w], phase: t.key === 'cycle' ? rolled[i] / 5.2 % 1 : (s.time * 0.21 + s.seed[i] * 9) % 1, fem: L.shapes[w].id.endsWith('-f'), seed: food ? foodSeed(seed, shirts) : seed, mesh: R.mesh[b], look: (R.d.palette as Uint8Array).slice(b * 64, b * 64 + 64), lid: R.helmet[b] })
@@ -235,8 +237,9 @@ const sys: System = {
     const net = new Net(ctx.roads, SIGNALS), want = parseInt(ctx.params.get('cars') ?? ''); cap = Number.isFinite(want) ? Math.min(200, want) : Math.min(150, Math.round(ctx.quality.p.cars * 1.37))
     net.setSurface(roadSurface(ctx.ground))
     S = new TrafficSim(net, new Signals(net), cap, 1 + Math.abs(parseInt(ctx.params.get('seed') ?? '1')))
-    const f = () => new Float32Array(cap); fresh = new Fresh(cap); head = f(); turn = f(); bp = f(); br = f(); lean = f(); rolled = f(); steer = f(); brake = f(); hurtOf = new Uint8Array(cap); away = new Uint8Array(cap); lodOf = new Uint8Array(cap); fine = new Uint8Array(cap); bits = new Uint8Array(cap); who = new Int16Array(cap * SEATS).fill(-1); seat = new Int8Array(cap * SEATS); gear = new Uint8Array(cap * SEATS); door = f(); slot = new Int16Array(cap * SEATS).fill(-1); own.fill(-1); used.fill(-9); bodies = null; clip = L.shapes.map(q => CLIP[q.id.replace(/-f$/, '')] ?? '')
-    D = new TrafficDraw(ctx, L, cap * (3 + SEATS) + 1 + PARK + 2, lamp, harm); W = new Hurts({ s: S, lib: L, harm, fresh, ground: ctx.ground, bus: ctx.bus, parked: () => Q, head, lean, bp, br, hurtOf, away, riders, passengers, seen: (x, y, z) => inView(x, y + 0.6, z, 4) }); bindBlows(W); for (const k of [0, 1]) dressBox(D.pal, cap * (3 + SEATS) + 1 + PARK + k, k); const spots: any = await ctx.assets.json('world/scatter/props_places.json').catch(() => null); mark(S, await ctx.assets.json('world/bumps.json').catch(() => []), ctx.ground.decks as any, spots?.stops, spots?.gates); boomNo = new Map(S.boomId.map((q, k) => [q, k])); void import('../props/api').then(m => { gateList = m.gates }).catch(() => {}); bind(S, (id, out) => { const i = fresh.place(id); return i >= 0 && !!S!.on[i] && paintAt(D!.pal, i, out) }); ground = ctx.ground; PLATE = ['plate-long', 'plate-long-f', 'plate-square', 'plate-square-f'].map(k => L.byId.get(k) ?? 0)
+    const breakers = await ctx.assets.json('world/bumps.json').catch(() => []); sp = new Springs(cap, TYPES, ctx.ground, new Bumps(Array.isArray(breakers) ? breakers : [])); bp = sp.nose; br = sp.side
+    const f = () => new Float32Array(cap); fresh = new Fresh(cap); head = f(); turn = f(); lean = f(); rolled = f(); steer = f(); brake = f(); hurtOf = new Uint8Array(cap); away = new Uint8Array(cap); lodOf = new Uint8Array(cap); fine = new Uint8Array(cap); bits = new Uint8Array(cap); who = new Int16Array(cap * SEATS).fill(-1); seat = new Int8Array(cap * SEATS); gear = new Uint8Array(cap * SEATS); door = f(); slot = new Int16Array(cap * SEATS).fill(-1); own.fill(-1); used.fill(-9); bodies = null; clip = L.shapes.map(q => CLIP[q.id.replace(/-f$/, '')] ?? '')
+    D = new TrafficDraw(ctx, L, cap * (3 + SEATS) + 1 + PARK + 2, lamp, harm); W = new Hurts({ s: S, lib: L, harm, fresh, ground: ctx.ground, bus: ctx.bus, parked: () => Q, head, lean, bp, br, hurtOf, away, riders, passengers, seen: (x, y, z) => inView(x, y + 0.6, z, 4) }); bindBlows(W); for (const k of [0, 1]) dressBox(D.pal, cap * (3 + SEATS) + 1 + PARK + k, k); const spots: any = await ctx.assets.json('world/scatter/props_places.json').catch(() => null); mark(S, breakers, ctx.ground.decks as any, spots?.stops, spots?.gates); boomNo = new Map(S.boomId.map((q, k) => [q, k])); void import('../props/api').then(m => { gateList = m.gates }).catch(() => {}); bind(S, (id, out) => { const i = fresh.place(id); return i >= 0 && !!S!.on[i] && paintAt(D!.pal, i, out) }); ground = ctx.ground; PLATE = ['plate-long', 'plate-long-f', 'plate-square', 'plate-square-f'].map(k => L.byId.get(k) ?? 0)
     if (ctx.params.get('metro') !== '0') {
       const deck = (name: string) => ctx.ground.decks.find(d => d.name === name); for (const l of LINES) { const r = deck(l.deck); if (r) lines.push(new Metro(r.pts, l)) } M = lines[0] ?? null
       const main = deck(LINES[1].deck), lead = deck(LEAD); if (main && lead) { const { DepotTrain, stabled } = await import('../areas/miyapur/depot-train.ts'); lines.push(new DepotTrain(main, lead), ...stabled((x, z) => ctx.ground.base(x, z))) }
