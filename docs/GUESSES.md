@@ -37,6 +37,7 @@ A guess in the code is marked `// guess:` (or `# guess:`); `grep -rnE "guess" sr
 - Traffic: counts by kind of vehicle are sourced (`research/street/traffic.md`); headways of the metro, parked vehicles at the kerb, share of women riders, company
   bus colours, city bus colours and bus numbers are guesses.
 - People: speeds and shares are mostly sourced (`research/street/people.md`); the hours between the known ones, clothes colours, dogs' habits are guesses.
+- Weather: the months follow measured normals; the share of storms, hail and fog, the squalls and how fast floods drain are guesses (`research/weather.md`).
 - Sound: loudness and mix by ear; nobody has published recordings with levels for these streets (`research/street/sound.md`).
 - Light: haze, glow of the night sky and share of broken lamps are set by eye against photos (`research/street/light-weather.md`).
 

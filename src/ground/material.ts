@@ -3,7 +3,7 @@
 import { GroundMaterial, type GroundSurf } from './light'
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter, MeshStandardNodeMaterial, NearestFilter, NoColorSpace, RepeatWrapping, RGBAFormat, UnsignedByteType, Vector3, Vector4, type Texture } from 'three/webgpu'
 import { Fn, If, abs, attribute, bool, cameraPosition, clamp, cos, cross, dFdx, dFdy, dot, exp, float, floor, fract, int, ivec2, length, max, min, mix, mod, normalize, positionGeometry, pow, property, renderGroup, select, sin, smoothstep, sqrt, step, texture, transformNormalToView, uniform, uniformArray, varying, vec2, vec3, vec4 } from 'three/tsl'
-import { PUD } from './puddle'
+import { PUD, softRain } from './puddle'
 import type { Ctx } from '../core/types'
 import { SURF } from '../core/surfaces'
 import { SOLIDS } from '../core/texindex'
@@ -21,8 +21,10 @@ export const dimLight = (alb: any, light: any, keep: any = float(0)) => { const 
 const T = (v: any): any => v // TSL's types are stricter than its maths
 export interface GroundUniforms { headPos: any; headDir: any; head: any; info: any; /** How far relief and fine grit reach: 1 on quality 2 and 3, less below (index.ts). */ detail: any; /** box round the lake (least x, least z, most x, most z) and its level: mud and litter at the water line */ lake: any; lakeY: any }
 export interface GroundMats { ground: MeshStandardNodeMaterial; /** the same for bridges */ deck?: MeshStandardNodeMaterial; /** for tiles and decks past the near ring */ mid: MeshStandardNodeMaterial; /** shade under people and vehicles at night */ shade?: Shade | null; u: GroundUniforms; setNoise(d: Uint8Array): void; /** false until every texture layer is on the GPU */ full(on: boolean): void; info: Texture; /** slow brightness drift by world position (x, -z), shared with the far ground */ drift(q: any): any }
+/** Share of a mirage at a point: 0 above some 0.8 degrees between road and eye, full below 0.4, its edge trembling with the rising air. guess: how much it mirrors */
+const hot = (p: any, slope: any, e: any) => T(e.heat).mul(smoothstep(0.014, 0.0065, T(slope).add(sin(T(p).x.mul(0.31).add(T(p).z.mul(0.23)).add(T(e.time).mul(2.1))).mul(0.0011)).add(sin(T(p).x.mul(0.9).sub(T(p).z.mul(1.1)).add(T(e.time).mul(3.7))).mul(0.0006)))).mul(0.85)
 export function groundMaterials(ctx: Ctx): GroundMats {
-  const e = ctx.env.u as any, mats = ctx.mats as any, off = new Set((ctx.params.get('gx') ?? '').split('-')), wear = !off.has('nowear'), rain = off.has('rain') /* trial: soft puddle edges, darker wet tarmac, and what stands behind it mirrored in both */, aerial = off.has('aerial') /* trial: colours of the ground by the aerial pictures, light and dark roads (looks.ts, tones.ts) */, dark = off.has('dark') /* trial: the road class counts for lamps only, not for the floor of light */ // ?gx=flat-noover: parts left out, for measuring only
+  const e = ctx.env.u as any, mats = ctx.mats as any, off = new Set((ctx.params.get('gx') ?? '').split('-')), wear = !off.has('nowear'), rain = softRain(ctx) /* soft puddle edges, darker wet tarmac, and what stands behind it mirrored in both */, aerial = off.has('aerial') /* trial: colours of the ground by the aerial pictures, light and dark roads (looks.ts, tones.ts) */, dark = off.has('dark') /* trial: the road class counts for lamps only, not for the floor of light */ // ?gx=flat-noover: parts left out, for measuring only
   const shade = new Shade()
   const noiseTex = new DataTexture(new Uint8Array(256 * 256 * 4).fill(128), 256, 256, RGBAFormat, UnsignedByteType); noiseTex.wrapS = noiseTex.wrapT = RepeatWrapping; noiseTex.minFilter = LinearMipmapLinearFilter; noiseTex.magFilter = LinearFilter; noiseTex.generateMipmaps = true; noiseTex.colorSpace = NoColorSpace; noiseTex.anisotropy = 4; noiseTex.needsUpdate = true
   if (aerial) useAerial()
@@ -249,10 +251,10 @@ export function groundMaterials(ctx: Ctx): GroundMats {
       const pores = select(hard.or(struct), float(rain ? 0.42 : 0.52), float(0.62)), film = smoothstep(0, 0.45, wet.add(hgt.oneMinus().sub(0.5).mul(0.2))).mul(mix(float(0.55), float(1), up)); col.mulAssign(mix(float(1), pores, film.mul(painted.mul(0.6).oneMinus()))); rou.assign(mix(rou, rou.mul(0.42).add(0.07).add(hgt.sub(0.5).mul(0.12)), film)) /* a film over rough stone, not a mirror: only the pits fill */; lean.assign(film.mul(0.14)); if (rain) { rou.assign(mix(rou, max(rou.sub(0.1), 0.2), film.mul(select(hard, 1, 0)))); mir.assign(film.mul(up).mul(select(hard, 0.85, 0.5))) }
       If(up.greaterThan(0.2).and(struct.not().or(id.equal(ST.BAND).not())), () => {
         // Puddles lie along the kerb, in the wheel ruts and in hollows: the rule is in puddle.ts, where the wheels ask it too.
-        const hol = inf.w.mul(255 / 160).sub(0.5).mul(select(onDeck, 0, 1)), low = hol.clamp(-0.35, 0.5).mul(PUD.hollow).add(n1.z.mul(PUD.blotch)).add(n0.y.mul(PUD.slow)).add(track.mul(PUD.rut)).add(select(hard, float(1.2).sub(edge).clamp(0, 1).mul(PUD.edge), 0)).add(float(0.5).sub(hgt).mul(0.1)).add(wetHold).sub(rain ? retro.mul(PUD.proud) : 0).toVar(), th = mix(float(PUD.half), float(PUD.full), wet.sub(0.5).mul(2)), where = smoothstep(150, 90, dist).mul(rain ? smoothstep(PUD.steep, PUD.level, length(N.xz)) : smoothstep(0.985, 0.998, N.y)).mul(select(road.or(id.greaterThan(10.5)), 1, 0.6)).toVar(); pud.assign(smoothstep(th, th.add(rain ? 0.03 : 0.045), low).mul(where))
+        const hol = inf.w.mul(255 / 160).sub(0.5).mul(select(onDeck, 0, 1)), low = hol.clamp(-0.35, 0.5).mul(T(e.flood).mul(PUD.sink).add(PUD.hollow)).add(n1.z.mul(PUD.blotch)).add(n0.y.mul(PUD.slow)).add(track.mul(PUD.rut)).add(select(hard, float(1.2).sub(edge).clamp(0, 1).mul(PUD.edge), 0)).add(float(0.5).sub(hgt).mul(0.1)).add(wetHold).sub(rain ? retro.mul(PUD.proud) : 0).toVar(), th = mix(float(PUD.half), float(PUD.full), wet.sub(0.5).mul(2)).sub(T(e.flood).mul(PUD.rise)).toVar(), where = smoothstep(150, 90, dist).mul(rain ? smoothstep(PUD.steep, PUD.level, length(N.xz)) : smoothstep(0.985, 0.998, N.y)).mul(select(road.or(id.greaterThan(10.5)), 1, 0.6)).toVar(); pud.assign(smoothstep(th, th.add(rain ? 0.03 : 0.045), low).mul(where))
         // Round the water the stone is soaked for a hand or two: darker and smoother, and so the edge comes on softly.
         if (rain) { const rim = T(smoothstep(th.sub(0.07), th, low).mul(where)).toVar(); col.mulAssign(float(1).sub(rim.mul(0.3))); rou.assign(mix(rou, min(rou, 0.2), rim)); mir.assign(max(mir, rim)) }
-        If(pud.greaterThan(0.01), () => { if (rain) mir.assign(max(mir, pud)); col.assign(mix(col, col.mul(0.55).add(vec3(0.012, 0.01, 0.007)), pud)); rou.assign(mix(rou, float(0.035), pud)); nor.mulAssign(pud.oneMinus()); flatN.assign(pud); lean.mulAssign(pud.oneMinus()); met.mulAssign(pud.oneMinus()) })
+        If(pud.greaterThan(0.01), () => { if (rain) mir.assign(max(mir, pud)); col.assign(mix(col, mix(col.mul(0.55).add(vec3(0.012, 0.01, 0.007)), vec3(0.135, 0.092, 0.052) /* guess: red-brown soil in the flood */, T(smoothstep(0.04, 0.3, low.sub(th))).mul(T(e.flood)).mul(0.85)), pud)); rou.assign(mix(rou, float(0.035), pud)); nor.mulAssign(pud.oneMinus()); flatN.assign(pud); lean.mulAssign(pud.oneMinus()); met.mulAssign(pud.oneMinus()) })
         If(T(e.rain).greaterThan(0.01).and(dist.lessThan(30)), () => { // rings where drops land: two grids of cells, each ring lives a second
           const rings = T(ripples(P.xz, e.rain))
           nor.addAssign(rings.mul(vec2(-1, 1)).mul(pud.mul(0.8).add(0.2)).mul(smoothstep(30, 14, dist)))
@@ -290,6 +292,8 @@ const R = T(dir.negate().reflect(normalize(vec3(0, 1, 0).add(look.sub(N).mul(0.3
     })
     // Between houses the ground sees less of the sky, and some light from their walls.
     if (!off.has('nobake')) { const bk = T(baked(P)).toVar(); emi.addAssign(gCol.mul(met.oneMinus()).mul(bk.xyz).mul(gAo)); gAo.mulAssign(bk.w) }
+    // A hot road mirrors the sky just above it: seen at less than about a degree, bright patches lie on the tarmac like water and run away as one comes near.
+    if (!off.has('nohot')) If(T(e.heat).greaterThan(0.05).and(hard).and(up.greaterThan(0.5)).and(dist.greaterThan(35)), () => { const k = T(hot(P, dot(dir, N), e)).toVar(); emi.assign(mix(emi, T(mix(e.hazeAway, e.hazeSun, 0.4)), k)); gCol.mulAssign(k.oneMinus()); gRou.assign(mix(gRou, float(1), k)) })
     gEmi.assign(emi); void dir; void pow; void clamp; void cos; void close
     return vec4(gCol, 1)
   })
@@ -309,6 +313,7 @@ const R = T(dir.negate().reflect(normalize(vec3(0, 1, 0).add(look.sub(N).mul(0.3
     const wet = T(e.wet), up = smoothstep(0.75, 0.97, N.y), n = T(e.night), alb = T(col.mul(mix(float(1), float(0.6), smoothstep(0, 0.45, wet).mul(up)))).toVar()
     mNor.assign(N); mEye.assign(normalize(T(cameraPosition).sub(vP))); mCol.assign(alb); mRou.assign(mix(t.w, float(0.42), smoothstep(0, 0.5, wet).mul(up))); mEmi.assign(select(id.equal(ST.LIGHT), vec3(1, 0.93, 0.8).mul(3.2), dimLight((dark ? alb : alb.mul(tarNight(id, vB.w.greaterThan(0.9), mEye.y))).mul(tarDay(id)), T(T(lampLight(vP, N, n)).mul(dark ? tarNight(id, vB.w.greaterThan(0.9), mEye.y).mul(0.6) : 0.6).add(CITY.mul(n))).toVar())))
     const bk = T(baked(vP)).toVar(); mAo.assign(bk.w); mEmi.addAssign(alb.mul(bk.xyz))
+    if (!off.has('nohot')) If(T(e.heat).greaterThan(0.05).and(id.greaterThan(0.5)).and(id.lessThan(3.5)).and(up.greaterThan(0.5)), () => { const k = T(hot(vP, dot(mEye, N), e)).toVar(); mEmi.assign(mix(mEmi, T(mix(e.hazeAway, e.hazeSun, 0.4)), k)); mCol.mulAssign(k.oneMinus()); mRou.assign(mix(mRou, float(1), k)) })
     return vec4(mCol, 1)
   })
   mid.positionNode = m.positionNode; mid.colorNode = farMain(); mid.roughnessNode = mRou; mid.emissiveNode = mEmi; if (std) mid.aoNode = mAo; mid.normalNode = transformNormalToView(normalize(vN))

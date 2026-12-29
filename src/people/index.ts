@@ -182,7 +182,7 @@ const sys: System = {
     const c = C; if (!c || !D) return; const p = ctx.player, t0 = performance.now(); ctx.camera.getWorldDirection(fwd)
     R.x = p.x; R.y = p.y; R.z = p.z; R.vx = p.vx; R.vz = p.vz; R.speed = Math.abs(p.speed); R.heading = p.heading * Math.PI / 180; R.crash = p.mode === 'crash'; R.free = p.mode === 'free'; R.foot = p.mode === 'walk'; R.cx = ctx.camera.position.x; R.cz = ctx.camera.position.z; const l = Math.hypot(fwd.x, fwd.z) || 1; R.fx = fwd.x / l; R.fz = fwd.z / l; lies(ctx)
     if (test === 'lineup') lineup(c, ctx, dt); else {
-      vehicles(ctx, c); rows?.update(dt, R); c.update(dt, R, ctx.env.hour, ctx.env.rain); L?.fade(dt, c)
+      vehicles(ctx, c); c.heat = ctx.env.heat; c.fog = ctx.env.fog; rows?.update(dt, R); c.update(dt, R, ctx.env.hour, ctx.env.rain); L?.fade(dt, c)
       if (S && Math.hypot(R.x - jx, R.z - jz) > 60) { K.update(c, S, R); S.update(c, R, true); c.refill(); c.update(0, R, ctx.env.hour, ctx.env.rain); nextSpots = c.time + 0.5 } else if (S && c.time > nextSpots) { nextSpots = c.time + 0.25; S.update(c, R); K.update(c, S, R) } jx = R.x; jz = R.z
       if (A) { A.update(dt, R, ctx.env.hour, ctx.env.rain); noises(ctx, A) } speak(ctx, c, dt)
     }

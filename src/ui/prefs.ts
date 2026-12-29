@@ -1,11 +1,14 @@
 // What the player chose, kept in this browser. Other systems may read it: import { prefs, onPrefs } from '../ui/prefs'.
 import type { BusName } from '../audio/api'
+import type { Season } from '../weather/climate'
+import type { Kind } from '../weather/plan'
 export type VolumeBus = BusName | 'master'
 export interface Prefs {
   /** 0..3, or -1 to let the game decide */ quality: number; /** drop resolution when frames run long */ adapt: boolean; /** smear what goes by, where the quality has it (core/blur.ts) */ blur: boolean
   units: 'km' | 'mi'; camera: 'chase' | 'ride' | 'close' | 'cine'; northUp: boolean; clock24: boolean; subtitles: boolean
   vehicle: '' | 'cycle' | 'scooter' | 'bullet'
   /** game hours that pass in a second: 1/60 is an hour a minute, 0 stands still */ timeFlow: number
+  /** the weather: 'live' follows the season, or one kind held (src/weather/plan.ts) */ weather: Kind; /** 'now' is the real month in Hyderabad */ season: Season
   /** how quickly the bars and how hard the brakes answer, 0.5 to 2 */ steerSense: number; brakeSense: number
   /** 0..1, only where changed */ vol: Partial<Record<VolumeBus, number>>
   /** action id -> key code, only where changed */ keys: Record<string, string>
@@ -13,7 +16,7 @@ export interface Prefs {
   /** hints already used once */ known: Record<string, 1>
 }
 const KEY = 'hyd.ui.1'
-const start = (): Prefs => ({ quality: -1, adapt: true, blur: !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches), units: 'km', camera: 'chase', northUp: false, clock24: false, subtitles: true, vehicle: '', timeFlow: 1 / 60, steerSense: 1, brakeSense: 1, vol: {}, keys: {}, thumbs: '', known: {} })
+const start = (): Prefs => ({ quality: -1, adapt: true, blur: !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches), units: 'km', camera: 'chase', northUp: false, clock24: false, subtitles: true, vehicle: '', timeFlow: 1 / 60, weather: 'live', season: 'now', steerSense: 1, brakeSense: 1, vol: {}, keys: {}, thumbs: '', known: {} })
 const read = (): Prefs => { const d = start(); try { const s = JSON.parse(localStorage.getItem(KEY) ?? '{}'); return { ...d, ...s, vol: { ...s.vol }, keys: { ...s.keys }, known: { ...s.known } } } catch { return d } }
 export const prefs: Prefs = read()
 const subs: ((p: Prefs, what: string) => void)[] = []

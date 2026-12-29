@@ -7,7 +7,7 @@
 import { AREAS } from './geo.ts'
 import { inArea } from './join.ts'
 /** The order in which a phone starts: what works long and downloads little first, meanwhile the large files arrive. What a system needs (`after`) still goes before it. */
-export const ORDER = ['ground', 'sky', 'landmarks', 'build', 'towers', 'water', 'props', 'traffic', 'bike', 'people', 'veg', 'audio', 'blast', 'game', 'ui']
+export const ORDER = ['ground', 'sky', 'weather', 'landmarks', 'build', 'towers', 'water', 'props', 'traffic', 'bike', 'people', 'veg', 'audio', 'blast', 'game', 'ui']
 const CARS = 'auto auto_cargo bicycle bike_classic bike_commuter bus_city bus_staff hatch_micro hatch_modern mini_truck mpv scooter sedan_city sedan_mid suv_box suv_ladder suv_soft tanker truck'.split(' ')
 /** What the plants' worker reads besides its small list; `half`: Quality.small. */
 export const VEG = (half: boolean) => ['models.bin.gz', ...['leaf', 'imp'].flatMap(n => ['col', 'cut', 'dat'].map(k => `${n}-${k}${half ? '.s' : ''}.webp`))].map(f => 'assets/veg/' + f)

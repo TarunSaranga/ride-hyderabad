@@ -13,7 +13,7 @@ import { HORNS, SIGNALS } from './places.ts'
 import { AREA, busyAt, busyOn, K, mixAt, TYPES, type VType } from './types.ts'
 
 export interface Me { x: number; y: number; z: number; /** unit vector the player faces */ hx: number; hz: number; vx: number; vz: number; hl: number; hw: number; /** 0 not there, 1 riding, 2 lying in the road */ state: number }
-export interface World { hour: number; /** 0..1 */ rain: number; wet: number }
+export interface World { hour: number; /** 0..1 */ rain: number; wet: number; /** water standing on the road */ flood?: number; /** 0..1, how far fog or dust shorten the sight */ blind?: number }
 /** CONTRA: a two-wheeler riding against a one-way carriageway along the kerb, to save a U-turn */
 /** Seconds over which horns are counted. */ const HEAR = 40
 export const MODE = { DRIVE: 0, DWELL: 1, SHELTER: 2, ENDED: 3, CONTRA: 4, /** hit by somebody on foot: stands until `until`, or until release() */ HELD: 5 } as const
@@ -320,7 +320,7 @@ export class TrafficSim {
   private think(i: number) {
     if (this.beyond(i) > 0) return
     const t = this.types[this.type[i]], f = this.f, rain = this.world.rain, link = this.sg[i * 4], onLink = !this.net.con[link]
-    this.self = i; this.who = -1; this.cause = WHY.FREE; f[fV] = this.v[i]; f[fSLOW] = 1 - 0.27 * Math.max(rain, this.world.wet * 0.45); f[fT] = t.T * (1 + 0.35 * rain)
+    this.self = i; this.who = -1; this.cause = WHY.FREE; f[fV] = this.v[i]; f[fSLOW] = (1 - 0.27 * Math.max(rain, this.world.wet * 0.45)) * (1 - 0.3 * (this.world.flood ?? 0)) * (1 - 0.3 * (this.world.blind ?? 0)) /* guess: both shares */; f[fT] = t.T * (1 + 0.35 * rain)
     const n = this.path(i, t); this.bends(i, t, n); if (this.me.state === 2) this.mind(i, t, link, onLink); const nn = this.gather(i, n, t); this.touch(i, nn); f[fD] = onLink ? this.net.len[link] - this.s[i] : 0
     if (onLink) this.wish(i, t, link); else { f[fWANT] = 0; f[fURGE] = 0.05 }
     this.across(i, t, nn, link, onLink); if (this.mode[i] === MODE.DRIVE) this.rules(i, t, link, onLink); else this.rest(i, t, link)
