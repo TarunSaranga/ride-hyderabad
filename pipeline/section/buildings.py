@@ -4,7 +4,8 @@ heights from the open height map of mid 2023.
     HYD_AREA=<id> python pipeline/section/buildings.py      -> buildings/all.json and towers.json of the area
 
 What is known of single buildings goes into files in pipeline/<area>/, all optional: readings.json {'buildings': {id: what was seen}, 'outlines': {id: corners set by hand},
-'gone': [ids]}, boards.json (shop boards read from the street, see miyapur/boards.py), laser.json (roofs measured by laser), towers.json {id: recipe}."""
+'gone': [ids]}, boards.json (shop boards read from the street, see miyapur/boards.py), laser.json (roofs measured by laser), mass.json (buildings that only the height map shows,
+section/mass.py), towers.json {id: recipe}."""
 from collections import Counter
 import json
 import os
@@ -86,7 +87,10 @@ def footprints(water):
     zone = BOX.buffer(BEYOND, join_style='mitre')
     bs = [b for b in bs if zone.contains(b['poly'].representative_point())]
     bs.sort(key=lambda b: b['id'])
-    ours = {i: Polygon(p) for i, p in SEEN.get('outlines', {}).items()}
+    ours = {i: Polygon(p) for i, p in SEEN.get('outlines', {}).items() if i not in gone}
+    for i, p in read('mass.json').get('outlines', {}).items():        # what the height map shows and no map has (section/mass.py); an outline set by hand wins
+        p = Polygon(p)
+        if i not in gone and i not in ours and not any(p.intersection(q).area > .25*min(p.area, q.area) for q in list(ours.values())): ours[i] = p
     if ours:            # nothing else stands under an outline that was set by hand
         hand = shapely.STRtree(list(ours.values()))
         bs = [dict(b, poly=ours[b['id']]) if b['id'] in ours else b for b in bs if b['id'] in ours or not any(b['poly'].intersection(hand.geometries[i]).area > .4*b['poly'].area for i in hand.query(b['poly'], predicate='intersects'))]
@@ -200,7 +204,7 @@ def main():
     (out/'buildings/all.json').write_text('['+','.join(map(city.fmt, rows))+']')
     by = {o['id']: o for o in rows}
     towers = [{**{k: by[i][k] for k in ('id', 'name', 'p', 'h', 'y', 'dy', 'lv', 'use', 'seed') if k in by[i]}, 'r': r} for i, r in read('towers.json').items() if i in by]
-    (out/'towers.json').write_text(json.dumps(dict(v=1, towers=towers), ensure_ascii=False, separators=(',', ':')))
+    (out/'towers.json').write_text(json.dumps(dict(v=1, towers=towers), ensure_ascii=False, separators=(',', ':'), default=lambda a: a.tolist()))
     city.log(len(rows), 'buildings', dict(Counter(r['src'] for r in rows)), len(towers), 'towers')
     city.log('names left out', dict(Counter(why.values()).most_common(8)))
     city.log('styles', dict(Counter(r['style'] for r in rows)))
