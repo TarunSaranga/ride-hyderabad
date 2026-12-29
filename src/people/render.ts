@@ -10,6 +10,7 @@ import { dull, fabricTile, FOLD, tilt } from './fabric'
 import { HURT, wound } from './wounds'
 import { scatter } from './scatter'
 import { columns, fold, TALL } from './fold'
+import { look, paint, shade, speak, stir } from './life'
 import { legTable, plant, shift } from './feet-shader'
 
 export const ROWS = 384, COLS = 8, PKT = 64 // people rows, texels per person, triangles per packet
@@ -22,7 +23,7 @@ export class CrowdDraw {
   tData: DataTexture; tPal: DataTexture; tIds: DataTexture; tPk: DataTexture; tAnim: DataTexture; /** eight rows for limp bodies */ tDoll: DataTexture; readonly dolls = new Float32Array(64 * 8 * 4); dollDirty = false; /** legs that fit the ground (feet.ts) */ readonly tLegs = legTable(); legs = 0; tVert: DataTexture; tIdx: DataTexture; tColor: Texture
   kinds: Kind[] = []; far!: Mesh; cast!: Mesh; blobs!: Mesh; mat: MeshStandardNodeMaterial; matFar: MeshStandardNodeMaterial; /** with bruises and blood */ matHurt: MeshStandardNodeMaterial | null = null; nIds = 0; nPk = 0; palDirty = true; tris = 0; private tilt = false; private exact = false; private lamp: ((p: any, n: any, night: any) => any) | null = null
   constructor(ctx: Ctx, pack: PackData, name: string, o: { /** pitch and roll per body (animals) */ tilt?: boolean; beast?: boolean; lamp?: ((p: any, n: any, night: any) => any) | null; /** use the big textures of another draw of the same pack */ share?: CrowdDraw; /** only the two shared draws, for riders */ pulled?: boolean; /** four bones a vertex in the shared draw too */ exact?: boolean; /** can be hurt */ wounds?: boolean } = {}) {
-    this.pack = pack; this.tilt = !!o.tilt; this.lamp = o.lamp ?? null; const data = (a: any, w: number, h: number, f: any, t: any, filter: any = NearestFilter) => { const x = new DataTexture(a, w, h, f, t); x.minFilter = x.magFilter = filter; x.wrapS = x.wrapT = ClampToEdgeWrapping; x.generateMipmaps = false; x.colorSpace = NoColorSpace; x.needsUpdate = true; return x }
+    this.pack = pack; this.tilt = !!o.tilt; this.lamp = o.lamp ?? null; { const cut = (ctx.params.get('cut') ?? '').split(','); this.life = { wind: !cut.includes('wind'), face: !cut.includes('faces') } } const data = (a: any, w: number, h: number, f: any, t: any, filter: any = NearestFilter) => { const x = new DataTexture(a, w, h, f, t); x.minFilter = x.magFilter = filter; x.wrapS = x.wrapT = ClampToEdgeWrapping; x.generateMipmaps = false; x.colorSpace = NoColorSpace; x.needsUpdate = true; return x }
     this.tData = data(this.data, COLS, ROWS, RGBAFormat, FloatType); this.tPal = data(this.palette, 16, ROWS, RGBAFormat, UnsignedByteType); this.tIds = data(this.ids, 256, IDS / 256, RGBAFormat, FloatType); this.tPk = data(this.packets, 256, PK / 256, RGBAFormat, FloatType)
     const sh = o.share; this.exact = !!o.exact; if (sh) { this.tAnim = sh.tAnim; this.tDoll = sh.tDoll; this.tVert = sh.tVert; this.tIdx = sh.tIdx; this.tColor = sh.tColor } else {
     const poses = fold(pack.anim, pack.rows); this.tAnim = data(poses.data, poses.w, poses.h, RGBAFormat, HalfFloatType, LinearFilter); this.tDoll = data(this.dolls, 64, 8, RGBAFormat, FloatType)
@@ -46,13 +47,15 @@ export class CrowdDraw {
     this.far = pulled('far'); this.far.receiveShadow = true; this.cast = pulled('shadow'); this.cast.castShadow = true; this.cast.layers.set(LAYER.SHADOW_NEAR)
     this.blobs = this.makeBlobs(ctx, name)
   }
+  /** wind in clothes; lids and lips (life.ts). ?cut=wind and ?cut=faces leave them out, to compare */ private life = { wind: true, face: true }
   /** Position, normal and colours of one vertex of one person. */
-  private skin(row: any, va: any, vb: any, exact: boolean) {
+  private skin(row: any, va: any, vb: any, exact: boolean, E: any) {
     const D = (k: number) => textureLoad(this.tData, ivec2(int(k), row)), d0: any = D(0).toVar(), d1: any = D(1).toVar(), d2: any = D(2).toVar(), d7: any = D(7).toVar(), bmin: any = D(5), bsize: any = D(6), rows = float(this.pack.rows)
     const u16 = (v: any, hi: boolean) => float(hi ? v.shiftRight(uint(16)) : v.bitAnd(uint(0xffff))).div(65535), u8 = (v: any, k: number) => float(v.shiftRight(uint(k * 8)).bitAnd(uint(255))), i8 = (v: any, k: number) => { const q = u8(v, k).toVar(); return q.sub(q.greaterThan(127.5).select(256, 0)).div(127) }
     const zoneRaw = u8(va.y, 2).toVar(), thing = zoneRaw.greaterThan(31.5)
     const p = vec3(u16(va.x, false), u16(va.x, true), u16(va.y, false)).mul(select(thing, vec3(...GEAR_BOX.size), bsize.xyz)).add(select(thing, vec3(...GEAR_BOX.min), bmin.xyz)).toVar(), rest = p.toVar(), n = vec3(i8(vb.x, 0), i8(vb.x, 1), i8(vb.x, 2)).toVar(), zone0 = zoneRaw.sub(select(thing, 32, 0)).toVar(), plumb = thing.and(zone0.mod(16).greaterThan(7.5)).toVar(), zoneIn = zone0.sub(select(plumb, 8, 0)).toVar(), plain = zoneIn.greaterThan(15.5), zone = zoneIn.sub(select(plain, 16, 0)).toVar(), ao = u8(va.y, 3).div(255), tuv = vec2(u16(va.z, false), u16(va.z, true))
     const J = [0, 1, 2, 3].map(k => u8(vb.y, k).toVar()), W = [0, 1, 2, 3].map(k => u8(vb.z, k).div(255).toVar())
+    const own: any = thing.or(plain).not(), loose: any = u8(vb.x, 3).toVar(), eye: any = own.and(zone.greaterThan(6.5)), gum: any = plain.and(thing.not()).and(zone.greaterThan(6.5)).and(loose.greaterThan(0.5)), row19: any = (D(4) as any).w.toVar(); if (this.life.face && exact) speak(p, va.x, uint, row19, select(own, float(1), float(0)))
     // rows behind the last one of the pack are bodies that have gone limp (limp.ts): their bones come fresh every frame
     const clip = (r: any): any => { const col = floor(r.div(TALL)).toVar(), v = r.sub(col.mul(TALL)).add(0.5).div(TALL + 1).toVar(), a = vec4(0).toVar(), b = vec4(0).toVar(), blend = (get: (j: any, k: number) => any) => { const re = get(J[0], 0).toVar(); a.assign(re.mul(W[0])); b.assign(get(J[0], 1).mul(W[0]))
       for (let k = 1; k < (exact ? 4 : 2); k++) If(W[k].greaterThan(0.004), () => { const q = get(J[k], 0).toVar(), s = W[k].mul(select(dot(q, re).lessThan(0), -1, 1)).toVar(); a.addAssign(q.mul(s)); b.addAssign(get(J[k], 1).mul(s)) }) }
@@ -68,6 +71,7 @@ export class CrowdDraw {
     const hw = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, j.equal(4).select(0.45, this.tilt ? j.greaterThan(5).and(j.lessThan(9)).and(plain.not()).select(1, 0) : 0)))), float(0)), ya = d2.x.mul(hw).toVar(), cy = cos(ya), sy = sin(ya), q = p.xz.sub(d2.zw)
     p.assign(vec3(q.x.mul(cy).sub(q.y.mul(sy)).add(d2.z), p.y, q.x.mul(sy).add(q.y.mul(cy)).add(d2.w))); n.assign(vec3(n.x.mul(cy).sub(n.z.mul(sy)), n.y, n.x.mul(sy).add(n.z.mul(cy))))
     p.mulAssign(d1.w)
+    if (this.life.wind) stir(E, p, n, loose.div(255).mul(select(own.and(zone.greaterThan(0.5)).and(zone.lessThan(3.5)), float(1), float(0))).toVar(), d0.xyz, d0.w)
     plant(this.tLegs, (D(3) as any).w.toVar(), J, W, exact, p, n)
     if (this.tilt) { // nose up by x, right wing down by y, about a point z metres above the ground
       const t4: any = D(4).toVar(), cp = cos(t4.x), sp = sin(t4.x), cr = cos(t4.y), sr = sin(t4.y), lean = (v: any): any => { const a = vec3(v.x.mul(cr).sub(v.y.mul(sr).negate()), v.y.mul(cr).sub(v.x.mul(sr)), v.z).toVar(); return vec3(a.x, a.y.mul(cp).sub(a.z.mul(sp)), a.y.mul(sp).add(a.z.mul(cp))) }
@@ -75,10 +79,10 @@ export class CrowdDraw {
     }
     const ch = cos(d0.w), sh = sin(d0.w)
     const world = vec3(p.x.mul(ch).sub(p.z.mul(sh)), p.y, p.x.mul(sh).add(p.z.mul(ch))).add(d0.xyz), nw = vec3(n.x.mul(ch).sub(n.z.mul(sh)), n.y, n.x.mul(sh).add(n.z.mul(ch)))
-    const pal = (k: number): any => textureLoad(this.tPal, ivec2(int(zone).mul(2).add(k), row)); return { bend: u8(vb.x, 3).div(255), world, nw, tuv, ao, zone: zoneIn, fade: d2.y, seed: d7.y, wound: vec4(rest.x, rest.y.sub(d7.z), rest.z.sub(d7.w), select(thing, 0, d7.x)), main: pal(0).xyz.mul(select(thing, vec3(u8(va.z, 0), u8(va.z, 1), u8(va.z, 2)).div(255), vec3(1))), second: pal(1).xyz }
+    const pal = (k: number): any => textureLoad(this.tPal, ivec2(int(zone).mul(2).add(k), row)); return { bend: u8(vb.x, 3).div(255), world, nw, tuv, ao: this.life.face && exact ? shade(ao, row19, eye) : ao, zone: zoneIn, fade: d2.y, seed: d7.y, wound: vec4(rest.x, rest.y.sub(d7.z), rest.z.sub(d7.w), select(thing, 0, d7.x)), main: pal(0).xyz.mul(select(thing, vec3(u8(va.z, 0), u8(va.z, 1), u8(va.z, 2)).div(255), vec3(1))), second: this.life.face && exact ? select(eye, (textureLoad(this.tPal, ivec2(int(0), row)) as any).xyz, pal(1).xyz) : pal(1).xyz, life: this.life.face && exact ? look(row19, loose, eye, gum, J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, 0))), float(0)).mul(select(thing, 0, 1))) : float(0) }
   }
   private material(ctx: Ctx, far: boolean, hurt = false) {
-    const m = new MeshStandardNodeMaterial(); m.name = far ? 'people-far' : 'people'; const pos4 = varying(vec4(0), 'v_pos' + (far ? 'F' : '')) as any, pos = pos4.xyz, nor = varying(vec3(0, 1, 0), 'v_nor' + (far ? 'F' : '')), c0 = varying(vec4(0), 'v_c0' + (far ? 'F' : '')), c1 = varying(vec4(0), 'v_c1' + (far ? 'F' : '')), tu = varying(vec4(0), 'v_tu' + (far ? 'F' : '')), sd = tu.w, wo = varying(vec4(0), 'v_wo' + (far ? 'F' : ''))
+    const m = new MeshStandardNodeMaterial(); m.name = far ? 'people-far' : 'people'; const pos4 = varying(vec4(0), 'v_pos' + (far ? 'F' : '')) as any, pos = pos4.xyz, nor = varying(vec4(0, 1, 0, 0), 'v_nor' + (far ? 'F' : '')), c0 = varying(vec4(0), 'v_c0' + (far ? 'F' : '')), c1 = varying(vec4(0), 'v_c1' + (far ? 'F' : '')), tu = varying(vec4(0), 'v_tu' + (far ? 'F' : '')), sd = tu.w, wo = varying(vec4(0), 'v_wo' + (far ? 'F' : ''))
     const base = uniform(0).onObjectUpdate(({ object }: any) => object.userData.base) as any, E = ctx.env.u
     m.positionNode = Fn(() => {
       let row: any, va: any, vb: any, dead: any = null
@@ -86,11 +90,11 @@ export class CrowdDraw {
       else { // packet: person, first index, triangles, first vertex
         const i = int(base).add(int(instanceIndex)), k: any = textureLoad(this.tPk, ivec2(i.bitAnd(int(255)), i.shiftRight(int(8)))).toVar(), q = int(vertexIndex); row = int(k.x); dead = q.greaterThanEqual(int(k.z).mul(3))
         const at = int(k.y).add(select(dead, int(0), q)).toVar(), v = int((textureLoad(this.tIdx, ivec2(at.bitAnd(int(2047)), at.shiftRight(int(11)))) as any).x).add(int(k.w)).mul(3).toVar(), rec = (o: number): any => { const c = v.add(o); return (textureLoad(this.tVert, ivec2(c.mod(int(1536)), c.div(int(1536)))) as any).xy }, a = rec(0).toVar(), b = rec(1).toVar(), c = rec(2).toVar(); va = { x: a.x, y: a.y, z: b.x }; vb = { x: b.y, y: c.x, z: c.y } }
-      const s = this.skin(row, va, vb, !far || this.exact); nor.assign(s.nw); c0.assign(vec4(s.main, s.ao)); c1.assign(vec4(s.second, s.zone)); tu.assign(vec4(s.tuv, s.fade, s.seed)); wo.assign(s.wound); pos4.assign(vec4(s.world, s.bend))
+      const s = this.skin(row, va, vb, !far || this.exact, E); nor.assign(vec4(s.nw, s.life)); c0.assign(vec4(s.main, s.ao)); c1.assign(vec4(s.second, s.zone)); tu.assign(vec4(s.tuv, s.fade, s.seed)); wo.assign(s.wound); pos4.assign(vec4(s.world, s.bend))
       return dead ? select(dead, vec3(0, -1e4, 0), s.world) : s.world
     })()
-    const raw = floor(c1.w.add(0.5)), plain = raw.greaterThan(15.5), zone = raw.sub(select(plain, 16, 0)), tex: any = this.pack.color ? mix(texture(this.tColor, tu.xy), vec4(1), select(plain, float(1), float(0))) : vec4(1), hair = zone.equal(4).and(plain.not()), plainly = tex.rgb.mul(select(hair, c0.xyz.mul(c0.xyz), mix(c1.xyz.mul(c1.xyz), c0.xyz.mul(c0.xyz), tex.a)))
-    const out: any = nor.normalize().mul(faceDirection); m.side = DoubleSide; m.metalnessNode = float(0); m.aoNode = c0.w as any
+    const raw = floor(c1.w.add(0.5)), plain = raw.greaterThan(15.5), zone = raw.sub(select(plain, 16, 0)), tex: any = this.pack.color ? mix(texture(this.tColor, tu.xy), vec4(1), select(plain, float(1), float(0))) : vec4(1), hair = zone.equal(4).and(plain.not()), bare = tex.rgb.mul(select(hair, c0.xyz.mul(c0.xyz), mix(c1.xyz.mul(c1.xyz), c0.xyz.mul(c0.xyz), tex.a))), plainly: any = far || !this.life.face ? bare : paint(bare, nor.w, c1.xyz.mul(c1.xyz), zone.greaterThan(6.5).and(plain.not()), faceDirection)
+    const out: any = nor.xyz.normalize().mul(faceDirection); m.side = DoubleSide; m.metalnessNode = float(0); m.aoNode = c0.w as any
     // Matt cloth with creases and grain, hair with a broad dull sheen, skin that is not one even colour. Far away (and with ?cut=fabric) the plain surface.
     const real = !far && !(ctx.params.get('cut') ?? '').split(',').includes('fabric'), skin = zone.lessThan(0.5).and(plain.not()), shoe = zone.greaterThan(4.5).and(zone.lessThan(6.5)), cloth = skin.or(hair).or(shoe).or(plain).not(), wet = (E.wet as any).mul(0.5), alb: any = hurt ? wound(plainly, wo, sd, skin, cloth).toVar() : plainly
     const grey = dot(alb, vec3(0.2126, 0.7152, 0.0722)), tl: any = real ? (texture(fabricTile(), tu.xy.mul(FOLD)) as any).toVar() : null, view: any = transformNormalToView(out)
