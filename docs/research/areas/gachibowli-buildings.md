@@ -1,11 +1,11 @@
 # Gachibowli: buildings
 
-4,978 buildings in `public/world/areas/gachibowli/buildings/all.json`, made by the common step (`pipeline/section/buildings.py`). Outlines come from OpenStreetMap (ODbL), where it has none from Overture Maps, and 70 large ones from the open height map (`pipeline/section/mass.py`). Metres of the one map (`docs/AREAS.md`).
+4,974 buildings in `public/world/areas/gachibowli/buildings/all.json`, made by the common step (`pipeline/section/buildings.py`). Outlines come from OpenStreetMap (ODbL), where it has none from Overture Maps, and 70 large ones from the open height map (`pipeline/section/mass.py`). Metres of the one map (`docs/AREAS.md`).
 
 ## Heights
 | Source | Buildings | Share |
 |---|---|---|
-| Open height map of mid 2023 (Google Open Buildings 2.5D, CC BY 4.0), corrected with NASA's laser | 4,462 | 90 % |
+| Open height map of mid 2023 (Google Open Buildings 2.5D, CC BY 4.0), corrected with NASA's laser | 4,458 | 90 % |
 | Set by hand: storeys counted on street pictures, on the map or published | 72 | 1.4 % |
 | Height or storeys written on OpenStreetMap | 30 | 0.6 % |
 | ICESat-2 laser (`pipeline/gachibowli/laser.json`) | 7 | 0.1 % |
@@ -13,7 +13,7 @@
 
 ## Set by hand
 Everything stands in `pipeline/gachibowli/known.py`, each building with its evidence and the number of the picture beside it. That script writes `readings.json` and `towers.json`.
-- 118 buildings with storeys, use, colour or name; 30 outlines; 4 mapped buildings that are not there.
+- 118 buildings with storeys, use, colour or name; 30 outlines; 8 mapped shapes that are no buildings, four of them pieces of the indoor stadium's foot bridges.
 - 52 fronts of their own: My Home Vihanga (20 towers and its striped office block), My Home Krishe, the cream blocks above the Ring Road, Lotus, Primrose and Daisy, the four towers on ISB Road, DLF Cyber City in three blocks and a link, Q City, Phoenix Centaurus, TIMS, Clarion, Kritunga and others.
 - Pictures: KartaView (CC BY-SA 4.0), 2019 to 2025, looked at only; none is in the repository.
 
