@@ -15,6 +15,7 @@ TREE = (-5745., -5668.)                                  # the big tree with a s
 
 WAYS = {w: dict(lanes=LANES, w=W, fix=True, name=NH) for w in (310904466, 310919322, 311690841, 702376526, 1203853288, 1203856052)}
 WAYS[656504197] = dict(lanes=2, w=7.6)                   # a gap in the divider; the map gives it the six lanes of the highway
+WAYS[1040420624] = dict(tunnel=False, layer=0)          # a lane through the railway bank: the laser saw the land beside it 3.5 m below the rails, so it runs level
 
 GANGARAM = (-5380.4, -6319.9), (-5377.0, -6336.0)        # MMTS Road comes out here; the two halves of the highway were cut at these points in the map
 SIGNALS = [((-5380, -6328), 16, 'Gangaram junction: signals on arms in the divider on both sides of the opening, KartaView 2437302_0036 to 0040 and 2437310_0000')]
@@ -52,3 +53,21 @@ def shape(E, pos, split, c):
     f = next(e for e in E if e['cls'] == 'link' and 1240071817 in e['ways'])
     E.append({**f, 'a': ends[0], 'b': ends[1], 'p': np.array([pos[ends[0]], pos[ends[1]]]), 'oneway': False, 'lanes': 2, 'w': 14., 'w0': 14., 'fix': True, 'ways': [], 'name': '', 'seam': {}})      # the opening, 14 m wide on the photographs
     c('Gangaram junction: opening in the divider between', *(np.round(pos[k], 1).tolist() for k in ends)); return E
+
+
+# The covered cycle and foot path below the railway west of the station (ways 1273618025, 846896037, 846896041). guess: 2.7 m of headroom below a deck of .9 m;
+# the rails lie at 8.2 there. The northern ramp is 20 m long on the map ("cutting"), the southern one 65 m.
+PASS, FLOOR = {1273618025, 846896037, 846896041, 1273618024}, 4.6
+
+
+def known(E):
+    """Heights of the path below the railway: (edge, metres along it, height, weight)."""
+    out = []
+    for i, e in enumerate(E):
+        if not PASS & set(e['ways']) or e.get('given'): continue
+        l = LineString(e['p'])
+        for s in np.arange(0, l.length+.1, 2.):
+            q = l.interpolate(s); south = q.y+5414
+            y = FLOOR+max(0, -south-5)*.145 if south < 0 else FLOOR+max(0, south-9)*.13 if q.x > -5492 else FLOOR+1.9+(-5492-q.x)*.025
+            out.append((i, float(s), float(min(y, 7.6)), 60.))
+    return out

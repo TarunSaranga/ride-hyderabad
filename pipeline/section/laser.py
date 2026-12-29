@@ -40,7 +40,9 @@ def ground(r, raw):
     for _, g in terrain_dem.water_bodies(): wet |= shapely.distance(pts, g) < 6
     T = cKDTree(np.stack([x, z], 1)); twice = np.array([any(day[j] != day[i] and abs(y[j]-y[i]) < 1.5 for j in q) for i, q in enumerate(T.query_ball_point(np.stack([x, z], 1), 25))])
     odd = np.abs(y-geo.Y0_ASL-raw.at(x, z)) > 6; sd = np.hypot(.3, .5*spread)+np.where(n < 8, .4, 0)+.5*np.abs(slope)*4; la, lo = geo.xz2ll(x, z)
-    note = np.where(wet, 'water', np.where(odd & ~twice, 'differs over 6 m from Copernicus, one pass only: site works, or not ground', np.where(odd, 'differs over 6 m from Copernicus, seen twice', '')))
+    R = [shapely.LineString(geo.way_xz(w)) for w in geo.load_osm('roads') if w['tags'].get('railway') in ('rail', 'light_rail') and w['tags'].get('tunnel') != 'yes' and len(w['geometry']) > 1]
+    bank = shapely.distance(pts, shapely.union_all(R)) < 9 if R else wet & False      # the stones of a railway stand up to 4 m above the land beside it: section/rail.py takes them
+    note = np.where(wet, 'water', np.where(bank, 'railway', np.where(odd & ~twice, 'differs over 6 m from Copernicus, one pass only: site works, or not ground', np.where(odd, 'differs over 6 m from Copernicus, seen twice', ''))))
     with open(HERE/'ground_points.csv', 'w') as f:
         f.write('# metres above sea level, EGM2008 geoid (game y = asl_m - 560). Made by pipeline/section/laser.py from NASA ICESat-2 ATL03 v7 (public domain)\nlat,lon,asl_m,source,sd_m,date,note\n')
         for i in np.lexsort((-z, beam, day)): f.write(f'{la[i]:.6f},{lo[i]:.6f},{y[i]:.2f},icesat2 atl03 {beam[i]},{sd[i]:.2f},{day[i]},{note[i]}\n')

@@ -9,7 +9,7 @@ def points():
     P, ps = [], {}
     F = [f'{ROOT}/data/survey/ground_points.csv'] + ([] if HITEC else [f'{ROOT}/pipeline/{AREA}/ground_points.csv'])
     for r in (r for f in F if os.path.exists(f) for r in csv.DictReader(l for l in open(f) if not l.startswith('#'))):
-        if 'water' in r['note'] or 'one pass' in r['note']: continue
+        if any(k in r['note'] for k in ('water', 'one pass', 'railway')): continue
         k = ps.setdefault((r['source'], r['date']), len(ps)); x, z = ll2xz(float(r['lat']), float(r['lon'])); P.append((float(x), float(z), float(r['asl_m']) - Y0_ASL, max(float(r['sd_m']), .3), k))
     P = np.array(P)
     return P if HITEC else P[(P[:, 0] > TX0 - 300) & (P[:, 0] < TX1 + 300) & (P[:, 1] > TZ0 - 300) & (P[:, 1] < TZ1 + 300)]
