@@ -24,7 +24,7 @@ MIRRORS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.
 def osm():
     for k, q in Q.items():
         f = f'{OUT}/osm_{k}.json'
-        if have(k): print(k, 'have'); continue
+        if have(k) and os.path.exists(f): print(k, 'have'); continue
         for t in range(9):
             u = MIRRORS[t % len(MIRRORS)]; t0 = time.time()
             try:
@@ -35,6 +35,7 @@ def osm():
         else: print(k, 'FAILED'); sys.exit(1)
 def overture():
     """Boxes only (position, size, height): enough for blocks seen from kilometres away."""
+    if have('overture') and os.path.exists(f'{OUT}/ov_boxes_0.parquet'): print('overture have'); return
     import duckdb; t0 = time.time()
     for v in ('AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN'): os.environ.pop(v, None)      # the bucket is public and refuses keys it does not know
     c = duckdb.connect()
@@ -47,6 +48,7 @@ def overture():
     done('overture'); print(c.execute(f"SELECT count(*), count(h), count(f), max(h), max(f), sum((h>=30)::int), sum((f>=9)::int) FROM read_parquet('{OUT}/ov_boxes_0.parquet')").fetchall(), round(time.time() - t0), 's')
 def heights():
     """Google Open Buildings 2.5D Temporal (2023, CC BY 4.0): building height above ground, here the 4 m overview, on our metres. Needs the reader of the building pipeline."""
+    if have('heights') and os.path.exists(f'{OUT}/heights_4m.npz'): print('heights have'); return
     import struct, zlib, numpy as np; from pyproj import Transformer; from concurrent.futures import ThreadPoolExecutor
     sys.path.insert(0, f'{ROOT}/pipeline'); import buildings_fetch_heights as F
     man = json.load(open(F.OUT + '/manifest_2023.json')); to = Transformer.from_crs(4326, 32644, always_xy=True); t0 = time.time(); STEP = 4

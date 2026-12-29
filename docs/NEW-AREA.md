@@ -1,0 +1,91 @@
+# Adding a section of the city
+
+How to build a part of Hyderabad that the map does not have yet, from an empty Linux or Mac computer to a pull request. Read [One map, made of areas](AREAS.md) first: it says how areas fit together. Which parts there are, and in which order, is in [The sections](SECTIONS.md).
+
+The common steps (`pipeline/section/`) make a complete first version of any section from open data: ground, roads, flyovers, buildings, street furniture, trees, map, crowd, sounds and the view from afar, joined to the neighbours to the centimetre. That takes about a quarter of an hour. **It is the beginning, not the result.** What makes a section worth having is what comes after: the real heights, fronts, names and landmarks ([Contributing](../CONTRIBUTING.md), [accuracy](ACCURACY.md)).
+
+## 1. Set up
+
+```sh
+npm ci
+python3 -m venv data/.venv && data/.venv/bin/pip install -r pipeline/requirements.txt
+```
+
+Node 24 is what the project asks for; the steps below also ran with Node 22. If your shell has AWS keys in its environment, leave them: the scripts that read public buckets drop them by themselves.
+
+Start from the newest `main`. Check that the sections of the rounds before yours, as far as they touch yours, are in it: a section is fitted to what is there, and what comes later is fitted to it.
+
+## 2. Build the first version
+
+Write the id of your section ([list](SECTIONS.md)) for `<id>`.
+
+| Step | Command | Time | What it does |
+|---|---|---|---|
+| Start | `data/.venv/bin/python pipeline/section/join.py start <id>` | 1 s | Copies the section from `pipeline/sections.json` into `src/core/areas.json`. Takes ends of flyovers that a neighbour had drawn into your section out of its `decks.json`; you build them properly |
+| Fetch | `data/.venv/bin/python pipeline/section/make.py <id> fetch` | 1 to 5 min | OpenStreetMap, Overture, heights of ground and buildings, satellite picture, into `data/raw/<id>` (not in git) |
+| Bake | `data/.venv/bin/python pipeline/section/make.py <id> bake` | 3 min | Everything of the section, aside in `data/build/world`; ends with the checks at the border |
+| Publish | `data/.venv/bin/python pipeline/section/make.py <id> publish` | 4 min | Copies it into `public/world`, then makes what depends on the whole map (below) |
+| Look | `npm run dev`, then `http://127.0.0.1:5199/?ll=<lat>,<lon>,<heading>` | | `&view=free` flies, `&gl=1` runs without WebGPU |
+
+`bake from <step>` goes on with one step after a change: `dem graph level polys paint mesh tables buildings streets maps check`. What each step printed is in `.run/section/<id>/<step>.txt`.
+
+The bake ends with `check.py`, which compares your section with the neighbours' files: do roads go through, are there steps, do the ground, the kerbs and the flyovers agree. It must say **fits**. Then look at the ground itself:
+
+```sh
+for p in tables slope ride tiles; do HYD_AREA=<id> data/.venv/bin/python pipeline/verify_ground.py $p; done
+```
+
+These checks do not all pass for HITEC City either. A road that is too steep or a bridge that is too low is worth a look at the real place: usually the level of a flyover is missing in OpenStreetMap.
+
+## 3. Add what you know
+
+Everything a section knows of itself goes into its own folder `pipeline/<id>/`. Every file is optional; without it the common rules apply. After a change: `bake from` the step in the last column, then `publish`.
+
+| File | For | Bake from |
+|---|---|---|
+| `facts.py` | Lanes, widths, names, layers and bridges of roads; signals; levels that were measured (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
+| `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places | `polys` |
+| `readings.json`, `boards.json`, `laser.json`, `towers.json` | Floors, colours and shops of single buildings; shop boards; measured roofs; the shape of towers (`pipeline/section/buildings.py`) | `buildings` |
+| `streets.json` | Street signs in Telugu, trees and things seen on the spot (`pipeline/section/streets.py`) | `streets` |
+| `places.json` | Names on the map screen (`pipeline/section/maps.py`) | `maps` |
+| `buildings.py`, `streets.py`, `maps.py` | A script of its own instead of the common one | |
+
+Landmarks are models in `src/landmarks/<id>/` with a file of facts in `docs/research/landmarks/<id>.json`, as everywhere ([how](../src/landmarks/README.md)). Places to visit, awards and jobs stand in `src/game/`.
+
+**Not made by the common steps:** the viaducts and stations of the metro (`src/landmarks/metro-line` and `metro-stations` cover HITEC City, `miyapur-metro` the end of the Red Line), and all landmarks.
+
+## 4. Files that everybody changes
+
+Sections are built at the same time, so nothing that two of them write is ever merged by hand. Your own files (`pipeline/<id>/`, `public/world/areas/<id>/`, your landmarks) never clash. The others are made again:
+
+| File | What to do when `main` has moved |
+|---|---|
+| `src/core/areas.json`, the neighbours' `decks.json` and `buildings/`, every `manifest.json` | Take the version of `main` |
+| `src/ground/far/*`, `public/world/around.*`, `public/world/light/*` | Take the version of `main`. They show the whole map, and the game refuses to start with a view from afar that was made for other areas |
+| Tiles in `public/world/ground`, `paint`, `surf` | Yours where your section lies, those of `main` elsewhere. Sections of one round share no tile |
+
+Then make them again, in this order:
+
+```sh
+git fetch origin main && git merge origin/main        # for each file in conflict: git checkout --theirs <file>   (theirs = main)
+data/.venv/bin/python pipeline/section/join.py start <id>
+data/.venv/bin/python pipeline/section/make.py <id> publish
+```
+
+`publish` takes the bake that is still in `data/build/world`. It has to be baked again only if a neighbour of yours changed. If the map has not grown since, it does not download anything.
+
+Lists in `src/game/places.ts`, `src/game/awards.ts` and `credits/` are ordinary text: put your entries in a block of their own at the end, and keep both sides when they clash.
+
+One pull request at a time can be merged this way; the next one runs the three commands again. That is about five minutes of computer time and no thinking.
+
+## 5. Check and hand in
+
+1. `npm run types` and `npm test`. `tests/areas.test.ts` checks that areas and sections fit together, `tests/build-blocks.test.ts` and `tests/lightmap.test.ts` that the files made from all buildings are up to date.
+2. Ride over every border road in both directions, and look at the border from above.
+3. A pull request with pictures, the sources, and what is still guessed. Data comes from OpenStreetMap, Overture, Copernicus, Google Open Buildings (CC BY 4.0) and your own eyes and photos. **Nothing from Google Maps, Apple, Bing or Esri**, not even to look something up.
+
+## What limits the map as a whole
+
+- **Loaded at the start for the whole map**, however far away: `roads.json`, heights, the list of plants, the meshes of flyovers, the far models of towers. Each section adds to everybody's wait. Ordinary buildings, ground and light load round the rider only. [Open work](OPEN-WORK.md) has the state of this.
+- **Number of files.** A section adds 250 to 700 files, by its size. The free plan of Cloudflare Pages takes 20,000 files a site, the paid ones 100,000 ([limits](https://developers.cloudflare.com/pages/platform/limits/)). Counted over the list of sections, the free plan is full in about round 9; before that, tiles have to be put together in packs.
+- **Size of the repository.** Tiles of new sections are stored compressed.

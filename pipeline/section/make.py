@@ -2,7 +2,7 @@
 
     data/.venv/bin/python pipeline/section/make.py <id> fetch      raw map data into data/raw/<id>, about a minute
     data/.venv/bin/python pipeline/section/make.py <id> bake       ground, buildings, street furniture, plants and map into data/build/world, about three minutes; then the checks at the border
-    data/.venv/bin/python pipeline/section/make.py <id> publish    copies that into public/world and makes what hangs on it: crowd, sounds, the distant view, lists of files
+    data/.venv/bin/python pipeline/section/make.py <id> publish    copies that into public/world and makes what hangs on it: crowd, sounds, the distant view, baked light, lists of files; about four minutes
     ... bake from <step>                                          goes on with that step: dem graph level polys paint mesh tables buildings streets maps check
 
 Logs: .run/section/<id>/<step>.txt. Before the first step: pipeline/section/join.py start <id>."""
@@ -38,9 +38,9 @@ def publish(a):
     src, dst = f'{NEXT}/areas/{a}', f'public/world/areas/{a}'; sys.path.insert(0, 'pipeline'); os.environ['HYD_AREA'] = a; from geo import tiles
     shutil.copytree(src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns('manifest.json', '.*'))
     for k in ('ground', 'paint', 'surf'):
-        for i, j in tiles():      # new tiles are kept compressed (the game unpacks them): 14 MB instead of 260. Those that HITEC City's and Kondapur's own scripts read stay plain
+        for i, j in tiles():      # new tiles are kept compressed (the game unpacks them). Those that HITEC City's and Kondapur's own scripts read stay plain
             f = f'public/world/{k}/t_{i}_{j}.bin'; old = open(f, 'rb').read(2) if os.path.exists(f) else b'\x1f\x8b'; b = open(f'{NEXT}/{k}/t_{i}_{j}.bin', 'rb').read(); open(f, 'wb').write(gzip.compress(b, 9, mtime=0) if old == b'\x1f\x8b' else b)
-    print('copied to', dst, flush=True); run(a, {'crowd': ['node', 'src/people/bake/places.mjs'], 'sounds': [PY, 'tools/assets-audio/places.py']}); distant(a); run(a, {'finish': [PY, 'pipeline/section/join.py', 'finish', a]})
+    print('copied to', dst, flush=True); run(a, {'crowd': ['node', 'src/people/bake/places.mjs'], 'sounds': [PY, 'tools/assets-audio/places.py']}); distant(a); run(a, {'light': ['node', 'tools/bake-lightmap.mjs']}); run(a, {'finish': [PY, 'pipeline/section/join.py', 'finish', a]})
 
 def distant(a):
     """The country round the map moves when the map grows: the game does not start with one that was made for other areas."""
