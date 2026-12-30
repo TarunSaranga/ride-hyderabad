@@ -1,0 +1,194 @@
+{
+ "_": "Telugu of the street signs: names of the roads as OpenStreetMap has them and of the quarters (Overture, TGSRTC's stops), written out by sound and not checked by a reader; the state's own signs were not seen. '100 Feet Road' is what the traffic police and the papers call the road along the Musi. along: trees on the divider of Golconda Road (Mapillary, 6 March 2020). guess: which quarter an unnamed lane belongs to.",
+ "names": {
+  "Golconda Road": [
+   "గోల్కొండ రోడ్డు",
+   "Golconda Road"
+  ],
+  "Karwan Road": [
+   "కార్వాన్ రోడ్డు",
+   "Karwan Road"
+  ],
+  "100 Feet Road": [
+   "100 అడుగుల రోడ్డు",
+   "100 Feet Road"
+  ],
+  "Hyderguda Road": [
+   "హైదర్‌గూడ రోడ్డు",
+   "Hyderguda Road"
+  ],
+  "Tejaswi Nagar Main Road": [
+   "తేజస్వి నగర్ మెయిన్ రోడ్డు",
+   "Tejaswi Nagar Main Road"
+  ],
+  "Omer Masjid Road": [
+   "ఒమర్ మసీదు రోడ్డు",
+   "Omer Masjid Road"
+  ],
+  "Al Noor Masjid Road": [
+   "అల్ నూర్ మసీదు రోడ్డు",
+   "Al Noor Masjid Road"
+  ],
+  "Marathi Basti Road": [
+   "మరాఠీ బస్తీ రోడ్డు",
+   "Marathi Basti Road"
+  ],
+  "Panchbai Alwa": [
+   "పంచ్‌బాయి అల్వా",
+   "Panchbai Alwa"
+  ],
+  "Sarada Nagar": [
+   "శారదా నగర్",
+   "Sarada Nagar"
+  ],
+  "Colony Road": [
+   "కాలనీ రోడ్డు",
+   "Colony Road"
+  ],
+  "Road No. 3": [
+   "రోడ్డు నం. 3",
+   "Road No. 3"
+  ],
+  "Road No. 9": [
+   "రోడ్డు నం. 9",
+   "Road No. 9"
+  ],
+  "Street No. 3": [
+   "వీధి నం. 3",
+   "Street No. 3"
+  ]
+ },
+ "places": [
+  [
+   "టప్పాచబుత్ర",
+   "Tappachabutra",
+   6507,
+   6633
+  ],
+  [
+   "కార్వాన్ సాహు",
+   "Karwan Sahu",
+   6183,
+   7139
+  ],
+  [
+   "కార్వాన్",
+   "Karwan",
+   6300,
+   6950
+  ],
+  [
+   "మహబూబ్ కాలనీ",
+   "Mahboob Colony",
+   6510,
+   6431
+  ],
+  [
+   "శారదా నగర్",
+   "Sharada Nagar",
+   6185,
+   6260
+  ],
+  [
+   "ఏఎస్ఆర్ నగర్",
+   "ASR Nagar",
+   5678,
+   6148
+  ],
+  [
+   "తేజస్వి నగర్",
+   "Tejaswi Nagar",
+   5330,
+   8207
+  ],
+  [
+   "నంది ముస్లాయిగూడ",
+   "Nandi Muslaiguda",
+   6012,
+   8437
+  ],
+  [
+   "అసద్ బాబా నగర్",
+   "Asad Baba Nagar",
+   6421,
+   8482
+  ],
+  [
+   "కిషన్‌బాగ్",
+   "Kishanbagh",
+   6346,
+   8540
+  ],
+  [
+   "రంజీత్ సింగ్ నగర్",
+   "Ranjeet Singh Nagar",
+   5802,
+   8779
+  ],
+  [
+   "జియాగూడ",
+   "Jiyaguda",
+   6330,
+   7560
+  ],
+  [
+   "జియాగూడ",
+   "Jiyaguda",
+   6600,
+   7650
+  ],
+  [
+   "రాంబాగ్",
+   "Ram Bagh",
+   5593,
+   8440
+  ],
+  [
+   "గుడిమల్కాపూర్",
+   "Gudimalkapur",
+   5930,
+   6180
+  ]
+ ],
+ "along": [
+  [
+   "neem",
+   "Golconda Road",
+   -0.75,
+   9,
+   0.62,
+   [
+    5376,
+    6780,
+    5700,
+    6960
+   ]
+  ]
+ ],
+ "trees": [
+  [
+   "neem",
+   5936,
+   6990.5,
+   0.9
+  ],
+  [
+   "peepal",
+   5961,
+   6990,
+   0.8
+  ],
+  [
+   "neem",
+   5927,
+   7000,
+   0.8
+  ],
+  [
+   "neem",
+   5970.5,
+   6990.5,
+   0.7
+  ]
+ ]
+}

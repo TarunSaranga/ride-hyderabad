@@ -2,7 +2,7 @@
 // Company names stand where the map has them, in plain lettering; colours of the bands by eye, no logos.
 // Heights, island and pump numbers, offices, boards: guess, by the usual Indian forecourt, except where `src` names a source.
 export type P = readonly [number, number]
-export type Brand = 'HP' | 'IOC' | 'BP' | 'ESSAR'
+export type Brand = 'HP' | 'IOC' | 'BP' | 'ESSAR' | 'SUPERGAS'
 export interface Office { /** middle, along the front and towards the road */ u: number; v: number; w: number; d: number }
 export interface Station {
   id: string; brand: Brand; /** middle of the canopy */ x: number; z: number; /** compass direction the front looks to: the road */ f: number
@@ -110,6 +110,10 @@ export const GROUPS: readonly { id: string; name: string; at: P; r: number; list
     { id: 'w356492554', brand: 'HP', x: 4847.4, z: 7668, f: 99.4, L: 18, W: 16.9, rows: 2, isl: 9, pumps: 1, slab: [11, 21, 10], board: [4860.5, 7662], air: [4857.5, 7681], src: 'node 6982993988 (Natraj Filling Centre); outline w356492554 is the canopy; blue band and board on Mapillary 306527651088993, 262117375665087 and 287281909771892 (13 June 2020), board +-3 m; guess: pumps' },
     { id: 'vb4f1fca7de', brand: 'BP', x: 4796.4, z: 7988.3, f: 99.8, L: 12.6, W: 28, rows: 2, segs: 2, isl: 7.4, pumps: 1, median: [4799, 7988.5], board: [4811.8, 7989.5], air: [4783.5, 7981.5], src: 'way 903262283 and its lanes; outline vb4f1fca7de is the canopy; blue and yellow wave on Mapillary 277843104056279 and 1235257293560155 (13 June 2020); guess: board, pumps' },
     { id: 'w903252738', brand: 'IOC', x: 4789, z: 8546.5, f: 305, L: 13, W: 12, rows: 2, isl: 7, pumps: 1, slab: [8, 8, 8], board: [4767, 8536], air: [4797.5, 8549.5], src: 'way 903252738 (the plot) and its lanes; no photo by day; guess: canopy, board, pumps' }] },
+  { id: 'fuel-tappachabutra', name: 'HP station on Karwan Road, Tappachabutra', at: [5967.5, 6279], r: 34, list: [
+    { id: 'n2817379324', brand: 'HP', x: 5967.5, z: 6279, f: 32, L: 12, W: 18, rows: 2, isl: 9, pumps: 1, slab: [9, 14, 12], board: [5977.4, 6269.7], air: [5968.5, 6291], src: 'node 2817379324 and its lane loop; roof of 14 by 27 m in the height map of 2023; guess: canopy, board, pumps' }] },
+  { id: 'fuel-kishan-bagh', name: 'Supergas station on Hyderguda Road', at: [5771.8, 8438.5], r: 24, list: [
+    { id: 'vcade6fa067', brand: 'SUPERGAS', x: 5771.8, z: 8438.5, f: 206, L: 9, W: 8, rows: 1, isl: 6, pumps: 1, slab: [10, 9, 6], board: [5763.2, 8444.2], air: [5777.5, 8433], src: 'canopy and tall green board on KartaView drive 2378430, photos 610 to 613 (12 June 2020), place from their rays, +-3 m; outline cade6fa0' }] },
 ]
 export const ALL: readonly Station[] = GROUPS.flatMap(g => g.list)
 /** Full name for the front of the canopy (the short one is the key, as the map and addresses in it write it), main band, second band, letters. */
@@ -118,6 +122,7 @@ export const BRAND: Record<Brand, { name: string; main: number; second: number; 
   IOC: { name: 'INDIAN OIL', main: 0xe9601f, second: 0x1b2a63, ink: 0xf2f3f3 },
   BP: { name: 'BHARAT PETROLEUM', main: 0xf2c31b, second: 0x1a5ba6, ink: 0x173f7d },
   ESSAR: { name: 'ESSAR', main: 0xc92a2f, second: 0xdcdedd, ink: 0xf2f3f3 },
+  SUPERGAS: { name: 'SUPERGAS', main: 0x17594d, second: 0xf0b323, ink: 0xf2f3f3 },
 }
 /** World place of a point of a station: u along the front (to the right for one who looks at it), v towards the road. */
 export const spot = (s: Station, u: number, v: number): [number, number] => { const a = s.f * Math.PI / 180, sx = Math.sin(a), sz = -Math.cos(a); return [s.x + sz * u + sx * v, s.z - sx * u + sz * v] }

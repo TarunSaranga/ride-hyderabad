@@ -21,10 +21,12 @@ def start(i):
     from geo import AREAS, borders
     from section.seam import PUB, stub
     from section.trim import trim
-    x0, z0, x1, z1 = borders(a); n = 0
+    x0, z0, x1, z1 = borders(a); n = 0; from geo import own; pooled = getattr(own('facts'), 'POOLED', ())
     for b in AREAS['areas']:
         f = PUB + ('' if b['id'] == 'hitec' else f"/areas/{b['id']}") + '/decks.json'
         if b['id'] == i or not os.path.exists(f): continue
+        k = drain(os.path.dirname(f), pooled, (x0, z0, x1, z1)) if pooled else 0
+        if k: print('  ', b['id'], 'gives up', k, 'pieces of its river here')
         D = json.load(open(f)); mid = lambda d: d['pts'][len(d['pts']) // 2]; keep = [d for d in D if not (stub(d, borders(b)) and x0 < mid(d)[0] < x1 and z0 < mid(d)[2] < z1)]
         if len(keep) < len(D):
             with open(f, 'w') as h: json.dump(keep, h, separators=(',', ':'), ensure_ascii=False)
@@ -32,6 +34,29 @@ def start(i):
         said = trim(os.path.dirname(f), borders(b), (x0, z0, x1, z1), ROOT)
         if said: print('  ', b['id'], 'gives up what it drew here:', ', '.join(f'{v} {k}' for k, v in said.items()))
     print(n, 'ends of flyovers taken out of the neighbours')
+
+def drain(d, names, box):
+    """Takes a neighbour's river out of our box, where it falls to levels of our own (`POOLED` in facts.py). Returns how many pieces changed."""
+    import shapely
+    fw, fh = f'{d}/water.json', f'{d}/height.json'
+    if not os.path.exists(fw): return 0
+    W = json.load(open(fw)); ours = shapely.box(*box); out, n, lv = [], 0, set()
+    for w in W:
+        g = shapely.Polygon(w['rings'][0], w['rings'][1:]).buffer(0) if w['name'] in names else None
+        if g is None or g.intersection(ours).area < .5: out.append(w); continue
+        n += 1; lv.add(w['y']); q = g.difference(ours)
+        for p in getattr(q, 'geoms', [q]):
+            if p.area > 1: out.append({**w, 'rings': [[[round(x, 2), round(z, 2)] for x, z in r.coords[:-1]] for r in (p.exterior, *p.interiors)]})
+    if n:
+        H = json.load(open(fh)); keep = []
+        for b in H.get('waters', []):
+            q = shapely.box(*b[:4])
+            if b[4] in lv and q.intersection(ours).area > 0: q = q.difference(ours)
+            if q.area > .01: keep.append([round(v, 2) for v in q.bounds] + [b[4]])
+        H['waters'] = keep
+        for f, v in ((fw, out), (fh, H)):
+            with open(f, 'w') as h: json.dump(v, h, separators=(',', ':'), ensure_ascii=False)
+    return n
 
 def finish(i):
     env = {k: v for k, v in os.environ.items() if k not in ('HYD_WORLD', 'HYD_BUILD')}
