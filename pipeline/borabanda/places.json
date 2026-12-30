@@ -1,0 +1,305 @@
+{
+ "_": "Names of the map screen. Places and names: OpenStreetMap (src). Telugu: OpenStreetMap for Erragadda, the others written from the English name. guess: where the parts of town lie, from the places on OpenStreetMap that carry their names.",
+ "places": [
+  {
+   "id": "metro-erragadda",
+   "name": "Erragadda metro",
+   "te": "ఎర్రగడ్డ మెట్రో",
+   "kind": "metro",
+   "x": 5364,
+   "z": -2128,
+   "r": 80,
+   "src": "n2422989021"
+  },
+  {
+   "id": "borabanda-station",
+   "name": "Borabanda Railway Station",
+   "te": "బోరబండ రైల్వే స్టేషన్",
+   "kind": "metro",
+   "x": 2641,
+   "z": -2331,
+   "r": 90,
+   "src": "w654716473"
+  },
+  {
+   "id": "moti-nagar-x",
+   "name": "Moti Nagar X Roads",
+   "te": "మోతీ నగర్ చౌరస్తా",
+   "kind": "junction",
+   "x": 4201,
+   "z": -1794,
+   "r": 40,
+   "src": "n3166227196"
+  },
+  {
+   "id": "don-bosco",
+   "name": "Don Bosco School",
+   "te": "డాన్ బాస్కో స్కూల్",
+   "kind": "school",
+   "x": 4512,
+   "z": -1740,
+   "r": 60,
+   "src": "w292385860"
+  },
+  {
+   "id": "nagarjuna-school",
+   "name": "Nagarjuna High School",
+   "te": "నాగార్జున హై స్కూల్",
+   "kind": "school",
+   "x": 4559,
+   "z": -1216,
+   "r": 50,
+   "src": "w265616425"
+  },
+  {
+   "id": "newton-school",
+   "name": "Newton High School",
+   "te": "న్యూటన్ హై స్కూల్",
+   "kind": "school",
+   "x": 4160,
+   "z": -2039,
+   "r": 40,
+   "src": "w733440574"
+  },
+  {
+   "id": "st-thomas-school",
+   "name": "St. Thomas High School",
+   "te": "సెయింట్ థామస్ హై స్కూల్",
+   "kind": "school",
+   "x": 3096,
+   "z": -2042,
+   "r": 40,
+   "src": "w356504430"
+  },
+  {
+   "id": "pochamma-moti-nagar",
+   "name": "Pochamma Temple",
+   "te": "పోచమ్మ గుడి",
+   "kind": "temple",
+   "x": 4568,
+   "z": -1838,
+   "r": 25,
+   "src": "w356570497"
+  },
+  {
+   "id": "vasavi-temple",
+   "name": "Sri Vasavi Kanyaka Parameshwari Temple",
+   "te": "శ్రీ వాసవీ కన్యకా పరమేశ్వరీ దేవాలయం",
+   "kind": "temple",
+   "x": 3127,
+   "z": -1939,
+   "r": 30,
+   "src": "w362513088"
+  },
+  {
+   "id": "gts-temple",
+   "name": "GTS Colony Temple",
+   "te": "జీటీఎస్ కాలనీ దేవాలయం",
+   "kind": "temple",
+   "x": 4742,
+   "z": -758,
+   "r": 25,
+   "src": "n2607577074"
+  },
+  {
+   "id": "sai-baba-borabanda",
+   "name": "Sai Baba Temple",
+   "te": "సాయిబాబా దేవాలయం",
+   "kind": "temple",
+   "x": 3996,
+   "z": -1427,
+   "r": 25,
+   "src": "n2835226196"
+  },
+  {
+   "id": "ghousia-masjid",
+   "name": "Ghousia Masjid",
+   "te": "గౌసియా మసీదు",
+   "kind": "mosque",
+   "x": 3671,
+   "z": -1762,
+   "r": 25,
+   "src": "n11084918133"
+  },
+  {
+   "id": "fareed-masjid",
+   "name": "Fareed Masjid",
+   "te": "ఫరీద్ మసీదు",
+   "kind": "mosque",
+   "x": 2906,
+   "z": -1963,
+   "r": 25,
+   "src": "n11082456174"
+  },
+  {
+   "id": "vijetha-cinemas",
+   "name": "Vijetha Cinemas",
+   "te": "విజేత సినిమాస్",
+   "kind": "culture",
+   "x": 3839,
+   "z": -1817,
+   "r": 40,
+   "src": "w356261697"
+  },
+  {
+   "id": "hill-top-lake-park",
+   "name": "Hill Top Lake Park",
+   "te": "హిల్ టాప్ లేక్ పార్కు",
+   "kind": "park",
+   "x": 3494,
+   "z": -696,
+   "r": 90,
+   "src": "w515411914"
+  },
+  {
+   "id": "walkers-park",
+   "name": "Walkers Park",
+   "te": "వాకర్స్ పార్కు",
+   "kind": "park",
+   "x": 4397,
+   "z": -1782,
+   "r": 60,
+   "src": "w281988735"
+  },
+  {
+   "id": "vikaspuri-park",
+   "name": "Vikaspuri Park",
+   "te": "వికాస్‌పురి పార్కు",
+   "kind": "park",
+   "x": 5130,
+   "z": -1225,
+   "r": 50,
+   "src": "w963143254"
+  },
+  {
+   "id": "maxwell-hospital",
+   "name": "Maxwell Hospital",
+   "te": "మ్యాక్స్‌వెల్ హాస్పిటల్",
+   "kind": "hospital",
+   "x": 4139,
+   "z": -1825,
+   "r": 40,
+   "src": "w1122005587"
+  },
+  {
+   "id": "erragadda-substation",
+   "name": "Erragadda Sub Station",
+   "te": "ఎర్రగడ్డ సబ్ స్టేషన్",
+   "kind": "seen",
+   "x": 4519,
+   "z": -677,
+   "r": 60,
+   "src": "w243355835"
+  },
+  {
+   "id": "srt-nagar-market",
+   "name": "SRT Nagar Market",
+   "te": "ఎస్ఆర్‌టీ నగర్ మార్కెట్",
+   "kind": "mall",
+   "x": 3260,
+   "z": -1679,
+   "r": 40,
+   "src": "n11084918151"
+  }
+ ],
+ "areas": [
+  {
+   "name": "Borabanda",
+   "te": "బోరబండ",
+   "x": 3450,
+   "z": -1700
+  },
+  {
+   "name": "Moti Nagar",
+   "te": "మోతీ నగర్",
+   "x": 4330,
+   "z": -1950
+  },
+  {
+   "name": "Allapur",
+   "te": "అల్లాపూర్",
+   "x": 3300,
+   "z": -2130
+  },
+  {
+   "name": "Erragadda",
+   "te": "ఎర్రగడ్డ",
+   "x": 5200,
+   "z": -1900
+  },
+  {
+   "name": "Rajeev Nagar",
+   "te": "రాజీవ్ నగర్",
+   "x": 3050,
+   "z": -880
+  },
+  {
+   "name": "Sriram Nagar",
+   "te": "శ్రీరామ్ నగర్",
+   "x": 4300,
+   "z": -1150
+  },
+  {
+   "name": "Karmika Nagar",
+   "te": "కార్మిక నగర్",
+   "x": 3850,
+   "z": -850
+  },
+  {
+   "name": "Vikaspuri",
+   "te": "వికాస్‌పురి",
+   "x": 5120,
+   "z": -1300
+  },
+  {
+   "name": "AG Colony",
+   "te": "ఏజీ కాలనీ",
+   "x": 5080,
+   "z": -850
+  },
+  {
+   "name": "GTS Colony",
+   "te": "జీటీఎస్ కాలనీ",
+   "x": 4720,
+   "z": -870
+  },
+  {
+   "name": "Kabeer Nagar",
+   "te": "కబీర్ నగర్",
+   "x": 4150,
+   "z": -2300
+  }
+ ],
+ "streets": {
+  "Borabanda–Allapur Road": "బోరబండ అల్లాపూర్ రోడ్డు",
+  "Borabanda–Moti Nagar Road": "బోరబండ మోతీ నగర్ రోడ్డు",
+  "Moti Nagar Main Road": "మోతీ నగర్ మెయిన్ రోడ్డు",
+  "Allapur Road": "అల్లాపూర్ రోడ్డు",
+  "Madhapur–Borabanda Road": "మాదాపూర్–బోరబండ రోడ్డు",
+  "PR Nagar Road": "పీఆర్ నగర్ రోడ్డు",
+  "Kalyan Nagar Cross Road": "కళ్యాణ్ నగర్ క్రాస్ రోడ్డు",
+  "Sriram Nagar Road": "శ్రీరామ్ నగర్ రోడ్డు",
+  "GTS Colony Road": "జీటీఎస్ కాలనీ రోడ్డు",
+  "Goods Shed Road": "గూడ్స్ షెడ్ రోడ్డు",
+  "Road No. 10C": "రోడ్ నం. 10సీ",
+  "Don Bosco Road": "డాన్ బాస్కో రోడ్డు",
+  "AG Colony Road No. 1": "ఏజీ కాలనీ రోడ్ నం. 1",
+  "Vikaspuri Colony Road": "వికాస్‌పురి కాలనీ రోడ్డు",
+  "Mumbai Highway": "ముంబై హైవే",
+  "RK Society Road": "ఆర్‌కే సొసైటీ రోడ్డు",
+  "Borabanda Railway Station Road": "బోరబండ రైల్వే స్టేషన్ రోడ్డు",
+  "Leela Hospital Road": "లీలా హాస్పిటల్ రోడ్డు",
+  "Sanath Nagar Road": "సనత్ నగర్ రోడ్డు",
+  "Ghareeb Nawaz Road": "గరీబ్ నవాజ్ రోడ్డు",
+  "Vengal Rao Nagar Road": "వెంగళరావు నగర్ రోడ్డు",
+  "Moosapet Flyover": "మూసాపేట్ ఫ్లైఓవర్",
+  "Swaraj Nagar Main Road": "స్వరాజ్ నగర్ మెయిన్ రోడ్డు",
+  "Shivaji Nagar Main Road": "శివాజీ నగర్ మెయిన్ రోడ్డు",
+  "Bada Chilla Road": "బడా చిల్లా రోడ్డు",
+  "Rajeev Nagar Road No. 2": "రాజీవ్ నగర్ రోడ్ నం. 2",
+  "Siddhartha Nagar Road No. 1": "సిద్ధార్థ నగర్ రోడ్ నం. 1",
+  "Siddhartha Nagar Road No. 2": "సిద్ధార్థ నగర్ రోడ్ నం. 2",
+  "Function Hall Lane": "ఫంక్షన్ హాల్ లేన్",
+  "Cross Road 6": "క్రాస్ రోడ్ 6"
+ }
+}
