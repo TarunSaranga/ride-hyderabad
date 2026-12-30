@@ -3,7 +3,7 @@
   src/ground/far/ring.webp         the country round the areas (ring_box.py), 8 m a pixel, alpha = land (0 = water)
   src/ground/far/ring.bin          ground heights of that rectangle, 128 m apart, Int16 centimetres
   src/ground/far/blocks.bin        buildings outside the areas as boxes, see groups() in src/ground/far/frame.ts
-  public/world/around.json, .bin   ground heights in the gaps between and beside the areas, 16 m apart, Int16 centimetres (src/core/join.ts fills the height table with them)
+  public/world/around.json, .bin   rough ground heights of the whole map, 16 m apart, Int16 centimetres: the areas' own where they know them (src/core/terrain.ts)
 Each picture also comes at half size (.s.webp) for phones. An area without tiles or heights yet is left to the country's picture and the elevation model; run this again when it has them.
 Sources: Copernicus GLO-30 (heights), OpenStreetMap (roads, water, parks), Overture (building boxes), Google Open Buildings 2.5D (building heights).
 Usage: node tools/heavy.mjs cpu -- data/.venv/bin/python src/ground/bake/far_bake.py [over] [heights] [ring] [blocks]
@@ -11,7 +11,7 @@ FAR_FROM=<folder> reads the areas' own tables from another public/world where it
 import gzip, json, math, os, subprocess, sys, time
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy.ndimage import gaussian_filter, map_coordinates, minimum_filter, label, find_objects, zoom
+from scipy.ndimage import gaussian_filter, map_coordinates, label, find_objects, zoom
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ring_box import ROOT, LAT0, LON0, MX, MZ, Y0, TILE, AREAS, TI, I0, I1, J0, J1, X0, Z0, X1, Z1
 RAW, WORLD, OUT = f'{ROOT}/data/raw', f'{ROOT}/public/world', f'{ROOT}/src/ground/far'; os.makedirs(OUT, exist_ok=True)
@@ -78,7 +78,7 @@ def ground():
 at_ground = lambda x, z: map_coordinates(ground(), [(np.asarray(z) - Z0) / HS, (np.asarray(x) - X0) / HS], order=1, mode='nearest')
 def heights():
     g = ground(); q = 128 // HS; (g[::q, ::q] * 100).round().clip(-32768, 32767).astype('<i2').tofile(f'{OUT}/ring.bin'); x0, z0 = I0 * TILE, J0 * TILE; a, b = (x0 - X0) // HS, (z0 - Z0) // HS; nx, nz = (I1 - I0) * TILE // HS + 1, (J1 - J0) * TILE // HS + 1
-    h = (g[b:b + nz, a:a + nx] * 100).round().clip(-32768, 32767); deep = minimum_filter(~np.isnan(known()[b:b + nz, a:a + nx]), 5, mode='nearest'); h[deep] = 0          # nobody reads it inside the areas: zeros travel for nothing
+    h = (g[b:b + nz, a:a + nx] * 100).round().clip(-32768, 32767); deep = ~np.isnan(known()[b:b + nz, a:a + nx])          # with the areas' own heights where they know them, as src/build/pack.mjs writes them: far off everything stands on these
     h.astype('<i2').tofile(f'{WORLD}/around.bin'); json.dump(dict(x0=x0, z0=z0, nx=nx, nz=nz, step=HS), open(f'{WORLD}/around.json', 'w')); print('ring.bin', g[::q, ::q].shape, 'heights', g.min().round(), g.max().round(), '; around', nz, nx, f'{deep.mean():.0%} known by the areas')
 def rings(name):
     out = []

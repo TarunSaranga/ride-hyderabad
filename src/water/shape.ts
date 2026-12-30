@@ -14,8 +14,9 @@ export function sheet(b: Body, cell = 16): Sheet {
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (wide[j * w + i]) { const p = put(i, j), q = put(i, j + 1), r = put(i + 1, j), s = put(i + 1, j + 1); idx.push(p, q, r, r, q, s); parts.add(`${Math.floor((a + i) * cell / 64)},${Math.floor((c + j) * cell / 64)}`) }
   const P = [...parts].flatMap(k => k.split(',').map(v => (+v + 0.5) * 64)); return { name: b.name, y: b.y, pos: new Float32Array(pos), index: new Uint32Array(idx), box: [a * cell, c * cell, (a + w) * cell, (c + h) * cell], parts: new Float32Array(P), area }
 }
-/** Water depth on the height lattice, 0..255 for 0..`full` metres; 0 where there is no lake. */
-export function depths(sheets: Sheet[], g: Pick<Ground, 'x0' | 'z0' | 'nx' | 'nz' | 'step' | 'h'>, full = 4) {
-  const d = new Uint8Array(g.nx * g.nz); for (const s of sheets) { const i0 = Math.max(0, Math.floor((s.box[0] - g.x0) / g.step)), i1 = Math.min(g.nx - 1, Math.ceil((s.box[2] - g.x0) / g.step)), j0 = Math.max(0, Math.floor((s.box[1] - g.z0) / g.step)), j1 = Math.min(g.nz - 1, Math.ceil((s.box[3] - g.z0) / g.step)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const v = s.y - g.h[j * g.nx + i] / 100; if (v > 0) d[j * g.nx + i] = Math.min(255, Math.round(v / full * 255)) } }
+/** Water depth at a piece of the height lattice, 0..255 for 0..`full` metres; 0 where there is no lake. */
+export function depths(sheets: Sheet[], g: Pick<Ground, 'x0' | 'z0' | 'step' | 'part'>, full: number, i0: number, j0: number, nx: number, nz: number) {
+  const d = new Uint8Array(nx * nz); let h: Int16Array | null = null
+  for (const s of sheets) { const a0 = Math.max(0, Math.floor((s.box[0] - g.x0) / g.step) - i0), a1 = Math.min(nx - 1, Math.ceil((s.box[2] - g.x0) / g.step) - i0), b0 = Math.max(0, Math.floor((s.box[1] - g.z0) / g.step) - j0), b1 = Math.min(nz - 1, Math.ceil((s.box[3] - g.z0) / g.step) - j0); if (a1 < a0 || b1 < b0) continue; h ??= g.part(i0, j0, nx, nz); for (let j = b0; j <= b1; j++) for (let i = a0; i <= a1; i++) { const v = s.y - h[j * nx + i] / 100; if (v > 0) d[j * nx + i] = Math.min(255, Math.round(v / full * 255)) } }
   return d
 }

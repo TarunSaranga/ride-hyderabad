@@ -44,6 +44,11 @@ export function joinHeights(list: { meta: HeightTable; h: Int16Array; box: numbe
   return { meta: { ...list[0].meta, x0, z0, nx, nz, step, waters, zones }, h }
 }
 
+/** Writes the areas' own heights into the rough table of the whole map (world/around.bin), wherever it has a point in one of them: what is far off stands on it (core/terrain.ts). Where two areas know a point the later one counts. */
+export function roughen(around: { meta: HeightTable; h: Int16Array }, list: { meta: HeightTable; h: Int16Array }[]) {
+  const c = around.meta; for (const { meta: m, h } of list) { const k = c.step / m.step, i0 = (c.x0 - m.x0) / m.step, j0 = (c.z0 - m.z0) / m.step; if (k % 1 || i0 % 1 || j0 % 1) throw new Error('the height lattices do not fall together')
+    for (let j = 0; j < c.nz; j++) { const v = j0 + j * k; if (v < 0 || v >= m.nz) continue; for (let i = 0; i < c.nx; i++) { const u = i0 + i * k; if (u >= 0 && u < m.nx) around.h[j * c.nx + i] = h[v * m.nx + u] } } }
+}
 /** Things that name a crossing and a road by number. */
 const SIGNAL = new Set(PROPS.flatMap((n, i) => n.startsWith('signal') ? [PROP0 + i] : []))
 /** Names on street boards: each once. Also gives the new number of each area's names. */

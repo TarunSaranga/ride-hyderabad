@@ -82,6 +82,9 @@ const extra = async (ctx: Ctx, v: Live) => { if (!v.l.extra) return; const g = a
 /** Before the ride begins, what stands within this many metres of the rider is built first, near and close parts, and the loading screen waits for it: a sign beside the road must not pop up. */
 const FIRST = 60; let owed = false
 const drop = (ctx: Ctx, g: Group | null) => { if (!g) return; ctx.scene.remove(g); g.traverse(o => (o as Mesh).geometry?.dispose()) }
+const firm = (ctx: Ctx, l: Landmark, y: number) => { ctx.solids.begin('lm:' + l.id); try { l.solids?.(ctx.solids, ctx, y) } finally { ctx.solids.end() } }
+/** The exact ground of an area has come (core/terrain.ts): from here on its places are built on that. The massing stays as it is, half of them within a few centimetres, all within a metre or so. */
+const settle = (ctx: Ctx, b: readonly number[]) => { for (const v of all) { const [x, z] = v.l.at; if (x < b[0] - v.l.r || x > b[2] + v.l.r || z < b[1] - v.l.r || z > b[3] + v.l.r || v.near) continue; v.y = ctx.ground.base(x, z); ctx.solids.remove('lm:' + v.l.id); try { firm(ctx, v.l, v.y) } catch (e) { console.error(`[landmark ${v.l.id}]`, e) } } }
 const sys: System = {
   name: 'landmarks', first: true,
   async init(ctx) {
@@ -90,8 +93,9 @@ const sys: System = {
     for (const p of Object.keys(found)) {
       const id = p.split('/').at(-2)!; if (want.length && !want.includes(id)) continue
       let mod; try { mod = await found[p]() } catch (e) { console.error(`[landmark ${id}]`, e); continue }
-      for (const l of mod.each ?? [mod.default]) try { const y = ctx.ground.base(l.at[0], l.at[1]), f = group(ctx, l, y, m => l.far(m, ctx, y), l.id + ':far', LAYER.SHADOW_FAR); ctx.scene.add(f.g); if (most) { f.g.visible = false; far.push(f.g) } ctx.solids.begin('lm:' + l.id); l.solids?.(ctx.solids, ctx, y); ctx.solids.end(); all.push({ l, pieces: [l.near.bind(l), ...l.parts ?? []], more: [...l.close ? [l.close.bind(l)] : [], ...l.closeParts ?? []], y, far: f.g, near: null, close: null, level: 0, busy: false, ms: 0, tris: [f.tris, 0, 0], cells: most ? covers((f.g.children as Mesh[]).map(k => ({ pos: k.geometry.attributes.position.array, index: k.geometry.index!.array })), l.at[0], l.at[1]) : [] }) } catch (e) { ctx.solids.end(); console.error(`[landmark ${l?.id ?? id}]`, e) }
+      for (const l of mod.each ?? [mod.default]) try { const y = ctx.ground.base(l.at[0], l.at[1]), f = group(ctx, l, y, m => l.far(m, ctx, y), l.id + ':far', LAYER.SHADOW_FAR); ctx.scene.add(f.g); if (most) { f.g.visible = false; far.push(f.g) } firm(ctx, l, y); all.push({ l, pieces: [l.near.bind(l), ...l.parts ?? []], more: [...l.close ? [l.close.bind(l)] : [], ...l.closeParts ?? []], y, far: f.g, near: null, close: null, level: 0, busy: false, ms: 0, tris: [f.tris, 0, 0], cells: most ? covers((f.g.children as Mesh[]).map(k => ({ pos: k.geometry.attributes.position.array, index: k.geometry.index!.array })), l.at[0], l.at[1]) : [] }) } catch (e) { ctx.solids.end(); console.error(`[landmark ${l?.id ?? id}]`, e) }
     }
+    ctx.ground.given.push(b => settle(ctx, b))
     if (most) { await null; massings = new Massings(ctx, far); massings.veil(ctx) } // hidden until here, so nothing was sent to the GPU yet; the cable bridge finds its massing in the scene and paints it a moment after it was made
   },
   update(dt, ctx) {

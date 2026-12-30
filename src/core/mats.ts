@@ -2,6 +2,7 @@
 // are the cheap versions for far meshes and for quality 0 and 1. A sixth, `mirror`, paints the small cube map that glass and
 // metal reflect. docs/research/materials.md explains every number a modeller can set.
 import { Box3, BufferAttribute, BufferGeometry, Color, CubeCamera, CubeRenderTarget, CubeTexture, DataArrayTexture, DataTexture, DataUtils, DoubleSide, HalfFloatType, InterleavedBuffer, InterleavedBufferAttribute, LightingModel, LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, LinearSRGBColorSpace, Mesh, NearestFilter, NodeMaterial, NoColorSpace, RedFormat, RendererUtils, RepeatWrapping, RGBAFormat, Scene, Sphere, SphereGeometry, SRGBColorSpace, BackSide, UnsignedByteType, Vector2, Vector3, Vector4, type Texture } from 'three/webgpu'
+import { NearMap, SIZE } from './nearmap.ts'
 import * as TSL from 'three/tsl'
 import { lampLight } from '../props/lightgrid'
 import { dither } from './dither.ts'
@@ -132,7 +133,7 @@ export class Mats {
   colorTex: N = texture(flat(255, 255, 255, 128, true)); normalTex: N = texture(flat(128, 128, 200, 255, false)); /** 1 when the texture arrays are in */ ready = uniform(0)
   /** by texture layer: mean of the picture, tiles per metre */ layer = Array.from({ length: LAYERS }, (_, i) => { const s = SOLIDS[i]; return s ? new Vector4(s.mean[0] / s.mul[0], s.mean[1] / s.mul[1], s.mean[2] / s.mul[2], 1 / s.m) : new Vector4(0.5, 0.5, 0.5, 0.5) }); /** factor that gives a layer its natural colour; w holds two values: metalness in whole hundredths, mean roughness of the picture behind the point */ layerMul = Array.from({ length: LAYERS }, (_, i) => { const s = SOLIDS[i]; return s ? new Vector4(s.mul[0], s.mul[1], s.mul[2], Math.round(s.metal * 100) + Math.min(0.99, s.rough)) : new Vector4(2, 2, 2, 0.85) })
   solid: CityMaterial; glass: CityMaterial; cut: CityMaterial; solidFar: CityMaterial; glassFar: CityMaterial
-  private wx: N; private rnd: N; private room: N; private ground: N = texture(setup(new DataTexture(new Uint16Array([0]), 1, 1, RedFormat, HalfFloatType), false)); private groundBox = uniform(new Vector4(0, 0, 0, 0)).setGroup(renderGroup)
+  private wx: N; private rnd: N; private room: N; private ground: N = texture(setup(new DataTexture(new Uint16Array([0]), 1, 1, RedFormat, HalfFloatType), false)); /** the part of the map that the heights cover (nearmap.ts), and where in the picture a point lies */ private groundBox: N = uniform(new Vector4(0, 0, -1, -1)).setGroup(renderGroup); private groundAt: N = uniform(new Vector4(0, 0, 0, 0)).setGroup(renderGroup)
   private city: N = cubeTexture(flatCube()); private cityAt = uniform(new Vector3()).setGroup(renderGroup); private cityOn = uniform(0).setGroup(renderGroup)
   private trial = typeof location === 'undefined' ? [] : (new URLSearchParams(location.search).get('glass') ?? '').split(',')
   /** `?glass=map`: glass follows its mirrored rays across a map of the city (reflect.ts) instead of reading the cube. On trial. */ readonly mapped = this.trial.includes('map'); readonly mirror: CityMirror
@@ -159,10 +160,10 @@ export class Mats {
     let e = b.environmentNode; if (!e) { this.E = () => vec3(0); return } if (e.isTextureNode) e = pmremTexture(e.value)
     this.E = (dir, rough) => isolate(e.context({ getUV: () => dir, getTextureLevel: () => rough })).rgb
   }
-  /** Metres above the ground, taken per vertex from the height map. */
+  /** Metres above the ground, taken per vertex from the height map; beyond that, 2 km away, the height in the model has to do. */
   private above(): N { return varying(this.aboveRaw()) }
   private aboveRaw(): N { const w = (modelWorldMatrix as N).mul(vec4(positionGeometry, 1)).xyz; return this.over(w, (positionGeometry as N).y) }
-  private over(w: N, other: N): N { const b = this.groundBox; return select(b.z.greaterThan(0), w.y.sub(this.ground.sample(w.xz.sub(b.xy).mul(b.zw)).level(0).x), other) }
+  private over(w: N, other: N): N { const b = this.groundBox, a = this.groundAt; return select(w.x.greaterThan(b.x).and(w.z.greaterThan(b.y)).and(w.x.lessThan(b.z)).and(w.z.lessThan(b.w)), w.y.sub(this.ground.sample(w.xz.sub(a.xy).mul(a.z)).level(0).x), other) }
   /** Sine of the height of a made-up skyline in a direction: blocks a degree and a half wide. */
   private skyline(x: N, z: N): N { return this.wx.sample(vec2(floor(x.div(abs(x).add(abs(z)).add(1e-4)).mul(select(z.greaterThan(0), 1, -1)).mul(128)).add(0.5).div(256), 0.37)).level(0).a.mul(0.1).add(0.004) }
   /** Skyline seen in glass that is too far away, or too cheap, for the real reflection. */
@@ -421,7 +422,11 @@ export class Mats {
   /** Give the materials the game context: textures, ground heights, quality. Safe to call more than once. */
   attach(ctx: Ctx) {
     if (this.ctx) return; this.ctx = ctx; this.setLevel(ctx.quality.level); this.load(ctx); ctx.bus.on('quality' as N, (e: N) => { if (!e.auto) this.setLevel(e.level) }) /* the game's own step down keeps its shaders: making them anew takes a slow machine many seconds, with the houses gone meanwhile */
-    const g = ctx.ground; if (g?.nx) { const t0 = performance.now(), F16 = (globalThis as N).Float16Array, n = g.h.length, out = F16 ? new F16(n) : new Uint16Array(n); if (F16) for (let i = 0; i < n; i++) out[i] = g.h[i] * 0.01; else for (let i = 0; i < n; i++) out[i] = DataUtils.toHalfFloat(g.h[i] * 0.01); const t = new DataTexture(new Uint16Array(out.buffer), g.nx, g.nz, RedFormat, HalfFloatType); t.magFilter = t.minFilter = LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; this.ground.value = t; (this.groundBox.value as Vector4).set(g.x0 - g.step / 2, g.z0 - g.step / 2, 1 / (g.nx * g.step), 1 / (g.nz * g.step)); this.times.heights = performance.now() - t0 }
+    const g = ctx.ground; if (g?.nx) {
+      const t0 = performance.now(), one = new Uint16Array(65536); for (let i = -32768; i < 32768; i++) one[i & 65535] = DataUtils.toHalfFloat(i * 0.01) // centimetres to half floats, by table
+      const m = new NearMap(g, true, (i, j, nx, nz) => { const h = g.part(i, j, nx, nz), o = new Uint16Array(h.length); for (let k = 0; k < h.length; k++) o[k] = one[h[k] & 65535]; return o })
+      this.ground.value = m.tex; this.groundBox.value = m.box; (this.groundAt.value as Vector4).set(g.x0 - g.step / 2, g.z0 - g.step / 2, 1 / (SIZE * g.step), 0); this.times.heights = performance.now() - t0
+    }
   }
   private tex: TexArrays | null = null
   /** The texture arrays come in the background; until then every surface shows the mean colour of its texture. */
