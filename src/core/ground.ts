@@ -4,6 +4,7 @@ export interface Hit { y: number; nx: number; ny: number; nz: number; surface: n
 export interface Deck { id: string; kind: string; name: string; pts: [number, number, number][]; w: number; thick: number; rail?: string; surf?: number; walk?: [number, number]
   /** all road edges carried; `edge` is the first */ edge?: number; edges?: number[]; /** 1..3, -1 for an underpass */ level?: number
   /** metres along pts [from, to]: solid earth between retaining walls, and boxed-over parts of an underpass */ fill?: [number, number][]; cover?: [number, number][]
+  /** flyover: metres along pts [from, to] whose piers and girders a landmark draws */ held?: [number, number][]
   /** a raised median shared with the twin deck that lies against this side: 1 right, -1 left */ median?: 1 | -1; /** metres along pts [from, to] where a landmark draws what stands on the left edge */ open?: [number, number][] }
 /** The floor between two deck ends that meet at a bend or leave a slit: a level piece bounded by both end lines. `a` and `b` are the deck numbers. */
 export interface Landing { a: number; b: number; /** corners in order round the piece */ poly: [number, number][]; /** for each deck end: a point on it, its height, and the direction into the deck */ ends: [number, number, number, number, number][] }
