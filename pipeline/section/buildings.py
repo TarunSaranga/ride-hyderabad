@@ -4,7 +4,7 @@ heights from the open height map of mid 2023.
     HYD_AREA=<id> python pipeline/section/buildings.py      -> buildings/all.json and towers.json of the area
 
 What is known of single buildings goes into files in pipeline/<area>/, all optional: readings.json {'buildings': {id: what was seen}, 'outlines': {id: corners set by hand},
-'gone': [ids]}, boards.json (shop boards read from the street, see miyapur/boards.py), laser.json (roofs measured by laser), towers.json {id: recipe}."""
+'gone': [ids]}, traced.json (buildings on no map, see trace.py), boards.json (shop boards read from the street, see miyapur/boards.py), laser.json (roofs measured by laser), towers.json {id: recipe}."""
 from collections import Counter
 import json
 import os

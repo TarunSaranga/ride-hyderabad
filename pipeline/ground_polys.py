@@ -263,6 +263,9 @@ def main():
         from kondapur.rail import yard, front
         bed, paved, _ = yard(); F = front(); land['scrub'] += [(g.difference(unary_union([paved, F['all']])), t) for g, t in land['ballast']]; land['ballast'] = [(bed, {})]
         land['plaza'] += [(paved, {}), (F['paved'], {})]; land['soil'].append((F['beds'], {})); land['grass'].append((F['lawns'], {}))
+    elif OWN:                   # the same in every section that came later
+        bed = unary_union([LineString(way_xz(w)).buffer(4.2, quad_segs=2) for w in load_osm('roads') if w['tags'].get('railway') == 'rail' and w['tags'].get('tunnel') != 'yes' and len(w.get('geometry') or []) > 1])
+        land['scrub'] += [(g.difference(bed), t) for g, t in land['ballast']]; land['ballast'] = [(g, {}) for g in shapely.get_parts(bed)]
     if hasattr(OWN, 'land'): OWN.land(land)      # what a section knows better than the map
     small = lambda k: U([g for g, t in land[k] if g.area < 2.5e5])
     from terrain_dem import contour

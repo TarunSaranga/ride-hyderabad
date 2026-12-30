@@ -1,0 +1,30 @@
+{
+"_": "Telugu: spelled by Claude after the names in OpenStreetMap, Chandanagar and Miyapur as their signs are written in the news; the signs themselves were not seen. Trees: KartaView photographs (CC BY-SA 4.0) of August 2019, September and December 2019, June 2020; kinds by eye.",
+"names": {
+"Mumbai Highway · NH 65": ["ముంబై రహదారి", "Mumbai Highway"],
+"Manjeera Pipeline Road": ["మంజీర పైప్‌లైన్ రోడ్డు", "Manjeera Pipeline Road"],
+"Aparna Hillpark Road": ["అపర్ణా హిల్‌పార్క్ రోడ్డు", "Aparna Hillpark Road"],
+"Aparna Hillpark Approach Road": ["అపర్ణా హిల్‌పార్క్ రోడ్డు", "Aparna Hillpark Road"],
+"PJR Layout Main Road": ["పీజేఆర్ లేఅవుట్ మెయిన్ రోడ్డు", "PJR Layout Main Road"],
+"MMTS Road": ["ఎంఎంటీఎస్ రోడ్డు", "MMTS Road"],
+"Deepthi Sree Nagar Road": ["దీప్తిశ్రీ నగర్ రోడ్డు", "Deepthi Sree Nagar Road"],
+"RTC Colony Road": ["ఆర్టీసీ కాలనీ రోడ్డు", "RTC Colony Road"],
+"Church Road": ["చర్చి రోడ్డు", "Church Road"],
+"My Home Jewel Street": ["మై హోమ్ జ్యువెల్", "My Home Jewel"],
+"Allwyn - Gangaram Road": ["గంగారం రోడ్డు", "Gangaram Road"]
+},
+"places": [
+["చందానగర్", "Chandanagar", -5300, -5700],
+["గంగారం", "Gangaram", -5600, -6290],
+["హుడా కాలనీ", "HUDA Colony", -5520, -5660],
+["పీజేఆర్ ఎన్‌క్లేవ్", "PJR Enclave", -5050, -6700],
+["దీప్తిశ్రీ నగర్", "Deepthisri Nagar", -4550, -6780],
+["అపర్ణా హిల్‌పార్క్", "Aparna Hillpark", -5840, -7350],
+["మదీనాగూడ", "Madinaguda", -4100, -6100]
+],
+"trees": [
+["raintree", -5597, -6290, 1.25],
+["raintree", -4830, -6320, 1.3],
+["peepal", -5705, -6293.6, 1.0]
+]
+}

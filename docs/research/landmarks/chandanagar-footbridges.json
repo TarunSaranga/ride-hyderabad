@@ -1,0 +1,74 @@
+{
+  "id": "chandanagar-footbridges",
+  "iouGate": false,
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Two foot bridges over National Highway 65, open since 24 March 2022",
+      "value": "PJR Enclave Road and Deepthisri Nagar",
+      "evidence": "measured",
+      "source": "https://telanganatoday.com/hyderabad-two-footover-bridges-inaugurated-in-chandanagar"
+    },
+    {
+      "what": "Length of the bridge at PJR Enclave Road",
+      "value": 36,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "https://telanganatoday.com/hyderabad-two-footover-bridges-inaugurated-in-chandanagar"
+    },
+    {
+      "what": "Length of the bridge at Deepthisri Nagar",
+      "value": 38.97,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "https://telanganatoday.com/hyderabad-two-footover-bridges-inaugurated-in-chandanagar"
+    },
+    {
+      "what": "Lifts and escalators on both",
+      "value": "yes",
+      "evidence": "measured",
+      "source": "https://www.siasat.com/two-foot-over-bridges-inaugurated-at-pjr-and-deepashri-nagar-2295979"
+    },
+    {
+      "what": "Place of the decks",
+      "value": "x -5145.6 and x -4525.2, good to about 2 m",
+      "evidence": "measured",
+      "source": "Google Open Buildings 2.5D Temporal, mid 2023"
+    },
+    {
+      "what": "Stairs and escalators leave both ends of each bridge along the highway, one to the west and one to the east; at PJR Enclave the northern one to the west and at Deepthisri Nagar the southern one to the east go on level for about 10 m first",
+      "value": "where the height map falls from 7 m to the ground",
+      "evidence": "measured",
+      "source": "Google Open Buildings 2.5D Temporal, mid 2023"
+    },
+    {
+      "what": "Top of the roof above the road",
+      "value": "8.5 to 9 m",
+      "evidence": "measured",
+      "source": "Google Open Buildings 2.5D Temporal, mid 2023"
+    },
+    {
+      "what": "Floor above the road",
+      "value": 6.1,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "roof of the height map less 2.75 m of room; a bridge over a national highway needs 5.5 m below it"
+    },
+    {
+      "what": "Which of the four flights are stairs and which escalators",
+      "value": "stairs to the west, escalators to the east",
+      "evidence": "guess"
+    },
+    {
+      "what": "Steel lattice, arched sheet roof, glazed shafts of the lifts, colours",
+      "value": "a usual form of the city's foot bridges",
+      "evidence": "guess"
+    }
+  ],
+  "unknown": [
+    "colours, advertisements, names on the bridges",
+    "columns, their number and place",
+    "whether lifts and escalators run"
+  ]
+}
