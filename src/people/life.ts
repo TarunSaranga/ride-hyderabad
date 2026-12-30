@@ -6,7 +6,7 @@
 // The finest level also gets teeth and a dark mouth, 36 triangles behind the lips (zone 23: 7, and 16 for a plain colour).
 // The fourth byte on skin (zone 0) belongs to bend.ts and is left alone.
 // Lids and mouth of one person travel in one number, float 19 of the row in CrowdDraw.data, see `face()`.
-import { Fn, If, cos, dot, float, length, max, mix, normalize, select, sin, smoothstep, vec2, vec3 } from 'three/tsl'
+import { Fn, If, abs, cos, dot, float, floor, length, max, mix, normalize, select, sin, smoothstep, vec2, vec3 } from 'three/tsl'
 import type { MeshInfo, PackData } from './pack.ts'
 type N = any
 const mid = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t) }, clamp = (v: number) => Math.max(0, Math.min(1, v))
@@ -107,6 +107,9 @@ export function mouth(t: number, seed: number, what: number) {
 /** Lids and mouth as one number for the shader. */
 export const face = (lid: number, open: number) => Math.round(clamp(lid) * 63) + 64 * Math.round(clamp(open) * 63)
 
+/** How far the chest is turned (radians, 1.2 at most) and where the eyes look (-1 .. 1), as a whole number that travels in front of the point of the person's seed; 0: neither, as for riders and animals. */
+export const turned = (chest: number, eyes: number) => Math.abs(chest) < 0.003 && Math.abs(eyes) < 0.04 ? 0 : 16 * Math.round(256 + Math.max(-1, Math.min(1, chest / 1.2)) * 250) + Math.round(8 + Math.max(-1, Math.min(1, eyes)) * 7)
+
 // ---- in the shader --------------------------------------------------------------------------------------------------------------------
 /** Metres a free end is blown aside at most, and how far ripples stand off. guess */ const SWING = 0.3, RIPPLE = 0.05
 /**
@@ -125,6 +128,11 @@ export const stir = (env: N, p: N, n: N, loose: N, foot: N, heading: N) => If(lo
 })
 /** Lets the lower lip and the chin down, in the pose at rest. `word`: the first number of the vertex; `row19`: what `face()` made; body: 0 for bags and other pieces. */
 export const speak = (p: N, word: N, uintOf: (v: number) => N, row19: N, body: N) => { const open: N = row19.div(64).floor().div(63), w: N = float(word.bitAnd(uintOf(7)).add(word.shiftRight(uintOf(16)).bitAnd(uintOf(7)).mul(uintOf(8)))).div(63); p.addAssign(vec3(0, -0.0115, 0.0028).mul(w.mul(open).mul(body))) }
+/** The two numbers of `turned()`. */
+export const chestOf = (v: N): N => { const c: N = floor(floor(v).div(16)); return select(c.greaterThan(0.5), c.sub(256).div(250).mul(1.2), float(0)) }, eyesOf = (v: N): N => { const c: N = floor(v), e: N = c.sub(floor(c.div(16)).mul(16)); return select(c.greaterThan(0.5), e.sub(8).div(7), float(0)) }
+/** Where the eyes look, in the pose at rest: the iris slides over the front of the eyeball, its rim stays behind the lids. All bodies have their eyes 28 to 30 mm from the middle, and 10 mm of each side of an
+ * eyeball are there. `to`: -1 left .. 1 right, as far as eyes go without effort (4.4 mm, 17 degrees); `byte`: height between the lids, as in `look`. */
+export const glance = (p: N, to: N, byte: N, eye: N) => { const x: N = abs(p.x).sub(0.0288).div(0.0115), y: N = byte.sub(1).mul(SPAN / 254).add(LOW).sub(0.5).mul(0.9), w: N = float(1).sub(x.mul(x)).sub(y.mul(y)).max(0); p.x.addAssign(to.mul(w).mul(0.0044).mul(select(eye.and(byte.greaterThan(0.5)), float(1), float(0)))) }
 /** How far the lids are shut, 0..1. */ const shutOf = (row19: N): N => row19.sub(row19.div(64).floor().mul(64)).div(63)
 /** The eyeball lies in the baked shade of its socket; a lid drawn on it lies outside. */ export const shade = (ao: N, row19: N, eye: N): N => select(eye, max(ao, shutOf(row19).mul(0.65)), ao)
 /** One number for each point: on an eyeball how far it lies above the edge of the lid (over 0 = covered), behind the lips 2 (dark) to 3 (teeth, seen once the lips part), on the rest of the head how far the mouth is open.
