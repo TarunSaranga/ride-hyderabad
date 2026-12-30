@@ -42,7 +42,7 @@ These checks do not all pass for HITEC City either. A road that is too steep or 
 Gachibowli and Khanamet were built this way on an empty Linux machine to test the steps, and thrown away again. Both fitted their neighbours (82 of 82 and 75 of 77 roads go through, no step above 2 cm, heights on the border equal), and Gachibowli was looked at in the game. What a section still needs after that:
 
 - **Gachibowli:** has been built since, and both its faults had the same kind of cause: a level that no map says in full. The PJR Flyover was not too low; the lane at (-2384, 454) goes *under* the Ring Road, and OpenStreetMap has only the 47 m between the walls as a tunnel, not the slopes that lead down to it. `head` and `dip` in `facts.py` say so now. The foot bridge at (-3514, -778) is 7 m of level path between two doors; `bridge=False` puts it on the ground. Where real stairs are tied to no path on the map, as on ISB Road, `pins()` ties their foot to the ground.
-- **Khanamet:** a step of 2.2 m where the Hitec–Kukatpally Main Road goes under the railway, at about (152, -3732); this road needs its levels in `facts.py` before anything else. A quarry with banks 5 m high at (320, -2560). Two tests fail because of these two places (`ground-mesh`, `ground-far`), all others pass.
+- **Khanamet:** built since; what the step under the railway and the "quarry" turned out to be stands in [its notes](research/areas/khanamet.md).
 - **Everywhere:** heights of buildings come from an open height map of 2023, which knows no floors; fronts, colours, shop names and landmarks are missing. Stairs of foot bridges are often mapped on the traffic lane, because the map draws a road as a line: look at each one, and move it in `shape()` of `facts.py`.
 
 ## 3. Add what you know
@@ -52,7 +52,8 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 | File | For | Bake from |
 |---|---|---|
 | `facts.py` | Lanes, widths, names, layers and bridges of roads; lanes that are steeper than usual; signals; levels that were measured; stations of the metro (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
-| `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places | `polys` |
+| `facts.py`, functions for what the lists cannot say | `hold` lays ground at a known height, such as a railway's bed; `below` says what roads must clear; `deck_more` adds to a flyover, for instance `held`: metres whose piers a landmark draws. Khanamet uses all three | `level` |
+| `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places; `land(land)` changes the kinds of ground themselves | `polys` |
 | `readings.json`, `boards.json`, `laser.json`, `towers.json` | Floors, colours and shops of single buildings; shop boards; measured roofs; the shape of towers (`pipeline/section/buildings.py`) | `buildings` |
 | `traced.json` | Outlines of buildings that no map has, traced from the height map; see below | `buildings` |
 | `streets.json` | Street signs in Telugu, trees and things seen on the spot (`pipeline/section/streets.py`) | `streets` |
