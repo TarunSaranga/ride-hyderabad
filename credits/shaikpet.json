@@ -1,0 +1,34 @@
+[
+ {
+  "title": "Shaikpet: streets, buildings, lakes, parks, parts of the royal tombs and names",
+  "author": "OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/shaikpet and the area's tiles in public/world under ODbL 1.0."
+ },
+ {
+  "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+  "author": "Google Research",
+  "source": "https://sites.research.google/gr/open-buildings/temporal/",
+  "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Percentiles inside each outline; outlines of buildings that are on no map"
+ },
+ {
+  "title": "ICESat-2 ATL03 v7 Global Geolocated Photon Data over Shaikpet",
+  "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+  "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+  "licence": "Public domain (NASA open data)",
+  "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+  "changes": "Roof heights of 17 buildings derived; photons themselves are not shipped"
+ },
+ {
+  "title": "Street photos of Shaikpet, September 2019 to June 2025 (drives 1969633, 2378430, 3302525, 4385241, 10119641, 10828969, 11401545)",
+  "author": "KartaView contributors",
+  "source": "https://kartaview.org/details/3302525",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: floors, colours, fronts, words on boards. No picture is shipped"
+ }
+]
