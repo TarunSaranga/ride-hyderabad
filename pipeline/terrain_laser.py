@@ -12,6 +12,7 @@ def points():
         if any(k in r['note'] for k in ('water', 'one pass', 'railway')): continue
         k = ps.setdefault((r['source'], r['date']), len(ps)); x, z = ll2xz(float(r['lat']), float(r['lon'])); P.append((float(x), float(z), float(r['asl_m']) - Y0_ASL, max(float(r['sd_m']), .3), k))
     P = np.array(P)
+    for x, z, r in getattr(own('facts'), 'NO_LASER', ()) if not HITEC else (): P = P[np.hypot(P[:, 0] - x, P[:, 1] - z) > r]      # beside a neighbour whose ground was made without the laser
     return P if HITEC else P[(P[:, 0] > TX0 - 300) & (P[:, 0] < TX1 + 300) & (P[:, 1] > TZ0 - 300) & (P[:, 1] < TZ1 + 300)]
 
 def runs_(P, gap=25., step=.8):
