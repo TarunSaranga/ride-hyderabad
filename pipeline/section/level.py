@@ -10,7 +10,7 @@ BLEND = 52.      # metres over which the ground passes from the neighbours' heig
 
 def water(W):
     """Lakes that a border cuts have one level, the neighbour's; what lies inside its borders is in its own tables."""
-    R = seam.far(); out = []
+    R = seam.built(); out = []
     theirs = [(shapely.Polygon(w['rings'][0]).buffer(0), w) for s in seam.sides() for w in s('water')]
     for w in W:
         if R.is_empty or not w['poly'].intersects(R): out.append(w); continue
