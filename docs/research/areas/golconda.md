@@ -24,7 +24,7 @@ No photo is in the game.
 
 ## Set by hand
 - **Fort** (`src/landmarks/golconda-fort`): Balahisar gate with the wall before it, the hall of the guards, arcades, armoury with three rows of nine arches, Nagina Bagh, Taramati Mosque, Rani Mahal and the other palaces, the stairs, Ramdas's prison, the mosque of Ibrahim, the Mahakali temple between its boulders, the Baradari, both rings of walls, heaps of granite.
-- **Outer wall** (`golconda-wall`): 11.6 km from bastion to bastion with Fateh, Mecca, Banjara and Moti Darwaza, Petla Burj and Naya Qila.
+- **Outer wall** (`golconda-wall`): 11.6 km from bastion to bastion with Fateh, Mecca, Banjara and Moti Darwaza, Petla Burj and Naya Qila. Where the map draws wall and road into each other (both are good to about 2 m) the wall stands aside: at 14 corners, by up to 2.8 m (`pipeline/golconda/wall.py`).
 - **Tombs** (`golconda-tombs`): twelve tombs with their own measures, 27 small ones and mosques, the hammam, Badi Baoli cut into the ground, the tomb without a roof.
 - **Deccan Park** (`deccan-park`): the wall and green fence with bougainvillea along the road, two gates, the arch with the park's name, the grassy mount. The conference hall, the pools and the toy train of 1997 to 2017 are gone on the height map of 2023, and so they are here.
 - **Lawns of the citadel** before and behind the Balahisar gate, before the armoury and in the court of the Taramati Mosque, with clipped cones, hedges and walks of concrete blocks, as on photos of 2012 to 2023 (`local.py`, `streets.json`).

@@ -11,10 +11,12 @@ clear = [Polygon(p) for f in ('tombs', 'fort') for p in json.load(open(f'data/do
 PARK = [f'w{i}' for i in (356421040, 356420892, 356420711, 356420788, 356420844)]
 # outlines that a machine drew (Overture) on ruins, platforms and heaps of stone in the citadel and between the tombs
 STONES = ['v0802957dcd', 'v8772ed8d28', 'v05c9f332b0', 'v601193e9f2', 'vdc323d3254', 'v9cb3102ec3', 'v0f2b2eabaf', 'v29488ac447', 've01f83ad81', 'v577363c2c9', 'v8a568d63e9', 'va3c81fcc2d', 'vbcfef698aa', 'v518420d06f', 'vee1b1360c6', 'v2e7a944d36']
+# the bastion before Fateh Darwaza and two stretches of the wall that a machine took for houses: 70 to 99 % of the outline lies on the wall
+WALLED = ['v9bed4c8859', 'v9edcf6ce2b', 'v8ae0040245']
 # ruins and courts whose models have walls but no roof: the game would leave the plain house standing in them (src/build/claims.ts asks for 60 % of the plan)
 PUMP = ['s2983x7155']      # src/landmarks/petrol-stations draws it
 RUINS = [f'w{i}' for i in (499710476, 357622437, 500257374, 357623164, 499710478, 357622653, 357623043, 357622526, 500257370, 766063236, 357623013, 933350843)]
 no = unary_union([l.buffer(7) for l in W] + [CITADEL] + clear); T = {k: Polygon(v) for k, v in json.load(open('pipeline/golconda/traced.json')).items() if k != '_'}
 gone = sorted(k for k, p in T.items() if p.buffer(0).intersection(no).area > .15 * p.area)
 f = 'pipeline/golconda/readings.json'; d = json.load(open(f)) if os.path.exists(f) else {'_': 'gone: outlines traced from the height map that are walls, bastions, tombs or palaces (pipeline/golconda/gone.py); the models in src/landmarks/golconda-* draw them.'}
-d['gone'] = gone + PARK + STONES + RUINS + PUMP; json.dump(d, open(f, 'w'), indent=1); print(len(gone), 'of', len(T), 'are no houses')
+d['gone'] = gone + PARK + STONES + WALLED + RUINS + PUMP; json.dump(d, open(f, 'w'), indent=1); print(len(gone), 'of', len(T), 'are no houses')
