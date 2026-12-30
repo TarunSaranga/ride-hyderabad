@@ -12,6 +12,7 @@ from shapely import LineString, Point, Polygon, box
 import geo
 
 ROOT = Path(geo.ROOT); AREA = os.environ['HYD_AREA']; HOME = ROOT / f'src/landmarks/{AREA}-power'
+HITEC, TILES = box(-2230, -2435, 2230, 2435), box(-2304, -2560, 2304, 2560)      # its border, and the ground its scripts worked on
 SIDE, FOOT = 2.7, .45      # half the distance of the feet, and their radius, as in power.ts
 
 
@@ -52,11 +53,14 @@ def main():
             for i in np.flatnonzero(~tower):
                 if not keep.any() or np.hypot(*(p[keep] - p[i]).T).min() > 60: keep[i] = True
             p = p[keep]; mine = [bool(zone.contains(Point(q))) for q in p]
-            spans = [i for i in range(len(p) - 1) if (mine[i] or mine[i + 1]) and (w['id'], i) not in drawn]
+            spans = [i for i in range(len(p) - 1) if (mine[i] or mine[i + 1]) and (w['id'], i) not in drawn and not (HITEC.intersects(LineString(p[i:i + 2])) and TILES.contains(LineString(p[i:i + 2])))]      # HITEC City's own scripts strung those
             if not spans and not any(mine): continue
             lo, hi = max(0, min([i for i, m in enumerate(mine) if m] + spans) - 1), min(len(p), max([i for i, m in enumerate(mine) if m] + [s + 1 for s in spans]) + 2)      # one more on both sides for the turn of the arms
             lines.append(dict(way=w['id'], kv=int(t.get('voltage', '132000').split(';')[0]) // 1000, from_=lo, p=[[round(float(v), 1) for v in q] for q in p[lo:hi]], towers=[i for i, m in enumerate(mine) if m], spans=spans))
         elif t.get('power') == 'substation' and len(p) > 3 and zone.contains(Polygon(p).centroid) and Polygon(p).area > 400:
+            half = Polygon(p).buffer(0).intersection(box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1))      # beyond the border the neighbour's trees and lamps stand, so the yard ends there
+            if half.area < 400 or half.geom_type != 'Polygon': continue
+            if half.area < Polygon(p).area - 1: o = half.exterior; p = np.array((o if o.is_ccw == Polygon(p).exterior.is_ccw else o.reverse()).coords)
             yards.append(dict(way=w['id'], name=t.get('name', ''), kv=int(t.get('voltage', '33000').split(';')[0]) // 1000, ring=[[round(float(v), 1) for v in q] for q in p[:-1]]))
     # two lines that meet at one tower have it once
     seen = []

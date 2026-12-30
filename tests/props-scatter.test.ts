@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { givesWay } from '../src/core/geo.ts'
 import { PROPS, PROP0 } from '../src/core/kinds.ts'
 import { gunzipSync } from 'node:zlib'
 import { Packed } from '../src/props/pack.ts'
@@ -12,7 +13,7 @@ test('cables are not longer than a span', { skip }, () => { for (const r of rows
 test('name boards point into the list of names', { skip }, () => { const n = JSON.parse(readFileSync(dir + 'props_names.json', 'utf8')).names; assert.ok(n.length <= 104); for (const r of rows) if (kind(r) === 'name_board') assert.ok(r[8] >= 0 && r[8] < n.length); for (const [te, en] of n) { assert.match(te, /[\u0c00-\u0c7f]/, en); assert.match(en, /[A-Za-z]/) } })
 test('nothing is scattered in front of landmarks that dress their own street', { skip }, () => {
   const d = 'data/dossier/clear/'; if (!existsSync(d)) return
-  for (const f of readdirSync(d).filter(f => f.endsWith('.json'))) { const c = JSON.parse(readFileSync(d + f, 'utf8')); for (const ring of c.props ?? []) for (const r of rows) { const k = kind(r); if (k === 'wire' || k.startsWith('lamp_') || (c.keepProps ?? []).includes(k)) continue; let on = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) if (ring[i][1] > r[3] !== ring[j][1] > r[3] && r[1] < (ring[j][0] - ring[i][0]) * (r[3] - ring[i][1]) / (ring[j][1] - ring[i][1]) + ring[i][0]) on = !on; assert.ok(!on, `${k} at ${r[1]}, ${r[3]} inside ${c.id}`) } }
+  for (const f of readdirSync(d).filter(f => f.endsWith('.json'))) { const c = JSON.parse(readFileSync(d + f, 'utf8')); for (const ring of c.props ?? []) for (const r of rows) { const k = kind(r); if (givesWay(0, r[1], r[3]) /* left out by the game: another section has the ground there */ || k === 'wire' || k.startsWith('lamp_') || (c.keepProps ?? []).includes(k)) continue; let on = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) if (ring[i][1] > r[3] !== ring[j][1] > r[3] && r[1] < (ring[j][0] - ring[i][0]) * (r[3] - ring[i][1]) / (ring[j][1] - ring[i][1]) + ring[i][0]) on = !on; assert.ok(!on, `${k} at ${r[1]}, ${r[3]} inside ${c.id}`) } }
 })
 test('signal lamps: one colour, digits count down', () => { assert.equal(bits(0, 45) & 7, 1); assert.equal(bits(2, 9) & 7, 4); assert.equal(bits(1, 3) & 7, 2); assert.equal(bits(0, 45) >> 5 & 127, 0x66); assert.equal(bits(0, 45) >> 12 & 127, 0x6d); assert.equal(bits(2, 9) >> 5 & 127, 0) })
 const near2 = (P: number[][], x: number, z: number, a = 0, b = 1) => { let m = [1e9, 0]; for (let i = 0; i + 1 < P.length; i++) { const p = P[i], q = P[i + 1], ux = q[a] - p[a], uz = q[b] - p[b], L = ux * ux + uz * uz || 1, t = Math.max(0, Math.min(1, ((x - p[a]) * ux + (z - p[b]) * uz) / L)), d = Math.hypot(x - p[a] - ux * t, z - p[b] - uz * t); if (d < m[0]) m = [d, i + t] } return m }

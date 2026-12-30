@@ -15,6 +15,7 @@ import geo
 from section.stations import station
 
 PUB = Path(geo.ROOT, 'public/world'); BOX = box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1)
+SECTION = ('w', 'walk', 'median', 'paint', 'rail')
 LEAST = .1      # square metres on the road from which on a house is cut
 
 
@@ -24,11 +25,24 @@ def lanes():
     return shapely.STRtree([LineString([(q[0], q[2]) for q in e['pts']]).buffer(e['w'] / 2 + (.82 if e['cls'] in ('primary', 'trunk') else .43), quad_segs=3) for e in E if e['cls'] != 'foot' and len(e['pts']) > 1 and not e.get('tunnel') and not e.get('bridge')])
 
 
+def decks(f, own, roads):
+    """A flyover that goes on next door gets the cross-section that deck_more in this section's facts.py gave it here (width, footpath, median, paint, railing), so that it does not change at the border. `f`: the neighbour's folder."""
+    if not (f / 'decks.json').exists(): return
+    L = json.loads((f / 'decks.json').read_text()); R = json.loads((f / 'roads.json').read_text()); n = 0; ends = lambda d: [(d['pts'][k][0], d['pts'][k][2]) for k in (0, -1)]
+    for d in L:
+        o = next((o for o in own if o['name'] and o['name'] == d['name'] and o['kind'] == d['kind'] and any(np.hypot(p[0] - q[0], p[1] - q[1]) < 1 for p in ends(o) for q in ends(d))), None)
+        if not o or not any(o.get(k) for k in ('median', 'paint')) and not any(o['walk']) or all(o.get(k) == d.get(k) for k in SECTION): continue
+        n += 1; d.update({k: o[k] for k in SECTION if k in o})
+        for e in d.get('edges', []): R['edges'][e]['w'] = roads['edges'][o['edge']]['w']; R['edges'][e]['lanes'] = roads['edges'][o['edge']]['lanes']
+    if n: (f / 'decks.json').write_text(json.dumps(L, separators=(',', ':'), ensure_ascii=False)); (f / 'roads.json').write_text(json.dumps(R, separators=(',', ':'), ensure_ascii=False)); print(f'{f.name}: {n} flyovers go on with the cross-section they have here')
+
+
 def main():
-    T = lanes()
+    T = lanes(); own = [json.loads((PUB / 'areas' / geo.AREA / n).read_text()) for n in ('decks.json', 'roads.json')]
     for a in geo.AREAS['areas']:
         f = (PUB if a['id'] == 'hitec' else PUB / 'areas' / a['id']) / 'buildings/all.json'
         if a['id'] == geo.AREA or not f.exists() or not box(*geo.borders(a)).intersects(BOX.buffer(80)): continue
+        if a['id'] != 'hitec': decks(f.parent.parent, *own)
         L = json.loads(f.read_text()); out, cut, gone = [], 0, 0
         for b in L:
             p = Polygon(b['p'])
