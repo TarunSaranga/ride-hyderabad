@@ -1,0 +1,80 @@
+{
+  "id": "lingampally-tanks",
+  "iouGate": false,
+  "osm": [
+    "way/1082838908",
+    "node/2713457859",
+    "node/3684995441"
+  ],
+  "parts": [
+    "lingampally-tank-blue",
+    "lingampally-tank-north",
+    "lingampally-tank-papireddy"
+  ],
+  "facts": [
+    {
+      "what": "Blue tank: place",
+      "value": "outline",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/1082838908"
+    },
+    {
+      "what": "Blue tank: radius of the wall",
+      "value": 11.6,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "outline 23.5 m across; Mapillary (CC BY-SA 4.0, looked at only) 1535880140862100, 30 July 2025, gives 11.75 m"
+    },
+    {
+      "what": "Blue tank: top",
+      "value": 23.6,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "23.1 m from the photograph, 24 m in the height map of 2023"
+    },
+    {
+      "what": "Blue tank: height of the floor and of the three rings of beams",
+      "value": "15.2, 11.5, 8.2 and 4.9 m",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 1535880140862100"
+    },
+    {
+      "what": "Blue tank: 21 columns in the outer ring",
+      "value": "17.1 degrees from one to the next",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 1535880140862100"
+    },
+    {
+      "what": "Blue tank: letters",
+      "value": "HMWS & SB 2.5 ML ELSR, ASHOK NAGAR RC PURAM",
+      "evidence": "measured",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 1535880140862100"
+    },
+    {
+      "what": "Blue tank: stair tower of concrete at the north-western side",
+      "value": "4.4 x 3.2 m, landings every 3.3 m",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 1535880140862100"
+    },
+    {
+      "what": "Blue tank: ten inner columns, pipes, fence behind",
+      "value": "form",
+      "evidence": "guess"
+    },
+    {
+      "what": "Two more tanks: place and height",
+      "value": "20 m at (-6053, -6511), 26 m at (-6417, -5907)",
+      "evidence": "measured",
+      "source": "OpenStreetMap, man_made=water_tower; Google Open Buildings 2.5D Temporal, mid 2023"
+    },
+    {
+      "what": "Two more tanks: form and colour",
+      "value": "the usual form of the water board",
+      "evidence": "guess"
+    }
+  ],
+  "unknown": [
+    "form of the two smaller tanks: no street photo",
+    "the low tank at (-6424, -5981) and the one mapped at (-7463, -5117), which the height map does not show"
+  ]
+}

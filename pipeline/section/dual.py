@@ -5,7 +5,8 @@
 
 OpenStreetMap draws the two carriageways of a road often too close together. Then the common step makes them narrower, because they must not lie in each other. Here both are moved
 apart evenly, until each has its width `w` and the divider its width `median`; an entry may say `where=lambda x, z: ...` for a part of the road. At a border, where the neighbour's road
-stays as it is, and where the two carriageways come together, the shift fades out. Side roads come along."""
+stays as it is, and where the two carriageways come together, the shift fades out. Side roads come along.
+Bridges stay where they are unless the entry says `bridge=True`: then both halves of the flyover are set apart as well (Lingampally)."""
 import numpy as np
 import shapely
 from scipy.ndimage import gaussian_filter1d
@@ -24,7 +25,7 @@ def _tangent(p):
 def spread(E, pos, c, roads):
     for r in roads:
         far = lambda q: np.min([q[:, 0]-PX0, PX1-q[:, 0], q[:, 1]-PZ0, PZ1-q[:, 1]], 0); where = r.get('where', lambda x, z: True)
-        S = [e for e in E if e['name'] in r['names'] and e['cls'] in CLASSES and e['oneway'] and not e.get('given') and not e['bridge'] and not e['tunnel'] and where(*LineString(e['p']).interpolate(.5, normalized=True).coords[0])]
+        S = [e for e in E if e['name'] in r['names'] and e['cls'] in CLASSES and e['oneway'] and not e.get('given') and (r.get('bridge') or not e['bridge']) and not e['tunnel'] and where(*LineString(e['p']).interpolate(.5, normalized=True).coords[0])]
         S = [e for e in S if LineString(e['p']).length > 1]; moved, most = {}, 0.
         whole = [e for e in E if e['name'] in r['names'] and e['cls'] in CLASSES and e['oneway']]      # also what lies past the border, for the distance at the ends
         P = [shapely.get_coordinates(LineString(e['p']).segmentize(STEP)) for e in whole]; at = np.vstack(P); way = np.vstack([_tangent(p) for p in P])

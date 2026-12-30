@@ -1,0 +1,20 @@
+{
+ "_": "Names of the map screen. Places: OpenStreetMap (src); SAS Crown was found on the satellite picture of 13 December 2026. The Telugu names are written from the English ones.",
+ "places": [
+  {"id": "kokapet-junction", "name": "Kokapet Junction", "te": "కోకాపేట జంక్షన్", "kind": "junction", "x": -5044, "z": 4693, "r": 60, "src": "n14051790604"},
+  {"id": "neopolis", "name": "Neopolis, Kokapet", "te": "నియోపోలిస్", "kind": "landmark", "x": -4992, "z": 4039, "r": 60, "src": "w1233761429"},
+  {"id": "sas-crown", "name": "SAS Crown", "te": "ఎస్‌ఏఎస్ క్రౌన్", "kind": "landmark", "x": -4650, "z": 4035, "r": 50, "src": "Sentinel-2"},
+  {"id": "trilight", "name": "The Trilight", "te": "ది ట్రైలైట్", "kind": "landmark", "x": -5224, "z": 4107, "r": 50, "src": "w1133861049"},
+  {"id": "kokapet-lake", "name": "Kokapet Lake", "te": "కోకాపేట చెరువు", "kind": "lake", "x": -5924, "z": 3997, "r": 90, "src": "w686325013"},
+  {"id": "osman-sagar", "name": "Osman Sagar (Gandipet Lake)", "te": "ఉస్మాన్ సాగర్ (గండిపేట చెరువు)", "kind": "lake", "x": -7075, "z": 5900, "r": 60, "src": "w645200625"},
+  {"id": "ocean-park", "name": "Ocean Park", "te": "ఓషన్ పార్క్", "kind": "park", "x": -5800, "z": 5385, "r": 90, "src": "w544177153"},
+  {"id": "treasure-island", "name": "Treasure Island", "te": "ట్రెజర్ ఐలాండ్", "kind": "park", "x": -7039, "z": 5022, "r": 60, "src": "w544179717"},
+  {"id": "jewel-of-nizam", "name": "Jewel of Nizam (The Minar)", "te": "జ్యువెల్ ఆఫ్ నిజాం", "kind": "food", "x": -7094, "z": 5462, "r": 20, "src": "w356229451"},
+  {"id": "cbit", "name": "CBIT", "te": "సీబీఐటీ", "kind": "school", "x": -6780, "z": 5169, "r": 120, "src": "w107275230"},
+  {"id": "mgit", "name": "MGIT", "te": "ఎంజీఐటీ", "kind": "school", "x": -6548, "z": 5266, "r": 100, "src": "w107270855"},
+  {"id": "rockwell", "name": "Rockwell International School", "te": "రాక్‌వెల్ ఇంటర్నేషనల్ స్కూల్", "kind": "school", "x": -5123, "z": 5720, "r": 40, "src": "n7695301887"},
+  {"id": "tifr", "name": "TIFR Centre for Interdisciplinary Sciences", "te": "టీఐఎఫ్‌ఆర్", "kind": "school", "x": -4297, "z": 5576, "r": 60, "src": "n4364511494"},
+  {"id": "allu-studios", "name": "Allu Studios", "te": "అల్లు స్టూడియోస్", "kind": "culture", "x": -4067, "z": 5503, "r": 40, "src": "n9660169817"},
+  {"id": "gar-infobahn", "name": "GAR Infobahn", "te": "జీఏఆర్ ఇన్ఫోబాన్", "kind": "landmark", "x": -5430, "z": 3792, "r": 90, "src": "w689203496"}
+ ]
+}
