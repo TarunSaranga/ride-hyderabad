@@ -17,11 +17,11 @@ export function word(m: Mesher, w: Word, x: number, y: number, z: number, em: nu
   w.g.forEach((g, i) => { const id: number[] = []; for (const l of g) for (let j = 0; j < l.length; j += 2) id.push(m.v(X(l[j]), Y(l[j + 1]), z + depth, 0, 0, 1, l[j] * k, l[j + 1] * k)); const t = T![i]; for (let j = 0; j < t.length; j += 3) m.tri(id[t[j]], id[t[j + 1]], id[t[j + 2]]) })
 }
 const NAVY = { col: 0x2d3350, rough: 0.45, age: 0.15 }
-export interface Lines { /** name, font size and base line */ left: readonly (readonly [Name, number, number])[]; right: readonly (readonly [Name, number, number])[]; /** the bar between the columns: from, to */ bar: readonly [number, number]; badge: number }
+export interface Lines { /** name, font size and base line */ left: readonly (readonly [Name, number, number])[]; right: readonly (readonly [Name, number, number])[]; /** the bar between the columns: from, to */ bar: readonly [number, number]; /** radius of the badge over the bar, 0 = none */ badge: number }
 /** Name board on the plane facing +z round x = 0 (the bar), y = 0. */
 export function names(m: Mesher, L: Lines, part: 'front' | 'sides') {
   m.look(NAVY); for (const [n, em, y] of L.left) word(m, NAMES[n], -0.28, y, 0, em, 0.09, part, true); for (const [n, em, y] of L.right) word(m, NAMES[n], 0.28, y, 0, em, 0.09, part)
-  if (part === 'sides') return; m.box(0, L.bar[0], 0.05, 0.1, L.bar[1] - L.bar[0], 0.1); badge(m, L.bar[1] + 0.14 + L.badge, L.badge)
+  if (part === 'sides') return; m.box(0, L.bar[0], 0.05, 0.1, L.bar[1] - L.bar[0], 0.1); if (L.badge) badge(m, L.bar[1] + 0.14 + L.badge, L.badge)
 }
 /** Name in lines one below the other, each in the middle, the badge over them. */
 export function stacked(m: Mesher, L: readonly (readonly [Name, number, number])[], top: number, R: number, part: 'front' | 'sides') { m.look(NAVY); for (const [n, em, y] of L) word(m, NAMES[n], -NAMES[n].w * em / 2000, y, 0, em, 0.09, part); if (part === 'front') badge(m, top, R) }

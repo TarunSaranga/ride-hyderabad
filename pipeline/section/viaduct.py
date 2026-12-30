@@ -7,7 +7,7 @@
         return around(E, pos, c, line, [dict(names=(...), on=(1000, 1960), aside=6.5, w=9.9, lanes=3), ...])
 
 OpenStreetMap draws roads and railway lines from different pictures, so that the piers often stand in a carriageway. `on`: from where to where along the viaduct, metres; `aside`: metres from its middle to the
-middle of each carriageway. The shift fades out over `fade` metres at both ends and at the section's border. Side roads come along. Traffic keeps to the left: who goes the way of the line lies on its left."""
+middle of each carriageway, or, where the piers do not stand in the middle, a list [(metres along the line, middle of the left carriageway, of the right one, width, lanes)] with the left one below 0, looking along the line. The shift fades out over `fade` metres at both ends and at the section's border. Side roads come along. Traffic keeps to the left: who goes the way of the line lies on its left."""
 import numpy as np
 import shapely
 from shapely import LineString, Point
@@ -46,7 +46,7 @@ def twin(E, pos, split, c, line, ways, on):
 
 def around(E, pos, c, line, roads):
     for r in roads:
-        s0, s1 = r['on']; fade = r.get('fade', 40.); moved, most, S = {}, 0., []
+        s0, s1 = r['on']; fade = r.get('fade', 40.); moved, most, S = {}, 0., []; T = np.array(r['aside'], float).T if isinstance(r['aside'], list) else None
         for e in E:
             if e.get('given') or not e['oneway'] or e['cls'] not in CLASSES or e['bridge'] or e['tunnel'] or e['name'] not in r['names']: continue
             m = LineString(e['p']).interpolate(.5, normalized=True)
@@ -54,7 +54,8 @@ def around(E, pos, c, line, roads):
         for e in S:
             p = _path(e); s = shapely.line_locate_point(line, shapely.points(p)); q, u, n = _frame(line, s); side = e.get('side') or (-1 if ((p[-1] - p[0]) * u[len(u) // 2]).sum() > 0 else 1)
             far = np.min([p[:, 0] - PX0, PX1 - p[:, 0], p[:, 1] - PZ0, PZ1 - p[:, 1]], 0); t = soft((s - s0) / fade) * soft((s1 - s) / fade) * (1. if r.get('border') else soft((far - 2) / 60))
-            to = p * (1 - t[:, None]) + (q + n * side * r['aside']) * t[:, None]; most = max(most, np.hypot(*(to - p).T).max()); e['p'] = to; e.update(w=r['w'], w0=r['w'], lanes=r['lanes'])
+            away = side * r['aside'] if T is None else np.interp(s, T[0], T[1 if side < 0 else 2])[:, None]; w, lanes = (r['w'], r['lanes']) if T is None else (round(float(np.interp(np.median(s), T[0], T[3])), 1), int(np.interp(np.median(s), T[0], T[4]) + .5))
+            to = p * (1 - t[:, None]) + (q + n * away) * t[:, None]; most = max(most, np.hypot(*(to - p).T).max()); e['p'] = to; e.update(w=w, w0=w, lanes=lanes, **({'fix': True} if r.get('fix') else {}))
             for k, i in (('a', 0), ('b', -1)): moved.setdefault(e[k], []).append(to[i])
         ids = {id(e) for e in S}
         for k, v in moved.items(): pos[k] = np.mean(v, 0)
@@ -66,5 +67,5 @@ def around(E, pos, c, line, roads):
                 if np.hypot(*to) < .01: continue
                 if id(e) not in ids and LineString(p).length > 4: p = shapely.get_coordinates(LineString(p).segmentize(4.))
                 s = cum(p); s = s if i == 0 else s[-1] - s; e['p'] = p + soft(1 - s / min(35., max(s.max(), .1)))[:, None] * to; e['p'][i] = pos[e[k]]
-        c(f"{r['names'][0]}: {len(S)} pieces laid round the viaduct, {r['aside']} m from its middle, moved by up to {most:.1f} m")
+        c(f"{r['names'][0]}: {len(S)} pieces laid round the viaduct, {r['aside'] if T is None else 'as far as the photos show'} m from its middle, moved by up to {most:.1f} m")
     return E

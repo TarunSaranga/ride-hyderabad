@@ -1,0 +1,15 @@
+{
+ "id": "begumpet-footbridges",
+ "note": "Model: src/landmarks/begumpet-footbridges, made by src/landmarks/lattice-footbridge.ts, which also draws the bridge at KPHB.",
+ "osm": [],
+ "parts": ["greenlands-footbridge", "sardar-patel-footbridge"],
+ "facts": [
+  { "what": "Greenlands: ends of the deck", "value": "(7697, 331) and (7725, 338)", "evidence": "measured", "source": "OpenStreetMap way 1349022851 and its neighbours (ODbL)" },
+  { "what": "Greenlands: grey lattice deck between two tiled lift towers with brown bands, stairs to the north from the eastern tower and to the south from the western one", "value": "", "evidence": "counted", "source": "Mapillary 1142766966240134, 427010024966839 (11 July 2020), 732459962517110 (15 June 2025), CC BY-SA 4.0, looked at only" },
+  { "what": "Greenlands: bare brown-red steel, not yet clad", "value": "6 May 2019", "evidence": "counted", "source": "Mapillary 807110513344448, CC BY-SA 4.0, looked at only" },
+  { "what": "Sardar Patel Road: the same make, one banded pier in the median beside the viaduct, stairs to the south-west from the southern tower", "value": "", "evidence": "counted", "source": "Mapillary 764302004282256, 515803372783934 (21 June 2020), 1262642408538461 (15 June 2025), CC BY-SA 4.0, looked at only" },
+  { "what": "Sardar Patel Road: place of the southern tower", "value": "(8107, -512), +-4 m", "evidence": "measured", "source": "angles of the same three photos" }
+ ],
+ "guess": ["deck 6.25 m over the road and towers 12.4 m high, as measured at KPHB; over Sardar Patel Road 5.1 m, so that it passes under the viaduct as on the photos", "Sardar Patel Road: stairs of the northern tower", "the hoardings of 2020 and 2025 are left out"],
+ "unknown": ["whether the lifts run"]
+}

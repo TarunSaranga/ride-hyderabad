@@ -140,6 +140,7 @@ def main():
             if max(r) > e['w']/2+1.2: gaps[-1]['reach'] = r; print('    its edges reach', *r, 'm along the line')
     plats = [Polygon(geo.way_xz(w)) for name in ('roads', 'land') for w in geo.load_osm(name) if w['tags'].get('railway') == 'platform' and len(w.get('geometry') or []) > 3]
     plats = [p for i, p in enumerate(plats) if zone.contains(p.centroid) and not any(p.equals_exact(o, .1) for o in plats[:i])]
+    here = box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1).buffer(-.1); plats = [max(getattr(p.intersection(here), 'geoms', [p.intersection(here)]), key=lambda q: q.area) for p in plats]      # the tracks end at the border, so the platform does too: a slanting end of it stood a metre outside
     def strip(p):
         """A platform as pairs of points across the line, its edge at the tracks and its back, with the height of its floor: .76 m above the rails, as high platforms in India."""
         at = sorted({round(main.project(Point(q))) for q in p.exterior.coords}); at = sorted({*at, *np.arange(at[0], at[-1], 12.).tolist()}); rows = []

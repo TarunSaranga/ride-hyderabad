@@ -6,7 +6,8 @@
     data/.venv/bin/python pipeline/section/fronts.py <area> boards          -> pipeline/<area>/boards_read.json: boards that a second witness has too
     data/.venv/bin/python pipeline/section/fronts.py <area> make            (after boards) -> pipeline/<area>/fronts.json, which section/buildings.py takes after readings.json
                                                                             Then look at the houses beside their photos: "struck" in fronts.json takes out by id what a photo does not show
-                                                                            and "struck" in boards.json ({id: [names]}) single boards that were misread
+                                                                            and "struck" in boards.json ({id: [names]}) single boards that were misread;
+                                                                            "right" there ({id: {as read: as it stands}}) puts a spelling right
     data/.venv/bin/python pipeline/section/fronts.py <area> check           how often the reading agrees with what a person read (readings.json, boards.json)
 
 Only facts leave the photos: storeys, the colour of the wall, what kind of front it is, the words on shop boards. Pictures and cut-outs stay in data/raw. The model: Qwen3-VL-4B-Instruct
@@ -77,13 +78,17 @@ def read(part='1/1'):
 
 def words(part='1/1'):
     """The lines of writing on the cut-outs with their places, by a plain text reader (RapidOCR, Apache 2.0): the second pair of eyes for the boards."""
-    import numpy as np; from rapidocr_onnxruntime import RapidOCR
-    a, b = map(int, part.split('/')); have = {json.loads(l)['cut'] for f in os.listdir(D) if f.startswith('words.') for l in open(f'{D}/{f}')}; R = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1); t0 = time.time(); todo = [q for k, q in enumerate(pictures()) if k % b == a - 1 and mark(q[2]) not in have]
+    import numpy as np
+    try: from rapidocr_onnxruntime import RapidOCR; R = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1); look = lambda im: R(im)[0] or []
+    except ImportError:      # Python 3.13 has only the newer package, with the same model
+        from rapidocr import RapidOCR; R = RapidOCR(params={'EngineConfig.onnxruntime.intra_op_num_threads': 1, 'EngineConfig.onnxruntime.inter_op_num_threads': 1, 'Global.log_level': 'warning'}); look = lambda im: (lambda r: zip(r.boxes, r.txts, r.scores) if r.txts else [])(R(im))
+    said = {json.loads(l)['cut'] for f in os.listdir(D) if f.startswith('answers.') for l in open(f'{D}/{f}')}      # a picture that the model has not read needs no witness
+    a, b = map(int, part.split('/')); have = {json.loads(l)['cut'] for f in os.listdir(D) if f.startswith('words.') for l in open(f'{D}/{f}')}; t0 = time.time(); todo = [q for k, q in enumerate(pictures()) if k % b == a - 1 and mark(q[2]) in said - have]
     from PIL import Image
     with open(f'{D}/words.{a}of{b}.jsonl', 'a') as f:
         for i, n, p in todo:
-            im = Image.open(f"{D}/{p['file']}").convert('RGB'); k = min(2, 2000 / max(im.size)); r, _ = R(np.asarray(im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS))[:, :, ::-1])
-            f.write(json.dumps(dict(id=i, n=n, cut=mark(p), lines=[[round(min(q[0] for q in box) / k), round(min(q[1] for q in box) / k), round(max(q[0] for q in box) / k), round(max(q[1] for q in box) / k), t, round(float(c), 2)] for box, t, c in r or []]), ensure_ascii=False) + '\n'); f.flush()
+            im = Image.open(f"{D}/{p['file']}").convert('RGB'); k = min(2, 2000 / max(im.size)); r = look(np.asarray(im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS))[:, :, ::-1])
+            f.write(json.dumps(dict(id=i, n=n, cut=mark(p), lines=[[round(min(q[0] for q in box) / k), round(min(q[1] for q in box) / k), round(max(q[0] for q in box) / k), round(max(q[1] for q in box) / k), t, round(float(c), 2)] for box, t, c in r]), ensure_ascii=False) + '\n'); f.flush()
     print(len(todo), 'pictures,', round(time.time() - t0), 's', flush=True)
 
 
@@ -200,7 +205,7 @@ def boards(*_):
     for q in map(json.loads, open(f)) if os.path.exists(f) else ():
         n, no = open_names.board((q.get('names') or {}).get('primary') or '-', known)
         if n and (q.get('confidence') or 0) > .3 and q.get('operating_status') in (None, 'open'): x, z = geo.ll2xz(*q['geom']['coordinates'][1::-1]); near.append((float(x), float(z), n, q))
-    right = lexicon([q[2] for q in near]); g = f'{ROOT}/pipeline/{AREA}/boards.json'; hand = json.load(open(g)) if os.path.exists(g) else {}; struck, hand = hand.get('struck', {}), hand.get('boards', [])
+    right = lexicon([q[2] for q in near]); g = f'{ROOT}/pipeline/{AREA}/boards.json'; hand = json.load(open(g)) if os.path.exists(g) else {}; struck, fixed, hand = hand.get('struck', {}), hand.get('right', {}), hand.get('boards', [])
     W = {r['cut']: r['lines'] for g in sorted(os.listdir(D)) if g.startswith('words.') for r in map(json.loads, open(f'{D}/{g}'))}; out, why = [], collections.Counter()
     for i, L in sorted(answers().items()):
         got = []
@@ -232,6 +237,7 @@ def boards(*_):
             if not t: why['no trade in the words'] += 1; continue
             read_ = squash(' '.join(str(t) for _, a in L for t in a.get('boards') or [])) + ' ' + squash(' '.join(l[4] for q, _ in L for l in W.get(mark(q), [])))
             name = place[2] if place and (same(n, place[2]) >= .9 or sum(w in read_ for w in open_names.fold(place[2]).split()) >= .6 * len(place[2].split())) else n      # the list may say more than the board does
+            name = fixed.get(i, {}).get(name, name)
             if name == n and all(w in LOOSE or w in open_names.PLACES or len(w) < 3 or any(q.fullmatch(w) for q, _ in open_names.SAYS) for w in open_names.fold(n).split()): why['no name of its own'] += 1; continue
             if any(same(name, d) >= .7 for d in done): continue
             if any(same(name, b['name']) >= .7 and (b.get('id') == i or math.hypot(b['x'] - X, b['z'] - Z) < 40) for b in hand): why['a person read it'] += 1; done.append(name); used.append(box); continue

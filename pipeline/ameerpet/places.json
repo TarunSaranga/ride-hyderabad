@@ -1,0 +1,145 @@
+{
+ "_": "Names of the map screen. Places and names: OpenStreetMap (src). Telugu: OpenStreetMap or, for the stations, their boards; the others written from the English name.",
+ "places": [
+  {
+   "id": "metro-ameerpet",
+   "name": "Ameerpet metro",
+   "te": "అమీర్‌పేట్ మెట్రో",
+   "kind": "metro",
+   "x": 6545,
+   "z": 270,
+   "r": 60,
+   "src": "n6447191882"
+  },
+  {
+   "id": "metro-punjagutta",
+   "name": "Punjagutta metro",
+   "te": "పంజాగుట్ట మెట్రో",
+   "kind": "metro",
+   "x": 7241,
+   "z": 1047,
+   "r": 60,
+   "src": "w635386187"
+  },
+  {
+   "id": "metro-begumpet",
+   "name": "Begumpet metro",
+   "te": "బేగంపేట్ మెట్రో",
+   "kind": "metro",
+   "x": 7856,
+   "z": 38,
+   "r": 60,
+   "src": "n2422172970"
+  },
+  {
+   "id": "metro-srnagar",
+   "name": "S.R. Nagar metro",
+   "te": "ఎస్.ఆర్. నగర్ మెట్రో",
+   "kind": "metro",
+   "x": 6233,
+   "z": -403,
+   "r": 60,
+   "src": "w635386185"
+  },
+  {
+   "id": "metro-madhura",
+   "name": "Madhura Nagar metro",
+   "te": "మధురా నగర్ మెట్రో",
+   "kind": "metro",
+   "x": 5952,
+   "z": 121,
+   "r": 60,
+   "src": "w635428051"
+  },
+  {
+   "id": "begumpet-station",
+   "name": "Begumpet Railway Station",
+   "te": "బేగంపేట్ రైల్వే స్టేషన్",
+   "kind": "metro",
+   "x": 7976,
+   "z": -77,
+   "r": 90,
+   "src": "n343641073"
+  },
+  {
+   "id": "next-galleria",
+   "name": "Next Galleria Mall",
+   "te": "నెక్స్ట్ గ్యాలేరియా మాల్",
+   "kind": "landmark",
+   "x": 7144,
+   "z": 1014,
+   "r": 60,
+   "src": "w630918550"
+  },
+  {
+   "id": "asian-satyam-mall",
+   "name": "Asian Satyam Mall",
+   "te": "ఏషియన్ సత్యం మాల్",
+   "kind": "landmark",
+   "x": 6992,
+   "z": 89,
+   "r": 60,
+   "src": "w1349067159"
+  },
+  {
+   "id": "hyderabad-central",
+   "name": "Punjagutta Circle",
+   "te": "పంజాగుట్ట సర్కిల్",
+   "kind": "landmark",
+   "x": 7390,
+   "z": 1225,
+   "r": 60,
+   "src": "w250927610"
+  },
+  {
+   "id": "ameerpet-gurudwara",
+   "name": "Gurudwara Ameerpet",
+   "te": "గురుద్వార అమీర్‌పేట్",
+   "kind": "temple",
+   "x": 6918,
+   "z": 237,
+   "r": 60,
+   "src": "w331357069"
+  },
+  {
+   "id": "kanaka-durga",
+   "name": "Kanaka Durga Temple",
+   "te": "కనక దుర్గ ఆలయం",
+   "kind": "temple",
+   "x": 6867,
+   "z": 381,
+   "r": 30,
+   "src": "w232038383"
+  },
+  {
+   "id": "greenpark",
+   "name": "Greenpark Hotel",
+   "te": "గ్రీన్‌పార్క్ హోటల్",
+   "kind": "landmark",
+   "x": 7509,
+   "z": 187,
+   "r": 60,
+   "src": "w233524572"
+  },
+  {
+   "id": "sr-nagar-park",
+   "name": "S.R. Nagar Community Park",
+   "te": "ఎస్.ఆర్. నగర్ కమ్యూనిటీ పార్క్",
+   "kind": "park",
+   "x": 6585,
+   "z": -595,
+   "r": 60,
+   "src": "w42988863"
+  },
+  {
+   "id": "kundanbagh-park",
+   "name": "Kundanbagh Park",
+   "te": "కుందన్‌బాగ్ పార్క్",
+   "kind": "park",
+   "x": 8100,
+   "z": 404,
+   "r": 60,
+   "src": "w332097762"
+  }
+ ]
+}

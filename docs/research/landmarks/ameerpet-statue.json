@@ -1,0 +1,34 @@
+{
+ "id": "ameerpet-statue",
+ "note": "Model: src/landmarks/ameerpet-statue. The two gilded statues of Ameerpet and Punjagutta.",
+ "facts": [
+  {
+   "what": "B.R. Ambedkar at Punjagutta crossing, unveiled on 14 April 2023 by Koppula Eshwar",
+   "value": "at (7412, 1232)",
+   "evidence": "published",
+   "source": "https://www.openstreetmap.org/node/13532195625"
+  },
+  {
+   "what": "gilded figure of about 3.3 m with the right arm raised, plinth 1.6 m wide and 1.7 m high on two steps, strings of marigolds, dark railing",
+   "value": "seen",
+   "evidence": "measured",
+   "source": "Mapillary 1108446451159989 (14 July 2025), against the people beside it, +-15 %, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "stands 7 m east of the mapped node, between the slip road and the mall, where the photo has it",
+   "value": "(7419, 1237)",
+   "evidence": "estimated",
+   "source": "the same photo, +-5 m"
+  },
+  {
+   "what": "N.T. Rama Rao at the crossing of Maitrivanam: gilded figure with the left arm raised and the right hand on the hip, on a plain grey round plinth; it looks south-east",
+   "value": "figure 4.8 m, plinth 3.6 m high and wide",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/node/14524411436 ; Mapillary 1748175139675887 (7 June 2026), against the auto beside it, +-15 %, CC BY-SA 4.0, looked at only"
+  }
+ ],
+ "parts": [
+  "ambedkar-punjagutta",
+  "ntr-maitrivanam"
+ ]
+}

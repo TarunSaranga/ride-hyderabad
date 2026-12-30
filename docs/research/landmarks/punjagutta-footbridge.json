@@ -1,0 +1,14 @@
+{
+ "id": "punjagutta-footbridge",
+ "note": "Model: src/landmarks/punjagutta-footbridge. Newer than July 2020 (not on Mapillary 3510237572410872 of that month), in no open map.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  { "what": "Foot bridge of dark steel frames just south of the crossing, under the Red Line at pier A1106", "value": "axis through (7406, 1294)", "evidence": "estimated", "source": "open height map of 2023 (Google Open Buildings 2.5D Temporal, CC BY 4.0), in which the way up in the west shows as a strip 21 m long; Mapillary 4286598091606144, 660893929783900, 1267161154593728 and 750522861125254 (27 August 2025) give the same within 2 m; CC BY-SA 4.0, looked at only" },
+  { "what": "Sides of frosted glass, some panes lit, between bays of red-brown upright slats; flat roof on trusses, a tube lamp in every bay; concrete support in the divider", "value": "two bays of glass to one of slats", "evidence": "counted", "source": "the same photos" },
+  { "what": "Braced steel tower with a covered way up along the footpath on both sides", "value": "both come down to the north", "evidence": "counted", "source": "the same photos" },
+  { "what": "Way up in the west: escalator with glass sides and beige-grey cladding next to the road, dark stair behind it, granite plinth, roof of clear sheets on dark purlins, shutters and a porch of three clad posts at the foot", "value": "about 19 m long", "evidence": "counted", "source": "Mapillary 2695523277447716 and 911585134612739 (7 February 2026), CC BY-SA 4.0, looked at only" },
+  { "what": "Length, floor above the road, height of the hall", "value": "39, 6 and 3.1", "unit": "m", "evidence": "estimated", "source": "the same photos against the metro pier and the two carriageways, +-15 %" }
+ ],
+ "guess": ["number of bays", "the southern face, taken like the northern one", "the way up in the east, made like the western one", "steps and width of the stairs", "lifts, not seen"]
+}
