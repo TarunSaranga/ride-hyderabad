@@ -1,0 +1,51 @@
+{
+ "id": "metro-ameerpet",
+ "note": "Model: src/landmarks/metro-stations/ameerpet.ts with box.ts. One box with two floors of platforms: the Red Line above, the Blue Line below and beside it.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Ends of the box on the Red Line: (6512.6, 203.7) to (6584.0, 330.0); on the Blue Line: (6494.0, 210.6) to (6565.6, 337.0)",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "solved from 24 street photos of 2018 to 2025, +-3 m along the line, +-1 m across"
+  },
+  {
+   "what": "Slab under the rails, height above the sea less 560 m: Red Line -11.0, Blue Line -17.2",
+   "value": "levels",
+   "evidence": "measured",
+   "source": "undersides of the girders 12.1 and 17.9 m over the road in the south-east, 14.9 and 21 m in the north-west: Mapillary photos of 11 and 18 July 2020, CC BY-SA 4.0, looked at only; the level itself +-1.5 m"
+  },
+  {
+   "what": "Side platforms",
+   "value": 4,
+   "evidence": "published",
+   "source": "https://en.wikipedia.org/wiki/Ameerpet_metro_station"
+  },
+  {
+   "what": "Opened",
+   "value": "29 November 2017",
+   "evidence": "published",
+   "source": "https://en.wikipedia.org/wiki/Ameerpet_metro_station"
+  },
+  {
+   "what": "Rows of columns under the box",
+   "value": 3,
+   "evidence": "counted",
+   "source": "Mapillary 462714558128164, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Name boards in Telugu, Hindi, English and Urdu",
+   "value": "yes",
+   "evidence": "seen",
+   "source": "Mapillary 462714558128164, CC BY-SA 4.0, looked at only"
+  }
+ ],
+ "guess": [
+  "stairs along the footpaths +-2 m",
+  "inside of the ticket halls"
+ ],
+ "unknown": [
+  "lifts"
+ ]
+}

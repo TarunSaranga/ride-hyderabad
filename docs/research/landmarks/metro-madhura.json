@@ -1,0 +1,34 @@
+{
+ "id": "metro-madhura",
+ "note": "Model: src/landmarks/metro-stations/madhura.ts with plain.ts. No open photo shows the box.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Middle line of the box: (5898.9, 165.1) to (6006.1, 76.35)",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/635428051"
+  },
+  {
+   "what": "Slab under the rails, height above the sea less 560 m",
+   "value": -9.7,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 laser on the roof (pipeline/ameerpet/laser.json, facts.py)"
+  },
+  {
+   "what": "End of the roof, a stair under a white barrel of sheet along the southern side, entrance B with steps at the road",
+   "value": "",
+   "evidence": "seen",
+   "source": "Mapillary 780490805989593, 2906682436270918, CC BY-SA 4.0, looked at only"
+  }
+ ],
+ "guess": [
+  "everything else, after the stations next to it"
+ ],
+ "unknown": [
+  "walls of the box",
+  "other stairs"
+ ]
+}

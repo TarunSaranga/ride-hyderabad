@@ -52,6 +52,20 @@ def on_roads(E, bare, deck):
 
 OUT = 4.5      # metres: a point further than this from the radar ground is a roof, a pit or a building site, not an error of the ground
 
+def sunk(bare, X, Z):
+    """How far the sheet of a new section lies above the real ground, on the grid (X, Z): the radar map sees roofs where houses stand wall to wall, and the sheet rides on them (4 to 5 m in all of Ameerpet, while 1.6 m with
+    a reach of 90 m is what correction() takes for possible). From pipeline/<area>/low_points.csv (section/laser.py low()), where a section has that file. A roof reads as too high, so the value is the .6 quantile of the
+    points within some 150 m, not their middle. Fades out over 300 m towards ground that a neighbour has built already, which stays as it is."""
+    f = f'{ROOT}/pipeline/{AREA}/low_points.csv'
+    if HITEC or not os.path.exists(f): return None
+    import shapely; from scipy.ndimage import gaussian_filter, map_coordinates; from section import seam
+    P = np.array([(float(r['x']), float(r['z']), float(r['y'])) for r in csv.DictReader(l for l in open(f) if not l.startswith('#'))]); G = points()[:, :3]; m = np.r_[np.ones(len(P)), np.full(len(G), 2.)]; P = np.vstack([P, G])
+    d = bare.at(P[:, 0], P[:, 1]) - P[:, 2]; k = np.where(m > 1, abs(d) < 9, (d > -2) & (d < 11)); P, d, m = P[k], d[k], m[k]; o = np.argsort(d); P, d, m = P[o], d[o], m[o]      # open ground that the laser met counts double
+    x, z = np.arange(X.min() - 64, X.max() + 129, 64.), np.arange(Z.min() - 64, Z.max() + 129, 64.); gx, gz = np.meshgrid(x, z); w = np.exp(-.5 * ((gx.ravel()[:, None] - P[:, 0]) ** 2 + (gz.ravel()[:, None] - P[:, 1]) ** 2) / 150. ** 2) * m; c = np.cumsum(w, 1); n = c[:, -1]
+    v = d[np.minimum((c < .6 * n[:, None]).sum(1), len(d) - 1)]; v = (v * n + d[int(.6 * len(d))] * 1.) / (n + 1.); v = gaussian_filter(np.maximum(v, 0).reshape(gx.shape), 1.); R = seam.built()
+    if not R.is_empty: t = np.clip(shapely.distance(shapely.points(gx, gz), R) / 300, 0, 1); v = v * t * t * (3 - 2 * t)
+    return map_coordinates(v, [(Z - z[0]) / 64, (X - x[0]) / 64], order=1)
+
 def kern(A, B, sig, reach): d = np.hypot(A[:, None, 0] - B[None, :, 0], A[:, None, 1] - B[None, :, 1]) / reach; return sig ** 2 * (1 + math.sqrt(3) * d) * np.exp(-math.sqrt(3) * d)
 def fit(P, r, sig=SIG, reach=REACH, nug=NUG):
     K = kern(P, P, sig, reach) + np.diag(P[:, 3] ** 2 + nug ** 2 * 1.0); same = (P[:, None, 4] == P[None, :, 4]) & (np.hypot(P[:, None, 0] - P[None, :, 0], P[:, None, 1] - P[None, :, 1]) < 45); K += same * .5 * nug ** 2      # points of one pass share part of their error

@@ -1,0 +1,8 @@
+[
+  {"id": "ameerpet-metro", "name": "Ameerpet metro station", "te": "అమీర్‌పేట్ మెట్రో", "kind": "metro", "x": 6620, "z": 395, "r": 60, "src": "n6447191882 n6700511122", "fact": "The Red and the Blue Line meet here. The station opened on 29 November 2017 and has more than 200,000 square feet of floor."},
+  {"id": "punjagutta-metro", "name": "Punjagutta metro station", "te": "పంజాగుట్ట మెట్రో", "kind": "metro", "x": 7241, "z": 1047, "r": 60, "src": "w635386187", "fact": "This station on the Red Line opened on 24 September 2018. A skywalk joins it to the mall beside it."},
+  {"id": "begumpet-metro", "name": "Begumpet metro station", "te": "బేగంపేట్ మెట్రో", "kind": "metro", "x": 7855.8, "z": 38, "r": 60, "src": "n2422172970", "fact": "This station on the Blue Line opened on 29 November 2017, beside the flyover over the railway."},
+  {"id": "begumpet-rail", "name": "Begumpet railway station", "te": "బేగంపేట్ రైల్వే స్టేషన్", "kind": "metro", "x": 7976, "z": -77, "r": 60, "src": "n343641073", "fact": "Rebuilt under the Amrit Bharat scheme, the station was inaugurated on 22 May 2025."},
+  {"id": "next-galleria", "name": "Next Galleria Mall", "te": "నెక్స్ట్ గ్యాలేరియా మాల్", "kind": "landmark", "x": 7144, "z": 1014, "r": 60, "src": "w630918550", "fact": "It opened in 2018 and is joined to Punjagutta metro station by a skywalk."},
+  {"id": "satyam-mall", "name": "Asian Satyam Mall", "te": "ఏషియన్ సత్యం మాల్", "kind": "landmark", "x": 6955, "z": 89, "r": 60, "src": "w1349067159", "fact": "AAA Cinemas opened in this mall on 15 June 2023."}
+]

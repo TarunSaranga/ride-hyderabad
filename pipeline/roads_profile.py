@@ -485,6 +485,7 @@ def fit_feet(h, decks, E, c):
             if B_: B_, wb = np.vstack(B_), np.concatenate(wb); r = np.append(r, wb - g.at(B_[:, 0], B_[:, 1])); Q_ = np.vstack([Q_, B_]); sides += len(wb)
             soft = np.where(np.arange(len(r)) < len(want), 1e-4, 3e-3)      # the foot itself counts for more than the side
             if np.abs(r).max() < .008: continue
+            if not ((Q_ >= (TX0, TZ0)) & (Q_ < (TX0 + (NX - 1) * STEP, TZ0 + (NZ - 1) * STEP))).all(): continue      # a foot past the edge of our ground: the next section's
             if np.abs(r).max() > 1.5: left.append((d['name'], *d['p'][k].round().tolist(), round(float(np.abs(r).max()), 2))); continue
             fx, fz = (Q_[:, 0] - TX0) / STEP, (Q_[:, 1] - TZ0) / STEP; i0, j0 = np.floor(fx).astype(int), np.floor(fz).astype(int); u, v = fx - i0, fz - j0; ix = np.stack([j0 * NX + i0, j0 * NX + i0 + 1, (j0 + 1) * NX + i0, (j0 + 1) * NX + i0 + 1], 1); we = np.stack([(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v], 1)
             uq, inv = np.unique(ix.ravel(), return_inverse=True); A = np.zeros((len(Q_), len(uq))); np.add.at(A, (np.repeat(np.arange(len(Q_)), 4), inv.ravel()), we.ravel()); h.ravel()[uq] += A.T @ np.linalg.solve(A @ A.T + np.diag(soft), r)
@@ -502,7 +503,9 @@ def below_joints(h, decks, c):
             a = np.arange(.25, min(5, s[-1]), .5); a = s[-1] - a if k else a; lat = np.linspace(-d['w'] / 2, d['w'] / 2, 2 * int(np.ceil(d['w'] / 1.5)) + 1); f = lambda v: np.interp(a, s, v)
             Q = (np.stack([f(d['p'][:, 0]), f(d['p'][:, 1])], 1)[:, None] + np.stack([f(nn[:, 0]), f(nn[:, 1])], 1)[:, None] * lat[None, :, None]).reshape(-1, 2); r = np.repeat(f(d['y']), len(lat)) - Grid(h).at(Q[:, 0], Q[:, 1]); m = (r < -.005) & (r > -.15)
             if not m.any(): continue
-            Q, r = Q[m], r[m] - .005; fx, fz = (Q[:, 0] - TX0) / STEP, (Q[:, 1] - TZ0) / STEP; i0, j0 = np.floor(fx).astype(int), np.floor(fz).astype(int); u, v = fx - i0, fz - j0
+            Q, r = Q[m], r[m] - .005
+            if not ((Q >= (TX0, TZ0)) & (Q < (TX0 + (NX - 1) * STEP, TZ0 + (NZ - 1) * STEP))).all(): continue      # a joint past the edge of our ground
+            fx, fz = (Q[:, 0] - TX0) / STEP, (Q[:, 1] - TZ0) / STEP; i0, j0 = np.floor(fx).astype(int), np.floor(fz).astype(int); u, v = fx - i0, fz - j0
             ix = np.stack([j0 * NX + i0, j0 * NX + i0 + 1, (j0 + 1) * NX + i0, (j0 + 1) * NX + i0 + 1], 1); we = np.stack([(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v], 1)
             uq, inv = np.unique(ix.ravel(), return_inverse=True); A = np.zeros((len(Q), len(uq))); np.add.at(A, (np.repeat(np.arange(len(Q)), 4), inv.ravel()), we.ravel()); h.ravel()[uq] += A.T @ np.linalg.solve(A @ A.T + 1e-2 * np.eye(len(Q)), r); n += int(m.sum())
     c('ground taken down at joints of decks, points:', n)

@@ -1,0 +1,51 @@
+{
+ "id": "m-cube-mall",
+ "osm": [
+  "way/964199989"
+ ],
+ "parts": [
+  {
+   "name": "Mall",
+   "osm": "way/964199989"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Outline",
+   "value": "As mapped, 101 by 27 m, the narrow side to the road.",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/964199989"
+  },
+  {
+   "what": "Height",
+   "value": 18.1,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) 829718307633992, 30 June 2020, 56 m away, with the width of the mapped front as the scale; the height map of 2023 agrees to 1 m"
+  },
+  {
+   "what": "Front",
+   "value": "A roof slab standing out .7 m; posters between 14.5 and 17.7 m; a white strip below; glass from 4.4 to 13.5 m in three rows with upright panels of .72 m in red, two blues and yellow; white porches.",
+   "evidence": "counted",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) 829718307633992, 319765306167569, 468794737746909"
+  },
+  {
+   "what": "Boards",
+   "value": "KIDOPIA at the left, M CUBE in the middle, KRITUNGA RESTAURANT at the right, ASIAN CINEMAS above it, as they hung on 30 June 2020; in plain letters.",
+   "evidence": "counted",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) 829718307633992"
+  },
+  {
+   "what": "Posters, the order of the coloured panels in the upper row, north, south and east sides",
+   "value": "Plain colours.",
+   "evidence": "guess",
+   "source": "no picture"
+  }
+ ],
+ "unknown": [
+  "north side",
+  "south side",
+  "east side",
+  "boards since June 2020"
+ ]
+}

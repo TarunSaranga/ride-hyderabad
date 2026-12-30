@@ -9,6 +9,8 @@ import { PLATFORM } from '../../areas/miyapur/transit.ts'
 import { SITES, track } from '../metro-stations/line.ts'
 
 export const BLUE = 'Hyderabad Metro Blue Line'
+/** Its piece from S.R. Nagar over Ameerpet to Punjagutta, until Sanathnagar and Khairatabad go on with it. */
+export const RED_INNER = 'Red Line, Ameerpet'
 /** Metres over the line of the deck: rail (src/ground/deck.ts), contact wire 5.0 m over it (WIRE in src/traffic/train.ts), the wire that carries it, the wire along the mast heads, top of the masts, top of the parapet. */
 export const RAIL = 0.34, CONTACT = RAIL + 5, CARRY = CONTACT + 1.3, EARTH = 7.15, HEAD = 7.55, PARAPET = 1.05
 /** Middle of a mast beyond the edge of the deck; the wire over a track beside the axis (PLAN.track in src/traffic/metro.ts); the longest span. */
@@ -78,9 +80,10 @@ const ends = (way: Way, S: readonly (readonly number[])[]): [number, number][] =
 let made: { decks: unknown; nets: Partial<Record<string, Net>> } | null = null
 /** The lines with an overhead line of their own, found once from the decks. */
 export function nets(ctx: Pick<Ctx, 'ground'>): Partial<Record<string, Net>> {
-  const decks = ctx.ground.decks; if (made?.decks === decks) return made.nets; const out: Partial<Record<string, Net>> = {}, mid = (q: { a: number[]; b: number[] }) => [(q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2] as const, over = (q: { a: number[]; b: number[] }) => track(decks, ...mid(q)), blue = over(SITES.raidurg), red = decks.find(d => d.name === MAIN), lead = decks.find(d => d.name === LEAD); made = { decks, nets: out }
+  const decks = ctx.ground.decks; if (made?.decks === decks) return made.nets; const out: Partial<Record<string, Net>> = {}, mid = (q: { a: number[]; b: number[] }) => [(q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2] as const, over = (q: { a: number[]; b: number[]; line?: string }) => track(decks, ...mid(q), q.line), blue = over(SITES.raidurg), inner = over(SITES.ameerpet), red = decks.find(d => d.name === MAIN), lead = decks.find(d => d.name === LEAD); made = { decks, nets: out }
   const halts = (d: unknown) => Object.values(SITES).filter(q => over(q) === d).map(q => [...q.a, ...q.b])
   if (blue) { const w = new Way(blue.pts, blue.w); out[BLUE] = net(w, ends(w, halts(blue)), []) }
+  if (inner && inner !== red) { const w = new Way(inner.pts, inner.w); out[RED_INNER] = net(w, ends(w, halts(inner)), null) }
   if (red) { const w = new Way(red.pts, red.w), E = ends(w, [PLATFORM, ...halts(red)]); if (!lead) { out[MAIN] = net(w, E, [15, 45, 78]); return out }
     // Beside the turnout the northern masts stand on the parapet of the lead, until the lead is so far away that it has masts of its own on both sides.
     const line = [...fork(red, lead).route, ...lead.pts.slice(1)].map(p => w.find(p[0], p[2])).filter((p, i, l) => !i || p[0] > l[i - 1][0]), t0 = w.find(TURN, red.pts[0][2])[0], sep = (s: number) => { if (s < t0 || s > line[line.length - 1][0]) return s < t0 ? 0 : 99; let i = 1; while (i < line.length - 1 && line[i][0] < s) i++; const a = line[i - 1], b = line[i]; return -(a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (s - a[0]) / (b[0] - a[0] || 1)))) }

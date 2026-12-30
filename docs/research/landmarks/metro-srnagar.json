@@ -1,0 +1,39 @@
+{
+ "id": "metro-srnagar",
+ "note": "Model: src/landmarks/metro-stations/srnagar.ts with red.ts and rooms.ts.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Middle line of the box: (6198.0, -462.75) to (6267.2, -343.95)",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/635386185"
+  },
+  {
+   "what": "Slab under the rails, height above the sea less 560 m",
+   "value": -5.2,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "the box hangs 9.2 m over the road at its lower end and 6.6 m at the upper one (street photos), 8.98 m under the slab"
+  },
+  {
+   "what": "Piers A1022 to A1031",
+   "value": 10,
+   "evidence": "counted",
+   "source": "Mapillary 177023974312956, 506901183823588, 3744058592561701, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Frames of two floors on each side at both ends, feet of their stairs",
+   "value": "",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/1480581787 to 1480581802"
+  }
+ ],
+ "guess": [
+  "which stairs have an escalator beside those marked on the map"
+ ],
+ "unknown": [
+  "inside of the walkways"
+ ]
+}

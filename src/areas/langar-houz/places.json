@@ -1,0 +1,6 @@
+[
+  {"id": "pvnr-expressway", "name": "P. V. Narasimha Rao Expressway", "te": "పి వి నరసింహారావు ఎక్స్‌ప్రెస్‌వే", "kind": "landmark", "x": 4927, "z": 6398, "r": 40, "src": "w375638015", "fact": "It runs on single pillars for 11.6 km towards the airport. When it opened in October 2009 it was called India's longest flyover."},
+  {"id": "m-cube-mall", "name": "M Cube Mall", "te": "ఎం క్యూబ్ మాల్", "kind": "landmark", "x": 4952, "z": 7332, "r": 40, "src": "w964199989 n10577814637", "fact": "A cinema stands on top of the shops, right beside pier 118 of the expressway."},
+  {"id": "langar-hauz-lake", "name": "Langar Hauz Lake", "te": "లంగర్ హౌజ్ చెరువు", "kind": "lake", "x": 3609, "z": 6291, "r": 40, "src": "r1988400", "fact": "It was once a source of drinking water. Of some 42 acres about 25 are left."},
+  {"id": "jham-singh-temple", "name": "Jham Singh Balaji Temple", "te": "ఝాంసింగ్ బాలాజీ దేవాలయం", "kind": "culture", "x": 5285, "z": 5850, "r": 40, "src": "w357691681", "fact": "Jham Singh was sent to buy horses for the Nizam and built this temple in 1810 instead. Stone horses stand at its gate."}
+]
