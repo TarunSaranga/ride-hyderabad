@@ -104,6 +104,18 @@ test('moving boxes: a car from behind, a car across, a slow push', () => {
   const f = world({ movers: M, moverAge: 0 }), b = start('bullet', f, 0); M.clear(); M.add(0, 0, 8, 0, 2, 0.85, 1.5, 0, -10, 0, 1200, 3); M.flip(); let hit = false; for (let i = 0; i < 120; i++) { f.moverAge = i * DT; b.step(DT, f); hit ||= has(b, EV.HIT) } assert.ok(hit, 'uses moverAge')
 })
 
+test('somebody who walks into the bike does not push it back, and is not run through either', () => {
+  const M = new Movers(), w = world({ movers: M })
+  for (const id of IDS) for (const [walk, throttle] of [[1.1, 0], [1.1, 1], [1.6, 1]]) {
+    const b = start(id, w, 0); let z = -4, back = 0; b.input.throttle = throttle
+    for (let i = 0; i < 4 / DT; i++) { z = Math.min(z + walk * DT, b.out.z - 1); M.clear(); M.add(0, 0, z, Math.PI, .2, .26, 1.7, 0, walk, 1, 70, 5); M.flip(); b.step(DT, w); back = Math.min(back, b.out.speed); assert.equal(b.out.mode, 0) }
+    assert.ok(back > -0.1, `${id}, throttle ${throttle}: rolls back at ${(-back * 3.6).toFixed(1)} km/h`)
+  }
+  // somebody who stands in the way still stops it; a cow and a car are heavier and do push
+  const go = (kind: number, mass: number, vz: number, throttle: number) => { const b = start('scooter', w, 0); b.input.throttle = throttle; for (let i = 0; i < 4 / DT; i++) { M.clear(); M.add(0, 0, -4 + vz * i * DT, 0, .3, .3, 1.5, 0, vz, kind, mass, 5); M.flip(); b.step(DT, w) } return b.out.z }
+  assert.ok(go(1, 70, 0, .3) > -3.4, 'is not run through'); assert.ok(go(2, 330, 1.5, 0) > 0.5, 'a cow pushes'); assert.ok(go(0, 1200, 1.5, 0) > 0.5, 'a car pushes')
+})
+
 test('real Ground: kerb raster, bridge over road, underpass hole, no climbing onto a deck from the side', () => {
   const g = new Ground(); g.setHeights({ x0: -256, z0: -256, nx: 129, nz: 129, step: 4 }, new Int16Array(129 * 129)); const t = new Uint8Array(1024 * 1024).fill(SURF.asphalt); for (let j = 0; j < 1024; j++) for (let i = 0; i < 1024; i++) if (i * 0.25 > 20) t[j * 1024 + i] = i * 0.25 < 20.25 ? SURF.kerb : SURF.footpath; for (const k of ['0_0', '0_-1', '-1_0', '-1_-1']) g.surf.set(k, k[0] === '0' ? t : new Uint8Array(1024 * 1024).fill(SURF.asphalt))
   // solid ramps have no ground under them: the raster says `hole` there, as the bake does

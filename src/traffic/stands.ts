@@ -26,7 +26,8 @@ export function typeFor(kind: string, u: number): number {
   return u < 0.4 ? K.HATCH : u < 0.68 ? K.SEDAN : u < 0.8 ? K.SEDAN + 1 : u < 0.9 ? K.SUV : K.SUV + 3
 }
 /** Sorts the marks into stands on links and rows that stay. */
-export function sortMarks(net: Net, found: Found[]): { stands: Stand[]; rows: Row[] } {
+export const sortMarks = (net: Net, found: Found[]) => net.plain(() => sort(net, found))
+function sort(net: Net, found: Found[]): { stands: Stand[]; rows: Row[] } {
   const stands: Stand[] = [], rows: Row[] = [], near: number[] = [], stamp = new Int32Array(net.nLinks), p = { x: 0, y: 0, z: 0, tx: 0, tz: 0, lo: 0, hi: 0, slope: 0 }; let tick = 0, no = 0
   for (const { kind, key, m } of found) {
     if (kind === 'gate') continue; const a = m.h * Math.PI / 180, hx = Math.sin(a), hz = -Math.cos(a), W = WAIT[kind]; let link = -1, at = 0, off = 0.5, on = false; near.length = 0; net.linksNear(m.x, m.z, 30, near, stamp, ++tick)

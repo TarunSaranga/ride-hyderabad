@@ -15,7 +15,7 @@ Changed only by the lead. If something here blocks you, say so in your report.
 Every file is little-endian and gzip-friendly. JSON is for small tables. `manifest.json` lists every file with its size and hash.
 
 ### `height.bin` + `height.json`
-Ground height grid, 4 m spacing, `Int16`, centimetres, row-major with z outer. The json has `{x0, z0, nx, nz, step}`. The table is held once, by `ctx.ground`. A worker is sent the piece its job needs (`cut` and `mosaic` in `src/core/relief.ts`), never the whole table.
+Ground height grid, 4 m spacing, `Int16`, centimetres, row-major with z outer. The json has `{x0, z0, nx, nz, step}`. The game loads that of an area when the rider comes within about 2 km (`src/core/terrain.ts`). `ctx.ground.base` answers everywhere, but far away only roughly, from `world/around.bin`: the same heights 16 m apart for the whole map, brought up to date by `node src/build/pack.mjs` (half within 3 cm, 99 % within 0.6 m). Whatever is worked out from a height once and kept has to be worked out again in `ctx.ground.given`, or wait until `ctx.ground.knows(x0, z0, x1, z1)`. A worker is sent the piece its job needs (`cut` and `mosaic` in `src/core/relief.ts`).
 Terrain is already flattened under roads, plots and the lake. This is the ground, not bridge decks.
 
 ### `roads.json`: the road graph (traffic, minimap, names, tests)
@@ -40,7 +40,7 @@ finds the road by position and direction when it does not fit (`home()` in `src/
 Id 0 `none` = tile not loaded. Id 21 `hole` = there is no ground here (open trench or solid ramp): a deck takes over.
 
 ### `water.json`, `bumps.json`
-`water.json`: `[{ name, y, rings: [[[x,z]...]...] }]`, all lakes and ponds; the ground mesh under water is the bed. `height.json.lakeY` is Durgam Cheruvu.
+`water.json`: `[{ name, y, rings: [[[x,z]...]...] }]`, all lakes and ponds; the ground mesh under water is the bed. `dry` (optional): squares of 16 m `[i, j]` behind a dam, where the land lies lower than the water and no water is drawn (`behind()` in `pipeline/bake_ground.py`). `height.json.lakeY` is Durgam Cheruvu.
 `bumps.json`: speed breakers `[x, z, heading, length, width, height]`.
 
 ### `ground/t_i_j.bin`: ground meshes

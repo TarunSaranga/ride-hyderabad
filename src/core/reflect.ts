@@ -8,7 +8,7 @@ import type { Answer, Ask, City } from './citymap.worker'
 import { MOVER } from './movers'
 import { SOLIDS } from './texindex.ts'
 import type { Built } from './mesh.ts'
-import { cut, mosaic, type Relief } from './relief.ts'
+import { cut, mosaic } from './relief.ts'
 import type { Ctx } from './types'
 type N = any
 const { abs, Break, clamp, dot, exp, exp2, log2, float, floor, fract, If, int, ivec2, length, Loop, max, min, mix, normalize, select, smoothstep, step, texture, uniform, uniformArray, renderGroup, vec2, vec3, vec4 } = TSL as N
@@ -48,7 +48,7 @@ export class CityMirror {
   constructor(u: Light) { this.u = u }
 
   /** real colour of a vehicle by its number in the list of movers; fetched with the map, so nothing here depends on the traffic being there */ private paintOf: ((id: number, out: number[]) => boolean) | null = null; private paint = [0, 0, 0]
-  private ground!: Relief; private kept: { m: Mesh; b: Built; glass: boolean }[] = []
+  private ground!: Ctx['ground']; private kept: { m: Mesh; b: Built; glass: boolean }[] = []
   /** Far twin of a landmark, for the map: kept here, as the drawing side lets go of its numbers once they are on the graphics card. */
   keep(m: Mesh, b: Built, glass: boolean) { if (!this.asked) this.kept.push({ m, b, glass }) }
   /** Starts the worker that bakes; the first ride does not wait for it. */
@@ -60,8 +60,8 @@ export class CityMirror {
   }
   /** Asks for the blocks round the point that are not there yet, the nearest first, three at a time. */
   private want(x: number, z: number) {
-    if (!this.worker || !this.ready) return; const w = this.win = windowAt(x, z, this.win); if (this.due.size >= 3) return; const list: [number, number, number][] = []
-    for (let j = w.j; j < w.j + WINDOW; j++) for (let i = w.i; i < w.i + WINDOW; i++) if (this.have[slotOf(i, j)] !== i + '_' + j && !this.due.has(i + '_' + j)) list.push([Math.hypot((i + 0.5) * BLOCK - x, (j + 0.5) * BLOCK - z), i, j])
+    if (!this.worker || !this.ready) return; const w = this.win = windowAt(x, z, this.win); if (this.due.size >= 3) return; const list: [number, number, number][] = [], knows = (i: number, j: number) => this.ground.knows(i * BLOCK, j * BLOCK, (i + 1) * BLOCK, (j + 1) * BLOCK)
+    for (let j = w.j; j < w.j + WINDOW; j++) for (let i = w.i; i < w.i + WINDOW; i++) if (this.have[slotOf(i, j)] !== i + '_' + j && !this.due.has(i + '_' + j)) knows(i, j) && list.push([Math.hypot((i + 0.5) * BLOCK - x, (j + 0.5) * BLOCK - z), i, j])
     list.sort((a, b) => a[0] - b[0]); for (const [, i, j] of list.slice(0, 3 - this.due.size)) { this.due.add(i + '_' + j); this.worker.postMessage({ t: 'ask', i, j, g: cut(this.ground, i * BLOCK, j * BLOCK, (i + 1) * BLOCK, (j + 1) * BLOCK) } satisfies Ask) }
   }
   /** One block goes to the graphics card: 0.4 MB. */

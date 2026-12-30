@@ -2,13 +2,13 @@
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { dated } from '../core/dated.ts'
 import { open } from '../core/pack.ts'
-import { heightIn, reader, type Relief } from '../core/relief.ts'
+import { heightIn, reader, type Mosaic, type Relief } from '../core/relief.ts'
 import { compact, groundMesh, infoRaster, Locator, merge, paintMesh, refine, shadeRoads, skirt, TILE, trodden, unpack, type GroundMesh } from './build'
 import { decals, type DecalEdge } from './decals'
 import { buildDecks, deckSquares, solidsIn, type DeckLine, type Under } from './deck'
 import { noiseTexture } from './noise'
 import { synthHeight, synthTile } from './synth'
-let base = '/', synth = false, classes = false, fit = false, light = false, edges: DecalEdge[] = [], byTile = new Map<string, number[]>(), /** the ground round the tile that is being made */ bed: Relief | null = null, /** the ground below the flyovers */ below = (_x: number, _z: number) => 0
+let base = '/', synth = false, classes = false, fit = false, light = false, edges: DecalEdge[] = [], byTile = new Map<string, number[]>(), /** the ground round the tile that is being made */ bed: Relief | null = null, /** the ground below the flyovers */ below = (_x: number, _z: number) => 0, mud: Mosaic = new Map()
 const post = (m: any, t: Transferable[] = []) => (self as any).postMessage(m, t)
 async function bin(p: string): Promise<{ buf: ArrayBuffer; bytes: number } | null> {
   for (let k = 0; ; k++) try {
@@ -61,10 +61,10 @@ self.onmessage = async (ev: MessageEvent) => {
   const m = ev.data
   try {
     if (m.t === 'init') {
-      base = m.base; synth = m.synth; fit = m.fit; light = m.light; if (synth) below = synthHeight; else if (m.bed) { let n = 0; below = reader(m.bed, (x, z) => { if (n++ < 3) console.warn(`[ground] no height sent for the flyover at ${x.toFixed()}, ${z.toFixed()}`) }) } const [, about] = await Promise.all([MeshoptSimplifier.ready, synth ? null : fetch(base + dated('world/height.json')).then(r => r.json()).catch(() => null)]); classes = about?.kerbClass === 1; edges = m.edges; byTile = new Map()
+      base = m.base; synth = m.synth; fit = m.fit; light = m.light; if (synth) below = synthHeight; else if (m.bed) { let n = 0; mud = m.bed; below = reader(mud, (x, z) => { if (n++ < 3) console.warn(`[ground] no height sent for the flyover at ${x.toFixed()}, ${z.toFixed()}`) }) } const [, about] = await Promise.all([MeshoptSimplifier.ready, synth ? null : fetch(base + dated('world/height.json')).then(r => r.json()).catch(() => null)]); classes = about?.kerbClass === 1; edges = m.edges; byTile = new Map()
       edges.forEach((e, id) => { const seen = new Set<string>(); for (const p of e.pts) seen.add(`${Math.floor(p[0] / TILE)}_${Math.floor(p[2] / TILE)}`); for (const k of seen) { const l = byTile.get(k); if (l) l.push(id); else byTile.set(k, [id]) } })
       const n = noiseTexture(); post({ t: 'noise', data: n }, [n.buffer])
       decks = m.decks; under = m.under; squares = deckSquares(decks); post({ t: 'squares', keys: [...squares.keys()] })
-    } else if (m.t === 'tile') await tile(m.i, m.j, m.lod, m.h); else if (m.t === 'decks') raise(m.list)
+    } else if (m.t === 'tile') await tile(m.i, m.j, m.lod, m.h); else if (m.t === 'decks') raise(m.list); else if (m.t === 'bed') for (const [k, r] of m.bed) mud.set(k, r) // exact now
   } catch (e) { post({ t: 'error', of: m.t, keys: m.t === 'decks' ? m.list.map((q: DeckPart) => q.key) : undefined, i: m.i, j: m.j, lod: m.lod, text: String((e as Error)?.stack ?? e) }) }
 }

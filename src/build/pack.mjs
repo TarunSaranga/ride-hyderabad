@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Cuts the building lists of all areas into the files the game loads round the rider (blocks.ts): b_<i>_<j>.json, one for each square of 1024 m, and index.json with what must be known of the whole map.
 // Before that it joins public/world/buildings/t_*.json into all.json, the full list that the bake, the tools and the tests read; the other areas come with an all.json of their own.
-// Run it as the last step of a bake of buildings or towers:   node src/build/pack.mjs [--check]     --check writes nothing and ends with 1 if a file is not what it would write
+// It also writes the areas' own ground, 16 m apart, into world/around.bin, on which everything stands that is far away (core/terrain.ts).
+// Run it as the last step of a bake of buildings, towers or ground:   node src/build/pack.mjs [--check]     --check writes nothing and ends with 1 if a file is not what it would write
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { gzipSync } from 'node:zlib'
+import { gunzipSync, gzipSync } from 'node:zlib'
 import { AREAS } from '../core/geo.ts'
-import { inArea } from '../core/join.ts'
+import { inArea, roughen } from '../core/join.ts'
 import { OWN_LOOKS } from '../core/citymap.ts'
 import { blockAt, blockKey, boxOf, RIM } from './blocks.ts'
 import { clean } from './plan.ts'
@@ -37,5 +38,10 @@ for (const a of AREAS) {
   // The list of files of the area: size and hash, in the form of pipeline/bake_ground.py.
   const M = inArea('world/manifest.json', a.id); if (existsSync(root + M)) { const m = json(M), files = Object.fromEntries(Object.entries(m.files).filter(([f]) => !/^buildings\/(b_.*|index)\.json$/.test(f))); if (!check || !wrong.length) for (const f of [...keep, 'index.json']) { const b = readFileSync(root + dir + f); files['buildings/' + f] = [b.length, createHash('sha1').update(b).digest('hex').slice(0, 12)] } put(M, JSON.stringify({ ...m, files: Object.fromEntries(Object.entries(files).sort(([p], [q]) => p < q ? -1 : 1)) })) }
   console.log(`${a.id}: ${mine.length} buildings in ${blocks.length} blocks, ${special.length} with a landmark; index ${(gzipSync(txt).length / 1e6).toFixed(2)} MB gzipped`)
+}
+{ // the rough ground of the whole map
+  const bin = f => { const b = readFileSync(root + f), u = b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b; return new Int16Array(u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength)) }, f = 'world/around.bin', around = { meta: json('world/around.json'), h: bin(f) }, was = around.h.slice()
+  roughen(around, AREAS.flatMap(a => { const p = inArea('world/height.json', a.id); if (!existsSync(root + p)) return []; const meta = json(p); return [{ meta, h: bin(p.replace('height.json', meta.file ?? 'height.bin')) }] }))
+  if (around.h.some((v, i) => v !== was[i])) { if (check) wrong.push(f); else writeFileSync(root + f, new Uint8Array(around.h.buffer)) }
 }
 console.log(`${all.length} buildings, ${files} files, ${(bytes / 1e6).toFixed(2)} MB gzipped with the indexes`); if (wrong.length) { console.error('not packed anew after the last bake:', wrong.slice(0, 8).join(' ')); process.exit(1) }
