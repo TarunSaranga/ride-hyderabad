@@ -131,6 +131,7 @@
 "w386897463": {"name": "WaveRock Tower 1", "use": "office", "style": "it_glass_blue", "lv": 13, "h": 54.2},
 "w1222714453": {"name": "WaveRock Tower 2.2", "use": "office", "style": "it_glass_blue", "lv": 12, "h": 53.3},
 "w630847222": {"name": "WaveRock Tower 2.3", "use": "office", "style": "it_glass_blue", "lv": 12, "h": 52.0},
+"v9ddebd03df": {"use": "office", "style": "office_small", "lv": 1, "h": 4.2},
 "w1222714454": {"name": "WaveRock Tower 2.1", "use": "office", "style": "it_glass_blue", "lv": 19, "h": 86.5},
 "w139444430": {"name": "Honeywell", "use": "office", "style": "it_acp_ribbon", "lv": 6, "h": 28.0, "col": 2},
 "w342033505": {"name": "Virtusa", "use": "office", "style": "it_acp_ribbon", "lv": 8, "h": 35.1, "col": 3},
