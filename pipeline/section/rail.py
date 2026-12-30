@@ -123,7 +123,13 @@ def main():
         for p in shapely.get_parts(l.intersection(main)):
             k = np.hypot(q[:, 0]-p.x, q[:, 2]-p.y).argmin(); a, c = q[max(k-1, 0), [0, 2]], q[min(k+1, len(q)-1), [0, 2]]; h = height(p)-float(np.interp(l.project(p), geo.cum(q[:, [0, 2]]), q[:, 1])); d = (c-a)/np.hypot(*(c-a))
             print(f"  {e['cls']} {e['name']} at {p.x:.0f}, {p.y:.0f}: {h:.1f} m below the rails", '' if h > BRIDGE else '(too little to pass below)')
-            if h > BRIDGE: gaps.append(dict(x=round(p.x, 1), z=round(p.y, 1), w=round(e['w'], 1), dir=[round(float(v), 3) for v in d], floor=round(height(p)-h, 2)))
+            if h <= BRIDGE: continue
+            gaps.append(dict(x=round(p.x, 1), z=round(p.y, 1), w=round(e['w'], 1), dir=[round(float(v), 3) for v in d], floor=round(height(p)-h, 2)))
+            # Below a yard the bank is so wide that the road may bend under it: how far its edges reach along the main track, before and behind the crossing, over the whole width of the bank.
+            bank = shapely.union_all([t.buffer(9) for t in T]).intersection(p.buffer(45)); on_ = [o for o in roads if o['name'] == e['name'] and o['cls'] == e['cls'] and not o['bridge'] and {o['a'], o['b']} & {e['a'], e['b']}]
+            g = shapely.union_all([LineString([(v[0], v[2]) for v in o['pts']]).buffer(o['w']/2, cap_style='flat') for o in on_ if o is e or abs(np.dot(d, (lambda v: (v[-1]-v[0])/max(np.hypot(*(v[-1]-v[0])), .1))(np.array(o['pts'])[:, [0, 2]]))) > .7]).intersection(bank); g = max(shapely.get_parts(g), key=lambda q: q.area)
+            u = [main.project(Point(c)) for c in g.exterior.coords]; m = main.project(p); r = [round(m-min(u)+.4, 1), round(max(u)-m+.4, 1)]
+            if max(r) > e['w']/2+1.2: gaps[-1]['reach'] = r; print('    its edges reach', *r, 'm along the line')
     plats = [Polygon(geo.way_xz(w)) for name in ('roads', 'land') for w in geo.load_osm(name) if w['tags'].get('railway') == 'platform' and len(w.get('geometry') or []) > 3]
     plats = [p for i, p in enumerate(plats) if zone.contains(p.centroid) and not any(p.equals_exact(o, .1) for o in plats[:i])]
     def strip(p):

@@ -1,12 +1,12 @@
 // The low bridge over Old Bombay Road: red and white edge on both faces, gauges for the height of lorries before it, barriers of concrete between the two ways. Mapillary 252485733328003, 519838902357009, 1144145322679575 (15 September 2018).
-// guess: height of the gauges, 3.4 m.
+// guess: height of the gauges, 3.4 m. The road has been divided since those photographs: the gauges stand across the carriageways of today, a few metres from where they were.
 import type { Look } from '../../core/mesh.ts'
 import { TEX } from '../../core/texindex.ts'
 import type { Landmark } from '../index.ts'
 import { world, type railway } from '../rail.ts'
 
 const AT: [number, number] = [-6592, -5176], H = 3.4
-const GAUGES: readonly { a: [number, number]; b: [number, number] }[] = [{ a: [-6615.5, -5185.5], b: [-6610.5, -5194] }, { a: [-6590.4, -5154], b: [-6582.6, -5150.6] }]
+const GAUGES: readonly { a: [number, number]; b: [number, number] }[] = [{ a: [-6613.7, -5183.8], b: [-6610.1, -5192.8] }, { a: [-6607.8, -5152.6], b: [-6602.4, -5143.6] }]
 const steel: Look = { col: 0x6f7273, rough: .6, metal: .3, age: .7 }, dark: Look = { col: 0x2c2c2b, rough: .7, age: .5 }, white: Look = { col: 0xd8d8d2, rough: .7, age: .5 }, red: Look = { col: 0xb03a2e, rough: .7, age: .5 }
 export function lowBridge(R: ReturnType<typeof railway>): Landmark {
   return { id: 'lingampally-underpass', name: 'Lingampally railway bridge', at: AT, r: 34, reach: 220, closeReach: 60,

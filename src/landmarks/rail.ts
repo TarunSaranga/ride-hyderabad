@@ -8,7 +8,7 @@ import type { Ctx } from '../core/types.ts'
 import type { Solids } from '../core/solids.ts'
 import type { Landmark, Part } from './index.ts'
 
-export interface Gap { x: number; z: number; /** width of the road below */ w: number; /** its direction */ dir: number[]; /** its height */ floor: number }
+export interface Gap { x: number; z: number; /** width of the road below */ w: number; /** its direction */ dir: number[]; /** its height */ floor: number; /** below a wide yard: how far its edges reach along the main track, before and behind the crossing, where it bends */ reach?: number[] }
 /** x and z of the edge at the tracks, x and z of the back, height of the floor */
 export type Row = readonly number[]
 export interface Line { tracks: { id: string; p: number[][] }[]; gaps: Gap[]; over: { x: number; z: number; floor: number }[]; platforms: Row[][] }
@@ -40,7 +40,7 @@ export function railway(line: Line, id: string, name: string, o: { length?: numb
   const T = line.tracks.map(t => ({ id: t.id, q: stops(t.p) })), M = T[0].q, END = M[M.length - 1].s
   /** At a place of the main track: its point, the way across, and the outermost tracks beside it, to the right of the direction east. */
   const across = (s: number) => { const p = on(M, s), [x, z] = dir(M, s); let lo = 0, hi = 0; const all = [0]; for (const t of T.slice(1)) { const b = beside(t.q, p.x, p.z), h = on(t.q, b.s), v = (h.x - p.x) * -z + (h.z - p.z) * x; if (Math.hypot(h.x - p.x, h.z - p.z) < (o.wide ?? 14) && Math.abs((h.x - p.x) * x + (h.z - p.z) * z) < 1) { lo = Math.min(lo, v); hi = Math.max(hi, v); all.push(v) } } return { p, lo, hi, all: all.sort((p, q) => p - q), at: (v: number, y: number): V3 => [p.x - z * v, y, p.z + x * v] } }
-  const cuts = line.gaps.map(g => { const s = beside(M, g.x, g.z).s, [x, z] = dir(M, s), skew = Math.max(.5, Math.abs(x * g.dir[1] - z * g.dir[0])), h = (g.w / 2 + .7) / skew; return { s, a: s - h, b: s + h, floor: g.floor } })
+  const cuts = line.gaps.map(g => { const s = beside(M, g.x, g.z).s, [x, z] = dir(M, s), skew = Math.max(.5, Math.abs(x * g.dir[1] - z * g.dir[0])), h = (g.w / 2 + .7) / skew; return { s, a: s - (g.reach?.[0] ?? h), b: s + (g.reach?.[1] ?? h), floor: g.floor } })
   const low = line.over.map(b => ({ s: beside(M, b.x, b.z).s, room: b.floor - .5 - on(M, beside(M, b.x, b.z).s).y }))
   const HANG = { contact: 5.4, carrier: 6.65 }
   const under = (s: number) => { let k = 0; for (const b of low) if (b.room < 7.3) k = Math.max(k, 1 - Math.max(0, Math.abs(s - b.s) - 6) / 45); return k }

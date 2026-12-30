@@ -7,7 +7,7 @@
 |---|---|
 | Roads, outlines, lakes, tracks, platforms, names | OpenStreetMap (ODbL), Overture Maps |
 | Ground, decks of the two flyovers, rails, level of a lake | Copernicus GLO-30, bent towards 1,264 points of NASA's ICESat-2 laser (`ground_points.csv`) |
-| Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; roofs by the laser (`laser.json`); towers by their storeys |
+| Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; 51 roofs by the laser (`laser.json`); towers by their storeys |
 | Lanes, widths, kerbs, trees, walls, fronts, boards, petrol stations, water tank, power line, gate, station | Mapillary (CC BY-SA 4.0), looked at only: 8,147 photos of May 2018 to April 2026, most of them on the main roads; for 2,301 the place is sure enough to measure |
 | BHEL Flyover | Opened on 5 May 2025, six lanes, 1.65 km ([Telangana Today](https://telanganatoday.com)); plan from OpenStreetMap, height by the laser, ramps from photographs of 7 April 2025 |
 | Candeur Crescent | Five towers of 50 floors over four basements, occupancy certificate of July 2026 ([AP7AM](https://www.ap7am.com/en/132659)) |

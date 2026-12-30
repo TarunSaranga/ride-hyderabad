@@ -21,6 +21,8 @@ FLY_OPEN = (-7238., -6785.)
 ARM_E, ARM_N, ARM_SW = (378337291, 378351059), (378351061, 434944717), (378351084, 378351088, 378351089, 378351091)
 FEET = (1201443819, 1201443820, 1201443821, 1201443823, 1201443824, 378351087)      # the first 45 m of each ramp, called Nallagandla Road on the map
 ARM_E_X, ARM_N_Z, ARM_SW_Z = -7503., -5066., -4613.
+CROSS = (-7654., -4687., -7624., -4650.)      # the crossing up in the air with the first metres of each arm: open tar, no divider and no footway
+FOOT = 24.      # metres at the foot of each ramp that lie level: a side road that starts at the same point runs beside the ramp there
 
 # Heights of the decks. NASA's laser (ICESat-2) met them on four passes: (structure, x, z, height, weight). The BHEL Flyover's west ramp climbs 2 % all the way, which leads to the same 1.0 m over the spans.
 DECK = [(BHEL_FLY, -7313.4, -6657.2, -2.41, 2500.), (BHEL_FLY, -7314.9, -6639.4, -2.37, 2500.), (BHEL_FLY, -6909.5, -6324.8, 1.04, 2500.), (NAL_FLY, -7510.8, -4666.5, 8.68, 2500.), (NAL_FLY, -7511.7, -4654.2, 9.12, 2500.)]
@@ -54,6 +56,8 @@ SPELL = {'Chandanagar - RC Puram BHEL Rd Mumbai Highway': NH, 'RC Puram BHEL - B
          'Guru Balaji Apartments': '', 'Water Tank': ''}
 
 WAYS = {
+    # The two pieces of Candeur Crescent's southern gate point at each other on the map, so nobody could ride in. The ring behind it leads inwards there and out at the northern gate.
+    1472585391: dict(oneway=False),
     # The road below the railway: two openings of a concrete bridge, with height gauges before them; the road runs on nearly level (photographs of 2018 and 2021). The map has them as tunnels.
     31611560: dict(tunnel=False, layer=0, name=OBR, lanes=2, w=6.6, fix=True), 472153832: dict(tunnel=False, layer=0, name=OBR, lanes=2, w=6.0, fix=True),
 }
@@ -142,9 +146,13 @@ def shape(E, pos, split, c):
     E = spread(E, pos, c, DUAL); _lanes(E, pos, split, c); _aside(E, pos, c)
     for n in (BHEL_FLY, NAL_FLY): _join(E, pos, n, c)
     _cut(E, pos, split, FLY, FLY_OPEN, 0, 'bhel', lambda m: not FLY_OPEN[0] < m[0] < FLY_OPEN[1])
-    _cut(E, pos, split, ARM_E, (ARM_E_X,), 0, 'east', lambda m: m[0] > ARM_E_X)
-    _cut(E, pos, split, ARM_N, (ARM_N_Z,), 1, 'north', lambda m: m[1] < ARM_N_Z)
-    _cut(E, pos, split, ARM_SW, (ARM_SW_Z,), 1, 'west', lambda m: m[1] > ARM_SW_Z)
+    _cut(E, pos, split, ARM_E, (ARM_E_X, CROSS[2]), 0, 'east', lambda m: m[0] > ARM_E_X)
+    _cut(E, pos, split, ARM_N, (ARM_N_Z, CROSS[1]), 1, 'north', lambda m: m[1] < ARM_N_Z)
+    _cut(E, pos, split, ARM_SW, (ARM_SW_Z, CROSS[3]), 1, 'west', lambda m: m[1] > ARM_SW_Z)
+    T = shapely.union_all([LineString(e['p']) for e in E if e['name'] == NAL_FLY]); n = 0
+    for e in E:      # guess: the lanes beside the ramps have 6.2 m between the wall of the ramp and the plots; the map draws them as near as 7 m to its axis
+        if e['cls'] == 'tertiary' and not e['name'] and not e.get('given') and LineString(e['p']).intersection(T.buffer(9.6)).length > 15 and e['w'] > 6.2: e.update(w=6.2, w0=6.2, lanes=2); n += 1
+    c(n, 'lanes beside the ramps of the Nallagandla Flyover made 6.2 m wide')
     c('BHEL Flyover: spans from x', *FLY_OPEN, '; Nallagandla Flyover: spans to x', ARM_E_X, 'and z', ARM_N_Z, ARM_SW_Z); return E
 
 
@@ -167,8 +175,9 @@ def pins(E, e, p):
     if e['bridge']: return [(k, 0., TOP['bhel'], 60.) for k in range(len(p)-1)] if w & set(FLY) else []
     top = TOP['bhel' if w & set(FLY) else 'east' if w & set(ARM_E) else 'north' if w & set(ARM_N) else 'west']; feet = {o[k] for o in E if not (o['bridge'] or o['emb'] or o['tunnel']) and o['cls'] != 'foot' for k in 'ab'}
     if (e['a'] in feet) == (e['b'] in feet): return []
-    low = 0 if e['a'] in feet else -1; y0 = float(Grid(load('dem')['bare']).at(*p[low])); t = s/s[-1] if low == 0 else 1-s/s[-1]
-    return [(k, 0., float(y0+(top-y0)*t[k]), 60.) for k in range(len(p)-1) if 40 < s[k] < s[-1]-40]
+    low = 0 if e['a'] in feet else -1; y0 = float(Grid(load('dem')['bare']).at(*p[low])); flat = FOOT if e['name'] == NAL_FLY else 0.
+    d = np.maximum((s if low == 0 else s[-1]-s)-flat, 0); bow = 30. if flat else 0.; t = np.where(d < bow, d*d/2/max(bow, 1), d-bow/2)/(s[-1]-flat-bow/2)      # level, then a bow of 30 m, then an even slope
+    return [(k, 0., float(y0+(top-y0)*t[k]), 60.) for k in range(len(p)-1) if (4 if flat else 40) < (s[k] if low == 0 else s[-1]-s[k]) < s[-1]-40]
 
 
 def survey(): return DECK
@@ -176,4 +185,9 @@ def survey(): return DECK
 
 def deck_more(o):
     """Cross-section of the Nallagandla Flyover: half of the divider with the flower pots on the right, a footway of 1.3 m behind a painted kerb on the left (photographs of 2018 and 2020)."""
-    if o['name'] == NAL_FLY: o.update(w=9.5, walk=[1.3, 0], median=1)
+    if o['name'] != NAL_FLY: return
+    P = o['pts']; x, z = (P[0][0]+P[-1][0])/2, (P[0][2]+P[-1][2])/2
+    if CROSS[0] < x < CROSS[2] and CROSS[1] < z < CROSS[3]: o.update(w=11.6 if all(CROSS[0]+6 < p[0] < CROSS[2]-6 and CROSS[1]+10 < p[2] < CROSS[3]-10 for p in P) else 9.5)      # the four pieces of the crossing itself reach to its middle
+    else:
+        o.update(w=9.5, walk=[1.3, 0], median=1)
+        if o.get('fill'): long = sum(float(np.hypot(p[0]-q[0], p[2]-q[2])) for p, q in zip(P, P[1:])); o['kerb'] = [FOOT+4, round(long, 1)] if P[0][1] < P[-1][1] else [0, round(long-FOOT-4, 1)]      # no footway where the side roads leave the ramp
