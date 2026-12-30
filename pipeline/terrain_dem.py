@@ -109,6 +109,7 @@ def main():
         lv = float(np.percentile(v, 25)); bank = float(np.percentile(fine.at(rim[:, 0], rim[:, 1]), 15))
         now = g if name in KEEP else seen_water(name, g); print(f'    {name:24s} area {g.area:8.0f}  water now {now.area / g.area:4.0%}  raw {lv:6.2f}  bank {bank:6.2f}')
         levels.append({'name': name, 'y': LASER.get(name, round(min(lv, bank), 2)), 'raw': lv, 'bank': bank, 'poly': now, 'bed': g})
+    F = own('facts'); levels += F.water() if hasattr(F, 'water') else []      # a river that the map has as a line only (pipeline/narsingi/facts.py)
     levels = [w for w in levels if w['poly'].area > 300] + [{**w, 'gone': True} for w in levels if w['poly'].area <= 300]; save('dem', {'dry': [w for w in levels if w.get('gone')], 'bare': bare.astype(np.float32), 'sheet': sheet, 'raw': rawg.at(gx, gz).astype(np.float32), 'water': [w for w in levels if not w.get('gone')], 'src': src}); c('saved dem')
 
 if __name__ == '__main__': main()

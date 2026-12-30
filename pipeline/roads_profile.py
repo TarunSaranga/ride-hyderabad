@@ -156,6 +156,7 @@ def carve(E, bare, water, c, front=None):
         if q is None: continue
         js, is_, X, Z = q; P = shapely.points(X, Z); ins = shapely.contains_xy(w['poly'], X, Z); d = shapely.distance(P, w['poly'].boundary); deep = 3.0 if w['poly'].area > 3e4 else 1.4
         held = near[js, is_] < HOLD; k = ins & ~held; g, r = goal[js, is_], wr[js, is_]; g[k] = w['y'] - np.minimum(.25 + .17 * d[k], deep); r[k] = np.where(d[k] < 6, 200, 2e4)
+        if w.get('firm'): k = shapely.contains_xy(w['poly'].buffer(1.3), X, Z) & ~held; g[k] = w['y'] - np.minimum(.45 + .17 * (d * ins)[k], deep); r[k] = 2e4; ins = ins | k      # a channel only a few cells wide: its bed does not give way to the banks
         m = ~ins & ((d < 40) | shapely.contains_xy(w['bed'], X, Z)) & ~held; d = np.minimum(d, 14); lim = w['y'] + .35 + .09 * d[m]; b = bare.h[js, is_][m]; pull = np.where(b < lim, 300, 25 * np.exp(-d[m] / 4)); g[m] = np.where(r[m] > pull, g[m], np.maximum(np.minimum(b, lim + .8), lim)); r[m] = np.maximum(r[m], pull); lake[js, is_] |= k
     I = Image.new('L', (NX, NZ)); D = ImageDraw.Draw(I)      # building footprints want to be level: high conductivity inside
     for b in load_osm('buildings'):
