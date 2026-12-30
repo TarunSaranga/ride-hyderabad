@@ -60,7 +60,7 @@ interface Row { x: number; y: number; z: number; s: number; /** unit direction *
 interface Run { d: Deck; id: number; rows: Row[]; len: number }
 const seg = (p: V[], s: number, cum: number[]) => { let k = 1; while (k < cum.length - 1 && cum[k] < s) k++; const f = Math.max(0, Math.min(1, (s - cum[k - 1]) / (cum[k] - cum[k - 1] || 1))); return { k, f } }
 /** Where the Red Line stops west of Miyapur, in metres from the end of its deck: rails and plinths, and the first piers. Aerial pictures, December 2026, +-1 m. */
-const STOP = { rails: 3.5, piers: [0.9, 18.3, 40.2, 71.1] }
+const STOP = { rails: 3.5, piers: [0.9, 18.3, 40.2, 71.1] }, DEAD = [-1837, -6477]
 /** Half a median between two halves of a flyover: how far it reaches over the deck, and its height. Pictures of October 2026, +-0.1 m. */
 const MEDIAN = { w: 0.7, h: 0.3 }
 const inside = (r: [number, number][] | undefined, s: number, pad = 0) => !!r && r.some(q => s > q[0] - pad && s < q[1] + pad)
@@ -75,8 +75,8 @@ export function simplify(p: V[], tol = 0.02, gap = 24): number[] {
 /** Cable-stayed part of the Durgam Cheruvu bridge (docs/research/landmarks/cable-bridge.md): 426 m centred between the pylons. The ramps
  *  and the Road 45 viaduct beyond it carry the same kind in decks.json but are ordinary girder decks, drawn here. */
 export const SPAN = { x: 745.6, z: 695.25, dx: 0.969, dz: -0.2468, half: 213, side: 30 }
-/** Where src/landmarks/metro-stations carries the line: it brings piers, platform walls and ribs; track, slab and underside stay here. World x, z of both ends: Raidurg, HITEC City, Durgam Cheruvu, Madhapur, Yusufguda. */
-export const STATIONS = [PLATFORM, [-619.1, -536.1, -616.7, -397.1], [-22.6, -1264.2, 64.3, -1157.2], [464.9, -603.4, 517.2, -474.3], [1809.9, 8.8, 1879.8, 127.7], [4681.55, 384.6, 4731.05, 254.85]] // as SITES in src/landmarks/metro-stations/line.ts; HITEC City 1 m short of it: its first pier (C1777) then stands exactly where the skywalk is built round it
+/** Where src/landmarks/metro-stations carries the line: it brings piers, platform walls and ribs; track, slab and underside stay here. World x, z of both ends: Raidurg, HITEC City, Durgam Cheruvu, Madhapur, Yusufguda, Erragadda, JNTU College, KPHB Colony. */
+export const STATIONS = [PLATFORM, [-619.1, -536.1, -616.7, -397.1], [-22.6, -1264.2, 64.3, -1157.2], [464.9, -603.4, 517.2, -474.3], [1809.9, 8.8, 1879.8, 127.7], [4681.55, 384.6, 4731.05, 254.85], [5336.25, -2193.05, 5391.75, -2062.4], [557.55, -6721.35, 695.35, -6702.45], [1931.15, -6203.8, 2056.2, -6142.4]] // as SITES in src/landmarks/metro-stations/line.ts; HITEC City 1 m short of it: its first pier (C1777) then stands exactly where the skywalk is built round it
 /** A deck whose road does not run down its middle: the approaches of the cable bridge reach further out than in. Lane paint follows the road, as the traffic does. */
 export type DeckLine = Deck & { road?: { pts: V[]; w: number } }
 /** [from metre, surface id] along `pts`, for a deck that changes its surface on the way */
@@ -216,7 +216,7 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
     const { d, rows } = r; let n = rows.length; if (n < 2) continue
     if ((d as any).draw === false) { // a landmark draws this one; the sides must hold a rider all the same
       for (let k = 0; k + 1 < n; k++) for (const side of [-1, 1]) { for (const [a, b] of stretches(r, rows[k], rows[k + 1], side)) { const p0 = off(a, side * ((side < 0 ? a.hl : a.hr) - 0.05), 0), p1 = off(b, side * ((side < 0 ? b.hl : b.hr) - 0.05), 0); walls.push(p0[0], p0[2], p1[0], p1[2], Math.min(a.y, b.y) - 0.3, Math.max(a.y, b.y) + 1.15) } } continue }
-    const bare = d.kind === 'cable' /* its module (src/landmarks/cable-bridge) has rails and walls of its own */, own = d.kind === 'cable' ? zone(r) : null, metro = d.kind === 'metro', red = metro && d.name === 'Miyapur Red Line', foot = d.kind === 'foot', below = d.kind === 'underpass' || (d.level ?? 1) < 0, surf = d.surf ?? SURF.asphalt, th = d.thick || 1.6
+    const bare = d.kind === 'cable' /* its module (src/landmarks/cable-bridge) has rails and walls of its own */, own = d.kind === 'cable' ? zone(r) : null, metro = d.kind === 'metro', red = metro && d.name === 'Miyapur Red Line' && Math.hypot(rows[0].x - DEAD[0], rows[0].z - DEAD[1]) < 40 /* the piece that begins there, not one further on */, foot = d.kind === 'foot', below = d.kind === 'underpass' || (d.level ?? 1) < 0, surf = d.surf ?? SURF.asphalt, th = d.thick || 1.6
     const wl = d.walk?.[0] ?? 0, wr = d.walk?.[1] ?? 0, curb = wl > 0.4 && d.kind === 'flyover' ? 0.22 : 0 /* a footway behind a painted kerb, inside the barrier */, stripes = foot || metro ? 0 : 1 // yellow and black chevrons on every flyover since 2022 (docs/research/street/street-kit.md)
     const black = /cable-bridge-approach/.test(d.id) /* kv_3322917_140, _176: a thick black pipe */, gold = /mindspace-junction-flyover/.test(d.id) ? 1 : 0 /* yellow-brown, docs/research/corridor-knowledge.md and landmarks/mindspace-junction.md */, pipe = black || gold ? ST.PIPE : ST.STEEL, thick = black ? 0.05 : 0.03
     const cls = stripes ? (d as { paint?: number }).paint ?? 0 : 0, hue = stripes ? [1, 0, 0.5][cls] ?? 1 : 0, band = stripes && (!cls || gold) && !/cable-bridge-approach/.test(d.id) ? ST.CHEVRON : ST.STRIPES // plain blocks on the approaches of the cable bridge (kv_3277305_92, kv_3322917_148); class 1 black, 2 green, both with white: slanted on the Mindspace flyover (survey of 2026, corridor-knowledge.md), plain blocks elsewhere, as on the barrier in front of Sattva Knowledge City

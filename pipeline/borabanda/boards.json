@@ -1,0 +1,175 @@
+{
+ "_": "Read on open street photos (Mapillary, CC BY-SA 4.0, looked at only; photo: its number), only on houses that the height map of mid 2023 still has. x, z: the point on the wall behind the board. Telugu: read on the photo for Apollo Pharmacy, Medblooms and MedPlus, otherwise written from the English name. sure part: the board is certain, the house one of two.",
+ "boards": [
+  {
+   "id": "w356261984",
+   "x": 4223.0,
+   "z": -1826.74,
+   "name": "Apollo Pharmacy",
+   "te": "అపోలో ఫార్మసీ",
+   "kind": "amenity=pharmacy",
+   "floor": 0,
+   "wide": 4.5,
+   "colors": [
+    "dark green",
+    "white"
+   ],
+   "seen": "2019-01",
+   "sure": "yes",
+   "photo": "138948968206068"
+  },
+  {
+   "id": "w356261984",
+   "x": 4224.0,
+   "z": -1826.8,
+   "name": "Gokul Digitals",
+   "te": "గోకుల్ డిజిటల్స్",
+   "kind": "shop=printing",
+   "floor": 1,
+   "wide": 5.5,
+   "colors": [
+    "dark blue",
+    "white"
+   ],
+   "seen": "2019-01",
+   "sure": "yes",
+   "photo": "138948968206068"
+  },
+  {
+   "id": "w356261984",
+   "x": 4229.5,
+   "z": -1827.25,
+   "name": "H.K.G.N. Chicken & Mutton",
+   "te": "హెచ్.కె.జి.ఎన్. చికెన్ & మటన్",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "wide": 4.5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2019-01",
+   "sure": "yes",
+   "photo": "138948968206068"
+  },
+  {
+   "id": "w356237896",
+   "x": 4754.8,
+   "z": -2011.7,
+   "name": "Medblooms Pharmacy",
+   "te": "మెడ్‌బ్లూమ్స్ ఫార్మసీ",
+   "kind": "amenity=pharmacy",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2019-01",
+   "sure": "yes",
+   "photo": "2922738724663400"
+  },
+  {
+   "id": "w793763914",
+   "x": 4809.9,
+   "z": -2076.7,
+   "name": "Sri Srinivasa Motors",
+   "te": "శ్రీ శ్రీనివాస మోటార్స్",
+   "kind": "shop=motorcycle_repair",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2019-01",
+   "sure": "part",
+   "photo": "1143783692807163"
+  },
+  {
+   "id": "vbf84f8b687",
+   "x": 4259.6,
+   "z": -1178.0,
+   "name": "JMS Casual",
+   "te": "జేఎంఎస్ క్యాజువల్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2019-01",
+   "sure": "yes",
+   "photo": "263479685480255"
+  },
+  {
+   "id": "vb14740b351",
+   "x": 4255.7,
+   "z": -1213.2,
+   "name": "TrendMaker",
+   "te": "ట్రెండ్‌మేకర్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 4.8,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2019-01",
+   "sure": "yes",
+   "photo": "1154368014985879"
+  },
+  {
+   "id": "vc46af014ad",
+   "x": 4276.3,
+   "z": -1088.6,
+   "name": "Al-Mashaiq Cafe",
+   "te": "అల్-మషాయిఖ్ కేఫ్",
+   "kind": "amenity=cafe",
+   "floor": 0,
+   "wide": 4.5,
+   "colors": [
+    "white",
+    "black"
+   ],
+   "seen": "2019-01",
+   "sure": "yes",
+   "photo": "166293855400258"
+  },
+  {
+   "id": "w362592905",
+   "x": 4265.7,
+   "z": -1030.4,
+   "name": "M.G. Borewells",
+   "te": "ఎం.జి. బోర్‌వెల్స్",
+   "kind": "shop=trade",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2019-01",
+   "sure": "yes",
+   "photo": "770451366998436"
+  },
+  {
+   "id": "w362592886",
+   "x": 5306.2,
+   "z": -2169.5,
+   "name": "MedPlus",
+   "te": "మెడ్‌ప్లస్",
+   "kind": "amenity=pharmacy",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2019-02",
+   "sure": "yes",
+   "photo": "220891536466622"
+  }
+ ]
+}

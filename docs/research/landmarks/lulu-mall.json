@@ -1,0 +1,61 @@
+{
+  "id": "lulu-mall",
+  "note": "Model: src/landmarks/lulu-mall. Cameras of five photos taken on the flyover were solved together from 36 points that several of them share (2 to 3 pixels of 950); their height comes from the deck of the flyover, the scale from the mapped length of the mall and the gap to the tower beside it.",
+  "osm": [
+    "way/880054935"
+  ],
+  "parts": [
+    {
+      "name": "Lulu Mall",
+      "osm": "way/880054935",
+      "height": 28.8,
+      "evidence": "measured",
+      "source": "street photos, see note: the parapet, 30.5 m above the street in front, which lies 1.7 m lower than the ground of the mall; the 2023 height map says 32.9 m with the halls on the roof"
+    }
+  ],
+  "facts": [
+    {
+      "what": "Opened as Lulu Mall on 27 September 2023, formerly Manjeera Mall; six floors of shops over four basements; cinema with 1,400 seats",
+      "value": "",
+      "evidence": "counted",
+      "source": "https://en.wikipedia.org/wiki/LuLu_Mall,_Hyderabad"
+    },
+    {
+      "what": "Street front",
+      "value": 84.4,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "78.3 m on https://www.openstreetmap.org/way/880054935; the photos and the height map show it 6 m longer at the south end"
+    },
+    {
+      "what": "Levels of the front above the street in the middle: top of the shop signs' wall 19.2, gallery 19.2 to 23.4, brown edge 23.9 to 24.8, upper band with ribbon window to 28.5, parapet 30.5, board with the name 32.5",
+      "value": "19.2 to 32.5",
+      "unit": "m",
+      "evidence": "measured",
+      "source": "KartaView (CC BY-SA 4.0), pictures 2483298473, 2483298505, 2483298537, 2483298553 (24 October 2024) and 2623793479 (28 August 2025)"
+    },
+    {
+      "what": "Signs: LuLu MALL, LuLu HYPER MARKET, cinépolis, Funtura, Connect, Fashion Store, McDonald's; three posters over the street, three on the south corner, one tall one at the north end",
+      "value": "",
+      "evidence": "counted",
+      "source": "the same pictures and 2623793480, 2623793481"
+    },
+    {
+      "what": "Glass bay that leans out 1.6 m over the entrance, 9.3 m wide",
+      "value": "9.3",
+      "unit": "m",
+      "evidence": "measured",
+      "source": "the same pictures"
+    }
+  ],
+  "guess": [
+    "the front below the parapet of the flyover, 9 m, apart from the entrance",
+    "north, east and south side",
+    "halls of the cinema on the roof: the height map stands about 6 m higher there",
+    "colours of the posters, which change"
+  ],
+  "unknown": [
+    "the emblems are left out on purpose",
+    "the skylight over the atrium, 20 by 10 m"
+  ]
+}

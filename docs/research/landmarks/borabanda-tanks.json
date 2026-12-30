@@ -1,0 +1,48 @@
+{
+ "id": "borabanda-tanks",
+ "iouGate": false,
+ "osm": [
+  "way/356264516",
+  "way/362018749"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Water tower in the yard of the Food Corporation of India, east of Erragadda metro station: round, cream coat, gallery under the tank, letters F C I round the top",
+   "value": 1,
+   "evidence": "counted",
+   "source": "Mapillary 501359614346853 and 1078606032663587, 11 February 2020, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Its width and height",
+   "value": [6, 17.5],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same two pictures, from about 57 m away, field of view taken as 66 degrees; the foot is hidden by a wall"
+  },
+  {
+   "what": "Its place",
+   "value": [5403, -2128],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "directions from three pictures; about 5 m off either way"
+  },
+  {
+   "what": "The other two: place and width of 8.4 m",
+   "value": 2,
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/356264516 and 362018749"
+  },
+  {
+   "what": "Their heights, 19 and 16 m",
+   "value": [19, 16],
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Open Buildings 2.5D Temporal, 2023: 18.8 and 14 to 16 m, blurred at this size"
+  }
+ ],
+ "unknown": [
+  "form of the other two: no open photo shows them, they stand here in the form of the first",
+  "doors and pipes"
+ ]
+}

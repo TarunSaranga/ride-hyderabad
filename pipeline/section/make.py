@@ -40,7 +40,7 @@ def publish(a, *more):
     for k in ('ground', 'paint', 'surf'):
         for i, j in tiles():      # new tiles are kept compressed (the game unpacks them). Those that HITEC City's and Kondapur's own scripts read stay plain
             f = f'public/world/{k}/t_{i}_{j}.bin'; old = open(f, 'rb').read(2) if os.path.exists(f) else b'\x1f\x8b'; b = open(f'{NEXT}/{k}/t_{i}_{j}.bin', 'rb').read(); open(f, 'wb').write(gzip.compress(b, 9, mtime=0) if old == b'\x1f\x8b' else b)
-    print('copied to', dst, flush=True); run(a, {'crowd': ['node', 'src/people/bake/places.mjs'], 'sounds': [PY, 'tools/assets-audio/places.py']}); more == ('same',) or distant(a); run(a, {'light': ['node', 'tools/bake-lightmap.mjs']}); run(a, {'finish': [PY, 'pipeline/section/join.py', 'finish', a]})
+    print('copied to', dst, flush=True); run(a, {'give way': [PY, 'pipeline/section/give_way.py']}); run(a, {'crowd': ['node', 'src/people/bake/places.mjs'], 'sounds': [PY, 'tools/assets-audio/places.py']}); more == ('same',) or distant(a); run(a, {'light': ['node', 'tools/bake-lightmap.mjs']}); run(a, {'finish': [PY, 'pipeline/section/join.py', 'finish', a]})
 
 def distant(a):
     """The country round the map moves when the map grows: the game does not start with one that was made for other areas."""

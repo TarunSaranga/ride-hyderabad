@@ -1,5 +1,6 @@
 import type { Look, Mesher, V3 } from '../../core/mesh'
 import type { Solids } from '../../core/solids'
+import { inside } from '../../core/geo'
 import type { Spec } from './spec'
 import { arcSheet, bx, ex, face, LOOK, p3, q4, railing, wa, wq, type P2 } from './shape'
 /** The ways up: foot bridges at the height of the hall, stairs with landings, barrel and stepped roofs, lift towers. All in the frame of the station. */
@@ -49,6 +50,8 @@ export const apron = (S: Spec, F: Flight, from: number, to: number, h0 = -0.75, 
 /** Columns under the landings, where there is room below. */
 export const posts = (S: Spec, F: Flight): P2[] => { const pts = run(S, F), o: P2[] = []; for (let i = 1; i + 2 < pts.length; i++) if (Math.abs(pts[i][1] - pts[i + 1][1]) < 0.05 && pts[i][1] - S.f.low(pts[i][0], F.k * F.v0) > 2.2) o.push([(pts[i][0] + pts[i + 1][0]) / 2, pts[i][1]]); if (!o.length) { const [a, b] = [pts[0], pts[1]]; for (const t of [0.04, 0.5]) o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]) } return o }
 const SHEET: Look = { tex: LOOK.sheet.tex, col: 0xd9dcda, rough: 0.7, metal: 0.05, age: 0.5 }
+/** Bracket from the cheek of the stair to the foot of a post that stands beside it. */
+export const hold = (m: Mesher, k: number, s: number, v: number, c: number, h: number) => bx(m, k, s - 0.05, s + 0.05, v < c ? v - 0.06 : v - 0.34, v < c ? v + 0.34 : v + 0.06, h - 0.02, h + 0.1)
 /** Roof over a stair. */
 export const cover = (S: Spec, F: Flight) => (m: Mesher) => {
   if (F.roof === 'none') return; const pts = run(S, F), { k, v0, v1 } = F, c = (v0 + v1) / 2, w = (v1 - v0) / 2 + 0.3, a = pts[0], b = pts[pts.length - 1], d = Math.sign(b[0] - a[0]), sheet = F.sheet ?? SHEET, foot = (s: number) => Math.max(level(pts, s) - 0.25, S.f.low(s, k * c) - 0.2)
@@ -57,7 +60,7 @@ export const cover = (S: Spec, F: Flight) => (m: Mesher) => {
     let i = 0; for (; i + 1 < pts.length; i++) { const p = pts[i], q = pts[i + 1]; if (p[1] - q[1] < 0.4) continue; const s0 = Math.min(p[0], q[0]) - 1.2, s1 = Math.max(p[0], q[0]) + 1.2, h = p[1] + 2.35, r = 0.55; arcSheet(m, k, [[s0, h], [s1, h]], c, w + 0.35, r, sheet, LOOK.lining, 8); for (const s of [s0 + 0.25, (s0 + s1) / 2, s1 - 0.25]) hoop(s, h, r, 6); m.look(LOOK.steel); for (const v of [c - w - 0.25, c + w + 0.25]) bx(m, k, s0, s1, v - 0.05, v + 0.05, h - 0.12, h + 0.02)
       for (const v of [c - w - 0.02, c + w + 0.02]) for (const s of [s0 + 0.9, s1 - 0.9]) m.bar(p3(s, k * v, foot(s)), p3(s + d * 0.35, k * (v + Math.sign(v - c) * 0.2), h), 0.06, 0.06, 6) } return }
   if (F.roof === 'bent') { const V: P2[] = pts.map(p => [p[0], p[1] + 2.75]); V[0] = [a[0] - d * 0.6, V[0][1]]; const last = V[V.length - 1]; V[V.length - 1] = [last[0] + d * 0.6, F.flat ? V[V.length - 2][1] : V[V.length - 2][1] - 0.01 > last[1] + 1.4 ? last[1] + 0.35 : last[1]]
-    for (const up of [true, false]) { m.look(up ? sheet : LOOK.lining); slope(m, k, c - w - 0.35, c + w + 0.35, V, up ? 0.06 : 0, up) } m.look(LOOK.steel); for (const v of [c - w - 0.35, c + w + 0.35]) { along(m, k, v, V, -0.14, 0.08, v > c); along(m, k, v, V, -0.14, 0.08, v < c) } const n = Math.round(Math.abs(b[0] - a[0]) / 2.8); for (let i = 0; i <= n; i++) { const s = a[0] + (b[0] - a[0]) * i / n, h = level(V, s); for (const v of [c - w, c + w]) bx(m, k, s - 0.06, s + 0.06, v - 0.06, v + 0.06, foot(s), h - 0.02, 't'); bx(m, k, s - 0.05, s + 0.05, c - w - 0.3, c + w + 0.3, h - 0.16, h - 0.01) } return }
+    for (const up of [true, false]) { m.look(up ? sheet : LOOK.lining); slope(m, k, c - w - 0.35, c + w + 0.35, V, up ? 0.06 : 0, up) } m.look(LOOK.steel); for (const v of [c - w - 0.35, c + w + 0.35]) { along(m, k, v, V, -0.14, 0.08, v > c); along(m, k, v, V, -0.14, 0.08, v < c) } const n = Math.round(Math.abs(b[0] - a[0]) / 2.8); for (let i = 0; i <= n; i++) { const s = a[0] + (b[0] - a[0]) * i / n, h = level(V, s); for (const v of [c - w, c + w]) { bx(m, k, s - 0.06, s + 0.06, v - 0.06, v + 0.06, foot(s), h - 0.02, 't'); hold(m, k, s, v, c, foot(s)) } bx(m, k, s - 0.05, s + 0.05, c - w - 0.3, c + w + 0.3, h - 0.16, h - 0.01) } return }
   const n = Math.round(Math.abs(b[0] - a[0]) / 2.6), line = (s: number) => { const t = Math.max(0, Math.min(1, (s - a[0]) / (b[0] - a[0]))); return Math.max(level(pts, s), a[1] + (b[1] - a[1]) * t) + 2.2 }, at = Array.from({ length: n + 1 }, (_, i): P2 => { const s = a[0] + (b[0] + d * 0.8 - a[0]) * i / n; return [s, line(s)] })
   arcSheet(m, k, at, c, w + 0.12, 1.2, sheet, LOOK.lining); m.look(LOOK.steel); for (const [s, h] of at) { hoop(s, h, 1.2, 8); for (const v of [c - w, c + w]) bx(m, k, s - 0.06, s + 0.06, v - 0.06, v + 0.06, foot(s), h + 0.02, 't') }
 }
@@ -94,7 +97,7 @@ export const tower = (S: Spec, T: Tower) => (m: Mesher) => {
 /** Column of a bridge or arm, from below the ground to a level. */
 export const column = (S: Spec, k: number, s: number, v: number, l: number, w: number, top: number, look: Look = LOOK.grey) => (m: Mesher) => { m.look(look); bx(m, k, s - l / 2, s + l / 2, v - w / 2, v + w / 2, S.f.low(s, k * v) - 0.6, top, 'tb') }
 // ---- walls for the rider
-export const wallTo = (S: Spec, s: Solids, a: P2, b: P2, lo: number, hi: number) => { const p = S.f.at(...a as [number, number]), q = S.f.at(...b as [number, number]); s.addWall(p[0], p[1], q[0], q[1], lo, hi) }
+export const wallTo = (S: Spec, s: Solids, a: P2, b: P2, lo: number, hi: number) => { const p = S.f.at(...a as [number, number]), q = S.f.at(...b as [number, number]); if (inside(p[0], p[1]) && inside(q[0], q[1])) /* a station at the edge of the map stands partly beyond it */ s.addWall(p[0], p[1], q[0], q[1], lo, hi) }
 export const boxSolid = (S: Spec, s: Solids, k: number, s0: number, s1: number, v0: number, v1: number, hi: number) => { const lo = Math.min(S.f.ground0(s0, k * v0), S.f.ground0(s1, k * v1)) - 1, P: P2[] = [[s0, k * v0], [s1, k * v0], [s1, k * v1], [s0, k * v1]]; for (let i = 0; i < 4; i++) wallTo(S, s, P[i], P[(i + 1) % 4], lo, hi) }
 /** The stair is a body up to where one can walk under it; its foot is closed by the first steps. */
 export const stairSolid = (S: Spec, s: Solids, F: Flight) => { const pts = run(S, F), e = pts[pts.length - 1][0], t = pts[0][0], d = Math.sign(e - t); let a = t; while ((e - a) * d > 1 && S.f.y(a, level(pts, a) - 0.42) - S.f.ground0(a, F.k * F.v0) > 2.3) a += d * 0.5; boxSolid(S, s, F.k, Math.min(a, e), Math.max(a, e), F.v0, F.v1, S.f.y(a, level(pts, a)) + 1); for (const p of posts(S, F)) if ((a - p[0]) * d > 0) boxSolid(S, s, F.k, p[0] - 0.3, p[0] + 0.3, (F.v0 + F.v1) / 2 - 0.5, (F.v0 + F.v1) / 2 + 0.5, S.f.y(p[0], p[1])) }

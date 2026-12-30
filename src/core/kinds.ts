@@ -36,6 +36,7 @@ export const PROPS = ['wire',
   'bus_shelter_long', 'wall_precast', 'wall_paint', 'totem', 'pylon', 'police_umbrella', 'bollard_bronze', 'bollard_wires', 'post_red', 'bin_brown', 'planter_bench', 'rail_picket', 'site_mixer', 'site_tanker',
   'lamp_bow2', 'lamp_bow1', 'coil_a', 'coil_b', 'coil_c', 'coil_d', 'tea_kiosk', 'bin_twin',
   'median_box', 'lane_arch', 'fastfood', 'idli_bike', 'banana_table', 'helmet_rack', 'auto_stand', 'police_kiosk', 'gate_mirror', 'plot_notice', 'nopark_board',
+  'tarp_hut', 'tarp_shut', 'veg_cart', 'tarp_cart', 'wall_sheet', 'wall_plot', 'sheet_board',
 ] as const
 export type PropName = typeof PROPS[number]
 export const PROP0 = 100
