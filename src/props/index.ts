@@ -3,7 +3,7 @@ import { early } from '../core/early'
 import { running } from '../core/engine'
 import { Mesh, MeshStandardNodeMaterial, PlaneGeometry, SRGBColorSpace, Texture, CanvasTexture, LinearFilter, LinearMipmapLinearFilter } from 'three/webgpu'
 import { LAYER, type Ctx, type System } from '../core/types'
-import { NAME0, PIC, rectTable } from './atlas-layout'
+import { ATLAS, NAME0, PIC, rectTable } from './atlas-layout'
 import { Field } from './field'
 import { Batch, makeMaterials, Shared } from './material'
 import { dusk, lampMap } from './lightgrid'
@@ -32,7 +32,7 @@ const sys: System & { debug: () => { F: Field; town: Town | null; lampMap: typeo
     const all = await make(ctx); made = all.made
     const none = document.createElement('canvas'); none.width = none.height = 4; none.getContext('2d'); const blank = board(none)
     const g = makeMaterials(ctx, made.lib, blank, rectTable(), made.grain); F = new Field(made.lib); F.setScale([0.6, 0.85, 1, 1.2][ctx.quality.level])
-    const drawn = all.pictures.then(p => { const at = board(p.atlas); at.userData.once = true; early(ctx, at); g.art.value = at; made.ms = p.ms }, e => console.error('[props] boards stay blank', e)); running.engine?.need(drawn)
+    const drawn = all.pictures.then(p => { const at = board(p.atlas); at.userData.once = true; early(ctx, at); g.art.value = at; made.ms = p.ms; town?.plates.open(ctx, at, p.atlas.width < ATLAS.w).catch(e => console.error('[props] street names stay blank', e)) }, e => console.error('[props] boards stay blank', e)); running.engine?.need(drawn)
     const few = ctx.params.get('few') !== '0'; main = new Shared(4, 6000, few); shade = new Shared(2, 3000, few); big = new Batch(g.solid, BIG, main, 'props'); small = new Batch(g.solid, SMALL, main, 'props small'); cutB = new Batch(g.cut, BIG, main, 'props cut'); cutS = new Batch(g.cut, SMALL, main, 'props cut small'); shB = new Batch(g.solid, BIG, shade, 'props shadow'); shS = new Batch(g.solid, SMALL, shade, 'props shadow small')
     for (const b of [big, small, cutB, cutS]) ctx.scene.add(b.mesh); for (const b of [shB, shS]) { b.mesh.layers.set(LAYER.SHADOW_NEAR); b.mesh.castShadow = true; ctx.scene.add(b.mesh) }
     if (ctx.params.has('sheet')) sheet(ctx); else { town = new Town(ctx, F); void findTraffic() }
@@ -40,7 +40,7 @@ const sys: System & { debug: () => { F: Field; town: Town | null; lampMap: typeo
   tile(t, on) { return town?.tile(t, on) },
   fixed(dt) { town?.fixed(dt) },
   update(dt, ctx) {
-    if (town) { const t = performance.now(); town.update(dt); cost.live += (performance.now() - t - cost.live) * 0.05 }
+    if (town) { town.plates.paint(ctx); const t = performance.now(); town.update(dt); cost.live += (performance.now() - t - cost.live) * 0.05 }
     const c = ctx.camera, look = (window as any).__cam; if (look) { c.position.set(look[0], look[1], look[2]); c.lookAt(look[3], look[4], look[5]); c.fov = look[6] ?? 40; c.updateProjectionMatrix(); c.updateMatrixWorld() }
     const e = c.matrixWorld.elements, p = c.position, fx = -e[8], fy = -e[9], fz = -e[10], L = last
     const moved = (p.x - L.x) ** 2 + (p.y - L.y) ** 2 + (p.z - L.z) ** 2, turned = 1 - (fx * L.fx + fy * L.fy + fz * L.fz)
@@ -50,7 +50,7 @@ const sys: System & { debug: () => { F: Field; town: Town | null; lampMap: typeo
     if (town && (!sent || late++ > 5)) { if (town.after(fx, fz)) { sent = true; uploads++ } if (late > 5) late = 0 }
     if (!sent || shadowLate++ > 9) if (F.shadowDirty || (p.x - L.sx) ** 2 + (p.z - L.sz) ** 2 > 36) { const t = performance.now(); shade.clear(); F.casters(p.x, p.z, fx, fz, shB, shS); shade.flush(); L.sx = p.x; L.sz = p.z; shadowLate = 0; cost.shadow = performance.now() - t; uploads++ }
   },
-  stats: () => ({ uploads, big: big.n, small: small.n, cutBig: cutB.n, cutSmall: cutS.n, live: F.live, seen: F.seen, tris: big.tris + small.tris + cutB.tris + cutS.tris, shadowTris: shB.tris + shS.tris, over: big.over + small.over + cutB.over + cutS.over + shB.over + shS.over, wires: town?.cables ?? 0, bodies: town?.bodies.n ?? 0, liveMs: +cost.live.toFixed(3), lampMs: +(town?.ms.lamps ?? 0).toFixed(2), tileMs: +(town?.ms.tile ?? 0).toFixed(2), cullMs: +cost.cull.toFixed(2), shadowMs: +cost.shadow.toFixed(2), ...Object.fromEntries(Object.entries(made.ms).map(([k, v]) => ['make_' + k, v])), shapesMs: Math.round(made.lib.ms) }),
+  stats: () => ({ uploads, big: big.n, small: small.n, cutBig: cutB.n, cutSmall: cutS.n, live: F.live, seen: F.seen, tris: big.tris + small.tris + cutB.tris + cutS.tris, shadowTris: shB.tris + shS.tris, over: big.over + small.over + cutB.over + cutS.over + shB.over + shS.over, names: town?.plates.drawn ?? 0, namesShort: town?.plates.short ?? 0, namesMs: town?.plates.ms ?? 0, wires: town?.cables ?? 0, bodies: town?.bodies.n ?? 0, liveMs: +cost.live.toFixed(3), lampMs: +(town?.ms.lamps ?? 0).toFixed(2), tileMs: +(town?.ms.tile ?? 0).toFixed(2), cullMs: +cost.cull.toFixed(2), shadowMs: +cost.shadow.toFixed(2), ...Object.fromEntries(Object.entries(made.ms).map(([k, v]) => ['make_' + k, v])), shapesMs: Math.round(made.lib.ms) }),
 }
 /** Contact sheet: every kind on a grey floor, for looking at. ?sheet=1[&only kinds=a,b][&lv=0..2]. Rows run east, 14 m apart in z. */
 function sheet(ctx: Ctx) {
