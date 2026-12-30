@@ -92,7 +92,7 @@ def pots(t):
     for name, step, lamp, q in ((k, v[0], v[1], q) for k, v in P.items() for q in v[2:] or [None]):
         L = [p for m, p in D if m == name]; a, b = L if q is None else sorted((p for p in L if len(p) > 9), key=lambda p: LineString([r[:2] for r in p]).distance(Point(q)))[:2]; la, lb = LineString([p[:2] for p in a]), LineString([p[:2] for p in b]); n = [0, 0]
         s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(np.array(a)[:, :2], axis=0).T))]); mid = LineString([((q := la.interpolate(v)).x / 2 + (r := lb.interpolate(lb.project(q))).x / 2, q.y / 2 + r.y / 2) for v in np.arange(1, la.length, 3.)])
-        for k, v in enumerate(np.arange(2., mid.length - 1, step)):
+        for k, v in enumerate(np.arange(2. if q is None else 14., mid.length - (1 if q is None else 13), step)):
             x, z, h = sample(mid, v); y = float(np.interp(la.project(Point(x, z)), s, [p[2] for p in a])) + .3; n[k % lamp == lamp // 2] += 1
             if k % lamp == lamp // 2: t.put('lamp_twin', x, y, z, h, tint=0)
             else: t.lift[len(t.plants)] = y; t.plants.append((x, z, PLANTS['potcroton'][0], 0, float(t.rng.uniform(1.1, 1.5)), True))

@@ -1,0 +1,485 @@
+{
+ "_": "Telugu written by sound from the English names, as in the neighbouring sections; the metro stations as on their boards. Needs a look by somebody who reads Telugu. places: the name on a sign in a street that has none on the map: parts of town after the stations, colonies and streets on OpenStreetMap that carry the name; x, z are rough middles (guess).",
+ "names": {
+  "Sri Nagar Colony Main Road": [
+   "శ్రీ నగర్ కాలనీ ప్రధాన రహదారి",
+   "Sri Nagar Colony Main Road"
+  ],
+  "Ameerpet–Punjagutta Main Road": [
+   "అమీర్‌పేట్ – పంజాగుట్ట ప్రధాన రహదారి",
+   "Ameerpet–Punjagutta Main Road"
+  ],
+  "Greenlands Road": [
+   "గ్రీన్‌ల్యాండ్స్ రోడ్డు",
+   "Greenlands Road"
+  ],
+  "Ameerpet Road": [
+   "అమీర్‌పేట్ రోడ్డు",
+   "Ameerpet Road"
+  ],
+  "Punjagutta Flyover": [
+   "పంజాగుట్ట ఫ్లైఓవర్",
+   "Punjagutta Flyover"
+  ],
+  "Balkampet Road": [
+   "బల్కంపేట రోడ్డు",
+   "Balkampet Road"
+  ],
+  "Begumpet Railway Flyover": [
+   "బేగంపేట్ రైల్వే ఫ్లైఓవర్",
+   "Begumpet Railway Flyover"
+  ],
+  "Vengal Rao Nagar Road": [
+   "వెంగళరావు నగర్ రోడ్డు",
+   "Vengal Rao Nagar Road"
+  ],
+  "Dharam Karan Road": [
+   "ధరమ్ కరణ్ రోడ్డు",
+   "Dharam Karan Road"
+  ],
+  "Madhuranagar Main Road": [
+   "మధురా నగర్ ప్రధాన రహదారి",
+   "Madhuranagar Main Road"
+  ],
+  "Sanjeeva Reddy Nagar Main Road": [
+   "సంజీవ రెడ్డి నగర్ ప్రధాన రహదారి",
+   "Sanjeeva Reddy Nagar Main Road"
+  ],
+  "Raj Bhavan Road": [
+   "రాజ్ భవన్ రోడ్డు",
+   "Raj Bhavan Road"
+  ],
+  "Sanjeeva Reddy Nagar Colony Main Road": [
+   "సంజీవ రెడ్డి నగర్ కాలనీ ప్రధాన రహదారి",
+   "Sanjeeva Reddy Nagar Colony Main Road"
+  ],
+  "Shyam Karan Road": [
+   "శ్యామ్ కరణ్ రోడ్డు",
+   "Shyam Karan Road"
+  ],
+  "Kallu Compound Road": [
+   "కల్లు కాంపౌండ్ రోడ్డు",
+   "Kallu Compound Road"
+  ],
+  "Parallel Rail Road": [
+   "రైల్వే సమాంతర రోడ్డు",
+   "Parallel Rail Road"
+  ],
+  "Nagarjuna Circle Road": [
+   "నాగార్జున సర్కిల్ రోడ్డు",
+   "Nagarjuna Circle Road"
+  ],
+  "Nagarjuna Circle": [
+   "నాగార్జున సర్కిల్",
+   "Nagarjuna Circle"
+  ],
+  "Law College Road": [
+   "లా కాలేజ్ రోడ్డు",
+   "Law College Road"
+  ],
+  "Sai Baba Temple Road": [
+   "సాయిబాబా గుడి రోడ్డు",
+   "Sai Baba Temple Road"
+  ],
+  "Punjagutta–Somajiguda Main Road": [
+   "పంజాగుట్ట – సోమాజిగూడ ప్రధాన రహదారి",
+   "Punjagutta–Somajiguda Main Road"
+  ],
+  "Punjagutta Junction": [
+   "పంజాగుట్ట కూడలి",
+   "Punjagutta Junction"
+  ],
+  "Jayaprakash Nagar": [
+   "జయప్రకాశ్ నగర్",
+   "Jayaprakash Nagar"
+  ],
+  "Nature Cure Hospital Road": [
+   "నేచర్ క్యూర్ హాస్పిటల్ రోడ్డు",
+   "Nature Cure Hospital Road"
+  ],
+  "BK Guda Road": [
+   "బీకే గూడ రోడ్డు",
+   "BK Guda Road"
+  ],
+  "Durga Nagar Road": [
+   "దుర్గా నగర్ రోడ్డు",
+   "Durga Nagar Road"
+  ],
+  "Durga Nagar Park Road": [
+   "దుర్గా నగర్ పార్క్ రోడ్డు",
+   "Durga Nagar Park Road"
+  ],
+  "Yellareddyguda Road": [
+   "ఎల్లారెడ్డిగూడ రోడ్డు",
+   "Yellareddyguda Road"
+  ],
+  "Leela Nagar Road": [
+   "లీలా నగర్ రోడ్డు",
+   "Leela Nagar Road"
+  ],
+  "Sardar Patel Road": [
+   "సర్దార్ పటేల్ రోడ్డు",
+   "Sardar Patel Road"
+  ],
+  "Sri Nagar Colony Temple Complex Road": [
+   "శ్రీ నగర్ కాలనీ టెంపుల్ కాంప్లెక్స్ రోడ్డు",
+   "Sri Nagar Colony Temple Complex Road"
+  ],
+  "Satyam Theatre Road": [
+   "సత్యం థియేటర్ రోడ్డు",
+   "Satyam Theatre Road"
+  ],
+  "Keerthi Apartments Lane": [
+   "కీర్తి అపార్ట్‌మెంట్స్ లేన్",
+   "Keerthi Apartments Lane"
+  ],
+  "Brahmanwadi Street No. 1": [
+   "బ్రాహ్మణవాడి వీధి నం. 1",
+   "Brahmanwadi Street No. 1"
+  ],
+  "Kundan Bagh Road": [
+   "కుందన్‌బాగ్ రోడ్డు",
+   "Kundan Bagh Road"
+  ],
+  "Slip Road to Begumpet Flyover": [
+   "బేగంపేట్ ఫ్లైఓవర్ స్లిప్ రోడ్డు",
+   "Slip Road to Begumpet Flyover"
+  ],
+  "Devarkonda Basti Road": [
+   "దేవరకొండ బస్తీ రోడ్డు",
+   "Devarkonda Basti Road"
+  ],
+  "Government School Road": [
+   "ప్రభుత్వ పాఠశాల రోడ్డు",
+   "Government School Road"
+  ],
+  "Nishat Bagh Colony Road": [
+   "నిశాత్ బాగ్ కాలనీ రోడ్డు",
+   "Nishat Bagh Colony Road"
+  ],
+  "Hindu Nagar Road": [
+   "హిందూ నగర్ రోడ్డు",
+   "Hindu Nagar Road"
+  ],
+  "D Block Road": [
+   "డి బ్లాక్ రోడ్డు",
+   "D Block Road"
+  ],
+  "Block A": [
+   "ఎ బ్లాక్",
+   "Block A"
+  ],
+  "Park Avenue Road": [
+   "పార్క్ అవెన్యూ రోడ్డు",
+   "Park Avenue Road"
+  ],
+  "Srinivasa Nagar West": [
+   "శ్రీనివాస నగర్ వెస్ట్",
+   "Srinivasa Nagar West"
+  ],
+  "MCH Market Road": [
+   "ఎంసీహెచ్ మార్కెట్ రోడ్డు",
+   "MCH Market Road"
+  ],
+  "Shivbagh Road": [
+   "శివ్‌బాగ్ రోడ్డు",
+   "Shivbagh Road"
+  ],
+  "Banumati": [
+   "భానుమతి",
+   "Banumati"
+  ],
+  "Church Road": [
+   "చర్చి రోడ్డు",
+   "Church Road"
+  ],
+  "Meghamala Apartments Road": [
+   "మేఘమాల అపార్ట్‌మెంట్స్ రోడ్డు",
+   "Meghamala Apartments Road"
+  ],
+  "Navodaya Colony Road": [
+   "నవోదయ కాలనీ రోడ్డు",
+   "Navodaya Colony Road"
+  ],
+  "SBI Colony Road": [
+   "ఎస్‌బీఐ కాలనీ రోడ్డు",
+   "SBI Colony Road"
+  ],
+  "Servo Towers Road": [
+   "సర్వో టవర్స్ రోడ్డు",
+   "Servo Towers Road"
+  ],
+  "Bapu Nagar Internal Road": [
+   "బాపు నగర్ అంతర్గత రోడ్డు",
+   "Bapu Nagar Internal Road"
+  ],
+  "Bapu Nagar Road": [
+   "బాపు నగర్ రోడ్డు",
+   "Bapu Nagar Road"
+  ],
+  "Habeeb Bagh": [
+   "హబీబ్ బాగ్",
+   "Habeeb Bagh"
+  ],
+  "Dwarkapuri Road": [
+   "ద్వారకాపురి రోడ్డు",
+   "Dwarkapuri Road"
+  ],
+  "New Science College Lane": [
+   "న్యూ సైన్స్ కాలేజ్ లేన్",
+   "New Science College Lane"
+  ],
+  "RJ Restaurant Road": [
+   "ఆర్జే రెస్టారెంట్ రోడ్డు",
+   "RJ Restaurant Road"
+  ],
+  "Pallavi Apartments Road": [
+   "పల్లవి అపార్ట్‌మెంట్స్ రోడ్డు",
+   "Pallavi Apartments Road"
+  ],
+  "Matha Nagar": [
+   "మాతా నగర్",
+   "Matha Nagar"
+  ],
+  "Street No. 1": [
+   "వీధి నం. 1",
+   "Street No. 1"
+  ],
+  "Street No. 2": [
+   "వీధి నం. 2",
+   "Street No. 2"
+  ],
+  "Street No. 3": [
+   "వీధి నం. 3",
+   "Street No. 3"
+  ],
+  "Street No. 4": [
+   "వీధి నం. 4",
+   "Street No. 4"
+  ],
+  "Street No. 5": [
+   "వీధి నం. 5",
+   "Street No. 5"
+  ],
+  "Street No. 6": [
+   "వీధి నం. 6",
+   "Street No. 6"
+  ],
+  "Street No. 7": [
+   "వీధి నం. 7",
+   "Street No. 7"
+  ],
+  "Street No. 8": [
+   "వీధి నం. 8",
+   "Street No. 8"
+  ],
+  "Street No. 10": [
+   "వీధి నం. 10",
+   "Street No. 10"
+  ],
+  "Street No. 11": [
+   "వీధి నం. 11",
+   "Street No. 11"
+  ],
+  "Street No. 12": [
+   "వీధి నం. 12",
+   "Street No. 12"
+  ],
+  "Lane No. 1": [
+   "లేన్ నం. 1",
+   "Lane No. 1"
+  ],
+  "Lane No. 2": [
+   "లేన్ నం. 2",
+   "Lane No. 2"
+  ],
+  "Cross Road 1": [
+   "క్రాస్ రోడ్డు 1",
+   "Cross Road 1"
+  ],
+  "Cross Road 2": [
+   "క్రాస్ రోడ్డు 2",
+   "Cross Road 2"
+  ],
+  "Cross Road 3": [
+   "క్రాస్ రోడ్డు 3",
+   "Cross Road 3"
+  ],
+  "Cross Road 4": [
+   "క్రాస్ రోడ్డు 4",
+   "Cross Road 4"
+  ],
+  "Cross Road 6": [
+   "క్రాస్ రోడ్డు 6",
+   "Cross Road 6"
+  ],
+  "Cross Road 9": [
+   "క్రాస్ రోడ్డు 9",
+   "Cross Road 9"
+  ],
+  "Banjara Hills Road No. 3": [
+   "బంజారా హిల్స్ రోడ్డు నం. 3",
+   "Banjara Hills Road No. 3"
+  ],
+  "Banjara Hills Road No. 5": [
+   "బంజారా హిల్స్ రోడ్డు నం. 5",
+   "Banjara Hills Road No. 5"
+  ],
+  "Banjara Hills Road No. 6": [
+   "బంజారా హిల్స్ రోడ్డు నం. 6",
+   "Banjara Hills Road No. 6"
+  ],
+  "Siddhartha Nagar Road No. 1": [
+   "సిద్ధార్థ నగర్ రోడ్డు నం. 1",
+   "Siddhartha Nagar Road No. 1"
+  ],
+  "Siddhartha Nagar Road No. 2": [
+   "సిద్ధార్థ నగర్ రోడ్డు నం. 2",
+   "Siddhartha Nagar Road No. 2"
+  ],
+  "Siddhartha Nagar Road No. 3": [
+   "సిద్ధార్థ నగర్ రోడ్డు నం. 3",
+   "Siddhartha Nagar Road No. 3"
+  ],
+  "5th Lane": [
+   "5వ లేన్",
+   "5th Lane"
+  ],
+  "6th Lane": [
+   "6వ లేన్",
+   "6th Lane"
+  ],
+  "7th Lane": [
+   "7వ లేన్",
+   "7th Lane"
+  ],
+  "16th Lane": [
+   "16వ లేన్",
+   "16th Lane"
+  ],
+  "14th Road": [
+   "14వ రోడ్డు",
+   "14th Road"
+  ],
+  "Road No. 1": [
+   "రోడ్డు నం. 1",
+   "Road No. 1"
+  ],
+  "Road No. 3": [
+   "రోడ్డు నం. 3",
+   "Road No. 3"
+  ],
+  "Yousufguda Main Road": [
+   "యూసుఫ్‌గూడ మెయిన్ రోడ్డు",
+   "Yousufguda Main Road"
+  ],
+  "Mumbai Highway · NH 65": [
+   "ముంబై రహదారి",
+   "Mumbai Highway"
+  ]
+ },
+ "places": [
+  [
+   "అమీర్‌పేట్",
+   "Ameerpet",
+   6780,
+   300
+  ],
+  [
+   "అమీర్‌పేట్",
+   "Ameerpet",
+   6900,
+   -150
+  ],
+  [
+   "పంజాగుట్ట",
+   "Punjagutta",
+   7150,
+   1150
+  ],
+  [
+   "పంజాగుట్ట",
+   "Punjagutta",
+   7450,
+   1300
+  ],
+  [
+   "సోమాజిగూడ",
+   "Somajiguda",
+   7850,
+   1200
+  ],
+  [
+   "బేగంపేట్",
+   "Begumpet",
+   7800,
+   350
+  ],
+  [
+   "గ్రీన్‌ల్యాండ్స్",
+   "Greenlands",
+   7600,
+   150
+  ],
+  [
+   "సంజీవ రెడ్డి నగర్",
+   "Sanjeeva Reddy Nagar",
+   6450,
+   -420
+  ],
+  [
+   "మధురా నగర్",
+   "Madhura Nagar",
+   5900,
+   300
+  ],
+  [
+   "వెంగళరావు నగర్",
+   "Vengal Rao Nagar",
+   5850,
+   -350
+  ],
+  [
+   "యెల్లారెడ్డిగూడ",
+   "Yellareddyguda",
+   6000,
+   650
+  ],
+  [
+   "శ్రీ నగర్ కాలనీ",
+   "Sri Nagar Colony",
+   5950,
+   1100
+  ],
+  [
+   "లీలా నగర్",
+   "Leela Nagar",
+   7350,
+   -350
+  ],
+  [
+   "బ్రాహ్మణవాడి",
+   "Brahmanwadi",
+   7900,
+   -250
+  ],
+  [
+   "కుందన్‌బాగ్",
+   "Kundanbagh",
+   8050,
+   350
+  ],
+  [
+   "ధరమ్ కరణ్ రోడ్డు",
+   "Dharam Karan Road",
+   7150,
+   -250
+  ],
+  [
+   "సిద్ధార్థ నగర్",
+   "Siddhartha Nagar",
+   5620,
+   -330
+  ]
+ ]
+}

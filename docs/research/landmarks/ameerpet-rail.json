@@ -1,0 +1,34 @@
+{
+ "id": "ameerpet-rail",
+ "note": "Model: src/landmarks/ameerpet-rail. The railway from Balkampet to Begumpet with Begumpet station.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Two tracks, 2351 m",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "OpenStreetMap (ODbL), pipeline/section/rail.py"
+  },
+  {
+   "what": "Height of the rails between Balkampet and Begumpet",
+   "value": "-34.4 to -34.1",
+   "unit": "m over 560",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 on five days"
+  },
+  {
+   "what": "Station rebuilt under the Amrit Bharat programme, opened again on 22 May 2025, with a foot bridge 12 m wide, 4 escalators and 2 lifts",
+   "value": "",
+   "evidence": "published",
+   "source": "https://www.deccanchronicle.com, https://newsmeter.in, https://en.wikipedia.org/wiki/Begumpet_railway_station"
+  }
+ ],
+ "guess": [
+  "heights away from the laser +-1 m",
+  "fronts of the new station building where no photo shows them"
+ ],
+ "unknown": [
+  "inside"
+ ]
+}

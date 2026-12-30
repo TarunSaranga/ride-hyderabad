@@ -90,7 +90,14 @@ def pins(E, e, p):
 
 
 def deck_more(o):
-    if raised(o): o.update(walk=[1.2, 0], median=1, paint=1, rail='beams-grey')
+    if raised(o):
+        p, q = o['pts'][0], o['pts'][-1]
+        if (p[0] - q[0]) ** 2 + (p[2] - q[2]) ** 2 > 400: 
+            o.update(walk=[1.2, 0], median=1, paint=1, rail='beams-grey'); c = [0., 0., 0., 0.]
+            for i, e in ((0, p), (2, q)):
+                if abs(e[0] - CROSS[0]) + abs(e[2] - CROSS[1]) < 20: c[i:i + 2] = 0. if e[2] < CROSS[1] else ((3.7, 4.1) if e[0] > CROSS[0] else (3., 2.9))[i // 2], 9.      # southern corners: the railings of two arms meet there
+            o['corner'] = c
+        else: o.update(paint=1, rail='beams-grey', bars='left' if p[2] < CROSS[1] and q[2] < CROSS[1] else 'none')      # the crossing itself: a railing on its northern side only
     """Both flyovers have a kerb of yellow and black blocks, a plain parapet above it and a thick dark pipe on top (street photos of June 2020 and June 2025)."""
     if o['name'] in ('Begumpet Railway Flyover', 'Punjagutta Flyover', SLIP): o['paint'] = 3
 
@@ -114,8 +121,9 @@ def _aside(E, c):
         c(f'{cls} road moved at {q.x:.0f}, {q.y:.0f}:', n)
     PUNJAGUTTA, BEGUMPET, AMEERPET = METRO['stations'][5][:2], METRO['stations'][2][:2], METRO['stations'][4][:2]
     move('residential', *PUNJAGUTTA, (29., -13.), lambda s, v: (4.6 * soft((-7 - v) / 3) * soft((v + 29) / 9), 0 * v))      # between two columns, not through one
-    move('service', *BEGUMPET, (47., -4.9), lambda s, v: (0 * s, -4.1 * soft((s - 22) / 11) * soft((70 - s) / 11)))      # past the foot of the stair
+    for cls, at, a, b in (('service', 47., 20., 74.), ('tertiary', -45., -74., -18.)): move(cls, *BEGUMPET, (at, -4.8), lambda s, v, a=a, b=b: (0 * s, -1.9 * soft((s - a) / 12) * soft((b - s) / 12)))      # past the feet of both stairs
     move('residential', *AMEERPET, (-71., -15.2), lambda s, v: (0 * s, np.minimum(0, np.interp(s, (-84, -77, -60, -48), (0, -18.4, -18.2, -18)) - v) * soft((s + 84) / 7) * soft((-46 - s) / 8)))
+    move('residential', (5391.64, 838.2), (5397.45, 795.78), (0., 0.), lambda s, v: (0 * s, 3.2 * soft((s + 20) / 12) * soft((21 - s) / 9)))      # past the corner of a block of flats in Jubilee Hills' file
     move('primary', (6919.9, 1331.6), (6861.3, 1312.5), (0., 0.), lambda s, v: (0 * s, -2.8 * soft((s + 28) / 10) * soft((24 - s) / 14)), '')      # beside the wall of the flyover's ramp
 
 
@@ -136,7 +144,7 @@ def shape(E, pos, split, c):
         L[name] = max(L.get(name, LineString(p)), LineString(p), key=lambda l: l.length)
     r, b = L[RED], L[BLUE]; at = lambda l, x, z: l.project(Point(x, z)); R = lambda x, z, *v: (at(r, x, z), *v)
     around(E, pos, c, r, [dict(names=('Punjagutta–Somajiguda Main Road', 'Punjagutta Junction', 'Ameerpet–Punjagutta Main Road', 'Sanjeeva Reddy Nagar Main Road', 'Mumbai Highway · NH 65'), on=(0, r.length), border=True, fix=True, aside=[
-        R(7545, 1550, -6.4, 6.4, 10., 3), R(7340, 1186, -6.8, 6.6, 10.6, 3), R(7285, 1107, -6.9, 6.7, 10.6, 3), R(7200, 984, -6.9, 6.8, 10.6, 3), R(7140, 902, -7.4, 7.4, 10.8, 3), R(6720, 512, -7., 7., 10.4, 3), R(6660, 441, -7.4, 7.4, 10.6, 3),
+        R(7545, 1550, -6.4, 6.4, 10., 3), R(7340, 1186, -6.8, 6.6, 10.6, 3), R(7285, 1107, -6.9, 6.7, 10.6, 3), R(7200, 984, -6.9, 6.8, 10.6, 3), R(7168, 936, -7.2, 7.2, 10.7, 3), R(7140, 902, -7.4, 7.4, 10.8, 3), R(6720, 512, -7., 7., 10.4, 3), R(6660, 441, -7.4, 7.4, 10.6, 3),
         R(6600, 354, -17.6, -1.8, 12., 4), R(6580, 322, -18.4, -2.6, 12.6, 4), R(6510, 200, -18.4, -2.6, 12.6, 4), R(6470, 131, -15.4, .8, 12., 4), R(6432, 60, -11., 6., 12., 4), R(6395, -27, -8.8, 8.8, 12.6, 4), R(6110, -624, -8.8, 8.8, 12.6, 4), R(6079, -687, -10.4, 9.6, 12.6, 4),
         R(6005, -802, -10.4, 9.6, 12.6, 4)])])
     around(E, pos, c, b, [
