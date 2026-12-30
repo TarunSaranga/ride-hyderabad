@@ -2,6 +2,7 @@
 // on request; of far blocks it makes the light mesh and forgets them. Nothing here touches the DOM or three.js.
 import { dated } from '../core/dated.ts'
 import { fetcher, joined, type Get } from '../core/join.ts'
+import { heightIn, type Relief } from '../core/relief.ts'
 import { wallBuffers, WallList, type Walls } from '../core/hidden.ts'
 import { open, openJson } from '../core/pack.ts'
 import { Mesher } from '../core/mesh.ts'
@@ -21,13 +22,13 @@ import { fence, fenceSolids, flight, flightSolids } from './street.ts'
 import type { BuildingRec } from './styles.ts'
 
 /** `letters`: size of the lettering, 0 for a worker that does not draw it. */
-export interface Init { t: 'init'; base: string; letters: number; special: BuildingRec[]; h: { x0: number; z0: number; nx: number; nz: number; step: number; data: Int16Array } | null }
+export interface Init { t: 'init'; base: string; letters: number; special: BuildingRec[] }
 /** What the landmarks take over (claims.ts). */
 export interface Claims { t: 'claims'; list: Claim[] }
 /** Work on a block that is whole in this worker. */
 export interface Ask { t: 'near' | 'close' | 'solids'; id: number; block: string; key: number; list: number[] }
 /** A block, whole (it stays in this worker until `drop`) or as the light mesh. */
-export interface Fetch { t: 'whole' | 'far'; block: string; files: string[]; slot: number }
+export interface Fetch { t: 'whole' | 'far'; block: string; files: string[]; slot: number; /** the ground under a whole block and round it */ h?: Relief | null }
 export interface Drop { t: 'drop'; block: string }
 export interface PartsOut { built: ReturnType<Mesher['out']>; codes: Uint16Array; /** the first so many indices throw shadows */ cast: number }
 /** Sorts the triangles so that those wide enough to throw a visible shadow come first; bars and wires have none. */
@@ -46,10 +47,10 @@ export interface Lost { t: 'lost'; block: string; error: string }
 export interface Letters { t: 'letters'; data: Uint8Array; w: number; h: number; telugu: boolean; ms: number; real: number }
 export interface Made { t: 'made'; id: number; kind: string; key: number; skin: SkinOut | null; parts: PartsOut | null; walls: Float32Array | null; ms: number; tris: number }
 
-interface Town { city: City; /** the buildings of each cell, by its short number */ byCell: Map<number, number[]> }
-const towns = new Map<string, Town>(); let ground: Init['h'] = null, roads: RoadGraph | null = null, towers = new Set<string>(), claims: Claim[] = [], carried: BuildingRec[] = [], get: Get
-/** Ground height under a point, for compound walls and steps. */
-const groundAt = (x: number, z: number) => { const g = ground; if (!g) return 0; let u = (x - g.x0) / g.step, v = (z - g.z0) / g.step; u = Math.min(g.nx - 1.001, Math.max(0, u)); v = Math.min(g.nz - 1.001, Math.max(0, v)); const i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * g.nx + i, h = g.data; return ((h[k] * (1 - a) + h[k + 1] * a) * (1 - b) + (h[k + g.nx] * (1 - a) + h[k + g.nx + 1] * a) * b) * 0.01 }
+interface Town { city: City; h: Relief | null; /** the buildings of each cell, by its short number */ byCell: Map<number, number[]> }
+const towns = new Map<string, Town>(); let ground: Relief | null = null, roads: RoadGraph | null = null, towers = new Set<string>(), claims: Claim[] = [], carried: BuildingRec[] = [], get: Get
+/** Ground height under a point, for compound walls and steps: in the block that is being worked on. */
+const groundAt = (x: number, z: number) => ground ? heightIn(ground, x, z) : 0
 const env: Env = { ground: groundAt, names: { big: [], small: [], real: [], cells: new Map(), at: new Map(), over: 0 } }
 const said = new Set<string>(), breath = () => new Promise<void>(f => setTimeout(f, 0))
 /** Which of these buildings are drawn by a landmark or by src/towers. A finished landmark takes its buildings together, wherever they stand, so all that carry one are asked with them. */
@@ -63,7 +64,7 @@ const OPEN = 85
 /** A house nobody can look through: walls all round, not posts, a bare frame or a hall that is open below. */
 const shut = (pl: Plan) => pl.st.pattern !== 'open' && pl.st.pattern !== 'net' && pl.st.ground !== 'open'
 async function init(m: Init) {
-  const t0 = performance.now(); ground = m.h; get = fetcher(p => m.base + dated(p), open, openJson)
+  const t0 = performance.now(); get = fetcher(p => m.base + dated(p), open, openJson)
   const [r, t, list] = await Promise.all([joined('world/roads.json', get).catch(() => null), joined('world/towers.json', get).catch(() => null), told]); if (r) { roads = new RoadGraph(); roads.load(r) }
   towers = towerIds(t); claims = list; carried = m.special.filter(r => r.lm); const gone = away(m.special), names = env.names = lettering(m.special, r => !gone(r))
   if (m.letters > 0) { if (names.over) console.warn(`[build] no room for ${names.over} of ${names.real.length} real names`); try { const t = performance.now(), a = drawAtlas(names.big, names.small, names.real, m.letters); postMessage({ t: 'letters', ...a, real: names.real.length, ms: performance.now() - t } satisfies Letters, [a.data.buffer] as any) } catch (e) { console.warn('[build] lettering', e) } }
@@ -85,7 +86,7 @@ async function far(m: Fetch) {
 /** The whole block. Built a quarter at a time: in between, detail that is wanted near the rider has its turn. */
 async function whole(m: Fetch) {
   const recs = await readBlock(m, get); let t0 = performance.now(), ms = 0; const gone = away(recs), city = new City(m.slot), byCell: Town['byCell'] = new Map(), cells = new Float32Array(256 * 4).fill(NaN), count = new Uint16Array(256), parts: number[][] = [[], [], [], []]; let left = 0, n = 0
-  city.roads = roads; if (ground) city.ground = groundAt; city.add(recs)
+  city.roads = roads; if (m.h) { const h = m.h; city.ground = (x, z) => heightIn(h, x, z) } city.add(recs)
   // Landmarks and towers draw and collide for themselves. Their footprints stay in `city`, so neighbours still see a wall there.
   city.recs.forEach((r, k) => {
     if ((r as FileRec).rim) return; n++; if (gone(r)) { left++; return }
@@ -93,7 +94,7 @@ async function whole(m: Fetch) {
     const c = city.cell(cx, cz), l = byCell.get(c), a = c & 255, o = a * 4; if (l) l.push(k); else byCell.set(c, [k]); count[a]++; parts[(a >> 7) * 2 + (a >> 3 & 1)].push(k)
     if (cells[o] !== cells[o]) { cells[o] = x0; cells[o + 1] = z0; cells[o + 2] = x1; cells[o + 3] = z1 } else { cells[o] = Math.min(cells[o], x0); cells[o + 1] = Math.min(cells[o + 1], z0); cells[o + 2] = Math.max(cells[o + 2], x1); cells[o + 3] = Math.max(cells[o + 3], z1) }
   })
-  towns.set(m.block, { city, byCell }); const out: Quarter[] = []; ms += performance.now() - t0
+  towns.set(m.block, { city, byCell, h: m.h ?? null }); const out: Quarter[] = []; ms += performance.now() - t0
   for (const part of parts) {
     if (!part.length) continue; await breath(); if (!towns.has(m.block)) return; t0 = performance.now(); const s = new Skin(), cs = new Set<number>(), solid = new WallList()
     const list = part.map(k => { const c = city.plan(k).cell; cs.add(c); return { k, at: (c >> 6 & 1) * 8 + (c >> 2 & 1) * 4 + (c >> 5 & 1) * 2 + (c >> 1 & 1), id: city.recs[k].id } }).sort((a, b) => a.at - b.at)
@@ -105,7 +106,7 @@ async function whole(m: Fetch) {
   postMessage({ t: 'whole', block: m.block, cells, count, n, left, quarters: out, ms } satisfies Whole, [cells.buffer, count.buffer, ...out.flatMap(q => [...buffersOf(q.skin), ...wallBuffers(q.walls)])] as any)
 }
 function make(a: Ask) {
-  const t0 = performance.now(), town = towns.get(a.block), { city, byCell } = town ?? { city: null as unknown as City, byCell: new Map<number, number[]>() } /* left behind in the meantime: nothing */; let skin: SkinOut | null = null, parts: PartsOut | null = null, walls: Float32Array | null = null, tris = 0
+  const t0 = performance.now(), town = towns.get(a.block); ground = town?.h ?? null; const { city, byCell } = town ?? { city: null as unknown as City, byCell: new Map<number, number[]>() } /* left behind in the meantime: nothing */; let skin: SkinOut | null = null, parts: PartsOut | null = null, walls: Float32Array | null = null, tris = 0
   if (a.t === 'solids') {
     const w: number[] = []; for (const c of a.list) for (const n of byCell.get(c) ?? []) { const pl = city.plan(n); if (pl.st.pattern === 'open') { for (const [x, z] of posts(pl)) w.push(1, x, z, 0.24, 0, pl.foot, pl.top); continue } for (const e of pl.walls) w.push(0, e.ax, e.az, e.bx, e.bz, pl.foot, pl.top); const f = fence(city, pl); if (f) fenceSolids(pl, f, w); const u = flight(pl); if (u) flightSolids(pl, u, w) }
     walls = new Float32Array(w)

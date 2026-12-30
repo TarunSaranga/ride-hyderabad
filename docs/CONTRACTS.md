@@ -15,7 +15,7 @@ Changed only by the lead. If something here blocks you, say so in your report.
 Every file is little-endian and gzip-friendly. JSON is for small tables. `manifest.json` lists every file with its size and hash.
 
 ### `height.bin` + `height.json`
-Ground height grid, 4 m spacing, `Int16`, centimetres, row-major with z outer. The json has `{x0, z0, nx, nz, step}`.
+Ground height grid, 4 m spacing, `Int16`, centimetres, row-major with z outer. The json has `{x0, z0, nx, nz, step}`. The table is held once, by `ctx.ground`. A worker is sent the piece its job needs (`cut` and `mosaic` in `src/core/relief.ts`), never the whole table.
 Terrain is already flattened under roads, plots and the lake. This is the ground, not bridge decks.
 
 ### `roads.json`: the road graph (traffic, minimap, names, tests)

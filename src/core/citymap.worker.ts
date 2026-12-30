@@ -6,10 +6,11 @@ import { dated } from './dated.ts'
 import { AREAS } from './geo.ts'
 import { inArea, joined } from './join.ts'
 import { open, openJson } from './pack.ts'
-export interface City { t: 'city'; base: string; g: Heights; models: Model[]; natural: number[][] }
-export interface Ask { t: 'ask'; i: number; j: number }
+import { reader, type Mosaic } from './relief.ts'
+export interface City { t: 'city'; base: string; /** the ground round the landmarks */ g: Mosaic | null; models: Model[]; natural: number[][] }
+export interface Ask { t: 'ask'; i: number; j: number; /** the ground below the block */ g: Heights }
 export type Answer = { t: 'looks'; looks: Uint8Array; n: number; ms: Record<string, number> } | { t: 'block'; i: number; j: number; piece: Piece; ms: number } | { t: 'error'; error: string }
-const missing: string[] = []
+const missing: string[] = []; let unsaid = false
 /** An area may not have all its files: then there is simply nothing to mirror. */
 const from = (base: string) => async (path: string, kind: 'json' | 'bin'): Promise<any> => {
   const r = await fetch(base + dated(path)).catch(() => null); if (r?.ok && !(r.headers.get('content-type') ?? '').startsWith('text/html')) { const b = await r.arrayBuffer(); return kind === 'bin' ? open(b) : openJson(b) }
@@ -20,7 +21,7 @@ let base = ''; const readAgain = async (path: string, kind: 'json' | 'bin'): Pro
 const say = (m: Answer, move: ArrayBufferLike[] = []) => (postMessage as any)(m, move)
 async function gather(m: City): Promise<CityPlan> {
   base = m.base; const t0 = performance.now(), get = from(m.base), [houses, towers] = await Promise.all([readIndex(get), joined('world/towers.json', get)])
-  if (missing.length) console.warn('[glass] nothing to mirror from', missing.join(' ')); const t1 = performance.now(), p = new CityPlan(houses.looks as House[], towers.towers, null, m.g, m.models, m.natural, undefined, undefined, true); for (const b of houses.blocks) lots.set(blockKey(b.i, b.j), b); say({ t: 'looks', looks: p.looks, n: p.nLooks, ms: { files: Math.round(t1 - t0), ...p.ms, gather: Math.round(performance.now() - t1) } }); return p
+  if (missing.length) console.warn('[glass] nothing to mirror from', missing.join(' ')); const t1 = performance.now(), p = new CityPlan(houses.looks as House[], towers.towers, null, m.g ? reader(m.g, () => { if (!unsaid) { unsaid = true; console.warn('[glass] a landmark without ground heights') } }) : () => 0, m.models, m.natural, undefined, undefined, true); for (const b of houses.blocks) lots.set(blockKey(b.i, b.j), b); say({ t: 'looks', looks: p.looks, n: p.nLooks, ms: { files: Math.round(t1 - t0), ...p.ms, gather: Math.round(performance.now() - t1) } }); return p
 }
 /** All blocks of buildings there are, and those whose houses are in the plan. */
 const lots = new Map<string, BlockInfo>(), here = new Set<string>()
@@ -44,5 +45,5 @@ async function trees(p: CityPlan, i: number, j: number) {
 let plan: Promise<CityPlan>, /** one piece after another, so that none takes away the houses of the next */ line: Promise<void> = Promise.resolve(); const wrong = (x: unknown) => say({ t: 'error', error: String((x as Error)?.stack ?? x) })
 onmessage = (e: MessageEvent<City | Ask>) => {
   const m = e.data; if (m.t === 'city') { plan = gather(m); plan.catch(wrong); return }
-  line = line.then(() => plan).then(async p => { await Promise.all([houses(p, m.i, m.j), trees(p, m.i, m.j)]); const t = performance.now(), n = BLOCK / STEP, piece = p.piece(m.i * n, m.j * n, n, n); say({ t: 'block', i: m.i, j: m.j, piece, ms: performance.now() - t }, [piece.map.buffer, piece.stack.buffer, piece.roofs.buffer]) }).catch(wrong)
+  line = line.then(() => plan).then(async p => { await Promise.all([houses(p, m.i, m.j), trees(p, m.i, m.j)]); const t = performance.now(), n = BLOCK / STEP, piece = p.piece(m.i * n, m.j * n, n, n, m.g); say({ t: 'block', i: m.i, j: m.j, piece, ms: performance.now() - t }, [piece.map.buffer, piece.stack.buffer, piece.roofs.buffer]) }).catch(wrong)
 }
