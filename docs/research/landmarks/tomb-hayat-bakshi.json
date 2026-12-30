@@ -1,0 +1,58 @@
+{
+ "id": "tomb-hayat-bakshi",
+ "osm": [
+  "way/253509400"
+ ],
+ "parts": [
+  {
+   "name": "arcade",
+   "osm": "way/253509400",
+   "height": 7.6,
+   "evidence": "guess",
+   "source": "https://www.openstreetmap.org/way/253509400"
+  }
+ ],
+ "iouGate": 0.9,
+ "facts": [
+  {
+   "what": "Who lies here",
+   "value": "Hayat Bakshi Begum, daughter, wife and mother of kings of Golconda, who died in 1667",
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Qutb_Shahi_tombs"
+  },
+  {
+   "what": "Arcade",
+   "value": "31.9 by 31.3 m, turned 4 degrees",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/253509400"
+  },
+  {
+   "what": "Place",
+   "value": "The open height map of 2023 has the building about 8 m further north than the map; two satellite pictures of 2026 do not (they put it at the map or south of it), and the lanes of the map fit its outline. The map was followed",
+   "evidence": "estimated",
+   "source": "Open Buildings Temporal 2.5D (2023), https://sites.research.google/gr/open-buildings/temporal/"
+  },
+  {
+   "what": "Arches",
+   "value": "seven open ones on every side below, five deep blind ones above",
+   "evidence": "measured",
+   "source": "https://karnatakatravel.blogspot.com"
+  },
+  {
+   "what": "Crown of the dome",
+   "value": "30.8 m; the open height map shows at least 26.5 m",
+   "evidence": "estimated",
+   "source": "Open Buildings Temporal 2.5D (2023), https://sites.research.google/gr/open-buildings/temporal/"
+  },
+  {
+   "what": "Height of the storeys, width of the chamber and of the drum",
+   "value": "in the proportions of the tomb of Abdullah Qutb Shah, her son, which is of the same pattern",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "No photo under a free licence could be opened while this was built (Wikimedia Commons and Openverse refused the requests), so nobody has compared the model with a picture yet",
+  "All heights: no source gives one",
+  "Form of the towers on the corners"
+ ]
+}

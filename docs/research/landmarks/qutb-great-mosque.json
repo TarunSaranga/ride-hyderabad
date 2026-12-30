@@ -1,0 +1,70 @@
+{
+ "id": "qutb-great-mosque",
+ "osm": [
+  "relation/17605615"
+ ],
+ "parts": [
+  {
+   "name": "prayer hall",
+   "osm": "relation/17605615",
+   "height": 9.2,
+   "evidence": "guess",
+   "source": "https://www.openstreetmap.org/relation/17605615"
+  }
+ ],
+ "iouGate": false,
+ "facts": [
+  {
+   "what": "Name and year",
+   "value": "Great Mosque of the Qutb Shahi tombs, also Hayat Bakshi Mosque, 1666",
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Hayat_Bakshi_Mosque"
+  },
+  {
+   "what": "Hall",
+   "value": "25.4 by 17.5 m, long side turned 6 degrees from north",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/relation/17605615"
+  },
+  {
+   "what": "Small domes on the roof",
+   "value": 15,
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Qutb_Shahi_tombs"
+  },
+  {
+   "what": "Towers",
+   "value": "two tall ones at the ends of the front, with ring galleries",
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Qutb_Shahi_tombs"
+  },
+  {
+   "what": "Arches of the front",
+   "value": 5,
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Hayat_Bakshi_Mosque"
+  },
+  {
+   "what": "Roof",
+   "value": "11 to 12.5 m in the open height map with the small domes; the model has its roof at 9.2 m and the domes up to 13 m",
+   "evidence": "estimated",
+   "source": "Open Buildings Temporal 2.5D (2023), https://sites.research.google/gr/open-buildings/temporal/"
+  },
+  {
+   "what": "Front",
+   "value": "looks east, away from Mecca, as in every mosque of the city",
+   "evidence": "estimated",
+   "source": "the same map: the long side runs north and south"
+  },
+  {
+   "what": "Height of the towers (22 m), rows of three by five domes, yard in front, plinth of 1 m",
+   "value": "as built",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "No photo under a free licence could be opened while this was built (Wikimedia Commons and Openverse refused the requests), so nobody has compared the model with a picture yet",
+  "The writing over the arches is left out",
+  "Height of the towers"
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "id": "tomb-abdullah-qutb-shah",
+ "osm": [
+  "way/253509403",
+  "way/975069779",
+  "way/976464954",
+  "way/975069794"
+ ],
+ "parts": [
+  {
+   "name": "arcade",
+   "osm": "way/253509403",
+   "height": 8,
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/253509403"
+  }
+ ],
+ "iouGate": 0.9,
+ "facts": [
+  {
+   "what": "Who lies here",
+   "value": "Abdullah Qutb Shah, seventh king of Golconda, who died in 1672",
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Qutb_Shahi_tombs"
+  },
+  {
+   "what": "Arcade",
+   "value": "34.6 by 34.0 m, 8 m high, long side turned 3 degrees from the compass",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/253509403"
+  },
+  {
+   "what": "Chamber on the arcade",
+   "value": "23.6 by 23.0 m, from 8 to 17 m",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/975069779"
+  },
+  {
+   "what": "Drum",
+   "value": "21.1 m across, from 17 to 21 m",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/976464954"
+  },
+  {
+   "what": "Dome",
+   "value": "onion dome on the drum, from 21 m up",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/975069794"
+  },
+  {
+   "what": "Towers",
+   "value": "four on the corners of the arcade and four on those of the chamber, 2 to 3.4 m wide, with rings at about 1 to 3.4 m above the roof and a small onion dome from 3.6 m up",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/975069737"
+  },
+  {
+   "what": "Arches of the arcade",
+   "value": "seven on every side",
+   "unit": "per side",
+   "evidence": "measured",
+   "source": "https://www.archnet.org/sites/8467"
+  },
+  {
+   "what": "Arches of the chamber",
+   "value": "five on every side, set back and framed",
+   "unit": "per side",
+   "evidence": "measured",
+   "source": "https://www.archnet.org/sites/8467"
+  },
+  {
+   "what": "Balcony",
+   "value": "hangs on brackets round the chamber, with pierced slabs",
+   "evidence": "measured",
+   "source": "https://www.archnet.org/sites/8467"
+  },
+  {
+   "what": "Petals",
+   "value": "a ring round the foot of the dome",
+   "evidence": "measured",
+   "source": "https://www.archnet.org/sites/8467"
+  },
+  {
+   "what": "Tiles",
+   "value": "traces of blue and green ones",
+   "evidence": "measured",
+   "source": "https://www.archnet.org/sites/8467"
+  },
+  {
+   "what": "Crown of the dome",
+   "value": "33.4 m: the drum of the map with the proportions of the bulbs of these tombs; the open height map shows 29 m and more, and it is known to be low for steep tops",
+   "evidence": "estimated",
+   "source": "Open Buildings Temporal 2.5D (2023), https://sites.research.google/gr/open-buildings/temporal/"
+  },
+  {
+   "what": "Plinth of 1.1 m, steps in the middle of each side, colour of the old plaster",
+   "value": "as built",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "No photo under a free licence could be opened while this was built (Wikimedia Commons and Openverse refused the requests), so nobody has compared the model with a picture yet",
+  "What the parapets look like in detail",
+  "The sarcophagi and the crypt inside; the model is dark behind its doors"
+ ]
+}
