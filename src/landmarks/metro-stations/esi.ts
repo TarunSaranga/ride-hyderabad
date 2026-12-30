@@ -3,7 +3,7 @@ import { bend, down, red } from './red'
 import { course } from './rooms'
 import type { Station } from './station'
 /** ESI Hospital, piers A996 to A1005: the type of S.R. Nagar with a frame of two floors on each side at both ends. Box, lifts and the feet of all stairs from OpenStreetMap (way 635386183, footways 1480581770 to 1480581784): in the
- *  north-west a stair that turns round on the hospital's side and a long level way before the stair on the other; stairs back under the box and escalators under barrels away from it in the south-east. Walls, sheets and the number of
+ *  north-west a stair that turns round on the south-west side and a long level way before the stair on the other; stairs back under the box and escalators under barrels away from it in the south-east. Walls, sheets and the number of
  *  the first pier from street photos of July 2025 and August 2025 (Mapillary drives KNEp2Aq5RLajiw24QUwQtg, u3IXA6VDFQHhOY2xE8Jwbf, M6hVajC8). docs/research/landmarks/metro-esi.json.
  *  guess: the stairs stand 1.5 m further from the road than the map has them, so that they clear the carriageway; which stairs have an escalator beside those marked. */
 const level = { ...down(1, 19.2, 22, -33.4, 3.8), way: [[-33.4, 0], ...course(-15.7, 3.8, 2, 5.4).slice(1)] as const }

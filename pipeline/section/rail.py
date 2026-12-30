@@ -210,6 +210,10 @@ def draw(name, facts):
         return np.c_[q, h]
     out = dict(tracks=[dict(id=chr(97+i) if i < 26 else 'z'+chr(71+i), p=[[round(float(v), 2) for v in p] for p in heights(t)]) for i, t in enumerate(T)], gaps=gaps, over=over,
                platforms=[q for p in plats for q in halves(p)] if len(T) > 4 and (not yard or getattr(facts, 'RAIL_ISLANDS', False)) else [strip(p) for p in plats], laser=len(seen))
+    # Roads so close beside the bank that its slope would lie on them: the model ends it at their edge in a wall. [x, z, x, z, half the road's width]
+    lanes = [[round(float(v), 1) for v in (*a[[0, 2]], *b[[0, 2]], e['w']/2)] for e in roads if e['cls'] != 'foot' and not e['bridge'] and not e['tunnel'] for q in [np.array(e['pts'])] for a, b in zip(q, q[1:])
+             if (m := Point((a[0]+b[0])/2, (a[2]+b[2])/2)) and (d := every.distance(m)) < 22+e['w']/2 and d < 2.6+max(height(m)-(a[1]+b[1])/2, .3)*1.5+e['w']/2+1.5+np.hypot(*(b-a)[[0, 2]])/2]
+    if lanes: out['lanes'] = lanes
     f = Path(geo.ROOT, 'src/landmarks', f'{geo.AREA}-{name}', 'line.json'); f.parent.mkdir(exist_ok=True)
     f.write_text('{\n'+',\n'.join(f'"{k}": '+('[\n'+',\n'.join(json.dumps(q, separators=(',', ':')) for q in v)+'\n]' if isinstance(v, list) and v else json.dumps(v)) for k, v in out.items())+'\n}\n'); print(f, len(gaps), 'bridges,', len(plats), 'platforms')
 

@@ -1,0 +1,52 @@
+{
+ "id": "sanathnagar-rail",
+ "iouGate": false,
+ "osm": [
+  "node/5186129525",
+  "node/2528193014",
+  "node/343319245"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Tracks from Bharat Nagar round Sanath Nagar to Balkampet, with the yard and the sidings to the sheds of Erragadda",
+   "value": 28,
+   "unit": "tracks, the branch to Ferozguda included",
+   "evidence": "counted",
+   "source": "railway=rail of OpenStreetMap; pipeline/sanathnagar/facts.py, RAIL_ZONE"
+  },
+  {
+   "what": "Height of the rails",
+   "value": "-15.3 m at the western border, -19.1 at the junction, -24.8 at Fateh Nagar, -31.1 m at the southern border (560 m above the sea = 0)",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 ATL03 on the stones of the track on five days, 2020 to 2023; straight between them; the ends fit Moosapet and Ameerpet"
+  },
+  {
+   "what": "Platforms of Sanat Nagar, Fateh Nagar and Nature Cure Hospital",
+   "value": "outlines",
+   "evidence": "measured",
+   "source": "railway=platform of OpenStreetMap"
+  },
+  {
+   "what": "Underpass of Balkampet: headroom",
+   "value": 5.5,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "street photos on Mapillary, CC BY-SA 4.0, looked at only: cars and lorries below the girders as the scale"
+  },
+  {
+   "what": "Station houses, roofs, foot bridges",
+   "value": "plan by the maps, everything above it plain",
+   "evidence": "guess"
+  },
+  {
+   "what": "Wires, masts, signals",
+   "value": "the common kit of src/landmarks/rail.ts",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "fronts of the three station houses: no open photo shows them",
+  "what stands in the sheds of Erragadda"
+ ]
+}

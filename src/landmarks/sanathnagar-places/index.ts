@@ -50,7 +50,7 @@ const gokulMark: Landmark = {
 }
 
 /* St. Theresa's Hospital, Erragadda: gate and hill. Local frame: x along the street from the north-west to the south-east as seen from NH 65 (left to right), +z towards the street; origin in the middle of the gate. */
-const T = [5698.5, -1465.6] as const, TURN = 237 - 180, POSTS = 3.35, RED = 0xb3252c, GREEN = 0x2f7f63, STONE: Look = { tex: TEX.granite_rock, col: 0x9a8d7c, rough: .95, age: .6 }
+const T = [5699.2, -1464.5] as const, TURN = 237 - 180, POSTS = 3.35, RED = 0xb3252c, GREEN = 0x2f7f63, STONE: Look = { tex: TEX.granite_rock, col: 0x9a8d7c, rough: .95, age: .6 }
 const turnT = (x: number, z: number): Point => { const a = TURN * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [T[0] + c * x - s * z, T[1] + s * x + c * z] }
 function gate(m: Mesher, fine: boolean) {
   for (const s of [-1, 1]) { const x = s * POSTS; m.look(paint(0xdedbd2)).box(x, -.8, 0, 1.5, 5.9, 1.5, 'b'); m.look(paint(RED)); for (const u of [-.58, .58]) m.box(x + u, 0, .02, .36, 4.35, 1.52, 'b'); for (const v of [-.58, .58]) m.box(x, 0, v, 1.54, 4.35, .34, 'b')

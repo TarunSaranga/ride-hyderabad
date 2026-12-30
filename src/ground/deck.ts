@@ -164,7 +164,7 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
       if (k === 0 && two.length === 1) { const n = away(decks[two[0][0]].pts as V[], !!two[0][1], p[0]), m = away(p, false, p[0]); if ((m[0] - p[0][0]) * (p[0][0] - n[0]) + (m[2] - p[0][2]) * (p[0][2] - n[2]) > 0) { a = n; b = m } }
       if (k === p.length - 1 && end.length === 1) { const n = away(decks[end[0][0]].pts as V[], !!end[0][1], p[k]), m = away(p, true, p[k]); if ((p[k][0] - m[0]) * (n[0] - p[k][0]) + (p[k][2] - m[2]) * (n[2] - p[k][2]) > 0) { a = m; b = n } }
       const l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, dx = (b[0] - a[0]) / l, dz = (b[2] - a[2]) / l; let hl = hw, hr = hw
-      for (const [m, at] of [[two, 0], [end, len]] as const) if (m.length) { const o = Math.max(...m.map(q => decks[q[0]].w)) / 2 /* where several meet, the widest of them */, t = Math.min(1, Math.abs(cum[k] - at) / 10); if (o < hw) hl = hr = Math.min(hl, o + (hw - o) * t) }
+      for (const [m, at] of [[two, 0], [end, len]] as const) if (m.length) { const o = Math.max(...m.map(q => decks[q[0]].w)) / 2 /* where several meet, the widest of them */, t = Math.min(1, Math.abs(cum[k] - at) / 10); if (o < hw && !d.full) hl = hr = Math.min(hl, o + (hw - o) * t) }
       const row: Row = { x: p[k][0], y: p[k][1], z: p[k][2], s: cum[k], dx, dz, hl, hr, el: hw, er: hw, jl: false, jr: false, bl: true, br: true, g: height(p[k][0], p[k][2]) }
       for (const side of [-1, 1]) { const h = side < 0 ? hl : hr, ex = row.x - dz * side * h, ez = row.z + dx * side * h, o = beside(ex, row.y, ez, id); if (!o || o.end || o.d > o.w / 2 - 0.02) continue
         const c = beside(row.x, row.y, row.z, id, 2), dot = o.dx * dx + o.dz * dz

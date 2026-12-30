@@ -62,6 +62,7 @@ DUAL = [
 PLANTERS = {
     BALANAGAR: dict(kind='planter_black', hedge=1.05, step=1.05, lamp=31, where=lambda x, z: x < 6240),      # as next door in Balanagar (21 November 2026); beside the flyover its ramp stands there
     MAIN: dict(kind='planter_yb', bushes=[('oleander', .5, .85), ('oleander', .45, .8), ('tecoma', .4, .7), ('bougpink', .7, 1.1), ('bougwhite', .6, .9), ('lantana', .8, 1.2)], step=1.5, lamp=29),
+    NH65: dict(kind='planter_grey', hedge=1., step=1.05, wide=7.),      # low panelled wall with a clipped hedge behind it, round the piers of the metro (drives of July and August 2025)
     # Walls of squared stone with a coping in yellow and black, 1.1 m high; young trees of one kind close together, green plants between them (525765501803339 of February 2021, 583397791409826 of April 2025)
     BALKAM: dict(kind='planter_stone_yb', bushes=[('conocarpus', .6, 1.), ('conocarpus', .7, 1.05), ('oleander', .4, .7), ('duranta', .9, 1.4), ('potcroton', .8, 1.2)], step=1.9, lamp=30),
 }
@@ -77,11 +78,15 @@ def deck_more(o):
     pale grey concrete throughout (KartaView 5333721, 11 June 2022)."""
     if o['name'] == FLY and 6.2 < o['w'] < 8: o.update(walk=[1.1, 0], median=1, paint=1, rail='beams')
     if o['name'] == BJR: o.update(median=1)
+    if o['name'] == FLY:      # the crossing at its head, up on columns, where the arms to Sanath Nagar leave it
+        p = o['pts'][0]
+        if abs(p[0] - 7070.1) + abs(p[2] + 1914.2) < 1 and o['w'] > 7: o['full'] = True
+        if abs(p[0] - 7128.4) + abs(p[2] + 1909.1) < 1: o['corner'] = [6., 6., 0., 0.]
 
 
 # Foot bridges and stairs that belong to stations: src/landmarks/metro-stations (ESI Hospital, Erragadda) and sanathnagar-rail draw them
 STATION = {*range(1480581770, 1480581785), *range(1480572423, 1480572439), *range(233499589, 233499592), 351899742, 351899793, 351899794}
-WAYS = {1485359679: dict(name=SANATH), 1484719866: dict(name=SANATH)}
+WAYS = {1485359679: dict(name=""), 1484719866: dict(name="")}      # the two arms at the head of Fatehnagar Flyover: narrower than the flyover, without its footpath
 
 
 # Roads and lanes along the two flyovers, mapped so near to them that they would run into the walls of the ramps: (way, flyover, metres from the middle of its nearer half, width, box in which they are moved).
@@ -121,7 +126,7 @@ def _lanes(E, pos, c):
 
 
 def shape(E, pos, split, c):
-    import shapely
+    import numpy as np, shapely
     from shapely import LineString, Point
     from section.metro import _straight, _tracks
     from section.viaduct import around
@@ -134,6 +139,14 @@ def shape(E, pos, split, c):
         if e['name'] == 'Old Airport Road': e.update(w=10.4, w0=10.4, lanes=2)      # two lanes between parked lorries (Mapillary, 7 February 2021)
     spread(E, pos, c, [dict(r, fix=True) for r in DUAL])
     _lanes(E, pos, c)
+    end = next(k for k, v in pos.items() if np.hypot(v[0] - 7136.5, v[1] + 2001.4) < .8); pos[end] = np.array([7141.4, -2002.4])      # the lane to Fateh Nagar station ends before the stairs, not in them
+    for e in E:
+        q = np.array(e['p'], float)
+        for k, i in (('a', 0), ('b', -1)):
+            if e[k] == end: q[i] = pos[end]; e['p'] = q if len(q) < 3 or np.hypot(*(q[i] - q[1 if i == 0 else -2])) > .4 else np.delete(q, 1 if i == 0 else -2, 0)
+    for e in E:      # the two arms at the head of Fatehnagar Flyover part sooner than on the map, or the barrier between them would stand in both lanes
+        for way, side in ((1484719866, -1), (1485359679, 1)):
+            if way in e['ways'] and e['bridge']: q = shapely.get_coordinates(LineString(e['p']).segmentize(2.)); u = np.hypot(q[:, 0] - 7070.1, q[:, 1] + 1914.2); q[:, 1] += side * 1.5 * np.clip(u / 6, 0, 1) * np.clip((34 - u) / 18, 0, 1); e['p'] = q
     p = max((p for _, p in _tracks()), key=len); a, b, *_ = METRO['stations'][0]; line = LineString(_straight(p, a, b)); at = lambda x, z: line.project(Point(x, z))
     esi = (line.project(Point(a)) + line.project(Point(b))) / 2
     # Beside ESI Hospital station the stairs leave 11.6 m a side. Elsewhere four marked lanes a side and a strip for parked vehicles, up to the low wall round the piers (street photos of 2018 to 2025); the south-western side is a little nearer to the piers. +-1 m

@@ -11,12 +11,13 @@ import type { Landmark, Part } from './index.ts'
 export interface Gap { x: number; z: number; /** width of the road below */ w: number; /** its direction */ dir: number[]; /** its height */ floor: number; /** below a wide yard: how far its edges reach along the main track, before and behind the crossing, where it bends */ reach?: number[]; /** a long bridge: metres from the crossing along the main track to each of its piers */ piers?: number[] }
 /** x and z of the edge at the tracks, x and z of the back, height of the floor */
 export type Row = readonly number[]
-export interface Line { tracks: { id: string; p: number[][] }[]; gaps: Gap[]; over: { x: number; z: number; floor: number }[]; platforms: Row[][] }
+export interface Line { tracks: { id: string; p: number[][] }[]; gaps: Gap[]; over: { x: number; z: number; floor: number }[]; platforms: Row[][]; /** roads close beside the bank: a piece of their middle line and half their width */ lanes?: number[][] }
 interface Stop { x: number; y: number; z: number; s: number }
 type Q = readonly Stop[]
 
 const MID = [1, 2, 3, 4, 5, 6, 7].map(k => k / 8), HALF = .838 + .036, TOP = .19, BED = 2.6, SLOPE = 1.5
 const stones: Look = { tex: TEX.stone_rubble, col: 0x77736c, rough: .96, bump: .5, age: .3 }, earth: Look = { tex: TEX.grass_dry, col: 0x6e6747, rough: .97, age: .5 }, sleeper: Look = { tex: TEX.concrete, col: 0x8f8b81, rough: .92, age: .55 }
+/** a bank steeper than 45 degrees is faced with stone */ const masonry: Look = { tex: TEX.stone_rubble, col: 0x8d857a, rough: .92, age: .5 }
 const web: Look = { col: 0x53392b, rough: .88, age: .4 }, head: Look = { col: 0xaaa9a5, metal: .65, rough: .28, age: .2 }, grey: Look = { tex: TEX.concrete, col: 0xa19c92, rough: .9, age: .75 }
 export const steel: Look = { col: 0x9da2a3, metal: .5, rough: .5, age: .5 }
 const wire: Look = { col: 0x4a4643, rough: .6, metal: .4 }
@@ -47,15 +48,17 @@ export function railway(line: Line, id: string, name: string, o: { length?: numb
   const contact = (s: number) => HANG.contact - .3 * under(s)
   /** Stretches of a main-track range that lie on the bank. */
   const solid = (a: number, b: number) => { const o: [number, number][] = []; let u = a; for (const c of [...cuts].sort((p, q) => p.a - q.a)) { if (c.b < a || c.a > b) continue; if (c.a > u) o.push([u, c.a]); u = Math.max(u, c.b) } if (u < b) o.push([u, b]); return o }
+  /** Whether a road lies there: the slope of the bank ends at its edge, as steep as it then has to be. */
+  const lane = (x: number, _: number, z: number) => !!line.lanes?.some(([a, b, c, d, w]) => { const u = c - a, v = d - b, f = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v || 1))); return Math.hypot(a + u * f - x, b + v * f - z) < w + .3 })
   /** Cross-section of the bank: foot, edge, edge, foot. In a yard the stones between the edges follow the height of each track. */
-  const shape = (ctx: Ctx, s: number) => { const c = across(s), y = c.p.y - TOP - .012, T = c.tops, h = (v: number) => { if (!o.wide) return y; let i = 1; while (i < T.length - 1 && T[i][0] < v) i++; const a = T[i - 1], b = T[Math.min(i, T.length - 1)]; return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (v - a[0]) / (b[0] - a[0] || 1))) - TOP - .012 }, side = (e: number, d: number): V3 => { const top = h(e) - .12; for (let r = .2; r < 14; r += .4) { const p = c.at(e + d * r, 0), g = ctx.ground.base(p[0], p[2]); if (top - r / SLOPE <= g + .02) return [p[0], Math.min(top, g) - .12, p[2]] } const p = c.at(e + d * 14, 0); return [p[0], Math.min(top - 9.3, ctx.ground.base(p[0], p[2])) - .1, p[2]] }
+  const shape = (ctx: Ctx, s: number) => { const c = across(s), y = c.p.y - TOP - .012, T = c.tops, h = (v: number) => { if (!o.wide) return y; let i = 1; while (i < T.length - 1 && T[i][0] < v) i++; const a = T[i - 1], b = T[Math.min(i, T.length - 1)]; return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (v - a[0]) / (b[0] - a[0] || 1))) - TOP - .012 }, side = (e: number, d: number): V3 => { const top = h(e) - .12; for (let r = .2; r < 14; r += .4) { const p = c.at(e + d * r, 0), g = ctx.ground.base(p[0], p[2]); if (top - r / SLOPE <= g + .02 || lane(...c.at(e + d * (r + .4), 0))) return [p[0], Math.min(top, g) - .12, p[2]] } const p = c.at(e + d * 14, 0); return [p[0], Math.min(top - 9.3, ctx.ground.base(p[0], p[2])) - .1, p[2]] }
     const l = c.lo - BED, r = c.hi + BED, mid = o.wide ? MID.map(f => l + 1 + (r - l - 2) * f).map(v => c.at(v, h(v))) : []
     return [side(l, -1), c.at(l, h(l) - .12), c.at(l + 1, h(l + 1)), ...mid, c.at(r - 1, h(r - 1)), c.at(r, h(r) - .12), side(r, 1)] }
   const ends = (a: number, b: number, step: number) => { const n = Math.max(1, Math.round((b - a) / step)); return Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n) }
   function bank(m: Mesher, ctx: Ctx, a: number, b: number, step: number, far = false) {
     for (const [u, v] of solid(a, b)) { const S = ends(u, v, step), R = S.map(s => shape(ctx, s)), Z = R[0].length - 1
       if (far) { for (let i = 1; i < R.length; i++) for (const [j, k] of [[0, 1], [1, Z - 1], [Z - 1, Z]]) { const p = R[i - 1], q = R[i]; m.look(j === 1 ? stones : earth); m.quad(p[j], p[k], q[k], q[j], 0, S[i - 1], Math.hypot(p[k][0] - p[j][0], p[k][2] - p[j][2]), S[i]) } continue }
-      for (let i = 1; i < R.length; i++) for (let j = 0; j < Z; j++) { const p = R[i - 1], q = R[i], w = Math.hypot(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1], p[j + 1][2] - p[j][2]); if (j === 0 || j === Z - 1) { m.look(earth); m.quad(p[j], p[j + 1], q[j + 1], q[j], 0, S[i - 1], w, S[i]) } else { m.look(stones); const k = 6 /* stones of 4 to 6 cm: a sixth of the size of the wall texture */; m.quad(p[j], p[j + 1], q[j + 1], q[j], 0, S[i - 1] * k, w * k, S[i] * k) } }
+      for (let i = 1; i < R.length; i++) for (let j = 0; j < Z; j++) { const p = R[i - 1], q = R[i], w = Math.hypot(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1], p[j + 1][2] - p[j][2]); if (j === 0 || j === Z - 1) { m.look(Math.abs(p[j + 1][1] - p[j][1]) > Math.hypot(p[j + 1][0] - p[j][0], p[j + 1][2] - p[j][2]) ? masonry : earth); m.quad(p[j], p[j + 1], q[j + 1], q[j], 0, S[i - 1], w, S[i]) } else { m.look(stones); const k = 6 /* stones of 4 to 6 cm: a sixth of the size of the wall texture */; m.quad(p[j], p[j + 1], q[j + 1], q[j], 0, S[i - 1] * k, w * k, S[i] * k) } }
       // Where a road passes below, the bank ends in a wall of concrete.
       for (const [e, r, d] of [[u, R[0], -1], [v, R[R.length - 1], 1]] as const) { const c = cuts.find(c => Math.abs((d < 0 ? c.b : c.a) - e) < .01); if (!c) continue; m.look(grey); const f = Math.min(c.floor, r[0][1], r[Z][1]) - .8, foot = r.map(p => [p[0], f, p[2]] as V3); for (let j = 0; j < Z; j++) if (d < 0) m.quad(foot[j], foot[j + 1], r[j + 1], r[j]); else m.quad(foot[j + 1], foot[j], r[j], r[j + 1]) } }
   }

@@ -22,10 +22,10 @@ t = [square((7008, -1030.7), 16.6, -15, -9.5, 15, 3.4), square((7027.7, -1054.2)
 write('balkampet-temple', t, t, 'halls, sheet roofs over the queue, the seated figure and the stalls before the hall', 'src/landmarks/balkampet-temple/index.ts')
 # as in src/landmarks/sanathnagar-places
 yard = Polygon([(5480.9, -1721.7), (5472.5, -1740.7), (5497, -1753), (5508.5, -1732)]); fence = [LineString([(5507.2, -1733.2), (5500.6, -1745.4)]).buffer(1.2), LineString([(5500.2, -1746.2), (5496.9, -1752.2)]).buffer(1.5)]
-T = (5698.5, -1465.6); tims = [box(5683.5, -960, 5798, -738), box(5642, -813, 5684, -738), box(5651, -878, 5680, -835), box(5806, -936, 5856, -903)]
-g = [yard, *fence, Polygon([(5429.1, -1721.2), (5437.3, -1703), (5482, -1720), (5472, -1742)]), square(T, 57, -15.5, -22, 5.5, 2.2), square((5917.5, -884), 90, -13, -2.5, 13, 2.5), *tims]
+T = (5699.2, -1464.5); tims = [box(5683.5, -960, 5798, -738), box(5642, -813, 5684, -738), box(5651, -878, 5680, -835), box(5806, -936, 5856, -903)]; mart = box(6535, -2076, 6573, -2022)
+g = [yard, *fence, Polygon([(5429.1, -1721.2), (5437.3, -1703), (5482, -1720), (5472, -1742)]), square(T, 57, -15.5, -22, 5.5, 2.2), square((5917.5, -884), 90, -13, -2.5, 13, 2.5), mart, *tims]
 g = [q for q in g if q.area > 5]
-write('sanathnagar-places', g, g, "yard and fence of Gokul Theatre, hill and gate of St. Theresa's Hospital, the blocks of TIMS with the drives between them, its forecourt and gate", 'src/landmarks/sanathnagar-places/index.ts, tims.ts')
+write('sanathnagar-places', g, g, "yard and fence of Gokul Theatre, hill and gate of St. Theresa's Hospital, the blocks of TIMS with the drives between them, its forecourt and gate, D Mart and its forecourt", 'src/landmarks/sanathnagar-places/index.ts, tims.ts')
 A = {a['id']: a['box'] for a in json.loads((ROOT / 'src/core/areas.json').read_text())['areas']}['sanathnagar']; P = []
 for l in (ROOT / 'src/landmarks/petrol-stations/stations.ts').read_text().splitlines():
     m = re.search(r"\{ id: '[\w-]+', brand: '\w+', x: ([-\d.]+), z: ([-\d.]+), f: ([\d.]+), L: ([\d.]+), W: ([\d.]+)", l)

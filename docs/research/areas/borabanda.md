@@ -30,5 +30,5 @@
 ## Still missing or out of date
 - **No open photo shows** the railway station's building, Hill Top Lake Park, or the lanes of Rajeev Nagar and Karmika Nagar. Photos by somebody who lives there would help most.
 - **PJR statue** in the middle of Moti Nagar X Roads (concrete, https://www.openstreetmap.org/node/8107894705): the open photos of the crossing do not show it, so it is left out.
-- The Red Line ends 100 m past the section's border at both ends until Moosapet and Sanathnagar are built. Its trains come in at one end and leave at the other. The piece has the same line name as Miyapur's, so the game joins them when the gap closes; the entry in `LINES` (`src/traffic/places.ts`) and the blocks of wires (`CUTS`) must then be joined by hand.
+- The Red Line goes on at both ends since Moosapet and Sanathnagar are built: one viaduct of 13.9 km from Miyapur to Punjagutta.
 - Ground against its own height table: a few places at walls and at the shore of Sunnam Cheruvu are up to 39 cm off, as in the sections before.
