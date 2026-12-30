@@ -216,3 +216,4 @@ export default sys
 export const quarrels = () => rows
 export { C as crowd, A as animals, S as spots }
 export const dolls = () => L
+/** The recorded motions, once they are loaded: the player walks with them too (bike/stride.ts). */ export const motions = () => P as PackData | undefined
