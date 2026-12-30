@@ -19,6 +19,30 @@ ice.CMR = f'https://cmr.earthdata.nasa.gov/search/granules.json?short_name=ATL08
 HERE = Path(geo.ROOT, 'pipeline', geo.AREA)
 
 
+def fetch():
+    """Only the photons (atl03) are used. The server takes about half a minute a pass and often breaks off, so several are asked for at a time, a file is written when it is whole, and a pass
+    that did not come is named: run `fetch` again for it."""
+    import ssl, time, certifi
+    from concurrent.futures import ThreadPoolExecutor
+    from urllib.request import urlopen
+    ctx = ssl.create_default_context(cafile=os.environ.get('SSL_CERT_FILE') or certifi.where()); os.makedirs(ice.D, exist_ok=True)
+    def get(u):
+        for t in range(3):
+            try: return urlopen(u, context=ctx, timeout=100).read()
+            except Exception as e: err = e; time.sleep(2**t)
+        raise err
+    def one(j):
+        d, r = j; f = f'{ice.D}/atl03_{d}_{r}.csv'
+        try:
+            if not os.path.exists(f) or not os.path.getsize(f):
+                b = get(f'{ice.API}atl03?date={d}&{ice.BOX}&trackId={r}&client=portal&outputFormat=csv'); Path(f+'.part').write_bytes(b); os.replace(f+'.part', f)
+            return os.path.basename(f), os.path.getsize(f)
+        except Exception as e: return d, r, 'not answered, run fetch again:', e
+    J = [(e['time_start'][:10], int(e['producer_granule_id'][21:25])) for e in json.loads(get(ice.CMR))['feed']['entry']]; print(len(J), 'passes', flush=True)
+    with ThreadPoolExecutor(6) as ex:
+        for x in ex.map(one, J): print(*x, flush=True)
+
+
 def geoid():
     """EGM2008 undulation at the four corners of the box, from the grid that PROJ publishes (us_nga_egm08_25, read piece by piece over the network)."""
     import pyproj
@@ -81,7 +105,7 @@ def roofs(r):
 
 
 def main():
-    if 'fetch' in sys.argv: ice.fetch()
+    if 'fetch' in sys.argv: fetch()
     if 'make' not in sys.argv: return
     import terrain_dem
     HERE.mkdir(exist_ok=True); X, Z, z, _ = terrain_dem.raw_dem(); raw = geo.Grid(z, X[0, 0], Z[0, 0], terrain_dem.S); ice.GEOID = geoid()
