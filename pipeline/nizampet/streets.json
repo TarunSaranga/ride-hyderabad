@@ -1,0 +1,502 @@
+{
+ "_": "Telugu: written by sound from the names in OpenStreetMap, as in the neighbouring sections; Nizampet, Pragathi Nagar and KTR Colony as there. Needs a look by somebody who reads Telugu. places: the name on a sign in a street that has none on the map: parts of town after OpenStreetMap and the open list of places (Overture). along: trees seen on photographs of Mapillary (CC BY-SA 4.0, looked at only) of 12 April 2026 along Pragathi Nagar Road: young peepals in the narrow divider beside the lake, copperpod in flower, pongamia and rain trees in the gardens and on the bare earth before the shops, their crowns closing over the lanes in the north; kinds by eye. Yellammabanda Road: February 2021. guess: how far they stand apart.",
+ "names": {
+  "Pragathi Nagar Road": [
+   "ప్రగతి నగర్ రోడ్డు",
+   "Pragathi Nagar Road"
+  ],
+  "KNR Green Valley Road": [
+   "కేఎన్‌ఆర్ గ్రీన్ వ్యాలీ రోడ్డు",
+   "KNR Green Valley Road"
+  ],
+  "KTR Colony Road No. 5": [
+   "కేటీఆర్ కాలనీ రోడ్ నం. 5",
+   "KTR Colony Road No. 5"
+  ],
+  "KTR Colony Road No. 2": [
+   "కేటీఆర్ కాలనీ రోడ్ నం. 2",
+   "KTR Colony Road No. 2"
+  ],
+  "Katla Road": [
+   "కట్ల రోడ్డు",
+   "Katla Road"
+  ],
+  "Nizampet Road": [
+   "నిజాంపేట్ రోడ్డు",
+   "Nizampet Road"
+  ],
+  "Vertex Lake View Road": [
+   "వర్టెక్స్ లేక్ వ్యూ రోడ్డు",
+   "Vertex Lake View Road"
+  ],
+  "KNR Factory Road": [
+   "కేఎన్‌ఆర్ ఫ్యాక్టరీ రోడ్డు",
+   "KNR Factory Road"
+  ],
+  "Road No. 1": [
+   "రోడ్ నం. 1",
+   "Road No. 1"
+  ],
+  "Road No. 2": [
+   "రోడ్ నం. 2",
+   "Road No. 2"
+  ],
+  "Road No. 3A": [
+   "రోడ్ నం. 3A",
+   "Road No. 3A"
+  ],
+  "Road No. 3B": [
+   "రోడ్ నం. 3B",
+   "Road No. 3B"
+  ],
+  "Road No. 4": [
+   "రోడ్ నం. 4",
+   "Road No. 4"
+  ],
+  "Road No. 4A": [
+   "రోడ్ నం. 4A",
+   "Road No. 4A"
+  ],
+  "Road No. 4B": [
+   "రోడ్ నం. 4B",
+   "Road No. 4B"
+  ],
+  "Road No. 5": [
+   "రోడ్ నం. 5",
+   "Road No. 5"
+  ],
+  "Road No. 5A": [
+   "రోడ్ నం. 5A",
+   "Road No. 5A"
+  ],
+  "Road No. 5B": [
+   "రోడ్ నం. 5B",
+   "Road No. 5B"
+  ],
+  "Road No. 5C": [
+   "రోడ్ నం. 5C",
+   "Road No. 5C"
+  ],
+  "Road No. 6": [
+   "రోడ్ నం. 6",
+   "Road No. 6"
+  ],
+  "Road No. 6A": [
+   "రోడ్ నం. 6A",
+   "Road No. 6A"
+  ],
+  "Road No. 6B": [
+   "రోడ్ నం. 6B",
+   "Road No. 6B"
+  ],
+  "Road No. 6C": [
+   "రోడ్ నం. 6C",
+   "Road No. 6C"
+  ],
+  "Road No. 7": [
+   "రోడ్ నం. 7",
+   "Road No. 7"
+  ],
+  "Road No. 7A": [
+   "రోడ్ నం. 7A",
+   "Road No. 7A"
+  ],
+  "Road No. 7B": [
+   "రోడ్ నం. 7B",
+   "Road No. 7B"
+  ],
+  "Road No. 7C": [
+   "రోడ్ నం. 7C",
+   "Road No. 7C"
+  ],
+  "Road No. 8": [
+   "రోడ్ నం. 8",
+   "Road No. 8"
+  ],
+  "Road No. 9": [
+   "రోడ్ నం. 9",
+   "Road No. 9"
+  ],
+  "Road No. 9A": [
+   "రోడ్ నం. 9A",
+   "Road No. 9A"
+  ],
+  "Road No. 9C": [
+   "రోడ్ నం. 9C",
+   "Road No. 9C"
+  ],
+  "Road No. 10": [
+   "రోడ్ నం. 10",
+   "Road No. 10"
+  ],
+  "Road No. 10-C": [
+   "రోడ్ నం. 10-C",
+   "Road No. 10-C"
+  ],
+  "Road No. 10C": [
+   "రోడ్ నం. 10C",
+   "Road No. 10C"
+  ],
+  "Road No. 10T": [
+   "రోడ్ నం. 10T",
+   "Road No. 10T"
+  ],
+  "Eswar Villas Road": [
+   "ఈశ్వర్ విల్లాస్ రోడ్డు",
+   "Eswar Villas Road"
+  ],
+  "Lake View Colony Road": [
+   "లేక్ వ్యూ కాలనీ రోడ్డు",
+   "Lake View Colony Road"
+  ],
+  "People's Hospital Road": [
+   "పీపుల్స్ హాస్పిటల్ రోడ్డు",
+   "People's Hospital Road"
+  ],
+  "Dollar Hills Road": [
+   "డాలర్ హిల్స్ రోడ్డు",
+   "Dollar Hills Road"
+  ],
+  "Aditya Hills Road No. 1": [
+   "ఆదిత్య హిల్స్ రోడ్ నం. 1",
+   "Aditya Hills Road No. 1"
+  ],
+  "INCOIS Road": [
+   "ఇన్‌కాయిస్ రోడ్డు",
+   "INCOIS Road"
+  ],
+  "Yellammabanda Road": [
+   "ఎల్లమ్మబండ రోడ్డు",
+   "Yellammabanda Road"
+  ],
+  "Baptist Church Street": [
+   "బాప్టిస్ట్ చర్చ్ వీధి",
+   "Baptist Church Street"
+  ],
+  "60 Ft Road": [
+   "60 అడుగుల రోడ్డు",
+   "60 Ft Road"
+  ],
+  "Main Road-I": [
+   "మెయిన్ రోడ్-1",
+   "Main Road-I"
+  ],
+  "Shivalayam Road": [
+   "శివాలయం రోడ్డు",
+   "Shivalayam Road"
+  ],
+  "Rajiv Gruhakalpa Main Road": [
+   "రాజీవ్ గృహకల్ప మెయిన్ రోడ్డు",
+   "Rajiv Gruhakalpa Main Road"
+  ],
+  "Baptist Road": [
+   "బాప్టిస్ట్ రోడ్డు",
+   "Baptist Road"
+  ],
+  "Sai Baba Temple Road": [
+   "సాయిబాబా టెంపుల్ రోడ్డు",
+   "Sai Baba Temple Road"
+  ],
+  "Kakatiya Hills Road": [
+   "కాకతీయ హిల్స్ రోడ్డు",
+   "Kakatiya Hills Road"
+  ],
+  "Manjera Tank Road": [
+   "మంజీరా ట్యాంక్ రోడ్డు",
+   "Manjera Tank Road"
+  ],
+  "New Block Road": [
+   "న్యూ బ్లాక్ రోడ్డు",
+   "New Block Road"
+  ],
+  "Lane No. 6A": [
+   "లేన్ నం. 6A",
+   "Lane No. 6A"
+  ],
+  "Friends Street": [
+   "ఫ్రెండ్స్ స్ట్రీట్",
+   "Friends Street"
+  ],
+  "Ambedkar Road": [
+   "అంబేద్కర్ రోడ్డు",
+   "Ambedkar Road"
+  ],
+  "Hill Crest Society Road": [
+   "హిల్ క్రెస్ట్ సొసైటీ రోడ్డు",
+   "Hill Crest Society Road"
+  ],
+  "Balaji Nagar Road": [
+   "బాలాజీ నగర్ రోడ్డు",
+   "Balaji Nagar Road"
+  ],
+  "Sai Jyothi Nivas Road": [
+   "సాయి జ్యోతి నివాస్ రోడ్డు",
+   "Sai Jyothi Nivas Road"
+  ],
+  "Kakatiya Nagar Road No. 2": [
+   "కాకతీయ నగర్ రోడ్ నం. 2",
+   "Kakatiya Nagar Road No. 2"
+  ],
+  "Setwin Colony Road": [
+   "సెట్విన్ కాలనీ రోడ్డు",
+   "Setwin Colony Road"
+  ],
+  "Reddy Colony Road": [
+   "రెడ్డి కాలనీ రోడ్డు",
+   "Reddy Colony Road"
+  ],
+  "Crayons School Road": [
+   "క్రేయాన్స్ స్కూల్ రోడ్డు",
+   "Crayons School Road"
+  ]
+ },
+ "places": [
+  [
+   "నిజాంపేట్",
+   "Nizampet",
+   -150,
+   -9050
+  ],
+  [
+   "నిజాంపేట్",
+   "Nizampet",
+   100,
+   -8450
+  ],
+  [
+   "నిజాంపేట్",
+   "Nizampet",
+   50,
+   -10000
+  ],
+  [
+   "ప్రగతి నగర్",
+   "Pragathi Nagar",
+   1400,
+   -9000
+  ],
+  [
+   "ప్రగతి నగర్",
+   "Pragathi Nagar",
+   1300,
+   -9800
+  ],
+  [
+   "ప్రగతి నగర్",
+   "Pragathi Nagar",
+   1750,
+   -9150
+  ],
+  [
+   "ప్రగతి నగర్",
+   "Pragathi Nagar",
+   1650,
+   -8450
+  ],
+  [
+   "ఈశ్వర్ విల్లాస్",
+   "Eswar Villas",
+   420,
+   -8200
+  ],
+  [
+   "కేటీఆర్ కాలనీ",
+   "KTR Colony",
+   -400,
+   -8300
+  ],
+  [
+   "బాలాజీ నగర్",
+   "Balaji Nagar",
+   -150,
+   -8640
+  ],
+  [
+   "మధురా నగర్",
+   "Madhura Nagar",
+   620,
+   -8850
+  ],
+  [
+   "సాయిబాబా కాలనీ",
+   "Sai Baba Colony",
+   850,
+   -9100
+  ],
+  [
+   "డాలర్ హిల్స్",
+   "Dollar Hills",
+   1194,
+   -9471
+  ],
+  [
+   "శ్రీనివాస కాలనీ",
+   "Srinivasa Colony",
+   900,
+   -7780
+  ],
+  [
+   "రాజీవ్ గృహకల్ప",
+   "Rajiv Gruhakalpa",
+   1080,
+   -9720
+  ],
+  [
+   "ఎల్లమ్మబండ",
+   "Yellammabanda",
+   2350,
+   -8050
+  ],
+  [
+   "ఎల్లమ్మబండ",
+   "Yellammabanda",
+   2300,
+   -7750
+  ],
+  [
+   "అలీప్ పారిశ్రామికవాడ",
+   "ALEAP Industrial Estate",
+   1600,
+   -10230
+  ]
+ ],
+ "along": [
+  [
+   "peepal",
+   "Pragathi Nagar Road",
+   -0.75,
+   11,
+   0.72,
+   [
+    1480,
+    -8505,
+    1560,
+    -8275
+   ]
+  ],
+  [
+   "peepal",
+   "Pragathi Nagar Road",
+   -0.75,
+   13,
+   0.62,
+   [
+    1480,
+    -8275,
+    1560,
+    -8050
+   ]
+  ],
+  [
+   "tecoma",
+   "Pragathi Nagar Road",
+   -0.75,
+   9,
+   0.9,
+   [
+    1480,
+    -8275,
+    1560,
+    -8050
+   ]
+  ],
+  [
+   "copperpod",
+   "Pragathi Nagar Road",
+   -2.0,
+   13,
+   0.95,
+   [
+    1390,
+    -8560,
+    1510,
+    -8520
+   ]
+  ],
+  [
+   "copperpod",
+   "Pragathi Nagar Road",
+   -2.3,
+   17,
+   1.05,
+   [
+    1390,
+    -9340,
+    1430,
+    -8560
+   ]
+  ],
+  [
+   "pongamia",
+   "Pragathi Nagar Road",
+   -1.6,
+   15,
+   0.95,
+   [
+    1390,
+    -9340,
+    1430,
+    -8560
+   ]
+  ],
+  [
+   "pongamia",
+   "Pragathi Nagar Road",
+   -1.4,
+   9,
+   0.95,
+   [
+    1180,
+    -10240,
+    1420,
+    -9340
+   ]
+  ],
+  [
+   "raintree",
+   "Pragathi Nagar Road",
+   -1.8,
+   31,
+   0.8,
+   [
+    1180,
+    -10240,
+    1420,
+    -9340
+   ]
+  ],
+  [
+   "pongamia",
+   "Pragathi Nagar Road",
+   3.2,
+   17,
+   0.9,
+   [
+    1180,
+    -10240,
+    1430,
+    -8560
+   ]
+  ],
+  [
+   "copperpod",
+   "Pragathi Nagar Road",
+   3.4,
+   29,
+   0.95,
+   [
+    1180,
+    -10240,
+    1430,
+    -8560
+   ]
+  ],
+  [
+   "tecoma",
+   "Yellammabanda Road",
+   -1.0,
+   14,
+   1.1
+  ]
+ ]
+}
