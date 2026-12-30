@@ -34,8 +34,10 @@ WAYS = {
     **{w: dict(lanes=3, w=13.6, fix=True, name='Moosapet Flyover') for w in FLYOVER},
 }
 
+POTS = {'Moosapet Flyover': (3.1, 9)}      # plants in clay pots along the median, one every 3.1 m, and in place of each ninth a lamp with two arms (street photos of September 2018 and January 2019)
+
 def deck_more(o):
-    if o['name'] == 'Moosapet Flyover': o.update(walk=[1.6, 0], median=1)
+    if o['name'] == 'Moosapet Flyover': o.update(walk=[1.6, 0], median=1, paint=1, rail='beams')      # paint 1: black and white blocks; a railing of red posts and three white rails along the footpath
 
 # Drawn by the models of the stations (src/landmarks/metro-stations/kukatpally.ts, balanagar.ts, moosapet.ts, bharat.ts) and of the railway (src/landmarks/moosapet-rail): foot bridges and stairs
 STATION = {*range(1480563323, 1480563354), 1410833455, 1410833456, 1410833457, 1410833458, *range(1480567593, 1480567607)}
@@ -67,9 +69,9 @@ def _lay(E, pos):
     nudge([(3620.9, -4682.3, 3618.4, -4682.8)], 8.)
     # Moosapet station: the lane beside the south-western stairs. Bharat Nagar: the street below the flyover, between the columns of the viaduct and the stairs
     nudge([(4490.3, -3842.7, 4489.4, -3842.1), (4508.1, -3814.1, 4507.2, -3813.5)])
-    nudge([(5032.3, -2825.1, 5031.8, -2825.4), (5020., -2851.3, 5019.5, -2851.6), (5007.7, -2877.2, 5007.2, -2877.5)])
+    nudge([(5032.3, -2825.1, 5031.6, -2825.5), (5020., -2851.3, 5019.5, -2851.6), (5007.7, -2877.2, 5007.2, -2877.5)])
     for e in E:
-        if e['name'] == 'Bharat Nagar Station Road' and 4985 < np.mean([p[0] for p in e['p']]) < 5045 and np.mean([p[1] for p in e['p']]) > -2925: e['w'] = e['w0'] = 5.6; e['fix'] = True
+        if e['name'] == 'Bharat Nagar Station Road' and 4985 < np.mean([p[0] for p in e['p']]) < 5060 and np.mean([p[1] for p in e['p']]) > -2925: e['w'] = e['w0'] = 5.6; e['fix'] = True
     # The lane off it passes between two columns, not through one
     k = node(4994.2, -2905.9); q = np.array([4997.8, -2898.2])
     for e in E:

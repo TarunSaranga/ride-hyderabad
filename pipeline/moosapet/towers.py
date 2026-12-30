@@ -44,7 +44,7 @@ FLATTOP = lambda col: dict(type='parapet', h=1.6, col=col)
 T, R = {}, {}
 def put(i, name, floors, h, side, crown, sure, source):
     T[i] = tower(floors, h, side, crown, sure, source, **({'name': name} if name else {})); R[i] = dict(use='apartments', style='apt_tower', lv=floors, h=h, **({'name': name} if name else {}))
-for i in ('s-marina1', 's-marina2'): put(i, 'Marina Skies', 34, 112.8, plain('#e3dfd4', '#9c938a', 'glass'), dict(type='frame', h=4.5, col='#e3dfd4'), ('measured', 'published', 'guess'), ['housiey.com', 'NASA ICESat-2'])
+for i in ('s-marina1', 's-marina2'): put(i, 'Marina Skies', 34, 112.8, plain('#e3dfd4', '#9c938a', 'glass'), dict(type='frame', h=4.5, col='#e3dfd4'), ('measured', 'published', 'guess'), ['housiey.com', 'NASA ICESat-2']); T[i]['ground']['face'] = 'panel'      # no stilts: their lift core would stand in the yard between the wings
 for i in ('s-swan1', 's-swan2'): put(i, 'Emami Swanlake', 16, 50.5, SWAN, FLATTOP(CREAM), ('estimated', 'published', 'estimated'), ['houssed.com', 'Mapillary 1765057861461353'])
 for i in ('s-white1', 's-white2', 's-white3'): put(i, None, 30, 92, WHITE, FLATTOP(PALE), ('estimated', 'counted', 'estimated'), ['Mapillary 1331960837896594', 'Sentinel-2'])
 for k in range(7): put(f's-honer{k + 1}', 'Honer Signatis', 26, 82, plain('#e6e2d8', '#a5988c', 'glass'), FLATTOP('#e6e2d8'), ('estimated', 'published', 'guess'), ['honerhomes.com', 'Sentinel-2'])

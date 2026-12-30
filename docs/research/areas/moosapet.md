@@ -23,6 +23,7 @@
 - **Four petrol stations** (`src/landmarks/petrol-stations/stations.ts`, group `fuel-moosapet`) and **16 towers of the 132 kV lines** (`src/landmarks/moosapet-power`).
 - **Edges of the streets** (`edges.json`): 134 pieces of road seen from above, hardly any paved footpath. The highway's median and the kerb of the flyover are black and white, the other dividers yellow and black (`local.py`).
 - **A steel bridge** leads from Balanagar station to Lakeshore Mall, which opened on 12 December 2025 ([Bizz Buzz](https://www.bizzbuzz.news/national/hyderabad-adds-another-landmark-mall-1200-crore-mega-project-opens-at-y-junction-1381223)); its line and height were read on photos of July 2025, good to 4 m.
+- **The Moosapet flyover** has the railing of the photos of 2018 (red posts, three white rails), black and white kerbs, plants in clay pots and lamps along the median.
 - **Small roads** beside the stations, at a petrol station and at a tower were moved by 1 to 9 m (`_lay` in `facts.py`), because their mapped lines ran into stairs, columns and pumps.
 - **Telugu names** of 23 roads and 18 parts of town (`streets.json`).
 
