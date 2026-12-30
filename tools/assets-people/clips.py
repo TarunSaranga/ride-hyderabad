@@ -23,8 +23,8 @@ class Set:
             for k in np.radians(np.arange(-60, 61, 3)): f = qrot(qaxis(u, np.full(F, k)), P[:, h + 4] - P[:, h + 2]); e = abs(np.degrees(np.arctan2(f[:, 0] * sg, np.hypot(f[:, 1], f[:, 2]))).mean() - fore) + .04 * abs(np.degrees(k)); best = (e, k) if best is None or e < best[0] else best
             m['q'][:, ch] = qmul(qaxis(u, np.full(F, best[1]))[:, None], m['q'][:, ch])
         return m
-    def walk(s, name, src_, a, b, n0, n1, fps=24, edit=None, fade=8, arms=(9., -2.), **kw):
-        m = loop(take(src_, s.J, a, b), n0, n1, fade=fade); v = m['speed']; plant(m)
+    def walk(s, name, src_, a, b, n0, n1, fps=24, edit=None, fade=8, arms=(9., -2.), cut=None, **kw):
+        m = loop(take(src_, s.J, a, b), n0, n1, fade=fade, a0=cut, a1=None if cut is None else cut + n1 + 1); v = m['speed']; plant(m)   # cut: the frame to begin at, if the best seam is not the best walk
         if not np.isfinite(m['speed']): m = loop(take(src_, s.J, a, b), n0, n1, fade=fade); m['p'][:, 1] += -min(0, (fk(m['q'], m['p'], s.J)[:, [23, 27], 1] - s.J[23, 1]).min())
         if arms: s.arms(m, *arms)
         if edit: edit(m)
@@ -66,13 +66,15 @@ class Set:
 def build(sk):
     s = Set(sk); J, man = s.J, sk == 'm'; t0 = time.time()
     # ---- on foot, all recorded
-    s.walk('walk', *(('Male1_B3_Walk', 0, None, 28, 80) if man else ('Neutral_FW', 300, 3600, 55, 80)))
-    s.walk('walk_f', *(('Neutral_FW', 300, 3600, 55, 80) if man else ('Female1_B03_Walk1', 0, None, 28, 80)))
-    s.walk('stroll', *(('ArmsBehindBack_FW', 300, 3300, 55, 90) if man else ('ArmsBySide_FW', 300, 3300, 50, 90)), arms=None if man else (8., 0.))
-    s.walk('brisk', 'Rushed_FW', 260, 1700, 40, 70)
-    s.walk('phone_walk', 'Neutral_FW', 300, 3600, 55, 80, edit=lambda m: (s.reach(m, 'R', .06, .02, -.30, (-.45, .55, -.7), (0, .75, .65)), s.nod(m, .42)))
-    s.walk('call_walk', 'OnPhoneRight_FW', 300, 3700, 55, 80, arms=None)
-    s.walk('stop_hand', *(('Male1_B3_Walk', 0, None, 28, 80) if man else ('Female1_B03_Walk1', 0, None, 28, 80)), edit=lambda m: (s.reach(m, 'R', .52, .14, -.20, (.25, .95, -.1), (.93, -.2, -.25), (.2, -1, .2)), s.nod(m, .0, .9)))
+    # every loop is one step with each foot, from where the recorded person walks most evenly (the first frame is given): a longer one had an uneven step in it, which came back every three seconds
+    M1, NE = dict(src_='Male1_B3_Walk', a=0, b=None, n0=33, n1=33, cut=55), dict(src_='Neutral_FW', a=0, b=None, **(dict(n0=40, n1=40, cut=260) if man else dict(n0=41, n1=41, cut=287)))
+    s.walk('walk', **(M1 if man else NE))
+    s.walk('walk_f', **(NE if man else dict(src_='Female1_B03_Walk1', a=0, b=None, n0=28, n1=80)))
+    s.walk('stroll', *(('ArmsBehindBack_FW', 300, 3300, 55, 90) if man else ('ArmsBySide_FW', 0, None, 38, 38)), arms=None if man else (8., 0.), cut=None if man else 527)
+    s.walk('brisk', 'Male2_B3_Walk', 0, None, 30, 30, cut=60)   # 'Rushed_FW' of 100STYLE changes its step all the time: every loop cut from it slid by 20 cm/s
+    s.walk('phone_walk', **NE, edit=lambda m: (s.reach(m, 'R', .06, .02, -.30, (-.45, .55, -.7), (0, .75, .65)), s.nod(m, .42)))
+    s.walk('call_walk', 'OnPhoneRight_FW', 0, None, 44, 44, arms=None, cut=3351)
+    s.walk('stop_hand', **(M1 if man else dict(src_='Female1_B03_Walk1', a=0, b=None, n0=28, n1=80)), edit=lambda m: (s.reach(m, 'R', .52, .14, -.20, (.25, .95, -.1), (.93, -.2, -.25), (.2, -1, .2)), s.nod(m, .0, .9)))
     s.walk('run', 'Female1_C03_Run', 0, None, 17, 24, fade=4)
     def jog(m):   # the recorded run with a shorter stride: legs and arms nearer to their mean
         for b_ in (20, 21, 24, 25, 7, 9, 14, 16): c = mean_q(m['q'][:, b_]); m['q'][:, b_] = slerp(np.broadcast_to(c, m['q'][:, b_].shape), m['q'][:, b_], .62)
@@ -81,7 +83,7 @@ def build(sk):
         h = m['p'][:, 1]; m['p'][:, 1] = h.mean() + (h - h.mean()) * .7; m['fps'] = 27; m['speed'] = m['speed'] * .5; plant(m, m['speed']); P = fk(m['q'], m['p'], J); m['p'][:, 1] -= P[:, [23, 27], 1].min() - J[23, 1]
     s.walk('jog', 'Female1_C03_Run', 0, None, 17, 24, fade=4, edit=jog, arms=(12., -12.))
     s.walk('carry', 'Male1_B20_WalkWithBox' if man else 'Female1_B20_WalkWithBox', 0, None, 28, 80, arms=(9., -8.))
-    if not man: s.walk('walk_mid', 'Male1_B3_Walk', 0, None, 28, 80)
+    if not man: s.walk('walk_mid', **M1)
     # ---- standing, recorded
     s.idle('idle', *(('Neutral_ID', 240, 780, 150, 240) if man else ('ArmsBySide_ID', 240, 780, 150, 240)))
     s.idle('idle2', *(('HandsInPockets_ID', 230, 815, 150, 240) if man else ('ArmsFolded_ID', 200, 710, 150, 240)))
@@ -169,8 +171,9 @@ def build(sk):
             F = len(m['p']); fd = np.array(fingers, float); fd /= np.linalg.norm(fd); g = np.array(at, float); o = 11 if sd == 'L' else 18
             arm_ik(m, sd, np.broadcast_to(g - fd * .072 * s.k, (F, 3)), np.broadcast_to(np.array(elbow, float), (F, 3)).copy(), np.broadcast_to(hand(J, sd, fd, palm), (F, 4))); m['q'][:, o + 1] = qmul(m['q'][:, o], np.broadcast_to(qaxis(k_ * (1 if sd == 'R' else -flip), np.radians(turn_)), (F, 4)))
         return f
-    src_w = ('Male1_B3_Walk', 0, None, 28, 80) if man else ('Neutral_FW', 300, 3600, 55, 80); g = (-(.33 if man else .31), .80, -.05); s.walk('walk_lead', *src_w, edit=held('L', g, (-.25, -1, -.25), (.1, 0, 1), (-.45, -1, .5)), grip=list(g))
-    if not man: g = (.27, 1.00, -.06); s.walk('walk_hand', *src_w, edit=held('R', g, (.62, .45, -.35), (-.2, .1, -1), (.5, -1, .45), 15.), grip=list(g))
-    os.makedirs(mh.ROOT + '/build/clips', exist_ok=True); info = {n: {k: v for k, v in c.items() if k != 'dq'} for n, c in s.c.items()}; np.savez_compressed(f'{mh.ROOT}/build/clips/{sk}.npz', J=J, info=json.dumps(info), **{n: c['dq'] for n, c in s.c.items()}); print(sk, 'rows', sum(len(c['dq']) + c['loop'] for c in s.c.values()), round(time.time() - t0, 1), 's', flush=True)
+    src_w = M1 if man else NE; g = (-(.33 if man else .31), .80, -.05); s.walk('walk_lead', **src_w, edit=held('L', g, (-.25, -1, -.25), (.1, 0, 1), (-.45, -1, .5)), grip=list(g))
+    if not man: g = (.27, 1.00, -.06); s.walk('walk_hand', **src_w, edit=held('R', g, (.62, .45, -.35), (-.2, .1, -1), (.5, -1, .45), 15.), grip=list(g))
+    print(sk, 'rows', sum(len(c['dq']) + c['loop'] for c in s.c.values()), round(time.time() - t0, 1), 's', flush=True); return s
+def save(s): os.makedirs(mh.ROOT + '/build/clips', exist_ok=True); info = {n: {k: v for k, v in c.items() if k != 'dq'} for n, c in s.c.items()}; np.savez_compressed(f'{mh.ROOT}/build/clips/{s.sk}.npz', J=s.J, info=json.dumps(info), **{n: c['dq'] for n, c in s.c.items()})
 if __name__ == '__main__':
-    for k in (sys.argv[1:] or 'mf'): build(k)
+    for k in (sys.argv[1:] or 'mf'): save(build(k))

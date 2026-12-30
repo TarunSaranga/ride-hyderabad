@@ -16,7 +16,8 @@ game uses them, which numbers are guesses, and how to connect to it.
 | `pack.ts`, `extra.ts`, `gear.ts`, `bag.ts`, `looks.ts` | bodies and clips from `public/assets/people`, clips made from them, carried things, backpack and lanyard laid on the body, clothes and their patterns |
 | `life.ts` | wind in clothes, blinking, talking lips: what is worked out from the bodies while loading, who blinks and talks when, and the shader parts for both drawers |
 | `render.ts`, `index.ts`, `riders.ts` | GPU skinning, level of detail, shadows; the System; bodies for the riders of the traffic |
-| `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs: the numbers (tested in node), and the few lines of shader that use them |
+| `gait.ts` | where in each walk the left foot is in front, so that the legs keep in step when somebody changes to another one |
+| `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs, and feet near by that stay where they were put down: the numbers (tested in node), and the few lines of shader that use them |
 | `talk.ts`, `lines.json` | what they say (120 lines of `chatter.md`, made by `bake/lines.mjs`) |
 | `standin.ts` | plain figures, only when the pack cannot be read |
 
@@ -69,7 +70,9 @@ game uses them, which numbers are guesses, and how to connect to it.
 | What | Value | Source |
 |---|---|---|
 | People in the window (radius 90 to 150 m by quality) | up to 200 | task; day curve by `street/people.md` |
-| Walking speed | the ground speed of the clip nearest to the wish of the person (men 0.86, 1.16, 1.66 m/s; women 0.72, 0.94, 1.46 at mean height) | CMU recordings behind the clips |
+| Walking speed | the ground speed of the clip nearest to the wish of the person (men 0.86, 1.17, 1.60 m/s; women 0.78, 0.94, 1.40 at size 1) | the recordings behind the clips (ACCAD, 100STYLE) |
+| Setting off | at most 2.4 m/s2, so the pace is reached within a step and a half; not for who hurries, dodges or is close to the player | guess |
+| Turning on the spot | 2.4 rad/s, a quarter turn takes two steps | guess |
 | Speed with the phone in hand | at most 1.4 times the speed of that clip (about 0.7 to 0.95 m/s) | guess |
 | Groups | 1 to 5 | `street/people.md` |
 | Gap accepted by someone who crosses | time to cross + 1 s, less for the bold | guess |
@@ -99,6 +102,27 @@ A walk clip is moved on by the distance walked, not by time: `phase += metres / 
 The recorded jog is corrected when it is loaded (`calm()`): the women's standing foot hung about 5 cm over the ground, one hand rose above the shoulder, and
 the ground speed is now that of the planted foot (men 2.57, women 2.34 m/s). One frame of the push-off still dips 2.6 cm into the ground.
 
+**One walk each, in step.** A person picks a walk by the speed they mean to go and keeps it until they are more than half as fast again as its recording. In between, speed changes the step and not the clip:
+who goes slower than the recording is drawn between the walk and the way they stand, so steps get shorter and slower together, and `phase` counts the shorter steps. That share changes quickly while one leg passes the
+other and hardly while the feet are apart, where it would push the standing foot along the ground. If somebody does change (walk to phone, walk to run), the new clip starts with the same leg in front (`gait.ts`).
+- **Stopping**: the leg in the air is put down first, and the body goes the rest of that step with it. **Starting**: from the stand into the first step, no faster than the leg can follow.
+- **Near by** (26 m, times the factor of the quality) `feet.ts` also holds the foot that carries: it stays on its spot, up to 16 cm and 50 degrees from where the clip has it. Whoever stands and turns keeps both feet down until the legs are twisted, then puts one after the other round.
+- Starts, stops and turns are made from the recorded walks and stands this way. They are not recordings of their own: the free sets have no everyday turn on the spot (ACCAD's are from a fighting stance).
+
+How far the foot that stands slides, cm/s, in the city near (-60, 255), 30 December 2026. It is the speed of the stillest joint on the ground:
+
+| | before | now | now, near by |
+|---|---|---|---|
+| walking straight on | 8.6 | 4.8 | 0.8 |
+| the same, slower than the recording | not used before | 9.7 | 2.7 |
+| changing to another walk | 107 | 22 | 4.9 |
+| starting | 57 | 31 | 11 |
+| stopping | 61 | 57 | 13 |
+| turning while walking | 33 | 25 | 11 |
+| turning on the spot | 15 | 18 | 2.4 |
+
+Changes of walk: 21 a minute for each walking person before, about 2 now. `tests/people-gait.test.ts` keeps watch over this.
+
 **Slopes and kerbs** (`feet.ts`). The clips know only level floors and a person has one height. For people within 36 m (times the factor of the quality) each foot gets the height
 and tilt of the ground under it: the knee bends, the body comes down until the lower foot reaches, saree and kurta follow the knees. The shader adds these turns and shifts of the leg
 bones to the finished pose, from a small table (96 people); who needs none keeps the clip as it is.
@@ -106,7 +130,6 @@ bones to the finished pose, from a small table (96 people); who needs none keeps
 - The game's ground knows kerbs in squares of 25 cm, whose edge is 8 cm (median) and 21 cm (worst tenth) off the drawn one, measured at 321 places round (-60, 255). For feet, `tread()` lets the 4 x 4 squares round a point vote: 4 and 8 cm.
 - Not for who sits, lies, gets off a bus or stands on a raised floor. More than 45 cm up or down is a wall or a drop, no step (guess); a foot tilts by 45 % at most (guess).
 - In the tests, on a slope of 12 %, the standing foot of a walker was up to 3.6 to 7.2 cm off the ground (by clip, up and down the slope) and is at most 1.2 cm off now; at a kerb of 17 cm the body moved up at 2.4 m/s and now at 0.5 to 1.2.
-- The clips `brisk` and `phone_walk` slide back about 12 cm where their end meets their beginning; there a foot is now and then wrong at an edge (18 of 119,000 pictures).
 - Main thread: 0.12 ms a picture for 45 people in reach, 0.14 ms for 60 (29 December 2026, software-drawn browser on a cloud machine). The cost on a graphics chip is not measured.
 
 ## Drawing

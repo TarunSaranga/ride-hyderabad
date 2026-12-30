@@ -52,6 +52,13 @@ const TAU = Math.PI * 2, wrap = (a: number) => a - TAU * Math.round(a / TAU), HA
 /** m/s by role: docs/research/street/people.md, men 1.25, women 1.18, over 60 0.95, with a child 0.90, joggers 2.2 to 2.8 */
 const speedOf = [1.24, 1.26, 1.22, 0.9, 1.0, 1.35, 2.5, 0.95, 1.0, 1.1, 0.95, 1.05, 1.1, 1.18]
 const GAIT_M = [CLIP.WALK, CLIP.STROLL, CLIP.BRISK], GAIT_F = [CLIP.WALK_F, CLIP.STROLL, CLIP.BRISK]
+/** How somebody stands who has just stopped walking like this. Who goes slower than the recording is drawn in between the two, with shorter steps. */
+const STANDS = new Int8Array(CLIPS).fill(-1); for (const [a, b] of [[CLIP.WALK, CLIP.IDLE], [CLIP.WALK_F, CLIP.IDLE], [CLIP.STROLL, CLIP.IDLE], [CLIP.BRISK, CLIP.IDLE], [CLIP.PHONE_WALK, CLIP.PHONE], [CLIP.CALL_WALK, CLIP.CALL], [CLIP.UMBRELLA_WALK, CLIP.UMBRELLA]]) STANDS[a] = b
+/** m/s2 with which people set off when nothing drives them; guess: they reach their pace within the first step and a half */ const PUSH = 2.4
+/** How fast a walk may change after g steps: hardly while the feet are far apart, or the one that stands would slide; twice as fast while one passes the other. */
+const loose = (g: number) => { const s = Math.sin(2 * Math.PI * g); return 0.1 + 1.9 * s * s }
+/** How much of a clip is seen at `mix`, and the way back. */
+export const seen = (m: number) => m * m * (3 - 2 * m), unseen = (u: number) => 0.5 - Math.sin(Math.asin(1 - 2 * u) / 3)
 export const VEH = 7 // floats per vehicle: x z heading halfLength halfWidth vx vz
 
 export class Crowd {
@@ -72,6 +79,7 @@ export class Crowd {
   yaw = new Float32Array(MAXP); yawT = new Float32Array(MAXP); lookX = new Float32Array(MAXP); lookZ = new Float32Array(MAXP); lookFor = new Float32Array(MAXP); lookIn = new Float32Array(MAXP); lookMe = new Uint8Array(MAXP)
   /** seconds, ground speed at scale 1 (0 = in place), 1 if it repeats */ clipDur = new Float32Array(CLIPS).fill(2); clipSpeed = new Float32Array(CLIPS); clipLoop = new Uint8Array(CLIPS).fill(1)
   /** metres a loop of each clip covers for each body (0 = in place), and seconds a loop takes; the owner corrects both when it picks a body */ stride = new Float32Array(MAXP * CLIPS); secs = new Float32Array(MAXP * CLIPS)
+  /** steps with the left foot in one loop of each clip, and where in them the loop begins (gait.ts); set with the two above */ laps = new Uint8Array(MAXP * CLIPS).fill(1); foot = new Float32Array(MAXP * CLIPS)
   // --- surroundings
   anchors: Anchor[] = []; doors: Door[] = []; veh = new Float32Array(VEH * 160); nVeh = 0
   /** things said, newest last: person, kind. The owner empties it. */ said = new Int32Array(64); nSaid = 0
@@ -606,13 +614,13 @@ export class Crowd {
     }
     else {
       if (st === ST.DODGE) { this.t[i] -= dt; const f = Math.exp(-dt * 4.5); this.gx[i] *= f; this.gz[i] *= f; tau = 0.06; if (this.t[i] <= 0) { this.st[i] = this.prev[i] || ST.WALK; if (this.pd[i] < 9 && this.rnd() < 0.35) { this.want[i] = CLIP.ANGRY; if (this.st[i] === ST.WALK) { this.stopFor(i, 1.8, CLIP.ANGRY) } } else if (this.st[i] !== ST.AT) this.face[i] = NaN } }
-      const k = 1 - Math.exp(-dt / tau); vx += (this.gx[i] - vx) * k; vz += (this.gz[i] - vz) * k
+      const k = 1 - Math.exp(-dt / tau), ax = (this.gx[i] - vx) * k, az = (this.gz[i] - vz) * k, a = Math.hypot(ax, az), most = st === ST.DODGE || st === ST.SCATTER || st === ST.ROW || this.hurry[i] > 0 || this.pd[i] < 2.5 || vx * vx + vz * vz > 0.6 || ax * vx + az * vz < 0 ? 1e3 : dt * PUSH, q = a > most ? most / a : 1; vx += ax * q; vz += az * q
       if (this.pd[i] < 60 && !(st === ST.AT && this.act[i] === ACT.SIT)) { this.apart(i, vx, vz, dt); vx = this.o4[0]; vz = this.o4[1] }
     }
     const v = Math.hypot(vx, vz); this.vx[i] = vx; this.vz[i] = vz; if (v > 0.004) { this.x[i] += vx * dt; this.z[i] += vz * dt; this.onDeck(i, dt) }
     // turn towards where one walks, or towards what one attends to
     const f = this.face[i], aim = f === f && (v < 0.45 || st === ST.DODGE || st === ST.FALL) ? f : v > 0.18 ? Math.atan2(vx, -vz) : this.h[i]
-    const d = wrap(aim - this.h[i]), rate = (st === ST.DODGE || st === ST.SCATTER || st === ST.FALL && this.act[i] !== 3 ? 11 : v > 0.18 ? 6 : 3.4) * dt; if (Math.abs(d) > 0.02) this.h[i] = wrap(this.h[i] + Math.max(-rate, Math.min(rate, d * Math.min(1, dt * 9)))); this.rot[i] = d
+    const d = wrap(aim - this.h[i]), rate = (st === ST.DODGE || st === ST.SCATTER || st === ST.FALL && this.act[i] !== 3 ? 11 : v > 0.18 ? 6 : 2.4 /* a quarter turn takes two steps */) * dt; if (Math.abs(d) > 0.02) this.h[i] = wrap(this.h[i] + Math.max(-rate, Math.min(rate, d * Math.min(1, dt * 9)))); this.rot[i] = d
     // feet on what is there; every frame near by, now and then further off
     if (this.floor[i] === this.floor[i]) this.y[i] = this.floor[i]; else if (beyond(this.x[i], this.z[i]) > 0) { /* over the border: level, there is no ground to ask */ } else if (this.pd[i] < 45 || (this.frame + i) % 5 === 0) { const seat = st === ST.AT && this.act[i] === ACT.SIT && this.anc[i] >= 0 ? this.anchors[this.anc[i]] : null, g = seat && seat.kind === ANCHOR.SEAT ? seat.y /* a bench is level where the ground is not */ : this.w.height(this.x[i], this.z[i], this.rise[i] ? this.y[i] - 0.3 : this.y[i]) + (this.rise[i] ? this.climb(i) : 0), e = g - this.y[i]; this.y[i] = Math.abs(e) > 1.2 ? g : this.y[i] + e * Math.min(1, dt * (this.pd[i] < 45 ? 14 : 70)) }
     // head
@@ -632,29 +640,58 @@ export class Crowd {
     if (this.enrolled[i]) { this.dazed[i] = 0; this.vx[i] = this.vz[i] = 0; this.st[i] = ST.ROW; this.rowUp?.(i) }
     else { this.vx[i] = this.vz[i] = 0; this.look(i, this.lx, this.lz, 4, 1); this.strip[i] = this.strip[i] >= 0 && this.net.get(this.strip[i]) ? this.strip[i] : this.stripAt(this.x[i], this.z[i], 40); if (this.strip[i] >= 0) { if (this.lead[i] !== i) { this.lead[i] = i; this.size[i] = 1; this.rank[i] = 0 } if (this.dazed[i]) { this.dazed[i] = 0; this.st[i] = ST.WALK; this.run(i, this.lx, this.lz, this.between(3, 5)); return } this.stopFor(i, 2.4, CLIP.ANGRY); this.say(i, SAY.HIT) } else this.gone(i, 1) }
   }
-  /** Starts a clip. Walks and runs keep step with each other; an urgent clip may cut into a running blend. */
+  /** Starts a clip. Walks and runs keep the same leg in front; an urgent clip may cut into a running blend. */
   play(i: number, c: number, fade = 0.25, urgent = false) {
-    if (this.ca[i] === c) return; if (this.mix[i] < 1 && !urgent) { if (this.cb[i] === c) { const p = this.pa[i]; this.pa[i] = this.pb[i]; this.pb[i] = p; this.cb[i] = this.ca[i]; this.ca[i] = c; this.mix[i] = 1 - this.mix[i] } return }
-    if (this.mix[i] > 0.5) { this.cb[i] = this.ca[i]; this.pb[i] = this.pa[i] } const both = this.clipSpeed[this.cb[i]] > 0 && this.clipSpeed[c] > 0; this.ca[i] = c; this.pa[i] = both ? this.pb[i] : this.clipLoop[c] ? this.seed[i] % 97 / 97 : 0; this.mix[i] = 0; this.fadeT[i] = fade
+    const a = this.ca[i], b = this.cb[i], S = this.clipSpeed; if (a === c) return
+    if (this.mix[i] < 1 && !urgent) { if (b === c || S[a] > 0 && S[c] <= 0 && STANDS[a] === b) { const p = this.pa[i]; this.pa[i] = this.pb[i]; this.pb[i] = p; this.cb[i] = a; this.ca[i] = b; this.mix[i] = 1 - this.mix[i] } return } // who stops comes to a stand first
+    if (this.mix[i] > 0.5) { this.cb[i] = this.ca[i]; this.pb[i] = this.pa[i] } const e = this.cb[i]; this.ca[i] = c; this.mix[i] = 0; this.fadeT[i] = fade
+    this.pa[i] = S[c] > 0 ? this.inStep(i, c, S[e] > 0 ? this.count(i, e, this.pb[i]) : this.seed[i] & 1 ? 0.25 : 0.75) : this.clipLoop[c] ? this.seed[i] % 97 / 97 : 0
   }
+  /** Steps with the left foot since clip c began at a moment when it was far ahead; .25 and .75: one leg passes the other. */
+  private count(i: number, c: number, p: number) { const o = i * CLIPS + c; return p * this.laps[o] - this.foot[o] }
+  /** Where clip c has the legs as they are after g steps. */
+  private inStep(i: number, c: number, g: number) { const o = i * CLIPS + c, p = (g + this.foot[o]) / this.laps[o]; return p - Math.floor(p) }
   private anim(dt: number) {
     const S = this.clipSpeed, L = this.clipLoop
     for (let i = 0; i < this.max; i++) {
-      const st = this.st[i]; if (!st) continue; const v = Math.hypot(this.vx[i], this.vz[i]), o = i * CLIPS
+      const st = this.st[i]; if (!st) continue; const v = Math.hypot(this.vx[i], this.vz[i]), o = i * CLIPS; let c = this.ca[i]
       if (st !== ST.FALL && st !== ST.DODGE) {
-        const cur = this.ca[i], moving = S[cur] > 0; let c: number
-        if (v > (moving ? 0.22 : 0.34)) c = v > (cur === CLIP.RUN ? 3.2 : 3.6) ? CLIP.RUN : v > (cur === CLIP.JOG || cur === CLIP.RUN ? 1.75 : 2.0) ? CLIP.JOG : this.gear[i] & GEAR.CRATE ? CLIP.CARRY : this.gear[i] & GEAR.UMBRELLA ? CLIP.UMBRELLA_WALK : this.hand[i] > 0 ? CLIP.STOP_HAND : this.grasp[i] ? (this.held[i] >= 0 ? CLIP.WALK_HAND : CLIP.WALK_LEAD) : this.gear[i] & GEAR.PHONE && this.pd[i] < 80 && st === ST.WALK ? (this.seed[i] & 3 ? CLIP.PHONE_WALK : CLIP.CALL_WALK) : this.gait(i, v, cur)
+        const cur = this.ca[i], moving = S[cur] > 0
+        if (v > (moving ? 0.16 : 0.28)) c = v > (cur === CLIP.RUN ? 3.2 : 3.6) ? CLIP.RUN : v > (cur === CLIP.JOG || cur === CLIP.RUN ? 1.75 : 2.0) ? CLIP.JOG : this.gear[i] & GEAR.CRATE ? CLIP.CARRY : this.gear[i] & GEAR.UMBRELLA ? CLIP.UMBRELLA_WALK : this.hand[i] > 0 ? CLIP.STOP_HAND : this.grasp[i] ? (this.held[i] >= 0 ? CLIP.WALK_HAND : CLIP.WALK_LEAD) : this.gear[i] & GEAR.PHONE && this.pd[i] < 80 && st === ST.WALK ? (this.seed[i] & 3 ? CLIP.PHONE_WALK : CLIP.CALL_WALK) : this.gait(i, v, cur)
         else c = st === ST.AT || st === ST.FOLLOW || st === ST.HELP || st === ST.ROW ? this.want[i] : this.hand[i] > 0 ? CLIP.STOP_HAND : CLIP.IDLE
         if (c !== CLIP.UMBRELLA_WALK && this.gear[i] & GEAR.UMBRELLA && v < 0.34 && this.act[i] !== ACT.SIT) c = CLIP.UMBRELLA
         if (st === ST.FOLLOW && !moving && v < 0.34 && !(this.gear[i] & GEAR.UMBRELLA)) { const ls = this.st[this.lead[i]]; if (ls !== ST.AT) c = CLIP.IDLE }
         this.play(i, c)
       }
-      if (dt <= 0) continue; const a = this.ca[i], b = this.cb[i]
-      this.pa[i] = this.step(this.pa[i], dt, this.stride[o + a], this.secs[o + a], L[a], v); if (this.mix[i] < 1) { this.pb[i] = this.step(this.pb[i], dt, this.stride[o + b], this.secs[o + b], L[b], v); this.mix[i] = Math.min(1, this.mix[i] + dt / this.fadeT[i]) }
+      if (dt <= 0) continue; const a = this.ca[i], b = this.cb[i], oa = o + a, ob = o + b; let m = this.mix[i]
+      if (S[a] <= 0) { // stands, or comes to a stand: the leg that is on its way is still put down beside the other
+        this.pa[i] = this.step(this.pa[i], dt, 0, this.secs[oa], L[a], v)
+        if (m < 1) {
+          let k = dt / this.fadeT[i]; if (S[b] > 0) {
+            const g = this.count(i, b, this.pb[i]), past = g + 0.25 - Math.floor((g + 0.25) * 2) / 2, left = past < 0.1 ? 0 : 0.5 - past, L = this.stride[ob] / this.laps[ob], u = 1 - seen(m), dg = Math.min(left, dt * Math.max(this.laps[ob] / this.secs[ob], v / L / Math.max(0.3, u))); this.pb[i] = this.inStep(i, b, g + dg); k *= loose(g + dg)
+            if (this.anc[i] < 0 && st !== ST.FALL) { const s = Math.max(0, dg * L * u - v * dt); this.x[i] += Math.sin(this.h[i]) * s; this.z[i] -= Math.cos(this.h[i]) * s } // the last step carries the body along
+          } else this.pb[i] = this.step(this.pb[i], dt, 0, this.secs[ob], L[b], v); this.mix[i] = Math.min(1, m + k)
+        }
+        continue
+      }
+      const la = this.stride[oa] / this.laps[oa] || 1, own = STANDS[a]
+      if (S[b] > 0 && m < 1) { // from one walk to another: one step for both legs, as long as what is drawn
+        const u = seen(m), dg = dt * v / (la * u + (this.stride[ob] / this.laps[ob] || 1) * (1 - u)), g = this.count(i, a, this.pa[i]) + dg; this.pa[i] = this.inStep(i, a, g); this.pb[i] = this.inStep(i, b, this.count(i, b, this.pb[i]) + dg); this.mix[i] = Math.min(1, m + dt / this.fadeT[i] * loose(g)); continue
+      }
+      // slower than the recording: people take shorter steps and fewer of them, both by the root of the speed
+      const quick = this.laps[oa] / this.secs[oa], w = own < 0 || c !== a && S[c] > 0 ? 1 : Math.sqrt(v / (la * quick)), goal = w > 0.97 || m < 1 && b !== own ? 1 : unseen(Math.max(0.12, w))
+      if (m >= 1 && goal < 1) { this.cb[i] = own; this.pb[i] = this.seed[i] % 97 / 97 } const k = dt / this.fadeT[i] * loose(this.count(i, a, this.pa[i])); m = this.mix[i] = m + Math.max(-k, Math.min(k, goal - m))
+      if (m < 1) this.pb[i] = this.step(this.pb[i], dt, 0, this.secs[o + this.cb[i]], 1, v)
+      this.pa[i] = this.inStep(i, a, this.count(i, a, this.pa[i]) + dt * Math.min(v / la / Math.max(0.3, seen(m)), m < 1 ? quick * 1.6 : 9))
     }
   }
-  /** The walking clip whose own speed is nearest, so that no cycle has to be played much too fast or slow; the present one keeps a small lead. */
-  private gait(i: number, v: number, cur: number) { const o = i * CLIPS, g = this.fem[i] ? GAIT_F : GAIT_M; let best: number = g[0], bs = 1e9; for (let k = 0; k < g.length; k++) { const c = g[k], q = this.stride[o + c]; if (q <= 0) continue; const e = Math.abs(Math.log(v * this.secs[o + c] / q)) - (c === cur ? 0.14 : 0); if (e < bs) { bs = e; best = c } } return best }
+  /** The walk somebody keeps: the one that suits how fast they mean to go. They change it only when their speed is far out of its range, not with every person they pass. */
+  private gait(i: number, v: number, cur: number) {
+    const o = i * CLIPS, G = this.fem[i] ? GAIT_F : GAIT_M, pace = (c: number) => this.stride[o + c] / this.secs[o + c], has = cur === G[0] || cur === G[1] || cur === G[2]
+    if (has) { const r = v / pace(cur); if (r < 1.5 && (cur !== CLIP.BRISK || r > 0.3)) return cur }
+    const aim = has ? v : Math.max(v, Math.min(2, Math.hypot(this.gx[i], this.gz[i]))); let best: number = G[0], bs = 1e9
+    for (let k = 0; k < 3; k++) { const q = pace(G[k]); if (!(q > 0)) continue; const e = Math.log(aim / q), d = e > 0 ? e * 1.25 : -e; if (d < bs) { bs = d; best = G[k] } } return best
+  }
   private step(p: number, dt: number, stride: number, d: number, loop: number, v: number) { p += stride > 0 ? dt * v / stride : dt / d; return loop ? p - Math.floor(p) : Math.min(1, p) }
 
   // ------------------------------------------------------------------ who is about
