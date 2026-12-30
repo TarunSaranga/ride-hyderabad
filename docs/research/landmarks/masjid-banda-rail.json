@@ -1,0 +1,48 @@
+{
+  "id": "masjid-banda-rail",
+  "iouGate": false,
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Two tracks through the section, 2,498 m each",
+      "value": "plan of the tracks",
+      "evidence": "measured",
+      "source": "OpenStreetMap, railway=rail"
+    },
+    {
+      "what": "Height of the rails",
+      "value": "14.1 to 21.4 m on the map's scale (560 m above the sea = 0), steepest 1.73 %. They begin at the heights the tracks have next door, in Chandanagar and at Hafeezpet; between them one place where the laser met the stones and the ground of the map",
+      "evidence": "estimated",
+      "source": "NASA ICESat-2 ATL03, 6 December 2021, at (-3965, -5079): 15.5; the rails lie at 15.8 there (pipeline/masjid-banda/ground_points.csv, note \"railway\")"
+    },
+    {
+      "what": "Lane below the railway at (-3535, -4948), called Vaishali Nagar underpass in the papers",
+      "value": "place and direction",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/824830122; narrow and under water after heavy rain: Siasat, 15 July 2026"
+    },
+    {
+      "what": "Its headroom 3.6 m, width 6.4 m and slopes of 9 %",
+      "value": "seen by nobody",
+      "evidence": "guess"
+    },
+    {
+      "what": "Foot path along a culvert at (-3841, -5002)",
+      "value": "left out: the map has a tunnel 1.1 m below the rails, and nobody has seen it",
+      "evidence": "guess",
+      "source": "https://www.openstreetmap.org/way/846895215"
+    },
+    {
+      "what": "Electrified: masts and wires",
+      "value": "the line is; places of the masts, 58 m apart, and their shape follow Hafeezpet, the next station east",
+      "evidence": "guess",
+      "source": "docs/research/landmarks/hafizpet-station.md"
+    },
+    {
+      "what": "Slope of the bank",
+      "value": "1 in 1.5",
+      "evidence": "guess"
+    }
+  ]
+}

@@ -1,15 +1,16 @@
 """Street furniture and plants of a new section, by the rules of town.py.   HYD_AREA=<id> python pipeline/section/streets.py
 
 What was seen on the spot goes into pipeline/<area>/streets.json, all optional: "names" {road: [Telugu, English]} for the street signs, "places" [[Telugu, English, x, z]] (a road without
-a name gets the nearest one within a kilometre), "seen" [[kind, x, z, room in metres]], "trees" [[kind, x, z, size]], "rows" [[kind, [x, z], [x, z], step, size]].
+a name gets the nearest one within a kilometre), "seen" [[kind, x, z, room in metres]], "trees" [[kind, x, z, size]], "rows" [[kind, [x, z], [x, z], step, size]],
+"along" [[kind, road, metres from its kerb (below 0: in the divider), step, size, [x0, z0, x1, z1]]] for trees all along a road, "pylons" [[[x, z], ...]] for a power line that the map lacks.
 What a landmark keeps free stands in data/dossier/clear/<landmark>.json: rings "plants" and "props" (nothing grows or stands there), "paved" (no grass either)."""
 import json, os, sys, zlib
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from shapely import LineString, Polygon
-from geo import AREA, ROOT, TX0, TX1, TZ0, TZ1, Clock, load_osm, way_xz
-from town import Town, pillars, sample
+from geo import AREA, ROOT, TX0, TX1, TZ0, TZ1, Clock, heading, load_osm, way_xz
+from town import MEDIAN, Town, pillars, sample
 
 f = Path(ROOT, 'pipeline', AREA, 'streets.json'); KNOWN = json.loads(f.read_text()) if f.exists() else {}
 
@@ -25,6 +26,45 @@ def kept(key):
     R = [r for f in sorted(Path(ROOT, 'data/dossier/clear').glob('*.json')) for r in json.loads(f.read_text()).get(key, [])]
     return [r for r in R if any(TX0 <= x < TX1 and TZ0 <= z < TZ1 for x, z in r)]
 
+def power(t):
+    """Lattice towers and wires of the overhead power lines: OpenStreetMap's lines (a tower at every corner of the line) and those of "pylons". The model is one of 24 m with three pairs of arms;
+    guess: towers of 220,000 volts and more are 1.35 times as large. A line that goes on next door ends at its last tower here."""
+    L = [(way_xz(w), 1.35 if any(v.isdigit() and int(v) >= 200000 for v in w['tags'].get('voltage', '').split(';')) else 1.) for w in load_osm('lines') if w['type'] == 'way' and w.get('tags', {}).get('power') == 'line' and len(w.get('geometry') or []) > 1]
+    L += [(np.array(p, float), 1.) for p in KNOWN.get('pylons', [])]; n = 0
+    for p, k in L:
+        last = None
+        for i, (x, z) in enumerate(p):
+            a, b = p[max(i - 1, 0)], p[min(i + 1, len(p) - 1)]; h = heading(*(b - a)); at = None
+            if t.ours(x, z):
+                for r, w in [(0, 0)] + [(r, w) for r in (1, 2, 3, 4.5, 6, 8) for w in range(0, 360, 30)]:
+                    u, v = x + r * np.cos(np.radians(w)), z + r * np.sin(np.radians(w)); q = t.missed.copy()
+                    if t.add('pylon', u, v, h, 1.75 * k, scale=k): at = (u, v, h, t.height(u, v)); n += 1; break
+                    t.missed = q
+            if at and last:
+                far = float(np.hypot(at[0] - last[0], at[1] - last[1])); same = np.cos(np.radians(at[2] - last[2])) > 0
+                for y, r in ((16.3, 2.6), (18.9, 2.3), (21.5, 2.)):
+                    for s in (-1, 1):
+                        (x0, z0), (x1, z1) = ((q[0] + np.cos(np.radians(q[2])) * r * k * d, q[1] + np.sin(np.radians(q[2])) * r * k * d) for q, d in ((last, s), (at, s if same else -s)))
+                        if far < 420: t.put('wire', x0, last[3] + y * k, z0, heading(x1 - x0, z1 - z0), float(np.hypot(x1 - x0, z1 - z0)), (at[3] - last[3], 1))
+            last = at
+    print(n, 'towers of', len(L), 'power lines', flush=True)
+
+
+def along(t):
+    """Trees seen all along a road, one row on each side of it or in its divider."""
+    for kind, road, off, step, size, *where in KNOWN.get('along', []):
+        n, done = 0, []
+        for i in t.low:
+            e, line = t.edges[i], t.lines[i]
+            if e['name'] != road or off < 0 and not e['oneway']: continue
+            for d in np.arange(t.rng.uniform(2, step), line.length - 3, step):
+                for side in ((-1,) if off < 0 else (1,) if e['oneway'] else (1, -1)):
+                    x, z, _ = sample(line, d + t.rng.uniform(-1, 1), side * (e['w'] / 2 + abs(off)))
+                    if where and not (where[0][0] < x < where[0][2] and where[0][1] < z < where[0][3]) or off < 0 and t.surface(x, z) not in MEDIAN or any((x - u) ** 2 + (z - v) ** 2 < (.8 * step) ** 2 for u, v in done[-400:]): continue
+                    if t.plant(kind, x, z, size * t.rng.uniform(.85, 1.15), hand=True): n += 1; done.append((x, z))
+        print(n, kind, 'along', road, flush=True)
+
+
 def main():
     c = Clock(); t = Town(zlib.crc32(AREA.encode()) % 10 ** 6, pillars(AREA)); c('ground, roads, houses, pillars')
     for w in load_osm('lines'):      # yards of schools, temples and hospitals stay as they are mapped; only what was seen stands there
@@ -37,11 +77,12 @@ def main():
     t.clear += [Polygon(way_xz(w)).buffer(-4) for w in load_osm('land') if w['type'] == 'way' and w.get('tags', {}).get('natural') == 'water' and len(w.get('geometry') or []) > 3]      # no trees in the bed of a lake, also where it is dry today
     weeds, paved = kept('plants'), kept('paved'); t.clear += [Polygon(r).buffer(0) for r in weeds + paved + kept('props')]
     for kind, x, z, r in KNOWN.get('seen', []): t.seen(kind, x, z, r)
+    power(t)
     t.transit(); t.streets(name_of(t)); t.write_props(); c('furniture')
     for k, x, z, s in KNOWN.get('trees', []): t.plant(k, x, z, s, hand=True) or print('   no room for the', k, x, z)
     for k, a, b, step, s in KNOWN.get('rows', []):
         l = LineString([a, b])
         for d in np.arange(1, l.length, step): x, z, _ = sample(l, d, t.rng.uniform(-.8, .8)); t.plant(k, x, z, s * t.rng.uniform(.85, 1.15), hand=True)
-    t.curbs(); t.shores(); t.wild(20261213); t.write_plants(weeds + paved, len(weeds)); c('plants')
+    along(t); t.curbs(); t.shores(); t.wild(20261213); t.write_plants(weeds + paved, len(weeds)); c('plants')
 
 if __name__ == '__main__': main()
