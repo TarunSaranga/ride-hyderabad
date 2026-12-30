@@ -21,7 +21,7 @@ import { drawer } from './drawer'
 import { Feet, pack, tread } from './feet'
 import { dress } from './looks'
 import { ROLE } from './day'
-import { BLINKS, face, lids, MOUTH, mouth, turned } from './life'
+import { BLINKS, face, leant, lids, MOUTH, mouth, turned } from './life'
 import { Spots } from './spots'
 import { Links } from './links'
 import { Animals, BEAST, BODY, MAXA } from './animals'
@@ -144,7 +144,7 @@ function draw(ctx: Ctx, dt: number) {
     X[o] = x; X[o + 1] = y; X[o + 2] = z; X[o + 3] = c.h[i]; X[o + 4] = ra; X[o + 5] = rb; X[o + 6] = t * t * (3 - 2 * t); X[o + 7] = size[i]; X[o + 8] = c.yaw[i]; X[o + 9] = c.fade[i]; X[o + 10] = pivot[pv]; X[o + 11] = pivot[pv + 1]
     let turn = 1; const doll = L ? L.row(i) : -1; if (doll >= 0) { const w = L!.out(i), u = w * w * (3 - 2 * w); X[o + 4] = c.mix[i] > 0.5 || w <= 0 ? ra : rb; X[o + 5] = P.rows + doll; X[o + 6] = u; if (w <= 0) X[o + 4] = X[o + 5]; X[o + 8] *= u; turn = u }
     X[o + 15] = 0; if (F) { X[o + 15] = pack(F.step(i, c, sk, a, b, c.pa[i], c.pb[i], ra, rb, X[o + 6], size[i], footing(c, i, dist, sure), dt, dist < still ? Math.min(1, (still - dist) / 5) : 0), F.y - y); X[o + 1] = F.y }
-    X[o + 28] = c.hurt[i]; X[o + 29] = c.seed[i] % 997 / 997 + turned(c.twist[i] * turn, c.eye[i] * turn); X[o + 30] = nose[mesh[i] * 2]; X[o + 31] = nose[mesh[i] * 2 + 1]
+    X[o + 28] = leant(c.hurt[i], c.lean[i] * turn); X[o + 29] = c.seed[i] % 997 / 997 + turned(c.twist[i] * turn, c.eye[i] * turn); X[o + 30] = nose[mesh[i] * 2]; X[o + 31] = nose[mesh[i] * 2 + 1]
     const flat = c.st[i] === ST.FALL && c.act[i] > 0 && c.act[i] !== 4; X[o + 12] = dist < 60 ? 1 : 0.7; X[o + 13] = flat ? 0.75 : 0.42 * c.tall[i]; X[o + 14] = flat ? 1.3 : 1
     if (seen) {
       const px1 = 1.7 * H / Math.max(0.5, dist) * K; let l = px1 > 250 ? 0 : px1 > 105 ? 1 : px1 > 42 ? 2 : 3; if (lodOf[i] < 4 && l !== lodOf[i]) { const u = px1 * (l > lodOf[i] ? 1.12 : 0.9), l2 = u > 250 ? 0 : u > 105 ? 1 : u > 42 ? 2 : 3; if (l2 === lodOf[i]) l = l2 } lodOf[i] = l; l = Math.min(l, m.lods.length - 1); X[o + 19] = l ? 0 : features(c, i, ctx.env.u.time.value, doll >= 0 ? X[o + 6] : 0) // nobody sees a blink from farther away
