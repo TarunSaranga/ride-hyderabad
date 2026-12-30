@@ -8,7 +8,7 @@ import plan from './plan.json' with { type: 'json' }
  * Sources and guesses: docs/research/landmarks/nh65-divider.json.
  */
 type P = readonly [number, number]
-const HIGH = 0.85, HALF = 0.11, STRIPE = 1.05, LONG = 120, COLS = [0x4b4c4e, 0x9b9c9a]
+const HIGH = 0.85, HALF = 0.11, STRIPE = 1.05, LONG = 120, COLS = [0x26272a, 0x6e706f]
 interface Row { p: P; /** outward, as a mitre: longer at a corner */ n: P; s: number }
 /** Points of a closed ring (its inside to the right on the map) about `step` metres apart, its corners among them, each with the direction away from the ring's inside. */
 function round(ring: readonly P[], step: number): Row[] {
@@ -21,7 +21,7 @@ const rings = (plan.walls as unknown as readonly (readonly P[])[]).map(r => roun
 function wall(m: Mesher, ctx: Ctx, y: number, at: P, rows: readonly Row[], near: boolean) {
   const ground = rows.map(r => ctx.ground.base(r.p[0], r.p[1]) - y), v = (i: number, k: number, h: number): V3 => [rows[i].p[0] + rows[i].n[0] * k * HALF - at[0], ground[i] + h, rows[i].p[1] + rows[i].n[1] * k * HALF - at[1]], last = rows.length - 1
   for (let c = 0; c < (near ? 2 : 1); c++) {
-    m.look({ tex: near ? TEX.plaster_stained : TEX.concrete, col: near ? COLS[c] : 0x737473, rough: 0.92, age: 0.75 })
+    m.look({ tex: near ? TEX.plaster_stained : TEX.concrete, col: near ? COLS[c] : 0x4c4e4f, rough: 0.92, age: 0.75 })
     for (let i = near ? c : 0; i < last; i += near ? 2 : 8) { const j = Math.min(last, i + (near ? 1 : 8)), a = rows[i].s, b = rows[j].s; for (const k of [1, -1]) if (k > 0) m.quad(v(j, k, -0.3), v(i, k, -0.3), v(i, k, HIGH), v(j, k, HIGH), b, 0, a, HIGH + 0.3); else m.quad(v(i, k, -0.3), v(j, k, -0.3), v(j, k, HIGH), v(i, k, HIGH), a, 0, b, HIGH + 0.3); m.quad(v(j, 1, HIGH), v(i, 1, HIGH), v(i, -1, HIGH), v(j, -1, HIGH), b, 0, a, 2 * HALF) }
   }
 }
