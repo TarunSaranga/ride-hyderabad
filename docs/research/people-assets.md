@@ -88,6 +88,8 @@ Clips: idle, walk, ride_cycle, ride_scooter, ride_bike, ride_classic, wave (`rid
 ## Baking and publishing
 `zsh tools/assets-people/bake-all.sh` bakes all 22 bodies (two at a time, 15 to 30 s each on an idle machine), packs them into `build/pack`, copies the pack to `public/assets/people`, runs the people and bike
 tests and puts the old files back if a test fails or the folder exceeds 7 MB. With names it bakes only those: `... bake-all.sh kurti abaya`. `DRY=1` prints the commands. Log: `data/raw/people/build/bake.log`.
+**One motion only**: `python tools/assets-people/add.py brisk` bakes the named clips and puts them into the pack that is there, in seconds, with nothing but numpy, scipy and the recordings in `data/raw/people/mocap` (`zipget.py` fetches single takes out of the big archives).
+Walks are loops of one step with each foot. `cut` in `clips.py` names the first frame where the best seam is not the best walk; look at the slide that is printed, and at `tests/people-gait.test.ts`.
 Changes of colours in `looks(...)` need no bake, only `node tools/heavy.mjs cpu -- data/raw/people/venv/bin/python tools/assets-people/pack.py people`. The packer lifts the skin colours of bodies whose painted skin is darker than the rest (`face_gain`).
 The game colours most people itself (`src/people/looks.ts`, `dress()`); palettes made here show on uniforms and on about one person in five.
 

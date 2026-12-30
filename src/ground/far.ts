@@ -35,7 +35,7 @@ export class FarGround {
   async init() {
     const g = this.ctx.ground, half = this.ctx.quality.small ? '.s.webp' : '.webp'; if (!g.nx) return
     const [ring, rb, bb, ...over] = await Promise.all([picture(half === '.webp' ? ringUrl : ringSmall), binary(ringBin), binary(blocksBin), ...AREAS.map(a => OVER[`./far/over-${a.id}${half}`]).map(u => u ? picture(u) : null)]); this.ctx.assets.bytes += ring.bytes + rb.byteLength + bb.byteLength + over.reduce((n, o) => n + (o?.bytes ?? 0), 0); early(this.ctx, ring.t, ...over.map(o => o?.t))
-    const own = (x: number, z: number) => g.h[Math.max(0, Math.min(g.nz - 1, Math.round((z - g.z0) / g.step))) * g.nx + Math.max(0, Math.min(g.nx - 1, Math.round((x - g.x0) / g.step)))] / 100, X1 = g.x0 + (g.nx - 1) * g.step, Z1 = g.z0 + (g.nz - 1) * g.step
+    const own = (x: number, z: number) => g.base(x, z), X1 = g.x0 + (g.nx - 1) * g.step, Z1 = g.z0 + (g.nz - 1) * g.step
     const f = new Float32Array(HN * HM); for (let v = 0, k = 0; v < HM; v++) for (let u = 0; u < HN; u++) f[k++] = own(HX + u * HS, HZ + v * HS)
     const ht = new DataTexture(f, HN, HM, RedFormat, FloatType); ht.minFilter = ht.magFilter = NearestFilter; ht.needsUpdate = true
     TILES.forEach((t, k) => { const a = (t.i * TILE - HX) / HS, b = (t.j * TILE - HZ) / HS; let l = 1e9, h = -1e9; for (let v = 0; v <= 16; v++) for (let u = 0; u <= 16; u++) { const y = f[(b + v) * HN + a + u]; l = Math.min(l, y); h = Math.max(h, y) } this.lo[k] = l; this.hi[k] = h })

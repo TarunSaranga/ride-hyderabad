@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 import { CALM, HERE, LIMIT, covers, next, plan, rises, spot, type Eye, type Spot } from '../src/landmarks/plan.ts'
+import { MeshoptSimplifier } from 'meshoptimizer'
+import { thinner } from '../src/landmarks/thin.ts'
 import { hasWorld, loadWorld, where } from './ride-world.ts'
 
 /**
@@ -17,12 +19,13 @@ const NEW: [string, number, number, number][] = [['cyber-gateway', -745, -984, 1
 /** Building for the first time took 0.4 to 1.2 millionths of a second per triangle on this Mac (25 December, node); a slower one is given twice the most. */
 const MS = 0.0024, SLICE = 2, HZ = 60
 
+await MeshoptSimplifier.ready
 const world = hasWorld ? await loadWorld({ solids: false }) : null
 const places = async (): Promise<Spot[]> => {
   const { Mesher } = await import('../src/core/mesh.ts'), dir = new URL('../src/landmarks/', import.meta.url), out: Spot[] = [], { ground, roads, solids } = world!, ctx: any = { ground, roads, solids, env: { hour: 16, night: 0 }, quality: { level: 2, p: {} }, params: new URLSearchParams() }
   for (const id of readdirSync(dir)) { if (id.startsWith('zz') || !existsSync(new URL(`${id}/index.ts`, dir))) continue
     const mod: any = await import(new URL(`${id}/index.ts`, dir).href); for (const l of mod.each ?? [mod.default]) { const y = ground.base(l.at[0], l.at[1]), make = (fs: any[]) => { const m = new Mesher(); try { for (const f of fs) f(m, ctx, y) } catch { return null } return m }, more = [...(l.close ? [l.close.bind(l)] : []), ...(l.closeParts ?? [])], far = make([l.far.bind(l)])
-      const s = spot(l.id, l.at[0], l.at[1], l.r, l.reach, l.closeReach, more.length > 0, far?.tris, far ? covers(far.out(), l.at[0], l.at[1]) : [], far ? rises(far.out()) : undefined); s.near = make([l.near.bind(l), ...(l.parts ?? [])])?.tris || s.near; if (more.length) s.close = make(more)?.tris || s.close; out.push(s) } }
+      const s = spot(l.id, l.at[0], l.at[1], l.r, l.reach, l.closeReach, more.length > 0, far?.tris, far ? covers(far.out(), l.at[0], l.at[1]) : [], far ? rises(far.out()) : undefined); if (far && l.id !== 'cable-bridge') { const parts = far.out().filter(b => b.ni), had: number[] = [far.tris]; s.form = k => had[k] ??= parts.reduce((n, b) => n + thinner(MeshoptSimplifier, b.pos, b.att, b.index, k).length / 3, 0) } s.near = make([l.near.bind(l), ...(l.parts ?? [])])?.tris || s.near; if (more.length) s.close = make(more)?.tris || s.close; out.push(s) } }
   for (const [id, x, z, r] of NEW) if (!out.some(s => s.id === id || s.id.startsWith(id + '-'))) out.push(spot(id, x, z, r)); return out }
 const fresh = (l: Spot[]) => l.map(s => ({ ...s, level: 0, want: 0, due: 0, held: 0, rest: 0, busy: false }))
 const all = world ? await places() : [], look = (x: number, z: number, h: number, speed = 0): Eye => ({ x, z, dx: Math.sin(h), dz: -Math.cos(h), half: 0.9, vx: speed * Math.sin(h), vz: -speed * Math.cos(h) })

@@ -10,7 +10,7 @@
  },
  {
   "file": "public/assets/people/people-anim.bin.gz, rider.glb",
-  "title": "Open Motion Project: walks, runs, stands, waiting and conversation gestures (Female1, Male1)",
+  "title": "Open Motion Project: walks, runs, stands, waiting and conversation gestures (Female1, Male1, Male2)",
   "author": "Advanced Computing Center for the Arts and Design (ACCAD), The Ohio State University",
   "source": "https://accad.osu.edu/research/motion-lab/mocap-system-and-data",
   "licence": "CC BY 3.0",
@@ -24,7 +24,7 @@
   "source": "https://zenodo.org/records/8127870",
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "changes": "Takes of nine styles retargeted to another skeleton, cut to loops, feet locked to the ground; arms replaced by inverse kinematics in some clips; baked to dual quaternions."
+  "changes": "Takes of eight styles retargeted to another skeleton, cut to loops, feet locked to the ground; arms replaced by inverse kinematics in some clips; baked to dual quaternions."
  },
  {
   "file": "public/assets/people/animals-mesh.bin.gz, animals-color.webp",

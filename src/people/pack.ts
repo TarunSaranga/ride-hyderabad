@@ -2,8 +2,9 @@
 // standin.ts makes plain figures in the same format.
 import type { Assets } from '../core/assets'
 import { CLIP, CLIPS } from './sim.ts'
+import { paced } from './gait.ts'
 export interface LodInfo { v0: number; nv: number; i0: number; ni: number }
-export interface ClipInfo { name: string; /** first row, counted from the skeleton's */ row0: number; n: number; speed: number; loop: boolean; /** seconds a loop or a one-shot takes */ dur: number; /** origin at the seat, not the feet */ seat?: boolean; /** x, y, z where a hand is held still for another one, at size 1 */ grip?: [number, number, number]; /** where a one-shot carries the hips (x, z in metres, model frame, n points), taken out of the frames */ path?: Float32Array }
+export interface ClipInfo { name: string; /** first row, counted from the skeleton's */ row0: number; n: number; speed: number; loop: boolean; /** seconds a loop or a one-shot takes */ dur: number; /** origin at the seat, not the feet */ seat?: boolean; /** x, y, z where a hand is held still for another one, at size 1 */ grip?: [number, number, number]; /** where a one-shot carries the hips (x, z in metres, model frame, n points), taken out of the frames */ path?: Float32Array; /** steps with the left foot in one loop, and where in them it begins: gait.ts */ laps?: number; foot?: number }
 export interface SkelInfo { name: string; row0: number; clips: ClipInfo[]; /** joint positions at rest, 32 x 3 */ rest: Float32Array; height: number; /** for animals: each has its own bones */ parents?: number[] }
 export interface MeshInfo { id: string; skel: number; tags: string[]; lods: LodInfo[]; bmin: number[]; bsize: number[]; height: number; /** smallest and largest size it is made for, 1 = its skeleton */ scale?: [number, number]; palettes: number[]; /** bone a rigid piece hangs on, -1 for a body */ bone: number }
 export interface PackData { name: string; bones: number; verts: Uint32Array; index: Uint16Array; anim: Uint16Array; rows: number; skels: SkelInfo[]; meshes: MeshInfo[]; pieces: MeshInfo[]; color: ImageBitmap | null; normal: ImageBitmap | null; palettes: number[][] }
@@ -28,5 +29,5 @@ export async function read(assets: Assets, name: string, small = false): Promise
     skels: js.skeletons.map(s => ({ name: s.name, row0: s.row0, height: s.height, parents: s.bones ? Array.from({ length: 32 }, (_, b) => s.bones!.parents[b] ?? 0) : undefined, rest: Float32Array.from(s.rest.flat()), clips: s.clips.map(c => ({ name: c.name, row0: c.row0, n: c.n, speed: c.speed, loop: c.loop, dur: c.dur, seat: c.origin === 'seat', grip: c.grip })) })) }
 }
 export async function load(assets: Assets, small = false): Promise<PackData> {
-  try { const X = await import('./extra.ts'), again = async () => { await new Promise(r => setTimeout(r, 800)); return read(assets, 'people', small) }; return X.extra(await read(assets, 'people', small).catch(again)) } catch (e) { console.warn('[people] stand-in bodies:', e); return (await import('./standin.ts')).standin() }
+  try { const X = await import('./extra.ts'), again = async () => { await new Promise(r => setTimeout(r, 800)); return read(assets, 'people', small) }; return paced(X.extra(await read(assets, 'people', small).catch(again))) } catch (e) { console.warn('[people] stand-in bodies:', e); return paced((await import('./standin.ts')).standin()) }
 }
