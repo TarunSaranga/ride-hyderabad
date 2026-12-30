@@ -246,6 +246,8 @@ export class Net {
   surface: ((x: number, z: number, y: number) => number) | null = null
   private prof: (Profile | undefined)[] = []
   setSurface(f: ((x: number, z: number, y: number) => number) | null) { this.surface = f; this.prof = []; this.pit.clear() }
+  /** Runs `f` with heights from the middle lines alone. For whoever asks all over the map: each place would get its cross profile, 78 MB for eight areas, and from the rough heights of areas that are not near. */
+  plain<T>(f: () => T): T { const s = this.surface; this.surface = null; try { return f() } finally { this.surface = s } }
   /** Height under a wheel at s = q[0], d = q[1] of segment e; the answer goes to q[2]. */
   level(e: number) {
     let P = this.prof[e]; if (P === undefined) P = this.profile(e); const q = this.q, h = P.h, K = P.k; let u = q[0] / P.ds, v = q[1] - P.d0
