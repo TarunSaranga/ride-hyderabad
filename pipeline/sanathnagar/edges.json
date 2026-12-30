@@ -1,0 +1,15 @@
+{
+ "_": [
+  "Read by eye on street photographs (Mapillary and KartaView, CC BY-SA 4.0, looked at only; drives in docs/research/areas/sanathnagar.md). National Highway 65: paved footpath with a railing on both sides at 9 of 11 places. Balanagar Road: a footpath of red slabs under a row of trees on the north-east side, bare earth on the other. Balanagar Main Road and Fatehnagar-Balanagar Road: shops and parked scooters right at the edge of the tarmac.",
+  "Old Airport Road and the roads of the industrial estate: old tarmac without lines, bare earth with parked lorries on both sides, stone walls and trees, hardly a stall. Balkampet Road, Sanath Nagar Main Road and BK Guda: shops at the edge, carts with fruit and vegetables, no footpath worth the name.",
+  "guess: roads without a photo are like those of their class; huts and carts as counted round Ameerpet's crossing on the shopping streets, a third of that elsewhere."
+ ],
+ "seen": [
+  {"line": [[5376.0, -3697.7], [5550.4, -3640.4], [5827.8, -3544.0], [6240, -3405]], "left": 3.0},
+  {"line": [[6240, -3394], [5809.0, -3544.0], [5520.3, -3642.1], [5376.0, -3689.0]], "left": 0}
+ ],
+ "share": {"trunk": 0.8, "primary": 0.12, "secondary": 0.06, "tertiary": 0.06},
+ "roads": {"Balanagar Main Road": 0.15, "Balkampet Road": 0.1, "Old Airport Road": 0.0},
+ "old": ["Old Airport Road", "Bharat Nagar Colony Road", "BK Guda Road"],
+ "trade": {"trunk": 1.2, "primary": 1.0, "secondary": 1.8, "tertiary": 1.2}
+}

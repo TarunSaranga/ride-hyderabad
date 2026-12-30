@@ -80,7 +80,7 @@ def deck_more(o):
 
 
 # Foot bridges and stairs that belong to stations: src/landmarks/metro-stations (ESI Hospital, Erragadda) and sanathnagar-rail draw them
-STATION = {*range(1480581770, 1480581785), *range(1480572423, 1480572439), 233499589, 351899742}
+STATION = {*range(1480581770, 1480581785), *range(1480572423, 1480572439), *range(233499589, 233499592), 351899742, 351899793, 351899794}
 WAYS = {1485359679: dict(name=SANATH), 1484719866: dict(name=SANATH)}
 
 

@@ -184,10 +184,11 @@ def draw(name, facts):
     def sides(p):
         """Tracks along both long sides of a platform: [(track, side)], seen from the middle of the platform."""
         u = main.project(p.centroid); a, c = main.interpolate(u-1), main.interpolate(u+1); r = np.array([-(c.y-a.y), c.x-a.x])/2; o = np.array([p.centroid.x, p.centroid.y]); cut = LineString([o-40*r, o+40*r]); own_ = [(shapely.Point(q)) for q in shapely.get_coordinates(cut.intersection(p))]; out = []
-        for sign in (-1, 1):
-            e = max((float((np.array([q.x, q.y])-o)@r)*sign for q in own_), default=0); near = [(d, t) for t in T for q in shapely.get_parts(cut.intersection(t)) if q.geom_type == 'Point' and 0 < (d := float((np.array([q.x, q.y])-o)@r)*sign-e) < 4]
-            if near: out.append((min(near, key=lambda v: v[0])[1], sign))
-        return out
+        for sign, room in ((-1, 4), (1, 4), (-1, 9), (1, 9)):      # 9 m: a wide platform whose edge the map does not have
+            if room == 9 and out and out[0][2] == 4: break
+            e = max((float((np.array([q.x, q.y])-o)@r)*sign for q in own_), default=0); near = [(d, t) for t in T for q in shapely.get_parts(cut.intersection(t)) if q.geom_type == 'Point' and 0 < (d := float((np.array([q.x, q.y])-o)@r)*sign-e) < room]
+            if near: out.append((min(near, key=lambda v: v[0])[1], sign, room))
+        return [q[:2] for q in out]
     def halves(p):
         """The same rows for a yard with many tracks: the edge follows the platform's own track; an island between two tracks is two platforms back to back."""
         S = sides(p); out = []
