@@ -18,6 +18,7 @@ game uses them, which numbers are guesses, and how to connect to it.
 | `pack.ts`, `extra.ts`, `gear.ts`, `bag.ts`, `looks.ts` | bodies and clips from `public/assets/people`, clips made from them, carried things, backpack and lanyard laid on the body, clothes and their patterns |
 | `life.ts` | wind in clothes, blinking, talking lips: what is worked out from the bodies while loading, who blinks and talks when, and the shader parts for both drawers |
 | `render.ts`, `index.ts`, `riders.ts` | GPU skinning, level of detail, shadows; the System; bodies for the riders of the traffic |
+| `astride.ts` | people on machines near by: their clip, put right in every picture (feet, hands, back, head) |
 | `gait.ts` | where in each walk the left foot is in front, so that the legs keep in step when somebody changes to another one |
 | `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs, and feet near by that stay where they were put down: the numbers (tested in node), and the few lines of shader that use them |
 | `talk.ts`, `lines.json` | what they say (135 lines of `chatter.md`, made by `bake/lines.mjs`) |
@@ -117,6 +118,17 @@ Checked in the real city for two minutes at two places: as many people as before
 | Lips in talk | 4 to 5.2 syllables a second, phrases of 1.6 to 3 s with a rest between them | 2 to 7 a second: Chandrasekaran and others 2009, https://pmc.ncbi.nlm.nih.gov/articles/PMC2700967/ ; the rest guess |
 | Wind in clothes | a free end is blown aside by up to 0.3 m, half of that at 2.5 m/s; ripples up to 5 cm. Sarees and long skirts 100 %, lungi and abaya 68 %, kurtas 47 %, shirts worn outside 26 %, trousers, sleeves and tucked shirts 20 % or less | guess, by eye |
 | Knocked down above | 3.6 m/s relative speed, else a stumble | guess |
+
+## On machines
+The clips of riders, pillions, drivers and passengers hold one pose for each kind of machine. Within 42 m (up to 64 people a picture) that pose is taken as it is and put right each time (`astride.ts`), fading to the plain clip over
+the last 8 m; the finished bones go into the table that limp bodies use, so the shaders are the same. What they do is decided in `src/traffic/posture.ts`:
+- **At a stop** the left foot goes down for four in five, else the right one or both; the machine leans to that side. The foot lies on the road as it is there (slope, spring, lean); if the leg is too short, the heel comes up. Some rest the left hand on the thigh.
+- **Bars** turn up to 24 degrees near by, and the hands with them (further off up to 7 to 21 degrees by speed, because plain clips do not follow). Who waits lets them drop to one side now and then.
+- **Eyes** go to the signal, the dials, the mirror, whoever stands beside, and you. Before somebody pulls out they look over that shoulder. In a bend they look where they are going.
+- **Two on one machine** talk in bouts, seldom above 7 m/s.
+- guess: all these shares and times.
+
+Measured in node on 240 stops: ball of the foot at most 2.1 cm off the road, legs too short by at most 2.9 cm; heads turn 7 degrees a second on the move and 10 at a stop. 4.5 µs a person, so 0.3 ms with all 64.
 
 ## Feet
 A walk clip is moved on by the distance walked, not by time: `phase += metres / (clip speed x size x length)`. Falls and trips move the hips by up to
