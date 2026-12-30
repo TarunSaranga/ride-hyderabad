@@ -1,8 +1,11 @@
 {
  "_": [
    "Read by eye on 24 street photos of Mapillary (CC BY-SA 4.0, looked at only), 12 along each of the two roads, August 2018 to April 2025. Old Bombay Road: no kerb and no footpath on the side of the University, bare earth and then bushes; painted lines since 2020. Masjid Banda Road: light, dusty tarmac without lines, earth up to the shops.",
-   "guess: the side of Old Bombay Road away from the University is like the other. Between x -3640 and -3290 Masjid Banda Road has a kerb with young trees behind it on its south-western side; that is not drawn."
+   "guess: the side of Old Bombay Road away from the University is like the other. Between x -3640 and -3290 Masjid Banda Road has a kerb with young trees behind it on its south-western side; that is not drawn.",
+  "Huts, carts and walls by the road: read by eye on 20 forward views spread along the main roads (Mapillary, CC BY-SA 4.0, September 2018 to June 2025, looked at only): three green kiosks at one of 10 places on Old Bombay Road, else only trees and grass; two huts on 5 views of Gouthami Enclave Road; empty ground is mostly open, blue or grey sheets at 4 places, a white wall at 2. guess: the numbers in trade and empty that follow from this."
  ],
+ "trade": {"primary": 0.3, "secondary": 0.6, "tertiary": 0.7},
+ "empty": {"sheet": 0.2, "plot": 0.12, "heaps": 0.2},
  "share": {"primary": 0.03, "secondary": 0.05},
  "old": ["Masjid Banda Road"]
 }

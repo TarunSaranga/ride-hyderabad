@@ -1,0 +1,5 @@
+{
+ "_": ["Huts, carts and walls by the road: read by eye on 20 forward views spread along the main roads (Mapillary, CC BY-SA 4.0, December 2018 to July 2026, looked at only): huts or carts on 5 of 14 views where the edge shows, most on Gachibowli - Miyapur Road and Manjeera Pipeline Road, none on the new road in the east; empty ground is open or green, blue sheets at one place, a painted wall at two. guess: the numbers in trade and empty that follow from this."],
+ "trade": {"primary": 0.7, "secondary": 0.8, "tertiary": 0.7},
+ "empty": {"sheet": 0.15, "plot": 0.25, "heaps": 0.3}
+}

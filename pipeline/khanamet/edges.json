@@ -2,8 +2,11 @@
  "_": [
   "Read by eye on the ground seen from above that pipeline/section/edges.py makes from Mapillary's street photos (CC BY-SA 4.0, looked at only), most of July 2020. left and right in the direction of the line.",
   "On 95 pieces of road (3.5 km) hardly any paved footpath was seen: bare earth along 4th Phase Road, Khaitalpur Road, Allapur Road and the main road to Kukatpally, a painted kerb with grass behind it along Hitex Road.",
-  "guess: roads without a photo are like these; a footpath may have been built since."
+  "guess: roads without a photo are like these; a footpath may have been built since.",
+  "Huts, carts and walls by the road: read by eye on 20 forward views spread along the main roads (Mapillary, CC BY-SA 4.0, February 2019 to November 2026, looked at only): a row of stalls under a yellow tarpaulin on KPHB Road No 1, elsewhere hardly any; empty ground is open with bushes or rubble, blue sheets at one place, a wall at one. guess: the numbers in trade and empty that follow from this."
  ],
+ "trade": {"primary": 0.3, "secondary": 0.5, "tertiary": 0.15},
+ "empty": {"sheet": 0.15, "plot": 0.15, "heaps": 0.2},
  "share": {"secondary": 0.05, "tertiary": 0.05},
  "old": ["Allapur Road"],
  "green": ["Hitex Road"],

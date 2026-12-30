@@ -1,6 +1,6 @@
 // The whole town as the bike meets it, without a browser: ground, decks, speed breakers and every solid that the ground, building, tower, landmark, prop and
 // plant systems put into ctx.solids, made by their own code. Each solid carries a tag in its `kind`, so that a hit names the module at fault.
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { registerHooks } from 'node:module'
 import { gunzipSync } from 'node:zlib'
 import { toLat, toLon } from '../src/core/geo.ts'
@@ -45,12 +45,12 @@ export interface Boom { x0: number; z0: number; x1: number; z1: number; y: numbe
 export interface RideWorld { ground: Ground; roads: RoadGraph; solids: TaggedSolids; movers: Movers; world: World; booms: Boom[]; decks: any[]; /** footprints: at(x, z) gives the building one stands in, or -1 */ city: any; counts: Record<string, number>; notes: string[] }
 export const where = (x: number, z: number, heading?: number) => `${toLat(z).toFixed(6)},${toLon(x).toFixed(6)}${heading === undefined ? '' : ',' + Math.round(((heading * 180 / Math.PI) % 360 + 360) % 360)}`
 
-/** A world with its solids takes 1.6 GB, and the ride tests alone want eleven of them. Only so many processes hold one at the same time as the memory and the processor carry; the others wait here for their turn.
+/** A world with its solids takes 2.2 GB with 209,000 houses and grows with them (measured from 129,000 on: 0.7 GB and 33 bytes for each byte of the houses' files), and the ride tests alone want eleven of them. Only so many processes hold one at the same time as the memory and the processor carry; the others wait here for their turn.
  * A turn is a port of this machine: the system frees it when the process ends, however it ends. HYD_WORLDS=<n> sets another number. */
 async function turn() {
-  const { createServer } = await import('node:net'), { availableParallelism, totalmem } = await import('node:os'), memory = Math.min(totalmem(), process.constrainedMemory() || Infinity), n = Number(process.env.HYD_WORLDS) || Math.max(1, Math.min(availableParallelism(), Math.floor((memory - 4e9) / 1.8e9)))
+  const houses = ['', ...readdirSync(PUB + 'areas').map(a => `areas/${a}/`)].map(a => PUB + a + 'buildings/all.json').filter(f => existsSync(f)).reduce((n, f) => n + statSync(f).size, 0), { createServer } = await import('node:net'), { availableParallelism, totalmem } = await import('node:os'), memory = Math.min(totalmem(), process.constrainedMemory() || Infinity), n = Number(process.env.HYD_WORLDS) || Math.max(1, Math.min(availableParallelism(), Math.floor((memory - 4e9) / (0.7e9 + 33 * houses))))
   const take = (port: number) => new Promise<boolean>(ok => { const s = createServer(); s.unref(); s.once('error', () => ok(false)); s.listen({ port, host: '127.0.0.1', exclusive: true }, () => ok(true)) })
-  for (const end = Date.now() + 15 * 60e3; Date.now() < end; await new Promise(ok => setTimeout(ok, 200 + Math.random() * 200))) for (let k = 0; k < n; k++) if (await take(47610 + k)) return
+  for (const end = Date.now() + 30 * 60e3; Date.now() < end; await new Promise(ok => setTimeout(ok, 200 + Math.random() * 200))) for (let k = 0; k < n; k++) if (await take(47610 + k)) return
 }
 
 export async function loadWorld(opt: { solids?: boolean; wet?: number } = {}): Promise<RideWorld> {
