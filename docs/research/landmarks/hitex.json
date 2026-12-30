@@ -1,0 +1,129 @@
+{
+  "id": "hitex",
+  "iouGate": 0.8,
+  "iouGateWhy": "The map draws the walls. The roof of the halls reaches about 2.7 m further out on every side over a steel truss, as the picture of the side of hall 2 shows, so seen from above the model is larger.",
+  "osm": [
+    "way/1385068664",
+    "way/106258464",
+    "way/1385068773",
+    "way/1385068812",
+    "way/106274116",
+    "way/356026521"
+  ],
+  "parts": [
+    {
+      "name": "HITEX hall 1",
+      "by": "hitex-hall-1",
+      "osm": "way/1385068664",
+      "height": 16.2,
+      "evidence": "estimated",
+      "source": "open height raster of 2023: 15 to 17 m over the middle of the halls"
+    },
+    {
+      "name": "HITEX hall 2",
+      "by": "hitex-hall-2",
+      "osm": "way/106258464",
+      "height": 16.2,
+      "evidence": "estimated",
+      "source": "open height raster of 2023: 15 to 17 m over the middle of the halls"
+    },
+    {
+      "name": "HITEX hall 3",
+      "by": "hitex-hall-3",
+      "osm": "way/1385068773",
+      "height": 16.2,
+      "evidence": "estimated",
+      "source": "open height raster of 2023: 15 to 17 m over the middle of the halls"
+    },
+    {
+      "name": "HITEX hall 4",
+      "by": "hitex-hall-4",
+      "osm": "way/1385068812",
+      "height": 13.3,
+      "evidence": "estimated",
+      "source": "https://commons.wikimedia.org/wiki/File:TGFA_Awards_2024_Arch.jpg"
+    },
+    {
+      "name": "Trade Fair Office",
+      "by": "hitex-office",
+      "osm": "way/106274116",
+      "evidence": "estimated",
+      "source": "pictures by iMahesh, 5 December 2019, Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "name": "Building beside the gate",
+      "by": "hitex-academy",
+      "osm": "way/356026521",
+      "evidence": "estimated",
+      "source": "https://commons.wikimedia.org/wiki/File:HiTex.JPG"
+    }
+  ],
+  "facts": [
+    {
+      "what": "Halls 1 to 3",
+      "value": "Three halls of 3,500 m2 each, without pillars inside; 52,000 m2 of paved ground.",
+      "evidence": "counted",
+      "source": "https://hitex.co.in/facility.html"
+    },
+    {
+      "what": "Outlines",
+      "value": "As mapped.",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/1385068664"
+    },
+    {
+      "what": "Side of hall 2",
+      "value": "Rose stone wall 8.2 m to the truss, eave 10.2 m, pillars 9.8 m apart, a strip of windows at 6.2 m, rolling doors 3.4 by 4.6 m, a roof on a steel truss that reaches 2.7 m out.",
+      "evidence": "estimated",
+      "source": "pictures by iMahesh, 5 December 2019, Wikimedia Commons (CC BY-SA 4.0), scale from a door of 2 m, +-10 %"
+    },
+    {
+      "what": "Two white tusks at the entrance",
+      "value": "Feet 8 m apart and 2.5 m thick, tips about 18 m and 14.5 m high and 1.5 m from each other, the western one is the taller.",
+      "evidence": "estimated",
+      "source": "pictures by Kavali Chandrakanth KCK, 22 May 2025, Wikimedia Commons (CC BY-SA 4.0), scale from the eye height and the barrier, +-15 %"
+    },
+    {
+      "what": "Island round them",
+      "value": "Kerb in black and white, a round pool with jets, lawn, 13 flag poles, a mast with floodlights.",
+      "evidence": "counted",
+      "source": "pictures by Kavali Chandrakanth KCK, 22 May 2025, Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "what": "Where the island is",
+      "value": "The photographer stood at known positions and the mapped roads leave one gap. +-8 m.",
+      "evidence": "estimated",
+      "source": "pictures by Kavali Chandrakanth KCK, 22 May 2025, Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "what": "Trade Fair Office",
+      "value": "Rose stone, bands of windows, a glazed corner towards the road.",
+      "evidence": "estimated",
+      "source": "pictures by iMahesh, 5 December 2019, Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "what": "Hall 4",
+      "value": "A stone front with a wide band of blue-green glass above two wide doors.",
+      "evidence": "estimated",
+      "source": "https://commons.wikimedia.org/wiki/File:TGFA_Awards_2024_Arch.jpg"
+    },
+    {
+      "what": "Building beside the gate",
+      "value": "Leaning ribs round the house under a low green roof.",
+      "evidence": "estimated",
+      "source": "https://commons.wikimedia.org/wiki/File:HiTex.JPG (Malyadri, 14 July 2013, CC BY-SA 3.0)"
+    },
+    {
+      "what": "Halls 1 and 3",
+      "value": "That they look like hall 2; the shape of all roofs; where the doors stand.",
+      "evidence": "guess",
+      "source": "no picture"
+    },
+    {
+      "what": "Office, hall 4 and the building beside the gate",
+      "value": "Sides that no picture shows. The map gives the last one no name, so the game does not either.",
+      "evidence": "guess",
+      "source": "no picture"
+    }
+  ]
+}

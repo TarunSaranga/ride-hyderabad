@@ -1,4 +1,4 @@
-"""Heights of a new section at its borders; called by roads_profile.py. A section's own readings go into pipeline/<area>/facts.py: known(E), pins(E, e, p), survey(), each as described there; all optional."""
+"""Heights of a new section at its borders; called by roads_profile.py. A section's own readings go into pipeline/<area>/facts.py: known(E), pins(E, e, p), survey(), hold(E, goal, wr, near), below(under, g), each as described there; all optional."""
 from geo import *
 import shapely
 from shapely import LineString, Point
@@ -35,6 +35,7 @@ def _theirs():
 def hold(E, goal, wr, near):
     h, own_, d = _theirs(); t = np.clip(1 - d / BLEND, 0, 1); w = np.where(np.isnan(h), 0, 400 * t ** 3 * (near > 5.7)); m = (w > wr) & ~own_
     goal[m], wr[m] = h[m], w[m]; goal[own_], wr[own_] = h[own_], 1e7
+    if hasattr(FACTS, 'hold'): FACTS.hold(E, goal, wr, near)      # levels of this section's own ground, such as a railway's bed
 
 def force(h):
     q, own_, _ = _theirs(); out = np.where(own_, q, h)
@@ -61,10 +62,15 @@ def pins(E, e, p):
             for i in q: a = min(i, len(p) - 2); s = sc[i] if e['a'] == n else sc[-1] - sc[i]; out.append((a, float(i - a), float(d['y'][k] + g * s), 8000.))
     return out
 
+def metro(g, under, given, c):
+    from . import metro as line
+    return line.build(g, under, given, c)
+
 def survey(): return FACTS.survey() if hasattr(FACTS, 'survey') else []
 
 def below(under, g):
     """Railway tracks count as something to pass over: 6.5 m free height (guess: electrified line, 6.25 m is the least the railway asks for)."""
+    if hasattr(FACTS, 'below'): return FACTS.below(under, g)
     for e in load_osm('roads'):
         if e['tags'].get('railway') != 'rail' or len(e.get('geometry', [])) < 2 or e['tags'].get('bridge') or e['tags'].get('tunnel'): continue
         p = resample(way_xz(e), 8.); k = np.flatnonzero((p[:, 0] > TX0) & (p[:, 0] < TX1) & (p[:, 1] > TZ0) & (p[:, 1] < TZ1))

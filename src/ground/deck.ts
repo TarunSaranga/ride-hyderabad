@@ -75,8 +75,8 @@ export function simplify(p: V[], tol = 0.02, gap = 24): number[] {
 /** Cable-stayed part of the Durgam Cheruvu bridge (docs/research/landmarks/cable-bridge.md): 426 m centred between the pylons. The ramps
  *  and the Road 45 viaduct beyond it carry the same kind in decks.json but are ordinary girder decks, drawn here. */
 export const SPAN = { x: 745.6, z: 695.25, dx: 0.969, dz: -0.2468, half: 213, side: 30 }
-/** Where src/landmarks/metro-stations carries the line: it brings piers, platform walls and ribs; track, slab and underside stay here. World x, z of both ends: Raidurg, HITEC City, Durgam Cheruvu, Madhapur. */
-export const STATIONS = [PLATFORM, [-619.1, -536.1, -616.7, -397.1], [-22.6, -1264.2, 64.3, -1157.2], [464.9, -603.4, 517.2, -474.3], [1809.9, 8.8, 1879.8, 127.7]] // as SITES in src/landmarks/metro-stations/line.ts; HITEC City 1 m short of it: its first pier (C1777) then stands exactly where the skywalk is built round it
+/** Where src/landmarks/metro-stations carries the line: it brings piers, platform walls and ribs; track, slab and underside stay here. World x, z of both ends: Raidurg, HITEC City, Durgam Cheruvu, Madhapur, Yusufguda. */
+export const STATIONS = [PLATFORM, [-619.1, -536.1, -616.7, -397.1], [-22.6, -1264.2, 64.3, -1157.2], [464.9, -603.4, 517.2, -474.3], [1809.9, 8.8, 1879.8, 127.7], [4681.55, 384.6, 4731.05, 254.85]] // as SITES in src/landmarks/metro-stations/line.ts; HITEC City 1 m short of it: its first pier (C1777) then stands exactly where the skywalk is built round it
 /** A deck whose road does not run down its middle: the approaches of the cable bridge reach further out than in. Lane paint follows the road, as the traffic does. */
 export type DeckLine = Deck & { road?: { pts: V[]; w: number } }
 /** [from metre, surface id] along `pts`, for a deck that changes its surface on the way */
@@ -316,8 +316,8 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
       // ---- piers, caps, girders. Spans near `span`; a pier moves along if it would stand in a road.
       const span = metro ? 31 : foot ? 16 : 30, free: [number, number][] = []; let s0 = 0; for (const f of [...(d.fill ?? [])].sort((x, y) => x[0] - y[0])) { if (f[0] > s0 + 4) free.push([s0, f[0]]); s0 = Math.max(s0, f[1]) } if (s0 < r.len - 4) free.push([s0, r.len])
       if (own) for (let k = free.length - 1; k >= 0; k--) { const [f0, f1] = free[k]; if (own[1] <= f0 || own[0] >= f1) continue; free.splice(k, 1); if (own[0] > f0 + 4) free.push([f0, own[0]]); if (own[1] < f1 - 4) free.push([own[1], f1]) }
-      for (const h of stops0) for (let k = free.length - 1; k >= 0; k--) { const [f0, f1] = free[k]; if (h[1] <= f0 || h[0] >= f1) continue; free.splice(k, 1); if (h[0] > f0 + 4) free.push([f0, h[0] - 1.5]); if (h[1] < f1 - 4) free.push([h[1] + 1.5, f1]) }
-      const halt = (s: number) => stops0.some(h => Math.abs(s - h[0]) < 2 || Math.abs(s - h[1]) < 2) // the last pier stands just outside the station
+      const held = d.held ?? [] /* a landmark carries these stretches */; for (const h of [...stops0, ...held]) for (let k = free.length - 1; k >= 0; k--) { const [f0, f1] = free[k]; if (h[1] <= f0 || h[0] >= f1) continue; free.splice(k, 1); if (h[0] > f0 + 4) free.push([f0, h[0] - 1.5]); if (h[1] < f1 - 4) free.push([h[1] + 1.5, f1]) }
+      const halt = (s: number) => [...stops0, ...held].some(h => Math.abs(s - h[0]) < 2 || Math.abs(s - h[1]) < 2) // the last pier stands just outside the station
       /** No room for a pier in the middle, over a road or a lower deck: two columns beside it and a beam across. guess: the form; portal frames of this kind carry flyovers and the metro where they cross. */
       const portal = (r: Run, want: number, f0: number, f1: number, stops: number[]) => {
         const rad = metro ? 0.95 : 0.85, R = foot ? 0.4 : rad + 0.15; let best: { s: number; l: number; r: number } | null = null

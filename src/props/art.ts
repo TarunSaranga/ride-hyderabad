@@ -59,14 +59,15 @@ function gantries() {
     if (a === 'u') arrow([ax, cy + 28, ax, cy - 30], W, 11); else arrow([ax + (left ? 24 : -24), cy, ax + (left ? -26 : 26), cy], W, 11)
     const tx = left ? x + 74 : x + w - 74, al: CanvasTextAlign = left ? 'left' : 'right'; T(te, tx, cy - 5, 33, W, TE, { al, max: w - 92, w: 700 }); T(en, tx, cy + 32, 34, W, EN, { al, max: w - 92, w: 700 }); if (k === 0) fill('#cfd6cc', x + 14, y + h / 2 - 1, w - 28, 2) }) })
 }
-/** Street name boards (Telugu over English), drawn once the names are known. */
-export function drawNames(c: C, names: [string, string, string?][]) {
-  g = c; names.slice(0, NAMES.max).forEach(([te, en, sub], i) => {
-    const x = NAMES.x + 4 + (i % NAMES.cols) * NAMES.dx, y = NAMES.y + 3 + Math.floor(i / NAMES.cols) * NAMES.dy, w = NAMES.w, h = NAMES.h; g.save(); g.beginPath(); g.rect(x - 4, y - 3, NAMES.dx, NAMES.dy); g.clip()
-    fill('#f2f3ee', x - 4, y - 3, NAMES.dx, NAMES.dy); fill('#0c5a34', x + 3, y + 3, w - 6, h - 6)
-    const u = sub ? 0.86 : 1; T(te, x + w / 2, y + 32 * u, 26 * u, '#fbfbf6', TE, { max: w - 18, w: 700 }); T(en, x + w / 2, y + 64 * u, 26 * u, '#fbfbf6', EN, { max: w - 18, w: 700 }); if (sub) { fill('#e8b21a', x + 3, y + h - 19, w - 6, 16); T(sub, x + w / 2, y + h - 6.5, 12, '#1a1a1a', EN, { max: w - 20, w: 700 }) } g.restore()
-  })
+export type Name = [te: string, en: string, sub?: string]
+/** One street name board (Telugu over English) in the field of the atlas that begins at x, y. Without a name it stays empty. */
+export function drawName(c: C, x: number, y: number, name?: Name) {
+  g = c; const w = NAMES.w, h = NAMES.h; g.save(); g.beginPath(); g.rect(x, y, NAMES.dx, NAMES.dy); g.clip(); fill('#f2f3ee', x, y, NAMES.dx, NAMES.dy); x += 4; y += 3; fill('#0c5a34', x + 3, y + 3, w - 6, h - 6)
+  if (name) { const [te, en, sub] = name, u = sub ? 0.86 : 1; T(te, x + w / 2, y + 32 * u, 26 * u, '#fbfbf6', TE, { max: w - 18, w: 700 }); T(en, x + w / 2, y + 64 * u, 26 * u, '#fbfbf6', EN, { max: w - 18, w: 700 }); if (sub) { fill('#e8b21a', x + 3, y + h - 19, w - 6, 16); T(sub, x + w / 2, y + h - 6.5, 12, '#1a1a1a', EN, { max: w - 20, w: 700 }) } }
+  g.restore()
 }
+/** All boards of the atlas, empty: plates.ts writes the names on them as the rider comes near. */
+export function drawPlates(c: C) { for (let i = 0; i < NAMES.max; i++) drawName(c, NAMES.x + (i % NAMES.cols) * NAMES.dx, NAMES.y + Math.floor(i / NAMES.cols) * NAMES.dy) }
 // ---- adverts, all invented
 const box = (n: string) => RECT[n], tower = (x: number, y: number, w: number, h: number, c: string, win: string, r: () => number) => { fill(c, x, y - h, w, h); const nx = Math.max(2, Math.round(w / 9)), ny = Math.round(h / 9); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) if (r() < 0.8) fill(win, x + 3 + i * (w - 4) / nx, y - h + 4 + j * 9, (w - 4) / nx - 3, 5) }
 function adverts() {
@@ -207,12 +208,12 @@ function roadside() {
 function bleed(cv: any) { for (const [n, [x, y, w, h]] of Object.entries(RECT)) { if (HOLED.has(n)) continue; g.drawImage(cv, x, y, w, 1, x, y - 3, w, 3); g.drawImage(cv, x, y + h - 1, w, 1, x, y + h, w, 3); g.drawImage(cv, x, y - 3, 1, h + 6, x - 3, y - 3, 3, h + 6); g.drawImage(cv, x + w - 1, y - 3, 1, h + 6, x + w, y - 3, 3, h + 6) } }
 const HOLED = new Set(['mesh_link', 'bars', 'net', 'garland', 'tangle', 'rangoli0', 'rangoli1', 'rangoli2', 'manhole', 'manhole2', 'leaves', 'heap', 'rosette', 'tyre', 'fan'])
 export const STEPS = [signs, gantries, adverts, posters, stalls, labels, holes, roadside]
-/** Draws everything except the name boards. `pause` runs between the parts so that no single stretch is long. */
+/** Draws everything except the names on the street name boards. `pause` runs between the parts so that no single stretch is long. */
 export async function drawAtlas(cv: HTMLCanvasElement | OffscreenCanvas, pause?: () => Promise<void>, half = false) {
   const c = cv.getContext('2d', { alpha: true, willReadFrequently: false }) as C; for (const s of STEPS) { g = c; s(); if (pause) await pause() } g = c; if (!half) bleed(cv); return c
 }
-export async function loadFonts(url: (p: string) => string) {
+export async function loadFonts(url: (p: string) => string, only?: string[]) {
   const set: FontFaceSet = (globalThis as any).document?.fonts ?? (globalThis as any).fonts
-  await Promise.all(FONTS.filter(f => f[0] !== 'HydUr').map(async ([n, f, w]) => { try { const face = new FontFace(n, `url(${url('assets/props/' + f)})`, { weight: w }); await face.load(); set.add(face) } catch (e) { console.warn('[props] font', n, e) } }))
+  await Promise.all(FONTS.filter(f => only ? only.includes(f[0]) : f[0] !== 'HydUr').map(async ([n, f, w]) => { try { const face = new FontFace(n, `url(${url('assets/props/' + f)})`, { weight: w }); await face.load(); set.add(face) } catch (e) { console.warn('[props] font', n, e) } }))
 }
 void ATLAS

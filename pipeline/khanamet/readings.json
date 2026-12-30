@@ -1,0 +1,151 @@
+{
+ "_": "lv: storeys. Kohinoor (w14538005..): 40, as OpenStreetMap says of its towers Marvel and Crystal; the height map of 2023 saw them half built, a picture of August 2024 shows all at one height. Indis One City (w14194282..): 5 towers of 32 floors (roofandfloor.com), all at one height in a picture of February 2024. w657382867: the map's 10 storeys and the height map of 2023 agree, the laser passed in 2019 while it was being built. w342063391: the third block of Meenakshi Towers, as tall as the two the laser met. w129208947: the old booking hall on Kukatpally's side, cut back to the edge of the platform; guess: two storeys. w339940524: guess, a club house of three storeys. The rest only say that a tall block of flats is no shop. gone: the outline of the whole HITEX campus, and a machine's outline inside a tower of Indis One City.",
+ "buildings": {
+  "w1453800597": {
+   "lv": 40,
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w1453800592": {
+   "lv": 40,
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w1453800586": {
+   "lv": 40,
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w1453800598": {
+   "lv": 40,
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w1419428237": {
+   "lv": 32,
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w1419428238": {
+   "lv": 32,
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w1419428239": {
+   "lv": 32,
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w1419428240": {
+   "lv": 32,
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w1419428242": {
+   "lv": 32,
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w626829755": {
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w626829756": {
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w626657709": {
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "v6c212ae8f0": {
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w793388458": {
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "v8c44afaf6c": {
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w657382867": {
+   "lv": 10
+  },
+  "w793388459": {
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w359930256": {
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w342063391": {
+   "h": 57.2,
+   "lv": 18,
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w339940524": {
+   "lv": 3,
+   "use": "office",
+   "style": "institute"
+  },
+  "w343675894": {
+   "lv": 5
+  },
+  "w129208947": {
+   "lv": 2,
+   "use": "office",
+   "style": "institute",
+   "name": "HITEC City Railway Station",
+   "lm": "hitec-rail"
+  },
+  "w1385068664": {
+   "lm": "hitex"
+  },
+  "w106258464": {
+   "lm": "hitex"
+  },
+  "w1385068773": {
+   "lm": "hitex"
+  },
+  "w1385068812": {
+   "lm": "hitex"
+  },
+  "w106274116": {
+   "lm": "hitex"
+  },
+  "w356026521": {
+   "lm": "hitex"
+  },
+  "w311388388": {
+   "lm": "nexus-hyderabad"
+  }
+ },
+ "outlines": {
+  "w129208947": [
+   [
+    243.6,
+    -3525.1
+   ],
+   [
+    256.3,
+    -3494.6
+   ],
+   [
+    265.7,
+    -3498.5
+   ],
+   [
+    253.0,
+    -3529.0
+   ]
+  ]
+ },
+ "gone": [
+  "w1385069790",
+  "va7c1327878"
+ ]
+}
