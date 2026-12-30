@@ -9,6 +9,7 @@
 // Conventions (docs/CONTRACTS.md). x east, y up, z south. Heading 0 = north (-z), clockwise. Lean and steer positive to the
 // right, pitch positive nose up. Everything in SI units and radians. Numbers and their sources: docs/research/physics.md.
 import { G, RHO, VEHICLES, type BicycleDrive, type CvtDrive, type GearedDrive, type VehicleId, type VehicleParams } from './params.ts'
+import { MOVER } from '../core/movers.ts'
 import { SURFACES } from '../core/surfaces.ts'
 
 // ---------------------------------------------------------------- what the world must offer (Ground, Solids, Movers, RoadGraph fit)
@@ -638,6 +639,10 @@ export class Bike {
   /** One contact at (cx, cz) with normal n away from the obstacle, which moves at (ox, oz) and weighs M. */
   private bounce(cx: number, cz: number, nx: number, nz: number, pen: number, ox: number, oz: number, M: number, riding: boolean, cause: number, id: number, kind: number) {
     const P = this.P, m = P.mass, Iz = P.Iz * (riding ? 2.5 : 1), dx = cx - this.x, dz = cz - this.z
+    // Who comes on legs and weighs less than the bike does not push it: only the bike's own way into them counts. They step round it (people/sim.ts).
+    if (cause === CAUSE.MOVER && (kind === MOVER.PERSON || kind === MOVER.ANIMAL) && M < m) {
+      const k = Math.max(0, ox * nx + oz * nz); ox -= nx * k; oz -= nz * k; pen = Math.min(pen, Math.max(0, -(this.vx - this.r * dz) * nx - (this.vz + this.r * dx) * nz) * this.hsub)
+    }
     this.x += nx * pen; this.z += nz * pen
     const vx = this.vx - this.r * dz - ox, vz = this.vz + this.r * dx - oz, vn = vx * nx + vz * nz; if (vn >= 0) return
     const arm = dx * nz - dz * nx, j = -(vn < -1 ? 1.12 : 1) * vn / (1 / m + 1 / M + arm * arm / Iz), tx = -nz, tz = nx, vt = vx * tx + vz * tz, armT = dx * tz - dz * tx, jt = clamp(-vt / (1 / m + 1 / M + armT * armT / Iz), -0.22 * j, 0.22 * j)

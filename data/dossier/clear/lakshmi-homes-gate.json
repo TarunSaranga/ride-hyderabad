@@ -1,0 +1,26 @@
+{
+ "id": "lakshmi-homes-gate",
+ "why": "posts of the arch",
+ "source": "src/landmarks/lakshmi-homes-gate/index.ts",
+ "props": [
+  [
+   [
+    -7133.7,
+    -8788.6
+   ],
+   [
+    -7124.9,
+    -8786.8
+   ],
+   [
+    -7125.7,
+    -8782.8
+   ],
+   [
+    -7134.5,
+    -8784.6
+   ]
+  ]
+ ],
+ "plants": []
+}

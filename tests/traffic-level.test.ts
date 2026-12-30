@@ -24,3 +24,7 @@ for (const [name, x, z] of [['the start', 389, 639], ['Mindspace', -616, -170]] 
   for (let k = 0; k < 30 * 20; k++) { s.step(1 / 30); if (k % 10) continue; for (let i = 0; i < s.cap; i++) { if (!s.on[i]) continue; const t = s.types[s.type[i]], a = t.L / 2 - t.fo, w = t.two ? 0 : t.W * 0.42, hx = s.hx[i], hz = s.hz[i]; for (const f of [a, a - t.wb]) for (const r of w ? [-w, w] : [0]) { const y = s.y[i] + s.pitch[i] * f - s.bank[i] * r, q = y - S(s.x[i] + hx * f - hz * r, s.z[i] + hz * f + hx * r, y); n++; if (Math.abs(q) > 0.05) off++; if (q < -0.05) below++ } } }
   assert.ok(n > 5000, 'wheels ' + n); assert.ok(off / n < 0.008, `${off} of ${n} wheels more than 5 cm off`); assert.ok(below / n < 0.005, `${below} of ${n} wheels in the ground`)
 })
+test('what is marked all over the map leaves no measured heights behind: far areas have only rough ones then', { skip }, () => {
+  const { net } = world(), s = new TrafficSim(net, new Signals(net), 20, 1); marks(s); assert.equal((net as any).prof.length, 0); assert.ok(net.surface); assert.ok(s.stops.size && s.bumps.size)
+  const p = { x: 0, y: 0, z: 0, tx: 0, tz: 0, lo: 0, hi: 0, slope: 0 }; net.at(5, 1, 0, p); assert.ok((net as any).prof[5]); const y = p.y, f = net.surface!; net.setSurface((x, z, h) => f(x, z, h) + 0.1); net.at(5, 1, 0, p); assert.ok(Math.abs(p.y - y - 0.1) < 1e-4, `${p.y - y}`)
+})

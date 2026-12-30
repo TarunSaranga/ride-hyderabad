@@ -38,6 +38,8 @@ export function cityWorld(ctx: Ctx, P: PlaceData, signal: (node: number, edge: n
     const node = (x: number, z: number) => nodes.push([x, g.base(x, z), z, 0]) - 1; let pts: [number, number, number][] = [], cum = [0], a = node(q[1], q[2])
     for (let k = 1; k < q.length; k += 2) { const x = q[k], z = q[k + 1], l = pts[pts.length - 1]; if (l) cum.push(cum[cum.length - 1] + Math.hypot(x - l[0], z - l[2])); pts.push([x, g.base(x, z), z]); const len = cum[cum.length - 1]; if (pts.length > 1 && (len > 110 || k + 2 >= q.length)) { const b = node(x, z); edges.push({ id: edges.length, a, b, pts, w: q[0] * 2, oneway: false, cls: 'foot', len, cum: Float32Array.from(cum) } as unknown as NetEdge); a = b; pts = [[x, g.base(x, z), z]]; cum = [0] } }
   }
+  // drawn paths have no heights of their own: they lie on the ground, exactly from when it is known exactly
+  const n0 = ctx.roads.nodes.length, e0 = ctx.roads.edges.length; if (P.paths?.length) g.given?.push(b => { const on = (p: number[]) => { if (p[0] >= b[0] && p[0] <= b[2] && p[2] >= b[1] && p[2] <= b[3]) p[1] = g.base(p[0], p[2]) }; for (let i = n0; i < nodes.length; i++) on(nodes[i]); for (let i = e0; i < edges.length; i++) for (const p of edges[i].pts) on(p as unknown as number[]) })
   const pads: NonNullable<SimWorld['pads']> = []; let ti = 1e9, tj = 1e9, tile: Uint8Array | undefined
   const surf = (x: number, z: number) => { const i = Math.floor(x / 256), j = Math.floor(z / 256); if (i !== ti || j !== tj) { ti = i; tj = j; tile = g.surf.get(i + '_' + j) } const t = tile; return t ? t[(((z - j * 256) * 4) | 0) * 1024 + (((x - i * 256) * 4) | 0)] : -1 }
   return {

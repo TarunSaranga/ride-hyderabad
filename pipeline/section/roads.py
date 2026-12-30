@@ -50,7 +50,7 @@ def _ends(E, pos, edge_nodes, near, R, c):
     for m, (e, key, k) in enumerate(ends):
         if m not in got: print('    ours without a partner:', e['cls'], e['name'], e['ways'][:3], e['p'][k].round(1).tolist())
     for node, (f, fk) in near.items():
-        if node not in taken and TX0 < f['p'][fk][0] < TX1 and TZ0 < f['p'][fk][1] < TZ1: print('    theirs without a partner:', f['given'][0], f['cls'], f['name'], f['p'][fk].round(1).tolist())
+        if node not in taken and TX0 - .1 < f['p'][fk][0] < TX1 + .1 and TZ0 - .1 < f['p'][fk][1] < TZ1 + .1: print('    theirs without a partner:', f['given'][0], f['cls'], f['name'], f['p'][fk].round(1).tolist())
 
 def fix(E, pos, edge_nodes, c):
     W = getattr(FACTS, 'WAYS', {})
