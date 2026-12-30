@@ -1,6 +1,7 @@
 import type { Landmark } from '..'
 import { letters, textWidth } from '../../build/letters'
 import { BUCKET, PATTERN, type Mesher } from '../../core/mesh'
+import { inside } from '../../core/geo'
 import type { Solids } from '../../core/solids'
 import { TEX } from '../../core/texindex'
 import type { Ctx } from '../../core/types'
@@ -56,8 +57,8 @@ function gate(m: Mesher, c: Ctx, at: P2, y: number, g: Gate, far = false) {
   m.pop()
 }
 const solids = (s: Solids, c: Ctx, l: { a: number; b: number }[], G: Gate[]) => {
-  for (let i = 0; i < l.length;) { let k = i; while (k + 1 < l.length && l[k + 1].a - l[k].b < 0.01 && l[k + 1].b - l[i].a < 12 && !CUM.some(q => q > l[i].a + 0.01 && q < l[k + 1].b - 0.01)) k++; const p = point(l[i].a + 1e-4), q = point(l[k].b - 1e-4), y = Math.min(low(c, p), low(c, q)); s.addWall(p[0], p[1], q[0], q[1], y - 0.5, y + HIGH + 0.6); i = k + 1 }
-  for (const g of G) { const p = point(g.s), h = face(g) * Math.PI / 180, W = g.main ? 1.1 : 0.7, X = g.w / 2 - W / 2, y = low(c, p); for (const x of [-X, X]) s.addCircle(p[0] + Math.cos(h) * x, p[1] + Math.sin(h) * x, W * 0.62, y - 1, y + 4); if (!g.main) s.addWall(p[0] - Math.cos(h) * X, p[1] - Math.sin(h) * X, p[0] + Math.cos(h) * X, p[1] + Math.sin(h) * X, y - 0.5, y + 2.3) }
+  for (let i = 0; i < l.length;) { let k = i; while (k + 1 < l.length && l[k + 1].a - l[k].b < 0.01 && l[k + 1].b - l[i].a < 12 && !CUM.some(q => q > l[i].a + 0.01 && q < l[k + 1].b - 0.01)) k++; const p = point(l[i].a + 1e-4), q = point(l[k].b - 1e-4), y = Math.min(low(c, p), low(c, q)); if (inside(...p) && inside(...q)) s.addWall(p[0], p[1], q[0], q[1], y - 0.5, y + HIGH + 0.6); i = k + 1 }   // south of the map nobody rides yet
+  for (const g of G) { const p = point(g.s); if (!inside(...p)) continue; const h = face(g) * Math.PI / 180, W = g.main ? 1.1 : 0.7, X = g.w / 2 - W / 2, y = low(c, p); for (const x of [-X, X]) s.addCircle(p[0] + Math.cos(h) * x, p[1] + Math.sin(h) * x, W * 0.62, y - 1, y + 4); if (!g.main) s.addWall(p[0] - Math.cos(h) * X, p[1] - Math.sin(h) * X, p[0] + Math.cos(h) * X, p[1] + Math.sin(h) * X, y - 0.5, y + 2.3) }
 }
 export const each: Landmark[] = Array.from({ length: PIECES }, (_, i) => {
   const a = L * i / PIECES, b = L * (i + 1) / PIECES, own = BAYS.filter(q => (q.a + q.b) / 2 >= a && (q.a + q.b) / 2 < b), G = GATES.filter(g => g.s >= a && g.s < b), at = point((a + b) / 2), S: P2[] = [point(a), ...R.filter((_, k) => CUM[k] > a && CUM[k] < b), point(b)]

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { follow, known, motorGain, motorRate, type Known } from '../src/audio/metro.ts'
 import { Street, type Cab, type Door, type Stall } from '../src/audio/street.ts'
+import { LINES } from '../src/traffic/places.ts'
 import { Metro } from '../src/traffic/metro.ts'
 import { readFileSync, statSync } from 'node:fs'
 import { BEDS, VoiceTable, airCutoff, bazaar, blendRpm, distGain, doppler, freewheelRate, hornsWanted, meals, mixBeds, nearestSlots, nextGap, panOf, roadLevel, roomOf, rpmMix, rush, scoreOf, stepBox, toDb, windGain, xfA, xfB, type Place } from '../src/audio/math.ts'
@@ -86,7 +87,7 @@ test('bank: variants rotate, memory is trimmed to the limit, playing sounds stay
 })
 const METRO_NAMES = ['Raidurg', 'HITEC City', 'Durgam Cheruvu', 'Madhapur']
 test('a metro train squeals, opens, chimes, closes and pulls away in that order, by the real timetable', () => {
-  const rail = JSON.parse(readFileSync('public/world/decks.json', 'utf8')).find((d: any) => d.kind === 'metro'), M = new Metro(rail.pts), seen = new Map<number, Known>(), log = new Map<string, string[]>(); let pull = 0
+  const rail = JSON.parse(readFileSync('public/world/decks.json', 'utf8')).find((d: any) => d.kind === 'metro'), M = new Metro(rail.pts, { ...LINES[0], stations: [0, 1, 2, 3] } /* the piece of the line in HITEC City's own file */), seen = new Map<number, Known>(), log = new Map<string, string[]>(); let pull = 0
   for (let t = 3000, dt = 1 / 30; t < 3500; t += dt) for (const q of M.update(t, 9)) {
     let k = seen.get(q.id); if (!k) { seen.set(q.id, k = known(q)); continue }
     follow(k, q, dt, c => { const st = c === 'brake' ? '' : METRO_NAMES[q.station]; const l = log.get(String(q.id)) ?? []; l.push(c + ':' + st); log.set(String(q.id), l); if (c === 'close') assert.ok(q.left > 3 && q.left < 3.7); if (c === 'chime') assert.ok(q.open > 0.9) })
