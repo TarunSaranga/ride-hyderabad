@@ -13,7 +13,7 @@ export interface Station {
   /** how far the concrete goes from the middle of the canopy: along the front to both sides, towards the road, to the back */ slab?: readonly [number, number, number]
   src: string
 }
-/** Stations that stand near each other share one mesh: six groups, six draws. */
+/** Stations that stand near each other share one mesh: seven groups, seven draws. */
 export const GROUPS: readonly { id: string; name: string; at: P; r: number; list: readonly Station[] }[] = [
   { id: 'fuel-west', name: 'HP station, Hitech City Road west', at: [-1853, 33], r: 32, list: [
     { id: 'w356223445', brand: 'HP', x: -1852.9, z: 33.5, f: 218, L: 12, W: 20.4, rows: 2, isl: 7.6, shift: 3, pumps: 1, office: { u: 0, v: -6.2, w: 5.4, d: 2.8 }, slab: [13, 14, 13], board: [-1863.5, 46.2], air: [-1850.6, 20.0], src: 'outline w356223445' }] },
@@ -36,6 +36,8 @@ export const GROUPS: readonly { id: string; name: string; at: P; r: number; list
     // The map has a second HP node (6248961888) 87 m further south on the same road, older and without a lane: guess: the same station noted twice, not built.
     { id: 'n11770993370', brand: 'HP', x: 138.2, z: -2281, f: 95, L: 13, W: 10, rows: 1, isl: 7.4, pumps: 2, office: { u: 2, v: -12, w: 7, d: 4 }, median: [149.3, -2281.3], board: [159.1, -2279.2], air: [131.8, -2288.1], src: 'node 11770993370 and its lane loop; guess: canopy' },
     { id: 'w769186091', brand: 'IOC', x: 229, z: -2353, f: 272, L: 12, W: 22, rows: 2, isl: 9, pumps: 1, office: { u: 0, v: -19.5, w: 8, d: 4.6 }, slab: [7.4, 14, 26], board: [201.0, -2354.0], air: [241.3, -2346.6], src: 'plot 769186091; guess: canopy' }] },
+  { id: 'fuel-ameenpur', name: 'HP station, Ameenpur Road', at: [-6812, -8617], r: 45, list: [
+    { id: 'vee82608e75', brand: 'HP', x: -6815.9, z: -8617.7, f: 98.2, L: 10.4, W: 24, rows: 1, segs: 2, isl: 7, pumps: 1, slab: [8, 16, 13], board: [-6800.7, -8614.6], air: [-6822.5, -8627.5], src: 'price board on Mapillary, 11 February 2020, sequence ocsf; its place from four pictures, 2 m; guess: the outline vee82608e75 beside it is the canopy' }] },
 ]
 export const ALL: readonly Station[] = GROUPS.flatMap(g => g.list)
 /** Full name for the front of the canopy (the short one is the key, as the map and addresses in it write it), main band, second band, letters. */

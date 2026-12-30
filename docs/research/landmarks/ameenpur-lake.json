@@ -1,0 +1,64 @@
+{
+  "id": "ameenpur-lake",
+  "iouGate": false,
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Water of Ameenpur Lake above sea level",
+      "value": "562.17 m on 30 January 2024, 562.12 m on 26 January 2026, 562.4 m on 28 August 2026; drawn at 562.1 m. In 2018 to 2020 it was 1 to 3 m lower",
+      "evidence": "measured",
+      "source": "NASA ICESat-2 ATL03 v7, OpenAltimetry (pipeline/section/laser.py)"
+    },
+    {
+      "what": "Crest of the dam above sea level",
+      "value": "566.0 m where the laser crossed it on 11 May 2020 at 17.52075, 78.32755; 563.8 m six metres down the slope, 559 m on the track at its foot, 556.9 m in the field beyond",
+      "evidence": "measured",
+      "source": "NASA ICESat-2 ATL03 v7, OpenAltimetry (pipeline/section/laser.py)"
+    },
+    {
+      "what": "Line of the dam",
+      "value": "550 m along the south-western shore: a pale crest with a dark, overgrown slope below it",
+      "evidence": "measured",
+      "source": "Copernicus Sentinel-2, 13 December 2026"
+    },
+    {
+      "what": "Shore of the lake",
+      "value": "the water seen on that day, 91 ha; the mapped lake is 127 ha",
+      "evidence": "measured",
+      "source": "Copernicus Sentinel-2, 13 December 2026; OpenStreetMap way 115772000"
+    },
+    {
+      "what": "Rocks round the lake",
+      "value": "\"All around lie boulders and small hills\"",
+      "evidence": "measured",
+      "source": "https://thefederal.com/category/features/ameenpur-hyderabad-biodiversity-lake-telangana-heritage-site-birds-flamingos-211357"
+    },
+    {
+      "what": "Place and size of each rock",
+      "value": "120 rocks on two hills south of the lake, half a metre to six metres long",
+      "evidence": "guess"
+    },
+    {
+      "what": "Same height of the crest along the whole dam, its width of 4 m, stone pitching on the side of the water",
+      "value": "as most old tanks here have it",
+      "evidence": "guess"
+    },
+    {
+      "what": "Fence between Ameenpur Road and Bandam Kommu Lake",
+      "value": "chain-link about 2 m high on angle posts 3 m apart, tops leaning over with barbed wire",
+      "evidence": "counted",
+      "source": "Mapillary, 11 February 2020 (sequence swaq, pictures 1516961128682666, 963207114490723, 1170676926745652, 325207359202209), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Where the fence ends in the north",
+      "value": "near 17.5144 N",
+      "evidence": "guess"
+    }
+  ],
+  "unknown": [
+    "photographs of the dam and of the shore under a free licence",
+    "whether the fence still stands since the road was divided",
+    "how the filled ground at the north-western shore looks today"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "lakshmi-homes-gate",
+  "iouGate": false,
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Arch over the lane south of the bend at 17.51689, 78.31612",
+      "value": "two square posts, one beam",
+      "evidence": "counted",
+      "source": "Mapillary, 11 February 2020 (sequence z90t, pictures 469448490995522, 479025040016974, 381328489838835), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Middle of post to middle of post",
+      "value": 6,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "Mapillary, 11 February 2020 (sequence z90t, pictures 469448490995522, 479025040016974, 381328489838835), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Free height below the beam",
+      "value": 4,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "Mapillary, 11 February 2020 (sequence z90t, pictures 469448490995522, 479025040016974, 381328489838835), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Top of the beam",
+      "value": 5.1,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "Mapillary, 11 February 2020 (sequence z90t, pictures 469448490995522, 479025040016974, 381328489838835), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Letters on the street side",
+      "value": "LAKSHMI HOMES BLOCK-B, black on cream",
+      "evidence": "counted",
+      "source": "Mapillary, 11 February 2020 (sequence z90t, pictures 469448490995522, 479025040016974, 381328489838835), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Cream with pink edges and ledge, two stretched diamonds on each post",
+      "value": "as drawn",
+      "evidence": "counted",
+      "source": "Mapillary, 11 February 2020 (sequence z90t, pictures 469448490995522, 479025040016974, 381328489838835), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Depth of posts and beam, the back, the second leaf of the iron gate",
+      "value": "0.7 m, no letters, not drawn",
+      "evidence": "guess"
+    }
+  ],
+  "unknown": [
+    "whether the arch still stands in 2026"
+  ]
+}

@@ -89,7 +89,7 @@ def tables():
         if mates and min(mates) <= .03 and gr > .03: continue
         gs.append(gr)
         if gr > .03: loose.append((round(gr, 2), D[k]['id'], [round(float(v)) for v in o]))
-    loose.sort(reverse=True); say(not loose, 'deck ends meet the ground or another deck', f'{len(gs)} on the ground, worst {max(gs) * 100:.1f} cm; {len(loose)} open', '<= 3 cm')
+    loose.sort(reverse=True); say(not loose, 'deck ends meet the ground or another deck', f'{len(gs)} on the ground, worst {max(gs, default=0) * 100:.1f} cm; {len(loose)} open', '<= 3 cm')
     for v in loose[:12]: print('   open end:', v)
     # the same across the whole width: ground (with footpaths and kerbs as they lie) against the deck's edge; where decks join, the ground stays below them
     step = []; under = []; hidden = []; cnt = 0
@@ -119,7 +119,7 @@ def ride(part=None):
     for k, d in enumerate(D):
         p = [np.array(q, float) for i, q in enumerate(d['pts']) if not i or math.hypot(q[0] - d['pts'][i - 1][0], q[2] - d['pts'][i - 1][2]) > 1e-3]; u = [(b - a)[[0, 2]] / np.hypot(*(b - a)[[0, 2]]) for a, b in zip(p, p[1:])]
         for i in range(len(u)): SG.append([*p[i], *p[i + 1], d['w'] / 2, *dividing(u[i], u[i - 1] if i else None), *dividing(u[i], u[i + 1] if i + 1 < len(u) else None)])
-    SG = np.array(SG); st = STRtree(shapely.linestrings(np.stack([SG[:, [0, 2]], SG[:, [3, 5]]], 1))); hmax = SG[:, 6].max() * 1.2
+    SG = np.array(SG or [[1e7, 0, 1e7, 1e7 + 1, 0, 1e7, 1, 1, 0, 1, 0]]); st = STRtree(shapely.linestrings(np.stack([SG[:, [0, 2]], SG[:, [3, 5]]], 1))); hmax = SG[:, 6].max() * 1.2
     def surf(x, z):
         i, j = np.floor(x / TILE).astype(int), np.floor(z / TILE).astype(int); out = np.zeros(len(x), np.uint8)
         for t in {(int(a), int(b)) for a, b in zip(i, j)}:

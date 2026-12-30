@@ -1,0 +1,64 @@
+{
+  "id": "bandam-kommu-temple",
+  "iouGate": false,
+  "osm": [
+    "way/355694791"
+  ],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Outline of the pillared hall and the room under the tower",
+      "value": "15.7 x 10.8 m, way 355694791",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/355694791"
+    },
+    {
+      "what": "Top of the painted ledge of the hall",
+      "value": 4.6,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "Mapillary, 11 February 2020 (sequence swaq, pictures 215481283465767, 385777502633327, 525797958551317, 2584604271842964), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Top of the stepped, painted tower with its finial",
+      "value": 11.5,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "Mapillary, 11 February 2020 (sequence swaq, pictures 215481283465767, 385777502633327, 525797958551317, 2584604271842964), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Orange wall round the yard",
+      "value": 1.3,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "Mapillary, 11 February 2020 (sequence swaq, pictures 215481283465767, 385777502633327, 525797958551317, 2584604271842964), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Peepal on a round orange platform between the wall and the road, saffron flag in its crown",
+      "value": "platform about 3.7 m wide; the tree is drawn 5 m south of where the pictures put it, because the mapped lane runs there",
+      "evidence": "estimated",
+      "source": "Mapillary, 11 February 2020 (sequence swaq, pictures 215481283465767, 385777502633327, 525797958551317, 2584604271842964), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Low granite back painted with white and red stripes north of the lane, a smaller one behind it",
+      "value": "about 10 x 6 m, 1.3 m high",
+      "evidence": "estimated",
+      "source": "Mapillary, 11 February 2020 (sequence swaq, pictures 215481283465767, 385777502633327, 525797958551317, 2584604271842964), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Small yellow shrine beyond the rock",
+      "value": "about 3 x 3.5 m, 2.9 m high",
+      "evidence": "estimated",
+      "source": "Mapillary, 11 February 2020 (sequence swaq, pictures 215481283465767, 385777502633327, 525797958551317, 2584604271842964), CC BY-SA 4.0, looked at only"
+    },
+    {
+      "what": "Number and place of the pillars, the west side, the figures, what stands inside",
+      "value": "plain simple shapes",
+      "evidence": "guess"
+    }
+  ],
+  "unknown": [
+    "the name of the temple and of its god: the yellow banner across the road names a Mallikarjuna Swamy temple, which is another one in Beeramguda",
+    "whether road works since 2020 have changed the yard"
+  ]
+}
