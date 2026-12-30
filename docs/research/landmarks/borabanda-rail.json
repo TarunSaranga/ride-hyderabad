@@ -1,0 +1,83 @@
+{
+ "id": "borabanda-rail",
+ "iouGate": false,
+ "osm": [
+  "node/1437208985"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Two tracks through the section, 3,771 m each, from the end of Khanamet's",
+   "value": "plan of the tracks",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/node/1437208985 and the railway=rail ways through it"
+  },
+  {
+   "what": "Height of the rails",
+   "value": "joined through 4 places where the laser met the stones: -1.6 at x 2193, -2.3 at x 2525, -6.7 at x 3789 on the map's scale (560 m above the sea = 0); steepest 1.1 %",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 ATL03, 2021-12-06, 2023-03-02, 2022-12-04 and 2021-03-09 (pipeline/borabanda/ground_points.csv, note \"railway\"; pipeline/borabanda/facts.py, RAIL)"
+  },
+  {
+   "what": "Two platforms",
+   "value": "outlines",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/130510750 and 130510751"
+  },
+  {
+   "what": "Foot bridge from platform to platform with a stair to the east on each",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/130510749, 130510746, 130510754"
+  },
+  {
+   "what": "Floor of the foot bridge 7 m over the rails",
+   "value": 7,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the wires below need 6.5 m; Google Open Buildings 2.5D Temporal shows 9 to 10 m over the land in mid 2023"
+  },
+  {
+   "what": "Roofs of 32 and 34 m on the platforms, east of the foot bridge",
+   "value": "where the height map shows 4 to 5 m on the platforms, +-5 m",
+   "evidence": "estimated",
+   "source": "Google Open Buildings 2.5D Temporal, mid 2023"
+  },
+  {
+   "what": "Lane under the rails at (3183, -2288)",
+   "value": "place",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/363346202 (tunnel=yes)"
+  },
+  {
+   "what": "Its floor, 3.8 m below the rails",
+   "value": "from 3 m of headroom below a deck of .8 m",
+   "evidence": "guess"
+  },
+  {
+   "what": "Floor of the platforms above the rails",
+   "value": 0.84,
+   "unit": "m",
+   "evidence": "guess",
+   "source": "height of a high platform of Indian Railways, 760 to 840 mm"
+  },
+  {
+   "what": "Electrified: masts and wires",
+   "value": "the line is; places of the masts, 58 m apart, and their shape follow Hafeezpet",
+   "evidence": "guess",
+   "source": "docs/research/landmarks/hafizpet-station.md"
+  },
+  {
+   "what": "Yellow boards with the name in Telugu, Hindi, English and Urdu",
+   "value": "the usual form of Indian Railways; this station's own boards were not seen; Telugu and Hindi written by sound",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "station building and ticket window",
+  "form and colour of the roofs and the foot bridge",
+  "clear height of the lane",
+  "benches, taps, stalls on the platforms",
+  "people who wait: how many and when"
+ ]
+}

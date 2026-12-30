@@ -6,6 +6,7 @@ OVERHEAD = (635386181,)
 
 # Stairs, escalators and foot bridges of the metro station: src/landmarks/metro-stations/erragadda.ts draws them, and the paths under them would end on the traffic lane
 STATION = set(range(1480572423, 1480572439))
+FOOT = {130510749, 130510746, 130510754}      # foot bridge and stairs of the railway station: src/landmarks/borabanda-rail draws them
 
 # The railway: height of the rails along the main line, ((x, z), y), from west to east; an even curve between them.
 # measured: NASA ICESat-2 on the stones (2021-12-06 at x 2193, 2023-03-02 at 2505, 2022-12-04 at 2544, 2021-03-09 at 3789) with .3 m for the rails; west end where Khanamet's tracks stop.
@@ -25,10 +26,10 @@ NAMES = {'borabanda allahapur road': 'Borabanda–Allapur Road', 'allapur road':
 
 
 def shape(E, pos, split, c):
-    n = len(E); E[:] = [e for e in E if e.get('given') or not STATION & set(e['ways'])]
+    n = len(E); E[:] = [e for e in E if e.get('given') or not (STATION | FOOT) & set(e['ways'])]
     for e in E:
         if not e.get('given'): e['name'] = NAMES.get(e['name'], e['name'])
-    c('paths of the metro station left to its model:', n - len(E)); return E
+    c('paths of the two stations left to their models:', n - len(E)); return E
 
 
 def known(E):
