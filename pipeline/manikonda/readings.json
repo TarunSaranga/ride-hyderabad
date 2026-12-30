@@ -1,0 +1,152 @@
+{
+ "_": [
+  "The Vue Residences (Raghuram, Puppalaguda): seven towers of 18, 24, 24, 30, 30, 30 and 36 floors (housing.com, December 2026). Four of them stood in the height map of mid 2023; outlines traced from it by hand, good to about 3 m. The third measures 85.3 and 79.2 m by laser on 30 April 2026. guess: which of the published floors belong to the other three.",
+  "gone: w1234679493 is the whole building site of Sukhii Ubuntu (1.8 ha) drawn as one building; its three towers of 37 floors are being built (Wikipedia) and nobody has mapped them. The others are small houses and machine-drawn pieces under the towers of The Vue.",
+  "w1079930203: glass office block in Divyasree Techridge (commercial land on OpenStreetMap); 60 m by laser. guess: its front.",
+  "s709x2966 is the tomb of Hussain Shah Wali, drawn by its own model (src/landmarks/hussain-shah-wali); vcd2a68acd4 beside it had taken the tomb's name from the map. guess: that it is an ordinary house."
+ ],
+ "buildings": {
+  "s-vue1": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 30,
+   "h": 95.0,
+   "name": "The Vue Residences"
+  },
+  "s-vue2": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 30,
+   "h": 95.0
+  },
+  "s-vue3": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 26,
+   "h": 85.3
+  },
+  "s-vue4": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 24,
+   "h": 76.0
+  },
+  "w1079930203": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "name": "Divyasree Techridge"
+  },
+  "w416934423": {
+   "use": "office",
+   "style": "it_beige"
+  },
+  "w356463258": {
+   "name": "Anjali Gardens Community Hall"
+  },
+  "s709x2966": {
+   "lm": "hussain-shah-wali",
+   "name": "Dargah Hussain Shah Wali",
+   "use": "worship"
+  },
+  "vcd2a68acd4": {
+   "use": "house",
+   "style": "house"
+  }
+ },
+ "outlines": {
+  "s-vue1": [
+   [
+    -2057,
+    3707
+   ],
+   [
+    -2028,
+    3700
+   ],
+   [
+    -2013,
+    3746
+   ],
+   [
+    -2040,
+    3750
+   ]
+  ],
+  "s-vue2": [
+   [
+    -2004.7,
+    3714.3
+   ],
+   [
+    -1976.9,
+    3707.7
+   ],
+   [
+    -1963.6,
+    3749.9
+   ],
+   [
+    -1993.6,
+    3756.6
+   ]
+  ],
+  "s-vue3": [
+   [
+    -1954.7,
+    3714
+   ],
+   [
+    -1925,
+    3707.5
+   ],
+   [
+    -1916,
+    3753
+   ],
+   [
+    -1945.8,
+    3756.6
+   ]
+  ],
+  "s-vue4": [
+   [
+    -1902,
+    3708
+   ],
+   [
+    -1874,
+    3705
+   ],
+   [
+    -1871,
+    3748
+   ],
+   [
+    -1900,
+    3751
+   ]
+  ]
+ },
+ "gone": [
+  "w1234679493",
+  "s-2034x3726",
+  "s-1985x3732",
+  "s-1934x3736",
+  "s-1866x3718",
+  "s-1947x3712",
+  "s-1899x3729",
+  "s-1866x3738",
+  "ve0eae5d810",
+  "v78f221972a",
+  "v4480c4c00f",
+  "v74d1666823",
+  "vbb65aa2004",
+  "v4bb164ae6c",
+  "v96446e1aa7",
+  "v104293815b",
+  "vecc4a87175",
+  "v309982db1f",
+  "v523831136b",
+  "vc7bcc6a6af"
+ ]
+}

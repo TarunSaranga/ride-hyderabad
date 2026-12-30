@@ -51,12 +51,15 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 
 | File | For | Bake from |
 |---|---|---|
-| `facts.py` | Lanes, widths, names, layers and bridges of roads; signals; levels that were measured (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
+| `facts.py` | Lanes, widths, names, layers and bridges of roads; lanes that are steeper than usual; signals; levels that were measured (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
 | `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places | `polys` |
 | `readings.json`, `boards.json`, `laser.json`, `towers.json` | Floors, colours and shops of single buildings; shop boards; measured roofs; the shape of towers (`pipeline/section/buildings.py`) | `buildings` |
+| `traced.json` | Outlines of buildings that no map has, traced from the height map; see below | `buildings` |
 | `streets.json` | Street signs in Telugu, trees and things seen on the spot (`pipeline/section/streets.py`) | `streets` |
 | `places.json` | Names on the map screen (`pipeline/section/maps.py`) | `maps` |
 | `buildings.py`, `streets.py`, `maps.py` | A script of its own instead of the common one | |
+
+**Buildings that no map has.** Where much was built in the last years, OpenStreetMap and Overture are empty or still show the small houses of before (in Manikonda 0.5 km² of roofs were missing). After the bake has passed `tables`, `HYD_AREA=<id> HYD_WORLD=data/build/world data/.venv/bin/python pipeline/section/trace.py` finds them in the height map of 2023 and writes `traced.json`; bake again from `buildings`. The same command with `test` at its end traces houses that the map does have and tells how well that went. Place, size and height are good, corners are not. Towers that the file gets wrong are drawn by hand in `readings.json` under `outlines`, and what is gone or drawn wrongly goes under `gone`.
 
 Landmarks are models in `src/landmarks/<id>/` with a file of facts in `docs/research/landmarks/<id>.json`, as everywhere ([how](../src/landmarks/README.md)). Places to visit, awards and jobs stand in `src/game/`.
 
