@@ -1,0 +1,69 @@
+{
+ "id": "gachibowli-street",
+ "osm": [],
+ "iouGate": false,
+ "parts": [],
+ "facts": [
+  {
+   "what": "Foot bridge on ISB Road: place, length and stairs",
+   "value": "36.5 m over the road",
+   "evidence": "measured",
+   "source": "OpenStreetMap ways 1411059366, 1411059365, 1411059367"
+  },
+  {
+   "what": "West stairs and west end",
+   "value": "3.4 m further out than mapped",
+   "evidence": "estimated",
+   "source": "OpenStreetMap draws them 4.2 m from the middle of a carriageway that reaches 5.4 m; KartaView 587629802 shows the legs beside the kerb and the road free"
+  },
+  {
+   "what": "Round lattice tube, closed below and above, open at eye level, colour teal",
+   "value": "0x2f8d86",
+   "evidence": "counted",
+   "source": "KartaView photos 587007346, 587007354, 587629802 (February 2020), 2480367337 (October 2024)"
+  },
+  {
+   "what": "Width of the tube",
+   "value": 4.2,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "KartaView 587629802, seen from 41 m"
+  },
+  {
+   "what": "Hoardings on the top, two on each side",
+   "value": 5,
+   "unit": "m high",
+   "evidence": "estimated",
+   "source": "KartaView 587629802, 2480367305. The advertisements change; ours stand empty"
+  },
+  {
+   "what": "Legs at both ends and in the median",
+   "value": 3,
+   "evidence": "counted",
+   "source": "KartaView 587629802"
+  },
+  {
+   "what": "Banner arch over Old Bombay Road: place",
+   "value": "middle (-3090.7, -679.4), good to about 4 m",
+   "evidence": "estimated",
+   "source": "lines of sight in KartaView 1175118749 (November 2020) and 2483919785 (October 2024); on no map"
+  },
+  {
+   "what": "Truss",
+   "value": "1 m high, its lower edge 5.8 m over the road",
+   "evidence": "estimated",
+   "source": "the same two photos, 75 m apart"
+  },
+  {
+   "what": "Hoops",
+   "value": "outer 8 m wide and 1.9 m high, inner 5.5 m, each of two bars",
+   "evidence": "estimated",
+   "source": "KartaView 1175118749"
+  }
+ ],
+ "unknown": [
+  "guess: length of the truss and its posts, which stand behind trees",
+  "guess: one pair of hoops over each carriageway; every photo shows the pair on its own side",
+  "guess: size of the lattice's meshes, about 1.5 m"
+ ]
+}

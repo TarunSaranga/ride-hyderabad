@@ -1,0 +1,34 @@
+{
+"places": [
+{"id": "chandanagar-station", "name": "Chandanagar Railway Station", "te": "చందానగర్ రైల్వే స్టేషన్", "kind": "metro", "x": -5290, "z": -5476, "r": 90, "src": "n2528182047"},
+{"id": "gangaram-x", "name": "Gangaram junction", "te": "గంగారం కూడలి", "kind": "junction", "x": -5380, "z": -6328, "r": 40, "src": "n4684697294; signals: KartaView 2437302, June 2020"},
+{"id": "gsm-mall", "name": "GSM Mall", "te": "జీఎస్ఎం మాల్", "kind": "mall", "x": -5014, "z": -6507, "r": 60, "src": "w355951577"},
+{"id": "infinity-mall", "name": "Infinity Mall", "te": "ఇన్ఫినిటీ మాల్", "kind": "mall", "x": -5175, "z": -6313, "r": 40, "src": "n12596394056"},
+{"id": "gangaram-cheruvu", "name": "Gangaram Cheruvu", "te": "గంగారం చెరువు", "kind": "lake", "x": -5499, "z": -6814, "r": 150, "src": "w158331211"},
+{"id": "pjr-footbridge", "name": "PJR Enclave foot bridge", "te": "పీజేఆర్ ఎన్‌క్లేవ్ పాదచారుల వంతెన", "kind": "bridge", "x": -5146, "z": -6374, "r": 34, "src": "height map 2023; Telangana Today, 24 March 2022"},
+{"id": "deepthisri-footbridge", "name": "Deepthi Sri Nagar foot bridge", "te": "దీప్తిశ్రీ నగర్ పాదచారుల వంతెన", "kind": "bridge", "x": -4525, "z": -6327, "r": 34, "src": "height map 2023; Telangana Today, 24 March 2022"},
+{"id": "my-home-jewel", "name": "My Home Jewel", "te": "మై హోమ్ జ్యువెల్", "kind": "homes", "x": -4843, "z": -6007, "r": 150, "src": "w626620376"},
+{"id": "my-home-raka", "name": "My Home Raka", "te": "మై హోమ్ రాకా", "kind": "homes", "x": -4997, "z": -6260, "r": 40, "src": "w1463685586"},
+{"id": "mahankali-temple", "name": "Sri Sri Mahankali Temple", "te": "శ్రీ శ్రీ మహంకాళి దేవాలయం", "kind": "temple", "x": -5660, "z": -6318, "r": 15, "src": "w356221172"},
+{"id": "peddamma-temple", "name": "Peddamma Temple", "te": "పెద్దమ్మ గుడి", "kind": "temple", "x": -4394, "z": -5444, "r": 20, "src": "w857256365"},
+{"id": "panchayatana-temple", "name": "Sri Vishnu Panchayatana Temple", "te": "శ్రీ విష్ణు పంచాయతన దేవాలయం", "kind": "temple", "x": -4921, "z": -7674, "r": 25, "src": "w704493175"},
+{"id": "tree-mosque", "name": "Tree Mosque", "te": "ట్రీ మసీదు", "kind": "mosque", "x": -5665, "z": -6281, "r": 12, "src": "w416991199"},
+{"id": "dps-nallagandla", "name": "Delhi Public School", "te": "ఢిల్లీ పబ్లిక్ స్కూల్", "kind": "school", "x": -4700, "z": -7642, "r": 60, "src": "w704493174"},
+{"id": "meru-school", "name": "Meru International School", "te": "మేరు ఇంటర్నేషనల్ స్కూల్", "kind": "school", "x": -4987, "z": -6151, "r": 40, "src": "w825739160"},
+{"id": "kallam-school", "name": "Kallam Anji Reddy School", "te": "కళ్లం అంజి రెడ్డి స్కూల్", "kind": "school", "x": -4504, "z": -5874, "r": 50, "src": "w902926972"},
+{"id": "st-anns-school", "name": "St. Ann’s High School", "te": "సెయింట్ ఆన్స్ హై స్కూల్", "kind": "school", "x": -4003, "z": -6497, "r": 40, "src": "n8386246338"},
+{"id": "archana-hospital", "name": "Archana Hospital", "te": "అర్చన హాస్పిటల్", "kind": "hospital", "x": -4841, "z": -6416, "r": 20, "src": "n4716995091"},
+{"id": "ankura-hospital", "name": "Ankura Hospital", "te": "అంకుర హాస్పిటల్", "kind": "hospital", "x": -4435, "z": -6278, "r": 20, "src": "n7243959583"},
+{"id": "deepthisri-park", "name": "Deepthisri Nagar community park", "te": "దీప్తిశ్రీ నగర్ పార్క్", "kind": "park", "x": -4595, "z": -6852, "r": 40, "src": "w158331247"},
+{"id": "huda-park", "name": "HUDA Colony park", "te": "హుడా కాలనీ పార్క్", "kind": "park", "x": -5621, "z": -5629, "r": 35, "src": "w902916033"}
+],
+"areas": [
+{"name": "Chandanagar", "te": "చందానగర్", "x": -5250, "z": -5760},
+{"name": "Gangaram", "te": "గంగారం", "x": -5650, "z": -6200},
+{"name": "HUDA Colony", "te": "హుడా కాలనీ", "x": -5520, "z": -5590},
+{"name": "PJR Enclave", "te": "పీజేఆర్ ఎన్‌క్లేవ్", "x": -5080, "z": -6760},
+{"name": "Deepthisri Nagar", "te": "దీప్తిశ్రీ నగర్", "x": -4550, "z": -6700},
+{"name": "Aparna Hillpark", "te": "అపర్ణా హిల్‌పార్క్", "x": -5820, "z": -7400}
+],
+"streets": {"Mumbai Highway · NH 65": "ముంబై రహదారి", "Manjeera Pipeline Road": "మంజీర పైప్‌లైన్ రోడ్డు", "Aparna Hillpark Road": "అపర్ణా హిల్‌పార్క్ రోడ్డు", "Aparna Hillpark Approach Road": "అపర్ణా హిల్‌పార్క్ రోడ్డు", "PJR Layout Main Road": "పీజేఆర్ లేఅవుట్ మెయిన్ రోడ్డు", "MMTS Road": "ఎంఎంటీఎస్ రోడ్డు", "Deepthi Sree Nagar Road": "దీప్తిశ్రీ నగర్ రోడ్డు", "RTC Colony Road": "ఆర్టీసీ కాలనీ రోడ్డు", "Church Road": "చర్చి రోడ్డు", "My Home Jewel Street": "మై హోమ్ జ్యువెల్", "Allwyn - Gangaram Road": "గంగారం రోడ్డు"}
+}

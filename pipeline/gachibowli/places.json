@@ -1,0 +1,258 @@
+{
+"places": [
+{
+"id": "gachibowli-stadium",
+"name": "GMC Balayogi Stadium",
+"te": "జి.ఎం.సి. బాలయోగి స్టేడియం",
+"kind": "park",
+"x": -4131,
+"z": -911,
+"r": 120,
+"src": "w116087827"
+},
+{
+"id": "indoor-stadium",
+"name": "GMC Balayogi Indoor Stadium",
+"te": "జి.ఎం.సి. బాలయోగి ఇండోర్ స్టేడియం",
+"kind": "park",
+"x": -4020,
+"z": -1123,
+"r": 60,
+"src": "w211070668"
+},
+{
+"id": "iiit",
+"name": "IIIT Hyderabad",
+"te": "ఐఐఐటీ హైదరాబాద్",
+"kind": "school",
+"x": -3609,
+"z": -898,
+"r": 60,
+"src": "w31355320"
+},
+{
+"id": "isb",
+"name": "Indian School of Business",
+"te": "ఇండియన్ స్కూల్ ఆఫ్ బిజినెస్",
+"kind": "school",
+"x": -4582,
+"z": 309,
+"r": 80,
+"src": "r4853123"
+},
+{
+"id": "uoh",
+"name": "University of Hyderabad",
+"te": "హైదరాబాద్ విశ్వవిద్యాలయం",
+"kind": "school",
+"x": -5000,
+"z": -2330,
+"r": 80,
+"src": "OpenStreetMap, main gate side"
+},
+{
+"id": "gopichand",
+"name": "Pullela Gopichand Badminton Academy",
+"te": "పుల్లెల గోపీచంద్ బ్యాడ్మింటన్ అకాడమీ",
+"kind": "park",
+"x": -3602,
+"z": -66,
+"r": 40,
+"src": "OpenStreetMap"
+},
+{
+"id": "svk",
+"name": "Sundarayya Vignana Kendram",
+"te": "సుందరయ్య విజ్ఞాన కేంద్రం",
+"kind": "school",
+"x": -2410,
+"z": 247,
+"r": 40,
+"src": "n1623389085"
+},
+{
+"id": "botanical-garden",
+"name": "Botanical Garden",
+"te": "బొటానికల్ గార్డెన్",
+"kind": "park",
+"x": -2776,
+"z": -1830,
+"r": 90,
+"src": "OpenStreetMap"
+},
+{
+"id": "tims",
+"name": "TIMS hospital",
+"te": "టిమ్స్ ఆసుపత్రి",
+"kind": "hospital",
+"x": -4169,
+"z": -534,
+"r": 45,
+"src": "w342258073"
+},
+{
+"id": "dlf",
+"name": "DLF Cyber City",
+"te": "డీఎల్ఎఫ్ సైబర్ సిటీ",
+"kind": "junction",
+"x": -2908,
+"z": -1046,
+"r": 90,
+"src": "w413274269"
+},
+{
+"id": "infosys",
+"name": "Infosys",
+"te": "ఇన్ఫోసిస్",
+"kind": "junction",
+"x": -3437,
+"z": 331,
+"r": 90,
+"src": "OpenStreetMap"
+},
+{
+"id": "microsoft",
+"name": "Microsoft",
+"te": "మైక్రోసాఫ్ట్",
+"kind": "junction",
+"x": -4300,
+"z": 770,
+"r": 90,
+"src": "w543748701"
+},
+{
+"id": "tcs-synergy",
+"name": "TCS Synergy Park",
+"te": "టీసీఎస్ సినర్జీ పార్క్",
+"kind": "junction",
+"x": -3297,
+"z": -1244,
+"r": 90,
+"src": "OpenStreetMap"
+},
+{
+"id": "wipro-circle",
+"name": "Wipro Circle",
+"te": "విప్రో సర్కిల్",
+"kind": "junction",
+"x": -4500,
+"z": 1330,
+"r": 45,
+"src": "OpenStreetMap, crossing of ISB Road and Gopanpally - Wipro Road"
+},
+{
+"id": "pjr-flyover",
+"name": "PJR Flyover",
+"te": "పీజేఆర్ ఫ్లైఓవర్",
+"kind": "bridge",
+"x": -2330,
+"z": 370,
+"r": 60,
+"src": "w1213171339"
+},
+{
+"id": "shanti-sarovar",
+"name": "Shanti Sarovar",
+"te": "శాంతి సరోవర్",
+"kind": "temple",
+"x": -3264,
+"z": 55,
+"r": 40,
+"src": "OpenStreetMap"
+},
+{
+"id": "venkateshwara",
+"name": "Sri Padmavathi Venkateshwara Temple",
+"te": "శ్రీ పద్మావతి వేంకటేశ్వర దేవాలయం",
+"kind": "temple",
+"x": -2873,
+"z": -446,
+"r": 25,
+"src": "OpenStreetMap"
+},
+{
+"id": "peacock-lake",
+"name": "Peacock Lake",
+"te": "పీకాక్ లేక్",
+"kind": "lake",
+"x": -5335,
+"z": -1154,
+"r": 60,
+"src": "OpenStreetMap"
+},
+{
+"id": "buffalo-lake",
+"name": "Buffalo Lake",
+"te": "బఫెలో లేక్",
+"kind": "lake",
+"x": -5852,
+"z": -1691,
+"r": 60,
+"src": "OpenStreetMap"
+},
+{
+"id": "chintal-cheruvu",
+"name": "Chintal Cheruvu",
+"te": "చింతల్ చెరువు",
+"kind": "lake",
+"x": -3641,
+"z": 947,
+"r": 60,
+"src": "OpenStreetMap"
+},
+{
+"id": "kothaguda-lake",
+"name": "Kothaguda Lake",
+"te": "కొత్తగూడ చెరువు",
+"kind": "lake",
+"x": -2563,
+"z": -2309,
+"r": 60,
+"src": "w737782314"
+}
+],
+"areas": [
+{
+"name": "Gachibowli",
+"te": "గచ్చిబౌలి",
+"x": -2640,
+"z": -560
+},
+{
+"name": "Masjid Banda",
+"te": "మసీదు బండ",
+"x": -3300,
+"z": -2300
+},
+{
+"name": "Gopanpally",
+"te": "గోపన్‌పల్లి",
+"x": -5750,
+"z": 900
+},
+{
+"name": "Telecom Nagar",
+"te": "టెలికాం నగర్",
+"x": -2700,
+"z": 60
+},
+{
+"name": "University campus",
+"te": "విశ్వవిద్యాలయ ప్రాంగణం",
+"x": -5300,
+"z": -1450
+}
+],
+"streets": {
+"Old Bombay Road": "పాత బొంబాయి రోడ్డు",
+"ISB Road": "ఐఎస్‌బీ రోడ్డు",
+"DLF Road": "డీఎల్ఎఫ్ రోడ్డు",
+"Gopanpally - Wipro Road": "గోపన్‌పల్లి - విప్రో రోడ్డు",
+"Outer Ring Road": "ఔటర్ రింగు రోడ్డు",
+"Masjid Banda Road": "మసీదు బండ రోడ్డు",
+"Pullela Gopichand Road": "పుల్లెల గోపీచంద్ రోడ్డు",
+"Goldcrest School Road": "గోల్డ్‌క్రెస్ట్ స్కూల్ రోడ్డు",
+"Stadium Road": "స్టేడియం రోడ్డు",
+"PJR Flyover": "పీజేఆర్ ఫ్లైఓవర్"
+}
+}

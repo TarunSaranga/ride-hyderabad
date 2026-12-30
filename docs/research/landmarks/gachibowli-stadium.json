@@ -1,0 +1,125 @@
+{
+ "id": "gachibowli-stadium",
+ "osm": [
+  "way/116087827"
+ ],
+ "parts": [
+  {
+   "name": "ring of the stands under the roof",
+   "osm": "way/116087827",
+   "height": 17,
+   "floors": 3,
+   "evidence": "estimated",
+   "source": "photo https://commons.wikimedia.org/wiki/File:Gachibowli_Outdoor_75.JPG, camera solved from three of the floodlight masts (see facts); the open height map of 2023 has 17 to 19 m",
+   "by": "gachibowli-stadium"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Camera of the photo",
+   "value": "x -4353.8, z -801.7, heading 64.6, 960 pixels of focal length at 1280 wide, horizon at line 424, eye 4.5 m over the ground of the stadium",
+   "evidence": "measured",
+   "source": "solved from the masts in the north-west, north-east and south-west; the fourth then falls within 17 pixels, and all four tops agree on one height to 6 pixels"
+  },
+  {
+   "what": "Edge of the roof outside",
+   "value": 16.2,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "photo"
+  },
+  {
+   "what": "Top of the white wall and valley of the roof, 5.5 m inside the edge",
+   "value": 13.5,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "photo"
+  },
+  {
+   "what": "Edge of the roof over the seats",
+   "value": 17.8,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "open height map of 2023: 17.5 to 19 m; the far side of the ring in the photo shows its underside down to the valley"
+  },
+  {
+   "what": "Cantilever over the seats",
+   "value": 25,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Gachibowli_Athletic_Stadium"
+  },
+  {
+   "what": "Yellow ties",
+   "value": "one at every frame, 7.6 m apart, foot 6.5 m outside the edge; one bay of 13 m where the west front turns south",
+   "evidence": "counted",
+   "source": "photo, 31 ties on the lines of sight of the mapped edge"
+  },
+  {
+   "what": "West front",
+   "value": "three rows of windows, pillars at the frames, white fields 4.1 m wide in a cream wall, plain white bays left and right of the middle and at the turn",
+   "evidence": "counted",
+   "source": "photo; the northern half mirrored from the southern where trees stand before it"
+  },
+  {
+   "what": "Floodlight masts",
+   "value": 53,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "photo, four tops"
+  },
+  {
+   "what": "Colour of the roof",
+   "value": "0xb27d69 from above, 0x80382c below",
+   "evidence": "measured",
+   "source": "Sentinel-2 of 13 December 2026 (reflectance 0.42, 0.23, 0.17); photo"
+  },
+  {
+   "what": "Track",
+   "value": "400 m, eight lanes",
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Gachibowli_Athletic_Stadium"
+  },
+  {
+   "what": "Pitch",
+   "value": "105 x 68",
+   "unit": "m",
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Gachibowli_Athletic_Stadium; place and direction from OpenStreetMap way/613098043"
+  },
+  {
+   "what": "Gate in the east",
+   "value": 19,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "OpenStreetMap way/116087827"
+  },
+  {
+   "what": "Practice track",
+   "value": "middle (-4300, -762), 400 m",
+   "evidence": "estimated",
+   "source": "Sentinel-2 of 13 December 2026 shows an oval of 102 by 175 m round the pitch of OpenStreetMap way/634841300; the photo is taken from its western edge"
+  },
+  {
+   "what": "Porch before the west front",
+   "value": "red roof on white legs, 16 m wide",
+   "evidence": "estimated",
+   "source": "half behind trees in the photo; size from the open height map"
+  }
+ ],
+ "viewpoints": [
+  {
+   "photo": "https://commons.wikimedia.org/wiki/File:Gachibowli_Outdoor_75.JPG",
+   "ll": "17.445242,78.342008,64.6",
+   "alt": 4.5,
+   "fov": 48
+  }
+ ],
+ "unknown": [
+  "guess: rows, stairs and colour of the seats",
+  "guess: trusses under the inner half of the roof",
+  "guess: north, east and south sides follow the open bays seen in the south-west",
+  "guess: name boards; none is known, none is drawn",
+  "The photo is some years old; later changes are not known"
+ ]
+}
