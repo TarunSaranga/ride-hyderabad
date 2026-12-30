@@ -47,6 +47,9 @@ def ground(r, raw):
         f.write('# metres above sea level, EGM2008 geoid (game y = asl_m - 560). Made by pipeline/section/laser.py from NASA ICESat-2 ATL03 v7 (public domain)\nlat,lon,asl_m,source,sd_m,date,note\n')
         for i in np.lexsort((-z, beam, day)): f.write(f'{la[i]:.6f},{lo[i]:.6f},{y[i]:.2f},icesat2 atl03 {beam[i]},{sd[i]:.2f},{day[i]},{note[i]}\n')
     d = (y-geo.Y0_ASL-raw.at(x, z))[~wet & ~odd]; print(len(x), 'points of open ground from', len(set(day)), f'days, {int(wet.sum())} on water, {int(odd.sum())} over 6 m from the radar; laser minus radar: median {np.median(d):+.2f} m, middle half {np.percentile(d, 25):+.2f} .. {np.percentile(d, 75):+.2f}')
+    for w, g in terrain_dem.water_bodies():      # a lake whose level differs from the radar map's belongs into LAKES in facts.py
+        k = shapely.distance(pts, g) < 4; L = [f"{t} {np.median(y[k & (day == t)])-geo.Y0_ASL:.2f} ({int((k & (day == t)).sum())} points)" for t in sorted(set(day[k])) if (k & (day == t)).sum() > 3]
+        if L: print(f"  water level of {w}, game metres:", ', '.join(L))
     # the same place measured on different days: how good the points are
     q = [abs(y[j]-y[i]) for i, k in enumerate(T.query_ball_point(np.stack([x, z], 1), 5)) for j in k if j > i and day[j] != day[i] and not odd[i] and not odd[j]]
     if q: print(f'the same spot on two days: {len(q)} pairs, median difference {np.median(q):.2f} m')

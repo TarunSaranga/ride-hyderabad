@@ -19,12 +19,14 @@ const has = async f => (await stat(f).catch(() => null))?.size > 2000
 const layers = []
 for (const k of want.length ? want : Object.keys(L)) if (want.length || !(await has(`${raw}/osm_${k}.json`))) layers.push(k)
 await Promise.all(layers.map(async (k, i) => {
+  const none = new Set()
   for (let t = 0; t < 8; t++) {
     const url = MIRRORS[(i + t) % MIRRORS.length], t0 = Date.now()
     try {
       const r = await fetch(url, { method: 'POST', headers: { 'User-Agent': 'city-ride-build/0.1', 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent('[out:json][timeout:60];' + L[k]), signal: AbortSignal.timeout(60000) })
       const s = await r.text()
-      if (r.ok && s.trimStart().startsWith('{')) { const n = JSON.parse(s).elements.length; if (n) { await writeFile(`${raw}/osm_${k}.json`, s); console.log(k, n, 'elements', (s.length / 1e6).toFixed(1) + 'MB', new URL(url).host, Date.now() - t0 + 'ms'); return } }
+      if (r.ok && s.trimStart().startsWith('{')) { const j = JSON.parse(s), n = j.elements.length; if (!n && !j.remark) none.add(url); if (n || none.size > 1) {      // a section can have no bus lines at all: two servers have to say so
+        await writeFile(`${raw}/osm_${k}.json`, s); console.log(k, n, 'elements', (s.length / 1e6).toFixed(1) + 'MB', new URL(url).host, Date.now() - t0 + 'ms'); return } }
       console.log(k, 'retry', r.status, new URL(url).host)
     } catch (e) { console.log(k, 'retry', e.name, new URL(url).host) }
     await new Promise(r => setTimeout(r, 1500 * (t + 1)))

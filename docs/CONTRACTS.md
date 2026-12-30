@@ -40,7 +40,7 @@ finds the road by position and direction when it does not fit (`home()` in `src/
 Id 0 `none` = tile not loaded. Id 21 `hole` = there is no ground here (open trench or solid ramp): a deck takes over.
 
 ### `water.json`, `bumps.json`
-`water.json`: `[{ name, y, rings: [[[x,z]...]...] }]`, all lakes and ponds; the ground mesh under water is the bed. `height.json.lakeY` is Durgam Cheruvu.
+`water.json`: `[{ name, y, rings: [[[x,z]...]...] }]`, all lakes and ponds; the ground mesh under water is the bed. `dry` (optional): squares of 16 m `[i, j]` behind a dam, where the land lies lower than the water and no water is drawn (`behind()` in `pipeline/bake_ground.py`). `height.json.lakeY` is Durgam Cheruvu.
 `bumps.json`: speed breakers `[x, z, heading, length, width, height]`.
 
 ### `ground/t_i_j.bin`: ground meshes

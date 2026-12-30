@@ -18,7 +18,7 @@ class Side:
     """One neighbour, read from its published files."""
     def __init__(s, a):
         s.area = a['id']; s.dir = PUB if s.area == 'hitec' else f'{PUB}/areas/{s.area}'; s.box = borders(a); s._ = {}
-        q = lambda v: round(v / QU) * QU; s.region = shapely.box(*(q(v) for v in s.box)).intersection(shapely.box(TX0, TZ0, TX1, TZ1))      # their part of our tiles, on the plan's own grid
+        q = lambda v: round(v / QU) * QU; g = shapely.box(*(q(v) for v in s.box)).intersection(shapely.box(TX0, TZ0, TX1, TZ1)); s.region = g if g.area else shapely.Polygon()      # their part of our tiles, on the plan's own grid; none where the border lies on the edge of a tile
     def __call__(s, name):
         if name not in s._:
             with open(f'{s.dir}/{name}.json') as f: s._[name] = json.load(f)
@@ -28,9 +28,9 @@ class Side:
 
 _S = []
 def sides():
-    """The areas in the game whose ground lies on our tiles, in the order of areas.json."""
+    """The areas in the game that touch ours or whose ground lies on our tiles, in the order of areas.json."""
     if not _S:
-        _S.append([s for s in (Side(a) for a in AREAS['areas'] if a['id'] != AREA) if s.region.area > 0]); print('    neighbours:', [s.area for s in _S[0]] or 'none, every border stays open')
+        play = shapely.box(PX0, PZ0, PX1, PZ1).buffer(.01); _S.append([s for s in (Side(a) for a in AREAS['areas'] if a['id'] != AREA) if s.region.area > 0 or shapely.box(*s.box).intersects(play)]); print('    neighbours:', [s.area for s in _S[0]] or 'none, every border stays open')
     return _S[0]
 
 def far():
@@ -40,6 +40,10 @@ def far():
 def built():
     """The boxes of all neighbours, past our tiles as well."""
     return shapely.union_all([shapely.box(*s.box) for s in sides()]) if sides() else shapely.Polygon()
+
+def on_edge():
+    """Strips along those borders that run exactly on the edge of our tiles: beyond them begins a tile that stays as it is."""
+    rim = shapely.boundary(shapely.box(TX0, TZ0, TX1, TZ1)); L = [g for s in sides() for g in shapely.get_parts(shapely.box(*s.box).intersection(rim)) if s.region.is_empty and g.length > 4]; return shapely.union_all(L).buffer(.01) if L else shapely.Polygon()
 
 def stub(d, box):
     """A deck that an area carried on past its own border, because nobody had the other side yet: the new area has the whole of it. The metro's line is one piece and stays."""
