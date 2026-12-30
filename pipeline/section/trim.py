@@ -3,7 +3,7 @@
 Areas made with these scripts end at their border. Miyapur does not: it goes on for up to 300 m, with 34 km of roads and 2,900 houses. Without this they would be there twice.
 Its roads are cut at the new border and get an end there that the section's roads can join. Houses go from 40 m behind the border on; nearer ones stay (BEYOND in buildings.py), and
 the new section builds round them. Trees and street furniture are left out by the game itself (givesWay in src/core/geo.ts). Running it twice changes nothing."""
-import gzip, json, os, re, struct
+import glob, gzip, json, os, re, struct
 import numpy as np
 import shapely
 from shapely import LineString, Polygon
@@ -67,7 +67,11 @@ def trim(d, own, X, root):
     inside = lambda x, z: X[0] < x < X[2] and X[1] < z < X[3]; mid = lambda p: shapely.Point(p[0]) if len(p) < 3 else Polygon(p).representative_point(); said = {}
     near = shapely.box(own[0] - KEEP, own[1] - KEEP, own[2] + KEEP, own[3] + KEEP); gone = lambda p: inside((c := mid(p)).x, c.y) and not near.covers(c)
     H = J('buildings/all'); left = [b for b in H if b.get('lm') or not gone(b['p'])]
-    if len(left) < len(H): put('buildings/all', left); said['houses'] = len(H) - len(left)
+    if len(left) < len(H):
+        put('buildings/all', left); said['houses'] = len(H) - len(left)
+        for t in sorted(glob.glob(f'{d}/buildings/t_*.json')):      # HITEC City keeps its houses in tiles too, and src/build/pack.mjs writes all.json from them again
+            n = 'buildings/' + os.path.basename(t)[:-5]; q = J(n); k = [b for b in q if b.get('lm') or not gone(b['p'])]
+            if len(k) < len(q): put(n, k)
     T = J('towers'); left = [t for t in T['towers'] if not gone(t['p'])]
     if len(left) < len(T['towers']): put('towers', {**T, 'towers': left}); said['towers'] = len(T['towers']) - len(left)
     R = J('roads'); r = roads(R, X)

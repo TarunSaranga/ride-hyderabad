@@ -153,6 +153,16 @@ class Character:
         a = {k: sum(q for q, _ in s.near(k, x, z)) for k in ('mixed_shop', 'apt_balcony', 'house', 'villa')}; return (common*s.HALF+a['mixed_shop'])/(s.HALF+sum(a.values()))
 
 
+def grounds(bs):
+    """Marks what stands on the large grounds of companies and authorities (mapped, over 7,000 m2), but not a village that such an outline takes in: 14 and more small houses close together."""
+    A = [a[0] for a in city.areas() if a[1] in ('commercial', 'government') and a[0].area > 7000]
+    if not A: return
+    from scipy.spatial import cKDTree
+    t = shapely.STRtree(A); C = np.array([b['poly'].centroid.coords[0] for b in bs]); size = np.array([b['poly'].area for b in bs]); kd = cKDTree(C)
+    for i in set(t.query([b['poly'].representative_point() for b in bs], predicate='within')[0].tolist()):
+        near = kd.query_ball_point(C[i], 45); bs[i]['campus'] = len(near) < 14 or float(np.median(size[near])) >= 150
+
+
 def choose(b, rng, h, round_about=None):
     """guess: use and style of a building that nobody has read or tagged, from its plot, its front and its height."""
     area, t, kind = b['poly'].area, b['tags'], b.get('kind')
@@ -164,6 +174,8 @@ def choose(b, rng, h, round_about=None):
     if kind == 'worship:hindu' and area < 900: return 'worship', 'temple'
     if kind == 'worship:muslim' and area < 1500: return 'worship', 'mosque'
     if use == 'industrial' or t.get('building') == 'warehouse': return 'industrial', 'tin_shed'
+    if b.get('campus') and use not in ('apartments', 'shop'):      # guess: what stands on large company grounds belongs to the company: guard rooms and plant rooms, canteens, offices, no flats and no villas
+        return ('shed', 'institute') if area <= 150 and h < 7 else ('office', 'office_small' if h < 22 else rng.choice(['it_acp_ribbon', 'it_beige', 'it_glass_blue']))
     if area < 36 and h < 6 and not b['named']: return 'shed', 'tin_shed'
     if use == 'office' or area > 650 and b['front'] == 'main' and use != 'apartments' and h < 45: return 'office', 'office_small' if h < 22 else rng.choice(['it_acp_ribbon', 'it_beige', 'it_glass_blue'])
     if use == 'apartments' and h > 24: return 'apartments', 'apt_tower'
@@ -250,7 +262,7 @@ def main():
     city.fronts(bs, tree, roads)
     city.attach(bs, tree, city.near_places(shops, open_names.crowds()))
     city.attach_names(bs, tree, shops, why)
-    names.attach(bs, tree, why)
+    names.attach(bs, tree, why); grounds(bs)
     round_about = Character(bs)
     city.log(len(PHOTO), 'fronts read from photos,', round_about.n, 'houses give the others their character')
     rows = [make(b, styles, sizes, g, shares, round_about) for b in bs]
