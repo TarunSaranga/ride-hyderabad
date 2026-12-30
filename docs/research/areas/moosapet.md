@@ -22,6 +22,8 @@
 - **House fronts** (`readings.json`, 101 houses) and **shop boards** (`boards.json`, 50), read by eye on photos that `pipeline/section/photos.py` put on their houses.
 - **Four petrol stations** (`src/landmarks/petrol-stations/stations.ts`, group `fuel-moosapet`) and **16 towers of the 132 kV lines** (`src/landmarks/moosapet-power`).
 - **Edges of the streets** (`edges.json`): 134 pieces of road seen from above, hardly any paved footpath. The highway's median and the kerb of the flyover are black and white, the other dividers yellow and black (`local.py`).
+- **A steel bridge** leads from Balanagar station to Lakeshore Mall, which opened on 12 December 2025 ([Bizz Buzz](https://www.bizzbuzz.news/national/hyderabad-adds-another-landmark-mall-1200-crore-mega-project-opens-at-y-junction-1381223)); its line and height were read on photos of July 2025, good to 4 m.
+- **Small roads** beside the stations, at a petrol station and at a tower were moved by 1 to 9 m (`_lay` in `facts.py`), because their mapped lines ran into stairs, columns and pumps.
 - **Telugu names** of 23 roads and 18 parts of town (`streets.json`).
 
 ## Guesses
@@ -38,3 +40,4 @@
 - A daylight photo of the platforms of Bharat Nagar railway station; wagons in the goods yard.
 - A fifth petrol station (Bharat Petroleum at 3245, -3399), which only Overture has.
 - The markets under the flyover.
+- The Moosapet flyover narrows from three lanes to two at the border to Borabanda, where the older section has it too narrow (8.3 m instead of 14.3; `WAYS` in `pipeline/moosapet/facts.py` has the right width for Borabanda's next bake).
