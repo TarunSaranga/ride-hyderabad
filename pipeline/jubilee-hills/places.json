@@ -1,0 +1,295 @@
+{
+ "_": "Names of the map screen. Places and names: OpenStreetMap (src). Telugu: written from the English name by sound, not checked by a reader.",
+ "places": [
+  {
+   "id": "kbr-national-park",
+   "name": "KBR National Park",
+   "te": "కేబీఆర్ జాతీయ ఉద్యానవనం",
+   "kind": "park",
+   "x": 4120,
+   "z": 1960,
+   "r": 600,
+   "src": "w28268610"
+  },
+  {
+   "id": "peddamma-gudi",
+   "name": "Peddamma Temple",
+   "te": "పెద్దమ్మ గుడి",
+   "kind": "temple",
+   "x": 2328,
+   "z": 817,
+   "r": 45,
+   "src": "w692916541"
+  },
+  {
+   "id": "peddamma-gudi-metro",
+   "name": "Peddamma Gudi metro",
+   "te": "పెద్దమ్మ గుడి మెట్రో",
+   "kind": "metro",
+   "x": 2707,
+   "z": 821,
+   "r": 70,
+   "src": "osm"
+  },
+  {
+   "id": "jubilee-hills-check-post",
+   "name": "Jubilee Hills Check Post metro",
+   "te": "జూబ్లీ హిల్స్ చెక్ పోస్ట్ మెట్రో",
+   "kind": "metro",
+   "x": 3262,
+   "z": 1084,
+   "r": 90,
+   "src": "w635428043"
+  },
+  {
+   "id": "road-no-5-metro",
+   "name": "Road No. 5 Jubilee Hills metro",
+   "te": "రోడ్ నం. 5 జూబ్లీ హిల్స్ మెట్రో",
+   "kind": "metro",
+   "x": 4296,
+   "z": 882,
+   "r": 70,
+   "src": "w635428046"
+  },
+  {
+   "id": "checkpost-junction",
+   "name": "Jubilee Hills Check Post",
+   "te": "జూబ్లీ హిల్స్ చెక్ పోస్ట్",
+   "kind": "junction",
+   "x": 3440,
+   "z": 1215,
+   "r": 60,
+   "src": "osm"
+  },
+  {
+   "id": "annapurna-studios",
+   "name": "Annapurna Studios",
+   "te": "అన్నపూర్ణ స్టూడియోస్",
+   "kind": "culture",
+   "x": 4310,
+   "z": 1030,
+   "r": 90,
+   "src": "w116436664"
+  },
+  {
+   "id": "ntr-trust-bhavan",
+   "name": "NTR Trust Bhavan",
+   "te": "ఎన్టీఆర్ ట్రస్ట్ భవన్",
+   "kind": "seen",
+   "x": 4573,
+   "z": 1595,
+   "r": 40,
+   "src": "w178198708"
+  },
+  {
+   "id": "de-shaw",
+   "name": "D. E. Shaw & Co.",
+   "te": "డి. ఇ. షా",
+   "kind": "office",
+   "x": 2993,
+   "z": 1969,
+   "r": 50,
+   "src": "w645761790"
+  },
+  {
+   "id": "park-hyatt",
+   "name": "Park Hyatt",
+   "te": "పార్క్ హయత్",
+   "kind": "seen",
+   "x": 4950,
+   "z": 1462,
+   "r": 50,
+   "src": "w356262147"
+  },
+  {
+   "id": "rk-cineplex",
+   "name": "RK Cineplex",
+   "te": "ఆర్‌కే సినీప్లెక్స్",
+   "kind": "mall",
+   "x": 4763,
+   "z": 1636,
+   "r": 40,
+   "src": "w140094536"
+  },
+  {
+   "id": "basavatarakam",
+   "name": "Basavatarakam Cancer Hospital",
+   "te": "బసవతారకం క్యాన్సర్ ఆసుపత్రి",
+   "kind": "hospital",
+   "x": 5058,
+   "z": 2288,
+   "r": 90,
+   "src": "w563524286"
+  },
+  {
+   "id": "jhic",
+   "name": "Jubilee Hills International Centre",
+   "te": "జూబ్లీ హిల్స్ ఇంటర్నేషనల్ సెంటర్",
+   "kind": "culture",
+   "x": 3391,
+   "z": 908,
+   "r": 90,
+   "src": "w250951951"
+  },
+  {
+   "id": "chiran-palace",
+   "name": "Chiran Palace",
+   "te": "చిరాన్ ప్యాలెస్",
+   "kind": "seen",
+   "x": 3976,
+   "z": 2010,
+   "r": 60,
+   "src": "w361691482"
+  },
+  {
+   "id": "jhps",
+   "name": "Jubilee Hills Public School",
+   "te": "జూబ్లీ హిల్స్ పబ్లిక్ స్కూల్",
+   "kind": "school",
+   "x": 2790,
+   "z": 2060,
+   "r": 110,
+   "src": "w635428026"
+  },
+  {
+   "id": "sitarama-temple",
+   "name": "SitaRama Temple",
+   "te": "సీతారామ ఆలయం",
+   "kind": "temple",
+   "x": 3318,
+   "z": 649,
+   "r": 30,
+   "src": "w359965198"
+  },
+  {
+   "id": "khairul-anam",
+   "name": "Masjid E Khairul Anam",
+   "te": "మస్జిద్ ఎ ఖైరుల్ అనామ్",
+   "kind": "mosque",
+   "x": 5130,
+   "z": 732,
+   "r": 30,
+   "src": "w341109394"
+  },
+  {
+   "id": "kamalapuri-park",
+   "name": "Kamalapuri Colony Park",
+   "te": "కమలాపురి కాలనీ పార్క్",
+   "kind": "park",
+   "x": 4997,
+   "z": 956,
+   "r": 40,
+   "src": "w897375946"
+  },
+  {
+   "id": "nandi-nagar",
+   "name": "Nandi Nagar bus stand",
+   "te": "నంది నగర్ బస్ స్టాండ్",
+   "kind": "junction",
+   "x": 5081,
+   "z": 1983,
+   "r": 30,
+   "src": "n4407581196"
+  }
+ ],
+ "areas": [
+  {
+   "name": "Jubilee Hills",
+   "te": "జూబ్లీ హిల్స్",
+   "x": 2860,
+   "z": 1330
+  },
+  {
+   "name": "KBR Park",
+   "te": "కేబీఆర్ పార్క్",
+   "x": 3900,
+   "z": 1900
+  },
+  {
+   "name": "Banjara Hills",
+   "te": "బంజారా హిల్స్",
+   "x": 5130,
+   "z": 1750
+  },
+  {
+   "name": "Kamalapuri Colony",
+   "te": "కమలాపురి కాలనీ",
+   "x": 5000,
+   "z": 900
+  },
+  {
+   "name": "Venkatagiri",
+   "te": "వెంకటగిరి",
+   "x": 3560,
+   "z": 700
+  },
+  {
+   "name": "Indira Nagar",
+   "te": "ఇందిరా నగర్",
+   "x": 4800,
+   "z": 1180
+  }
+ ],
+ "streets": {
+  "Apollo Hospital Road": "అపోలో హాస్పిటల్ రోడ్డు",
+  "Banjara Hills Road No. 10": "బంజారా హిల్స్ రోడ్ నం. 10",
+  "Banjara Hills Road No. 14": "బంజారా హిల్స్ రోడ్ నం. 14",
+  "Durgam Cheruvu Cable Bridge": "దుర్గం చెరువు కేబుల్ బ్రిడ్జ్",
+  "Film Nagar Main Road": "ఫిల్మ్ నగర్ మెయిన్ రోడ్డు",
+  "Ibrahim Nagar Road": "ఇబ్రహీం నగర్ రోడ్డు",
+  "Islamic Centre Lane": "ఇస్లామిక్ సెంటర్ లేన్",
+  "Journalist Colony Road": "జర్నలిస్ట్ కాలనీ రోడ్డు",
+  "KBR Park Nature Trail": "కేబీఆర్ పార్క్ నడక దారి",
+  "Kamalapuri Colony Main Road": "కమలాపురి కాలనీ మెయిన్ రోడ్డు",
+  "Labour Adda Rd": "లేబర్ అడ్డా రోడ్డు",
+  "Nandi Nagar Road": "నంది నగర్ రోడ్డు",
+  "Navodaya Colony Road": "నవోదయ కాలనీ రోడ్డు",
+  "Road No 63/A": "రోడ్ నం. 63 ఎ",
+  "Road No. 1": "రోడ్ నం. 1",
+  "Road No. 10": "రోడ్ నం. 10",
+  "Road No. 13": "రోడ్ నం. 13",
+  "Road No. 1B": "రోడ్ నం. 1 బి",
+  "Road No. 2": "రోడ్ నం. 2",
+  "Road No. 21": "రోడ్ నం. 21",
+  "Road No. 22": "రోడ్ నం. 22",
+  "Road No. 22A": "రోడ్ నం. 22 ఎ",
+  "Road No. 3": "రోడ్ నం. 3",
+  "Road No. 36, Jubilee Hills": "రోడ్ నం. 36, జూబ్లీ హిల్స్",
+  "Road No. 4": "రోడ్ నం. 4",
+  "Road No. 41": "రోడ్ నం. 41",
+  "Road No. 43": "రోడ్ నం. 43",
+  "Road No. 45, Jubilee Hills": "రోడ్ నం. 45, జూబ్లీ హిల్స్",
+  "Road No. 5": "రోడ్ నం. 5",
+  "Road No. 54": "రోడ్ నం. 54",
+  "Road No. 55": "రోడ్ నం. 55",
+  "Road No. 56": "రోడ్ నం. 56",
+  "Road No. 57": "రోడ్ నం. 57",
+  "Road No. 58": "రోడ్ నం. 58",
+  "Road No. 59": "రోడ్ నం. 59",
+  "Road No. 6": "రోడ్ నం. 6",
+  "Road No. 60": "రోడ్ నం. 60",
+  "Road No. 62": "రోడ్ నం. 62",
+  "Road No. 63": "రోడ్ నం. 63",
+  "Road No. 64": "రోడ్ నం. 64",
+  "Road No. 65": "రోడ్ నం. 65",
+  "Road No. 66": "రోడ్ నం. 66",
+  "Road No. 67": "రోడ్ నం. 67",
+  "Road No. 68": "రోడ్ నం. 68",
+  "Road No. 69": "రోడ్ నం. 69",
+  "Road No. 7": "రోడ్ నం. 7",
+  "Road No. 70": "రోడ్ నం. 70",
+  "Road No. 71": "రోడ్ నం. 71",
+  "Road No. 72": "రోడ్ నం. 72",
+  "Road No. 73": "రోడ్ నం. 73",
+  "Road No. 75": "రోడ్ నం. 75",
+  "Road No. 76": "రోడ్ నం. 76",
+  "Road No. 78, Jubilee Hills": "రోడ్ నం. 78, జూబ్లీ హిల్స్",
+  "Road No. 79": "రోడ్ నం. 79",
+  "Road No. 80": "రోడ్ నం. 80",
+  "Road No. 86": "రోడ్ నం. 86",
+  "Road No. 92": "రోడ్ నం. 92",
+  "Sri Nagar Colony Main Road": "శ్రీనగర్ కాలనీ మెయిన్ రోడ్డు",
+  "Srinagar Colony Main Road": "శ్రీనగర్ కాలనీ మెయిన్ రోడ్డు",
+  "Yousufguda Main Road": "యూసుఫ్‌గూడ మెయిన్ రోడ్డు"
+ }
+}

@@ -44,17 +44,28 @@ def _straight(p, a, b):
     return p * (1 - t) + (a + u * s[:, None]) * t
 
 def _join(p, given):
-    """The piece without what a neighbour has built, bent into the ends of its viaduct. Returns the points and {0 or -1: (height, slope)}."""
-    held = {}
-    for d in given:
+    """What the neighbours have not built yet of a line: one piece for each gap, bent into the ends of their viaducts. Returns [(points, {0 or -1: (height, slope)})]."""
+    l = LineString(p); L = l.length; ends, theirs = [], []
+    for d in given:      # where their viaduct lies on the line, and the ends it has there
+        S = []
         for k, m in ((0, 1), (-1, -2)):
-            to = d['p'][k]; l = LineString(p)
-            if l.distance(Point(to)) > 15 or l.length < 30: continue
-            s = l.project(Point(to)); u = to - d['p'][m]; un = np.hypot(*u); u = u / un; ahead = shapely.get_coordinates(l.interpolate(min(s + 5, l.length)))[0] - shapely.get_coordinates(l.interpolate(max(s - 5, 0)))[0]
-            first = ahead @ u > 0; q = shapely.get_coordinates(substring(l, s, l.length) if first else substring(l, 0, s))
-            if len(q) < 3 or LineString(q).length < 30: return None, {}
-            q = resample(q, STEP_M); e = 0 if first else -1; t = np.clip(1 - np.abs(cum(q) - (0 if first else cum(q)[-1])) / 60, 0, 1); q = q + (t * t * (3 - 2 * t))[:, None] * (to - q[e]); q[e] = to; p = q; held[e] = (float(d['y'][k]), float((d['y'][k] - d['y'][m]) / un))
-    return p, held
+            to = d['p'][k]
+            if l.distance(Point(to)) > 15: continue
+            s = l.project(Point(to)); u = to - d['p'][m]; un = np.hypot(*u); ahead = shapely.get_coordinates(l.interpolate(min(s + 5, L)))[0] - shapely.get_coordinates(l.interpolate(max(s - 5, 0)))[0]
+            S.append((s, ahead @ u > 0, to, float(d['y'][k]), float((d['y'][k] - d['y'][m]) / un)))
+        if not S: continue
+        lo = min([s for s, on, *_ in S if not on], default=0.); hi = max([s for s, on, *_ in S if on], default=L); theirs.append((lo, hi)); ends += S
+    own_, out, at, theirs = shapely.box(PX0, PZ0, PX1, PZ1), [], 0., sorted(theirs)
+    for lo, hi in [*theirs, (L, L)]:
+        a, b, at = at, lo, max(at, hi)
+        if b - a < 30 or theirs and substring(l, a, b).intersection(own_).length < 5: continue
+        q = shapely.get_coordinates(substring(l, a, b)); q = resample(q, STEP_M); held = {}
+        for s, on, to, y, slope in ends:
+            e = 0 if on and abs(s - a) < .1 else -1 if not on and abs(s - b) < .1 else None
+            if e is None: continue
+            c = cum(q); t = np.clip(1 - np.abs(c - (0 if e == 0 else c[-1])) / 60, 0, 1); q = q + (t * t * (3 - 2 * t))[:, None] * (to - q[e]); q[e] = to; held[e] = (y, slope)
+        out.append((q, held))
+    return out
 
 def build(g, under, given, c):
     """The section's viaducts as decks for roads_profile.py."""
@@ -63,11 +74,11 @@ def build(g, under, given, c):
     for name, p in _tracks():
         name = M.get('name', name)
         for a, b, *_ in M.get('stations', []): p = _straight(p, a, b)
-        cut = LineString(p).intersection(win)
+        cut, todo = LineString(p).intersection(win), []
         for part in getattr(cut, 'geoms', [cut]):
             if part.geom_type != 'LineString' or part.length < 30: continue
-            q, held = _join(resample(shapely.get_coordinates(part), STEP_M), [d for d in given if d['name'] == name])
-            if q is None: continue
+            todo += _join(resample(shapely.get_coordinates(part), STEP_M), [d for d in given if d['name'] == name])
+        for q, held in todo:
             gy = g.at(q[:, 0], q[:, 1]); X = under.crossing(q, 9.0, set()); tgt, tw, grade, mid = gy + OVER, np.full(len(q), 1.), np.full(len(q) - 1, .03), (q[1:] + q[:-1]) / 2
             for a, b, y in M.get('stations', []):
                 a, b = np.array(a, float), np.array(b, float); L = np.hypot(*(b - a)); u = (b - a) / L; at = lambda v: ((v - a) @ u > -6) & ((v - a) @ u < L + 6) & (np.abs((v - a) @ np.array([-u[1], u[0]])) < 15); k = at(q)

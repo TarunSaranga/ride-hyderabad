@@ -1,0 +1,23 @@
+{
+ "_": [
+  "Read by eye on street photographs of Mapillary (CC BY-SA 4.0, looked at only): Bachupally Road and Bollaram Road (13 June 2025), High Tension Line Road, Mayuri Nagar (19 July 2026), JP Nagar (September 2020). Bare earth with parked vehicles, sheds and hoardings beside Bachupally Road, no footpath; a yellow and black kerb with a footpath only along the south side of High Tension Line Road for 200 m, a red and grey one along the new link to KPHB, one in JP Nagar.",
+  "guess: Nizampet Road and everything north of it has no footpath either; huts and carts are as many as in Manikonda on the main roads and few in the colonies."
+ ],
+ "share": {
+  "primary": 0.03,
+  "secondary": 0.05,
+  "tertiary": 0.05
+ },
+ "old": [
+  "Miyapur - Janapriya West City Road"
+ ],
+ "trade": {
+  "primary": 0.8,
+  "secondary": 0.9,
+  "tertiary": 0.4
+ },
+ "empty": {
+  "sheet": 0.25,
+  "plot": 0.4
+ }
+}

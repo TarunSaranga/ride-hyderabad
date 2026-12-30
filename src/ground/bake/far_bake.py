@@ -146,6 +146,13 @@ def houses(least=0, grow=0):
                 q = px(r['p']); D.polygon(q, fill=1)
                 if grow: D.line([*q, *q[:2]], fill=1, width=round(2 * grow / S))
     return np.asarray(I)
+def gathered(key, few=60):
+    """Each group of boxes is a draw of its own: a square (row * 64 + column) with only a few boxes goes to the nearest other one, of two as near to the fuller."""
+    key = key.copy()
+    while True:
+        k, n = np.unique(key, return_counts=True); m = int(n.argmin())
+        if n[m] >= few or len(k) < 2: return key
+        far = np.hypot(k // 64 - k[m] // 64, k % 64 - k[m] % 64); far[m] = 1e9; key[key == k[m]] = k[np.lexsort((-n, far))[0]]
 def blocks(least=None):
     """`least`: how much a box must count to be drawn, its size against its distance from the nearest area."""
     B = boxes(); H = tall(); x, z = B[:, 0], B[:, 1]; free = lambda x, z: np.logical_and.reduce([(x < b[0]) | (x > b[2]) | (z < b[1]) | (z > b[3]) for b in AREAS.values()]); far = lambda x, z: np.min([np.hypot(np.maximum(np.maximum(b[0] - x, x - b[2]), 0), np.maximum(np.maximum(b[1] - z, z - b[3]), 0)) for b in AREAS.values()], 0)
@@ -174,7 +181,7 @@ def blocks(least=None):
     A = np.array(add, np.float32).reshape(-1, 5); A = A[free(A[:, 0], A[:, 1]) & (far(A[:, 0], A[:, 1]) > 20) & (far(A[:, 0], A[:, 1]) < 6400) & (over(own, A) < .2) & (over(houses(60, 16), A) < .6)]; x, z, w, d, h = (np.concatenate([p, q]) for p, q in zip((B[:, 0], B[:, 1], w, d, h), A.T)); h = np.where(h > 30, h * 1.12, h)     # the model flattens tall towers
     dist = far(x, z); score = (h - 2.5) ** 1.35 * np.sqrt(np.minimum(np.maximum(w, d), 90.)) / (dist + 160); o = np.flatnonzero(score > (LEAST if least is None else least))
     y = at_ground(x[o], z[o]); a = np.zeros(len(o), np.dtype([('p', '<i2', 6), ('c', 'u1', 2)])); a['p'] = np.stack([x[o], z[o], (y - 1.5) * 10, (h[o] + 1.5) * 10, w[o].clip(5, 160) * 10, d[o].clip(5, 160) * 10], 1).round().clip(-32768, 32767); a['c'][:, 0] = dice(x[o], z[o], 4) * 255.99; a['c'][:, 1] = (h[o] > 32) * 1 + (w[o] * d[o] > 1800) * 2
-    G = 4096; key = ((z[o] - Z0) // G).astype(int) * 64 + ((x[o] - X0) // G).astype(int); s = np.lexsort((x[o], key)); _, many = np.unique(key, return_counts=True); open(f'{OUT}/blocks.bin', 'wb').write(np.array([len(many), *many], '<i4').tobytes() + a[s].tobytes())
+    G = 4096; key = ((z[o] - Z0) // G).astype(int) * 64 + ((x[o] - X0) // G).astype(int); key = gathered(key); s = np.lexsort((x[o], key)); _, many = np.unique(key, return_counts=True); open(f'{OUT}/blocks.bin', 'wb').write(np.array([len(many), *many], '<i4').tobytes() + a[s].tobytes())
     print('blocks', len(o), 'of', len(x), 'in', len(many), 'groups; unmapped towers', len(A), '; over 30 m', int((h[o] > 30).sum()), '; reach', int(dist[o].max()), 'm; size', os.path.getsize(f'{OUT}/blocks.bin') // 1024, 'kB; nearer than 400 m', int((dist[o] < 400).sum()), 'of', int((dist < 400).sum()))
     return x, z, w, d, h, o
 LEAST = .1033                                                 # what the 9000th box counted when the map was HITEC City alone: its skyline keeps every box

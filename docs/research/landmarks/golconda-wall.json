@@ -1,0 +1,24 @@
+{
+ "id": "golconda-wall",
+ "iouGate": false,
+ "osm": [],
+ "parts": [
+  
+ ],
+ "facts": [
+  {"what": "course of the walls, bastion by bastion", "value": "twelve ways, 11.6 km in this section: outer wall 28196627, outer wall 28196628, outer wall 28196629, outer wall 28196631, outer wall 470124747, outer wall 470124749, wall of Naya Qila 470124748, old wall before Naya Qila 28196633, wall of the citadel 238304708, lower ring of the upper citadel 766063231, upper ring 766064473, upper ring, south 766064474", "evidence": "measured", "source": "https://www.openstreetmap.org, barrier=city_wall"},
+  {"what": "outer wall: height", "value": "9 to 10 m to the walk, merlons 1.4 m, blocks 1 to 1.5 m long: an autorickshaw of 1.9 m stands beside it at Fateh Darwaza", "evidence": "estimated", "source": "https://www.mapillary.com (CC BY-SA 4.0, looked at only), 16 May 2019"},
+  {"what": "citadel wall beside the Balahisar gate", "value": "8.6 m", "evidence": "estimated", "source": "point clouds of the same photos"},
+  {"what": "lower ring of the upper citadel", "value": "10.5 to 13 m from its foot, 10.4 m built", "evidence": "estimated", "source": "one photo from Nagina Bagh set against eight corners of the wall on the map, https://commons.wikimedia.org/wiki/File:Golconda_Fort_005.jpg"},
+  {"what": "upper ring", "value": "9 m over the rock", "evidence": "estimated", "source": "the same photo"},
+  {"what": "boxes on brackets, round merlons with loopholes, lime wash with red stripes at Banjara Darwaza", "value": "as seen", "evidence": "measured", "source": "https://commons.wikimedia.org/wiki/Category:Fortifications_of_the_Golconda_Fort"},
+  {"what": "gates", "value": "Fateh, Mecca, Banjara, Moti and two unnamed ones: a pointed arch where the road goes through. guess: the size of all but Fateh", "evidence": "guess"},
+  {"what": "Naya Qila, old inner wall: heights", "value": "9 and 7 m", "evidence": "guess"},
+  {"what": "which merlons are missing", "value": "at random, more in some stretches", "evidence": "guess"}
+ ],
+ "unknown": [
+  "Thickness of the walls: 2 to 3.2 m built, less where a road runs close behind",
+  "The moat before the outer wall: left out",
+  "Guns, guard rooms and stairs inside the bastions"
+ ]
+}

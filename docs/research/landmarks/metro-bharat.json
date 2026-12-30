@@ -1,0 +1,42 @@
+{
+ "id": "metro-bharat",
+ "note": "Model: src/landmarks/metro-stations/bharat.ts with red.ts and rooms.ts.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Middle line of the box: (4969.28, -2941.96) to (5026.54, -2814.25)",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/635386179"
+  },
+  {
+   "what": "Slab under the rails, height above the sea less 560 m",
+   "value": -3.92,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the ticket hall lies level with the road of the flyover beside it, +-.5 m"
+  },
+  {
+   "what": "Piers A917 to A926",
+   "value": 10,
+   "evidence": "guess",
+   "source": "Mapillary 310098857343068, 454356248994979, 528335845006440, 2440862589390685, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Stairs between the box and the flyover; a long one leads from the eastern end to the railway station",
+   "value": "",
+   "evidence": "counted",
+   "source": "Mapillary 310098857343068, 454356248994979, 528335845006440, 2440862589390685, CC BY-SA 4.0, looked at only"
+  }
+ ],
+ "guess": [
+  "number of the first pier",
+  "everything on the western side",
+  "lengths of the stairs +-2 m"
+ ],
+ "unknown": [
+  "inside of the walkways",
+  "lifts"
+ ]
+}
