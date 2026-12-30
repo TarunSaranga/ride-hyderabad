@@ -118,10 +118,10 @@ def main():
         out[f] = json.dumps(R, separators=(',', ':')).encode()
     text = (W / 'manifest.json').read_text()
     for f, b in out.items():
-        if (W / f).read_bytes() == b:
-            continue
         text, k = re.subn(re.escape(f'"{f}"') + r'(:\s*)\[\d+(,\s*)"\w+"\]', lambda m: f'"{f}"{m[1]}[{len(b)}{m[2]}"{hashlib.sha1(b).hexdigest()[:12]}"]', text)
         assert k == 1, f
+        if (W / f).read_bytes() == b:
+            continue
         print('written:', f, len(b))
         if '--dry' not in sys.argv:
             (W / f).write_bytes(b)
