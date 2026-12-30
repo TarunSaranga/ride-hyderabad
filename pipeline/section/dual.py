@@ -6,6 +6,7 @@
 OpenStreetMap draws the two carriageways of a road often too close together. Then the common step makes them narrower, because they must not lie in each other. Here both are moved
 apart evenly, until each has its width `w` and the divider its width `median`; an entry may say `where=lambda x, z: ...` for a part of the road. At a border, where the neighbour's road
 stays as it is, and where the two carriageways come together, the shift fades out. Side roads come along.
+`fix=True` keeps the width also where another road comes near; the common step would make this one narrower there. `meet=2.` for a road whose sides are mapped less than MEET apart all along, so that this is no opening (Fatehnagar Flyover).
 Bridges stay where they are unless the entry says `bridge=True`: then both halves of the flyover are set apart as well (Lingampally)."""
 import numpy as np
 import shapely
@@ -36,9 +37,9 @@ def spread(E, pos, c, roads):
                 if not m.any(): continue
                 v = at[m]-q; along = v@d[i]; across = v@np.array([-d[i][1], d[i][0]]); k = np.abs(along) < STEP
                 if k.any(): j = np.abs(across[k]).argmin(); gap[i] = abs(across[k][j]); u[i] = np.array([-d[i][1], d[i][0]])*np.sign(across[k][j])
-            ok = ~np.isnan(gap); g = np.where(ok, gap, 0); s = np.clip((g-r['w']-r['median'])/2, -MOST, MOST)*ok*np.clip((g-MEET)/2, 0, 1)*np.clip((far(p)-2)/FADE, 0, 1)
+            ok = ~np.isnan(gap); g = np.where(ok, gap, 0); s = np.clip((g-r['w']-r['median'])/2, -MOST, MOST)*ok*np.clip((g-r.get('meet', MEET))/2, 0, 1)*np.clip((far(p)-2)/FADE, 0, 1)
             if len(s) > 4: s = gaussian_filter1d(s, 2., mode='nearest')*np.clip((far(p)-2)/FADE, 0, 1)
-            e['p'] = p+u*s[:, None]; most = max(most, np.abs(s).max()); e.update(w=r['w'], w0=r['w'], lanes=r['lanes'])
+            e['p'] = p+u*s[:, None]; most = max(most, np.abs(s).max()); e.update(w=r['w'], w0=r['w'], lanes=r['lanes'], **({'fix': True} if r.get('fix') else {}))
             for k, i in (('a', 0), ('b', -1)): moved.setdefault(e[k], []).append(e['p'][i])
         ids = {id(e) for e in S}
         for k, v in moved.items(): pos[k] = np.mean(v, 0)

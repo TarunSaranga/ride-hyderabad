@@ -2,7 +2,7 @@
 
     PLANTERS = {'Narsapur Road': dict(kind='planter_yb', bushes=[('oleander', 1.3, 1.5), ...], step=1.5, lamp=28), ...}
 
-`kind`: planter_yb (bare concrete, coping in yellow and black), planter_black (black with yellow bars), planter_grey (low, not painted); src/props/kinds/divider.ts has their shapes. `bushes`: (plant, smallest and largest
+`kind`: planter_yb (bare concrete, coping in yellow and black), planter_black (black with yellow bars), planter_grey (low, not painted), planter_stone (squared stone under a coping in yellow and black); src/props/kinds/divider.ts has their shapes. `bushes`: (plant, smallest and largest
 size), one of them every `step` metres; `hedge=size` puts a clipped hedge into the middle instead. `lamp`: metres from one lamp with two arms to the next, 0 for none; the road then gets no lamps at its outer kerb.
 `where=lambda x, z: ...`: only a part of the road; `bare=lambda x, z: ...`: walls and lamps, but nothing grows there. The walls stand where the divider is `WIDE` metres across; a narrower one gets the plain yellow and black concrete barrier, a wider one keeps its kerbs."""
 import math
@@ -10,7 +10,7 @@ import numpy as np
 from geo import heading, own
 from town import MEDIAN, PLANTS, sample, sid
 
-PANEL, WIDE, STEP, TOP = 4.8, (1.7, 4.4), .6, {'planter_yb': .6, 'planter_black': .66, 'planter_grey': .32}      # length of a piece; metres across; metres between two looks at the divider; height of the earth over the road
+PANEL, WIDE, STEP, TOP = 4.8, (1.7, 4.4), .6, {'planter_yb': .6, 'planter_black': .66, 'planter_grey': .32, 'planter_stone': .88}      # length of a piece; metres across; metres between two looks at the divider; height of the earth over the road
 STRIP = MEDIAN | sid('kerb', 'kerb_yb', 'kerb_bw')
 
 

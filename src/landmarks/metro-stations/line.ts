@@ -8,7 +8,7 @@ import type { Ctx } from '../../core/types'
  */
 export interface Site { id: string; name: string; /** the two ends of the box, x and z, along the middle of the road */ a: [number, number]; b: [number, number]; /** measured height of the platform floor, m above 560 */ platform: number; /** the spine sits this much shallower on its piers than at the measured stations, m */ lift?: number; /** name of its line, where two lines run side by side */ line?: string; /** the box stands on columns of its own, not on a spine: nothing below the platform is ever pressed together */ box?: true
   /** everything left of the line from 4.4 m on is drawn narrower, so that the edge of the platform lies here: the next line is that near */ narrow?: number }
-export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddamma' | 'checkpost' | 'road5' | 'yusufguda' | 'jntu' | 'kphb' | 'madhura' | 'ameerpetBlue' | 'begumpet' | 'kukatpally' | 'balanagar' | 'moosapet' | 'bharat' | 'erragadda' | 'srnagar' | 'ameerpet' | 'punjagutta', Site> = {
+export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddamma' | 'checkpost' | 'road5' | 'yusufguda' | 'jntu' | 'kphb' | 'madhura' | 'ameerpetBlue' | 'begumpet' | 'kukatpally' | 'balanagar' | 'moosapet' | 'bharat' | 'erragadda' | 'srnagar' | 'esi' | 'ameerpet' | 'punjagutta', Site> = {
   raidurg: { id: 'metro-raidurg', name: 'Raidurg metro station', a: [-619.1, -536.1], b: [-616.7, -397.1], platform: 50.0 },
   hitec: { id: 'metro-hitec', name: 'HITEC City metro station', a: [-20.9, -1265.5], b: [65.4, -1157.6], platform: 37.4 },
   durgam: { id: 'metro-durgam', name: 'Durgam Cheruvu metro station', a: [464.9, -603.4], b: [517.2, -474.3], platform: 27.0 },
@@ -30,6 +30,7 @@ export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddam
   madhura: { id: 'metro-madhura', name: 'Madhura Nagar metro station', a: [5898.9, 165.1], b: [6006.1, 76.35], platform: -8.38 },
   ameerpetBlue: { id: 'metro-ameerpet-blue', name: 'Ameerpet metro station, Blue Line', a: [6494.0, 210.6], b: [6565.6, 337.0], platform: -15.88, line: 'Hyderabad Metro Blue Line', box: true, narrow: 7.62 },
   begumpet: { id: 'metro-begumpet', name: 'Begumpet metro station', a: [7826.0, 103.5], b: [7885.5, -27.5], platform: -18.38 },
+  /** level: the crown of the roof by laser (pipeline/sanathnagar/facts.py) */ esi: { id: 'metro-esi', name: 'ESI Hospital metro station', a: [5848.5, -1098.1], b: [5913.1, -972.6], platform: 1.17, lift: 1.4 },
   srnagar: { id: 'metro-srnagar', name: 'S.R. Nagar metro station', a: [6198.0, -462.75], b: [6267.2, -343.95], platform: -3.88, lift: 1.4 },
   ameerpet: { id: 'metro-ameerpet', name: 'Ameerpet metro station', a: [6512.6, 203.7], b: [6584.0, 330.0], platform: -9.68, line: 'Miyapur Red Line', box: true },
   punjagutta: { id: 'metro-punjagutta', name: 'Punjagutta metro station', a: [7202.7, 989.0], b: [7280.2, 1104.8], platform: -12.58, box: true },

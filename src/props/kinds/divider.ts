@@ -19,7 +19,13 @@ const black = (k: Kit, lv: number) => {
 }
 /** Low and grey, not painted. */
 const low = (k: Kit, lv: number) => { k.slot = SLOT.TINT; k.c(0xffffff, 0.95, 0, lv ? {} : { tex: G.concrete }).box(0, -0.25, 0, 2 * L, 0.75, 0.15, 'bew'); k.slot = 0; earth(k, 0.36, 1.1) }
+/** Squared stone in lime mortar, a coping and a foot course painted yellow and black: Balkampet Road (Mapillary 525765501803339, 934630994058556 of February 2021). */
+const stone = (k: Kit, lv: number) => {
+  k.c(0x9a8f86, 0.95, 0, lv ? {} : { tex: G.granite }).box(0, -0.25, 0, 2 * L, 1.17, 0.2, 'btew')
+  if (!lv) for (let r = 0; r < 3; r++) { const y = 0.15 + r * 0.26, z = 0.104, j = 0.012; k.c(0xb9b0a4, 1).quad([-L, y, z], [L, y, z], [L, y + j, z], [-L, y + j, z]); for (let i = 0; i < 12; i++) { const x = -L + 0.1 + (r % 2) * 0.2 + i * 0.4 + ((i * 7 + r * 5) % 4) * 0.02; k.quad([x, y, z], [x + j, y, z], [x + j, y + 0.26, z], [x, y + 0.26, z]) } }
+  for (let i = 0; i < 12; i++) { const c = i % 2 ? 0x26272a : 0xe0a520, x = -L + 0.2 + i * 0.4; k.c(c, 0.8, 0, lv ? {} : { tex: G.worn }).box(x, 0.92, 0.01, 0.4, 0.12, 0.26, 'bew'); if (!lv) k.c(c, 0.85, 0, { tex: G.worn }).box(x, -0.05, 0.02, 0.4, 0.2, 0.22, 'bewn') } earth(k, 0.92, 1.1)
+}
 const two = (f: (k: Kit, lv: number) => void): Shape => ({ near: k => f(k, 0), mid: k => f(k, 1) })
-export const divider: Record<string, Shape> = { planter_yb: two(striped), planter_black: two(black), planter_grey: two(low) }
+export const divider: Record<string, Shape> = { planter_yb: two(striped), planter_black: two(black), planter_grey: two(low), planter_stone: two(stone) }
 const wall = (h: number) => ({ solid: [[-L, 0, L, 0, h]], range: [38, 420, 421] as const, slope: 2 * L })
-meta({ planter_yb: wall(0.86), planter_black: wall(0.9), planter_grey: { ...wall(0.5), tints: [0xb0aba0, 0xa7a297, 0xb8b2a5] } })
+meta({ planter_stone: wall(1.04), planter_yb: wall(0.86), planter_black: wall(0.9), planter_grey: { ...wall(0.5), tints: [0xb0aba0, 0xa7a297, 0xb8b2a5] } })
