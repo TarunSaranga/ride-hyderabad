@@ -1,0 +1,10 @@
+[
+  {"id": "golconda-fort", "name": "Golconda Fort, Balahisar gate", "te": "గోల్కొండ కోట", "kind": "culture", "x": 2150, "z": 5958, "r": 40, "src": "w357623189", "fact": "A clap of the hand under the dome of this gate is heard in the pavilion on top of the hill."},
+  {"id": "fateh-darwaza", "name": "Fateh Darwaza", "te": "ఫతే దర్వాజా", "kind": "culture", "x": 3140, "z": 6503, "r": 30, "src": "w28196627", "fact": "The name of this gate in the outer wall means Victory Gate."},
+  {"id": "tomb-muhammad-quli", "name": "Tomb of Muhammad Quli Qutb Shah", "te": "ముహమ్మద్ కులీ కుతుబ్ షా సమాధి", "kind": "culture", "x": 1300, "z": 4790, "r": 45, "src": "w253509397", "fact": "Built in 1602 on a terrace four metres high, it counts as the grandest of the royal tombs."},
+  {"id": "tomb-ibrahim-quli", "name": "Tomb of Ibrahim Quli Qutb Shah", "te": "ఇబ్రహీం కులీ కుతుబ్ షా సమాధి", "kind": "culture", "x": 1225, "z": 4895, "r": 30, "src": "w356420864", "fact": "Built in 1580. Traces of its enamelled tiles are still on the southern wall."},
+  {"id": "hammam", "name": "Mortuary bath of the kings", "te": "", "kind": "culture", "x": 1262, "z": 4735, "r": 25, "src": "w356421058", "fact": "Opposite the tomb of Muhammad Quli stands the bath of the dead, built by Sultan Quli, the first of the line."},
+  {"id": "badi-baoli", "name": "Badi Baoli", "te": "బడీ బావోలి", "kind": "culture", "x": 1395, "z": 4752, "r": 25, "src": "w933350846", "fact": "The western side of this stepwell fell in after heavy monsoons. Its repair was finished in 2016."},
+  {"id": "great-mosque", "name": "Great Mosque of the royal tombs", "te": "", "kind": "culture", "x": 1465, "z": 4551, "r": 30, "src": "w1284192624", "fact": "Fifteen small domes stand on its roof, between two minarets, beside the tomb of Hayat Bakshi Begum."},
+  {"id": "deccan-park", "name": "Deccan Park", "te": "దక్కన్ పార్క్", "kind": "park", "x": 1840, "z": 4656, "r": 60, "src": "w545603455", "fact": "Work on this park began in 1984. It opened in 2017."}
+]

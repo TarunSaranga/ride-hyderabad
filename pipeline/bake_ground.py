@@ -40,7 +40,7 @@ def water_boxes(W):
         if not strip: return [[r2(x0 - 1), r2(z0 - 1), r2(x1 + 1), r2(z1 + 1), w['y']]]
         out = []
         for z in np.arange(z0, z1, strip):
-            for g in shapely.get_parts(shapely.union_all([p.envelope for p in shapely.get_parts(shapely.clip_by_rect(w['poly'], x0, z, x1, min(z + strip, z1)).buffer(.3))])): a, _, b, _ = g.bounds; out.append([r2(a - .7), r2(z - 1 if z == z0 else z), r2(b + .7), r2(z + strip if z + strip < z1 else z1 + 1), w['y']])
+            for g in shapely.get_parts(shapely.union_all([p.envelope for p in shapely.get_parts(shapely.clip_by_rect(w['poly'], x0, z, x1, min(z + strip, z1)).buffer(.3)) if not p.is_empty])): a, _, b, _ = g.bounds; out.append([r2(a - .7), r2(z - 1 if z == z0 else z), r2(b + .7), r2(z + strip if z + strip < z1 else z1 + 1), w['y']])
         return out
     clash = lambda a, b: a[4] != b[4] and not (a[0] >= b[2] or a[2] <= b[0] or a[1] >= b[3] or a[3] <= b[1]); part = [0.] * len(W)
     for strip in (0., 16., 4., 1.):

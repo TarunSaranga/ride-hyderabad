@@ -1,0 +1,115 @@
+{
+ "_": "Names of the map screen. Places and names: OpenStreetMap (src). Telugu: written from the English name.",
+ "places": [
+  {
+   "id": "golconda-fort",
+   "name": "Golconda Fort",
+   "te": "గోల్కొండ కోట",
+   "kind": "seen",
+   "x": 2085,
+   "z": 5945,
+   "r": 60,
+   "src": "w357623189"
+  },
+  {
+   "id": "baradari",
+   "name": "Baradari",
+   "te": "బారాదరి",
+   "kind": "seen",
+   "x": 1707,
+   "z": 6091,
+   "r": 35,
+   "src": "w357037966"
+  },
+  {
+   "id": "mahakali-temple",
+   "name": "Mahakali Temple",
+   "te": "జగదాంబ మహంకాళి ఆలయం",
+   "kind": "temple",
+   "x": 1757,
+   "z": 6038,
+   "r": 30,
+   "src": "w500257374"
+  },
+  {
+   "id": "taramati-mosque",
+   "name": "Taramati Mosque",
+   "te": "తారామతి మసీదు",
+   "kind": "mosque",
+   "x": 1959,
+   "z": 6044,
+   "r": 30,
+   "src": "w358481342"
+  },
+  {
+   "id": "rani-mahal",
+   "name": "Rani Mahal",
+   "te": "రాణి మహల్",
+   "kind": "seen",
+   "x": 1976,
+   "z": 6190,
+   "r": 40,
+   "src": "w499710476"
+  },
+  {
+   "id": "tomb-muhammad-quli",
+   "name": "Tomb of Muhammad Quli Qutb Shah",
+   "te": "ముహమ్మద్ కులీ కుతుబ్ షా సమాధి",
+   "kind": "seen",
+   "x": 1342,
+   "z": 4886,
+   "r": 45,
+   "src": "w253509397"
+  },
+  {
+   "id": "tomb-ibrahim-quli",
+   "name": "Tomb of Ibrahim Quli Qutb Shah",
+   "te": "ఇబ్రహీం కులీ కుతుబ్ షా సమాధి",
+   "kind": "seen",
+   "x": 1180,
+   "z": 4905,
+   "r": 35,
+   "src": "w356420864"
+  },
+  {
+   "id": "badi-baoli",
+   "name": "Badi Baoli",
+   "te": "బడీ బావోలి",
+   "kind": "seen",
+   "x": 1401,
+   "z": 4773,
+   "r": 20,
+   "src": "w933350846"
+  },
+  {
+   "id": "fateh-darwaza",
+   "name": "Fateh Darwaza",
+   "te": "ఫతే దర్వాజా",
+   "kind": "seen",
+   "x": 3160,
+   "z": 6500,
+   "r": 30,
+   "src": "w28196627"
+  },
+  {
+   "id": "banjara-darwaza",
+   "name": "Banjara Darwaza",
+   "te": "బంజారా దర్వాజా",
+   "kind": "seen",
+   "x": 1831,
+   "z": 5122,
+   "r": 30,
+   "src": "w28196628"
+  },
+  {
+   "id": "deccan-park",
+   "name": "Deccan Park",
+   "te": "దక్కన్ పార్క్",
+   "kind": "park",
+   "x": 1650,
+   "z": 4780,
+   "r": 80,
+   "src": "osm"
+  }
+ ]
+}

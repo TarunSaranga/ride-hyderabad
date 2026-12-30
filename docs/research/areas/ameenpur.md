@@ -33,6 +33,17 @@ The shore is that of the satellite picture (91 hectares of water in December 202
 - A white hall of about 60 x 60 m at (-4114, -9540) is on no map; height map and satellite picture show it. guess: a store or a works hall.
 - The temple's name is not known. The yellow banner opposite names a Mallikarjuna Swamy temple, which is another one in Beeramguda.
 
+## Fronts, trees and stops
+| What | Source |
+|---|---|
+| 47 real names of shops on 37 houses | Overture Maps, places (CDLA Permissive 2.0, Apache 2.0, CC0) of December 2026, OpenStreetMap, and the 11 boards read before |
+| Kind and colour of 3 more fronts | Street photos on Mapillary (CC BY-SA 4.0) of 2020 and 2026, read by a program (`fronts.json`; `pipeline/section/fronts.py`). Looked at for facts only. Seven more readings were struck out by eye: their photos show stalls, a lorry or a house farther back |
+| 15,800 trees | Canopy Height Maps v2 of WRI and Meta, 1 m (CC BY 4.0, © 2016 Maxar), kept where a satellite picture of April 2026 still shows green |
+| 6 bus stops | OpenStreetMap, and the timetable of TGSRTC of February 2026: contains data provided by TGSRTC |
+| Edges and tarmac of the main roads | 34 street photos (Mapillary, February 2020 and April 2026) of Ameenpur Road and of main roads without a name (`edges.json`): bare earth on both sides, no footpath, no kerb, dusty grey tarmac without a line |
+
+guess: which house a name of Overture belongs to (its points lie 10 to 18 m off), the kind of each tree, and that the main roads without a photo look like those with one.
+
 ## Names
 11 places and the main roads in English and Telugu (`places.json`, `streets.json`). guess: the Telugu is the English name written by its sound. Somebody who reads Telugu should look through it.
 
