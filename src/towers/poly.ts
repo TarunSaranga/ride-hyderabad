@@ -85,6 +85,16 @@ export function spot(p: readonly P2[], hw: number, hd: number, ux: number, uz: n
   let best: P2 | null = null, bd = Infinity; const N = 9
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const u = ((i + 0.5) / N * 2 - 1) * b.hw, v = ((j + 0.5) / N * 2 - 1) * b.hd, x = b.x + b.ux * u - b.uz * v, z = b.z + b.uz * u + b.ux * v, d = Math.hypot(u / b.hw, v / b.hd); if (d < bd && fits(x, z)) { bd = d; best = [x, z] } } return best
 }
+/** Walls of the stairs and the lift of a block on stilts, or null: in the middle, and where the middle is a court, a notch or the lane between two wings, the largest that finds room under the block near it. */
+export function coreOf(p: readonly P2[], holes: readonly (readonly P2[])[] = []): P2[] | null {
+  const b = boxOf(p), W = b.hw * 0.42, D = Math.min(b.hd * 0.4, 4), at = (x: number, z: number, u: number, v: number): P2 => [b.x + b.ux * (x + u) - b.uz * (z + v), b.z + b.uz * (x + u) + b.ux * (z + v)], E = [[1, 1], [1, -1], [-1, -1], [-1, 1], [0, 1], [1, 0], [0, -1], [-1, 0], [0.5, 1], [-0.5, 1], [0.5, -1], [-0.5, -1]]
+  const q = [p, ...holes].flatMap(r => r.map(c => [(c[0] - b.x) * b.ux + (c[1] - b.z) * b.uz, -(c[0] - b.x) * b.uz + (c[1] - b.z) * b.ux]))
+  const fits = (x: number, z: number, w: number, d: number, m: number) => !q.some(c => Math.abs(c[0] - x) < w + m && Math.abs(c[1] - z) < d + m) && E.every(([i, j]) => { const c = at(x, z, (w + m) * i, (d + m) * j); return inside(p, c[0], c[1]) && !holes.some(h => inside(h, c[0], c[1])) })
+  const box = (x: number, z: number, w: number, d: number) => [at(x, z, -w, -d), at(x, z, w, -d), at(x, z, w, d), at(x, z, -w, d)]; if (fits(0, 0, W, D, 0)) return box(0, 0, W, D)
+  const N = 12, sizes = [1, 0.7, 0.5, 0.35, 0.25].flatMap(f => [1, 0.6].flatMap(g => [[W * f, D * g], [D * g, W * f]])).filter(s => Math.min(...s) >= 0.9).concat([[1.5, 1.2]]).sort((s, t) => t[0] * t[1] - s[0] * s[1])
+  for (const [w, d] of sizes) { let best: [number, number] | null = null, far = Infinity; for (let i = -N; i <= N; i++) for (let j = -N; j <= N; j++) { const x = i / N * b.hw, z = j / N * b.hd, r = Math.hypot(x, z); if (r < far && fits(x, z, w, d, 0.6)) { far = r; best = [x, z] } } if (best) return box(...best, w, d) }
+  return null
+}
 
 /** What is left of an outline when everything beyond `share` of its extent towards a heading is taken away. */
 export function clipped(p: readonly P2[], heading: number, share: number): P2[] | null {
