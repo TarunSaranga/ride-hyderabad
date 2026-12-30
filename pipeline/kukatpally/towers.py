@@ -50,10 +50,12 @@ def put(i, name, floors, h, side, crown, sure, source, **o):
 
 
 DRIVE = 'Mapillary, drive DLy7gbpTAC5Kkz8MuBEU2j'
+LILAC, OCHRE, SLATE = '#96929b', '#b8a86a', '#55535b'
+TULASI = dict(FLAT(LILAC, '#dcdad3'), zones=[dict(u=[0, .05], sys='panel', col=SLATE, d=.1), dict(u=[.05, .15], **SMALL(OCHRE, 1.3)), dict(u=[.16, .3], **dict(STACK(OCHRE), trim='#dcdad3')), dict(u=[.3, .34], sys='panel', col=LILAC, d=.25), dict(u=[.36, .46], **SMALL('#dcdad3', 1.6)), dict(u=[.48, .52], sys='panel', col=SLATE, d=.1), dict(u=[.54, .64], **SMALL(LILAC, 1.3)), dict(u=[.65, .79], **STACK(LILAC)), dict(u=[.8, .84], sys='panel', col='#dcdad3', d=.2), dict(u=[.84, .95], **SMALL(OCHRE, 1.3)), dict(u=[.95, 1], sys='panel', col=SLATE, d=.1)])      # lilac grey, ochre and white bands with dark flanks, 11 October 2025
 for k in range(7): put(f's-avani{k + 1}', "Bhavya's Avani", 34, 104, plain('#e9e3d6', '#8a6a55', 'glass'), dict(type='frame', h=5, col='#e9e3d6'), ('estimated', 'published', 'estimated'), ['housiey.com', 'Sentinel-2', DRIVE], **({'signs': [dict(text="BHAVYA'S", side='south', at='roof', col='#b5452f', h=3., lit=True)]} if k in (0, 4) else {}))
 for k in range(4): put(f's-aarna{k + 1}', "Bhavya's Aarna", 10, 31, plain('#e8e2d2', '#a07f62', 'glass'), FLATTOP('#e8e2d2'), ('estimated', 'published', 'guess'), ['housiey.com', 'Sentinel-2'])
 for i, n, h in (('w626192037', 12, 38), ('w626199593', 12, 38), ('w626199594', 12, 37), ('w626199595', 13, 41), ('w626199596', 13, 42), ('w626199597', 13, 42), ('w626199598', 13, 41), ('w626199599', 13, 41)):
-    put(i, "Bhavya's Tulasi Vanam", n, h, plain('#dfddd6', '#98968f', 'bars', '#c9a350'), FLATTOP('#dfddd6'), ('estimated', 'estimated', 'seen'), ['OpenStreetMap', 'Sentinel-2', DRIVE])
+    put(i, "Bhavya's Tulasi Vanam", n, h, TULASI, FLATTOP(LILAC), ('estimated', 'estimated', 'seen'), ['OpenStreetMap', 'Sentinel-2', DRIVE])
 R['s-avani8'] = dict(name="Bhavya's Avani", use='site', style='site_net', lv=3, h=9.6)
 T['s-avani8'] = dict(name="Bhavya's Avani", h=9.6, floors=3, state='construction', clad=0., net='#4f8f6a', sides={'all': dict(sys='frame', bay=5., col='#aaa79f')}, crown=dict(type='flat'), night=dict(lit=.02), far='storeys', detail=16, masts=[dict(at=[2966, -7086], top=62, jib=45)], evidence=dict(h='estimated', floors='guess', sides='guess', col='guess'), source=['Sentinel-2'])
 

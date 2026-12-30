@@ -74,7 +74,7 @@ export const GROUPS: readonly { id: string; name: string; at: P; r: number; list
   { id: 'fuel-kukatpally', name: 'Petrol station on NH 65, Kukatpally', at: [2905, -5472], r: 32, list: [
     { id: 'w913891124', brand: 'HP', x: 2907.3, z: -5472.9, f: 238, L: 20, W: 8.6, rows: 1, segs: 2, isl: 7, pumps: 1, slab: [12, 11, 7], board: [2889.6, -5487.4], air: [2913.5, -5459.5], src: 'node 2000761647, its lane loop and the outline w913891124, 5 to 7 m high in the height map of 2023: guess: that outline is the canopy, and the company (a blue canopy on a street photo)' }] },
   { id: 'fuel-gajularamaram', name: 'HP station, Gajularamaram Road', at: [2645, -7175], r: 34, list: [
-    { id: 'v013333b89f', brand: 'HP', x: 2641.6, z: -7175, f: 69, L: 22, W: 13, rows: 1, segs: 2, isl: 7.5, pumps: 1, shift: -1.5, office: { u: 0, v: -11, w: 10, d: 5 }, slab: [15, 14, 14], board: [2662, -7188.5], air: [2634, -7160.5], src: 'lane loop of OpenStreetMap; blue canopy, flag and board on Mapillary 1936344250549918 (11 October 2025), direction of its two ends +-4 m; roof in the height map of 2023' }] },
+    { id: 'v013333b89f', brand: 'HP', x: 2641.6, z: -7175, f: 69, L: 22, W: 13, rows: 1, segs: 2, isl: 7.5, pumps: 1, shift: -1.5, office: { u: 0, v: -11, w: 10, d: 5 }, slab: [15, 14, 14], board: [2654.4, -7187], air: [2634, -7160.5], src: 'lane loop of OpenStreetMap; blue canopy, flag and board on Mapillary 1936344250549918 (11 October 2025), direction of its two ends +-4 m; roof in the height map of 2023' }] },
 ]
 export const ALL: readonly Station[] = GROUPS.flatMap(g => g.list)
 /** Full name for the front of the canopy (the short one is the key, as the map and addresses in it write it), main band, second band, letters. */

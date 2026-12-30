@@ -23,7 +23,7 @@
 - **Yellamma Kunta** is full to its mapped shore, at the level of the laser on its water in December 2021.
 - **Sri Sita Ramalayam** (`src/landmarks/sita-ramalayam`): white gate tower with gilded figures, yard wall with niches, read on three photos of June 2025.
 - **The arch of Jagathgiri Gutta** (`src/landmarks/jagathgirigutta-arch`) with a shrine in its middle pillar, read on five photos of February 2019. The lanes part round that pillar (`part()` in `facts.py`).
-- **Towers** (`towers.py`, 19): seven of Bhavya's Avani with 34 storeys and an eighth begun, four of Aarna, eight of Tulasi Vanam. **Eighteen blocks on the highway** with their boards: South India Shopping Mall, CMR, J.C. Brothers, Malabar, ATC, A Square, Bankers Chamber, Adarsha Enclave, Highway Grand, Ankura Hospital, MJ Heights and others.
+- **Towers** (`towers.py`, 19): seven of Bhavya's Avani with 34 storeys and an eighth begun, four of Aarna, eight of Tulasi Vanam in lilac grey, ochre and white as painted in October 2025, with their **gate** on Gajularamaram Road (landmark `tulasi-vanam-gate`: slate wall, beam with the Telugu name, guard room of green glass, shelter). **Eighteen blocks on the highway** with their boards: South India Shopping Mall, CMR, J.C. Brothers, Malabar, ATC, A Square, Bankers Chamber, Adarsha Enclave, Highway Grand, Ankura Hospital, MJ Heights and others.
 - **House fronts and shop boards** read on photos by a small open picture model (`fronts.json`, `boards_read.json`) and by eye (`boards.json`).
 - **Two petrol stations** (`fuel-kukatpally`, `fuel-gajularamaram`), **30 towers of four power lines**, most of them over the middle of High Tension Road, and a substation (`kukatpally-power`).
 - **Dividers and widths** of the highway, Vivekananda Nagar Road, Gajularamaram Road, NTR Nagar Road and the road to Jagathgiri Gutta; Jagathgiri Gutta Road is a bazaar street 11.5 m wide without one.
@@ -45,5 +45,5 @@
 ## Still missing or out of date
 - The open drain (nala) from Allwyn Colony past Nalla Cheruvu: the common steps cannot cut a channel, so its bridges lie flat on the ground.
 - A second petrol station of Bharat Petroleum at (3246, -6763): on the map, but neither on photos of 2019 nor in the height map.
-- The temple with a tin roof over the street in Allwyn Colony (3405, -7025), the gate of Tulasi Vanam, the statue of Ambedkar at (2180, -7270).
+- The temple with a tin roof over the street in Allwyn Colony (3405, -7025), the statue of Ambedkar at (2180, -7270).
 - The flag stand in the middle of the crossing before Sri Sita Ramalayam: it would stand in the lanes of the ride.
