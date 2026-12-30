@@ -65,6 +65,7 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 |---|---|---|
 | `pipeline/section/laser.py` (`fetch`, `make`) | Points of NASA's ICESat-2 laser: heights of the ground (`ground_points.csv`), of a dozen or more roofs (`laser.json`), and of the stones of a railway (note `railway`). Run it after `fetch`, before `bake` | `bake` |
 | `pipeline/section/trace.py` | Finds buildings that no map has; see below | `bake` from `buildings` |
+| `pipeline/section/photos.py` | Finds the house fronts of the section on open street photos (Mapillary), cuts them out, straightened and to scale, to read floors, colours and shop boards from. Needs a Mapillary key; about four minutes. The pictures stay outside the repository | nothing |
 | `pipeline/section/rail.py` | The railway: plan from OpenStreetMap, height of the rails from the laser, roads that pass below, platforms. Writes `src/landmarks/<id>-rail/line.json`; `src/landmarks/rail.ts` draws it (`chandanagar-rail` shows how, with a station) | `publish` is not needed: it is a landmark |
 
 Things that cost time in Chandanagar: a lane that the map calls a tunnel under a railway usually runs level through a high bank (`WAYS[...] = dict(tunnel=False, layer=0)`); mapped stairs of a foot bridge need `dict(bridge=True, layer=1, keep=True)` and a height for their foot in `pins`; outlines of Overture beside a highway can be the stairs of a foot bridge (`gone` in `readings.json`).

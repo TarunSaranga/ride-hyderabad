@@ -1,7 +1,7 @@
 # Manikonda and Puppalaguda
 
 Section `manikonda`: 8 km² south of HITEC City, x -2230 to 768, z 2435 to 5120 (metres of the one map, `docs/AREAS.md`). Built on 29 December 2026 by the steps of `docs/NEW-AREA.md`.
-Sources: OpenStreetMap and Overture (roads, outlines, names), Copernicus (ground), Google Open Buildings 2.5D Temporal of mid 2023 (heights and outlines that no map has, CC BY 4.0), NASA's ICESat-2 laser (public domain), photos on Wikimedia Commons. KartaView and Mapillary gave no pictures from the streets here. No picture is in the repository.
+Sources: OpenStreetMap and Overture (roads, outlines, names), Copernicus (ground), Google Open Buildings 2.5D Temporal of mid 2023 (heights and outlines that no map has, CC BY 4.0), NASA's ICESat-2 laser (public domain), photos on Wikimedia Commons. Street photos (looked at on 30 December 2026, after this section was built): Mapillary has 2,708, about 1,650 of them sharp daylight pictures of June 2020 along the main roads; KartaView has 28 sharp ones of January 2019 at the entrance of Lanco Hills. `pipeline/section/photos.py` cuts the fronts out of Mapillary's; what they show is not in the map yet. No picture is in the repository.
 
 ## What was measured, counted, estimated
 | What | Value | How known |

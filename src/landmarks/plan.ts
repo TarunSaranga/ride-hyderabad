@@ -53,6 +53,8 @@ export const CALM = 150, HERE = 20
 export const SIGHT = 5000
 /** So what the rider comes nearer to has to stand before it is CALM metres away. Building takes a second or two and others may be before it in the line: metres, and seconds at the speed he nears it. */
 export const AHEAD = 20, SECS = 2
+/** He may turn at the next corner: a place to the side or behind counts as neared at this share of his speed. Without it 29 changes stood in the picture on 602 rides round the tube bridge, with it 19; the triangles stay the same. */
+const TURN = 0.5
 /** What stands stays: under the rules HOLD metres longer, and while there is room STAY metres beyond its reach. What the rules asked for goes last for LINGER seconds (a bend takes a place out of the picture
  * and back into it), and so does what they will ask for within SOON seconds; else it gives way only to something clearly better to see, a newcomer needs ROOM triangles to spare, and one that had to go rests for REST seconds unless the rules call it. */
 const UNSEEN = 0.5, HOLD = 10, LINGER = 6, SOON = 6, STAY = 80, STAY_CLOSE = 40, KEEP = 2, ROOM = 30e3, REST = 8
@@ -66,7 +68,7 @@ export function plan(all: Spot[], e: Eye, limit: number, now = 0): number {
   all.sort(better)
   // What the rules ask for, whatever its own reach says; seen or not, for the rider may turn into the next street.
   for (const s of all) {
-    const cx = s.x - e.x, cz = s.z - e.z, nears = Math.max(0, cx * e.vx + cz * e.vz) / (Math.hypot(cx, cz) || 1)
+    const cx = s.x - e.x, cz = s.z - e.z, nears = Math.max(TURN * Math.hypot(e.vx, e.vz), (cx * e.vx + cz * e.vz) / (Math.hypot(cx, cz) || 1))
     // A structure just evicted under load gets a shorter lookahead.
     // It still receives its full detail before the protected radius,
     // without repeatedly rebuilding it on the edge of a bend.
