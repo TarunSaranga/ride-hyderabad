@@ -21,7 +21,7 @@ const L: [string, number, number][] = [
   ['arch_band', 1018, 124], ['arch_post', 80, 248], ['auto_stand', 330, 184], ['ff_sign', 506, 92], ['ff_panel', 330, 184], ['eggs', 184, 92], ['helmets', 184, 92], ['plot', 184, 124], ['nopark_board', 92, 184], ...Array.from({ length: 4 }, (_, i) => ['mbox' + i, 156, 248] as [string, number, number]),
 ]
 export const RECT: Record<string, readonly [number, number, number, number]> = {}
-/** Street name boards: filled from the names the placement uses. */
+/** Street name boards near the rider (plates.ts). */
 export const NAMES = { x: 2048, y: 0, cols: 8, rows: 16, w: 248, h: 78, dx: 256, dy: 84, max: 128 }
 { // Shelf packing, tallest first: left half, then below the name boards.
   const G = 6, items = L.map((l, i) => ({ l, i })).sort((a, b) => b.l[2] - a.l[2] || b.l[1] - a.l[1] || a.i - b.i)
