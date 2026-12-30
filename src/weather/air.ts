@@ -2,6 +2,7 @@
 // Three instanced draws, hidden when there is nothing to show. All movement is in the vertex shader (sky/rain.ts does the drops near by).
 import { BufferAttribute, DoubleSide, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, MeshBasicNodeMaterial } from 'three/webgpu'
 import { abs, attribute, cameraPosition, cos, cross, exp, float, floor, fract, max, min, mix, normalize, select, sin, smoothstep, time, uniform, uv, varying, vec2, vec3 } from 'three/tsl'
+import { fleeting } from '../core/fleeting'
 import { roof } from '../sky/rain'
 import type { Ctx } from '../core/types'
 type N = any
@@ -28,7 +29,7 @@ export class Air {
       const life = T(time).mul(1.15).add(seed.w.mul(23)), turn = floor(life), f = fract(life), h = (v: N, k: number) => fract(sin(v.mul(127.1).add(turn.mul(k))).mul(43758.5453)), B = 20, xz = fract(vec2(h(seed.x, 11.7), h(seed.y, 7.3)).sub(cam.xz.div(B))).mul(B).add(cam.xz).sub(B / 2).toVar(), go = vec2(h(seed.z, 5.1), h(seed.z, 3.7)).sub(0.5)
       const t = f.div(1.15), t0 = 0.3, after = t.sub(t0), hop1 = after.mul(2).sub(after.mul(after).mul(9.81 / 2)), a2 = after.sub(0.408), hop2 = a2.mul(1).sub(a2.mul(a2).mul(9.81 / 2)), up = select(t.lessThan(t0), float(t0).sub(t).mul(15), max(select(after.lessThan(0.408), hop1.mul(seed.x.mul(0.8).add(0.2)), hop2.mul(seed.x)), 0)), y = under(xz).add(up).add(0.008), p = vec3(xz.x, y, xz.y).add(vec3(go.x, 0, go.y).mul(max(after, 0).mul(0.9))), d = p.sub(cam).length()
       const right = normalize(cross(p.sub(cam), vec3(0, 1, 0))), size = max(seed.w.mul(0.003).add(0.004), d.mul(0.0007)), long = select(t.lessThan(t0), float(9), float(1)), m = new MeshBasicNodeMaterial(); m.positionNode = p.add(right.mul(at.x.mul(size))).add(vec3(0, 1, 0).mul(at.y.mul(size).mul(long)))
-      const w = T(uv()).mul(2).sub(1); m.colorNode = T(varying)(sky.mul(1.15).add(vec3(0.10, 0.085, 0.065).mul(u.night))); m.opacityNode = smoothstep(1, 0.6, w.dot(w)).mul(varying(select(t.lessThan(t0), float(0.45), float(0.95)).mul(smoothstep(1, 0.85, f)).mul(smoothstep(11, 6, d)))); this.stones = add(quads(b, 23), m, 'hail')
+      const w = T(uv()).mul(2).sub(1); m.colorNode = T(varying)(sky.mul(1.15).add(vec3(0.10, 0.085, 0.065).mul(u.night))); m.opacityNode = smoothstep(1, 0.6, w.dot(w)).mul(varying(select(t.lessThan(t0), float(0.45), float(0.7)).mul(smoothstep(1, 0.85, f)).mul(smoothstep(11, 6, d)))); this.stones = add(quads(b, 23), fleeting(m), 'hail')
     }
     { // Sheets of rain between 12 and 60 m, where single drops can no longer be drawn: upright cards with fine falling lines, denser and paler in gusts.
       const ang = seed.x.mul(6.2832), R = seed.y.mul(seed.y).mul(44).add(13), c0 = floor(cam.xz.div(8)).mul(8), foot = c0.add(vec2(cos(ang), sin(ang)).mul(R)), p0 = vec3(foot.x, cam.y.sub(4), foot.y) /* their feet are in the ground, which hides them */, to = p0.sub(cam), d = to.xz.length(), right = normalize(cross(vec3(to.x, 0, to.z), vec3(0, 1, 0))), wide = R.mul(0.3).add(2), tall = R.mul(0.55).add(7), slant = vec3(T(u.wind).x, 0, T(u.wind).y).mul(-1.1 / 8.6)
