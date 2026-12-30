@@ -9,10 +9,11 @@ import { words } from '../../build/letters.ts'
 import { world } from '../rail.ts'
 import { PIECES as NARSINGI } from './narsingi.ts'
 import { PIECES as FINANCIAL_DISTRICT } from './financial-district.ts'
+import { PIECES as KOKAPET } from './kokapet.ts'
 
 /** `roof`: under the solar roof; `end`: the last piece of its stretch; `side`: 1 when the service road lies to the right of the direction of the points; `p`: x, z of every pair of posts. */
 export interface Piece { roof: number; end: number; side: number; p: number[][] }
-const PIECES: Piece[] = [...NARSINGI, ...FINANCIAL_DISTRICT]
+const PIECES: Piece[] = [...NARSINGI, ...FINANCIAL_DISTRICT, ...KOKAPET]
 
 // Metres from the middle of the track, plus is towards the service road. guess: heights and overhang, from photographs taken on a scooter (height of the roof beside the road 5.1 m +-.5).
 const WIDE = 2.25, ROAD = 2.6, BACK = -2.6, EAVE = 3.15, REAR = -3.45, HIGH = 5.1, LOW = 3.6, LIFT = .035, SPLAY = .34

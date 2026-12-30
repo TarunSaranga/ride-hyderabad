@@ -22,7 +22,7 @@
   {
    "what": "Length of that wall, height of wall and board",
    "value": [
-    12,
+    11,
     1.7,
     1.75
    ],
@@ -53,8 +53,8 @@
    "what": "Places of the three along the road",
    "value": [
     [
-     7040.2,
-     -5006.2
+     7040.3,
+     -5007
     ],
     [
      7096.4,

@@ -15,13 +15,13 @@ const flag = (m: Mesher, x: number, y: number, z: number, h: number) => { m.look
 // guess: everything behind the board, and how long the wall is
 const RED = 0xb5342a, YELLOW = 0xe2a92f
 export function prasanna(m: Mesher, fine: boolean) {
-  const n = fine ? 30 : 6, L = 12
+  const n = fine ? 28 : 6, L = 11
   for (let i = 0; i < n; i++) { m.look(paint(i % 2 ? YELLOW : RED)); m.box(-.9, -.5, -L / 2 + L * (i + .5) / n, .22, 2.2, L / n, fine && i && i < n - 1 ? 'bns' : 'b') }
   m.look(paint(0xd9cfae)); m.box(-.9, 1.7, 0, .34, .12, L + .1, ''); m.look(paint(0xe9e3c9)); m.box(-1.1, 1.85, 1.4, .14, 1.75, 7.2, ''); if (fine) { m.look({ col: 0x6d7276, rough: .5, metal: .4 }); for (const z of [-2, 1.4, 4.8]) m.box(-1.24, 1, z, .08, 2.6, .08, 'b') }
   m.look(paint(0xd9b25a)); m.box(-1.02, 1.98, -1.35, .02, 1.5, 1.1, ''); m.look(paint(0xcfe0d2)); m.box(-1.02, 1.98, 4.3, .02, 1.5, 1.1, '')
-  m.look(paint(0xd8c9a4)); m.box(-6, -.6, 0, 8.6, 4.4, 10.4, 'b'); m.look(paint(0xd98f9f)); m.box(-6, 3.8, 0, 9.6, .16, 11.4, ''); m.look(paint(0x6fa777)); m.box(-6, 3.96, 0, 9, .5, 10.8, 'b'); m.look(paint(0xf0e3c0)); m.box(-6, 4.46, 0, 9.3, .1, 11.1, '')
+  m.look(paint(0xd8c9a4)); m.box(-6, -.6, 0, 8.6, 4.4, 9.8, 'b'); m.look(paint(0xd98f9f)); m.box(-6, 3.8, 0, 9.4, .16, 10.8, ''); m.look(paint(0x6fa777)); m.box(-6, 3.96, 0, 9, .5, 10.4, 'b'); m.look(paint(0xf0e3c0)); m.box(-6, 4.46, 0, 9.2, .1, 10.7, '')
   if (!fine) { m.look(paint(0x4f8f9b)); m.box(-6.4, 4.5, 0, 3, 3.4, 3, 'b'); return }
-  for (let i = 0; i < 11; i++) { const z = -5 + i; m.look(paint([0xe6cf8a, 0xd98f9f, 0x5f9f9a][i % 3])); m.lathe(-1.5, 3.98, z, [[.3, 0], [.34, .14], [.2, .4], [.03, .55]], 7) } // buds along the ledge
+  for (let i = 0; i < 11; i++) { const z = -4.8 + i * .96; m.look(paint([0xe6cf8a, 0xd98f9f, 0x5f9f9a][i % 3])); m.lathe(-1.5, 3.98, z, [[.3, 0], [.34, .14], [.2, .4], [.03, .55]], 7) } // buds along the ledge
   m.push().move(-6.4, 0, 0).turn(90); gopuram(m, { w: 3, d: 3, storeys: 2, base: 4.5, high: 9, wall: 0xe9d9a8, trim: 0xd9a93f, paint: [0xb8503f, 0x4d7fb0, 0x4f9466, 0xd9a93f], stone: 0xd8c9a4, dome: true }); m.pop(); flag(m, -5, 4.5, -4, 3)
 }
 let faces: number[][] | undefined

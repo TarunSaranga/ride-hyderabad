@@ -5,7 +5,7 @@ import { frame, type Point } from '../../areas/miyapur/geometry.ts'
 import { board, durga, prasanna, shrine } from './model.ts'
 
 /** Middle of the front at the edge of the road, and how far the road is turned from north. */
-const PRASANNA: Point = [7040.2, -5006.2], DURGA: Point = [7096.4, -5314], SHRINE: Point = [7109, -5396]
+const PRASANNA: Point = [7040.3, -5007], DURGA: Point = [7096.4, -5314], SHRINE: Point = [7109, -5396]
 type Wall = readonly [number, number, number, number, number]
 const make = (id: string, name: string, at: Point, turn: number, r: number, f: (m: Parameters<typeof durga>[0], fine: boolean) => void, walls: readonly Wall[], close?: Parameters<ReturnType<typeof frame>['align']>[0]): Landmark => {
   const { world, align } = frame(at, turn)
@@ -13,7 +13,7 @@ const make = (id: string, name: string, at: Point, turn: number, r: number, f: (
 }
 const ring = (x0: number, z0: number, x1: number, z1: number, h: number): Wall[] => [[x0, z0, x1, z0, h], [x1, z0, x1, z1, h], [x1, z1, x0, z1, h], [x0, z1, x0, z0, h]]
 export const each = [
-  make('prasanna-anjaneya-temple', 'Sri Prasanna Anjaneya Swamy Temple', PRASANNA, 11, 15, prasanna, ring(-10.5, -6, -.8, 6, 3), board),
+  make('prasanna-anjaneya-temple', 'Sri Prasanna Anjaneya Swamy Temple', PRASANNA, 11, 15, prasanna, ring(-10.3, -5.5, -.8, 5.5, 3), board),
   make('idpl-durga-temple', 'Durga Mata Temple', DURGA, 9.1, 13, durga, ring(-11, -5, -1.6, 5, 4)),
   make('idpl-shrine', 'Shrine at IDPL bus stop', SHRINE, 9.9, 13, shrine, ring(-10.4, -4, -4, 4, 3)),
 ]
