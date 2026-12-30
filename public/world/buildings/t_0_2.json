@@ -1,4 +1,4 @@
-[{"id":"vbc3df73cc1","p":[[27.3,623.9],[23,620.2],[21.3,622.1],[25.5,625.9]],"y":26.74,"h":4.2,"lv":1,"use":"shed","style":"brick_bare","seed":61089,"col":0,"src":"raster"},
+[{"id":"vbc3df73cc1","p":[[27.3,623.9],[23,620.2],[21.3,622.1],[25.5,625.9]],"y":26.74,"h":4.2,"lv":1,"use":"shed","style":"brick_bare","seed":61089,"col":0,"src":"raster","boards":[{"side":0,"at":0.5,"trade":"office","name":"District 150"}]},
 {"id":"ve376940b9a","p":[[32.4,724.5],[37.2,718.7],[33.6,715.7],[28.8,721.5]],"y":26.65,"h":4.5,"lv":1,"use":"office","style":"office_small","seed":41931,"col":5,"src":"raster"},
 {"id":"w1273264873","p":[[130.4,768.8],[73.5,718.4],[39.2,760.4],[96.6,809.6]],"y":24.26,"dy":3.7,"h":92.9,"lv":22,"use":"it","style":"it_glass_dark","seed":58137,"col":3,"name":"RMZ Nexity Tower 30","lm":"nexity","src":"dossier"},
 {"id":"w1273264874","p":[[111.1,576.1],[151,610.5],[160.3,599.8],[120.3,565.3]],"y":27.57,"dy":0.7,"h":20.4,"lv":4,"use":"it","style":"it_beige","seed":30394,"col":1,"name":"RMZ Spire","lm":"spire-abhra","src":"dossier"},
