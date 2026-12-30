@@ -5,7 +5,7 @@
     python tools/metro-names.py <folder with the four> <key> <Telugu> <Hindi> <English> <Urdu>
 
 Prints the four lines `key_te`, `key_hi`, `key_en`, `key_ur`. Curves are cut into straight pieces that miss them by at most 4 thousandths of the font size."""
-import glob, io, sys
+import glob, io, itertools, re, sys
 import shapely, uharfbuzz as hb
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
@@ -25,16 +25,23 @@ class Flat(BasePen):
     def _closePath(s): pass
     def _endPath(s): pass
 
-def word(file, text):
+def pieces(file, text, x=0):
+    """Shapes of the letters, the first one at x, in thousandths of the font size, and where the next one would begin."""
     f = TTFont(file); f.flavor = None; b = io.BytesIO(); f.save(b); font = hb.Font(hb.Face(b.getvalue())); buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); hb.shape(font, buf)
     if any(g.codepoint == 0 for g in buf.glyph_infos): raise SystemExit(f'{file} has no letter for part of {text}')
     removeOverlaps(f, [f.getGlyphOrder()[g.codepoint] for g in buf.glyph_infos])      # these fonts draw a letter in strokes that lie over each other
-    gs, order, k, x, y, P = f.getGlyphSet(), f.getGlyphOrder(), 1000 / f['head'].unitsPerEm, 0, 0, []
+    gs, order, k, y, P = f.getGlyphSet(), f.getGlyphOrder(), 1000 / f['head'].unitsPerEm, 0, []; x /= k
     for g, q in zip(buf.glyph_infos, buf.glyph_positions):
         pen = Flat(gs); gs[order[g.codepoint]].draw(pen); shape = shapely.Polygon()
         for l in pen.L:      # what lies inside an odd number of outlines is ink
             if len(l) > 3: shape = shape.symmetric_difference(shapely.make_valid(shapely.Polygon([((x + q.x_offset + a) * k, (y + q.y_offset + c) * k) for a, c in l])))
         P.append(shape); x += q.x_advance; y += q.y_advance
+    return P, x * k
+
+def word(file, text):
+    P, x, has = [], 0, TTFont(file).getBestCmap()      # the file of a single Indian script has no full stop and no digits: they come from the Latin file of the same font
+    for own, run in itertools.groupby(text, lambda c: c == ' ' or ord(c) in has or not c.isascii()):
+        q, x = pieces(file if own else re.sub(r'-(telugu|devanagari)-(\d+-normal)', r'-latin-\2', file), ''.join(run), x); P += q
     G = shapely.union_all(P).simplify(4.); x0, y0, x1, y1 = G.bounds; r = lambda ring: [v for a, c in list(ring.coords)[:-1] for v in (round(a - x0), round(c - y0))]
     L = sorted((p for p in getattr(G, 'geoms', [G]) if p.area > 60), key=lambda p: p.bounds[0]); g = ','.join('[' + ','.join('[' + ','.join(map(str, r(q))) + ']' for q in (p.exterior, *p.interiors)) + ']' for p in L)
     return f'{{ w: {round(x1 - x0)}, h: {round(y1 - y0)}, b: {round(-y0)}, g: [{g}] }}'
