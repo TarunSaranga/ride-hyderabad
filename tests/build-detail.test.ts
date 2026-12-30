@@ -4,10 +4,12 @@ import assert from 'node:assert/strict'
 import { Mesher } from '../src/core/mesh.ts'
 import { between, cityBuilding, cityClutter, shopsOf } from '../src/build/city.ts'
 import { detail } from '../src/build/detail.ts'
-import { chooseNames, lettering, realOf, same, SMALL, words } from '../src/build/names.ts'
+import { HOUSES, INVENTED, invented, realNames, realOf, same, SMALL, words, type Lettering } from '../src/build/names.ts'
+import { halves } from '../src/core/levels.ts'
+import { Loans } from '../src/build/loans.ts'
 import { SHOP_NAMES } from '../src/build/shopnames.ts'
 import { BLIND, City, clean, tenants } from '../src/build/plan.ts'
-import { BIG, cellsFor, emOf, layout, pickCell, SMALL_ROWS, stripOf, SW } from '../src/build/signs.ts'
+import { AH, AW, BIG, cellsFor, emOf, FIXED, layout, pickCell, PLATE, plateAt, PLATE_H, PLATE_W, PLATES, realFace, SMALL_ROWS, stripOf, SW } from '../src/build/signs.ts'
 import { ears, Skin } from '../src/build/skin.ts'
 import { fence, flight, runs } from '../src/build/street.ts'
 import type { BuildingRec } from '../src/build/styles.ts'
@@ -19,7 +21,24 @@ test('normals point outwards whichever way the outline runs', () => { for (const
 test('floors fit between ground and roof, and the top is the measured height', () => { for (const h of [4, 7.2, 10.5, 16, 33, 88]) { const { pl } = one({ h, lv: Math.round(h / 3.2) }); assert.ok(Math.abs(pl.gh + (pl.lv - 1) * pl.fh - (pl.roof - pl.yb)) < 1e-3); assert.ok(Math.abs(pl.top - 100 - h) < 1e-3, `${h}`); assert.ok(pl.fh > 2.3) } })
 test('outlines are cleaned and L shapes filled', () => { assert.equal(clean([[0, 0], [0, 6], [0, 6.02], [0, 12], [10, 12], [10, 0]]).p.length, 4); assert.equal(ears(clean([[0, 0], [0, 10], [4, 10], [4, 4], [10, 4], [10, 0]]).p).length, 12) })
 test('tower ids are read from lists and objects', () => { assert.deepEqual([...towerIds({ towers: [{ id: 'w1' }, { id: 'w2' }] })], ['w1', 'w2']); assert.deepEqual([...towerIds({ w5: { h: 3 }, r6: { h: 4 } })], ['w5', 'r6']); assert.equal(towerIds(null).size, 0) })
-test('lettering never points outside the atlas', () => { const n = chooseNames([]), m = cellsFor(n); assert.ok(n.length <= BIG); assert.equal(SMALL.length, SW * SMALL_ROWS); for (const t of ['hostel', 'clinic', 'office', 'nonsense']) for (let h = 0; h < 4e6; h += 99991) assert.ok(pickCell(m, t, h) < BIG) })
+test('lettering never points outside the atlas', () => { const n = INVENTED, m = cellsFor(n); assert.equal(n.length, BIG); assert.equal(SMALL.length, SW * SMALL_ROWS); for (const t of ['hostel', 'clinic', 'office', 'nonsense']) for (let h = 0; h < 4e6; h += 99991) assert.ok(pickCell(m, t, h) < BIG) })
+test('plates for real names lie side by side below the fixed part', () => {
+  const seen = new Set<string>(); for (let p = 0; p < PLATES; p++) { const q = plateAt(p); assert.ok(q.y >= FIXED && q.y + PLATE_H <= AH && q.x + PLATE_W <= AW); for (let k = 0; k < PLATE; k++) { const { uv: [a, b, c, d], ch } = realFace(p, k), x = Math.floor(a * AW / 320), y = Math.floor((b * AH - FIXED) / PLATE_H); assert.equal(Math.floor(c * AW / 320), x); assert.equal(Math.floor((d * AH - FIXED) / PLATE_H), y); seen.add([x, y, ch].join()) } } assert.equal(seen.size, PLATES * PLATE)
+  assert.equal(realFace(3, 1, 40).asp, 8); assert.ok(FIXED % 32 === 0 && PLATE_H % 16 === 0 && PLATE_W % 32 === 0, 'the edges of a plate fall on whole pixels in all its levels')
+})
+test('smaller levels of a plate are the mean of four, down to its last whole halving', () => {
+  const a = new Uint8Array(640 * 160 * 2).map((_, i) => i % 2 ? 200 : i / 2 % 640 < 320 ? 100 : 0), l = halves(a, 640, 160, 80); assert.deepEqual(l.map(q => q.length), [0, 1, 2, 3, 4].map(k => (640 >> k) * (160 >> k) * 2)); assert.equal(halves(a.subarray(0, 320 * 40 * 2), 320, 40, 40).length, 4)
+  assert.deepEqual([...l[4].subarray(0, 4)], [100, 200, 100, 200]); assert.deepEqual([...l[4].subarray(39 * 2, 80)], [0, 200])
+})
+test('room for names is lent, comes back once, and never goes to two squares at a time', () => {
+  const l = new Loans(), a = l.lend(9)!, b = l.lend(1)!; assert.equal(a.at.length, 3); assert.equal(b.at.length, 1); assert.equal(l.names, 10); assert.equal(l.lend(0), null); assert.equal(l.left, PLATES - 4); const all = [a, b]; for (let q; (q = l.lend(50));) all.push(q)
+  assert.equal(new Set(all.flatMap(q => q.at)).size, PLATES); assert.equal(l.left, 0); assert.ok(l.names <= PLATES * PLATE); l.back(a); l.back(a); assert.equal(l.left, 3); assert.ok(!l.open(a.no) && l.open(b.no)); const c = l.lend(40)!; assert.equal(c.at.length, 3, 'what is left'); assert.notEqual(c.no, a.no); for (const q of [...all, c]) l.back(q); assert.equal(l.left, PLATES); assert.equal(l.names, 0)
+})
+test('names of a square: shops first, and none without a plate', () => {
+  const p = [[0, 0], [0, 12], [10, 12], [10, 0]], recs = [{ id: 'w1', p, name: 'Sai Krupa', boards: [{ name: 'Up High', side: 0, at: 0.5, up: 1 }, { name: 'By the door', side: 0, at: 0.5 }], shop: [{ side: 0, from: 0, to: 0.5, trade: 'tiffin', name: 'One' }] }, { id: 'w2', p, shop: [{ side: 0, from: 0, to: 0.5, trade: 'tea', name: 'Two', te: 'రెండు' }, { side: 1, from: 0, to: 1, trade: 'tea', name: 'One' }] }] as unknown as BuildingRec[]
+  const own = realNames(recs), l: Lettering = { ...own, ...invented(recs), plates: [7] }; assert.deepEqual(own.real.map(n => n.en), ['One', 'Two', 'Sai Krupa', 'Up High', 'By the door']); assert.deepEqual(realOf(l, 'Two', 'రెండు'), realFace(7, 1)); assert.equal(realOf(l, 'Two'), null); assert.equal(realOf(l, 'By the door'), null); assert.equal(realOf(l), null)
+  assert.ok(l.houses.length === HOUSES - 1 && !l.houses.some(i => SMALL[i].en === 'Sai Krupa'), 'no invented house bears the name of a real one beside it')
+})
 if (hasWorld) {
   const { city, env } = loadCity()
   test('every 7th building of the real city, all levels: sound numbers, inside the cost', () => {
@@ -40,13 +59,13 @@ if (hasWorld) {
   test('real names: one board a shop, whole and unchanged; invented names of the same words are gone', () => {
     const recs = city.recs.slice(0, 4000).map(({ boards, ...r }) => ({ ...r, shop: r.shop?.map(({ name, te, ...q }) => q) })) as BuildingRec[], shops = recs.filter(r => r.shop?.length), T = SHOP_NAMES[0], long = 'Sri Venkateswara Wholesale Cloth Merchants and Tailoring Material Suppliers'
     const put = [T.en, long, 'A', 'Café & Co.', 'ఆంధ్ర భోజనం']; shops.forEach((r, i) => { r.shop = r.shop!.map((q, j) => j ? q : { ...q, name: put[i] ?? `Real Name ${i % 700}` } as any) })
-    const l = lettering(recs); assert.ok(!l.big.some(n => n.en === T.en)); assert.equal(l.real[l.at.get(long + '\u0001')!].en, long); assert.equal(l.real.length, new Set(shops.map(r => (r.shop![0] as any).name).concat(recs.map(r => r.name!).filter(Boolean))).size)
-    const c = new City(); c.add(recs); let seen = 0, named = 0; for (let i = 0; i < c.recs.length; i++) { const n = (c.recs[i].shop ?? []).filter(q => (q as any).name).length; if (!n) continue; named += n; const pl = c.plan(i); for (let w = 0; w < pl.walls.length; w++) for (const q of shopsOf(pl, w)) if (q.name) { seen++; assert.ok(realOf(l, q.name, q.te) || l.over > 0) } }
-    console.log(`named fronts ${named}, drawn ${seen}; different names ${l.real.length}, without room ${l.over}`); assert.ok(named - seen <= 2, 'the odd span too short for a front')
+    const l: Lettering = { ...realNames(recs), ...invented(recs), plates: Array.from({ length: PLATES }, (_, i) => i) }, room = PLATES * PLATE, used = [...l.cells.values()].flat(); assert.ok(used.length > 0 && !used.some(i => INVENTED[i].en === T.en)); assert.equal(l.real[l.at.get(long + '\u0001')!].en, long); assert.equal(l.real.length, new Set(shops.map(r => (r.shop![0] as any).name).concat(recs.map(r => r.name!).filter(Boolean))).size)
+    const c = new City(); c.add(recs); let seen = 0, named = 0; for (let i = 0; i < c.recs.length; i++) { const n = (c.recs[i].shop ?? []).filter(q => (q as any).name).length; if (!n) continue; named += n; const pl = c.plan(i); for (let w = 0; w < pl.walls.length; w++) for (const q of shopsOf(pl, w)) if (q.name) { seen++; assert.equal(!!realOf(l, q.name, q.te), l.at.get(q.name + '\u0001' + (q.te ?? ''))! < room) } }
+    console.log(`named fronts ${named}, drawn ${seen}; different names ${l.real.length}, room for ${room}`); assert.ok(named - seen <= 2, 'the odd span too short for a front')
     // The names in the data are all drawn.
-    let has = 0, got = 0; for (let i = 0; i < city.recs.length; i++) { const r = city.recs[i], n = (r.shop ?? []).filter(q => q.name).length; if (!n || r.lm) continue; has += n; const pl = city.plan(i); for (let w = 0; w < pl.walls.length; w++) got += shopsOf(pl, w).filter(q => q.name).length } assert.equal(got, has); assert.equal(lettering(city.recs).over, 0)
+    let has = 0, got = 0; for (let i = 0; i < city.recs.length; i++) { const r = city.recs[i], n = (r.shop ?? []).filter(q => q.name).length; if (!n || r.lm) continue; has += n; const pl = city.plan(i); for (let w = 0; w < pl.walls.length; w++) got += shopsOf(pl, w).filter(q => q.name).length } assert.equal(got, has)
     for (const n of put) { const q = layout(n, 304, 70, t => t.length * 0.6); assert.equal(q.lines.join(' '), n); assert.ok(q.px > 14, `${n}: ${q.px}`); assert.ok(Math.max(...q.lines.map(t => t.length)) * 0.6 * q.px <= 304.01) }
-    assert.ok(same(words('Sai Mobiles'), words('SAI MOBILES & Accessories'))); assert.ok(!same(words('Irani Cafe'), words('Cafe'))); lettering(city.recs)
+    assert.ok(same(words('Sai Mobiles'), words('SAI MOBILES & Accessories'))); assert.ok(!same(words('Irani Cafe'), words('Cafe')))
   })
   test('buildings with a real name are drawn in their own place: every frame that is opened is closed again', () => {
     let n = 0; for (let i = 0; i < city.recs.length; i++) { const r = city.recs[i]; if (!r.name && !(r.shop ?? []).some(q => (q as any).name) && !tenants(r).length) continue; const pl = city.plan(i)
