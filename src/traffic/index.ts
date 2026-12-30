@@ -236,7 +236,7 @@ const sys: System = {
     const { MeshoptDecoder } = await import('meshoptimizer'), lamp = await import('../props/lightgrid').then(m => m.lampLight, () => null)
     L = await loadLibrary(ctx.assets, MeshoptDecoder, [...metroShapes(), ...plateShapes()], ctx.params.get('thin') === '1' ? (await import('./thin.json')).default : null); if (L.missing.length) console.warn('[traffic] stand-ins for', L.missing.join(', '))
     const net = new Net(ctx.roads, SIGNALS), want = parseInt(ctx.params.get('cars') ?? ''); cap = Number.isFinite(want) ? Math.min(200, want) : Math.min(150, Math.round(ctx.quality.p.cars * 1.37))
-    net.setSurface(roadSurface(ctx.ground))
+    net.setSurface(roadSurface(ctx.ground)); ctx.ground.given.push(() => net.setSurface(net.surface)) // what was measured on rough heights is measured again
     S = new TrafficSim(net, new Signals(net), cap, 1 + Math.abs(parseInt(ctx.params.get('seed') ?? '1')))
     const breakers = await ctx.assets.json('world/bumps.json').catch(() => []); sp = new Springs(cap, TYPES, ctx.ground, new Bumps(Array.isArray(breakers) ? breakers : [])); bp = sp.nose; br = sp.side
     const f = () => new Float32Array(cap); fresh = new Fresh(cap); head = f(); turn = f(); lean = f(); rolled = f(); steer = f(); brake = f(); hurtOf = new Uint8Array(cap); away = new Uint8Array(cap); lodOf = new Uint8Array(cap); fine = new Uint8Array(cap); bits = new Uint8Array(cap); who = new Int16Array(cap * SEATS).fill(-1); seat = new Int8Array(cap * SEATS); gear = new Uint8Array(cap * SEATS); door = f(); slot = new Int16Array(cap * SEATS).fill(-1); own.fill(-1); used.fill(-9); bodies = null; clip = L.shapes.map(q => CLIP[q.id.replace(/-f$/, '')] ?? '')

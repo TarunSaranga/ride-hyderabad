@@ -1,3 +1,4 @@
+import { cmIn, heightIn, type Relief } from './relief.ts'
 import { SURF, SURFACES } from './surfaces.ts'
 export interface Hit { y: number; nx: number; ny: number; nz: number; surface: number; deck: number }
 export interface Deck { id: string; kind: string; name: string; pts: [number, number, number][]; w: number; thick: number; rail?: string; surf?: number; walk?: [number, number]
@@ -29,10 +30,19 @@ export const onLanding = (l: Landing, x: number, z: number, m = 0) => { const P 
 const HOLE = SURF.hole
 const CELL = 16
 type WaterBox = readonly [minX:number, minZ:number, maxX:number, maxZ:number, y:number]
+/** Cells along a square of the height lattice, and points. */ const SQ = 64, SW = 65
+export interface Known { x0: number; z0: number; nx: number; nz: number; step: number; lakeY?: number; waters?: readonly (readonly number[])[] }
 /** Heights of everything one can stand or ride on: the height grid, raised kerbs from the surface raster, and decks (bridges). */
 export class Ground {
-  x0 = 0; z0 = 0; nx = 0; nz = 0; step = 4; lakeY = -1e9
-  h: Int16Array = new Int16Array(0)
+  /** the lattice of the whole map */ x0 = 0; z0 = 0; nx = 0; nz = 0; step = 4; lakeY = -1e9
+  /** Its heights in squares of 64 cells with both borders, row by row. null: only known roughly, from `coarse`. */
+  private squares: (Int16Array | null)[] = []; private across = 0; private coarse: Relief | null = null; private areas = new Map<number, { meta: Known; box: readonly number[] }>()
+  /** Areas whose own heights are not here, by number (core/terrain.ts). */
+  readonly missing = new Map<number, readonly number[]>(); /** told of an area that somebody needs */ need: ((area: number) => void) | null = null
+  /** Called with the box of an area when its heights have come. */
+  readonly given: ((box: readonly number[]) => void)[] = []
+  /** Called now and then with the place of the rider. */
+  readonly follow: ((x: number, z: number) => void)[] = []
   surf = new Map<string, Uint8Array>()
   decks: Deck[] = []
   // deck segments in flat arrays: ax ay az bx by bz halfWidth deck
@@ -48,15 +58,57 @@ export class Ground {
   waterAt(x:number,z:number,surface?:number) {
     // Where one level holds for a whole area (HITEC City), it says how deep one stands, water or not.
     for (const q of this.zones) if (x>=q[0] && z>=q[1] && x<=q[2] && z<=q[3]) return q[4]
-    if (!this.waters.length) return this.lakeY
+    if (!this.waters.length && !this.apart) return this.lakeY
     if ((surface ?? this.surfaceAt(x,z)) !== SURF.water) return -Infinity
     for (const q of this.waters) if (x>=q[0] && z>=q[1] && x<=q[2] && z<=q[3]) return q[4]
     return -Infinity
   }
-  setHeights(meta: { x0: number; z0: number; nx: number; nz: number; step: number; lakeY?: number; waters?: readonly (readonly number[])[]; zones?: readonly (readonly number[])[] }, h: Int16Array) {
-    this.waters = (meta.waters ?? []) as readonly WaterBox[]; this.zones = (meta.zones ?? []) as readonly WaterBox[]
-    this.x0 = meta.x0; this.z0 = meta.z0; this.nx = meta.nx; this.nz = meta.nz; this.step = meta.step; this.h = h; if (meta.lakeY !== undefined) this.lakeY = meta.lakeY
+  /** A map whose heights are all there. */
+  setHeights(meta: Known & { zones?: readonly (readonly number[])[] }, h: Int16Array) {
+    this.waters = (meta.waters ?? []) as readonly WaterBox[]; this.zones = (meta.zones ?? []) as readonly WaterBox[]; this.apart = false; this.coarse = null; this.areas.clear(); this.missing.clear()
+    if (meta.lakeY !== undefined) this.lakeY = meta.lakeY; this.lattice(meta); for (let b = 0, q = 0; b < meta.nz - 1; b += SQ) for (let a = 0; a < meta.nx - 1; a += SQ) { const o = new Int16Array(SW * SW); for (let j = 0; j <= SQ && b + j < meta.nz; j++) { const k = (b + j) * meta.nx + a; o.set(h.subarray(k, Math.min(k + SW, (b + j + 1) * meta.nx)), j * SW) } this.squares[q++] = o }
   }
+  private lattice(m: { x0: number; z0: number; nx: number; nz: number; step: number }) { this.x0 = m.x0; this.z0 = m.z0; this.nx = m.nx; this.nz = m.nz; this.step = m.step; this.across = Math.ceil((m.nx - 1) / SQ); this.squares = new Array(this.across * Math.ceil((m.nz - 1) / SQ)).fill(null) }
+  private apart = false
+  /** `rough` for a whole square: a ring of them round every area is made while somebody rides. */
+  private roughly(o: Int16Array, a: number, b: number) {
+    const c = this.coarse!, h = c.h, n = c.nx, k = this.step / c.step
+    for (let j = 0; j < SW; j++) { const w = Math.min(c.nz - 1.001, (b + j) * k), r = w | 0, f = w - r, e = 1 - f; for (let i = 0; i < SW; i++) { const v = Math.min(n - 1.001, (a + i) * k), q = v | 0, t = v - q, s = 1 - t, p = r * n + q; o[j * SW + i] = Math.round((h[p] * s + h[p + 1] * t) * e + (h[p + n] * s + h[p + n + 1] * t) * f) } }
+  }
+  /** A map whose areas come and go: for a start the rough heights of all of it (world/around.bin) and the boxes of the areas. */
+  setCoarse(c: Relief, step: number, areas: readonly (readonly number[])[]) {
+    const k = c.step / step; this.lattice({ x0: c.x0, z0: c.z0, nx: (c.nx - 1) * k + 1, nz: (c.nz - 1) * k + 1, step }); this.coarse = c; this.apart = true; this.areas.clear(); this.waters = []; this.zones = []; this.missing.clear(); areas.forEach((b, i) => this.missing.set(i, b))
+  }
+  private rough(i: number, j: number) { return Math.round(cmIn(this.coarse!, this.x0 + i * this.step, this.z0 + j * this.step)) }
+  /** The own heights of one area. Of two areas that both know a point the later one counts, whichever comes first (joinHeights in core/join.ts). */
+  give(area: number, meta: Known, h: Int16Array, box: readonly number[]) {
+    const st = this.step, i0 = (meta.x0 - this.x0) / st, j0 = (meta.z0 - this.z0) / st; if (meta.step !== st || i0 % 1 || j0 % 1) throw new Error('the height lattice of an area does not fall together with that of the map')
+    const over = [...this.areas].filter(([k]) => k > area).map(([, { meta: m }]) => { const a = (m.x0 - this.x0) / st, b = (m.z0 - this.z0) / st; return [a, b, a + m.nx - 1, b + m.nz - 1] }), i1 = Math.min(this.nx, i0 + meta.nx) - 1, j1 = Math.min(this.nz, j0 + meta.nz) - 1
+    this.eachSquare(i0, j0, i1, j1, (q, a, b) => {
+      let o = this.squares[q]; if (!o) { this.squares[q] = o = new Int16Array(SW * SW); if (a < i0 || a + SQ > i1 || b < j0 || b + SQ > j1) this.roughly(o, a, b) }
+      const u0 = Math.max(0, i0 - a), u1 = Math.min(SQ, i1 - a), hit = over.some(r => a + u0 <= r[2] && a + u1 >= r[0] && b <= r[3] && b + SQ >= r[1])
+      for (let j = Math.max(0, j0 - b); j <= Math.min(SQ, j1 - b); j++) if (!hit) { const k = (b + j - j0) * meta.nx + a - i0; o.set(h.subarray(k + u0, k + u1 + 1), j * SW + u0) } else for (let i = u0; i <= u1; i++) { const x = a + i, z = b + j; if (over.some(r => x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3])) continue; o[j * SW + i] = h[(z - j0) * meta.nx + x - i0] }
+    })
+    this.areas.set(area, { meta, box }); this.missing.delete(area); this.levels(); for (const f of this.given) try { f(box) } catch (e) { console.error('[heights]', e) }
+  }
+  /** Lets the heights of an area go. A square that another area still needs stays as it is. */
+  drop(area: number) {
+    const old = this.areas.get(area); if (!old) return; this.areas.delete(area); this.missing.set(area, old.box); this.levels(); const st = this.step, rect = (m: Known) => { const a = (m.x0 - this.x0) / st, b = (m.z0 - this.z0) / st; return [a, b, a + m.nx - 1, b + m.nz - 1] as const }
+    const keep = new Set<number>(); for (const { meta } of this.areas.values()) this.eachSquare(...rect(meta), q => keep.add(q)); this.eachSquare(...rect(old.meta), q => { if (!keep.has(q)) this.squares[q] = null })
+  }
+  private eachSquare(i0: number, j0: number, i1: number, j1: number, f: (q: number, i: number, j: number) => void) { const A = this.across, B = this.squares.length / A; for (let b = Math.max(0, Math.ceil(j0 / SQ) - 1); b <= Math.min(B - 1, Math.floor(j1 / SQ)); b++) for (let a = Math.max(0, Math.ceil(i0 / SQ) - 1); a <= Math.min(A - 1, Math.floor(i1 / SQ)); a++) f(b * A + a, a * SQ, b * SQ) }
+  private levels() { const l = [...this.areas].sort((a, b) => a[0] - b[0]).map(q => q[1]); this.zones = l.filter(a => !a.meta.waters?.length && a.meta.lakeY !== undefined).map(a => [...a.box, a.meta.lakeY!] as unknown as WaterBox); this.waters = l.flatMap(a => (a.meta.waters ?? []) as WaterBox[]) }
+  /** An area whose heights cannot be had: the rough ones have to do, and `knows` waits for it no longer. It can still be given. */
+  without(area: number) { this.lost.add(area) }
+  private lost = new Set<number>()
+  /** Are the own heights of all areas in this rectangle here? If not, they are sent for. */
+  knows(x0: number, z0: number, x1: number, z1: number) { let all = true; for (const [k, b] of this.missing) if (!this.lost.has(k) && b[0] <= x1 && b[2] >= x0 && b[1] <= z1 && b[3] >= z0) { all = false; this.need?.(k) } return all }
+  /** A piece of the lattice, row by row. */
+  part(i0: number, j0: number, nx: number, nz: number): Int16Array {
+    const o = new Int16Array(nx * nz); for (let j = 0; j < nz; j++) { const z = j0 + j, b = Math.min(z >> 6, this.squares.length / this.across - 1), v = z - b * SQ; for (let i = 0; i < nx;) { const x = i0 + i, a = Math.min(x >> 6, this.across - 1), u = x - a * SQ, n = Math.min(nx - i, SW - u), s = this.squares[b * this.across + a]; if (s) o.set(s.subarray(v * SW + u, v * SW + u + n), j * nx + i); else for (let k = 0; k < n; k++) o[j * nx + i + k] = this.rough(x + k, z); i += n } } return o
+  }
+  /** Bytes held for heights. */
+  get bytes() { let n = this.coarse?.h.byteLength ?? 0; for (const s of this.squares) if (s) n += s.byteLength; return n }
   /**
    * Segments of one deck meet along the line that halves their bend, so a wheel is always on exactly one of them: no overlap, which
    * would make a step on a slope, and no wedge-shaped hole on the outside of a bend. Per segment, 12 numbers:
@@ -86,8 +138,8 @@ export class Ground {
     if (!this.nx) return 0
     let u = (x - this.x0) / this.step, v = (z - this.z0) / this.step
     u = u < 0 ? 0 : u > this.nx - 1.001 ? this.nx - 1.001 : u; v = v < 0 ? 0 : v > this.nz - 1.001 ? this.nz - 1.001 : v
-    const i = u | 0, j = v | 0, fu = u - i, fv = v - j, k = j * this.nx + i, h = this.h
-    return ((h[k] * (1 - fu) + h[k + 1] * fu) * (1 - fv) + (h[k + this.nx] * (1 - fu) + h[k + this.nx + 1] * fu) * fv) * 0.01
+    const i = u | 0, j = v | 0, h = this.squares[(j >> 6) * this.across + (i >> 6)]; if (!h) return heightIn(this.coarse!, x, z)
+    const fu = u - i, fv = v - j, k = (j & 63) * SW + (i & 63); return ((h[k] * (1 - fu) + h[k + 1] * fu) * (1 - fv) + (h[k + SW] * (1 - fu) + h[k + SW + 1] * fu) * fv) * 0.01
   }
   surfaceAt(x: number, z: number) {
     const i = Math.floor(x / 256), j = Math.floor(z / 256), t = this.surf.get(i + '_' + j); if (!t) return 0

@@ -1,6 +1,7 @@
 // The lakes: Durgam Cheruvu, its neighbours and the ponds. Flat sheets; waves live in the normals. Depth comes from the height lattice.
 import { BufferAttribute, BufferGeometry, Box3, DataTexture, Frustum, LinearFilter, LinearMipmapLinearFilter, Matrix4, Mesh, MeshStandardNodeMaterial, NoColorSpace, RedFormat, RepeatWrapping, RGBAFormat, Sphere, UnsignedByteType, Vector3, Vector4 } from 'three/webgpu'
-import { isolate, Fn, If, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, max, mix, normalize, positionGeometry, property, sin, smoothstep, sqrt, texture, transformNormalToView, uniform, uniformArray, varying, vec2, vec3, vec4, specularColor, specularColorBlended, specularF90 } from 'three/tsl'
+import { select, isolate, Fn, If, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, max, mix, normalize, positionGeometry, property, sin, smoothstep, sqrt, texture, transformNormalToView, uniform, uniformArray, varying, vec2, vec3, vec4, specularColor, specularColorBlended, specularF90 } from 'three/tsl'
+import { NearMap, SIZE } from '../core/nearmap'
 import type { Ctx, System } from '../core/types'
 import { wavy } from '../core/fleeting'
 import { ripples } from '../sky/wet'
@@ -14,15 +15,15 @@ let bodies: Body[] = [], sheets: Sheet[] = [], meshes: Mesh[] = [], mirror: Mirr
 const seen: number[] = []; let share = 0, count = 0, cell = 0, busy = false // part of the picture that shows water, 0 to 1
 const mixAmt = uniform(0), mirrorY = uniform(0), mirrorVP = uniform(new Matrix4()), rings = Array.from({ length: 4 }, () => new Vector4(0, 0, -99, 0)), ringU = uniformArray(rings, 'vec4') as any
 const fr = new Frustum(), pm = new Matrix4(), ball = new Sphere(new Vector3(), 48)
-function material(ctx: Ctx, d: Uint8Array) {
+function material(ctx: Ctx, d: NearMap) {
   const g = ctx.ground, e = ctx.env.u as any, wt = waveTile(); const wave = new DataTexture(wt.data, 256, 256, RGBAFormat, UnsignedByteType); wave.wrapS = wave.wrapT = RepeatWrapping; wave.magFilter = LinearFilter; wave.minFilter = LinearMipmapLinearFilter; wave.generateMipmaps = true; wave.colorSpace = NoColorSpace; wave.anisotropy = 8; wave.needsUpdate = true
-  const dt = new DataTexture(d as Uint8Array<ArrayBuffer>, g.nx, g.nz, RedFormat, UnsignedByteType); dt.magFilter = dt.minFilter = LinearFilter; dt.colorSpace = NoColorSpace; dt.unpackAlignment = 1; dt.needsUpdate = true
   const m = new MeshStandardNodeMaterial(); m.name = 'lake'; m.metalness = 0; m.transparent = true; m.depthWrite = false
   const P = T(varying(positionGeometry, 'vWp')), wn = T(property('vec3', 'wNor')), wr = T(property('float', 'wRou')), wa = T(property('float', 'wAlp')), sl = T(property('vec2', 'wSlo')), refl = T(property('vec4', 'wRef')), under = T(property('vec3', 'wUnd')), dome = (ctx.scene as any).environmentNode as any
-  const waves = texture(wave) as any, deep = texture(dt) as any
+  const waves = texture(wave) as any, deep = texture(d.tex) as any, held = uniform(d.box) as any
   const main = Fn(() => {
     const q = T(vec2(P.x, P.z)).toVar(), V = T(cameraPosition).sub(P).toVar(), dist = T(V.length()).toVar(), t = T(e.time), w = T(e.wind), speed = T(w.length()).toVar(), dir = T(e.swell).toVar()
-    const depth = T(deep.sample(q.sub(vec2(g.x0, g.z0)).div(g.step).add(0.5).div(vec2(g.nx, g.nz))).level(0).x.mul(FULL)).toVar()
+    // beyond the picture, 2 km away, a lake is deep
+    const depth = T(select(q.x.greaterThan(held.x).and(q.y.greaterThan(held.y)).and(q.x.lessThan(held.z)).and(q.y.lessThan(held.w)), deep.sample(q.sub(vec2(g.x0, g.z0)).div(g.step).add(0.5).div(SIZE)).level(0).x.mul(FULL), 3)).toVar()
     // Wind frame. Four sizes of wave, each running at its own speed (deep water: sqrt(g L / 2 pi)); the tile holds waves of L/2 down to L/24.
     const a = T(vec2(dot(q, dir), dot(q, vec2(dir.y.negate(), dir.x)))).toVar(), s = T(vec2(0)).toVar()
     const size: [number, number, number, number][] = [[2.3, 0.55, 0.3, 0.42], [7.1, 0.95, -0.35, 0.38], [23, 1.6, 0.2, 0.27], [61, 2.4, -0.15, 0.16]]
@@ -60,7 +61,7 @@ const sys: System = {
   name: 'water', after: ['ground', 'sky'],
   async init(ctx) {
     const g = ctx.ground; if (!g.nx || ctx.params.has('synth')) return
-    bodies = await ctx.assets.json('world/water.json'); sheets = bodies.map(b => sheet(b)); const d = depths(sheets, g, FULL)
+    bodies = await ctx.assets.json('world/water.json'); sheets = bodies.map(b => sheet(b)); const d = new NearMap(g, false, (i, j, nx, nz) => depths(sheets, g, FULL, i, j, nx, nz)); d.go(ctx.player.x, ctx.player.z)
     if (ctx.quality.level >= 2 && !ctx.params.has('nomirror')) { old = ctx.params.get('mirror') === 'old'; mirror = new Mirror(old ? 0.4 : ctx.quality.level === 3 ? 0.4 : 0.25, old ? 14 : ctx.quality.level === 3 ? 16 : 22, ctx.quality.p.samples, (ctx.renderer as any).reversedDepthBuffer, ctx.params.get('mirror') === 'share'); mirror.woods = ctx.params.has('woods') }
     const m = material(ctx, d)
     for (const s of sheets) {

@@ -50,4 +50,5 @@ Knowledge City, those further away stay a massing although they are within `reac
 nothing turns from massing to detail or back in the picture nearer than that; and the place one stands at (20 m) is complete. Metres count from the squares of 16 m that `far()` covers, not from the
 circle `r`: let `far()` cover all that is large (a wing it leaves out would come late), and nothing where nothing stands. `closeReach` still counts from `r`.
 The massings of all places are joined into one mesh per material. A massing with a material of its own (the cable bridge) stays by itself and costs its own draws.
+From 900, 2,000 and 3,600 m on a massing loses the triangles that one could not make out from there (`thin.ts`), by itself: draw `far()` for a view from 150 to 900 m and don't make another one. `?thin-far=0` shows all of them.
 A place with fewer triangles leaves more room for its neighbours. `node --test tests/landmark-plan.test.ts` rides every street; `tests/landmark-massing.test.ts` checks the joined massings.
