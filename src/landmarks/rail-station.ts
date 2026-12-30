@@ -1,0 +1,69 @@
+// A plain station on a railway made with rail.ts, for any section: platforms, short roofs of sheet, yellow name boards, lamps, a foot bridge with stairs. What a station has comes from its site.ts.
+// First made for Chandanagar. guess, everywhere: colours, posts and slopes; the photos known so far show no such halt from near by.
+import type { Landmark } from './index.ts'
+import type { Mesher, V3 } from '../core/mesh.ts'
+import { TEX } from '../core/texindex.ts'
+import type { Ctx } from '../core/types.ts'
+import type { Solids } from '../core/solids.ts'
+import { word } from './metro-stations/boards.ts'
+import { steel, world, type Row } from './rail.ts'
+import type { Bridge, Site } from './rail-site.ts'
+
+type Word = Parameters<typeof word>[1]
+export type Names = Record<'te' | 'hi' | 'en' | 'ur', Word>
+const paint = (col: number, rough = .5) => ({ col, rough, age: .4 }), grey = { tex: TEX.concrete, col: 0xa19c92, rough: .9, age: .7 }, sheet = { tex: TEX.corrugated, col: 0x8d9a9e, rough: .6, metal: .3, age: .55 }
+function slabs(S: Site, m: Mesher, ctx: Ctx, far = false) {
+  S.P.forEach((all, k) => { const rows = far ? all.filter((_, i) => i % 8 === 0 || i === all.length - 1) : all, s = S.south[k], F = (r: Row, w: number, down = 0): V3 => { const l = Math.hypot(r[2] - r[0], r[3] - r[1]), f = w < 0 ? 1 : Math.min(1, w / l); return [r[0] + (r[2] - r[0]) * f, r[4] - down, r[1] + (r[3] - r[1]) * f] }
+    const up = (a: Row, b: Row, w0: number, w1: number) => { const u = Math.hypot(b[0] - a[0], b[1] - a[1]), t = w1 < 0 ? 8 : w1; if (s) m.quad(F(a, w0), F(a, w1), F(b, w1), F(b, w0), w0, 0, t, u); else m.quad(F(b, w0), F(b, w1), F(a, w1), F(a, w0), w0, 0, t, u) }
+    for (let i = 1; i < rows.length; i++) { const a = rows[i - 1], b = rows[i]
+      // White and yellow edge, a tactile strip behind it, grey paving, as at Hafizpet.
+      if (far) { m.look({ tex: TEX.footpath_tile, col: 0xa7a29a, rough: .92, age: .65 }); up(a, b, 0, -1) }
+      else { m.look({ tex: TEX.concrete, col: 0xd8cfa6, rough: .9, age: .6 }); up(a, b, 0, .45); m.look({ tex: TEX.footpath_tile, col: 0xa7a29a, rough: .92, age: .65 }); up(a, b, .45, .9); up(a, b, 1.2, -1); m.look({ tex: TEX.tactile_yellow, rough: .9, age: .6 }); up(a, b, .9, 1.2) }
+      m.look({ tex: TEX.concrete, col: 0x9c968b, rough: .9, age: .8 }); const low = (r: Row): V3 => { const q = F(r, -1); return [q[0], Math.min(q[1] - .3, ctx.ground.base(q[0], q[2]) - .4), q[2]] }
+      const face = (p: V3, q: V3, u: V3, v: V3, out: boolean) => out ? m.quad(p, q, u, v) : m.quad(q, p, v, u)
+      face(F(b, 0, 1.4), F(a, 0, 1.4), F(a, 0), F(b, 0), s); face(low(a), low(b), F(b, -1), F(a, -1), s) }
+    for (const [r, first] of [[rows[0], true], [rows[rows.length - 1], false]] as const) { const q = F(r, -1), g = ctx.ground.base(q[0], q[2]) - .4, a: V3 = [r[0], r[4] - 1.4, r[1]], b: V3 = [q[0], Math.min(g, r[4] - 1.4), q[2]]; if (first === s) m.quad(a, b, q, F(r, 0)); else m.quad(b, a, F(r, 0), q) } })
+}
+/** guess: grey sheet on two rows of posts, 3.9 m over the floor. Where the roofs stand shows in the height map of 2023. */
+function roofs(S: Site, m: Mesher, far: boolean) {
+  for (const o of S.roofs) { const n = Math.round(o.long / (far ? 56 : 7)); for (let i = 0; i < n; i++) { const a = S.at(o.k, o.from + o.long * i / n), b = S.at(o.k, o.from + o.long * (i + 1) / n), C = (r: typeof a, w: number, h: number): V3 => [r.x + r.dx * w, r.y + h, r.z + r.dz * w], mid = o.w / 2 + 1.1, q = (h: number, side: 0 | 1, flip: boolean) => { const p: V3[] = side ? [C(a, mid, h + .55), C(a, o.w + 1.4, h), C(b, o.w + 1.4, h), C(b, mid, h + .55)] : [C(a, .9, h), C(a, mid, h + .55), C(b, mid, h + .55), C(b, .9, h)]; if (S.south[o.k] === flip) p.reverse(); m.quad(p[0], p[1], p[2], p[3]) }
+      m.look({ tex: TEX.corrugated, col: 0x9a9e9d, rough: .6, metal: .3, age: .6 }); q(3.9, 0, false); q(3.9, 1, false); m.look({ tex: TEX.corrugated, col: 0x7e8180, rough: .7, age: .5 }); q(3.86, 0, true); q(3.86, 1, true); if (far) continue
+      m.look(paint(0x66747d)); for (const w of [2.1, o.w + .3]) { m.bar(C(a, w, 0), C(a, w, 4.1), .07, .07, 7); if (i === n - 1) m.bar(C(b, w, 0), C(b, w, 4.1), .07, .07, 7) } m.bar(C(a, 1, 3.85), C(a, o.w + 1.3, 3.85), .05, .05, 5)
+      if (i % 2 === 0) { const c = C(a, mid, 0), e = C(b, mid, 0), x = (c[0] + e[0]) / 2, z = (c[2] + e[2]) / 2; m.look({ tex: TEX.granite_clad, col: 0x6f6a66, rough: .45, age: .4 }); m.push().move(x, c[1], z).turn(a.turn); m.box(0, .4, 0, 1.8, .07, .5, ''); for (const d of [-.65, .65]) m.box(d, 0, 0, .14, .4, .44); m.pop() } } }
+}
+/** Yellow boards of the Indian railways at the ends of the platforms, across the tracks. */
+function boards(S: Site, NAMES: Names, m: Mesher, text: boolean, far = false) {
+  for (const b of S.boards) { const p = S.at(b.k, b.s); for (const d of [-1, 1]) { m.push().move(p.x + p.dx * 4.2, p.y, p.z + p.dz * 4.2).turn(p.turn + d * 90)
+    if (!text) { if (d > 0 && !far) { m.look(paint(0x2b2b2b, .3)); for (const x of [-1.6, 1.6]) m.box(x, 0, 0, .12, 3.7, .1) } m.look({ col: 0xf0c313, rough: .5, age: .35 }).box(0, 1.3, .035, 3.9, 2.6, .05, 'n') }
+    else { m.look({ col: 0x17171a, rough: .6, age: .2 }); for (const [k, y] of [['te', 3.42], ['hi', 2.88], ['en', 2.34], ['ur', 1.72]] as const) { const w = NAMES[k], em = Math.min(.5, 3.4 / w.w * 1000), s = em / 1000; word(m, w, -w.w * s / 2, y - w.h * s / 2 + w.b * s, .07, em, 0, 'front') } }
+    m.pop() } }
+}
+function lampPosts(S: Site, m: Mesher) { for (const l of S.lamps) { const p = S.at(l.k, l.s), w = 5.4, x = p.x + p.dx * w, z = p.z + p.dz * w; m.look(steel).bar([x, p.y, z], [x, p.y + 6, z], .07, .045, 8); for (const d of [-1, 1]) { const [ex, ez] = [x + p.dx * d * 1.1, z + p.dz * d * 1.1]; m.look(steel).bar([x, p.y + 5.9, z], [ex, p.y + 6.15, ez], .03, .03, 5); m.look({ col: 0xe9edf0, rough: .5, glow: .9 }).box(ex, p.y + 6.08, ez, .5, .06, .2, '') } } }
+/** The two landings and the course of a foot bridge's stairs: `s` runs from the landing to the foot. */
+const landing = (S: Site, B: Bridge, i: 0 | 1) => { const e = B.ends[i], p = S.at(e.k, e.s), foot = S.at(e.k, e.s + B.dir * B.run); return { ...p, x: p.x + p.dx * e.w, z: p.z + p.dz * e.w, foot, drop: B.y - foot.y } }
+/** Foot bridge from platform to platform: slab on concrete frames, sheet as high as one's chest on both sides because of the wires below, straight stairs along the platforms. */
+function footBridge(S: Site, B: Bridge, m: Mesher, far: boolean) {
+  const E = [landing(S, B, 0), landing(S, B, 1)], h = B.wide / 2, turn = Math.atan2(E[1].z - E[0].z, E[1].x - E[0].x) * 180 / Math.PI, L = Math.hypot(E[1].x - E[0].x, E[1].z - E[0].z)
+  m.push().move(E[0].x, B.y, E[0].z).turn(turn); m.look(grey).box(L / 2, -.3, 0, L + B.wide, .3, B.wide); for (const z of [-h + .15, h - .15]) m.box(L / 2, -.75, z, L + B.wide, .45, .3, 't')
+  m.look(sheet); for (const [z, a, b] of [[-h, -h, L + h], [h, -h, L + h]]) { const open = (S.south[B.ends[0].k] ? 1 : -1) * B.dir * Math.sign(z) > 0; const [u, v] = open ? [h, L - h] : [a, b]; m.box((u + v) / 2, 0, z, v - u, 1.35, .04, far ? 'ewtb' : 'b'); if (!far) m.look(steel).bar([u, 1.38, z], [v, 1.38, z], .035, .035, 5).look(sheet) } for (const x of [-h, L + h]) m.box(x, 0, 0, .04, 1.35, B.wide, far ? 'nstb' : 'b'); m.pop()
+  for (const e of E) { const n = Math.round(e.drop / .165), a = B.wide / 2, len = B.run - a, d = B.dir, X = (t: number) => d * (a + len * t), Y = (t: number) => -e.drop * t
+    m.push().move(e.x, B.y, e.z).turn(e.turn); m.look(grey); for (const x of [-h + .25, h - .25]) for (const z of [-h + .25, h - .25]) if (!far || x * z > 0) m.box(x, -e.drop - .3, z, .4, e.drop - .4, .4, 't')
+    m.look({ ...grey, col: 0x8f8b83 }); if (!far) for (let i = 0; i < n; i++) { const x0 = X(i / n), x1 = X((i + 1) / n), y = Y((i + 1) / n), lo = Math.min(x0, x1), hi = Math.max(x0, x1); m.quad([lo, y, h - .1], [hi, y, h - .1], [hi, y, -h + .1], [lo, y, -h + .1]); if (d > 0) m.quad([x0, y, h - .1], [x0, y, -h + .1], [x0, y + e.drop / n, -h + .1], [x0, y + e.drop / n, h - .1]); else m.quad([x0, y, -h + .1], [x0, y, h - .1], [x0, y + e.drop / n, h - .1], [x0, y + e.drop / n, -h + .1]) }
+    // cheeks and underside
+    const P = (t: number, o: number, z: number): V3 => [X(t), Math.max(-e.drop - .3, Y(t) + o), z], q = (p: V3, r: V3, u: V3, v: V3, flip: boolean) => flip ? m.quad(r, p, v, u) : m.quad(p, r, u, v)
+    m.look(grey); for (const z of [-h, h]) for (const [o, w] of [[z, Math.sign(z)], [z - Math.sign(z) * .1, -Math.sign(z)]]) q(P(0, -.45, o), P(1, -.45, o), P(1, .2, o), P(0, .2, o), w * d < 0); if (!far) for (const z of [-h, h - .1]) q(P(0, .2, z + .1), P(1, .2, z + .1), P(1, .2, z), P(0, .2, z), d < 0); q(P(0, -.45, -h), P(1, -.45, -h), P(1, -.45, h), P(0, -.45, h), d < 0); if (far) q(P(0, 0, h), P(1, 0, h), P(1, 0, -h), P(0, 0, -h), d < 0)
+    m.box(X(.45), -e.drop - .3, 0, .4, e.drop * .55 - .15, B.wide - .5, 't')
+    if (!far) { m.look(steel); for (const z of [-h + .05, h - .05]) { for (const o of [.65, 1.1]) m.bar(P(0, o, z), P(1, o, z), .025, .025, 5); for (let i = 0; i <= 8; i++) m.bar(P(i / 8, .15, z), P(i / 8, 1.1, z), .022, .022, 4) } }
+    m.pop() }
+}
+/** The whole station as one landmark that stands at `at`. */
+export function railStation(id: string, name: string, S: Site, names: unknown, r = 165): Landmark {
+  const N = names as Names, A = S.place, B = S.bridge
+  return {
+    id, name, at: A, r, reach: 260, closeReach: 60,
+    far: world(A, (m, ctx) => { slabs(S, m, ctx, true); roofs(S, m, true); boards(S, N, m, false, true); if (B) footBridge(S, B, m, true) }), near: world(A, (m, ctx) => slabs(S, m, ctx)), parts: [world(A, m => { roofs(S, m, false); if (B) footBridge(S, B, m, false) }), world(A, m => { boards(S, N, m, false); boards(S, N, m, true); lampPosts(S, m) })],
+    solids: (s: Solids, ctx) => { S.P.forEach(rows => { for (let i = 1; i < rows.length; i++) { const a = rows[i - 1], b = rows[i]; s.addWall(a[0], a[1], b[0], b[1], a[4] - 1.6, a[4]); s.addWall(a[2], a[3], b[2], b[3], Math.min(a[4] - .4, ctx.ground.base(a[2], a[3]) - .5), a[4]) } for (const r of [rows[0], rows[rows.length - 1]]) s.addWall(r[0], r[1], r[2], r[3], r[4] - 2.5, r[4]) })
+      for (const l of S.lamps) { const p = S.at(l.k, l.s); s.addCircle(p.x + p.dx * 5.4, p.z + p.dz * 5.4, .1, p.y, p.y + 6) }
+      if (B) for (const i of [0, 1] as const) { const e = landing(S, B, i), c = Math.cos(e.turn * Math.PI / 180), n = Math.sin(e.turn * Math.PI / 180), h = B.wide / 2, W = (x: number, z: number) => [e.x + x * c - z * n, e.z + x * n + z * c] as const, t0 = B.run * (2.4 / e.drop), P = [W(B.dir * (B.run - t0), -h), W(B.dir * B.run, -h), W(B.dir * B.run, h), W(B.dir * (B.run - t0), h)]; for (let j = 0; j < 4; j++) s.addWall(...P[j], ...P[(j + 1) % 4], e.foot.y - .3, e.foot.y + 2.6); for (const x of [-h + .25, h - .25]) for (const z of [-h + .25, h - .25]) s.addCircle(...W(x, z), .25, e.foot.y, B.y) } },
+  }
+}

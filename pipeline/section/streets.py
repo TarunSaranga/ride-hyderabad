@@ -30,7 +30,9 @@ def kept(key):
 
 def power(t):
     """Lattice towers and wires of the overhead power lines: OpenStreetMap's lines (a tower at every corner of the line) and those of "pylons". The model is one of 24 m with three pairs of arms;
-    guess: towers of 220,000 volts and more are 1.35 times as large. A line that goes on next door ends at its last tower here."""
+    guess: towers of 220,000 volts and more are 1.35 times as large. A line that goes on next door ends at its last tower here.
+    A section whose towers are models of their own (`power.py`, src/landmarks/<id>-power) gets none from here."""
+    if Path(ROOT, 'src/landmarks', f'{AREA}-power', 'lines.json').exists(): return
     L = [(way_xz(w), 1.35 if any(v.isdigit() and int(v) >= 200000 for v in w['tags'].get('voltage', '').split(';')) else 1.) for w in load_osm('lines') if w['type'] == 'way' and w.get('tags', {}).get('power') == 'line' and len(w.get('geometry') or []) > 1]
     L += [(np.array(p, float), 1.) for p in KNOWN.get('pylons', [])]; n = 0
     for p, k in L:

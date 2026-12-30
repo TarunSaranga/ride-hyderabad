@@ -13,7 +13,7 @@ export interface Station {
   /** how far the concrete goes from the middle of the canopy: along the front to both sides, towards the road, to the back */ slab?: readonly [number, number, number]
   src: string
 }
-/** Stations that stand near each other share one mesh: seven groups, seven draws. */
+/** Stations that stand near each other share one mesh: eight groups, eight draws. */
 export const GROUPS: readonly { id: string; name: string; at: P; r: number; list: readonly Station[] }[] = [
   { id: 'fuel-west', name: 'HP station, Hitech City Road west', at: [-1853, 33], r: 32, list: [
     { id: 'w356223445', brand: 'HP', x: -1852.9, z: 33.5, f: 218, L: 12, W: 20.4, rows: 2, isl: 7.6, shift: 3, pumps: 1, office: { u: 0, v: -6.2, w: 5.4, d: 2.8 }, slab: [13, 14, 13], board: [-1863.5, 46.2], air: [-1850.6, 20.0], src: 'outline w356223445' }] },
@@ -38,6 +38,9 @@ export const GROUPS: readonly { id: string; name: string; at: P; r: number; list
     { id: 'w769186091', brand: 'IOC', x: 229, z: -2353, f: 272, L: 12, W: 22, rows: 2, isl: 9, pumps: 1, office: { u: 0, v: -19.5, w: 8, d: 4.6 }, slab: [7.4, 14, 26], board: [201.0, -2354.0], air: [241.3, -2346.6], src: 'plot 769186091; guess: canopy' }] },
   { id: 'fuel-ameenpur', name: 'HP station, Ameenpur Road', at: [-6812, -8617], r: 45, list: [
     { id: 'vee82608e75', brand: 'HP', x: -6815.9, z: -8617.7, f: 98.2, L: 10.4, W: 24, rows: 1, segs: 2, isl: 7, pumps: 1, slab: [13, 26, 24], board: [-6800.7, -8614.6], median: [-6811, -8616.5], air: [-6822.5, -8627.5], src: 'price board on Mapillary, 11 February 2020, sequence ocsf; its place from four pictures, 2 m; guess: the outline vee82608e75 beside it is the canopy' }] },
+  { id: 'fuel-kphb', name: 'Petrol stations on NH 65, KPHB', at: [1015, -6572], r: 455, list: [
+    { id: 'w341121684', brand: 'IOC', x: 603.7, z: -6673.8, f: 6.5, L: 20.2, W: 12.5, top: 42.6, rows: 1, segs: 2, isl: 7, pumps: 1, office: { u: 0, v: -10.4, w: 18, d: 6.4 }, slab: [13, 9, 8], board: [592.7, -6683.9], air: [612.5, -6665.5], src: 'outline w341121684; front edge, height and price board solved on Mapillary 225398735652772, 238683291362014, 2983977225257022 (7 December 2019), +-0.5 m; guess: pumps, office' },
+    { id: 's1423x-6471', brand: 'BP', x: 1427, z: -6473, f: 197, L: 20, W: 14, rows: 2, isl: 8, pumps: 1, slab: [13, 12, 9], board: [1404, -6452], air: [1436.5, -6464.5], src: 'node 13073959951, roof in the height raster (7.5 m); price board on Mapillary 304220371113511 and 864158564441576 (3 February 2019), +-5 m; guess: canopy' }] },
 ]
 export const ALL: readonly Station[] = GROUPS.flatMap(g => g.list)
 /** Full name for the front of the canopy (the short one is the key, as the map and addresses in it write it), main band, second band, letters. */

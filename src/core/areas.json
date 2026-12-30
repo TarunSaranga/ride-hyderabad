@@ -13,6 +13,8 @@
     { "id": "ameenpur", "name": "Ameenpur", "box": [-7680, -10240, -3958.452, -7680], "fetch": [17.5062, 78.3095, 17.5317, 78.347] },
     { "id": "narsingi", "name": "Narsingi and Manchirevula", "box": [-3840, 3584, -2230, 7680], "fetch": [17.3674, 78.3456, 17.4068, 78.3632] },
     { "id": "masjid-banda", "name": "Masjid Banda and the north of the University", "box": [-5888, -5300.076, -3070, -2435], "fetch": [17.4588, 78.3263, 17.4871, 78.3553] },
-    { "id": "shaikpet", "name": "Shaikpet", "box": [768, 2435, 2816, 4608], "fetch": [17.3952, 78.389, 17.4172, 78.4107] }
+    { "id": "shaikpet", "name": "Shaikpet", "box": [768, 2435, 2816, 4608], "fetch": [17.3952, 78.389, 17.4172, 78.4107] },
+    { "id": "borabanda", "name": "Borabanda and Moti Nagar", "box": [2230, -2435, 5376, -512], "fetch": [17.4415, 78.4028, 17.4612, 78.4348] },
+    { "id": "kphb", "name": "KPHB Colony, JNTU and Hydernagar", "box": [-502.452, -7680, 2048, -5300.076], "fetch": [17.4847, 78.377, 17.5086, 78.4035] }
   ]
 }

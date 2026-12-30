@@ -17,8 +17,9 @@ export const CLIP = {
   /** walks and stands of their own: character.ts */ WALK_OLD: 44, WALK_TIRED: 45, WALK_HEAVY: 46, WALK_SWAGGER: 47, WALK_PROUD: 48, WALK_FOLD: 49, WALK_LIMP: 50, WALK_EASY: 51, IDLE_OLD: 52, IDLE_TIRED: 53, IDLE_PROUD: 54,
   /** gestures, played once from a quiet stand and back to it: gestures.ts */ SHRUG: 55, NO: 56, NOD: 57, ASK: 58, TELL: 59, SCOLD: 60, PLEAD: 61, VAST: 62, /** over there: to the left, to the right */ THERE: 63, THERE_R: 64, /** get lost! */ FLICK: 65, /** looks at the watch */ WATCH: 66, YAWN: 67, STRETCH: 68, /** bends down for something */ PICK: 69,
   /** hands on the hips */ HIPS: 70, /** talks with the hands on the way, for one round of the clip */ WALK_TELL: 71, WALK_ASK: 72,
+  /** posed, not recorded: local.ts */ NAMASTE: 73, /** the head sways from side to side: yes, all right */ WOBBLE: 74,
 } as const
-export const CLIPS = 73
+export const CLIPS = 75
 export const ACT = { STAND: 0, CIRCLE: 1, CHAI: 2, PHONE: 3, CALL: 4, BUS: 5, CAB: 6, GUARD: 7, VENDOR: 8, SIT: 9, SELFIE: 10, LEAN: 11, SWEEP: 12, SHELTER: 13, CUSTOMER: 14, QUEUE: 15, EAT: 16, MILK: 17, /** at the kerb, about to cross with the others */ KERB: 18, /** has met somebody they know */ GREET: 19, /** looks at somebody who has fallen */ GAWK: 20 } as const
 /** what a helper is doing, in `act` */ const AID = { COME: 90, BEND: 91, TALK: 92 } as const
 /** What is sold at a stall: decides what the vendor's hands do. */
@@ -61,7 +62,7 @@ const GAIT_M = [CLIP.WALK, CLIP.STROLL, CLIP.BRISK], GAIT_F = [CLIP.WALK_F, CLIP
 const STANDS = new Int8Array(CLIPS).fill(-1); for (const [a, b] of [[CLIP.WALK, CLIP.IDLE], [CLIP.WALK_F, CLIP.IDLE], [CLIP.STROLL, CLIP.IDLE], [CLIP.BRISK, CLIP.IDLE], [CLIP.PHONE_WALK, CLIP.PHONE], [CLIP.CALL_WALK, CLIP.CALL], [CLIP.UMBRELLA_WALK, CLIP.UMBRELLA],
   [CLIP.WALK_OLD, CLIP.IDLE_OLD], [CLIP.WALK_TIRED, CLIP.IDLE_TIRED], [CLIP.WALK_HEAVY, CLIP.IDLE], [CLIP.WALK_SWAGGER, CLIP.IDLE], [CLIP.WALK_PROUD, CLIP.IDLE_PROUD], [CLIP.WALK_FOLD, CLIP.IDLE], [CLIP.WALK_LIMP, CLIP.IDLE], [CLIP.WALK_EASY, CLIP.IDLE], [CLIP.WALK_TELL, CLIP.IDLE], [CLIP.WALK_ASK, CLIP.IDLE]]) STANDS[a] = b
 /** Clips that are over after one time, and end as they began: quietly standing. They come in and go out a little softer. */
-const ONCE = new Uint8Array(CLIPS); for (let k = CLIP.SHRUG; k <= CLIP.PICK; k++) ONCE[k] = 1; ONCE[CLIP.LAUGH] = 1
+const ONCE = new Uint8Array(CLIPS); for (let k = CLIP.SHRUG; k <= CLIP.PICK; k++) ONCE[k] = 1; for (const k of [CLIP.LAUGH, CLIP.NAMASTE, CLIP.WOBBLE]) ONCE[k] = 1
 /** Does a group stand in a circle for this? Who greets or looks at something has the others beside them. */ const circles = (act: number) => act !== ACT.SELFIE && act !== ACT.LEAN && act !== ACT.PHONE && act < ACT.GREET
 /** Walks with free arms that somebody leaves for a while to gesture. */ const CHATTY: number[] = [CLIP.WALK, CLIP.WALK_F, CLIP.STROLL, CLIP.BRISK, CLIP.WALK_SWAGGER, CLIP.WALK_PROUD, CLIP.WALK_EASY]
 const told = (c: number) => c === CLIP.WALK_TELL || c === CLIP.WALK_ASK
@@ -109,7 +110,7 @@ export class Crowd {
   /** the turn in every group, by its first member; two who have met: by the smaller number + MAXP */ readonly turns = new Map<number, Turn>(); /** the last turn somebody took part in, doubled, + 1 once they have shown what they think of it */ private took = new Int32Array(MAXP).fill(-1)
   private duo = new Int16Array(2); private rider: Rider | null = null; /** the last fall near by, and until when it is talked about */ private storyX = 0; private storyZ = 0; private story = -1
   private readonly party: Group = { size: 1, trait: (r, k) => this.trait(this.member(r), k), marvel: at => this.marvel(at) }
-  /** eyes, -1 left .. 1 right in their sockets; how far the chest is turned after the look; since when they look there */ eye = new Float32Array(MAXP); twist = new Float32Array(MAXP); private gazed = new Float32Array(MAXP)
+  /** eyes, -1 left .. 1 right in their sockets; how far the chest is turned after the look; since when they look there */ eye = new Float32Array(MAXP); twist = new Float32Array(MAXP); private gazed = new Float32Array(MAXP); /** how far the trunk leans forward, radians, less than 0: back; and how fast that changes */ lean = new Float32Array(MAXP); private leanV = new Float32Array(MAXP)
   // --- surroundings
   anchors: Anchor[] = []; doors: Door[] = []; veh = new Float32Array(VEH * 160); nVeh = 0
   /** things said, newest last: person, kind. The owner empties it. */ said = new Int32Array(64); nSaid = 0
@@ -293,7 +294,7 @@ export class Crowd {
     if (G > 0.3) { this.mindAt[i] = T + this.between(16, 30); this.look(i, r.x, r.z, this.between(2.5, 5), 1)
       if (this.trait(i, TRAIT.TEMPER) + this.trait(i, TRAIT.NERVE) > 1.02) { if (this.pd[i] < 11) { this.shout(i, 1.8); this.say(i, SAY.AGAIN) } }
       else if (G > 0.75 && this.trait(i, TRAIT.NERVE) < 0.6 && st === ST.WALK && this.floor[i] !== this.floor[i]) this.run(i, r.x, r.z, this.between(1.4, 2.6)); else if (st === ST.WALK) { this.asideT[i] = 5; this.roadT[i] = 0 }
-    } else if (st === ST.AT && (this.regular[i] && this.met[i] > 2 && r.speed < 6 || G < -0.15) && this.trait(i, TRAIT.TALK) > 0.45 && this.pd[i] < 9) { this.mindAt[i] = T + this.between(60, 120); this.look(i, r.x, r.z, 3, 1); if (this.act[i] !== ACT.VENDOR || !this.anchors[this.anc[i]]?.sells) { this.want[i] = CLIP.WAVE; this.nextDo[i] = T + 2 } this.say(i, SAY.KNOWN) }
+    } else if (st === ST.AT && (this.regular[i] && this.met[i] > 2 && r.speed < 6 || G < -0.15) && this.trait(i, TRAIT.TALK) > 0.45 && this.pd[i] < 9) { this.mindAt[i] = T + this.between(60, 120); this.look(i, r.x, r.z, 3, 1); if (this.act[i] !== ACT.VENDOR || !this.anchors[this.anc[i]]?.sells) { const c = this.want[i] = this.hello(i, -1); this.nextDo[i] = T + (ONCE[c] ? this.clipDur[c] - 0.3 : 2) } this.say(i, SAY.KNOWN) }
   }
   /** Stops, if they walk, and tells the player what they think. */
   private shout(i: number, secs: number) { if (this.st[i] === ST.WALK && this.size[i] === 1) this.stopFor(i, secs, this.cross(i)); else if (this.st[i] === ST.AT && this.act[i] !== ACT.SIT) { this.want[i] = this.cross(i); this.nextDo[i] = this.time + Math.max(secs, this.clipDur[this.want[i]] - 0.3) } }
@@ -311,11 +312,18 @@ export class Crowd {
     for (let a = cx - 1; a <= cx + 1; a++) for (let b = cz - 1; b <= cz + 1; b++) for (let j = this.head[this.key(a, b)]; j >= 0; j = this.nextIn[j]) {
       if (j === i || this.st[j] !== ST.WALK || this.lead[j] !== j || this.size[j] > 3 || this.tardy[j] || this.gear[j] & (GEAR.PHONE | GEAR.BROOM) || this.strip[j] !== this.strip[i] || this.road[j] > 0.4 || this.role[j] === ROLE.JOGGER) continue; const dx = this.x[j] - this.x[i], dz = this.z[j] - this.z[i], d = Math.hypot(dx, dz); if (d < 1 || d > 3.6 || this.dir[i] === this.dir[j] || !this.stands(j)) continue
       if (dx * this.vx[i] + dz * this.vz[i] < 0.3 * d || !known(this.seed[i], this.seed[j], this.trait(i, TRAIT.TALK) + this.trait(j, TRAIT.TALK))) continue
-      const long = this.trait(i, TRAIT.TALK) + this.trait(j, TRAIT.TALK) > 1 ? this.between(9, 28) : this.between(2.6, 4); for (const [p, q] of [[i, j], [j, i]]) { const D = this.dir[p]; this.stop(p, ACT.GREET, long); this.dir[p] = D; this.mate[p] = q; this.want[p] = CLIP.WAVE; this.nextDo[p] = this.time + 1.3 + 0.2 * (p & 1); this.face[p] = Math.atan2(this.x[q] - this.x[p], -(this.z[q] - this.z[p])); this.look(p, this.x[q], this.z[q], long, 0) } this.chats++; return true
+      const long = this.trait(i, TRAIT.TALK) + this.trait(j, TRAIT.TALK) > 1 ? this.between(9, 28) : this.between(2.6, 4); for (const [p, q] of [[i, j], [j, i]]) { const D = this.dir[p]; this.stop(p, ACT.GREET, long); this.dir[p] = D; this.mate[p] = q; const c = this.want[p] = this.hello(p, q); this.nextDo[p] = this.time + (ONCE[c] ? this.clipDur[c] - 0.3 : 1.3) + 0.2 * (p & 1); this.face[p] = Math.atan2(this.x[q] - this.x[p], -(this.z[q] - this.z[p])); this.look(p, this.x[q], this.z[q], long, 0) } this.chats++; return true
     }
     return false
   }
   /** counted for tests and measuring */ chats = 0; onlookers = 0
+  /** How i greets j, the same each time (-1: the player): palms together for the old and by the old, and now and then among others; the young wave; whose hands are full sways the head. guess: the shares */
+  private hello(i: number, j: number): number {
+    if (this.gear[i] & FULL) return CLIP.WOBBLE; const old = (k: number) => k >= 0 && this.role[k] === ROLE.ELDER, young = this.role[i] === ROLE.STUDENT || this.child[i]
+    return part(this.seed[i] ^ (j < 0 ? 0 : this.seed[j]), 63) < (old(j) ? 0.8 : old(i) ? 0.6 : young ? 0.06 : 0.3) ? CLIP.NAMASTE : CLIP.WAVE
+  }
+  /** Yes: here the head sways more often than it nods. guess: six times in ten */
+  private yes(i: number, n: number) { return part(this.seed[i] + n, 64) < 0.6 ? CLIP.WOBBLE : CLIP.NOD }
   /** A few of the curious come nearer to whoever has fallen, stop at a distance, never on the carriageway, and look, talk or film. */
   private gather(X: number, Z: number) {
     this.storyX = X; this.storyZ = Z; this.story = this.time + 90; let n = 0; for (let k = 0; k < 40 && n < 6; k++) { let b = -1, best = 26; for (let i = 0; i < this.max; i++) { const st = this.st[i]; if (this.passed[i] || this.lead[i] !== i || this.size[i] > 2 || st !== ST.WALK && !(st === ST.AT && this.anc[i] < 0 && this.act[i] !== ACT.GREET) || this.child[i] || this.tardy[i] || this.trait(i, TRAIT.NOSE) < 0.5) continue; const d = Math.hypot(this.x[i] - X, this.z[i] - Z) * (1.5 - this.trait(i, TRAIT.NOSE)); if (d < best) { best = d; b = i } }
@@ -433,7 +441,7 @@ export class Crowd {
       if (this.want[i] === CLIP.PICK ? this.ca[i] === CLIP.PICK && this.pa[i] > 0.5 : act === ACT.SIT || act === ACT.LEAN) { this.gear[i] |= this.lost[i]; this.lost[i] = 0 } else if (this.want[i] !== CLIP.PICK && (a >= 0 || this.t[i] <= 0)) { const d = this.clipDur[CLIP.PICK] + 0.3; this.want[i] = CLIP.PICK; this.nextDo[i] = this.time + d; this.t[i] = Math.max(this.t[i], d); this.face[i] = this.h[i] } }
    
     if (act === ACT.CHAI && this.t[i] <= 0 && A?.crew) { this.act[i] = ACT.CUSTOMER; this.gear[i] &= ~GEAR.CUP; this.t[i] = this.between(90, 300); this.nextDo[i] = 0; return } // the night is long: the glass goes back and they stay
-    if (act === ACT.GREET) { const j = this.mate[i]; if (this.t[i] <= 0 || j < 0 || this.st[j] !== ST.AT || this.mate[j] !== i || isRoad(this.w.surf(this.x[i], this.z[i])) /* pushed off the kerb: time to go on */) { this.mate[i] = -1; this.st[i] = ST.WALK; this.face[i] = NaN; this.nextDo[i] = this.time + 8; return } if (this.t[i] < 1.5) { if (this.want[i] !== CLIP.WAVE) { this.want[i] = CLIP.WAVE; this.nextDo[i] = 1e9; this.look(i, this.x[j], this.z[j], 1.5, 0) } return } const t = this.turn(i); if (t) { if (this.time >= this.nextDo[i]) this.chat(i, t); if (this.lookFor[i] <= 0) this.regard(i, t, this.between(0.9, 2.2)) } return }
+    if (act === ACT.GREET) { const j = this.mate[i]; if (this.t[i] <= 0 || j < 0 || this.st[j] !== ST.AT || this.mate[j] !== i || isRoad(this.w.surf(this.x[i], this.z[i])) /* pushed off the kerb: time to go on */) { this.mate[i] = -1; this.st[i] = ST.WALK; this.face[i] = NaN; this.nextDo[i] = this.time + 8; return } const bye = this.hello(i, j), d = ONCE[bye] ? this.clipDur[bye] : 1.5; if (this.t[i] < d) { if (this.want[i] !== bye) { this.want[i] = bye; this.nextDo[i] = 1e9; this.look(i, this.x[j], this.z[j], d, 0) } return } const t = this.turn(i); if (t) { if (this.time >= this.nextDo[i]) this.chat(i, t); if (this.lookFor[i] <= 0) this.regard(i, t, this.between(0.9, 2.2)) } return }
     if (act === ACT.SHELTER ? this.rain < 0.05 && this.t[i] < 1e8 - 4 - (i % 9) : this.t[i] <= 0 || act === ACT.GAWK && isRoad(this.w.surf(this.x[i], this.z[i]))) { if (a >= 0) this.errand(i, this.aim[i]); this.backToStrip(i); return }
     if (A && !A.on) { this.gone(i, 0.3); return }
     if (A && act === ACT.SWEEP) { // a few strokes, then a step further along the kerb; home when the morning is over
@@ -463,6 +471,7 @@ export class Crowd {
     if (this.want[i] === CLIP.GIVE && this.hold[i] > 0) { this.hold[i] -= dt; if (this.hold[i] <= 0) this.served(A) }
     if (this.time < this.nextDo[i]) return; const w = this.want[i], tea = A.sells === SELLS.TEA, work = tea ? CLIP.POUR : CLIP.PACK, waits = this.waiting(A) >= 0
     if (w === work && waits) { this.want[i] = CLIP.GIVE; this.hold[i] = this.clipDur[CLIP.GIVE] * 0.58; this.nextDo[i] = this.time + this.clipDur[CLIP.GIVE]; return }
+    if (w === CLIP.GIVE && this.yes(i, Math.floor(this.time)) === CLIP.WOBBLE) { this.want[i] = CLIP.WOBBLE; this.nextDo[i] = this.time + this.clipDur[CLIP.WOBBLE] - 0.3; return } // there you are
     const r = this.rnd(), c = waits || r < 0.45 ? work : r < 0.8 ? CLIP.SERVE : CLIP.IDLE; this.want[i] = c; this.nextDo[i] = this.time + (c === work ? this.clipDur[work] * (r < 0.5 ? 1 : 2) : this.between(3, 7))
   }
   /** a customer at the counter who has nothing yet: its place, or -1 */
@@ -516,7 +525,7 @@ export class Crowd {
       tx = this.x[l] - co * side - si * bk; tz = this.z[l] + si * side - co * bk; if (!file && this.held[i] === l && this.canLead(i, l)) { this.meet(i, l); tx = this.o5[0]; tz = this.o5[1] }
       if (ls === ST.AT && this.green(tx, tz)) { let ok = false; for (const [a, b] of BESIDE) { tx = this.x[l] - co * a - si * b; tz = this.z[l] + si * a - co * b; if (!this.green(tx, tz) && !this.crowdedBy(tx, tz, i)) { ok = true; break } } if (!ok) { tx = x; tz = z } }
       this.face[i] = ls === ST.AT || ls === ST.WAIT ? this.h[l] : NaN
-      if (ls === ST.AT && this.time >= this.nextDo[i]) { this.nextDo[i] = this.time + this.between(3, 7); this.want[i] = act === ACT.LEAN ? CLIP.LEAN : act === ACT.GREET ? this.rnd() < 0.3 ? CLIP.NOD : this.poise(i) : this.rnd() < 0.3 ? CLIP.WAVE : CLIP.IDLE }
+      if (ls === ST.AT && this.time >= this.nextDo[i]) { this.nextDo[i] = this.time + this.between(3, 7); this.want[i] = act === ACT.LEAN ? CLIP.LEAN : act === ACT.GREET ? this.rnd() < 0.3 ? this.yes(i, Math.floor(this.time)) : this.poise(i) : this.rnd() < 0.3 ? CLIP.WAVE : CLIP.IDLE }
       if (ls === ST.AT && act === ACT.GREET && this.mate[l] >= 0 && this.lookFor[i] <= 0 && this.pd[i] < 60) { const j = this.rnd() < 0.6 ? this.mate[l] : l; this.look(i, this.x[j], this.z[j], this.between(0.9, 2.5), 0) } // listens to the two
       if (ls !== ST.AT && this.pd[i] < 40) for (const q of k === 1 ? [i, l] : [i]) if (this.lookFor[q] <= 0 && this.rnd() < dt * 0.6) { const t = this.turn(q), m = q === l ? 0 : k, j = t && !this.hush(l) ? this.member(t.who === m ? t.to : Math.max(0, t.who)) : q; if (j !== q) this.look(q, this.x[j], this.z[j], this.between(0.8, 2), 0) } // friends look at who speaks, the first one too
     }
@@ -602,7 +611,7 @@ export class Crowd {
   /** The clip for a sign, -1: none. Full hands stay where they are. */
   private sign(i: number, s: number, t: Turn) {
     const full = this.gear[i] & FULL; switch (s) {
-      case SIGN.NOD: return CLIP.NOD; case SIGN.NO: return CLIP.NO; case SIGN.LAUGH: return full & (GEAR.CUP | GEAR.CRATE) ? -1 : CLIP.LAUGH; case SIGN.SHRUG: return full & ~GEAR.BAG ? CLIP.NO : CLIP.SHRUG
+      case SIGN.NOD: return this.yes(i, t.n); case SIGN.NO: return CLIP.NO; case SIGN.LAUGH: return full & (GEAR.CUP | GEAR.CRATE) ? -1 : CLIP.LAUGH; case SIGN.SHRUG: return full & ~GEAR.BAG ? CLIP.NO : CLIP.SHRUG
       case SIGN.SHOW: return full & ~GEAR.CUP ? -1 : this.show(i, t.x, t.z); case SIGN.TALK: return full ? -1 : CLIP.TALK; case SIGN.TELL: return full ? -1 : CLIP.TELL; case SIGN.ASK: return full ? -1 : CLIP.ASK
       case SIGN.PLEAD: return full ? -1 : CLIP.PLEAD; case SIGN.VAST: return full ? -1 : CLIP.VAST; case SIGN.SCOLD: return full ? -1 : CLIP.SCOLD; case SIGN.FLICK: return full ? -1 : CLIP.FLICK }
     return -1
@@ -775,7 +784,7 @@ export class Crowd {
     const k = -Math.sign(lat) * Math.min(over, dt * 2.5); this.x[i] -= p.tz * k; this.z[i] += p.tx * k
   }
   private move(i: number, dt: number) {
-    const st = this.st[i]; let vx = this.vx[i], vz = this.vz[i], tau = 0.22
+    const st = this.st[i]; let vx = this.vx[i], vz = this.vz[i], tau = 0.22, push = 0
     if (st === ST.FALL && this.act[i] === 5) {
       const X = this.x[i], Z = this.z[i], up = !this.body || this.body.step(i, dt); if (dt > 0) { this.vx[i] = (this.x[i] - X) / dt; this.vz[i] = (this.z[i] - Z) / dt } this.face[i] = this.h[i]; this.rot[i] = 0
       if (this.fade[i] !== this.fadeTo[i]) { const k = dt * this.fadeRate[i]; this.fade[i] = this.fadeTo[i] ? Math.min(1, this.fade[i] + k) : Math.max(0, this.fade[i] - k); if (!this.fade[i] && !this.fadeTo[i]) { this.free(i); return } } if (up) this.risen(i); return
@@ -788,10 +797,11 @@ export class Crowd {
     }
     else {
       if (st === ST.DODGE) { this.t[i] -= dt; const f = Math.exp(-dt * 4.5); this.gx[i] *= f; this.gz[i] *= f; tau = 0.06; if (this.t[i] <= 0) { this.st[i] = this.prev[i] || ST.WALK; if (this.lost[i] && this.st[i] !== ST.WALK && this.st[i] !== ST.AT) { this.gear[i] |= this.lost[i]; this.lost[i] = 0 /* no time for it here */ } if (this.pd[i] < 9 && this.rnd() < 1.3 * this.trait(i, TRAIT.TEMPER) - 0.25) { const c = this.want[i] = this.cross(i); if (this.st[i] === ST.WALK) this.stopFor(i, 2.1, c) } else if (this.lost[i] && this.st[i] === ST.WALK) this.pickUp(i); else if (this.st[i] !== ST.AT) this.face[i] = NaN } }
-      const k = 1 - Math.exp(-dt / tau), ax = (this.gx[i] - vx) * k, az = (this.gz[i] - vz) * k, a = Math.hypot(ax, az), most = st === ST.DODGE || st === ST.SCATTER || st === ST.ROW || this.hurry[i] > 0 || this.pd[i] < 2.5 || vx * vx + vz * vz > 0.6 || ax * vx + az * vz < 0 ? 1e3 : dt * PUSH, q = a > most ? most / a : 1; vx += ax * q; vz += az * q
+      const k = 1 - Math.exp(-dt / tau), ax = (this.gx[i] - vx) * k, az = (this.gz[i] - vz) * k, a = Math.hypot(ax, az), most = st === ST.DODGE || st === ST.SCATTER || st === ST.ROW || this.hurry[i] > 0 || this.pd[i] < 2.5 || vx * vx + vz * vz > 0.6 || ax * vx + az * vz < 0 ? 1e3 : dt * PUSH, q = a > most ? most / a : 1; vx += ax * q; vz += az * q; if (dt > 0 && st !== ST.DODGE) push = (ax * Math.sin(this.h[i]) - az * Math.cos(this.h[i])) * q / dt
       if (this.pd[i] < 60 && !(st === ST.AT && this.act[i] === ACT.SIT)) { this.apart(i, vx, vz, dt); vx = this.o4[0]; vz = this.o4[1] }
     }
     const v = Math.hypot(vx, vz); this.vx[i] = vx; this.vz[i] = vz; if (v > 0.004) { this.x[i] += vx * dt; this.z[i] += vz * dt; this.onDeck(i, dt) }
+    this.sway(i, st === ST.AT && this.act[i] === ACT.SIT ? 0 : push, dt)
     // turn towards where one walks, or towards what one attends to
     const f = this.face[i], aim = f === f && (v < 0.45 || st === ST.DODGE || st === ST.FALL) ? f : v > 0.18 ? Math.atan2(vx, -vz) : this.h[i]
     const d = wrap(aim - this.h[i]), rate = (st === ST.DODGE || st === ST.SCATTER || st === ST.FALL && this.act[i] !== 3 ? 11 : v > 0.18 ? 6 : 2.4 /* a quarter turn takes two steps */) * dt; if (Math.abs(d) > 0.02) this.h[i] = wrap(this.h[i] + Math.max(-rate, Math.min(rate, d * Math.min(1, dt * 9)))); this.rot[i] = d
@@ -802,6 +812,14 @@ export class Crowd {
     const on = this.lookIn[i] <= 0 && this.lookFor[i] > 0 && st !== ST.FALL; this.turnHead(i, on ? wrap(Math.atan2(this.lookX[i] - this.x[i], -(this.lookZ[i] - this.z[i])) - this.h[i]) : 0, dt)
     if (this.hand[i] > 0) this.hand[i] -= dt
     if (this.fade[i] !== this.fadeTo[i]) { const k = dt * this.fadeRate[i]; this.fade[i] = this.fadeTo[i] ? Math.min(1, this.fade[i] + k) : Math.max(0, this.fade[i] - k); if (!this.fade[i] && !this.fadeTo[i]) this.free(i) }
+  }
+  /**
+   * Who sets off leans into the first step, who brakes leans back a little and swings to rest. People lean forward by 7 degrees on average from the first move of the knee to the first
+   * step (Leteneur and others 2013, PMC3559329). guess: that this goes with how hard they push, how far they lean back, and how quickly it passes. `push`: m/s2 forward.
+   */
+  private sway(i: number, push: number, dt: number) {
+    if (this.pd[i] > 60 || dt <= 0) { if (dt > 0) this.lean[i] = this.leanV[i] = 0; return } const a = Math.abs(push) < 0.6 ? 0 : push - Math.sign(push) * 0.6, aim = Math.max(-0.11, Math.min(0.2, a * 0.115)), t = Math.min(dt, 0.05)
+    this.leanV[i] += ((aim - this.lean[i]) * 42 - this.leanV[i] * 9.5) * t; this.lean[i] += this.leanV[i] * t
   }
   /**
    * Eyes first, then the head, then the chest. In the recordings of people who look round (ACCAD, LookAround) the chest stays where it is up to 65 degrees, at 100 it has turned by
@@ -889,7 +907,7 @@ export class Crowd {
   /** The walk somebody keeps: the one that suits how fast they mean to go. They change it only when their speed is far out of its range, not with every person they pass. */
   private gait(i: number, v: number, cur: number) {
     const o = i * CLIPS, w = this.hurt[i] > 0.3 ? WAY.LIMP : this.way[i]; let own = OWN[w]; if (own >= 0 && this.gear[i] & (GEAR.BAG | GEAR.BROOM | GEAR.CUP | GEAR.PHONE) && (w === WAY.FOLD || w === WAY.EASY && !this.fem[i])) own = -1 // no hand free for it
-    if (own >= 0) { const q = this.stride[o + own] / this.secs[o + own], fast = this.tardy[i] && w !== WAY.OLD && w !== WAY.LIMP && w !== WAY.PROUD, r = q > 0 ? v / q : 9; if (r < (cur === own ? 1.55 : 1.4) && !fast || w === WAY.OLD || w === WAY.LIMP) return own }
+    if (own >= 0) { const q = this.stride[o + own] / this.secs[o + own], fast = this.tardy[i] && w !== WAY.OLD && w !== WAY.LIMP && w !== WAY.PROUD, r = q > 0 ? v / q : 9; if (r < (cur === own ? 1.55 : cur !== CLIP.BRISK ? 1.4 : this.pace[i] * this.hurryOf(i) > 1.4 * q ? 0 /* means to go faster than that and has only given way to somebody */ : 1.2) && !fast || w === WAY.OLD || w === WAY.LIMP) return own }
     const G = this.fem[i] ? GAIT_F : GAIT_M, pace = (c: number) => this.stride[o + c] / this.secs[o + c], has = cur === G[0] || cur === G[1] || cur === G[2]; if (this.tardy[i] && v > 0.75 * pace(CLIP.BRISK)) return CLIP.BRISK
     if (has) { const r = v / pace(cur); if (r < 1.5 && (cur !== CLIP.BRISK || r > 0.3)) return cur }
     const aim = has ? v : Math.max(v, Math.min(2, Math.hypot(this.gx[i], this.gz[i]))); let best: number = G[0], bs = 1e9
@@ -972,7 +990,7 @@ export class Crowd {
     this.role[i] = ro; this.fem[i] = fem; this.child[i] = ro === ROLE.CHILD ? 1 : 0; this.seed[i] = seed >= 0 ? seed : (this.rnd() * 4294967296) >>> 0; this.serial[i]++; const S = this.seed[i]; this.hurt[i] = 0; this.enrolled[i] = this.dazed[i] = this.reels[i] = 0; this.mood[i] = part(S, MOOD); this.lat[i] = this.between(-0.9, 0.9); this.road[i] = this.roadT[i] = this.aside[i] = this.asideT[i] = this.hand[i] = this.hurry[i] = 0; traits(S, ro, this.nature, i * TRAITS); this.way[i] = way(S, ro, fem, this.nature, this.hour, i * TRAITS)
     this.pace[i] = speedOf[ro] * (1.01 + (this.trait(i, TRAIT.HASTE) - meanHaste(ro)) * 0.3) * WAY_PACE[this.way[i]]; this.regular[i] = seed >= 0 ? 1 : 0; this.mate[i] = -1; this.toWhat[i] = -1; this.aim[i] = AIM.STROLL; this.tardy[i] = 0; this.recall(i); this.metAt[i] = this.mindAt[i] = this.thanked[i] = 0; if (seed < 0) this.errand(i)
     { const b = part(S, 50) + part(S, 51) + part(S, 52) - 1.5; this.tall[i] = (ro === ROLE.CHILD ? 1.02 + 0.38 * part(S, 53) : fem ? 1.53 + b * 0.115 : 1.66 + b * 0.135) / 1.7 } this.pace[i] *= fem ? 0.945 : 1; for (let k = 0; k < CLIPS; k++) { this.stride[i * CLIPS + k] = this.clipSpeed[k] * this.clipDur[k] * this.tall[i]; this.secs[i * CLIPS + k] = this.clipDur[k] }; const u = this.rnd(); this.gear[i] = (ro === ROLE.OFFICE ? (u < 0.6 ? GEAR.LANYARD : 0) | (u > 0.45 && u < 0.85 ? GEAR.BACKPACK : 0) : ro === ROLE.STUDENT ? (u < 0.6 ? GEAR.BACKPACK : 0) : ro === ROLE.SHOPPER ? (u < 0.7 ? GEAR.BAG : 0) : ro === ROLE.SWEEPER ? GEAR.BROOM : ro === ROLE.RIDER ? (u < 0.15 ? GEAR.HELMET : u < 0.75 ? GEAR.BAG : 0) /* most leave the helmet on the bike; guess */ : u < 0.15 ? GEAR.BAG : 0) | (this.rain > 0.15 && this.owns(i) || this.shade(i) ? GEAR.UMBRELLA : 0)
-    this.ca[i] = this.cb[i] = CLIP.IDLE; this.pa[i] = this.rnd(); this.pb[i] = 0; this.mix[i] = 1; this.want[i] = CLIP.IDLE; this.yaw[i] = this.twist[i] = this.eye[i] = this.lost[i] = 0; this.took[i] = -1; this.lookFor[i] = this.lookIn[i] = 0; this.fade[i] = fade > 20 ? 1 : 0; this.fadeTo[i] = 1; this.fadeRate[i] = fade; this.pd[i] = 1e3
+    this.ca[i] = this.cb[i] = CLIP.IDLE; this.pa[i] = this.rnd(); this.pb[i] = 0; this.mix[i] = 1; this.want[i] = CLIP.IDLE; this.yaw[i] = this.twist[i] = this.eye[i] = this.lost[i] = this.lean[i] = this.leanV[i] = 0; this.took[i] = -1; this.lookFor[i] = this.lookIn[i] = 0; this.fade[i] = fade > 20 ? 1 : 0; this.fadeTo[i] = 1; this.fadeRate[i] = fade; this.pd[i] = 1e3
   }
   /** Sends a person and their company away. */
   gone(i: number, rate: number) { this.leaveSlot(i); this.fadeTo[i] = 0; this.fadeRate[i] = rate; if (this.lead[i] === i && this.size[i] > 1) for (let j = 0; j < this.max; j++) if (this.st[j] && this.lead[j] === i) { this.fadeTo[j] = 0; this.fadeRate[j] = rate } }
