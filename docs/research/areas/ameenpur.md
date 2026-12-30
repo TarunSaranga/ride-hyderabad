@@ -29,6 +29,7 @@ The shore is that of the satellite picture (91 hectares of water in December 202
 - `trace.py` found 952 houses that no map has in the height map of 2023.
 - 36 roofs have the laser's height. The others come from the height map and from OpenStreetMap's floors.
 - 23 buildings and 11 shop boards were read on photographs of 2020 and 2026. guess: shops that are still the same today.
+- The height map is of 2023. Sheds that stand west of the dam's foot on the picture of December 2026, near (-6120, -9000), are newer and missing.
 - A white hall of about 60 x 60 m at (-4114, -9540) is on no map; height map and satellite picture show it. guess: a store or a works hall.
 - The temple's name is not known. The yellow banner opposite names a Mallikarjuna Swamy temple, which is another one in Beeramguda.
 
