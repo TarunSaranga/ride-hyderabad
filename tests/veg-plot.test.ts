@@ -6,7 +6,7 @@ import { AREAS } from '../src/core/geo.ts'
 import { inArea, joined } from '../src/core/join.ts'
 import { PLANTS } from '../src/core/kinds.ts'
 import { open, openJson } from '../src/core/pack.ts'
-import { BLOCK, cell, CELL, gap, LATTICE, NONE, rankOf, REACH, Rows, SEEN, sheet, span, TALL, type Sheet } from '../src/veg/plot.ts'
+import { BLOCK, cell, CELL, gap, LATTICE, NONE, rankOf, REACH, ROWS, Rows, SEEN, sheet, span, TALL, type Sheet } from '../src/veg/plot.ts'
 const LIST = 'world/scatter/plants_all.bin', get = async (p: string, kind: 'json' | 'bin'): Promise<any> => { const b = readFileSync('public/' + p), a = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer; return kind === 'json' ? openJson(a) : open(a) }
 const own: (Sheet | null)[] = await Promise.all(AREAS.map(async (a, k) => existsSync('public/' + inArea(LIST, a.id)) ? sheet(await get(inArea(LIST, a.id), 'bin'), k) : null))
 /** Every plant of these lists as text, the number left out. */
@@ -22,6 +22,6 @@ test('a block has every plant that can be seen from where the rider is, and does
 test('the table has room for what the eye reaches, wherever the rider is', () => {
   const meta = JSON.parse(readFileSync('public/assets/veg/veg.json', 'utf8')).plants as { key: string; H: number }[], H: number[] = []; for (const p of PLANTS) H[p.id] = Math.max(0, ...meta.filter(m => m.key === p.key).map(m => m.H))
   const B: { box: number[]; n: number[] }[] = []; for (let z = LATTICE.z0; z < LATTICE.z0 + LATTICE.nz * CELL; z += BLOCK) for (let x = LATTICE.x0; x < LATTICE.x0 + LATTICE.nx * CELL; x += BLOCK) { const n = TALL.map(() => 0); for (const s of own) if (s) for (let j = 0; j < BLOCK; j += CELL) for (let i = 0; i < BLOCK; i += CELL) cell(s, x + i, z + j, p => { for (let r = 0; r < NONE; r++) if (H[p.kind] * p.scale > TALL[r]) n[r]++ }); if (n[0]) B.push({ box: [x, z, x + BLOCK, z + BLOCK], n }) }
-  for (const [far, rows] of [[1800, 384], [3700, 640]]) { let most = 0, at = ''; for (const c of B) { const x = c.box[0] + 256, z = c.box[1] + 256; let n = 0; for (const b of B) { const r = rankOf(gap(b.box, x, z), far, NONE); if (r < NONE) n += Math.ceil(b.n[r] / 512) } if (n > most) { most = n; at = `${x} ${z}` } } console.log(`# far ${far}: at most ${most} of ${rows} rows, at ${at}`); assert.ok(most < rows * 0.85) }
+  for (const [far, rows] of [[1800, ROWS[0]], [3700, ROWS[1]]]) { let most = 0, at = ''; for (const c of B) { const x = c.box[0] + 256, z = c.box[1] + 256; let n = 0; for (const b of B) { const r = rankOf(gap(b.box, x, z), far, NONE); if (r < NONE) n += Math.ceil(b.n[r] / 512) } if (n > most) { most = n; at = `${x} ${z}` } } console.log(`# far ${far}: at most ${most} of ${rows} rows, at ${at}`); assert.ok(most < rows * 0.85) }
 })
 test('rows given back are given out again', () => { const r = new Rows(10), a = r.take(4), b = r.take(3), c = r.take(3); assert.equal(r.take(1), -1); r.give(a, 4); r.give(c, 3); assert.equal(r.take(5), -1); r.give(b, 3); assert.equal(r.left, 10); assert.equal(r.take(10), 0) })

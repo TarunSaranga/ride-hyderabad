@@ -1,0 +1,47 @@
+{
+  "id": "nexus-hyderabad",
+  "osm": [
+    "way/311388388"
+  ],
+  "parts": [
+    {
+      "name": "Nexus Hyderabad Mall",
+      "osm": "way/311388388",
+      "height": 28.9,
+      "evidence": "measured",
+      "source": "NASA ICESat-2, ATL03, 12 November 2019, 152 photons on the roof (pipeline/khanamet/laser.json)"
+    }
+  ],
+  "facts": [
+    {
+      "what": "Outline",
+      "value": "As mapped, with the round corner towards the junction.",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/311388388"
+    },
+    {
+      "what": "Walls",
+      "value": "Grey-beige stone panels above, a white screen with slanting joints below, a dark gap between them; a white parapet and a stair house on the roof.",
+      "evidence": "counted",
+      "source": "https://commons.wikimedia.org/wiki/File:360_degree_view_Nexus_Forum_Junction_KPHB_Nov_2025.jpg (Tushar0034, November 2025, CC BY-SA 4.0)"
+    },
+    {
+      "what": "Height of the gap",
+      "value": "15.5 m, by its share of the wall in the picture.",
+      "evidence": "estimated",
+      "source": "the same picture"
+    },
+    {
+      "what": "Far sides, doors behind the trees",
+      "value": "Drawn like the sides that the picture shows.",
+      "evidence": "guess",
+      "source": "no picture"
+    },
+    {
+      "what": "Sign",
+      "value": "Left out: the name of the mall is a company mark.",
+      "evidence": "counted",
+      "source": "docs/ACCURACY.md"
+    }
+  ]
+}
