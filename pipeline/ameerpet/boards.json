@@ -1330,54 +1330,6 @@
 "sure": "yes"
 },
 {
-"id": "w356480509",
-"x": 7739.1,
-"z": 771.1,
-"name": "Ishan ENT Centre",
-"kind": "amenity=clinic",
-"floor": 0,
-"wide": 7,
-"colors": [
-"white",
-"blue"
-],
-"seen": "2025-06",
-"photo": "971742301539026",
-"sure": "yes"
-},
-{
-"id": "w356480509",
-"x": 7740.9,
-"z": 763.3,
-"name": "Vivekananda Hospital",
-"kind": "amenity=hospital",
-"floor": 0,
-"wide": 8,
-"colors": [
-"blue",
-"white"
-],
-"seen": "2025-06",
-"photo": "1333606627739039",
-"sure": "yes"
-},
-{
-"id": "w356480509",
-"x": 7740.7,
-"z": 764.3,
-"name": "SEW Infrastructure Ltd",
-"kind": "office=company",
-"floor": 4,
-"wide": 12,
-"colors": [
-"black",
-"white"
-],
-"seen": "2025-06",
-"photo": "971742301539026",
-"sure": "yes"
-},
-{
 "id": "w356480677",
 "x": 7726.0,
 "z": 831.1,

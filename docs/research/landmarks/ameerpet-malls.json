@@ -1,6 +1,6 @@
 {
  "id": "ameerpet-malls",
- "note": "Model: src/landmarks/ameerpet-malls (galleria.ts, satyam.ts, central.ts, platinum.ts, tycoon.ts, common parts in kit.ts). Heights are metres above the sea less 560 m unless a height above the street is named.",
+ "note": "Model: src/landmarks/ameerpet-malls (galleria.ts, satyam.ts, central.ts, platinum.ts, tycoon.ts, brothers.ts, begumpet.ts, snehalata.ts, common parts in kit.ts). Heights are metres above the sea less 560 m unless a height above the street is named.",
  "osm": [
   "way/630918550",
   "way/1349067159",
@@ -11,7 +11,8 @@
   "way/232038381",
   "way/733460027",
   "way/357464053",
-  "way/357464248"
+  "way/357464248",
+  "way/356480509"
  ],
  "parts": [
   {
@@ -53,6 +54,10 @@
   {
    "name": "The Westside house",
    "osm": "way/357464248"
+  },
+  {
+   "name": "Snehalata",
+   "osm": "way/356480509"
   }
  ],
  "facts": [
@@ -251,6 +256,25 @@
    "unit": "m",
    "evidence": "measured",
    "source": "Open Buildings 2.5D Temporal, 2023"
+  },
+  {
+   "what": "Snehalata: four storeys of sun shades between bands of rose panels over a row of shops 3 m above the street, brick pier at the corner, stair of blue glass, brown canopy with the name; order and widths of the parts",
+   "value": "+-10 %",
+   "evidence": "measured",
+   "source": "Mapillary 971742301539026, 1333606627739039, 594914883103195 (June 2025), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Snehalata: height of the house",
+   "value": 19.5,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Open Buildings 2.5D Temporal, 2023 (19.1), and the same photos"
+  },
+  {
+   "what": "Snehalata: names on its boards",
+   "value": "Ishan ENT Centre, Vivekananda Hospital, SEW Infrastructure, Oriental Insurance, a car showroom",
+   "evidence": "measured",
+   "source": "Mapillary 971742301539026, 1333606627739039, 594914883103195 (June 2025), CC BY-SA 4.0, looked at only"
   }
  ],
  "guess": [
@@ -260,7 +284,8 @@
   "My Home Tycoon: the upper four rows, hidden by the metro, the other sides and the roof",
   "Value Zone / Platinum Cinemas: three sides, roof; the name on the upper wall stands there in Telugu",
   "R.S. Brothers: height of the steps, lower right part of the front, storey on the roof, other sides",
-  "Begumpet houses: ground floors behind the parapet of the flyover, sides away from it, roofs, what the posters show"
+  "Begumpet houses: ground floors behind the parapet of the flyover, sides away from it, roofs, what the posters show",
+  "Snehalata: southern side beyond its first 8 m, north and west, roof, what stands under the canopy"
  ],
  "unknown": [
   "How much of the signs changed after the photos"

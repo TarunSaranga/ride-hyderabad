@@ -8,9 +8,10 @@ import { TEX } from '../../core/texindex.ts'
 import { inWorld, walls } from '../hitex/site.ts'
 import { type Board, DARK, type Point, STEEL, W, type Wall, wall, WHITE } from './kit.ts'
 
-const PLAIN: Look = { tex: TEX.plaster_clean, col: 0xb7b1a6, rough: .85, age: .5 }, ROOF: Look = { tex: TEX.concrete, col: 0xa5a29b, rough: .9, age: .5 }, field = (col: number): Look => ({ col, rough: .45, glow: .12 })
+const PLAIN: Look = { tex: TEX.plaster_clean, col: 0xb7b1a6, rough: .85, age: .5 }
+export const ROOF: Look = { tex: TEX.concrete, col: 0xa5a29b, rough: .9, age: .5 }, field = (col: number): Look => ({ col, rough: .45, glow: .12 })
 /** Rows of small windows on a wall that nobody has seen. */
-const plain = (m: Mesher, a: Point, b: Point, y0: number, y1: number, fine: boolean, look = PLAIN) => wall(m, a, b, k => { k.p(look, 0, k.w, y0, y1, 0); if (!fine || k.w < 6) return; const n = Math.round(k.w / 4.4), r = Math.floor((y1 - y0 - 5) / 3.9); for (let f = 0; f < r; f++) for (let i = 0; i < n; i++) { const u = (i + .5) * k.w / n; k.g(0x5a686d, u - 1, u + 1, y0 + 5 + f * 3.9, y0 + 6.5 + f * 3.9, .03, 2, 1, i * 7 + f, { rooms: 1, spandrel: 0, mirror: .4, lit: .4 }) } })
+export const plain = (m: Mesher, a: Point, b: Point, y0: number, y1: number, fine: boolean, look = PLAIN) => wall(m, a, b, k => { k.p(look, 0, k.w, y0, y1, 0); if (!fine || k.w < 6) return; const n = Math.round(k.w / 4.4), r = Math.floor((y1 - y0 - 5) / 3.9); for (let f = 0; f < r; f++) for (let i = 0; i < n; i++) { const u = (i + .5) * k.w / n; k.g(0x5a686d, u - 1, u + 1, y0 + 5 + f * 3.9, y0 + 6.5 + f * 3.9, .03, 2, 1, i * 7 + f, { rooms: 1, spandrel: 0, mirror: .4, lit: .4 }) } })
 
 // --- The house of the Tanishq store
 const TA: Point = [7787.3, 775.5], TM: Point = [7779.3, 805], TC: Point = [7773, 825.5], TE: Point = [7800.5, 825], TN: Point = [7809.3, 780.4], TR = [TA, TM, TC, TE, TN], TF = -33.3, TAT: Point = [7790, 802]
@@ -70,5 +71,5 @@ const westside = (fine: boolean) => (m: Mesher) => {
   wall(m, SD, SA, k => { k.p({ tex: TEX.concrete, col: 0xa9a6a1, rough: .85, age: .55 }, 0, k.w, SF - 1.5, -17.6, 0); if (fine) for (const u of [16, 38]) k.b({ tex: TEX.galvanised, col: 0x9b9d9c, rough: .6 }, u, u + 5, -29, -27, 1.4, 1.4, '') }); wall(m, SB, SC, k => { k.p(SLAB, 0, k.w, SF - 1.5, -17, 0); k.g(0x7f8a8c, 3, k.w - 6, SF + .3, -30.4, .05, 22, 1, 351, { rooms: 2, spandrel: 0, mirror: .3, lit: .8 }) }); plain(m, SC, SD, SF - 1.5, -17, fine)
   m.look(ROOF).cap(SR, -17.6); m.look({ tex: TEX.corrugated, col: 0x9ea2a4, rough: .55, metal: .3, age: .3 }).prism([[7785, 886.6], [7781, 898], [7811, 909.5], [7818, 886.5]], -17.6, 3)
 }
-const house = (id: string, name: string, at: Point, r: number, ring: Point[], y0: number, y1: number, f: (fine: boolean) => (m: Mesher) => void): Landmark => ({ id, name, at, r, reach: 270, far: inWorld(at, f(false)), near: inWorld(at, f(true)), solids: s => walls(s, ring, y0, y1) })
+export const house = (id: string, name: string, at: Point, r: number, ring: Point[], y0: number, y1: number, f: (fine: boolean) => (m: Mesher) => void): Landmark => ({ id, name, at, r, reach: 270, far: inWorld(at, f(false)), near: inWorld(at, f(true)), solids: s => walls(s, ring, y0, y1) })
 export const begumpet: Landmark[] = [house('tanishq-begumpet', 'The house of the Tanishq store', TAT, 36, TR, TF - 1, TF + 19, jewel), house('oasis-centre', 'Oasis Centre', OAT, 46, OR, OF - 1, -11, oasis), house('westside-begumpet', 'The Westside house in Begumpet', SAT, 42, SR, SF - 1, -17, westside)]
