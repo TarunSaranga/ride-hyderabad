@@ -26,11 +26,13 @@ export function typeFor(kind: string, u: number): number {
   return u < 0.4 ? K.HATCH : u < 0.68 ? K.SEDAN : u < 0.8 ? K.SEDAN + 1 : u < 0.9 ? K.SUV : K.SUV + 3
 }
 /** Sorts the marks into stands on links and rows that stay. */
-export const sortMarks = (net: Net, found: Found[]) => net.plain(() => sort(net, found))
-function sort(net: Net, found: Found[]): { stands: Stand[]; rows: Row[] } {
-  const stands: Stand[] = [], rows: Row[] = [], near: number[] = [], stamp = new Int32Array(net.nLinks), p = { x: 0, y: 0, z: 0, tx: 0, tz: 0, lo: 0, hi: 0, slope: 0 }; let tick = 0, no = 0
-  for (const { kind, key, m } of found) {
-    if (kind === 'gate') continue; const a = m.h * Math.PI / 180, hx = Math.sin(a), hz = -Math.cos(a), W = WAIT[kind]; let link = -1, at = 0, off = 0.5, on = false; near.length = 0; net.linksNear(m.x, m.z, 30, near, stamp, ++tick)
+export function sortMarks(net: Net, found: readonly Found[]): { stands: Stand[]; rows: Row[] } { const stands: Stand[] = [], rows: Row[] = []; for (const _ of sortNew(net, found, () => true, stands, rows)); return { stands, rows } }
+/** The same for some of them, a mark at a time: what they become is added to both lists. */
+export function* sortNew(net: Net, found: readonly Found[], some: (m: Mark) => boolean, stands: Stand[], rows: Row[]): Generator<void> {
+  const near: number[] = [], stamp = new Int32Array(net.nLinks), p = { x: 0, y: 0, z: 0, tx: 0, tz: 0, lo: 0, hi: 0, slope: 0 }; let tick = 0, no = 0
+  for (const f of found) { no++; if (f.kind !== 'gate' && some(f.m)) { net.plain(() => one(f)); yield } }
+  function one({ kind, key, m }: Found) {
+    const a = m.h * Math.PI / 180, hx = Math.sin(a), hz = -Math.cos(a), W = WAIT[kind]; let link = -1, at = 0, off = 0.5, on = false; near.length = 0; net.linksNear(m.x, m.z, 30, near, stamp, ++tick)
     for (const l of near) {
       if (net.con[l]) continue; let b = 1e9, s = 0, d = 0, y = 0, lo = 0, hi = 0, c = 0; for (let q = 0; q <= net.len[l]; q += 0.5) { net.at(l, q, 0, p); const D = Math.hypot(p.x - m.x, p.z - m.z); if (D < b) { b = D; s = q; d = (m.x - p.x) * -p.tz + (m.z - p.z) * p.tx; y = p.y; lo = p.lo; hi = p.hi; c = p.tx * hx + p.tz * hz } }
       if (m.y !== undefined && Math.abs(y - m.y) > 2 || b > Math.abs(d) + 0.6) continue; const o = Math.max(lo - d, d - hi, 0); if (o > 0.5) continue; on = true; if (c > 0.8 && o < off) { off = o; link = l; at = s }
@@ -38,11 +40,10 @@ function sort(net: Net, found: Found[]): { stands: Stand[]; rows: Row[] } {
     if (W && link >= 0) {
       const gap = m.gap ?? W.gap, front = Math.min(at + (m.n - 1) / 2 * gap, net.len[link] - 4), spots: number[] = []
       for (let k = 0; k < m.n; k++) { const s = front - k * gap; if (s < 6) break; if (!stands.some(q => q.link === link && q.at.some(v => Math.abs(v - s) < (gap + (q.m.gap ?? WAIT[q.kind].gap)) / 2))) spots.push(s) }
-      if (spots.length) { stands.push({ key, kind, link, x: m.x, z: m.z, at: Float32Array.from(spots), who: new Int16Array(spots.length).fill(-1), m, full: false }); continue }
+      if (spots.length) { stands.push({ key, kind, link, x: m.x, z: m.z, at: Float32Array.from(spots), who: new Int16Array(spots.length).fill(-1), m, full: false }); return }
     }
-    const S = STAY[kind] ?? { gap: W?.gap ?? 5, beside: false }, xy = places(m, S.gap, S.beside ? m.h + 90 : m.h), list: Still[] = [], id = 7001 + no++
+    const S = STAY[kind] ?? { gap: W?.gap ?? 5, beside: false }, xy = places(m, S.gap, S.beside ? m.h + 90 : m.h), list: Still[] = [], id = 7000 + no
     for (let k = 0; k * 2 < xy.length; k++) { const u = (q: number) => hash2(id, k * 8 + q) / 4294967296; if (kind !== 'trucks' && u(1) < 0.1) continue; list.push({ x: xy[k * 2], z: xy[k * 2 + 1], y: m.y, h: a + (S.beside ? (u(2) - 0.5) * 0.2 : (u(2) - 0.5) * 0.05), type: typeFor(kind, u(3)), seed: u(4), road: on, box: kind === 'delivery' }) }
     if (list.length) rows.push({ x: m.x, z: m.z, m, list })
   }
-  return { stands, rows }
 }
