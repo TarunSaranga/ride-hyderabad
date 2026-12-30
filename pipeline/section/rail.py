@@ -156,7 +156,7 @@ def line(facts, R):
     height = lambda q: float(np.interp(main.project(q), s, y))
     for (day, _), (h, u, sd) in sorted(seen.items(), key=lambda t: t[1][1]): q = main.interpolate(u); print(f'  laser {day} at {q.x:.0f}, {q.y:.0f}: stones {h:.1f}, rails here {np.interp(u, s, y):.1f}, ground of the map {float(g.at(q.x, q.y)):.1f}')
     print(f'{len(T)} tracks, {sum(t.length for t in T):.0f} m; rails {y.min():.1f} to {y.max():.1f}, steepest {np.abs(np.diff(y)/np.diff(s).clip(1)).max():.2%}; above the ground {np.min(y-land):.1f} to {np.max(y-land):.1f} m')
-    roads = json.loads(Path(geo.WORLD, 'roads.json').read_text())['edges']; gaps, over = [], []
+    roads = json.loads(Path(geo.WORLD, 'roads.json').read_text())['edges']; gaps, over, cross = [], [], []
     for e in roads:
         q = np.array(e['pts']); l = LineString(q[:, [0, 2]])
         if e['bridge'] and l.intersects(main): p = shapely.get_parts(l.intersection(main))[0]; over.append(dict(x=round(p.x, 1), z=round(p.y, 1), floor=round(float(np.interp(l.project(p), geo.cum(q[:, [0, 2]]), q[:, 1])), 2)))
@@ -164,14 +164,28 @@ def line(facts, R):
         for p in shapely.get_parts(l.intersection(main)):
             k = np.hypot(q[:, 0]-p.x, q[:, 2]-p.y).argmin(); a, c = q[max(k-1, 0), [0, 2]], q[min(k+1, len(q)-1), [0, 2]]; h = height(p)-float(np.interp(l.project(p), geo.cum(q[:, [0, 2]]), q[:, 1])); d = (c-a)/np.hypot(*(c-a))
             print(f"  {e['cls']} {e['name']} at {p.x:.0f}, {p.y:.0f}: {h:.1f} m below the rails", '' if h > BRIDGE else '(too little to pass below)')
+            if abs(h) < .8 and e['cls'] != 'foot': u = main.project(p); t = main.interpolate(min(u+1, main.length)), main.interpolate(max(u-1, 0)); cross.append([round(p.x, 1), round(p.y, 1), round((e['w']/2+.8)/max(abs((t[0].x-t[1].x)*d[1]-(t[0].y-t[1].y)*d[0])/2, .4), 1)])
             if h <= BRIDGE: continue
             gaps.append(dict(x=round(p.x, 1), z=round(p.y, 1), w=round(e['w'], 1), dir=[round(float(v), 3) for v in d], floor=round(height(p)-h, 2)))
             # Below a yard the bank is so wide that the road may bend under it: how far its edges reach along the main track, before and behind the crossing, over the whole width of the bank.
             bank = shapely.union_all([t.buffer(9) for t in T]).intersection(p.buffer(45)); on_ = [o for o in roads if o['name'] == e['name'] and o['cls'] == e['cls'] and not o['bridge'] and {o['a'], o['b']} & {e['a'], e['b']}]
-            lane = shapely.union_all([LineString([(v[0], v[2]) for v in o['pts']]).buffer(o['w']/2, cap_style='flat') for o in on_ if o is e or abs(np.dot(d, (lambda v: (v[-1]-v[0])/max(np.hypot(*(v[-1]-v[0])), .1))(np.array(o['pts'])[:, [0, 2]]))) > .7]).intersection(bank); lane = max(shapely.get_parts(lane), key=lambda q: q.area)
+            lane = shapely.union_all([LineString([(v[0], v[2]) for v in o['pts']]).buffer(o['w']/2, cap_style='flat') for o in on_ if o is e or abs(np.dot(d, (lambda v: (v[-1]-v[0])/max(np.hypot(*(v[-1]-v[0])), .1))(np.array(o['pts'])[:, [0, 2]]))) > .7]).intersection(bank); lane = min(shapely.get_parts(lane), key=lambda q: (round(q.distance(p), 1), -q.area))      # of a divided road the half that crosses here
             u = [main.project(Point(c)) for c in lane.exterior.coords]; m = main.project(p); r = [round(m-min(u)+.4, 1), round(max(u)-m+.4, 1)]
             if max(r) > e['w']/2+1.2: gaps[-1]['reach'] = r; print('    its edges reach', *r, 'm along the line')
     for (x, z), w, d, floor in getattr(facts, 'gaps', []): gaps.append(dict(x=x, z=z, w=w, dir=[round(v/float(np.hypot(*d)), 3) for v in d], floor=floor))
+    # Where a carriageway, or the deck of a flyover, lies 2.9 m beside a track, no mast of the overhead line can stand (`bare`); where a road crosses on the level of the rails, the bank is open (`cross`: x, z, half its width along the line).
+    bare = []
+    for e in roads:
+        q = np.array(e['pts']); l = LineString(q[:, [0, 2]])
+        if e['cls'] == 'foot' or e['tunnel'] or l.distance(every) > e['w']/2+3.6: continue
+        lane, u = l.buffer(e['w']/2+.5, cap_style='flat'), geo.cum(q[:, [0, 2]])
+        for t in T:
+            for side in (-2.9, 2.9):
+                for part in shapely.get_parts(t.offset_curve(side).intersection(lane)):
+                    if part.geom_type != 'LineString': continue
+                    for v in np.arange(0, part.length+1, 2.):
+                        p = part.interpolate(min(v, part.length)); y_ = float(np.interp(l.project(p), u, q[:, 1]))
+                        if height(p)-4.5 < y_ < height(p)+8: bare.append([round(p.x, 1), round(p.y, 1)])
     plats = [Polygon(geo.way_xz(w)) for name in ('roads', 'land') for w in geo.load_osm(name) if w['tags'].get('railway') == 'platform' and len(w.get('geometry') or []) > 3]
     plats = [p for i, p in enumerate(plats) if zone.contains(p.centroid) and not any(p.equals_exact(o, .1) for o in plats[:i]) and (not hasattr(facts, 'take') or main.distance(p) < 12)]
     here = box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1).buffer(-.1); plats = [max(getattr(p.intersection(here), 'geoms', [p.intersection(here)]), key=lambda q: q.area) for p in plats]      # the tracks end at the border, so the platform does too: a slanting end of it stood a metre outside
@@ -212,7 +226,7 @@ def line(facts, R):
             far = np.clip((shapely.distance(main, shapely.points(q))-6)/yard, 0, 1); u = geo.cum(q); land = np.interp(np.arange(0, u[-1]+8, 8.), u, g.at(q[:, 0], q[:, 1])); land = np.interp(u, np.arange(0, u[-1]+8, 8.), gaussian_filter1d(land, 6, mode='nearest')); h = np.where(land+.8 < h, h*(1-far)+(land+.8)*far, h)
         return np.c_[q, h]
     out = dict(tracks=[dict(id=chr(97+i) if i < 26 else 'z'+chr(71+i), p=[[round(float(v), 2) for v in p] for p in heights(t)]) for i, t in enumerate(T)], gaps=gaps, over=over,
-               platforms=[q for p in plats for q in halves(p)] if len(T) > 4 and not yard else [strip(p) for p in plats], laser=len(seen))
+               platforms=[q for p in plats for q in halves(p)] if len(T) > 4 and not yard else [strip(p) for p in plats], laser=len(seen), **({'bare': bare} if bare else {}), **({'cross': cross} if cross else {}))
     f = Path(geo.ROOT, 'src/landmarks', getattr(facts, 'name', None) or f'{geo.AREA}-rail', 'line.json'); f.parent.mkdir(exist_ok=True)
     f.write_text('{\n'+',\n'.join(f'"{k}": '+('[\n'+',\n'.join(json.dumps(q, separators=(',', ':')) for q in v)+'\n]' if isinstance(v, list) and v else json.dumps(v)) for k, v in out.items())+'\n}\n'); print(f, len(gaps), 'bridges,', len(plats), 'platforms')
 

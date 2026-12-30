@@ -60,6 +60,16 @@ def behind(q, y, h, cell=16):
     out = [[int(a + i), int(c + j)] for j, i in zip(*np.nonzero(binary_dilation(on, np.ones((3, 3), bool)) & ~on)) if low[j * 4:j * 4 + 5, i * 4:i * 4 + 5].any()]
     return {'dry': out} if out else {}
 
+def walled(q, walls):
+    """Strips along a wall that stands in the lake (`walls(E)` in a section's local.py): the ground is left out there and its lattice keeps the height of the wall's top, so the game is told that the water is deep right up to the wall.
+    5 m wider than the strip, because heights are read between points 4 m apart; under the wall's own ground nobody sees it. In pieces of 64 m."""
+    import shapely
+    g = walls.buffer(5).simplify(.3)
+    if g.is_empty or not g.intersects(q): return {}
+    x0, z0, x1, z1 = g.bounds; out = [p for x in np.arange(math.floor(x0 / 64), x1 / 64) for z in np.arange(math.floor(z0 / 64), z1 / 64) for p in [g.intersection(shapely.box(x * 64, z * 64, x * 64 + 64, z * 64 + 64))] if p.area > .1]
+    return {'wall': [[[round(a, 1), round(b, 1)] for a, b in p.exterior.coords[:-1]] for m in out for p in getattr(m, 'geoms', [m]) if p.geom_type == 'Polygon']}
+
+
 def tables():
     c = Clock(); L, P = load('level'), load('polys'); os.makedirs(WORLD, exist_ok=True)
     P['decks'] = [d for d in P['decks'] if not d.get('given')]      # those of a neighbouring area stand in its own table
@@ -72,10 +82,11 @@ def tables():
         heights['waters'] = bounds
     dump('height.json', heights)
     W = []; mats = getattr(own('facts'), 'MATS', {}) if AREA != 'hitec' else {}      # lakes with beds of floating plants: no mud there (shores in src/ground/index.ts)
+    walls = getattr(own('local'), 'walls', None) if AREA != 'hitec' else None; walls = walls(L['edges']) if walls else None
     for w in L['water']:
         if w.get('given'): continue
         g = w['poly'].simplify(.3)
-        for q in getattr(g, 'geoms', [g]): W.append({'name': w['name'], 'y': w['y'], 'rings': [[[r2(x), r2(z)] for x, z in r.coords[:-1]] for r in [q.exterior, *q.interiors]], **behind(q, w['y'], L['h']), **({'mats': 1} if w['name'] in mats else {})})      # one entry a pond: the first ring is its shore, the others are islands
+        for q in getattr(g, 'geoms', [g]): W.append({'name': w['name'], 'y': w['y'], 'rings': [[[r2(x), r2(z)] for x, z in r.coords[:-1]] for r in [q.exterior, *q.interiors]], **behind(q, w['y'], L['h']), **({'mats': 1} if w['name'] in mats else {}), **(walled(q, walls) if walls is not None else {})})      # one entry a pond: the first ring is its shore, the others are islands
     dump('water.json', W)
     E, nodes = L['edges'], L['nodes']; keep = [i for i, e in enumerate(E) if not e['out']]; ei = {i: k for k, i in enumerate(keep)}; ni, N, ny = {}, [], {}
     for i in keep:

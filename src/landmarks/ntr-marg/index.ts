@@ -10,7 +10,7 @@ const RED: Look = { col: 0xa8232f, rough: .5, metal: .15, age: .35 }, IRON: Look
 type P3 = readonly [number, number, number]
 
 // ---- the bridge: its own frame has x from the land (south) to the lake (north), z along the road towards the Secretariat
-const A: [number, number] = [9162.1, 2646.4], B: [number, number] = [9165.2, 2617.6], L = Math.hypot(B[0] - A[0], B[1] - A[1]), U = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], MID: [number, number] = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], FLOOR = 6.1, HIGH = 2.5, WIDE = 1.15, PIER = 1.6
+const A: [number, number] = [9162.1, 2646.4], B: [number, number] = [9165.2, 2617.6], L = Math.hypot(B[0] - A[0], B[1] - A[1]), U = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], MID: [number, number] = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], FLOOR = 6.1, HIGH = 2.5, WIDE = 1.15, PIER = -.7
 const to = (x: number, z: number): [number, number] => [MID[0] + U[0] * x - U[1] * z, MID[1] + U[1] * x + U[0] * z]
 function bridge(m: Mesher, y: number, drop: number, near: boolean) {
   const h = L / 2, n = 14, Y = y + FLOOR, X = (i: number) => -h + L * i / n; m.look(RED)

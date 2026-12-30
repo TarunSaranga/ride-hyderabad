@@ -38,6 +38,11 @@ def surfaces(E, ln, R):
     return [('asphalt', gap)], [('hole', Polygon(r).buffer(0)) for r in _paved('ntr-marg', 'hole')] + [('kerb', N.intersection(p.buffer(.8))) for p in marg] + [('footpath', p.difference(N)) for p in marg] + [('kerb', _S['kerb_w']), ('kerb', _S['kerb_e']), ('footpath', _S['walk_w']), ('footpath', _S['walk_e']), ('soil', _S['bed']), ('hole', _S['wall'])]
 
 
+def walls(E):
+    """Where the wall of Tank Bund and that of NTR Marg's walk stand in the lake: water right up to them."""
+    return shapely.union_all([strips(E)['wall'], *(Polygon(r).buffer(0) for r in _paved('ntr-marg', 'hole'))])
+
+
 # The Secretariat: paved court between the fence along NTR Marg and the lane behind it (OpenStreetMap has its lawns, drives and car parks). guess: paved wherever the map has no lawn
 COURT = [(9083, 2984), (9376, 2982), (9380, 3110), (9381, 3262), (9084, 3264)]
 TEMPLES = [(9086, 3272), (9380, 3272), (9381, 3318), (9086, 3322)]      # temple, mosque and shops beside it

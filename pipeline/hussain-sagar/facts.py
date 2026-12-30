@@ -63,6 +63,8 @@ def _bund(E, c):
 
 
 def shape(E, pos, split, c):
+    import numpy as np
+    import shapely
     from shapely import LineString
     from section.dual import spread
     from section.metro import _straight, _tracks
@@ -70,16 +72,28 @@ def shape(E, pos, split, c):
     n = len(E); E[:] = [e for e in E if e.get('given') or not FOOT & set(e['ways'])]; c('foot bridges left to the stations:', n - len(E))
     for e in E:
         if not e.get('given'): e['name'] = NAMES.get(' '.join((e['name'] or '').lower().split()), e['name'])
+    for e in E:
+        w = set(e['ways'])
+        if e.get('given'): continue
+        # foot paths beside Necklace Road, 4 m from its lane, over streams that the road crosses on a low culvert; the last metres of Khairatabad Flyover, where its ramp lies on the ground already and one lane turns off
+        if w & {178744432, 178744428} or w == {209298785} or w == {176414373} and LineString(e['p']).length < 40: e.update(bridge=False, layer=0)
+        # the drive before the Secretariat's eastern porch runs under it, between its two rows of columns; the map has it 5 m further out (guess: that it bends)
+        if 1419437488 in w: p = shapely.get_coordinates(LineString(e['p']).segmentize(4.)); p[:, 0] -= 5. * np.clip(np.minimum(p[:, 1] - 3085, 3162 - p[:, 1]) / 14, 0, 1); e['p'] = p
     _bund(E, c)
     # The piers stand in a planted divider between black and white kerbs, three lanes on each side (photos of 10 January 2019, 8 March 2020 and 14 April 2026; +-.7 m)
     line = max((LineString(_straight(p, *METRO['stations'][0][:2])) for _, p in _tracks()), key=lambda l: l.length); around(E, pos, c, line, [dict(names=('Lakdi-ka-pul Road',), on=(0, line.length), aside=6.2, w=9.4, lanes=3)])
     # Tank Bund is one carriageway of 14 m with two white lines along its middle, two lanes for each way (street photos of October 2025; +-.7 m each half)
     E = spread(E, pos, c, [dict(names=(BUND,), w=7., lanes=2, median=0., where=lambda x, z: 1440 < z < 3090),
                               dict(names=('NTR Marg',), w=9.6, lanes=3, median=.7, where=lambda x, z: 2560 < z < 3290 and x < 9420),
+                              dict(names=('Telugu Talli Flyover',), bridge=True, w=7.2, lanes=2, median=.75),      # the map's two lines come within 5.5 m of each other in its bend
                               dict(names=('Necklace Road',), w=7.2, lanes=2, median=2.4)])
     for e in E:
         if e.get('twin'): e.update(w=7.2, w0=7.2, fix=True)      # the two halves touch
         if e['name'] == 'Telugu Talli Flyover' and e['oneway'] and not e.get('given'): e.update(w=7.2, w0=7.2, lanes=2, fix=True)      # guess: two lanes each way of 3.6 m, its middle lines lie 8 m apart
+    # what is left between kerb and ramp, two lanes: Secretariat Road on both sides of Telugu Talli Flyover's western end, Indira Park Road beside the steel bridge
+    for e in E:
+        w = next((v for k, v in {312539051: 7.4, 313220788: 7., 570709695: 7.1}.items() if k in e['ways']), None)
+        if w and e['w'] > w and not e.get('given') and not e['bridge']: e.update(w=w, w0=w, lanes=2)      # the common step narrows them further where they need it
     return E
 
 
@@ -202,7 +216,7 @@ POTS = {'Khairatabad Flyover': (3.1, 9, (8480., 2482.))}
 
 
 def deck_more(o):
-    if o['name'] == 'Khairatabad Flyover': o.update(median=1, rail='beams-grey')
+    if o['name'] == 'Khairatabad Flyover': o.update(median=1, rail='beams-grey')      # guess: the divider runs to both ends
     if o['name'] == 'Telugu Talli Flyover': o.update(paint=3, tone='sand', art=True, median=1)
 
 

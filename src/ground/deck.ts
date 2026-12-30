@@ -132,10 +132,10 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
   // ---- where other decks and roads run, for merging lanes and for standing piers clear of traffic
   const near = new Map<number, [number, number][]>(), key = cellOf
   decks.forEach((d, i) => { for (let k = 0; k + 1 < d.pts.length; k++) { const a = d.pts[k], b = d.pts[k + 1], r = d.w / 2 + 2; for (let x = Math.min(a[0], b[0]) - r; x <= Math.max(a[0], b[0]) + r + 15.9; x += 16) for (let z = Math.min(a[2], b[2]) - r; z <= Math.max(a[2], b[2]) + r + 15.9; z += 16) { const q = key(x, z), l = near.get(q); if (l) l.push([i, k]); else near.set(q, [[i, k]]) } } })
-  /** The closest other deck at a point and about the same height. */
-  const beside = (x: number, y: number, z: number, not: number, tol = 1.3) => {
+  /** The closest other deck at a point and about the same height; `just`: only this one is asked. */
+  const beside = (x: number, y: number, z: number, not: number, tol = 1.3, just = -1) => {
     let best: { i: number; d: number; dx: number; dz: number; w: number; y: number; end: boolean } | null = null
-    for (const [i, k] of near.get(key(x, z)) ?? []) { if (i === not) continue; const p = decks[i].pts, a = p[k], b = p[k + 1], ex = b[0] - a[0], ez = b[2] - a[2], L2 = ex * ex + ez * ez || 1e-6, raw = ((x - a[0]) * ex + (z - a[2]) * ez) / L2, t = Math.max(0, Math.min(1, raw)), yy = a[1] + (b[1] - a[1]) * t; if (Math.abs(yy - y) > tol) continue
+    for (const [i, k] of near.get(key(x, z)) ?? []) { if (i === not || just >= 0 && i !== just) continue; const p = decks[i].pts, a = p[k], b = p[k + 1], ex = b[0] - a[0], ez = b[2] - a[2], L2 = ex * ex + ez * ez || 1e-6, raw = ((x - a[0]) * ex + (z - a[2]) * ez) / L2, t = Math.max(0, Math.min(1, raw)), yy = a[1] + (b[1] - a[1]) * t; if (Math.abs(yy - y) > tol) continue
       const D = Math.hypot(x - a[0] - ex * t, z - a[2] - ez * t), l = Math.sqrt(L2); if (!best || D - decks[i].w / 2 < best.d - best.w / 2) best = { i, d: D, dx: ex / l, dz: ez / l, w: decks[i].w, y: yy, end: raw !== t && (k === 0 && raw < 0 || k + 2 === p.length && raw > 1) } }
     return best
   }
@@ -167,7 +167,8 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
       for (const [m, at] of [[two, 0], [end, len]] as const) if (m.length) { const o = Math.max(...m.map(q => decks[q[0]].w)) / 2 /* where several meet, the widest of them */, t = Math.min(1, Math.abs(cum[k] - at) / 10); if (o < hw) hl = hr = Math.min(hl, o + (hw - o) * t) }
       const row: Row = { x: p[k][0], y: p[k][1], z: p[k][2], s: cum[k], dx, dz, hl, hr, el: hw, er: hw, jl: false, jr: false, bl: true, br: true, g: height(p[k][0], p[k][2]) }
       for (const side of [-1, 1]) { const h = side < 0 ? hl : hr, ex = row.x - dz * side * h, ez = row.z + dx * side * h, o = beside(ex, row.y, ez, id); if (!o || o.end || o.d > o.w / 2 - 0.02) continue
-        const c = beside(row.x, row.y, row.z, id, 2), dot = o.dx * dx + o.dz * dz
+        // at a joint the part that goes on lies closest, but it is no neighbour: the room is shared with the deck on this side
+        let c = beside(row.x, row.y, row.z, id, 2); const dot = o.dx * dx + o.dz * dz; if (c && c.i !== o.i && (two.some(q => q[0] === c!.i) || end.some(q => q[0] === c!.i))) c = beside(row.x, row.y, row.z, id, 2, o.i)
         if (dot < -0.9 && c) { const share = Math.min(h, Math.max(1.5, c.d * d.w / (d.w + c.w) - 0.02)); if (side < 0) { row.hl = row.el = share; row.jl = true } else { row.hr = row.er = share; row.jr = true } } // two directions side by side: each keeps its half, a barrier between
         else if (o.d < o.w / 2 - 0.25) { if (side < 0) row.bl = false; else row.br = false } }
       return row
