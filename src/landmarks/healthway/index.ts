@@ -1,4 +1,4 @@
-// The solar cycle track beside the Outer Ring Road ("Healthway"), opened on 1 October 2023: red lanes under a roof of solar panels. The line comes from pipeline/narsingi/track.py.
+// The solar cycle track beside the Outer Ring Road ("Healthway"), opened on 1 October 2023: red lanes under a roof of solar panels. The line comes from pipeline/section/track.py, one file for each section.
 // What is known and what is a guess: docs/research/landmarks/healthway.json
 import type { Landmark } from '../index.ts'
 import type { Look, Mesher, V3 } from '../../core/mesh.ts'
@@ -7,7 +7,12 @@ import type { Ctx } from '../../core/types.ts'
 import type { Solids } from '../../core/solids.ts'
 import { words } from '../../build/letters.ts'
 import { world } from '../rail.ts'
-import { PIECES, type Piece } from './line.ts'
+import { PIECES as NARSINGI } from './narsingi.ts'
+import { PIECES as FINANCIAL_DISTRICT } from './financial-district.ts'
+
+/** `roof`: under the solar roof; `end`: the last piece of its stretch; `side`: 1 when the service road lies to the right of the direction of the points; `p`: x, z of every pair of posts. */
+export interface Piece { roof: number; end: number; side: number; p: number[][] }
+const PIECES: Piece[] = [...NARSINGI, ...FINANCIAL_DISTRICT]
 
 // Metres from the middle of the track, plus is towards the service road. guess: heights and overhang, from photographs taken on a scooter (height of the roof beside the road 5.1 m +-.5).
 const WIDE = 2.25, ROAD = 2.6, BACK = -2.6, EAVE = 3.15, REAR = -3.45, HIGH = 5.1, LOW = 3.6, LIFT = .035, SPLAY = .34
@@ -59,18 +64,21 @@ function sign(m: Mesher, ctx: Ctx, q: Post, out: number) {
   for (const [a, b, c, d] of [[-.09, 1.96, -.03, 2.05], [-.03, 2.05, .07, 2.05], [-.03, 2.05, 0, 1.96], [0, 1.96, .07, 2.05], [.09, 1.96, .06, 2.09]]) m.bar([a, b, .056], [c, d, .056], .008, .008, 3)
   m.look({ col: 0xe9e7df, rough: .5 }).box(0, 1.5, .03, .62, .2, .03, ''); m.look({ col: 0xb3221c, rough: .5 }); words(m, 'GO SLOW', 0, 1.55, .047, .1, { mid: true }); m.pop()
 }
-/** Not at the border of the section, where the roof goes on into the next one. */
-const inland = (p: number[]) => p[1] > 3590 && p[1] < 7674
+/** Not at a border with a section that is not built yet (Kokapet, Neknampur's south, Nallagandla), where the roof will go on. */
+const inland = (p: number[]) => p[1] < 7674 && p[0] > -5882 && !(p[0] < -3846 && p[1] > 3578)
+/** The roof goes on over the border between two sections: their pieces meet there, and only one of them has the posts. */
+const meets = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1.5, tail = (p: Piece) => p.p[p.p.length - 1]
 export const each: Landmark[] = PIECES.map((p, i) => {
   const c = p.p[p.p.length >> 1], a: [number, number] = [Math.round(c[0]), Math.round(c[1])], r = Math.ceil(Math.max(...p.p.map(q => Math.hypot(q[0] - a[0], q[1] - a[1]))) + 5), N = p.p.length - 1
-  const first = p.roof > 0 && !PIECES.some(q => q !== p && q.roof && q.p[q.p.length - 1][0] === p.p[0][0] && q.p[q.p.length - 1][1] === p.p[0][1])
+  const others = PIECES.filter(q => q !== p && q.roof), before = (q: Piece) => PIECES.indexOf(q) < i, first = p.roof > 0 && !others.some(q => meets(tail(q), p.p[0]) || meets(q.p[0], p.p[0])), last = p.end > 0 && !others.some(q => meets(q.p[0], tail(p)) || meets(tail(q), tail(p)))
+  const from0 = others.some(q => before(q) && meets(q.p[0], p.p[0])) ? 1 : 0, posted = p.end > 0 && !others.some(q => meets(q.p[0], tail(p)) || before(q) && meets(tail(q), tail(p)))      // which of its own ends has posts
   // From afar: the roof and the lanes in lengths of four bays, every post one leaf seen from both sides. This stands in the picture from everywhere, so it is kept to about 80 triangles.
   const afar = world(a, (m, ctx) => { const Q = posts(ctx, p); for (let k = 0; k < N; k += 4) { const e = Math.min(N, k + 4); lanes(m, ctx, p.side, Q[k], Q[e], true); if (p.roof) bay(m, p.side, Q[k], Q[e], true) }
-    if (p.roof) { m.look(steel); Q.forEach((q, k) => { if (k < N || p.end) { const A = at(q, ROAD, q.y - .3, -.2), B = at(q, ROAD, q.y - .3, .2), C = at(q, ROAD, q.y + roofAt(ROAD), .3), D = at(q, ROAD, q.y + roofAt(ROAD), -.3); m.quad(A, B, C, D); m.quad(B, A, D, C) } }) } })
-  const some = (from: number, to: number) => world(a, (m, ctx) => { const Q = posts(ctx, p); for (let k = from; k < to; k++) { lanes(m, ctx, p.side, Q[k], Q[k + 1], false); if (p.roof) { bay(m, p.side, Q[k], Q[k + 1], false); stand(m, ctx, Q[k]) } } if (to === N && p.roof && p.end) stand(m, ctx, Q[N]); if (p.roof) { if (!from && first && inland(p.p[0])) sign(m, ctx, Q[0], -1); if (to === N && p.end && inland(p.p[N])) sign(m, ctx, Q[N], 1) } })
+    if (p.roof) { m.look(steel); Q.forEach((q, k) => { if (k < N ? k >= from0 : posted) { const A = at(q, ROAD, q.y - .3, -.2), B = at(q, ROAD, q.y - .3, .2), C = at(q, ROAD, q.y + roofAt(ROAD), .3), D = at(q, ROAD, q.y + roofAt(ROAD), -.3); m.quad(A, B, C, D); m.quad(B, A, D, C) } }) } })
+  const some = (from: number, to: number) => world(a, (m, ctx) => { const Q = posts(ctx, p); for (let k = from; k < to; k++) { lanes(m, ctx, p.side, Q[k], Q[k + 1], false); if (p.roof) { bay(m, p.side, Q[k], Q[k + 1], false); if (k >= from0) stand(m, ctx, Q[k]) } } if (to === N && p.roof && posted) stand(m, ctx, Q[N]); if (p.roof) { if (!from && first && inland(p.p[0])) sign(m, ctx, Q[0], -1); if (to === N && last && inland(p.p[N])) sign(m, ctx, Q[N], 1) } })
   const STEP = 4, near = Array.from({ length: Math.ceil(N / STEP) }, (_, k) => some(k * STEP, Math.min(N, (k + 1) * STEP)))
   return {
     id: `healthway-${i + 1}`, name: 'Healthway, the solar cycle track', at: a, r, reach: 260, far: afar, near: near[0], parts: near.slice(1),
-    solids(s: Solids, ctx: Ctx) { if (p.roof) posts(ctx, p).forEach((q, k) => { if ((k < N || p.end) && inland(p.p[k])) for (const v of [ROAD, BACK]) { const t = at(q, v, 0); s.addCircle(t[0], t[2], .16, q.y - .4, q.y + 3.4) } }) },
+    solids(s: Solids, ctx: Ctx) { if (p.roof) posts(ctx, p).forEach((q, k) => { if ((k < N ? k >= from0 : posted) && inland(p.p[k])) for (const v of [ROAD, BACK]) { const t = at(q, v, 0); s.addCircle(t[0], t[2], .16, q.y - .4, q.y + 3.4) } }) },
   }
 })

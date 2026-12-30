@@ -1,0 +1,88 @@
+{
+ "id": "waverock",
+ "osm": [
+  "way/386897463",
+  "way/1222714454",
+  "way/1222714453",
+  "way/630847222"
+ ],
+ "iouGate": 0.8,
+ "parts": [
+  {
+   "name": "Tower 1",
+   "osm": "way/386897463",
+   "height": 54.2,
+   "floors": 13,
+   "evidence": "estimated",
+   "source": "open height map of 2023; floors: ten storeys of offices (https://www.constructionworld.in/digital-edition/special-project/The-Green-Wave/1885) over three lower ones, OpenStreetMap says 16",
+   "by": "waverock"
+  },
+  {
+   "name": "Tower 2.1",
+   "osm": "way/1222714454",
+   "height": 86.5,
+   "floors": 19,
+   "evidence": "estimated",
+   "source": "open height map of 2023; floors: up to 19 storeys (https://www.designboom.com/architecture/pei-cobb-freed-partners-waverock/)",
+   "by": "waverock"
+  },
+  {
+   "name": "Tower 2.2",
+   "osm": "way/1222714453",
+   "height": 53.3,
+   "floors": 12,
+   "evidence": "measured",
+   "source": "NASA ICESat-2 laser (pipeline/financial-district/laser.json)",
+   "by": "waverock"
+  },
+  {
+   "name": "Tower 2.3",
+   "osm": "way/630847222",
+   "height": 52,
+   "floors": 12,
+   "evidence": "guess",
+   "source": "as Tower 2.2 beside it; OpenStreetMap says 9 floors",
+   "by": "waverock"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Architects Pei Cobb Freed & Partners; three phases finished in 2010, 2014 and 2017",
+   "value": 3,
+   "evidence": "counted",
+   "source": "https://www.prnewswire.com/news-releases/tishman-speyer-and-gic-sell-major-landmark-office-complex-in-hyderabad-india-300977024.html"
+  },
+  {
+   "what": "The drawings show floors moved along a sine curve; the photographs show straight walls on the west and east of Tower 2.1 and on both long sides of Tower 1, so no waves are modelled",
+   "value": "straight",
+   "evidence": "counted",
+   "source": "drawings: https://www.designboom.com/architecture/pei-cobb-freed-partners-waverock/ ; photographs below"
+  },
+  {
+   "what": "Towers 2.1 to 2.3: light grey stone, upright windows about 1.25 m wide every 2.95 m, two storeys high, a band of stone after every second storey; a closed strip from 26 to 50 % of the west walls, on Tower 2.1 with names; bays of glass at the ends; between the towers lower blocks of dark glass with plants on the roof",
+   "value": "stone",
+   "evidence": "counted",
+   "source": "Wikimedia Commons: Wave rock building, Financial district.jpg (16 January 2022, CC BY-SA 4.0), Waverock buildings in Financial district (1) and (2).jpg (15 September 2019, CC BY-SA 4.0); Mapillary 5977456815683761, 612717017211283, 1429012271259551 (27 April 2023), 954211145352736 (14 March 2020), CC BY-SA 4.0; looked at only"
+  },
+  {
+   "what": "Tower 1: a flat grid of pale printed glass, one blue ribbon to a storey, the top seven metres closed; closed ends of light panels; WAVEROCK on the east wall, accenture on the west wall near the north end",
+   "value": "glass",
+   "evidence": "counted",
+   "source": "Wikimedia Commons: Wave Rock Sez Hyderabad.jpg (23 May 2020, CC0); Mapillary 1429012271259551 (27 April 2023); looked at only"
+  },
+  {
+   "what": "Wall of rubble with the name at the north gate",
+   "value": 1,
+   "evidence": "counted",
+   "source": "Wave Rock Sez Hyderabad.jpg; its place worked out from the place of the camera and the angles in the picture, good to about 3 m"
+  }
+ ],
+ "guess": [
+  "height of the glass blocks between the towers (41 m, about three quarters of the towers beside them in the photograph of 2019)",
+  "fronts of Towers 2.2 and 2.3 to the garden: as Tower 2.1",
+  "number of windows in a wall, from their distance",
+  "walls and names at the foot; the car park under the towers is left out",
+  "names on the wall are those of 2019 and 2020, in plain letters without the firms' marks",
+  "the middle of the closed south end of Tower 2.1: a strip of glass, its width from a photograph at night"
+ ]
+}

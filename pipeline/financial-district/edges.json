@@ -1,0 +1,15 @@
+{
+ "_": ["Read by eye on Mapillary's street photos of June 2020 to October 2026 and on KartaView's drives 10835785 and 11401049 of 2025 (CC BY-SA 4.0, looked at only).",
+       "Office roads there show pink pavers, black iron fences and hedges. Nobody counted along how much of them; \"seen\" holds the two stretches that were followed picture by picture.",
+       "seen: Road No. 2 before Honeywell and WaveRock, nine photographs of 14 March 2020 and 27 April 2023; the road south of WaveRock, five of 27 April 2023.",
+       "guess: the shares, the width of the footpath, few huts and carts before offices (\"trade\"), and that the carriageways of the Ring Road have a hedge behind the kerb all along, as on every photograph of it."],
+ "seen": [
+  {"line": [[-4260, 2113], [-4251, 2119], [-4228, 2130], [-4193, 2151], [-4176, 2162], [-4152, 2177], [-4133, 2189], [-4105, 2205], [-4092, 2214]], "left": 2.2},
+  {"line": [[-4085, 2218], [-4066, 2229], [-4046, 2240]], "left": 0},
+  {"line": [[-3460, 2458], [-3481, 2453], [-3501, 2451], [-3559, 2450], [-3583, 2448]], "left": 0}
+ ],
+ "green": ["Outer Ring Road", "ORR Service Road", "Narsingi - Nanakramguda Service Road"],
+ "share": {"secondary": 0.7, "tertiary": 0.6},
+ "trade": {"secondary": 0.3, "tertiary": 0.4, "primary": 0.2},
+ "empty": {"sheet": 0.35, "plot": 0.25}
+}
