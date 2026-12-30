@@ -13,7 +13,7 @@ export interface Station {
   /** how far the concrete goes from the middle of the canopy: along the front to both sides, towards the road, to the back */ slab?: readonly [number, number, number]
   src: string
 }
-/** Stations that stand near each other share one mesh: eight groups, eight draws. */
+/** Stations that stand near each other share one mesh: a draw for each group. */
 export const GROUPS: readonly { id: string; name: string; at: P; r: number; list: readonly Station[] }[] = [
   { id: 'fuel-west', name: 'HP station, Hitech City Road west', at: [-1853, 33], r: 32, list: [
     { id: 'w356223445', brand: 'HP', x: -1852.9, z: 33.5, f: 218, L: 12, W: 20.4, rows: 2, isl: 7.6, shift: 3, pumps: 1, office: { u: 0, v: -6.2, w: 5.4, d: 2.8 }, slab: [13, 14, 13], board: [-1863.5, 46.2], air: [-1850.6, 20.0], src: 'outline w356223445' }] },
@@ -41,6 +41,11 @@ export const GROUPS: readonly { id: string; name: string; at: P; r: number; list
   { id: 'fuel-kphb', name: 'Petrol stations on NH 65, KPHB', at: [1015, -6572], r: 455, list: [
     { id: 'w341121684', brand: 'IOC', x: 603.7, z: -6673.8, f: 6.5, L: 20.2, W: 12.5, top: 42.6, rows: 1, segs: 2, isl: 7, pumps: 1, office: { u: 0, v: -10.4, w: 18, d: 6.4 }, slab: [13, 9, 8], board: [592.7, -6683.9], air: [612.5, -6665.5], src: 'outline w341121684; front edge, height and price board solved on Mapillary 225398735652772, 238683291362014, 2983977225257022 (7 December 2019), +-0.5 m; guess: pumps, office' },
     { id: 's1423x-6471', brand: 'BP', x: 1427, z: -6473, f: 197, L: 20, W: 14, rows: 2, isl: 8, pumps: 1, slab: [13, 12, 9], board: [1404, -6452], air: [1436.5, -6464.5], src: 'node 13073959951, roof in the height raster (7.5 m); price board on Mapillary 304220371113511 and 864158564441576 (3 February 2019), +-5 m; guess: canopy' }] },
+  { id: 'fuel-moosapet', name: 'Petrol stations on NH 65, Moosapet and Balanagar', at: [4205, -4110], r: 670, list: [
+    { id: 'n11770993375', brand: 'HP', x: 3736.6, z: -4544.2, f: 39, L: 13.4, W: 13.3, rows: 2, isl: 8, pumps: 1, slab: [13, 12, 9], board: [3756.5, -4553.5], air: [3746.5, -4537], src: 'node 11770993375 and its lanes; canopy in the height raster of 2023, +-2 m' },
+    { id: 'w356176890', brand: 'BP', x: 4018.6, z: -4328.2, f: 32, L: 11.5, W: 27, rows: 1, segs: 2, isl: 8, pumps: 1, slab: [12, 16, 16], board: [4039.5, -4340.5], air: [4008.5, -4316], src: 'node 11770993372 and its lanes; canopy in the height raster of 2023, +-2 m; seen on Mapillary 2408078413264401 (November 2026)' },
+    { id: 'n11774401371', brand: 'HP', x: 4439.6, z: -3894.4, f: 72, L: 12.3, W: 19.6, rows: 1, segs: 2, isl: 7, pumps: 1, office: { u: 0, v: -13.2, w: 9, d: 5 }, slab: [13, 13, 11], board: [4456.5, -3899.5], air: [4433, -3884], src: 'node 11774401371 and its lane; canopy in the height raster of 2023, +-2 m; seen on Mapillary 549779789338969 (September 2018)' },
+    { id: 'w356453711', brand: 'BP', x: 4674.7, z: -3665.8, f: 222, L: 13, W: 14.5, rows: 2, isl: 8, pumps: 2, slab: [15, 14, 11], board: [4672.5, -3646.5], air: [4664.5, -3676], src: 'outline w356453711; seen on Mapillary 744008098569596 and 1750169515873083 (July 2025)' }] },
 ]
 export const ALL: readonly Station[] = GROUPS.flatMap(g => g.list)
 /** Full name for the front of the canopy (the short one is the key, as the map and addresses in it write it), main band, second band, letters. */

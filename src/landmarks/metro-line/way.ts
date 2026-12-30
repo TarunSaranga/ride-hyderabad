@@ -11,8 +11,8 @@ import { SITES, track } from '../metro-stations/line.ts'
 export const BLUE = 'Hyderabad Metro Blue Line'
 /** The Blue Line's piece in Yousufguda, a deck of its own until the part in Jubilee Hills is built (joinMetro in src/core/join.ts). */
 export const BLUE_EAST = 'Blue Line, Yousufguda'
-/** The Red Line's piece in Borabanda, a deck of its own until Moosapet and Kukatpally close the gap to Miyapur. */
-export const RED_SOUTH = 'Red Line, Borabanda'
+/** The Red Line from Kukatpally station to Erragadda, a deck of its own until the section `kukatpally` closes the gap of 1.2 km to KPHB Colony. */
+export const RED_SOUTH = 'Red Line, Kukatpally to Erragadda'
 /** Metres over the line of the deck: rail (src/ground/deck.ts), contact wire 5.0 m over it (WIRE in src/traffic/train.ts), the wire that carries it, the wire along the mast heads, top of the masts, top of the parapet. */
 export const RAIL = 0.34, CONTACT = RAIL + 5, CARRY = CONTACT + 1.3, EARTH = 7.15, HEAD = 7.55, PARAPET = 1.05
 /** Middle of a mast beyond the edge of the deck; the wire over a track beside the axis (PLAN.track in src/traffic/metro.ts); the longest span. */

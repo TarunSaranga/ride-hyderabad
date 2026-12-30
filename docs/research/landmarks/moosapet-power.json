@@ -1,0 +1,49 @@
+{
+ "id": "moosapet-power",
+ "iouGate": false,
+ "osm": [
+  "way/243355853"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "16 towers of two lines of 132 kV in the section",
+   "value": 16,
+   "evidence": "measured",
+   "source": "OpenStreetMap ways 243008596 and 243355845 and their power=tower nodes; moved beside the road where a foot stood on it (pipeline/section/power.py)"
+  },
+  {
+   "what": "Form of a tower: bright steel lattice, three pairs of arms",
+   "value": 3,
+   "evidence": "counted",
+   "source": "Mapillary 1682983699016984, 2634346373563185, CC BY-SA 4.0, looked at only (June 2025)"
+  },
+  {
+   "what": "Height",
+   "value": 28,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "as measured on two pictures of the same lines in Borabanda (borabanda-power.json)"
+  },
+  {
+   "what": "Outline of the substation yard",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/243355853"
+  },
+  {
+   "what": "Gantries, switches, transformers, gravel and wall inside the outline",
+   "value": "the usual make-up of such yards",
+   "evidence": "guess"
+  },
+  {
+   "what": "How far the wires hang through",
+   "value": "7 m in a stretch of 250 m",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "buildings inside the yard",
+  "height of the single towers"
+ ]
+}

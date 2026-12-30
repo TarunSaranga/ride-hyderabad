@@ -1,5 +1,9 @@
 """What is known of the roads, the railway and the metro of Moosapet and Kukatpally south beyond OpenStreetMap's tags; read by pipeline/section/. Ways are OpenStreetMap's numbers. Sources and how sure each is:
 docs/research/areas/moosapet.md; `guess:` marks what nobody measured."""
+import json
+from pathlib import Path
+import shapely
+
 
 # The four stations from north-west to south-east: the ends of their boxes, from OpenStreetMap's outlines (ways 635386175 to 635386179, 138 to 141 m long), and the height of the slab under the rails.
 # Balanagar: NASA's laser met the parapet beside its eastern end at 0.0 m (2020-03-10) and between 100 and 300 m west of it at -.4 to -1.5 m; the line lies level here while the street falls.
@@ -12,9 +16,11 @@ def survey():
     """ICESat-2 on the viaduct between the stations (pipeline/section/laser.py): x, z, height of the slab, weight. The highest strip is the parapet, .6 m over the slab; where few photons came back .5 m are taken off."""
     return [('Hyderabad Metro', *v) for v in ((2935., -5366., 17.4, 2500), (3595., -4741., 3.9, 900), (3781., -4556., -.9, 2500), (3878., -4484., -2., 2500), (3988., -4402., -1.5, 2500), (4207., -4250., -.6, 2000))]
 
-# Levels of the lakes, from the laser on their water, 2019 to 2024; the first two are filled to their mapped shore, though the radar saw them low and overgrown (hyacinth: src/landmarks/moosapet-lakes)
+# Levels of the lakes, from the laser on their water, 2019 to 2024; the first two are filled to their mapped shore, though the radar saw them low and overgrown (hyacinth: MATS)
 LAKES = {'IDPL Tank': -7.6, 'Kamuni Cheruvu': -4.8, 'water 144266182': -13.5}
 KEEP = ('IDPL Tank', 'Kamuni Cheruvu')
+_m = Path(__file__).with_name('mats.json')
+MATS = {k: shapely.union_all([shapely.Polygon(r[0], r[1:]).buffer(0) for r in v]) for k, v in json.loads(_m.read_text()).items()} if _m.exists() else {}      # water hyacinth: mats.py
 
 NH65 = 'Mumbai Highway'      # as it is written next door in Borabanda; OpenStreetMap joins two names
 NAMES = {'Kukkatpally Main Road - Mumbai Highway': NH65, 'Moosapet Road - Mumbai Highway': NH65, 'Balanagar - Moosapet Y Junction Road': 'Balanagar Road', 'Moosapet Y Junction - Balanagar Road': 'Balanagar Road', 'Moosapet New': '', 'On PIDC Road': 'IDPL Road',
