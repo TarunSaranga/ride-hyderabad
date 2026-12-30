@@ -1,0 +1,869 @@
+{
+ "_": "Read by eye on Mapillary's street photos (CC BY-SA 4.0, looked at only), each put on its house by pipeline/section/photos.py (fit .08 or more; .05 and up on drives that others confirm). x, z: the point on the wall behind the board, good to 1 to 3 m. Only boards whose name could be read. Telugu: read on Sri Srinivasa Steel Traders, Blouse World, Sai Disha Diagnostics, Sri Bhavani Kirana, Ruchi Curries, Union Bank and Vasireddy Swagruha Foods, otherwise written from the English name. guess: shops change; those of 2018 to 2021 may have gone.",
+ "boards": [
+  {
+   "id": "v491b92edea",
+   "x": -195.8,
+   "z": -7577.2,
+   "name": "MedPlus",
+   "te": "మెడ్‌ప్లస్",
+   "kind": "amenity=pharmacy",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2026-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w343688241",
+   "x": -42.0,
+   "z": -7589.1,
+   "name": "Sri Srinivasa Steel Traders",
+   "te": "శ్రీ శ్రీనివాస స్టీల్ ట్రేడర్స్",
+   "kind": "shop=hardware",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "dark green",
+    "white"
+   ],
+   "seen": "2026-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w341123373",
+   "x": 129.3,
+   "z": -6713.3,
+   "name": "Buttons",
+   "te": "బటన్స్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343688106",
+   "x": 188.8,
+   "z": -7567.2,
+   "name": "Bank of Maharashtra",
+   "te": "బ్యాంక్ ఆఫ్ మహారాష్ట్ర",
+   "kind": "amenity=bank",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2026-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w343687724",
+   "x": 243.6,
+   "z": -7562.8,
+   "name": "Sri Bhavani Enterprises",
+   "te": "శ్రీ భవాని ఎంటర్‌ప్రైజెస్",
+   "kind": "shop=houseware",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "yellow",
+    "red"
+   ],
+   "seen": "2026-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w340061738",
+   "x": 833.9,
+   "z": -5411.2,
+   "name": "KS Bakers",
+   "te": "కేఎస్ బేకర్స్",
+   "kind": "shop=bakery",
+   "floor": 2,
+   "wide": 6,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w340058038",
+   "x": 864.8,
+   "z": -5472.2,
+   "name": "Clove Dental",
+   "te": "క్లోవ్ డెంటల్",
+   "kind": "amenity=dentist",
+   "floor": 1,
+   "wide": 6,
+   "colors": [
+    "brown",
+    "white"
+   ],
+   "seen": "2019-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w343679953",
+   "x": 879.7,
+   "z": -5407.2,
+   "name": "Van Heusen",
+   "te": "వాన్ హ్యూసెన్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w340058374",
+   "x": 901.8,
+   "z": -5572.1,
+   "name": "Natural Fresh Ice Cream",
+   "te": "నేచురల్ ఫ్రెష్ ఐస్ క్రీమ్",
+   "kind": "amenity=ice_cream",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "purple",
+    "white"
+   ],
+   "seen": "2019-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w343600324",
+   "x": 1063.0,
+   "z": -5841.9,
+   "name": "De Wardrobe",
+   "te": "ది వార్డ్‌రోబ్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "black",
+    "gold"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w341190338",
+   "x": 1263.2,
+   "z": -6121.4,
+   "name": "Siddhi Vinayaka Aquarium & Pets",
+   "te": "సిద్ధి వినాయక అక్వేరియం & పెట్స్",
+   "kind": "shop=pet",
+   "floor": 0,
+   "wide": 3,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w341186513",
+   "x": 1348.8,
+   "z": -6334.0,
+   "name": "Sri Sai Digital Xerox",
+   "te": "శ్రీ సాయి డిజిటల్ జిరాక్స్",
+   "kind": "shop=copyshop",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w341186513",
+   "x": 1347.8,
+   "z": -6330.6,
+   "name": "Qlozics Technologies",
+   "te": "క్లోజిక్స్ టెక్నాలజీస్",
+   "kind": "office=it",
+   "floor": 2,
+   "wide": 5,
+   "colors": [
+    "yellow",
+    "purple"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w1382230892",
+   "x": 1409.3,
+   "z": -5641.6,
+   "name": "Maa Ooru Biryani",
+   "te": "మా ఊరు బిర్యానీ",
+   "kind": "amenity=restaurant",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2026-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w355678176",
+   "x": 1523.9,
+   "z": -6531.6,
+   "name": "Brand Hub",
+   "te": "బ్రాండ్ హబ్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2025-10",
+   "sure": "yes"
+  },
+  {
+   "id": "w680394487",
+   "x": 1537.4,
+   "z": -6336.7,
+   "name": "Woodland",
+   "te": "వుడ్‌ల్యాండ్",
+   "kind": "shop=shoes",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "dark green",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "s1599x-6406",
+   "x": 1596.8,
+   "z": -6401.4,
+   "name": "Vijay Textiles",
+   "te": "విజయ్ టెక్స్‌టైల్స్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2019-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w343428714",
+   "x": 1610.8,
+   "z": -6122.4,
+   "name": "Likhitha's",
+   "te": "లిఖితాస్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w343894093",
+   "x": 1619.3,
+   "z": -6142.2,
+   "name": "Endoviz Hospital",
+   "te": "ఎండోవిజ్ హాస్పిటల్",
+   "kind": "amenity=hospital",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w343428713",
+   "x": 1627.2,
+   "z": -6157.1,
+   "name": "Sai Disha Diagnostics",
+   "te": "సాయి దిశా డయాగ్నస్టిక్స్",
+   "kind": "healthcare=laboratory",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "red",
+    "blue"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w596477529",
+   "x": 1630.7,
+   "z": -6165.0,
+   "name": "Avis Hospitals",
+   "te": "ఎవిస్ హాస్పిటల్స్",
+   "kind": "amenity=hospital",
+   "floor": 2,
+   "wide": 8,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w343427342",
+   "x": 1675.3,
+   "z": -6263.3,
+   "name": "Adishwar",
+   "te": "ఆదీశ్వర్",
+   "kind": "shop=electronics",
+   "floor": 2,
+   "wide": 6,
+   "colors": [
+    "grey",
+    "white"
+   ],
+   "seen": "2019-12",
+   "sure": "yes"
+  },
+  {
+   "id": "w355912417",
+   "x": 1690.3,
+   "z": -7287.9,
+   "name": "Sri Bhavani Kirana & General Store",
+   "te": "శ్రీ భవాని కిరాణా & జనరల్ స్టోర్",
+   "kind": "shop=convenience",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "yellow",
+    "purple"
+   ],
+   "seen": "2025-10",
+   "sure": "yes"
+  },
+  {
+   "id": "w355912878",
+   "x": 1706.5,
+   "z": -7344.8,
+   "name": "MD Golden Mutton Chicken Shop",
+   "te": "ఎండీ గోల్డెన్ మటన్ చికెన్ షాప్",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "green",
+    "yellow"
+   ],
+   "seen": "2025-10",
+   "sure": "yes"
+  },
+  {
+   "id": "w343427471",
+   "x": 1714.7,
+   "z": -6251.7,
+   "name": "JC Brothers",
+   "te": "జేసీ బ్రదర్స్",
+   "kind": "shop=clothes",
+   "floor": 2,
+   "wide": 7,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2019-12",
+   "sure": "yes"
+  },
+  {
+   "id": "w343435837",
+   "x": 1820.2,
+   "z": -6207.6,
+   "name": "Hotel Swagath Residency",
+   "te": "హోటల్ స్వాగత్ రెసిడెన్సీ",
+   "kind": "tourism=hotel",
+   "floor": 2,
+   "wide": 5,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2019-12",
+   "sure": "yes"
+  },
+  {
+   "id": "w343435838",
+   "x": 1833.0,
+   "z": -6202.4,
+   "name": "Bata",
+   "te": "బాటా",
+   "kind": "shop=shoes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w343450360",
+   "x": 1869.2,
+   "z": -6000.1,
+   "name": "Blouse World",
+   "te": "బ్లౌజ్ వరల్డ్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343449252",
+   "x": 1877.5,
+   "z": -6015.4,
+   "name": "Vidhatha Enterprises",
+   "te": "విధాత ఎంటర్‌ప్రైజెస్",
+   "kind": "office=company",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343449258",
+   "x": 1879.2,
+   "z": -6030.8,
+   "name": "Delhi Handlooms",
+   "te": "ఢిల్లీ హ్యాండ్‌లూమ్స్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343458724",
+   "x": 1882.0,
+   "z": -5996.1,
+   "name": "Karishma Selection",
+   "te": "కరిష్మా సెలెక్షన్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343448566",
+   "x": 1890.7,
+   "z": -6044.7,
+   "name": "Ladies World",
+   "te": "లేడీస్ వరల్డ్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "pink",
+    "white"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "s1893x-6052",
+   "x": 1895.2,
+   "z": -6055.3,
+   "name": "Bright Beauty Shoppy",
+   "te": "బ్రైట్ బ్యూటీ షాపీ",
+   "kind": "shop=cosmetics",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343457037",
+   "x": 1895.5,
+   "z": -6033.5,
+   "name": "Mahalaxmi Matching Centre",
+   "te": "మహాలక్ష్మి మ్యాచింగ్ సెంటర్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "green",
+    "red"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343457037",
+   "x": 1897.3,
+   "z": -6037.2,
+   "name": "Mahalaxmi Designers",
+   "te": "మహాలక్ష్మి డిజైనర్స్",
+   "kind": "shop=tailor",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "light blue",
+    "blue"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343447118",
+   "x": 1901.8,
+   "z": -6065.4,
+   "name": "GM Collections",
+   "te": "జీఎం కలెక్షన్స్",
+   "kind": "shop=clothes",
+   "floor": 1,
+   "wide": 7,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343447118",
+   "x": 1901.4,
+   "z": -6064.4,
+   "name": "Krishna Selection",
+   "te": "కృష్ణ సెలెక్షన్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343447117",
+   "x": 1908.6,
+   "z": -6082.1,
+   "name": "Renuka Fashions",
+   "te": "రేణుక ఫ్యాషన్స్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "yellow",
+    "blue"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343447637",
+   "x": 1915.5,
+   "z": -6095.9,
+   "name": "Rudhrani Art Studio",
+   "te": "రుద్రాణి ఆర్ట్ స్టూడియో",
+   "kind": "shop=clothes",
+   "floor": 1,
+   "wide": 7,
+   "colors": [
+    "purple",
+    "white"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343447637",
+   "x": 1917.0,
+   "z": -6098.9,
+   "name": "Prathima Stationery",
+   "te": "ప్రతిమ స్టేషనరీ",
+   "kind": "shop=stationery",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343456734",
+   "x": 1919.7,
+   "z": -6077.1,
+   "name": "Sri Laxmi Enterprises",
+   "te": "శ్రీ లక్ష్మి ఎంటర్‌ప్రైజెస్",
+   "kind": "office=company",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "grey",
+    "white"
+   ],
+   "seen": "2026-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343607128",
+   "x": 2059.2,
+   "z": -6287.1,
+   "name": "Ruchi Curries",
+   "te": "రుచి కర్రీస్",
+   "kind": "amenity=fast_food",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-05",
+   "sure": "yes"
+  },
+  {
+   "id": "w343607128",
+   "x": 2053.1,
+   "z": -6284.5,
+   "name": "Vasireddy Swagruha Foods",
+   "te": "వాసిరెడ్డి స్వగృహ ఫుడ్స్",
+   "kind": "shop=confectionery",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2025-05",
+   "sure": "yes"
+  },
+  {
+   "id": "w343607128",
+   "x": 2046.9,
+   "z": -6281.9,
+   "name": "My Baker's",
+   "te": "మై బేకర్స్",
+   "kind": "shop=bakery",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2025-05",
+   "sure": "yes"
+  },
+  {
+   "id": "w341192615",
+   "x": 1514.4,
+   "z": -6347.6,
+   "name": "S. S. Residency",
+   "te": "ఎస్. ఎస్. రెసిడెన్సీ",
+   "kind": "tourism=hotel",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w700241357",
+   "x": 1565.8,
+   "z": -6044.3,
+   "name": "MCS Neuro Hospital",
+   "te": "ఎంసీఎస్ న్యూరో హాస్పిటల్",
+   "kind": "amenity=hospital",
+   "floor": 1,
+   "wide": 6,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w341191864",
+   "x": 1578.1,
+   "z": -6099.8,
+   "name": "Union Bank of India",
+   "te": "యూనియన్ బ్యాంక్ ఆఫ్ ఇండియా",
+   "kind": "amenity=bank",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w341191865",
+   "x": 1583.2,
+   "z": -6111.0,
+   "name": "Elite Skin & Hair Centre",
+   "te": "ఎలైట్ స్కిన్ & హెయిర్ సెంటర్",
+   "kind": "amenity=clinic",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "dark green",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w341191945",
+   "x": 1581.5,
+   "z": -6314.8,
+   "name": "Mebaz",
+   "te": "మెబాజ్",
+   "kind": "shop=clothes",
+   "floor": 3,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w343894092",
+   "x": 1603.5,
+   "z": -6107.9,
+   "name": "LN Dental",
+   "te": "ఎల్ఎన్ డెంటల్",
+   "kind": "amenity=dentist",
+   "floor": 2,
+   "wide": 5,
+   "colors": [
+    "white",
+    "green"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "s926x-5503",
+   "x": 921.2,
+   "z": -5504.9,
+   "name": "Sravanthi Dental Care",
+   "te": "స్రవంతి డెంటల్ కేర్",
+   "kind": "amenity=dentist",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "purple",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343681333",
+   "x": 917.8,
+   "z": -5492.6,
+   "name": "iAcademy Hub",
+   "te": "ఐ అకాడమీ హబ్",
+   "kind": "office=educational_institution",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w331633241",
+   "x": 1464.0,
+   "z": -6443.0,
+   "name": "Joyalukkas",
+   "te": "జోయాలుక్కాస్",
+   "kind": "shop=jewelry",
+   "floor": 2,
+   "wide": 9,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2019-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w331633241",
+   "x": 1458.0,
+   "z": -6444.7,
+   "name": "Chutneys",
+   "te": "చట్నీస్",
+   "kind": "amenity=restaurant",
+   "floor": 3,
+   "wide": 8,
+   "colors": [
+    "white",
+    "orange"
+   ],
+   "seen": "2019-02",
+   "sure": "yes"
+  }
+ ]
+}

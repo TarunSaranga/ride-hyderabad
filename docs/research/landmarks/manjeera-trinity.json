@@ -1,0 +1,65 @@
+{
+  "id": "manjeera-trinity",
+  "note": "Model: src/landmarks/manjeera-trinity. Two photos solved in the frame of Lulu Mall beside it (src/landmarks/lulu-mall/site.ts); 5 to 15 pixels of 1900.",
+  "osm": [
+    "way/880054934"
+  ],
+  "parts": [
+    {
+      "name": "Manjeera Trinity Corporate",
+      "osm": "way/880054934",
+      "height": 75.5,
+      "evidence": "measured",
+      "source": "street photos, see note; the 2023 height map says 79.6 m"
+    }
+  ],
+  "facts": [
+    {
+      "what": "Name over the gate",
+      "value": "MANJEERA TRINITY CORPORATE",
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), 1299640838747361, 12 April 2026"
+    },
+    {
+      "what": "Outline",
+      "value": "57 by 87 m",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/880054934, 5 m longer to the north, where the photos have its north-west corner"
+    },
+    {
+      "what": "Floors: stone foot of about 15 m, twelve floors behind a grid of two floors a cell, four floors of glass set back under a flat roof",
+      "value": 20,
+      "evidence": "counted",
+      "source": "KartaView (CC BY-SA 4.0), pictures 2483298361 and 2483298441, 24 October 2024"
+    },
+    {
+      "what": "Beams of the grid above the street",
+      "value": "22 to 58, every 7.1",
+      "unit": "m",
+      "evidence": "measured",
+      "source": "the same pictures"
+    },
+    {
+      "what": "South-west corner of blue glass with grey bands and six balconies that run round it, every 7.1 m",
+      "value": "6",
+      "evidence": "counted",
+      "source": "the same pictures and 2483298393"
+    },
+    {
+      "what": "Crown to 75 m, roof 3 m out, three thin sunshades on the south side",
+      "value": "75",
+      "unit": "m",
+      "evidence": "measured",
+      "source": "2483298361"
+    }
+  ],
+  "guess": [
+    "north and east side, drawn with the same grid",
+    "the foot of the tower behind the trees",
+    "plant on the roof",
+    "the low block between the tower and the lane in the south: only its outline and its height of 5 m are known, from the map and the 2023 height map"
+  ],
+  "unknown": [
+    "the tenants' signs"
+  ]
+}

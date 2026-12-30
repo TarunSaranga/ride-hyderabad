@@ -310,6 +310,22 @@ Sizes are E unless P. Reference height for the counter 0.85 to 0.95.
 Tarps are mostly **blue #2f6fb0**, some black, orange or yellow. Umbrellas: big, patched, red and yellow or rainbow. Lamps: one white LED bulb or strip from a battery.
 Stalls stand on the footpath edge, facing the footpath in commercial streets and facing the road at stops. In 2026 many were cleared in drives; carts come back sooner than built stalls [18], `people.md`.
 
+### Huts, walls and what is parked, counted on Manikonda's main road
+18 forward views of Lanco Hills Road and Manikonda Road, one every 50 m, about 40 m of road in each (Mapillary, June 2020, many shops shut). Sizes are read against people and cars, good to about 15 %.
+
+| Thing | Count | Look |
+|---|---|---|
+| Hut under a tarpaulin | most of the 2 to 3 huts, carts and stalls on 100 m | about 3 x 2.5 m, 2.2 m high in front and 1.8 m behind, bamboo poles, back and one side hung with the same cloth; 11 of 14 tarpaulins blue, the others green or orange. Vegetables on a table in front, plastic crates |
+| Push cart | the rest of them | flat, 2 x 1.1 m, on bicycle wheels; bare or with an orange or blue cloth on four sticks |
+| Wall of sheet iron | before 7 of 17 stretches without a house | 2 to 2.5 m high, sheets about 0.9 m wide and not level, folds 0.2 m apart; 8 of 10 blue, one bare, one sea green. One carried the builder's boards on top |
+| Wall of cement blocks or plaster | before 7 of 17 | 1.2 to 2.2 m, grey or beige |
+| Open plot | 3 of 17 | refuse, sand, bikes |
+| Two-wheelers parked | 8 on 100 m, both sides | groups of 3 to 6 before shops, next to none along empty ground |
+| Cars, autos, small lorries parked | 4 on 100 m | singly, along the road, some with two wheels on the tarmac |
+| Cloth or tiled roof before a shop | about one shop in four | blue, orange, or in stripes, on poles at the street |
+
+The game: `src/props/kinds/bazaar.ts`, `pipeline/section/roadside.py`, `src/traffic/parked.ts`, `cloth` in `src/build/shops.ts`.
+
 ## 17. Parked two-wheelers
 | Rule | Value | Mark |
 |---|---|---|

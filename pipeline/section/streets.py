@@ -12,7 +12,7 @@ import numpy as np
 from shapely import LineString, Polygon
 from geo import AREA, ROOT, TX0, TX1, TZ0, TZ1, Clock, heading, load_osm, way_xz
 from town import MEDIAN, Town, pillars, sample
-from section import edges
+from section import edges, roadside
 
 f = Path(ROOT, 'pipeline', AREA, 'streets.json'); KNOWN = json.loads(f.read_text()) if f.exists() else {}
 
@@ -30,7 +30,9 @@ def kept(key):
 
 def power(t):
     """Lattice towers and wires of the overhead power lines: OpenStreetMap's lines (a tower at every corner of the line) and those of "pylons". The model is one of 24 m with three pairs of arms;
-    guess: towers of 220,000 volts and more are 1.35 times as large. A line that goes on next door ends at its last tower here."""
+    guess: towers of 220,000 volts and more are 1.35 times as large. A line that goes on next door ends at its last tower here.
+    A section whose towers are models of their own (`power.py`, src/landmarks/<id>-power) gets none from here."""
+    if Path(ROOT, 'src/landmarks', f'{AREA}-power', 'lines.json').exists(): return
     L = [(way_xz(w), 1.35 if any(v.isdigit() and int(v) >= 200000 for v in w['tags'].get('voltage', '').split(';')) else 1.) for w in load_osm('lines') if w['type'] == 'way' and w.get('tags', {}).get('power') == 'line' and len(w.get('geometry') or []) > 1]
     L += [(np.array(p, float), 1.) for p in KNOWN.get('pylons', [])]; n = 0
     for p, k in L:
@@ -81,8 +83,8 @@ def main():
     weeds, paved = kept('plants'), kept('paved'); t.clear += [Polygon(r).buffer(0) for r in weeds + paved + kept('props')]
     t.bare += t.clear[yards:]      # in the yards the trees of the height map stand, on these grounds not even those
     for kind, x, z, r in KNOWN.get('seen', []): t.seen(kind, x, z, r)
-    power(t)
-    t.transit(); edges.poles(t); t.streets(name_of(t)); t.write_props(); c('furniture')
+    power(t); roadside.seen(t)
+    t.transit(); edges.poles(t); t.streets(name_of(t)); roadside.walls(t); roadside.huts(t); t.write_props(); c('furniture')
     bare = [Polygon(p) for p in KNOWN.get('bare', [])]; t.clear += bare; t.bare += bare
     for k, x, z, s in KNOWN.get('trees', []): t.plant(k, x, z, s, hand=True) or print('   no room for the', k, x, z)
     for k, a, b, step, s in KNOWN.get('rows', []):

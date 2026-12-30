@@ -2,7 +2,10 @@
 
 Run it after `bake` and `laser.py make` (without laser points it works too). Tracks, platforms and what passes below are OpenStreetMap's. The height of the rails comes from the
 NASA laser points that lie on the stones (notes 'railway' in pipeline/<id>/ground_points.csv), joined by a line as even as a railway's; between them, and where there are none, it stays
-near the ground of the map. guess: rails .3 m above the stones that the laser saw, and never lower than .5 m above the ground beside them."""
+near the ground of the map. guess: rails .3 m above the stones that the laser saw, and never lower than .5 m above the ground beside them.
+
+Where the radar's ground is too coarse for that, a section gives the height of its rails itself: RAIL = [((x, z), y), ...] in pipeline/<id>/facts.py, from west to east. An even curve joins these places,
+and the ground is cut down to the bed of the track (`bed`, called by level.py). RAIL_WEST = x lets the line begin before the section's border, where a neighbour's tracks stop."""
 import csv, json, os, sys
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -44,6 +47,36 @@ def tracks(zone):
     return sorted(out, key=lambda l: -l.length)
 
 
+class Rails:
+    """The main track of a section that knows how high its rails lie (RAIL in facts.py)."""
+    def __init__(s, facts):
+        from scipy.interpolate import PchipInterpolator
+        s.line = max(tracks(region(facts)), key=lambda l: l.length); u = [s.line.project(Point(p)) for p, _ in facts.RAIL]; f = PchipInterpolator(u, [y for _, y in facts.RAIL], extrapolate=False)
+        s.at = lambda v: f(np.clip(v, u[0], u[-1]))
+    def height(s, x, z): return s.at(shapely.line_locate_point(s.line, shapely.points(x, z)))
+
+
+_R = {}
+def given():
+    """The Rails of this section, or None."""
+    if 'r' not in _R: facts = geo.own('facts'); _R['r'] = Rails(facts) if hasattr(facts, 'RAIL') else None
+    return _R['r']
+
+
+def region(facts):
+    """The section, and on to RAIL_WEST where the line begins before it."""
+    b = box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1).buffer(-.5); w = getattr(facts, 'RAIL_WEST', None); return b if w is None else b.union(box(w, geo.PZ0-80, geo.PX0+1, geo.PZ0+200))
+
+
+def bed(E, goal, wr, near):
+    """Ground that would cover the track is cut down to its bed, .8 m below the rails; outside it a bank rises 1 in 2. Lower ground stays: the model draws the bank under the rails."""
+    R = given()
+    if not R: return
+    X, Z = np.meshgrid(geo.TX0+np.arange(geo.NX)*geo.STEP, geo.TZ0+np.arange(geo.NZ)*geo.STEP); P = shapely.points(X, Z); d = np.full(X.shape, 1e9); near_line = shapely.dwithin(R.line, P, 40); T = shapely.union_all(tracks(region(geo.own('facts'))))
+    d[near_line] = shapely.distance(T, P[near_line]); k = (d < 30) & (near > 1.5) & (wr < 1e6); y = np.zeros(X.shape); y[k] = R.height(X[k], Z[k])-.8+np.maximum(d[k]-5, 0)*.5
+    bare = geo.Grid(geo.load('dem')['bare']).at(X, Z); m = k & (bare > y) & (np.where(d < 9, 2e4, 900) > wr); goal[m], wr[m] = y[m], np.where(d[m] < 9, 2e4, 900)
+
+
 def doors():
     """Where the tracks of the sections next door end, with the height of their rails there: ours go on from it. Hafeezpet's file has no heights; its model takes the mean ground of 30 m and .55 m for the stones."""
     from section import seam
@@ -60,7 +93,7 @@ def doors():
 
 def main():
     zone = next(box(*a['box']) if 'box' in a else None for a in geo.AREAS['areas'] if a['id'] == geo.AREA) or box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1)
-    T = tracks(zone.buffer(-.5)); level = geo.load('level'); g = geo.Grid(level['h']/100)
+    R = given(); T = tracks(region(geo.own('facts')) if R else zone.buffer(-.5)); level = geo.load('level'); g = geo.Grid(level['h']/100)
     if not T: return print('no railway here')
     f = Path(geo.ROOT, 'pipeline', geo.AREA, 'ground_points.csv'); P = []
     if f.exists():
@@ -78,6 +111,7 @@ def main():
         w = np.zeros(n); w[0 if main.project(q) < 5 else -1] = 60; A.append(w[None]); b.append(np.array([60*h])); print(f'  goes on from next door at {q.x:.0f}, {q.y:.0f}: rails {h:.2f}')
     y = np.linalg.lstsq(np.vstack(A), np.concatenate(b), rcond=None)[0]
     lack = np.maximum(land+OVER-y, 0); y = y+np.maximum(gaussian_filter1d(maximum_filter1d(lack, 9), 3, mode='nearest'), lack)
+    if R: y = R.at(s)
     height = lambda q: float(np.interp(main.project(q), s, y))
     for (day, _), (h, u, sd) in sorted(seen.items(), key=lambda t: t[1][1]): q = main.interpolate(u); print(f'  laser {day} at {q.x:.0f}, {q.y:.0f}: stones {h:.1f}, rails here {np.interp(u, s, y):.1f}, ground of the map {float(g.at(q.x, q.y)):.1f}')
     print(f'{len(T)} tracks, {sum(t.length for t in T):.0f} m; rails {y.min():.1f} to {y.max():.1f}, steepest {np.abs(np.diff(y)/np.diff(s).clip(1)).max():.2%}; above the ground {np.min(y-land):.1f} to {np.max(y-land):.1f} m')

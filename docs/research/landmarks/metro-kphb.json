@@ -1,0 +1,47 @@
+{
+  "id": "metro-kphb",
+  "note": "Model: src/landmarks/metro-stations/kphb.ts with rooms.ts. ",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Middle line of the box: (1931.15, -6203.8) to (2056.2, -6142.4), 139 m long",
+      "value": 139,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/635386174"
+    },
+    {
+      "what": "Slab under the rails, height above the sea less 560 m",
+      "value": 36.72,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "NASA ICESat-2 ATL03, 4 February 2021, public domain"
+    },
+    {
+      "what": "Piers A746 to A755",
+      "value": 10,
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), 512361126779114 and 307027880908213"
+    },
+    {
+      "what": "Livery of 2026: red band under the platforms, red pier heads with the sponsor's name, name of the sponsor on the west wall",
+      "value": "SRAVANI HOSPITALS",
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), 1629837604762016, 2044698003085192 (June 2026), 1947320665953685 (July 2026)"
+    },
+    {
+      "what": "Red walkway from the west end over the southern carriageway to the shops",
+      "value": "",
+      "evidence": "counted",
+      "source": "the same pictures"
+    }
+  ],
+  "guess": [
+    "inside of the walkway",
+    "lengths of the stairs +-2 m"
+  ],
+  "unknown": [
+    "lifts"
+  ]
+}
