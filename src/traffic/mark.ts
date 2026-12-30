@@ -23,7 +23,8 @@ export function home(g: RoadGraph, q: { x: number; z: number; y?: number; h: num
   if (r && r.dist < D) { D = r.dist; best = { edge: r.edge, s: r.s, dir: g.edges[r.edge].oneway && !q.both || Math.cos(r.heading - q.h * Math.PI / 180) > 0 ? 1 : -1 } } return best
 }
 const along = (heading: number, q: { h: number; dir: number }) => Math.cos(heading + (q.dir > 0 ? 0 : Math.PI) - q.h * Math.PI / 180)
-export function mark(s: TrafficSim, bumps: readonly number[][], decks: readonly DeckLike[], places: readonly StopPlace[] | null = null, gates: readonly GatePlace[] = []) {
+export const mark = (s: TrafficSim, ...a: [bumps: readonly number[][], decks: readonly DeckLike[], places?: readonly StopPlace[] | null, gates?: readonly GatePlace[]]) => s.net.plain(() => put(s, ...a))
+function put(s: TrafficSim, bumps: readonly number[][], decks: readonly DeckLike[], places: readonly StopPlace[] | null = null, gates: readonly GatePlace[] = []) {
   const { net } = s, g = net.g, all = [0, 1]; s.stops.clear(); s.bumps.clear(); s.shelter.clear(); let nStops = 0, nBumps = 0
   const drive = (e: RoadEdge) => e.cls !== 'foot' && !e.tunnel
   const stop = (l: { link: number; s: number } | null) => { if (!l || net.con[l.link] || net.len[l.link] < 34) return; add(s.stops, l.link, Math.max(16, Math.min(net.len[l.link] - 14, l.s))); nStops++ }

@@ -9,7 +9,7 @@ import { BLOCK, CityPlan, STEP } from '../src/core/citymap.ts'
 import { Ground } from '../src/core/ground.ts'
 import { heights, joined } from '../src/core/join.ts'
 import { RoadGraph } from '../src/core/roads.ts'
-import { cut, heightIn, reader, type Relief } from '../src/core/relief.ts'
+import { cut, heightIn, reader } from '../src/core/relief.ts'
 import { bedOf, tileBed } from '../src/ground/decks.ts'
 import { buildDecks, withRoads } from '../src/ground/deck.ts'
 import { footing } from '../src/towers/recipe.ts'
@@ -27,7 +27,7 @@ test('a piece of the table reads like the whole one, also at the end of the map 
 })
 test('all flyovers stand on the heights that are sent along', { skip }, async t => {
   const E = (await joined('world/roads.json', get)).edges, D = withRoads(await joined('world/decks.json', get), E), bed = bedOf(G, D), f = both(reader(bed, none)), under = E.filter((e: any) => !e.bridge && !e.tunnel && !(e.layer > 0) && e.cls !== 'foot')
-  buildDecks(D, under, f); buildDecks(D, under, f, undefined, true); let n = 0; for (const p of bed.values()) n += p.h.byteLength; t.diagnostic(`${f.n.asked} heights, ${bed.size} squares, ${(n / 1e6).toFixed(2)} MB instead of ${(G.h.byteLength / 1e6).toFixed(1)}`)
+  buildDecks(D, under, f); buildDecks(D, under, f, undefined, true); let n = 0; for (const p of bed.values()) n += p.h.byteLength; t.diagnostic(`${f.n.asked} heights, ${bed.size} squares, ${(n / 1e6).toFixed(2)} MB instead of ${(G.bytes / 1e6).toFixed(1)}`)
 })
 test('so do all towers with their plots, near and far', { skip }, async t => {
   const { plan, walls, build, FAR, HULL, INFO, NEAR, CLOSE, newExtra } = await import('../src/towers/kit.ts'), { Mesher } = await import('../src/core/mesh.ts'), { TEX } = await import('../src/core/texindex.ts')
@@ -43,6 +43,6 @@ test('every block of houses, its rim included, stands inside its piece with room
   assert.ok(most < 170, `${most} m over the edge`); t.diagnostic(`up to ${most.toFixed()} m over the edge, ${(bytes / 1e6).toFixed(2)} MB a block`)
 })
 test('the map for reflections has the same ground', { skip }, () => {
-  const whole = new CityPlan([], [], null, G as Relief), part = new CityPlan([], [], null, () => 0), n = BLOCK / STEP
+  const whole = new CityPlan([], [], null, { ...cut(G, G.x0, G.z0, G.x0 + G.nx * 4, G.z0 + G.nz * 4) }), part = new CityPlan([], [], null, () => 0), n = BLOCK / STEP
   for (const [i, j] of [[0, 0], [-3, 1], [2, -7], ...[[G.x0, G.z0]].map(([x, z]) => [Math.floor(x / BLOCK), Math.floor(z / BLOCK)])]) assert.deepEqual(part.piece(i * n, j * n, n, n, cut(G, i * BLOCK, j * BLOCK, (i + 1) * BLOCK, (j + 1) * BLOCK)), whole.piece(i * n, j * n, n, n), `${i}, ${j}`)
 })

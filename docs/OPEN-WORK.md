@@ -19,7 +19,7 @@ This is what the project is open source for. Today the map is HITEC City (4.5 by
 
 - **Say which area, and collect what belongs there:** the ten places nobody may leave out, your own photos, how the traffic behaves. This needs no code.
 - **Model a place** in code, one folder each: [how to make one](../src/landmarks/README.md). A place inside today's map can go in at once.
-- **Make the map able to grow.** The limits stand in `src/core/geo.ts` and `pipeline/geo.py`, and once more in `pipeline/buildings_fetch_overture.py`, `src/ui/build/mapdata.mjs` and `src/people/bake/places.mjs`. They should stand in one place. Ordinary buildings (`src/build/blocks.ts`), the meshes of flyovers (`src/ground/decks.ts`) and plants (`src/veg/plot.ts`) are loaded only round the rider since 29 December 2026. Still loaded for the whole map at the start: `roads.json`, the heights (the page alone holds the whole table; workers get pieces of it, `src/core/relief.ts`), the far models of towers and landmarks, and the one texture with all names of shops and buildings, which is full (662 of 1,574 real names have no room). **This is the step that everything else waits for.**
+- **Make the map able to grow.** The limits stand in `src/core/geo.ts` and `pipeline/geo.py`, and once more in `pipeline/buildings_fetch_overture.py`, `src/ui/build/mapdata.mjs` and `src/people/bake/places.mjs`. They should stand in one place. Ordinary buildings (`src/build/blocks.ts`), the meshes of flyovers (`src/ground/decks.ts`) plants (`src/veg/plot.ts`) and exact ground heights (`src/core/terrain.ts`) are loaded only round the rider since 29 December 2026. Still loaded for the whole map at the start: `roads.json`, the far models of towers and landmarks, and the one texture with all names of shops and buildings, which is full (662 of 1,574 real names have no room). **This is the step that everything else waits for.**
 - **Build a section.** The city inside the ring from Miyapur to Secunderabad and Santoshnagar is divided into 51 sections, and those of one round can be built at the same time: [the list](SECTIONS.md), [the steps](NEW-AREA.md). They run on an empty Linux or Mac computer with open data.
 
 ### 2. A faster game
@@ -62,9 +62,10 @@ No deep knowledge of the code needed.
 ## Tests that fail
 
 - `tests/build-detail.test.ts`, "every 7th building of the real city": ordinary buildings average more than 900 triangles near by.
-- `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s": 484,000 triangles at 17.434825, 78.383517; the limit is 480,000. Which streets it rides changes with every section that is added. With Manikonda and Yousufguda one ride passes the tube bridge at 17.435307, 78.384669 and sees it turn from massing to detail at 148 m instead of 150.
 
-The automatic check leaves out these two by name (`.github/workflows/check.yml`). Whoever repairs one takes its name out there.
+The automatic check leaves it out by name (`.github/workflows/check.yml`). Whoever repairs it takes its name out there.
+
+**Close to its limit:** `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s", passes again since 30 December 2026 with 478,810 of 480,000 triangles at the crossing by the tube bridge (17.435066, 78.383368). Every section within 5 km adds the far models of its landmarks there, so keep those small. Which streets the test rides also changes with every section. For more room, the places around that crossing have to become lighter: Mindspace has 58,000 triangles in detail, the guide allows 45,000.
 
 ## Places
 

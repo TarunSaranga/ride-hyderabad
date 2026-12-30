@@ -87,6 +87,7 @@ const sys: System = {
     const flatEdges = edges.map(e => ({ pts: e.pts, w: e.w, cls: e.cls, surf: e.surf ?? 1, oneway: e.oneway, flat: !e.bridge && !e.tunnel && !(e.layer > 0), a: e.a, b: e.b, tone: toneOf(e) }))
     const ready = new Promise<void>(r => waiting.push(r))
     worker.postMessage({ t: 'init', base, synth, fit: ctx.params.has('fit') /* near ground follows the grid that feet stand on: a trial until it was seen and timed */, light: (ctx.params.get('gx') ?? '').split('-').includes('aerial'), bed: g.nx && !synth ? bedOf(g, g.decks) : null, edges: flatEdges, decks: synth ? [] : withRoads(g.decks, edges), under: flatEdges.filter(e => e.flat && e.cls !== 'foot') })
+    g.given.push(box => { if (!synth) worker.postMessage({ t: 'bed', bed: bedOf(g, g.decks, box) }) })
     // Texture arrays: core/mats.ts loads them. The road wants its first part (asphalt, pavers, kerbs) in the first picture; the rest may come later (standin.ts).
     const M = ctx.mats as any; mats.full(false)
     if (M.ready && typeof M.attach === 'function') { const t0 = performance.now(); while (!M.ready.value && ctx.assets.pending > 0 && performance.now() - t0 < 20000) await new Promise(r => setTimeout(r, 25)) }

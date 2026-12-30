@@ -8,7 +8,7 @@ before the first line of code, `npm run accuracy -- <id>` after it ([docs/ACCURA
 - Build with `Mesher` (`src/core/mesh.ts`): `look()` picks colour, texture, roughness; `glass()` gives curtain wall with real rooms
   behind it (uv in bays and floors); then `box, wall, prism, cap, bar, lathe, sweep, quad`. Use `push/move/turn/pop`.
 - `turn(h)` turns so that the model's own north (-z) points to compass heading h.
-- `far()` at most 3k triangles; `near()` up to 45k (the cable bridge 90k); `close()` up to 25k. The whole landmark is 1 to 3 draws.
+- `far()` at most 3k triangles, and a few hundred for what is low or small: it counts against the limit of all places together from up to 5 km away (from 330 of its heights, but at least 1.5 km; `sight` in `plan.ts`); `near()` up to 45k (the cable bridge 90k); `close()` up to 25k. The whole landmark is 1 to 3 draws.
 - Real depth: window reveals, mullions, slab edges, parapets, canopies, louvres, rooftop plant, signs, gates, kerbs, planters.
   Repeat by loops. Never leave a big blank wall; never use one flat box for a facade a rider passes.
 - Lettering: draw letters as geometry with `src/build/letters.ts` (plain sans capitals), no logos.
@@ -50,4 +50,5 @@ Knowledge City, those further away stay a massing although they are within `reac
 nothing turns from massing to detail or back in the picture nearer than that; and the place one stands at (20 m) is complete. Metres count from the squares of 16 m that `far()` covers, not from the
 circle `r`: let `far()` cover all that is large (a wing it leaves out would come late), and nothing where nothing stands. `closeReach` still counts from `r`.
 The massings of all places are joined into one mesh per material. A massing with a material of its own (the cable bridge) stays by itself and costs its own draws.
+From 900, 2,000 and 3,600 m on a massing loses the triangles that one could not make out from there (`thin.ts`), by itself: draw `far()` for a view from 150 to 900 m and don't make another one. `?thin-far=0` shows all of them.
 A place with fewer triangles leaves more room for its neighbours. `node --test tests/landmark-plan.test.ts` rides every street; `tests/landmark-massing.test.ts` checks the joined massings.

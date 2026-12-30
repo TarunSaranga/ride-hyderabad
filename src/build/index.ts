@@ -9,7 +9,7 @@ import { Mesher } from '../core/mesh.ts'
 import { hidden, type Walls } from '../core/hidden.ts'
 import { hideStats, hideStep, hiding, mirror, veil } from '../core/veil.ts'
 import type { Landmark } from '../landmarks/index.ts'
-import { blockAt, blockKey, gapTo, groundOf, levelOf, readIndex, topSpeed, type BlockInfo, type Rider } from './blocks.ts'
+import { blockAt, blockKey, gapTo, boxOf, groundOf, levelOf, readIndex, topSpeed, type BlockInfo, type Rider } from './blocks.ts'
 import { askLandmarks } from './claims.ts'
 import { known } from '../towers/claims.ts'
 import { CellFade, makeMaterials, type BuildMats } from './facade.ts'
@@ -98,8 +98,9 @@ function roam(ctx: Ctx) {
 }
 const told = (z: Zone) => { for (const f of z.wait.splice(0)) f() }
 /** Hands out blocks, the nearest first, one at a time to each worker, so that detail near the rider has its turn; after a jump four, because nothing is to be seen before they are there. */
+const exact = (g: Ctx['ground'], z: Zone) => { const q = boxOf(z.i, z.j); return !g.nx || g.knows(q.x0, q.z0, q.x1, q.z1) } // else it waits for the exact ground
 function pumpZones(g: Ctx['ground']) {
-  const now = performance.now(), todo: Zone[] = []; for (const z of S.zones.values()) if (!z.job && z.rest <= now && (z.want === 2 ? z.slot < 0 : z.want === 1 && !z.light)) todo.push(z); todo.sort((a, b) => a.d - b.d)
+  const now = performance.now(), todo: Zone[] = []; for (const z of S.zones.values()) if (!z.job && z.rest <= now && (z.want === 2 ? z.slot < 0 && exact(g, z) : z.want === 1 && !z.light)) todo.push(z); todo.sort((a, b) => a.d - b.d)
   for (const z of todo) {
     let w = -1; for (let i = 0; i < S.workers.length; i++) if (S.jobs[i] < (S.rush ? 4 : 1) && (w < 0 || S.jobs[i] < S.jobs[w] || S.jobs[i] === S.jobs[w] && held(i) < held(w))) w = i; if (w < 0) return
     const m: Fetch = { t: z.want === 2 ? 'whole' : 'far', block: z.key, files: z.files, slot: -1 }; if (z.want === 2) { const s = S.slots.indexOf(null); if (s < 0) continue; S.slots[s] = z; z.slot = m.slot = s; z.w = w; m.h = g.nx ? groundOf(g, z.i, z.j) : null } z.job = z.want as 1 | 2; S.jobs[w]++; S.workers[w].postMessage(m)
