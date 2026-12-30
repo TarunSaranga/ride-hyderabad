@@ -1,0 +1,26 @@
+{
+ "_": "Written by seen.py. Read by eye on street photographs of Mapillary (CC BY-SA 4.0, looked at only); places good to 5 to 15 m, on the nearest house. Telugu: seen on MedPlus and Vijetha, otherwise written by sound. guess: shops change.",
+ "boards": [
+  {"id": "w355877836", "x": -2165.1, "z": -7515.7, "name": "HDFC Bank", "te": "హెచ్‌డీఎఫ్‌సీ బ్యాంక్", "kind": "amenity=bank", "floor": 0, "wide": 9, "colors": ["blue", "white"], "seen": "2025-06", "sure": "yes"},
+  {"id": "w355877836", "x": -2135.5, "z": -7536.2, "name": "Apollo Pharmacy", "te": "అపోలో ఫార్మసీ", "kind": "amenity=pharmacy", "floor": 0, "wide": 5, "colors": ["teal", "white"], "seen": "2025-06", "sure": "yes"},
+  {"id": "w1446756507", "x": -2220.1, "z": -7575.2, "name": "Vijetha Supermarket", "te": "విజేత సూపర్ మార్కెట్", "kind": "shop=supermarket", "floor": 0, "wide": 14, "colors": ["green", "white"], "seen": "2018-09", "sure": "yes"},
+  {"id": "w1446756507", "x": -2218.5, "z": -7562.3, "name": "Hotel Millennium Grand", "te": "హోటల్ మిలీనియం గ్రాండ్", "kind": "tourism=hotel", "floor": 1, "wide": 10, "colors": ["black", "gold"], "seen": "2018-09", "sure": "yes"},
+  {"id": "w1597428213", "x": -2219.9, "z": -7528.0, "name": "Lotus Hospital", "te": "లోటస్ హాస్పిటల్", "kind": "amenity=hospital", "floor": 2, "wide": 8, "colors": ["grey", "white"], "seen": "2025-06", "sure": "yes"},
+  {"id": "w1597428213", "x": -2218.6, "z": -7518.0, "name": "Max Fashion", "te": "మ్యాక్స్ ఫ్యాషన్", "kind": "shop=clothes", "floor": 0, "wide": 8, "colors": ["blue", "white"], "seen": "2025-06", "sure": "yes"},
+  {"id": "w355891727", "x": -2224.5, "z": -7431.2, "name": "Naturals", "te": "నేచురల్స్", "kind": "shop=hairdresser", "floor": 1, "wide": 5, "colors": ["purple", "white"], "seen": "2025-06", "sure": "yes"},
+  {"id": "w355877910", "x": -1935.8, "z": -7672.3, "name": "MedPlus", "te": "మెడ్‌ప్లస్", "kind": "amenity=pharmacy", "floor": 0, "wide": 7, "colors": ["red", "white"], "seen": "2025-06", "sure": "yes"},
+  {"id": "w355875996", "x": -2004.1, "z": -7640.1, "name": "Dry Fruits", "te": "డ్రై ఫ్రూట్స్", "kind": "shop=convenience", "floor": 0, "wide": 6, "colors": ["red", "white"], "seen": "2025-06", "sure": "yes"},
+  {"id": "w1597601327", "x": -1869.6, "z": -7681.5, "name": "KPN Fresh", "te": "కేపీఎన్ ఫ్రెష్", "kind": "shop=greengrocer", "floor": 0, "wide": 8, "colors": ["green", "white"], "seen": "2026-07", "sure": "yes"},
+  {"id": "w355891695", "x": -2199.4, "z": -7948.1, "name": "Ratnadeep Supermarket", "te": "రత్నదీప్ సూపర్ మార్కెట్", "kind": "shop=supermarket", "floor": 0, "wide": 12, "colors": ["red", "white"], "seen": "2025-06", "sure": "yes"},
+  {"id": "v9af235b6ec", "x": -1119.9, "z": -8491.3, "name": "Core Grills", "te": "కోర్ గ్రిల్స్", "kind": "amenity=restaurant", "floor": 0, "wide": 6, "colors": ["black", "orange"], "seen": "2026-07", "sure": "yes"},
+  {"id": "v88af931873", "x": -1212.7, "z": -8566.6, "name": "Anantha's Food Court", "te": "అనంతాస్ ఫుడ్ కోర్ట్", "kind": "amenity=restaurant", "floor": 1, "wide": 8, "colors": ["red", "white"], "seen": "2026-07", "sure": "yes"},
+  {"id": "vbf0d7da354", "x": -1012.8, "z": -8219.9, "name": "Intellitots Preschool", "te": "ఇంటెల్లిటాట్స్ ప్రీస్కూల్", "kind": "amenity=school", "floor": 0, "wide": 6, "colors": ["yellow", "blue"], "seen": "2026-07", "sure": "yes"},
+  {"id": "s-532x-7602", "x": -540.9, "z": -7602.1, "name": "Dental Clinic", "te": "డెంటల్ క్లినిక్", "kind": "amenity=dentist", "floor": 0, "wide": 5, "colors": ["pink", "white"], "seen": "2026-07", "sure": "yes"},
+  {"id": "s-532x-7602", "x": -540.8, "z": -7604.0, "name": "MK Design Place", "te": "ఎంకే డిజైన్ ప్లేస్", "kind": "shop=tailor", "floor": 1, "wide": 5, "colors": ["black", "white"], "seen": "2026-07", "sure": "yes"},
+  {"id": "w355916777", "x": -569.6, "z": -7629.4, "name": "Andhra Home", "te": "ఆంధ్ర హోమ్", "kind": "amenity=restaurant", "floor": 0, "wide": 6, "colors": ["yellow", "red"], "seen": "2026-07", "sure": "yes"},
+  {"id": "w355891457", "x": -1095.4, "z": -7674.9, "name": "Nayan Marketing Plywood", "te": "నయన్ మార్కెటింగ్ ప్లైవుడ్", "kind": "shop=hardware", "floor": 0, "wide": 7, "colors": ["white", "blue"], "seen": "2026-07", "sure": "yes"},
+  {"id": "v3183bfe810", "x": -2791.8, "z": -9352.5, "name": "Ambha Bhavani Hotel", "te": "అంబా భవానీ హోటల్", "kind": "amenity=restaurant", "floor": 0, "wide": 8, "colors": ["yellow", "red"], "seen": "2018-09", "sure": "yes"},
+  {"id": "vc19de504e4", "x": -2850.3, "z": -9266.3, "name": "Rocks Tiles", "te": "రాక్స్ టైల్స్", "kind": "shop=hardware", "floor": 1, "wide": 14, "colors": ["black", "white"], "seen": "2025-06", "sure": "yes"},
+  {"id": "ve521013f66", "x": -2820.8, "z": -8833.1, "name": "Car Wash", "te": "కార్ వాష్", "kind": "shop=car_repair", "floor": 0, "wide": 5, "colors": ["white", "red"], "seen": "2025-06", "sure": "yes"}
+ ]
+}

@@ -33,8 +33,8 @@ WAYS.update({w: dict(lanes=2, w=7.2, fix=True) for w in (348675850, 1518656443, 
 WAYS.update({w: dict(lanes=2, w=7.6, fix=True) for w in (271680118, 841005130, 364496176, 1379299489, 1424035767, 1527815443, 1561957369, 1561957370, 1561957371, 1543999287)})
 
 # One road under several spellings in the map, names of a yard or of a house, and a word nobody would put on a sign
-SPELL = {'Miyapur-Janapriya West City Road': JANAPRIYA, 'Mayuri Nagar': 'Mayuri Nagar Main Road', 'GRIET College Rd': 'GRIET College Road', 'dr.reddy colony': 'Dr. Reddy Colony Road', 'SLG road': 'SLG Road', 'NRI road': 'NRI Road', 'Rd Number 2': 'Road No. 2',
-         'Road Number 13': 'Road No. 13', 'Road Number 28B': 'Road No. 28B', 'Sri Vinayak Nagar Rd': 'Sri Vinayak Nagar Road', 'Nadigada slum 2': '', 'Nadigada tanda slum': 'Nadigada Tanda Road', 'Nadigada Tanda Trail': 'Nadigada Tanda Road', 'Nizampet slum': '',
+SPELL = {'Miyapur-Janapriya West City Road': JANAPRIYA, 'Mayuri Nagar': 'Mayuri Nagar Main Road', 'GRIET College Rd': 'GRIET College Road', 'Dr.reddy Colony': 'Dr. Reddy Colony Road', 'SLG road': 'SLG Road', 'NRI road': 'NRI Road', 'Rd Number 2': 'Road No. 2',
+         'Road Number 13': 'Road No. 13', 'Road Number 28B': 'Road No. 28B', 'Sri Vinayak Nagar Rd': 'Sri Vinayak Nagar Road', 'Nadigada slum 2': '', 'Nadigada Tanda Slum': 'Nadigada Tanda Road', 'Nadigada Slum 2': '', 'Nizampet Slum': '', 'Way To Parking': '', 'Nadigada Tanda Trail': 'Nadigada Tanda Road', 'Nizampet slum': '',
          'Way to Parking': '', 'Walking Path': '', 'Jogging Track': '', 'Split 1': '', 'Block A Corridor': '', 'Block B Corridor': '', 'B K Enclave Road Number 1': 'BK Enclave Road No. 1', 'Jaya Deepika Estates': 'Jaya Deepika Estates Road',
          'TGSRTC Miyapur - 1 Bus Depot Inner Road': '', 'TGSRTC Miyapur - 2 Bus Depot Inner Road': '', 'HMT Swarnapuri Water Tower': ''}
 
