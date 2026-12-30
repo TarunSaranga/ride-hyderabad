@@ -6,7 +6,8 @@
 OpenStreetMap draws the two carriageways of a road often too close together. Then the common step makes them narrower, because they must not lie in each other. Here both are moved
 apart evenly, until each has its width `w` and the divider its width `median`; an entry may say `where=lambda x, z: ...` for a part of the road. At a border, where the neighbour's road
 stays as it is, and where the two carriageways come together, the shift fades out. Side roads come along.
-`fix=True` keeps the width also where another road comes near; the common step would make this one narrower there. `meet=2.` for a road whose sides are mapped less than MEET apart all along, so that this is no opening (Fatehnagar Flyover).
+`fix=True` keeps the width also where another road comes near; the common step would make this one narrower there.
+Two carriageways drawn less than MEET (4.5 m) apart count as an opening and stay; `meet=1.5` in an entry says that they are a road drawn too narrow (the causeway at Pragathi Nagar, Fatehnagar Flyover).
 Bridges stay where they are unless the entry says `bridge=True`: then both halves of the flyover are set apart as well (Lingampally)."""
 import numpy as np
 import shapely

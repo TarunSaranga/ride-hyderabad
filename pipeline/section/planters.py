@@ -6,13 +6,18 @@
 of yellow and black) and planter_stone (courses of grey stone behind the road's own kerb), with `wide=8`: walls up to that width, and `rows=[.8, 1.9, 3.]`: bushes in rows so many metres behind each wall, none at a
 pier. A list of such entries gives parts of a road (`where`) different walls. src/props/kinds/divider.ts has the shapes. `bushes`: (plant, smallest and largest
 size), one of them every `step` metres; `hedge=size` puts a clipped hedge into the middle instead. `lamp`: metres from one lamp with two arms to the next, 0 for none; the road then gets no lamps at its outer kerb.
-`where=lambda x, z: ...`: only a part of the road; `bare=lambda x, z: ...`: walls and lamps, but nothing grows there. The walls stand where the divider is `WIDE` metres across; a narrower one gets the plain yellow and black concrete barrier, a wider one keeps its kerbs."""
+`where=lambda x, z: ...`: only a part of the road; `bare=lambda x, z: ...`: walls and lamps, but nothing grows there. The walls stand where the divider is `WIDE` metres across; a narrower one gets the plain yellow and black concrete barrier (`barrier`: another one), a wider one keeps its kerbs.
+planter_mural (painted, with a fence of yellow and black panels) and planter_high (bare, as high as a table) hold earth 2.7 and 2.1 m deep behind each wall: `least` is the smallest divider they fit, `slim` the kind for a narrower one.
+`board`: metres from one advertisement on a post to the next."""
+import json
 import math
+from pathlib import Path
 import numpy as np
-from geo import heading, own
+import shapely
+from geo import ROOT, heading, own
 from town import MEDIAN, PLANTS, sample, sid
 
-PANEL, WIDE, STEP, TOP = 4.8, (1.7, 4.4), .6, {'planter_yb': .6, 'planter_black': .66, 'planter_grey': .32, 'planter_bars': .62, 'planter_stone': .62, 'planter_stone_yb': .88}      # length of a piece; metres across; metres between two looks at the divider; height of the earth over the road
+PANEL, WIDE, STEP, TOP = 4.8, (1.7, 4.4), .6, {'planter_yb': .6, 'planter_black': .66, 'planter_grey': .32, 'planter_bars': .62, 'planter_stone': .62, 'planter_mural': .68, 'planter_high': .72, 'planter_stone_yb': .88}      # length of a piece; metres across; metres between two looks at the divider; height of the earth over the road
 STRIP = MEDIAN | sid('kerb', 'kerb_yb', 'kerb_bw')
 
 
@@ -40,21 +45,22 @@ def cap(t, kind, line, s, off, wide, back, n):
 
 
 def planters(t):
+    held = shapely.union_all([shapely.Polygon(r).buffer(0) for f in sorted(Path(ROOT, 'data/dossier/clear').glob('*.json')) for r in json.loads(f.read_text()).get('props', [])]); shapely.prepare(held)      # where a landmark stands in the divider the wall stops before it
     for name, r in ((n, r) for n, v in getattr(own('facts'), 'PLANTERS', {}).items() for r in (v if isinstance(v, list) else [v])):
-        n, bushes, lamps, narrow, done, lit = [0], 0, 0, 0, [], []; where, kind, most = r.get('where', lambda x, z: True), r['kind'], r.get('wide', WIDE[1])
+        n, bushes, lamps, narrow, done, lit, ads = [0], 0, 0, 0, [], [], []; where, main, most = r.get('where', lambda x, z: True), r['kind'], r.get('wide', WIDE[1]); low, slim = r.get('least', WIDE[0]), r.get('slim', main); rail = r.get('barrier', 'jersey_yb')
         for i in t.low:
             e, line = t.edges[i], t.lines[i]
             if e['name'] != name or not e['oneway'] or line.length < 3: continue
-            off = -e['w'] / 2; S = np.append(np.arange(0, line.length, STEP), line.length); W = np.array([across(t, line, s, off) if t.ours(*(q := sample(line, s, off - .5))[:2]) and where(*q[:2]) else 0. for s in S])
-            for lo, hi, what in ((WIDE[0], most, kind), (.5, WIDE[0], 'jersey_yb')):
+            off = -e['w'] / 2; S = np.append(np.arange(0, line.length, STEP), line.length); W = np.array([across(t, line, s, off) if t.ours(*(q := sample(line, s, off - .5))[:2]) and where(*q[:2]) and not shapely.intersects_xy(held, *q[:2]) else 0. for s in S])
+            for lo, hi, kind in ((low, most, main), (WIDE[0], low, slim), (.5, WIDE[0], rail)):
                 for i0, i1 in runs((W >= lo) & (W < hi)):
                     a, b = S[i0], S[i1 - 1]
                     if b - a < 4: continue
                     first, last = i0 > 0 or W[0] == 0, i1 < len(S)      # at the end of a piece of road the planter may go on
-                    if what == 'jersey_yb':      # one barrier in the middle, put by one side
+                    if hi == WIDE[0]:      # one barrier in the middle, put by one side
                         for s in np.arange(a + 1.2, b - .9, 2.):
                             x, z, h = sample(line, s, off - W[i0:i1].mean() / 2)
-                            if all((x - u) ** 2 + (z - v) ** 2 > 3.2 for u, v in done[-900:]): t.put(what, x, float(t.ground.at(x, z)), z, h + 90, tint=7); done.append((x, z)); narrow += 1
+                            if all((x - u) ** 2 + (z - v) ** 2 > 3.2 for u, v in done[-900:]): t.put(kind, x, float(t.ground.at(x, z)), z, h + 90, tint=7); done.append((x, z)); narrow += 1
                         continue
                     a, b = a + .35 * first, b - .35 * last; wall(t, kind, line, a, b, off, n); wide = float(np.interp(a, S, W)), float(np.interp(b, S, W))
                     if first: cap(t, kind, line, a, off, wide[0], True, n)
@@ -64,6 +70,10 @@ def planters(t):
                         for s in np.arange(a + 9, b - 4, r['lamp']):
                             x, z, h = sample(line, s, off + mid(s))
                             if all((x - u) ** 2 + (z - v) ** 2 > 400 for u, v in lit): t.put('lamp_twin', x, road(s) + .3, z, h, tint=0); lit.append((x, z)); t.reserve(x, z, .3); lamps += 1
+                    if r.get('board'):
+                        for s in np.arange(a + 5, b - 3, r['board']):
+                            x, z, h = sample(line, s, off + mid(s) * .7)
+                            if all((x - u) ** 2 + (z - v) ** 2 > (.7 * r['board']) ** 2 for u, v in ads) and t.free(x, z, .5): t.put('median_box', x, road(s) + .35, z, h); ads.append((x, z)); t.reserve(x, z, .5)
                     for row in r.get('rows', ()):
                         for s in np.arange(a + t.rng.uniform(.6, 1.4), b - .5, r.get('step', 1.5)):
                             if row > float(np.interp(s, S, W)) / 2 + .2: continue
@@ -76,4 +86,4 @@ def planters(t):
                         t.lift[len(t.plants)] = road(s) + TOP[kind] - .04; t.plants.append((x, z, PLANTS[k][0], h if k in ('hedge', 'ixora', 'duranta') else 0, float(t.rng.uniform(p, q)), k not in ('hedge', 'ixora', 'duranta'))); bushes += 1
         if r.get('lamp'): t.lit.add(name)
         t.planted[name] = max(t.planted.get(name, 0), 4.6 if most <= WIDE[1] else most + .2)
-        print(name, f'- {n[0]} pieces of planter wall, {narrow} of barrier, {bushes} bushes, {lamps} lamps with two arms', flush=True)
+        print(name, main, f'- {n[0]} pieces of planter wall, {narrow} of barrier, {bushes} bushes, {lamps} lamps with two arms, {len(ads)} boards', flush=True)

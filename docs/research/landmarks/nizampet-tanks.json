@@ -1,0 +1,27 @@
+{
+ "id": "nizampet-tanks",
+ "osm": [],
+ "iouGate": false,
+ "parts": [],
+ "facts": [
+  {
+   "what": "Places of two tanks",
+   "value": 2,
+   "evidence": "measured",
+   "source": "OpenStreetMap nodes 9887289835 and 9887289836 (GHMC; Nizampet Water Tank)"
+  },
+  {
+   "what": "Their heights and widths: 9 m and 9 to 10 m; 17 m and 17 to 19 m",
+   "value": [
+    10.5,
+    17.5
+   ],
+   "evidence": "measured",
+   "source": "Open Buildings 2.5D Temporal, 2023; blurred at this size"
+  }
+ ],
+ "guess": [
+  "form: a round tank on 8 or 12 columns, as usual in the city",
+  "colour"
+ ]
+}
