@@ -47,7 +47,7 @@ def main():
         for b in L:
             p = Polygon(b['p'])
             if station(p) and b.get('lm') != 'metro-stations': gone += 1; continue
-            near = T.query(p, predicate='intersects') if BOX.buffer(12).contains(p.representative_point()) else []
+            near = T.query(p, predicate='intersects') if p.intersects(BOX.buffer(-1)) or BOX.buffer(12).contains(p.representative_point()) else []
             road = shapely.union_all(T.geometries[near]) if len(near) else None
             if road is None or p.intersection(road.buffer(-.25)).area < LEAST: out.append(b); continue
             q = max(lib.polys(p.difference(road)), key=lambda q: q.area, default=None); q = q and lib.blunt(lib.tidy(q, .18)); q = q and lib.on_grid(q)
