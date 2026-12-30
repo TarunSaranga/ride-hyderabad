@@ -4,7 +4,7 @@ import { dated } from '../core/dated.ts'
 import { open } from '../core/pack.ts'
 import { compact, groundMesh, infoRaster, Locator, merge, paintMesh, refine, shadeRoads, skirt, TILE, trodden, unpack, type GroundMesh } from './build'
 import { decals, type DecalEdge } from './decals'
-import { buildDecks } from './deck'
+import { buildDecks, deckSquares, solidsIn, type DeckLine, type Under } from './deck'
 import { noiseTexture } from './noise'
 import { synthHeight, synthTile } from './synth'
 let base = '/', synth = false, classes = false, fit = false, light = false, edges: DecalEdge[] = [], byTile = new Map<string, number[]>(), H = { x0: 0, z0: 0, nx: 0, nz: 0, step: 4 }, h = new Int16Array(0)
@@ -50,6 +50,16 @@ async function tile(i: number, j: number, lod: number) {
   if (s && s.length >= 1048576) { info = infoRaster(s, hollow, i, j); if (s.byteOffset || s.byteLength !== s.buffer.byteLength) s = s.slice(); move.push(info.buffer, s.buffer) } else s = null
   post({ t: 'tile', i, j, lod, mesh, surf: s, info, bytes, load: t1 - t0, build: performance.now() - t1 }, move)
 }
+/** What of a square of flyovers is asked for: all of it, the small parts that are only drawn near by, the plain mesh for far away, walls and posts to run into. */
+export interface DeckPart { key: string; base: boolean; fine: boolean; far: boolean; solids: boolean }
+let decks: DeckLine[] = [], under: Under[] = [], squares = new Map<string, number[]>()
+/** Builds some squares of flyovers in one go: what they share is worked out once. */
+function raise(list: DeckPart[]) {
+  const t0 = performance.now(), build = (l: DeckPart[], coarse: boolean) => { const ids = [...new Set(l.flatMap(q => squares.get(q.key) ?? []))].sort((a, b) => a - b); return l.length ? buildDecks(ids.map(i => decks[i]), under, height, { keys: new Set(l.map(q => q.key)), ids }, coarse) : null }
+  const full = build(list.filter(q => q.base || q.fine || q.solids), false), low = build(list.filter(q => q.far), true), get = (d: typeof full, key: string, cable: boolean) => { const c = d?.chunks.find(c => c.key === key && c.cable === cable); return c ? pack(c.mesh) : null }
+  const out = list.map(q => ({ key: q.key, base: q.base ? get(full, q.key, false) : null, fine: q.fine ? get(full, q.key, true) : null, far: q.far ? get(low, q.key, false) : null, solids: q.solids && full ? solidsIn(q.key, full.walls, full.posts) : null }))
+  post({ t: 'decks', list: out, ms: performance.now() - t0 }, out.flatMap(q => [q.base, q.fine, q.far].flatMap(m => m ? moved(m) : []).concat(q.solids ? [q.solids.walls.buffer, q.solids.posts.buffer] as Transferable[] : [])))
+}
 self.onmessage = async (ev: MessageEvent) => {
   const m = ev.data
   try {
@@ -57,7 +67,7 @@ self.onmessage = async (ev: MessageEvent) => {
       base = m.base; synth = m.synth; fit = m.fit; light = m.light; H = m.H; h = m.h; const [, about] = await Promise.all([MeshoptSimplifier.ready, synth ? null : fetch(base + dated('world/height.json')).then(r => r.json()).catch(() => null)]); classes = about?.kerbClass === 1; edges = m.edges; byTile = new Map()
       edges.forEach((e, id) => { const seen = new Set<string>(); for (const p of e.pts) seen.add(`${Math.floor(p[0] / TILE)}_${Math.floor(p[2] / TILE)}`); for (const k of seen) { const l = byTile.get(k); if (l) l.push(id); else byTile.set(k, [id]) } })
       const n = noiseTexture(); post({ t: 'noise', data: n }, [n.buffer])
-      const d = buildDecks(m.decks, m.under, height), out = d.chunks.map(c => ({ mesh: pack(c.mesh), cable: c.cable })); post({ t: 'decks', chunks: out, walls: d.walls, posts: d.posts, lamps: d.lamps, ms: d.ms }, out.flatMap(c => moved(c.mesh)))
-    } else if (m.t === 'tile') await tile(m.i, m.j, m.lod)
-  } catch (e) { post({ t: 'error', of: m.t, i: m.i, j: m.j, lod: m.lod, text: String((e as Error)?.stack ?? e) }) }
+      decks = m.decks; under = m.under; squares = deckSquares(decks); post({ t: 'squares', keys: [...squares.keys()] })
+    } else if (m.t === 'tile') await tile(m.i, m.j, m.lod); else if (m.t === 'decks') raise(m.list)
+  } catch (e) { post({ t: 'error', of: m.t, keys: m.t === 'decks' ? m.list.map((q: DeckPart) => q.key) : undefined, i: m.i, j: m.j, lod: m.lod, text: String((e as Error)?.stack ?? e) }) }
 }

@@ -2,10 +2,10 @@
 // Three small passes at half size (depth, search, smoothing) and two reads in the film pass, six at edges. On where Preset.ao says so (quality 3); ?ao=0 switches it off, ?ao=1 on at any quality from 1.
 // ?ao=2 is the cheaper form, meant for quality 1: it searches every second pixel, like the black squares of a chessboard, with half the steps far away, ends at 130 m, and the smoothing fills the gaps.
 //
-// It darkens only light that comes from all around. The scene pass writes, for opaque things, the share of light that comes STRAIGHT from the sun or
-// from the thing itself into the alpha of the picture, which nobody used: 1 = leave alone, 0 = all of it is light from around. So a sunlit wall keeps
+// It darkens only light that comes from all around. The scene pass writes, for opaque things, the share of light that does NOT come straight from the sun or
+// from the thing itself into the alpha of the picture: 1 = leave alone, 2 = all of it is light from around. So a sunlit wall keeps
 // its brightness and the same wall in shade does not. Sky, unlit things and leaves (their alpha is coverage) stay at 1, and whatever is blended on
-// top (glass, smoke, the soft patches under feet) moves alpha back to 1 by itself. No second drawing of the city, no second colour target.
+// top (glass, smoke, the soft patches under feet) moves alpha back to 1 by itself. Below 1 is a mark for the upscaling (fleeting.ts). No second drawing of the city, no second colour target.
 import { FloatType, HalfFloatType, LightsNode, LinearFilter, NearestFilter, NoBlending, Node, NodeMaterial, NodeUpdateType, QuadMesh, RedFormat, RenderTarget, RendererUtils, RGFormat, Vector2, Vector4, type PerspectiveCamera } from 'three/webgpu'
 import * as TSL from 'three/tsl'
 import type { Env } from './env'
@@ -16,7 +16,7 @@ const { Fn, If, abs, acos, clamp, context, cos, cross, diffuseColor, dot, emissi
 const LUMA = [0.2126, 0.7152, 0.0722] as const, quad = new QuadMesh(undefined as any), size = new Vector2(); let state: any
 /** 0..1 for other materials: 1 while this pass runs. Whoever paints his own dark foot on a wall can fade it out with this. */
 export const aoOn: N = uniform(0).setGroup(renderGroup)
-/** Lights as three.js has them; in the scene pass they also leave the share of direct light in the alpha of opaque things. */
+/** Lights as three.js has them; in the scene pass they also leave the share of light from around, plus 1, in the alpha of opaque things. */
 class SplitLights extends (LightsNode as any) {
   setup(b: N) {
     const model = b.context.lightingModel; if (!b.context.aoSplit || !model || !b.isOpaque() || b.material.isMeshBasicNodeMaterial) return super.setup(b)
@@ -25,7 +25,7 @@ class SplitLights extends (LightsNode as any) {
       was.call(model, x); const r = x.context.reflectedLight, luma = (c: N) => dot(c, vec3(...LUMA))
       // Mirror images count a little less: what a bonnet or a wet road reflects lies mostly beyond the reach of this pass.
       const round = luma(r.indirectDiffuse.add(r.indirectSpecular.mul(0.6))).toVar(), all = luma(r.directDiffuse.add(r.directSpecular).add(r.indirectDiffuse).add(r.indirectSpecular).add(emissive))
-      diffuseColor.a.assign(float(1).sub(clamp(round.div(max(all, 1e-5)), 0, 1)))
+      diffuseColor.a.assign(float(1).add(clamp(round.div(max(all, 1e-5)), 0, 1)))
     }
     try { return super.setup(b) } finally { if (own) model.finish = was; else delete model.finish }
   }
@@ -64,7 +64,7 @@ export class Ao extends (Node as any) {
   over(pass: any, c: any): any {
     this.pass = pass; pass.contextNode = context({ aoSplit: true }); this.depth = pass.getTextureNode('depth')
     return Fn(() => {
-      const share = c.a.oneMinus().clamp(0, 1).toVar(), p = ivec2(screenCoordinate.xy).toVar(), seen = float(1).toVar()
+      const share = c.a.sub(1).clamp(0, 1).toVar(), p = ivec2(screenCoordinate.xy).toVar(), seen = float(1).toVar()
       // Sky, leaves and full sun are not even looked up, and open ground (exactly 1) stops after one cheap read: the multisampled depth is the dearest one here.
       If(share.mul(this.on).greaterThan(this.debug ? -1 : 0.01), () => {
         const at = vec2(p).add(0.5).mul(0.5).toVar(), one = this.out.sample(at.div(vec2(this.lens))).level(0).toVar()
@@ -101,7 +101,7 @@ export class Ao extends (Node as any) {
     return Fn(() => {
       const cell = ivec2(screenCoordinate.xy).toVar(), p = (thrift ? min(ivec2(cell.x, cell.y.mul(2).add(cell.x.bitAnd(1))), ivec2(this.lens).sub(1)) : cell).toVar(), top = ivec2(this.lens).sub(1).toVar(), read = (q: N) => src.load(clamp(q, ivec2(0), top)).r, iz = read(p).toVar(), out = vec4(1, iz, 0, 1).toVar()
       // Leaves, glass and whatever else is to be left alone stay open: they are the dearest pixels, and a crown keeps its light. Its shade on the ground is the sun's.
-      If(iz.greaterThan(thrift ? float(1).div(this.range.y) : 1 / 270).and(this.pass.getTextureNode('output').load(p.mul(2)).a.lessThan(0.97)), () => {
+      If(iz.greaterThan(thrift ? float(1).div(this.range.y) : 1 / 270).and(this.pass.getTextureNode('output').load(p.mul(2)).a.greaterThan(1.03)), () => {
         const px = v.x, z = float(1).div(iz).toVar(), mid = vec2(this.lens).mul(0.5), ray = (q: N) => vec3(vec2(q).add(0.5).sub(mid).mul(px), 1), at = (q: N, i: N) => ray(q).div(i), P = at(p, iz).toVar(), V = normalize(P).negate().toVar()
         // The surface's direction from its neighbours, on each axis from the side whose next two pixels lie in one line with this one. (The side that
         // changes least is the wrong one beside road paint: seen this flat, its 4 mm cancel part of the road's own slope and the road seems to tilt.)
@@ -191,7 +191,7 @@ export class Ao extends (Node as any) {
   setup(b: any) { this.shared ??= context(b.getSharedContext()); return this.out }
   updateBefore(frame: any) {
     this.level = this.hold ?? this.q.level; if (this.auto) this.thrift = this.level < 2; const on = LEVELS[this.level] ? 1 : 0; this.on.value = on; aoOn.value = on; if (!on || !this.shared) return
-    const r = frame.renderer, U = RendererUtils as any, c = this.camera; r.getDrawingBufferSize(size); const w = Math.max(1, Math.ceil(size.x / 2)), h = Math.max(1, Math.ceil(size.y / 2))
+    const r = frame.renderer, U = RendererUtils as any, c = this.camera, d = this.pass.renderTarget; size.set(d.width, d.height) /* fewer than the canvas has, with upscaling */; const w = Math.max(1, Math.ceil(size.x / 2)), h = Math.max(1, Math.ceil(size.y / 2))
     this.lens.value.set(w, h); this.view.value.set(2 * Math.tan(c.fov * Math.PI / 360) / c.zoom / (size.y / 2), 0, c.near, c.far); this.range.value.fromArray(RANGE[this.thrift ? 1 : 0])
     state = U.resetRendererState(r, state); for (let i = 0; i < this.only; i++) { const pack = i === 1 && this.thrift, t = this.rt[pack ? 3 : i], th = pack ? (h + 1) >> 1 : h, m = this.mat(i); if (t.width !== w || t.height !== th) t.setSize(w, th); r.setRenderTarget(t); quad.material = m; quad.name = m.name; quad.render(r); this.passes++ }
     U.restoreRendererState(r, state)

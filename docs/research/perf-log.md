@@ -452,3 +452,28 @@ WebGL 2 at q=1: ready after 41.7 s instead of 45.3 (one pair, software, the unit
 
 **Not done, by size:** the files. 40 MB before the ride against a goal of 22: textures of the ground and walls 9.2, plants 5.2, people 5.0, vehicles 3.4. Nearly three quarters of a .ktx2 are its largest picture; fetched after "ready", the road would be soft for a moment. `roads.json` and
 its two sisters are asked for three times, twice at the same moment, and travel each time (1.0 MB for nothing).
+
+## 29 December 2026: upscaling from earlier pictures (on a cloud computer without a graphics card)
+`src/core/upscale.ts`, `src/core/velocity.ts`. On computers the scene is now drawn with two thirds of the canvas's pixels each way (44 % of them) and one sample a pixel instead of four; the camera moves by part of a pixel in every picture, and each finished pixel is put together from the last ones. `?up=0` is the old way.
+
+- **Not measured: the gain.** This machine has no graphics chip. What the log says of an M4 at Knowledge City, standing, quality 2 (24 December, above): of 6.4 ms a frame, 2 samples instead of 4 saved 1.5 ms, pixel ratio 1.0 instead of 1.5 saved 1.4 ms. Both together, less the new passes (three full-screen ones, guess: 0.3 to 0.5 ms), let expect about 2 ms.
+  To be timed: `npm run perf` with `?up=0` and without, A, B, B, A. On a screen with one pixel to a CSS pixel the canvas has the screen's own size, all of it is drawn, and only the samples and the pixels beyond the screen are saved.
+- **What it looks like**, 640x360 against a picture drawn with 72 samples a pixel; error is the root of the mean square difference of 255, sharpness the mean step between neighbours:
+
+| | pixels drawn | samples | error, standing | sharpness, standing | error, riding at 43 km/h | sharpness, riding |
+|---|---|---|---|---|---|---|
+| reference | | 72 | 0 | 4.49 | 0 | 4.11 |
+| before | 640x360 | 4 | 8.31 | 4.33 | 4.65 | 4.14 |
+| now | 426x240 | 1 | 8.39 | 4.68 | 6.61 | 3.55 |
+
+  Standing it is as good as before; riding it is a little softer, where the motion blur does the same on purpose. (Standing, the reference was taken a few centimetres off, which adds the same to both rows.) The numbers come from a copy of the shader in numpy, with which the constants were fitted; the pictures from the game look the same: `docs/pictures/upscaling-before-after.webp`, `upscaling-close.webp` (left before, right now). After a stop small letters need about half a second to become as clear as before.
+- **What had to be right:**
+  - Shaders that smooth their own lines by `fwidth` (facades, signs, kerbs) smoothed them by a drawn pixel, half as wide again as a finished one: soft letters whatever was mixed later. `Upscale.fine` makes every slope and mip level count in finished pixels.
+  - Motion was taken from the nearest of the neighbours, so that edges move with what is in front. On a road that is always the pixel below, which goes by faster: 0.2 pixels wrong in every picture. Now only a step in depth counts, not a slope.
+  - People and cars beyond the nearest 12 left trails. Each of up to 192 movers is now drawn as a box that writes its motion, so it costs only the pixels it covers; motion blur uses it as well.
+  - Lamp posts and fences flickered while standing, because the test for "something moved away from here" fired behind them. It is not asked where nothing moves. Pixels that change by more than 24 of 255 from one picture to the next: 0.3 % before, 0.004 % after.
+  - Raindrops, splashes, hail and the rings on puddles were gone: each is in one place for a picture or two, and one picture counts for a twentieth. `src/core/fleeting.ts` marks such pixels in the alpha of the scene; upscaling leaves them out of what it keeps and lays them over the finished picture as they are drawn now (`docs/pictures/upscaling-rain.webp`). In heavy rain that is about 1 % of the pixels.
+  - Leaves a few metres away smeared in the wind and the lake lost its small waves, because nobody can say how far each has moved. They carry marks too, and the nearer they are, the less of their past is kept. guess: the speeds of both (`Upscale.updateBefore`).
+  - For these marks the alpha that contact shading reads now runs from 1 (leave alone) to 2 (all light from around) instead of 1 to 0. Its picture is the same.
+- **WebGL 2 gives four samples to whoever asks for one** (`renderbufferStorageMultisample` takes the next number the chip has; seen here with SwiftShader). So `samples: 1` in quality 0 still pays for smooth edges there. With upscaling it is 0 now; phones were left alone, because their picture would change.
+- **WebGPU:** the passes and the marks in a small scene, read back, 0.1 of 255 from WebGL 2 on the mean. The whole game does not run on WebGPU on this machine, with or without this.

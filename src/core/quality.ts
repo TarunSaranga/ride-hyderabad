@@ -42,7 +42,9 @@ export class Quality {
   /** Half-size pictures of leaves, clothes, far ground and a few boards (tools/small): for phones and tablets that are short of memory or do not say how much they have, as all of Apple's. */ small = false
   get p(): Preset { return this.list[this.level] }
   /** a strong phone, and whether it has its better picture now */ strong = false; rich = false; /** it went back to the usual one: say so to those who count people and cars */ eased = false; private memory = 0
-  on(d: Device, memory = 0, lean = 0, rich = false) { this.device = d; this.memory = memory; this.lean = lean; this.rich = rich && !!d && !lean; this.list = presets(d, memory, lean, this.rich) }
+  on(d: Device, memory = 0, lean = 0, rich = false) { this.device = d; this.memory = memory; this.lean = lean; this.rich = rich && !!d && !lean; this.list = presets(d, memory, lean, this.rich); if (this.up) this.upscale() }
+  /** Fewer pixels are drawn than shown, and earlier pictures fill in the rest (core/upscale.ts). Then the scene needs no smooth edges of its own, they come out smooth all the same. `samples` is 0 and not 1: WebGL 2 takes 1 for "the fewest there are", which are often four. Decided once, at the start. */ up = false
+  upscale() { this.up = true; this.list = this.list.map(p => ({ ...p, samples: 0 })) }
   /** A phone's owner picked a quality in the menu; below 0: the game decides. */
   choose(v: number) { this.pinned = !this.device && v >= 0; if (this.device && !this.lean) this.on(this.device, this.memory, 0, v < 0 && this.strong) }
   /** Asked once, at the start. `chosen`: the quality its owner picked in the menu, if any; whoever asks for more than the lowest gets the large pictures, until the page falls. */
