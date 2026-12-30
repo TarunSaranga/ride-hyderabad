@@ -1,0 +1,77 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). by: who else has these words: text, a second reader on the same picture; twice, a photo of another day; list, the open list of places. Boards read by a person (boards.json) win.",
+"boards": [
+{
+"id": "w355889536",
+"x": -2868.84,
+"z": -5539.59,
+"name": "Car Decors",
+"trade": "interior",
+"floor": 0,
+"wide": 2.6,
+"seen": "2019-12",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355895036",
+"x": -3285.21,
+"z": -6130.96,
+"name": "To Electrician, Batteries Works",
+"trade": "electronics",
+"floor": 0,
+"wide": 4.8,
+"seen": "2019-12",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356204971",
+"x": -2232.25,
+"z": -6968.87,
+"name": "Palate House",
+"trade": "restaurant",
+"floor": 0,
+"wide": 5.4,
+"seen": "2018-09",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w359694930",
+"x": -2722.87,
+"z": -5426.33,
+"name": "Family Restaurant",
+"trade": "biryani",
+"floor": 0,
+"wide": 1.6,
+"seen": "2019-12",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w857258054",
+"x": -3553.58,
+"z": -5554.6,
+"name": "Springs Montessori",
+"trade": "preschool",
+"floor": 1,
+"wide": 6.7,
+"seen": "2018-12",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+}
+]
+}

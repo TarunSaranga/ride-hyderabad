@@ -1,0 +1,220 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). wall: colour in the reader's words, col and look the nearest paint of the building kit; seen: month of the newest photo; cuts: photos that showed the house. What a person read (readings.json) wins. struck: houses that a person took out, because their photos show something else; add ids by hand, they stay.",
+"buildings": {
+"r5351050": {
+"use": "office",
+"style": "office_small",
+"wall": "beige",
+"seen": "2025-06",
+"cuts": 1,
+"col": 5
+},
+"v0da6350874": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "yellow",
+"seen": "2018-09",
+"cuts": 1,
+"col": 2
+},
+"v0f6052cddb": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "light beige",
+"seen": "2018-12",
+"cuts": 1,
+"col": 1
+},
+"v55749e6b47": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2018-09",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"vad6c70be05": {
+"use": "apartments",
+"style": "apt_balcony",
+"seen": "2019-07",
+"cuts": 1
+},
+"vb5718c2401": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "white",
+"seen": "2018-09",
+"cuts": 1,
+"col": 6
+},
+"ve868d3bd2b": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2019-07",
+"cuts": 1,
+"col": 0
+},
+"vf6aca6f2e8": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2026-07",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"w1598072220": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "light grey",
+"seen": "2018-09",
+"cuts": 1,
+"col": 1
+},
+"w355685757": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2018-09",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w355685765": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "pink",
+"seen": "2018-09",
+"cuts": 1,
+"col": 6
+},
+"w355696269": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "cream",
+"seen": "2018-09",
+"cuts": 1,
+"col": 0
+},
+"w355887567": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "yellow",
+"seen": "2019-12",
+"cuts": 1,
+"col": 3
+},
+"w355887662": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2019-07",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w355888144": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2018-12",
+"cuts": 1,
+"col": 0
+},
+"w355889536": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "yellow",
+"seen": "2019-12",
+"cuts": 1,
+"col": 2
+},
+"w355895030": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "red",
+"seen": "2019-12",
+"cuts": 1,
+"col": 4,
+"look": "shop_paint"
+},
+"w355895036": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2019-12",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"w356204971": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2018-09",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w356270754": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "beige",
+"seen": "2026-07",
+"cuts": 1,
+"col": 0
+},
+"w356282365": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "blue",
+"seen": "2025-06",
+"cuts": 1,
+"col": 6,
+"look": "shop_paint"
+},
+"w356282517": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "white",
+"seen": "2026-07",
+"cuts": 1,
+"col": 6
+},
+"w356282823": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-06",
+"cuts": 1,
+"col": 0
+},
+"w356282921": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "yellow",
+"seen": "2025-06",
+"cuts": 1,
+"col": 2
+},
+"w357365570": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2018-09",
+"cuts": 1,
+"col": 0
+},
+"w359694930": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2019-12",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+}
+}
+}
