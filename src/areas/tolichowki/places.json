@@ -1,0 +1,7 @@
+[
+  {"id": "command-centre", "name": "Police Command Centre", "te": "పోలీస్ కమాండ్ కంట్రోల్ సెంటర్", "kind": "culture", "x": 4738, "z": 2578, "r": 70, "src": "w1598610505", "fact": "Opened on 4 August 2022. The taller tower has 20 storeys and a helipad, and some 922,000 cameras report to this house."},
+  {"id": "jagannath-temple", "name": "Jagannath Temple", "te": "జగన్నాథ దేవాలయం", "kind": "temple", "x": 4576, "z": 2525, "r": 35, "src": "n4432377892", "fact": "About 60 carvers shaped it from sandstone; 600 tonnes of the red stone came from Odisha. The tower is some 21 m high."},
+  {"id": "filmnagar-temple", "name": "Film Nagar Temple", "te": "ఫిల్మ్ నగర్ దేవాలయం", "kind": "temple", "x": 2890, "z": 2494, "r": 35, "src": "w357376752", "fact": "Its own name is Daiva Sannidhanam. It stands near the Film Chamber."},
+  {"id": "lotus-pond", "name": "Lotus Pond", "te": "లోటస్ పాండ్", "kind": "lake", "x": 3988, "z": 2640, "r": 110, "src": "w361685060", "fact": "More than 20 kinds of birds live at this pond, kingfishers among them. The path round it is over 1.2 km long."},
+  {"id": "tolichowki-flyover", "name": "Tolichowki Flyover", "te": "టోలిచౌకి ఫ్లైఓవర్", "kind": "junction", "x": 3560, "z": 4352, "r": 90, "src": "w728941828", "fact": "770 m long, it joins Mehdipatnam to HITEC City. It cost 38.41 crore rupees."}
+]

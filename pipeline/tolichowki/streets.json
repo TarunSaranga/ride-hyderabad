@@ -1,0 +1,281 @@
+{
+ "_": "Telugu of the street signs: names of the roads as OpenStreetMap has them, written out by sound; the state's signs were not seen, except those of Salarjung Colony and of the shops. Quarters: Overture. guess: which part of town an unnamed lane belongs to. lawns: the lawn before the police command centre on photos of 2022; guess: how far it reaches.",
+ "names": {
+  "Old Bombay Highway": [
+   "పాత బొంబాయి హైవే",
+   "Old Bombay Highway"
+  ],
+  "Tolichowki Road": [
+   "టోలిచౌకి రోడ్డు",
+   "Tolichowki Road"
+  ],
+  "Tolichowki Flyover": [
+   "టోలిచౌకి ఫ్లైఓవర్",
+   "Tolichowki Flyover"
+  ],
+  "KBR Park Nature Trail": [
+   "కేబీఆర్ పార్క్ నడక దారి",
+   "KBR Park Nature Trail"
+  ],
+  "Hanuman Temple Street": [
+   "హనుమాన్ దేవాలయం వీధి",
+   "Hanuman Temple Street"
+  ],
+  "IAS Colony, Hakeempet Road": [
+   "ఐఏఎస్ కాలనీ, హకీంపేట్ రోడ్డు",
+   "IAS Colony, Hakeempet Road"
+  ],
+  "IAS Colony Road": [
+   "ఐఏఎస్ కాలనీ రోడ్డు",
+   "IAS Colony Road"
+  ],
+  "New Hakeempet Road": [
+   "న్యూ హకీంపేట్ రోడ్డు",
+   "New Hakeempet Road"
+  ],
+  "Brindavan Colony Road": [
+   "బృందావన్ కాలనీ రోడ్డు",
+   "Brindavan Colony Road"
+  ],
+  "Apollo Hospital Road": [
+   "అపోలో హాస్పిటల్ రోడ్డు",
+   "Apollo Hospital Road"
+  ],
+  "Arif Road": [
+   "ఆరిఫ్ రోడ్డు",
+   "Arif Road"
+  ],
+  "Sri Abhayanjaneya Temple": [
+   "శ్రీ అభయాంజనేయ దేవాలయం",
+   "Sri Abhayanjaneya Temple"
+  ],
+  "Aditya Nagar Colony Sub": [
+   "ఆదిత్య నగర్ కాలనీ",
+   "Aditya Nagar Colony"
+  ],
+  "Film Nagar Main Road": [
+   "ఫిల్మ్ నగర్ మెయిన్ రోడ్డు",
+   "Film Nagar Main Road"
+  ],
+  "Jubilee Hills Road Number 86": [
+   "జూబ్లీ హిల్స్ రోడ్ నం. 86",
+   "Jubilee Hills Road No. 86"
+  ],
+  "Abdul Waheed Khan Marg": [
+   "అబ్దుల్ వహీద్ ఖాన్ మార్గ్",
+   "Abdul Waheed Khan Marg"
+  ],
+  "Inner Road": [
+   "ఇన్నర్ రోడ్డు",
+   "Inner Road"
+  ],
+  "Lane No. 2": [
+   "లేన్ నం. 2",
+   "Lane No. 2"
+  ],
+  "Road No. 1": [
+   "రోడ్ నం. 1",
+   "Road No. 1"
+  ],
+  "Road No. 2": [
+   "రోడ్ నం. 2",
+   "Road No. 2"
+  ],
+  "Road No. 3": [
+   "రోడ్ నం. 3",
+   "Road No. 3"
+  ],
+  "Road No. 4": [
+   "రోడ్ నం. 4",
+   "Road No. 4"
+  ],
+  "Road No. 5": [
+   "రోడ్ నం. 5",
+   "Road No. 5"
+  ],
+  "Road No. 6": [
+   "రోడ్ నం. 6",
+   "Road No. 6"
+  ],
+  "Road No. 7": [
+   "రోడ్ నం. 7",
+   "Road No. 7"
+  ],
+  "Road No. 8": [
+   "రోడ్ నం. 8",
+   "Road No. 8"
+  ],
+  "Road No. 10": [
+   "రోడ్ నం. 10",
+   "Road No. 10"
+  ],
+  "Road No. 11": [
+   "రోడ్ నం. 11",
+   "Road No. 11"
+  ],
+  "Road No. 12": [
+   "రోడ్ నం. 12",
+   "Road No. 12"
+  ],
+  "Road No. 86": [
+   "రోడ్ నం. 86",
+   "Road No. 86"
+  ],
+  "Road No. 92": [
+   "రోడ్ నం. 92",
+   "Road No. 92"
+  ],
+  "Road No. 96": [
+   "రోడ్ నం. 96",
+   "Road No. 96"
+  ]
+ },
+ "places": [
+  [
+   "టోలిచౌకి",
+   "Tolichowki",
+   3060,
+   4170
+  ],
+  [
+   "టోలిచౌకి",
+   "Tolichowki",
+   3500,
+   4330
+  ],
+  [
+   "ఫిల్మ్ నగర్",
+   "Film Nagar",
+   2920,
+   2650
+  ],
+  [
+   "దీన్ దయాళ్ నగర్",
+   "Deen Dayal Nagar",
+   2830,
+   2924
+  ],
+  [
+   "పారామౌంట్ హిల్స్",
+   "Paramount Hills",
+   3206,
+   3599
+  ],
+  [
+   "బృందావన్ కాలనీ",
+   "Brindavan Colony",
+   2913,
+   3680
+  ],
+  [
+   "డీలక్స్ కాలనీ",
+   "Deluxe Colony",
+   3378,
+   3921
+  ],
+  [
+   "నవనిర్మాణ్ నగర్",
+   "Navnirman Nagar",
+   3751,
+   2871
+  ],
+  [
+   "వెంకటేశ్వర కాలనీ",
+   "Venkateshwara Colony",
+   4378,
+   3282
+  ],
+  [
+   "వెంకటేశ్వర కాలనీ",
+   "Venkateshwara Colony",
+   4600,
+   2971
+  ],
+  [
+   "అల్ హస్నాత్ కాలనీ",
+   "Al Hasnath Colony",
+   4171,
+   4365
+  ],
+  [
+   "సాలార్జంగ్ కాలనీ",
+   "Salarjung Colony",
+   4280,
+   4640
+  ],
+  [
+   "సయ్యద్ నగర్",
+   "Syed Nagar",
+   5211,
+   3591
+  ],
+  [
+   "ఎన్బీటీ నగర్",
+   "NBT Nagar",
+   5121,
+   3103
+  ],
+  [
+   "భవానీ నగర్",
+   "Bhavani Nagar",
+   5169,
+   2704
+  ],
+  [
+   "బంజారా హిల్స్",
+   "Banjara Hills",
+   4700,
+   2620
+  ],
+  [
+   "జూబ్లీ హిల్స్",
+   "Jubilee Hills",
+   3600,
+   2560
+  ],
+  [
+   "లోటస్ పాండ్",
+   "Lotus Pond",
+   3949,
+   2668
+  ],
+  [
+   "హకీంపేట్",
+   "Hakeempet",
+   3420,
+   3250
+  ]
+ ],
+ "lawns": [
+  [
+   [
+    4690,
+    2616
+   ],
+   [
+    4712,
+    2632
+   ],
+   [
+    4740,
+    2650
+   ],
+   [
+    4765,
+    2657
+   ],
+   [
+    4800,
+    2655
+   ],
+   [
+    4803,
+    2622
+   ],
+   [
+    4800,
+    2612
+   ]
+  ]
+ ]
+}
