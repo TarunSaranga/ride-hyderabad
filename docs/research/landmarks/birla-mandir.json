@@ -4,7 +4,12 @@
  "osm": [
   "way/105726070"
  ],
- "parts": [],
+ "parts": [
+  {
+   "name": "temple with its terrace",
+   "osm": "way/105726070"
+  }
+ ],
  "facts": [
   {
    "what": "Outline of the terraces",

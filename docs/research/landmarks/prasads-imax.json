@@ -4,7 +4,12 @@
  "osm": [
   "way/357057597"
  ],
- "parts": [],
+ "parts": [
+  {
+   "name": "house",
+   "osm": "way/357057597"
+  }
+ ],
  "facts": [
   {
    "what": "Outline",
