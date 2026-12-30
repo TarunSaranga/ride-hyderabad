@@ -1,0 +1,47 @@
+{
+ "id": "nanal-nagar-junction",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Sculpture: people in robes and saris round a column on a dark red pedestal with a yellow base, an open hand on top",
+   "value": 7.3,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) 879589342899226 (23 July 2020) and 364272811668896 (23 November 2014), heights against each other and the distance; the figures were painted gold by July 2020"
+  },
+  {
+   "what": "Mast with lights inside the ring of palms",
+   "value": 20,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) the same two photos: two bearings cross at (4749, 4647)"
+  },
+  {
+   "what": "Royal palms in a ring, some 5 m apart",
+   "value": 8.1,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) 879589342899226 and 303840901287041"
+  },
+  {
+   "what": "Low wall of dark stone round a lawn, clipped bushes at it, grey animals of stone on the lawn",
+   "value": "as built",
+   "evidence": "counted",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) 303840901287041"
+  },
+  {
+   "what": "Radius of the island",
+   "value": 10.3,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the middle of the ring road in OpenStreetMap less half its width"
+  }
+ ],
+ "unknown": [
+  "the side of the sculpture away from the roads photographed",
+  "colour of the hand today",
+  "changes since July 2020"
+ ]
+}

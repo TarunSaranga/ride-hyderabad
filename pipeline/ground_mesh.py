@@ -13,6 +13,7 @@ TOL = np.where(ROADY, .018, .07)               # contract: 3 cm on roads, 10 cm 
 MEDIAN = [SID[k][0] for k in ('median', 'median_hard', 'kerb_yb')]; KERBS = [SID[k][0] for k in ('kerb', 'kerb_yb', 'kerb_bw')]; YSCALE = .002
 W = {}
 from ground_kerbs import kerb_class, kerb_plain
+MEET = getattr(own('check') if AREA != 'hitec' else None, 'meet', lambda i, j, X, H: H)      # pipeline/section/check.py
 
 def init():
     L, P = load('level'), load('polys'); W['g'] = Grid(L['h'] / 100.0); W['seg'] = P['segs2']; W['cell'] = P['cell']
@@ -98,7 +99,7 @@ def tile(ij):
     X = np.rint((X - org) / Q) * Q + org; keep = sf != SID['hole'][0]; hole_tris = T[~keep]
     cr = (X[T[:, 1], 0] - X[T[:, 0], 0]) * (X[T[:, 2], 1] - X[T[:, 0], 1]) - (X[T[:, 2], 0] - X[T[:, 0], 0]) * (X[T[:, 1], 1] - X[T[:, 0], 1]); keep &= np.abs(cr) > 1e-7; area = np.bincount(sf, np.abs(cr) / 2, 256)
     T = np.where((cr > 0)[:, None], T[:, ::-1], T)[keep]; sf = sf[keep]                                 # counter-clockwise seen from above (y up, z south)
-    H = g.at(*X.T); e = 1.0; nx = (g.at(X[:, 0] - e, X[:, 1]) - g.at(X[:, 0] + e, X[:, 1])) / 2; nz = (g.at(X[:, 0], X[:, 1] - e) - g.at(X[:, 0], X[:, 1] + e)) / 2; l = 1 / np.sqrt(nx * nx + nz * nz + 1); nx, nz = nx * l, nz * l
+    H = MEET(i, j, X, g.at(*X.T)); e = 1.0; nx = (g.at(X[:, 0] - e, X[:, 1]) - g.at(X[:, 0] + e, X[:, 1])) / 2; nz = (g.at(X[:, 0], X[:, 1] - e) - g.at(X[:, 0], X[:, 1] + e)) / 2; l = 1 / np.sqrt(nx * nx + nz * nz + 1); nx, nz = nx * l, nz * l
     # nearest road for each point: signed offset and distance along
     q = shapely.points(X); r = W['ltree'].query(q, predicate='dwithin', distance=34.0); hwv = W['hw'][r[1]]; d = shapely.distance(q[r[0]], W['ln'][r[1]]); o = np.lexsort((d - hwv, r[0])); r0, r1, d = r[0][o], r[1][o], d[o]; first = np.r_[True, r0[1:] != r0[:-1]] if len(r0) else np.zeros(0, bool)
     ed, off, sal = np.full(len(X), -1), np.full(len(X), 99.0), np.zeros(len(X)); ed[r0[first]] = r1[first]; off[r0[first]] = d[first]; k = ed >= 0
