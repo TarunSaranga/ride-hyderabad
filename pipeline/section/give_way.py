@@ -50,13 +50,18 @@ def main():
             near = T.query(p, predicate='intersects') if BOX.buffer(12).contains(p.representative_point()) else []
             road = shapely.union_all(T.geometries[near]) if len(near) else None
             if road is None or p.intersection(road.buffer(-.25)).area < LEAST: out.append(b); continue
-            q = max(lib.polys(p.difference(road)), key=lambda q: q.area, default=None); q = q and lib.tidy(q, .18); q = q and lib.on_grid(q)
+            q = max(lib.polys(p.difference(road)), key=lambda q: q.area, default=None); q = q and lib.blunt(lib.tidy(q, .18)); q = q and lib.on_grid(q)
             if not q or not q.is_valid or q.area < 15 or q.area < 30 and lib.width(q) < 2.75: gone += 1; continue
             q = shapely.geometry.polygon.orient(Polygon(q.exterior), 1. if p.exterior.is_ccw else -1.); cut += 1
             b = dict(b, p=[[round(float(v), 1) for v in c] for c in q.exterior.coords[:-1]])
             if b.get('holes'): b['holes'] = [h for h in b['holes'] if q.contains(Polygon(h))]
             if 'holes' in b and not b['holes']: del b['holes']
             out.append(b)
+        if (cut or gone) and a['id'] == 'hitec':       # its all.json is joined anew from these tiles by src/build/pack.mjs
+            new = {b['id']: b for b in out}
+            for t in f.parent.glob('t_*.json'):
+                was = json.loads(t.read_text()); now = [new[b['id']] for b in was if b['id'] in new]
+                if now != was: t.write_text('[' + ',\n'.join(json.dumps(b, separators=(',', ':'), ensure_ascii=False) for b in now) + ']')
         if cut or gone: f.write_text(json.dumps(out, separators=(',', ':'), ensure_ascii=False)); print(f"{a['id']}: {cut} houses cut back from the lanes, {gone} left out")
     print('done')
 

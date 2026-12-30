@@ -123,7 +123,7 @@ def footprints(water):
         if near: p = p.difference(shapely.union_all(near))
         for k, q in enumerate(sorted(lib.polys(p), key=lambda q: -q.area)[:3]):
             if k and q.area < 100: continue
-            q = lib.tidy(q, .18)
+            q = lib.blunt(lib.tidy(q, .18))
             q = lib.on_grid(q) if q is not None and q.area >= 15 else None
             if q is None or not q.is_valid or q.area < 30 and lib.width(q) < 2.75 or b['id'] in TRACED and q.area < 50: continue
             out.append(dict(b, poly=q, id=b['id']+(f'.part{k}' if k else ''), dos={}))

@@ -31,6 +31,12 @@ PLACES = [(2550, -3122, 2760, -2958), (3580, -4495, 3700, -4322), (2990, -3320, 
 #: Rainbow Vistas @ Rock Garden, blocks E to P
 ROCK = [f'w{i}' for i in (626185054, 626185058, 626185061, 626185063, 626185066, 626185068, 626185070, 626185073, 626185075, 626185078, 626185080, 1096504868, 1096504869)]
 
+#: Three of them again from OpenStreetMap: the open maps' outlines did not fit together there, so that a plain block of half the size stood in their place
+OUTLINES |= {'w626185058': [[2726.2, -3370.0], [2724.4, -3357.2], [2718.5, -3358.0], [2714.7, -3329.6], [2709.2, -3330.3], [2705.1, -3299.7], [2728.5, -3296.6], [2730.5, -3311.3], [2737.4, -3310.4], [2741.2, -3338.5], [2744.7, -3338.1], [2748.6, -3367.0]],
+             'w626185066': [[2587.6, -3305.6], [2589.6, -3321.6], [2594.7, -3321.0], [2598.1, -3348.7], [2603.1, -3348.1], [2606.5, -3376.4], [2584.9, -3379.0], [2583.2, -3364.8], [2575.6, -3365.7], [2572.5, -3339.7], [2566.8, -3340.4], [2563.0, -3308.5]],
+             'w1096504868': [[2513.6, -3237.3], [2534.6, -3235.7], [2533.1, -3217.5], [2532.4, -3211.7], [2531.6, -3200.0], [2528.1, -3200.2], [2525.6, -3186.4], [2528.2, -3186.2], [2524.7, -3154.3], [2493.1, -3159.0], [2497.9, -3190.2], [2503.0, -3191.4], [2504.8, -3203.5], [2501.2, -3205.7], [2503.8, -3216.6], [2509.5, -3217.2]]}
+HALVES = ['s2718x-3338', 's2577x-3350', 's2506x-3204']
+
 SMALL = lambda col, w=1.0: dict(sys='punched', col=col, win=[w, 1.3, .95], bay=2.9)
 STACK = lambda col, rail='bars': dict(sys='balcony', col=col, d=-1.2, veranda=dict(deep=1.2, rail=rail, col=col))
 FLAT = lambda col, trim: dict(sys='balcony', col=col, trim=trim, glass='grey', mirror=.16, win=[1.5, 1.4, .9], bay=3.2, ac=.12, wash=.12)
@@ -78,5 +84,5 @@ OUTLINES['w361403591'] = [[4955.1, -2909.2], [4963.8, -2914.2], [4952.8, -2938.9
 if __name__ == '__main__':
     f = HERE / 'readings.json'; S = json.loads(f.read_text()); sys.path.insert(0, str(HERE.parent)); import buildings_lib as lib
     gone = {q['id'] for q in lib.load(set(), lambda *a: None) for c in [q['poly'].centroid] for a in PLACES if a[0] < c.x < a[2] and a[1] < c.y < a[3]} - set(OUTLINES)      # from the maps themselves, not from the last bake, which has them no more
-    S['outlines'] = OUTLINES; S['buildings'] = {**{k: v for k, v in S['buildings'].items() if not k.startswith('s-')}, **R}; S['gone'] = sorted({*S['gone'], *gone, *ROOFS}); f.write_text(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
+    S['outlines'] = OUTLINES; S['buildings'] = {**{k: v for k, v in S['buildings'].items() if not k.startswith('s-')}, **R}; S['gone'] = sorted({*S['gone'], *gone, *ROOFS, *HALVES}); f.write_text(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
     (HERE / 'towers.json').write_text(json.dumps(T, ensure_ascii=False, separators=(',', ':')) + '\n'); print(len(T), 'towers,', len(OUTLINES), 'outlines by hand,', len(S['gone']), 'gone')
