@@ -1,0 +1,25 @@
+{
+"places": [
+{"id": "ameenpur-lake", "name": "Ameenpur Lake", "te": "అమీన్‌పూర్ చెరువు", "kind": "lake", "x": -5450, "z": -9520, "r": 420, "src": "w115772000"},
+{"id": "bandam-kommu-lake", "name": "Bandam Kommu Lake", "te": "బంధంకొమ్ము చెరువు", "kind": "lake", "x": -6650, "z": -8285, "r": 190, "src": "w1472896139"},
+{"id": "bandam-kommu-temple", "name": "Roadside temple at Bandam Kommu", "te": "బంధంకొమ్ము ఆలయం", "kind": "temple", "x": -6916, "z": -8118, "r": 25, "src": "Mapillary, February 2020; its name was not found"},
+{"id": "hmt-sai-baba", "name": "HMT Swarnapuri Sai Baba Temple", "te": "హెచ్ఎంటీ స్వర్ణపురి సాయిబాబా ఆలయం", "kind": "temple", "x": -3960, "z": -8618, "r": 25, "src": "w355610791"},
+{"id": "hmt-venkateswara", "name": "HMT Swarnapuri Venkateswara Swami Temple", "te": "హెచ్ఎంటీ స్వర్ణపురి వేంకటేశ్వర స్వామి ఆలయం", "kind": "temple", "x": -4592, "z": -8775, "r": 30, "src": "w469353065"},
+{"id": "janapriya-nile-valley", "name": "Janapriya Nile Valley", "te": "జనప్రియ నైల్ వ్యాలీ", "kind": "homes", "x": -5102, "z": -8050, "r": 110, "src": "w355671240"},
+{"id": "lalitha-divine-county", "name": "Lalitha Divine County", "te": "లలిత డివైన్ కౌంటీ", "kind": "homes", "x": -6227, "z": -8638, "r": 90, "src": "w1408628262"},
+{"id": "mcor-vilaasam", "name": "MCOR Vilaasam", "te": "ఎంకోర్ విలాసం", "kind": "homes", "x": -6535, "z": -8590, "r": 50, "src": "w1472971636 w1472971638 w1472971640"},
+{"id": "fusion-school", "name": "Fusion International School", "te": "ఫ్యూజన్ ఇంటర్నేషనల్ స్కూల్", "kind": "school", "x": -6739, "z": -8597, "r": 30, "src": "n6566402827; board seen, Mapillary, February 2020"},
+{"id": "ameenpur-circle", "name": "Ameenpur roundabout", "te": "అమీన్‌పూర్ కూడలి", "kind": "junction", "x": -6669, "z": -9223, "r": 30, "src": "w1447079421"},
+{"id": "lakshmi-homes", "name": "Lakshmi Homes", "te": "లక్ష్మి హోమ్స్", "kind": "homes", "x": -7125, "z": -8795, "r": 30, "src": "letters on the arch, Mapillary, February 2020"}
+],
+"areas": [
+{"name": "Ameenpur", "te": "అమీన్‌పూర్", "x": -6450, "z": -9500},
+{"name": "Bandam Kommu", "te": "బంధంకొమ్ము", "x": -6980, "z": -8060},
+{"name": "HMT Swarnapuri", "te": "హెచ్ఎంటీ స్వర్ణపురి", "x": -4560, "z": -8600},
+{"name": "Srivani Nagar", "te": "శ్రీవాణి నగర్", "x": -4330, "z": -9680},
+{"name": "Maruthi Hills", "te": "మారుతి హిల్స్", "x": -6500, "z": -7830},
+{"name": "Shankar Nagar", "te": "శంకర్ నగర్", "x": -7540, "z": -7800},
+{"name": "PNR Colony", "te": "పీఎన్ఆర్ కాలనీ", "x": -6600, "z": -10060}
+],
+"streets": {"Ameenpur Road": "అమీన్‌పూర్ రోడ్డు", "HMT Swarnapuri Colony Main Road": "హెచ్ఎంటీ స్వర్ణపురి కాలనీ మెయిన్ రోడ్డు", "PJR Layout Main Road": "పీజేఆర్ లేఅవుట్ మెయిన్ రోడ్డు", "Maruthi Hills Road": "మారుతి హిల్స్ రోడ్డు", "Ashok Nagar Main Road": "అశోక్ నగర్ మెయిన్ రోడ్డు", "Shankar Nagar": "శంకర్ నగర్", "Sai Nivas Road": "సాయి నివాస్ రోడ్డు", "New Duplex Colony": "న్యూ డ్యూప్లెక్స్ కాలనీ", "MCOR Vilaasam": "ఎంకోర్ విలాసం", "Block 7": "బ్లాక్ 7", "Road No. 2": "రోడ్డు నం. 2", "Road No. 3": "రోడ్డు నం. 3", "Road No. 4F": "రోడ్డు నం. 4F", "Road No. 7": "రోడ్డు నం. 7", "Road No. 8": "రోడ్డు నం. 8", "Road No. 12": "రోడ్డు నం. 12", "Road No. 22": "రోడ్డు నం. 22", "Lane No. 1": "లేన్ నం. 1", "MCOR Vilaasam Internal Road": "ఎంకోర్ విలాసం", "Block 7 Entry Road": "బ్లాక్ 7"}
+}

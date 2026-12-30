@@ -1,0 +1,205 @@
+{
+ "_": "Telugu: spelled by Claude by sound and after the news; the signs themselves were not seen, so a reader of Telugu should look at them. HMT Swarnapuri Colony Main Road: the name in the addresses of shops there. Trees: photographs of Mapillary (CC BY-SA 4.0) of February and September 2020; kinds by eye, places good to about 5 m. Rows: the bushes and trees behind the fence of Bandam Kommu Lake on the same photographs.",
+ "names": {
+  "Ameenpur Road": [
+   "అమీన్‌పూర్ రోడ్డు",
+   "Ameenpur Road"
+  ],
+  "HMT Swarnapuri Colony Main Road": [
+   "హెచ్ఎంటీ స్వర్ణపురి కాలనీ మెయిన్ రోడ్డు",
+   "HMT Swarnapuri Colony Main Road"
+  ],
+  "PJR Layout Main Road": [
+   "పీజేఆర్ లేఅవుట్ మెయిన్ రోడ్డు",
+   "PJR Layout Main Road"
+  ],
+  "Maruthi Hills Road": [
+   "మారుతి హిల్స్ రోడ్డు",
+   "Maruthi Hills Road"
+  ],
+  "Ashok Nagar Main Road": [
+   "అశోక్ నగర్ మెయిన్ రోడ్డు",
+   "Ashok Nagar Main Road"
+  ],
+  "Shankar Nagar": [
+   "శంకర్ నగర్",
+   "Shankar Nagar"
+  ],
+  "Sai Nivas Road": [
+   "సాయి నివాస్ రోడ్డు",
+   "Sai Nivas Road"
+  ],
+  "New Duplex Colony": [
+   "న్యూ డ్యూప్లెక్స్ కాలనీ",
+   "New Duplex Colony"
+  ],
+  "MCOR Vilaasam Internal Road": [
+   "ఎంకోర్ విలాసం",
+   "MCOR Vilaasam"
+  ],
+  "Block 7 Entry Road": [
+   "బ్లాక్ 7",
+   "Block 7"
+  ],
+  "Road No. 2": [
+   "రోడ్డు నం. 2",
+   "Road No. 2"
+  ],
+  "Road No. 3": [
+   "రోడ్డు నం. 3",
+   "Road No. 3"
+  ],
+  "Road No. 4F": [
+   "రోడ్డు నం. 4F",
+   "Road No. 4F"
+  ],
+  "Road No. 7": [
+   "రోడ్డు నం. 7",
+   "Road No. 7"
+  ],
+  "Road No. 8": [
+   "రోడ్డు నం. 8",
+   "Road No. 8"
+  ],
+  "Road No. 12": [
+   "రోడ్డు నం. 12",
+   "Road No. 12"
+  ],
+  "Road No. 22": [
+   "రోడ్డు నం. 22",
+   "Road No. 22"
+  ],
+  "Lane No. 1": [
+   "లేన్ నం. 1",
+   "Lane No. 1"
+  ]
+ },
+ "places": [
+  [
+   "అమీన్‌పూర్",
+   "Ameenpur",
+   -6420,
+   -9560
+  ],
+  [
+   "బంధంకొమ్ము",
+   "Bandam Kommu",
+   -6950,
+   -8000
+  ],
+  [
+   "హెచ్ఎంటీ స్వర్ణపురి",
+   "HMT Swarnapuri",
+   -4500,
+   -8740
+  ],
+  [
+   "శ్రీవాణి నగర్",
+   "Srivani Nagar",
+   -4320,
+   -9620
+  ],
+  [
+   "మారుతి హిల్స్",
+   "Maruthi Hills",
+   -6560,
+   -7860
+  ],
+  [
+   "శంకర్ నగర్",
+   "Shankar Nagar",
+   -7560,
+   -7760
+  ],
+  [
+   "అశోక్ నగర్",
+   "Ashok Nagar",
+   -7350,
+   -7800
+  ],
+  [
+   "పీఎన్ఆర్ కాలనీ",
+   "PNR Colony",
+   -6600,
+   -10130
+  ],
+  [
+   "జనప్రియ నైల్ వ్యాలీ",
+   "Janapriya Nile Valley",
+   -5090,
+   -8050
+  ],
+  [
+   "అమీన్‌పూర్ చెరువు",
+   "Ameenpur Lake",
+   -5800,
+   -9600
+  ]
+ ],
+ "trees": [
+  [
+   "peepal",
+   -6880,
+   -7725,
+   1.0
+  ],
+  [
+   "raintree",
+   -6790,
+   -8680,
+   1.1
+  ],
+  [
+   "raintree",
+   -4300,
+   -8745.5,
+   1.2
+  ],
+  [
+   "peepal",
+   -4700,
+   -8738,
+   1.0
+  ],
+  [
+   "peepal",
+   -6900.7,
+   -8118.6,
+   1.15
+  ],
+  [
+   "neem",
+   -6872,
+   -7833,
+   1.2
+  ]
+ ],
+ "rows": [
+  [
+   "prosopis",
+   [
+    -6876,
+    -8192
+   ],
+   [
+    -6842,
+    -8300
+   ],
+   15,
+   0.8
+  ],
+  [
+   "raintree",
+   [
+    -6834,
+    -8326
+   ],
+   [
+    -6799,
+    -8436
+   ],
+   36,
+   0.9
+  ]
+ ]
+}
