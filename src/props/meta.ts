@@ -4,6 +4,7 @@ export interface Meta {
   /** lies on the ground: throws no shadow */ flat?: boolean
   /** upright solid parts, in local metres (x right, z back): circle [x, z, r, h] or wall [x0, z0, x1, z1, h]. Heights from the ground, optional lower edge last. */ solid?: readonly (readonly number[])[]
   /** falls over when touched: mass kg, half sizes (x, y, z), sound, roundness 0..1 (1 rolls) */ loose?: { m: number; h: readonly [number, number, number]; snd: string; round?: number; bounce?: number }
+  /** its length in metres at stretch 1, for a wall that follows the slope of the road: the second extra of its line is how much higher its +x end lies, in cm */ slope?: number
   /** goods that tumble out when the stall is hit */ spill?: readonly [string, number][]
   /** opening hours, e.g. [6, 22]; past 24 means after midnight */ hours?: readonly [number, number]
   /** goes home when closed: nothing stays, not even a covered cart */ gone?: boolean

@@ -35,7 +35,7 @@
 - **Telugu names** of 60 roads and 32 parts of town (`streets.json`).
 
 ## Guesses
-- The level of Nalla Cheruvu, and everything of its park but water, island and road.
+- The level of Nalla Cheruvu (a quarter of a metre below the lowest lane on its eastern shore, which the radar map has at -6.1), and everything of its park but water, island and road.
 - Height and storeys of the gate tower of Sri Sita Ramalayam: the photos cut its top off. Hall and sanctum tower.
 - Fronts of Aarna, the plan inside each tower's outline, sides of the highway blocks that no photo shows.
 - Which company has the petrol station on the highway, and its canopy.

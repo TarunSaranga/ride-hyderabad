@@ -1,0 +1,5 @@
+{
+ "_": ["Huts, carts and walls by the road: read by eye on 20 forward views spread along the main roads (Mapillary, CC BY-SA 4.0, December 2019 to July 2026, looked at only): clay pots for sale and a few kiosks, besides the stalls that streets.py puts down one by one; empty ground is open with rubble or has a wall, blue sheets at one place; forest along the road from Hafeezpet to KPHB. guess: the numbers in trade and empty that follow from this."],
+ "trade": {"primary": 0.3, "secondary": 0.6, "tertiary": 0.8},
+ "empty": {"sheet": 0.15, "plot": 0.3, "heaps": 0.5}
+}

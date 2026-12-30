@@ -10,7 +10,7 @@ from shapely import LineString, Point, Polygon
 from kukatpally.facts import ISLAND, NORTH_POOL, POOL, _round
 from geo import load_osm, way_xz
 ROOT = Path(__file__).resolve().parents[2]
-LANES = {144262788, 1465030040, 354537872}      # OpenStreetMap's lanes along the shore, 6 m wide as the bake lays them: the park ends 1.6 m before them
+LANES = {144262788, 1465030040, 354537872, 215523191}      # OpenStreetMap's lanes along the shore and Venkat Rao Nagar Road, which ends at the park, 6 m wide as the bake lays them: the park ends 1.6 m before them
 LANE = shapely.union_all([LineString(way_xz(w)) for w in load_osm('roads') if w['id'] in LANES]).buffer(3 + 1.6)
 
 LAKE, POND = _round(POOL), _round(NORTH_POOL)
@@ -25,7 +25,7 @@ def stage():
 def ground():
     """grass, plaza, soil"""
     path = TRACK.exterior.buffer(1.5); court = stage().buffer(5, join_style='mitre'); wet = shapely.union_all([LAKE, POND]); way = LineString([STAGE[0], (3700, -5729), (3640, -5729)]).buffer(1.5)
-    paved = shapely.union_all([path, court, way]).difference(wet); island = Point(*ISLAND[:2]).buffer(ISLAND[2])
+    paved = shapely.union_all([path, court, way]).difference(wet.buffer(2.4)); island = Point(*ISLAND[:2]).buffer(ISLAND[2])
     return [EDGE.difference(wet).difference(paved), island], [paved], [ROAD.buffer(7.5)]
 
 def lakeside():

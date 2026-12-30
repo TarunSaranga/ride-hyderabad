@@ -14,7 +14,7 @@ def survey():
 KEEP = ('Yellamma Kunta',)
 LAKES = {'Yellamma Kunta': 7.0}
 DRY = (129532522,)
-NALLA = -5.5      # guess: the level, as much as the radar map's lowest ground there; the old bed was dug out by 2 m since
+NALLA = -6.4      # guess: the level, a quarter of a metre below the lowest lane along its eastern shore (radar: -6.1); the radar map's bed of -5.5 is older than the digging, which took 2 m of it
 POOL = [(3697, -5706), (3734.8, -5709.3), (3761, -5706), (3789, -5731.6), (3803.8, -5711), (3829, -5699.6), (3856, -5686), (3871.8, -5664.5), (3875.5, -5633.8), (3868, -5595.8), (3856.8, -5558.4), (3841.8, -5521), (3823, -5479.6), (3800.4, -5449.5), (3773.5, -5422.6), (3746.7, -5411.3),
         (3716, -5409.4), (3687.2, -5415.5), (3687.2, -5447.2), (3676, -5473.4), (3674.2, -5496.7), (3685.2, -5519), (3683.5, -5544), (3677.8, -5571), (3694.8, -5597.8), (3700.2, -5630), (3690.7, -5648.6), (3700.2, -5667.5)]
 ISLAND = (3757., -5650.5, 21.)
@@ -112,3 +112,8 @@ def hold(E, goal, wr, near):
     line = shapely.union_all([LineString(e['p']).buffer(e['w'] / 2 + 6) for e in E if e['name'] == 'Gajularamaram Road' and len(e['p']) > 1]).buffer(5).buffer(-10); side = next(g for g in shapely.get_parts(box.difference(line)) if g.intersects(lake)); wet = shapely.distance(P, lake)
     k = shapely.contains_xy(side, X, Z) & (wet > 0) & (d < 46) & (near[js, is_] > 5.7); h = np.maximum.reduce([y + .1, BUND - np.maximum(wet - 9, 0) / 2.2, b - np.maximum(a - 2, 0) / 9])
     G, W = goal[js, is_], wr[js, is_]; G[k], W[k] = h[k], 900.; print(f'    bund of Yellamma Kunta: {int(k.sum())} cells fall to the road')
+    # Nalla Cheruvu: the common shore rule raises the bank to 1.6 m over the water, and the track would hang half way down from there to the lane east of it; here the ground on both sides of the lane is as high as the lane
+    from kukatpally import nalla
+    wet = nalla.LAKE.union(nalla.POND); x0, z0, x1, z1 = nalla.EDGE.buffer(40).bounds; js, is_ = np.s_[int((z0 - TZ0) / STEP):int((z1 - TZ0) / STEP) + 2], np.s_[int((x0 - TX0) / STEP):int((x1 - TX0) / STEP) + 2]
+    X, Z = np.meshgrid(TX0 + np.arange(NX)[is_] * STEP, TZ0 + np.arange(NZ)[js] * STEP); P = shapely.points(X, Z); d, y = way([e for e in E if 'y' in e and not e['bridge'] and nalla.LANES & set(e['ways']) and len(e['p']) > 1]); w = shapely.distance(P, wet)
+    k = (w > 0) & (w < 44) & (d < 30) & (near[js, is_] > 5.7) & (y < NALLA + 1.5); G, W = goal[js, is_], wr[js, is_]; G[k], W[k] = np.maximum(y, NALLA + .3)[k], 900.; print(f'    shore of Nalla Cheruvu: {int(k.sum())} cells as high as the lanes')
