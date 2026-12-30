@@ -78,8 +78,9 @@ export function plan(all: Spot[], e: Eye, limit: number, now = 0): number {
     const cx = s.x - e.x, cz = s.z - e.z, nears = Math.max(TURN * Math.hypot(e.vx, e.vz), (cx * e.vx + cz * e.vz) / (Math.hypot(cx, cz) || 1))
     // A structure just evicted under load gets a shorter lookahead.
     // It still receives its full detail before the protected radius,
-    // without repeatedly rebuilding it on the edge of a bend.
-    const margin=!s.level && now<s.rest ? HOLD + nears * 1.2 : AHEAD + SECS * nears + (s.level ? HOLD : 0)
+    // without repeatedly rebuilding it on the edge of a bend. Seconds:
+    // another place may be under construction when it is called back.
+    const margin=!s.level && now<s.rest ? HOLD + nears * 1.5 : AHEAD + SECS * nears + (s.level ? HOLD : 0)
     if (s.gap < CALM + margin) { s.due = 1; s.held = now + LINGER } else if (s.gap < CALM + AHEAD + (SECS + SOON) * nears) s.held = Math.max(s.held, now + 0.5)
     if (s.due) { sum += s.near - s.far; if (s.more && s.gap < HERE && s.away < s.closeReach) { s.due = 2; sum += s.close } s.want = s.due }
   }
