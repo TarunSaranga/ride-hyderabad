@@ -36,6 +36,9 @@ WAYS = {
 
 POTS = {'Moosapet Flyover': (3.1, 9)}      # plants in clay pots along the median, one every 3.1 m, and in place of each ninth a lamp with two arms (street photos of September 2018 and January 2019)
 
+def road_more(o):
+    if o['name'] == 'Moosapet Flyover' and o['bridge']: o['w'] = 11.6      # what footpath and median leave of the deck
+
 def deck_more(o):
     if o['name'] == 'Moosapet Flyover': o.update(walk=[1.6, 0], median=1, paint=1, rail='beams')      # paint 1: black and white blocks; a railing of red posts and three white rails along the footpath
 
