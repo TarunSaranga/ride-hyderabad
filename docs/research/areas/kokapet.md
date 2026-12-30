@@ -39,7 +39,9 @@ The Outer Ring Road from Narsingi to the Financial District with the circle at K
 
 ## Known faults
 - The new streets west of Grava were laid on earth heaped up since 2021. Most laser passes are older and show the old slope, up to 6 m lower or higher; only three points of January 2026 could be used there.
-- The Ring Road ends at no border any more, but north of z 3584 and west of x -5888 lies a section that is not built yet: Grava's road and the road to Kollur end there.
+- North of z 3584 and west of x -5888, and beyond the southern and western borders, nothing is built yet: roads simply end there.
+- The two streets that pass below the Ring Road have 4.9 m of free height under a deck drawn 1.7 m thick; the real ones were not measured.
+- A mapped footpath up the rocks near (-6610, 3870) is steeper than 1 in 3 in a few places.
 - Two white temple towers stand before the minar on the photograph; their place is not known, so they are missing.
 - The arches of the two villa gates beside MGIT are missing: seen on one photograph only.
 - The height map is of mid 2023. Houses built since then are missing, but for the high-rises.
