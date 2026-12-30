@@ -87,7 +87,7 @@ export function nets(ctx: Pick<Ctx, 'ground'>): Partial<Record<string, Net>> {
   if (blue) { const w = new Way(blue.pts, blue.w); out[BLUE] = net(w, ends(w, halts(blue)), []) }
   if (east && east !== blue) { const w = new Way(east.pts, east.w); out[BLUE_EAST] = net(w, ends(w, halts(east)), null) }
   if (south && south !== red) { const w = new Way(south.pts, south.w); out[RED_SOUTH] = net(w, ends(w, halts(south)), null) }
-  if (red) { const w = new Way(red.pts, red.w), E = ends(w, [PLATFORM]); if (!lead) { out[MAIN] = net(w, E, [15, 45, 78]); return out }
+  if (red) { const w = new Way(red.pts, red.w), E = ends(w, [PLATFORM, ...halts(red)]); if (!lead) { out[MAIN] = net(w, E, [15, 45, 78]); return out }
     // Beside the turnout the northern masts stand on the parapet of the lead, until the lead is so far away that it has masts of its own on both sides.
     const line = [...fork(red, lead).route, ...lead.pts.slice(1)].map(p => w.find(p[0], p[2])).filter((p, i, l) => !i || p[0] > l[i - 1][0]), t0 = w.find(TURN, red.pts[0][2])[0], sep = (s: number) => { if (s < t0 || s > line[line.length - 1][0]) return s < t0 ? 0 : 99; let i = 1; while (i < line.length - 1 && line[i][0] < s) i++; const a = line[i - 1], b = line[i]; return -(a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (s - a[0]) / (b[0] - a[0] || 1)))) }
     const H: Hold[][] = [[], []]; out[MAIN] = net(w, E, [15, 45, 78], sep, H)

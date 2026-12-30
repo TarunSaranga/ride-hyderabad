@@ -9,6 +9,9 @@ _The same three spots in the game: left as the rules made them, right as read fr
 ![Three streets of Manikonda in the game, before and after their edges were read](../../pictures/manikonda-street-edges.webp)
 _The edges of the same streets: left with paved footpaths, hedges and lane lines by rule, right with bare earth, electric posts, dusty tarmac and larger shop boards, as on the street photos (`pipeline/section/edges.py`)._
 
+![Three streets of Manikonda in the game, before and after huts, walls and parked vehicles were added](../../pictures/manikonda-roadside.webp)
+_What stands beside the road: left before, right with huts under tarpaulins, walls of blue sheet iron, carts, awnings and parked vehicles in small groups (`pipeline/section/roadside.py`, `src/traffic/parked.ts`)._
+
 ## What was measured, counted, estimated
 | What | Value | How known |
 |---|---|---|
@@ -19,6 +22,9 @@ _The edges of the same streets: left with paved footpaths, hedges and lane lines
 | 63 shop boards on 32 houses | name, trade, floor, width and colours (`boards.json`) | the same photos, 61 boards of 2020 and 2 of 2019; only boards that can be read whole. Place good to 1 to 3 m |
 | Edges of the main road (Lanco Hills Road from x -860 on, Manikonda Road to x 770) | 2.7 km of edges are bare earth without a kerb, 250 m have a footpath; no painted lines (`edges.json`) | read on 55 of 79 strips of road seen from above, made from 1,416 well placed street photos, nearly all of June 2020 (`pipeline/section/edges.py`) |
 | Tarmac | as light as the earth beside it: in the middle 1.1 times, half of 178 strips here and in Yousufguda between 0.8 and 1.5. The lanes of the game had 0.6 and have 0.83 now | the same strips, middle of the road against its edge |
+| Walls before empty plots along the main road | of 17 stretches without a house 7 have a wall of blue sheet iron, 7 one of cement blocks or plaster, 3 are open | counted on 18 forward views, one every 50 m, June 2020. 23 of them stand at their places (`edges.json`, good to about 5 m along the road); the other main roads follow the same shares (guess) |
+| Huts and carts there | 2 to 3 on 100 m, most under blue tarpaulins, in twos and threes; 23 at their places | the same photos. Which of them still stands is not known |
+| Parked vehicles there | 8 two-wheelers and 4 cars, autos and small lorries on 100 m, both sides together; the game has 17 of all kinds | the same photos, in June 2020 with many shops shut. guess: half as many again today |
 | Shop boards | 0.8 to 2.0 m high, half of them above 1.3 m | measured on photos that are to scale (`photos.py cut`) |
 | Electric posts | on both sides of the main road, most with several thick bundles of cable, coils hanging on them | the street photos. guess: 25 m apart on one side, 40 m on the other |
 | Names of shops | 356 shops on 300 houses and 63 large boards upstairs: those read by eye (`boards.json`), the others from Overture Maps, places (30 December 2026) | names of Overture lie 10 to 18 m off (measured in Yousufguda): the street is right, the door not always |

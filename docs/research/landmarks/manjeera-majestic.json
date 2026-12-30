@@ -1,0 +1,54 @@
+{
+  "id": "manjeera-majestic",
+  "note": "Model: src/landmarks/manjeera-majestic. Four photos solved together (2 to 8 pixels of 950); scale from the outline, heights from the ramp of the flyover.",
+  "osm": [
+    "way/234567324"
+  ],
+  "parts": [
+    {
+      "name": "Manjeera Majestic Commercial",
+      "osm": "way/234567324",
+      "height": 31,
+      "evidence": "measured",
+      "source": "KartaView (CC BY-SA 4.0), pictures 2483298665, 2483298681, 2483298697 (24 October 2024), 2623793488 (28 August 2025); the 2023 height map says 29 to 33 m. OpenStreetMap says five floors, the photos show nine"
+    }
+  ],
+  "facts": [
+    {
+      "what": "Outline",
+      "value": "street front 57 m, south side 30 m",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/234567324"
+    },
+    {
+      "what": "Three floors of shops, six of blue glass",
+      "value": 9,
+      "evidence": "counted",
+      "source": "KartaView (CC BY-SA 4.0), pictures 2483298665, 2483298681, 2483298697 (24 October 2024), 2623793488 (28 August 2025)"
+    },
+    {
+      "what": "White bars, a white edge that turns up round the south corner, two white framed openings of 6 by 6 m",
+      "value": "",
+      "evidence": "measured",
+      "source": "KartaView (CC BY-SA 4.0), pictures 2483298665, 2483298681, 2483298697 (24 October 2024), 2623793488 (28 August 2025)"
+    },
+    {
+      "what": "Ribbed grey sheet with rounded edges on the south side",
+      "value": "",
+      "evidence": "counted",
+      "source": "the same pictures"
+    },
+    {
+      "what": "Boards: Agromech HOMESTORE, STUDY ABROAD, aakarshan; majestic COMMERCIAL on the glass",
+      "value": "",
+      "evidence": "counted",
+      "source": "the same pictures"
+    }
+  ],
+  "guess": [
+    "east and north side",
+    "what is behind the framed openings",
+    "the shops behind the palms in the north"
+  ],
+  "unknown": []
+}
