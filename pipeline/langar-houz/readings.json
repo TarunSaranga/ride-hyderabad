@@ -1,5 +1,5 @@
 {
-"_": "gone: roofs of petrol stations, which are models of their own (src/landmarks/petrol-stations). buildings: kind of front, colour (nearest of the kit's) and storeys, read by eye on fronts cut out of Mapillary's street photos (CC BY-SA 4.0, looked at only) by pipeline/section/photos.py, nearly all of June and July 2020; storeys only where all of them were in the picture.",
+"_": "gone: roofs of petrol stations, which are models of their own (src/landmarks/petrol-stations), and the court of the Jham Singh temple (src/landmarks/jham-singh-temple), which is no house. buildings: kind of front, colour (nearest of the kit's) and storeys, read by eye on fronts cut out of Mapillary's street photos (CC BY-SA 4.0, looked at only) by pipeline/section/photos.py, nearly all of June and July 2020; storeys only where all of them were in the picture. outlines: the wedding halls of the King's group stand in grounds that OpenStreetMap has as one building each; their real shapes come from the height map of 2023 (Open Buildings, CC BY 4.0), +-3 m, heights +-2 m. Large low houses read as halls: the same map and Sentinel-2.",
 "buildings": {
 "v9a048b2097": {
 "use": "shop",
@@ -1493,15 +1493,397 @@
 "use": "shed",
 "style": "tin_shed",
 "lv": 1
+},
+"w1087194001": {
+"use": "hall",
+"style": "institute",
+"lv": 3,
+"h": 13.0,
+"col": 0,
+"name": "King's Kohinoor Convention"
+},
+"w1087192019": {
+"use": "hall",
+"style": "institute",
+"lv": 2,
+"h": 10.0,
+"col": 0,
+"name": "King's Classic Garden"
+},
+"s-classic-low": {
+"use": "hall",
+"style": "institute",
+"lv": 1,
+"h": 5.0,
+"col": 0
+},
+"w1122014053": {
+"use": "hall",
+"style": "institute",
+"lv": 2,
+"h": 11.0,
+"col": 0,
+"name": "King's Palace"
+},
+"w357756376": {
+"use": "hall",
+"style": "institute",
+"lv": 2,
+"h": 13.0,
+"col": 2
+},
+"w1122014052": {
+"use": "mall",
+"style": "mall",
+"lv": 3,
+"name": "Eashwar Theatre"
+},
+"w356518852": {
+"use": "hall",
+"style": "institute"
+},
+"w357756345": {
+"use": "hall",
+"style": "institute"
+},
+"w357755841": {
+"use": "hall",
+"style": "institute"
+},
+"w357468943": {
+"use": "hall",
+"style": "institute"
+},
+"w357617467": {
+"use": "hall",
+"style": "institute"
+},
+"w357652726": {
+"use": "hall",
+"style": "institute"
+},
+"w357469664": {
+"use": "hall",
+"style": "institute"
+},
+"w357469668": {
+"use": "hall",
+"style": "institute"
+},
+"w357469553": {
+"use": "hall",
+"style": "institute"
+},
+"w356541923": {
+"use": "hall",
+"style": "institute"
+},
+"w357692526": {
+"use": "hall",
+"style": "institute"
+},
+"w357109527": {
+"use": "hall",
+"style": "institute"
+},
+"s-kohinoor-front0": {
+"use": "shop",
+"style": "mixed_shop",
+"lv": 2,
+"h": 8.0,
+"col": 1
+},
+"s-kohinoor-front1": {
+"use": "shop",
+"style": "mixed_shop",
+"lv": 2,
+"h": 8.0,
+"col": 1
+},
+"s-kohinoor-front2": {
+"use": "shop",
+"style": "mixed_shop",
+"lv": 2,
+"h": 8.0,
+"col": 1
+},
+"s-kohinoor-front3": {
+"use": "shop",
+"style": "mixed_shop",
+"lv": 2,
+"h": 8.0,
+"col": 1
+},
+"s-kohinoor-front4": {
+"use": "shop",
+"style": "mixed_shop",
+"lv": 2,
+"h": 8.0,
+"col": 1
+},
+"s-kohinoor-front5": {
+"use": "shop",
+"style": "mixed_shop",
+"lv": 2,
+"h": 8.0,
+"col": 1
+},
+"s-kohinoor-front6": {
+"use": "shop",
+"style": "mixed_shop",
+"lv": 2,
+"h": 8.0,
+"col": 1
 }
 },
-"outlines": {},
+"outlines": {
+"w1087194001": [
+[
+5024.5,
+5543
+],
+[
+5026,
+5519
+],
+[
+5092,
+5527
+],
+[
+5104,
+5514
+],
+[
+5116,
+5540
+],
+[
+5102,
+5554
+],
+[
+5063,
+5605
+],
+[
+5044,
+5589
+],
+[
+5065,
+5563
+],
+[
+5059,
+5547
+]
+],
+"w1087192019": [
+[
+5120,
+5546
+],
+[
+5127,
+5551
+],
+[
+5172,
+5590
+],
+[
+5136,
+5630
+],
+[
+5088,
+5591
+]
+],
+"s-classic-low": [
+[
+5046,
+5640
+],
+[
+5064,
+5619
+],
+[
+5088,
+5628
+],
+[
+5108,
+5654
+],
+[
+5092,
+5682
+]
+],
+"w1122014053": [
+[
+5175,
+5610
+],
+[
+5184,
+5612
+],
+[
+5226,
+5636
+],
+[
+5194,
+5686
+],
+[
+5145,
+5656
+]
+],
+"s-kohinoor-front0": [
+[
+4992,
+5513
+],
+[
+5019,
+5516
+],
+[
+5018,
+5526
+],
+[
+4991.4,
+5527
+]
+],
+"s-kohinoor-front1": [
+[
+4991.3,
+5527.5
+],
+[
+5001,
+5527.2
+],
+[
+5000.6,
+5543
+],
+[
+4990.6,
+5543
+]
+],
+"s-kohinoor-front2": [
+[
+4990.6,
+5543.4
+],
+[
+5000.6,
+5543.4
+],
+[
+5000.2,
+5560
+],
+[
+4990,
+5558
+]
+],
+"s-kohinoor-front3": [
+[
+4990.2,
+5558.6
+],
+[
+5000.2,
+5560.4
+],
+[
+5000.3,
+5570
+],
+[
+5004.5,
+5579
+],
+[
+4995,
+5575.5
+]
+],
+"s-kohinoor-front4": [
+[
+4995.2,
+5576
+],
+[
+5004.7,
+5579.5
+],
+[
+5012,
+5595
+],
+[
+5000,
+5592
+]
+],
+"s-kohinoor-front5": [
+[
+5000.4,
+5592.5
+],
+[
+5012.3,
+5595.5
+],
+[
+5025,
+5607.5
+],
+[
+5015,
+5609.5
+]
+],
+"s-kohinoor-front6": [
+[
+5015.4,
+5610
+],
+[
+5025.4,
+5608
+],
+[
+5038,
+5620
+],
+[
+5030,
+5627
+]
+]
+},
 "gone": [
 "s4304x5102",
+"s4916x5950",
 "v3d40f10f35",
 "vb4f1fca7de",
 "w356492554",
 "w356568118",
-"w357381542"
+"w357381542",
+"w357691681"
 ]
 }

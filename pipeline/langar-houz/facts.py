@@ -40,7 +40,7 @@ DUAL = [dict(names=(LHF,), w=7.1, lanes=2, median=.76, bridge=True),            
 # hard shoulder a side. (z on the axis, metres from it to the middle of the carriageway, share). At both ends of the bridges the carriageway that goes north passes under the expressway (frames 109, 110, 118 and 119): OpenStreetMap's line
 WIDE, NARROW, SQUEEZED = 10.5, 7.6, (5868., 6096.)
 WEST = [(4790., 8.75, 0), (4850., 8.75, 1), (5830., 8.75, 1), (5880., 7.2, 1), (6085., 7.2, 1), (6135., 8.75, 1), (6925., 8.75, 1), (6975., 8.75, 0), (7365., 8.75, 0), (7425., 8.75, 1), (8540., 8.75, 1), (8700., 8.75, 1)]
-EAST = [(4850., 8.75, 0), (4940., 8.75, 1), (5830., 8.75, 1), (5880., 7.2, 1), (6085., 7.2, 1), (6135., 8.75, 1), (6990., 8.75, 1), (7060., 8.75, 0), (7375., 8.75, 0), (7435., 8.75, 1), (8540., 8.75, 1), (8700., 8.75, 1)]
+EAST = [(4850., 8.75, 0), (4940., 8.75, 1), (5830., 8.75, 1), (5880., 7.2, 1), (6085., 7.2, 1), (6135., 8.75, 1), (6955., 8.75, 1), (7018., 11., 1), (7054., 16., 1), (7084., 15.5, 0), (7375., 8.75, 0), (7435., 8.75, 1), (8540., 8.75, 1), (8700., 8.75, 1)]
 # The ramps of Laxmi Nagar: walls beside the carriageway at their feet, higher up at the edge of the deck, and in the end into the outer lane of the expressway
 RAMP = [(5862., 9., 0), (5896., 14.6, 1), (6110., 14.4, 1), (6200., 12.4, 1), (6274., 4.26, 1)]
 # Their heights. The eastern one climbs from z 5885 on, 1.5 m by 5935 (photos of June and July 2020: the wall beside a rider's head) and 3 m of free height by 6012; the western one was met by the laser at -49.9 by z 6028.
@@ -69,7 +69,29 @@ def shape(E, pos, split, c):
     X.lay(E, pos, lambda e: ring(e) and e['p'][0][1] > e['p'][-1][1], 1, WEST, c, 'carriageway to the north')
     X.lay(E, pos, lambda e: ring(e) and e['p'][0][1] < e['p'][-1][1], -1, EAST, c, 'carriageway to the south')
     X.lay(E, pos, lambda e: set(UP) & set(e['ways']), -1, RAMP, c, 'ramp up'); X.lay(E, pos, lambda e: set(DOWN) & set(e['ways']), 1, RAMP, c, 'ramp down')
-    return spread(E, pos, c, DUAL)
+    # Beside the feet of the ramp up at Laxmi Nagar a lane goes on between its wall and the houses
+    for e in X.lay(E, pos, lambda e: e['cls'] == 'tertiary' and not e['name'] and own_(e) and inside(e, 4950, 5860, 4965, 6110), -1, [(5862., 19.5, 0), (5890., 20.4, 1), (6035., 20.2, 1), (6078., 19., 0)], c, 'lane beside the ramp'): e.update(w=4.6, w0=4.6, lanes=1, fix=True)
+    spread(E, pos, c, DUAL)
+    # Where the Langar House Flyover comes down at Bapu Nagar the lane beside it keeps outside its wall; OpenStreetMap draws it through the ramp
+    l = max((LineString(e['p']) for e in E if e['name'] == LHF and e['bridge'] and inside(e, 3700, 6300, 4100, 7100)), key=lambda l: l.interpolate(l.project(shapely.Point(3812, 7008))).distance(shapely.Point(3700, 6900)))
+    def beside(q):
+        s = shapely.line_locate_point(l, shapely.points(q)); a, b = (shapely.get_coordinates(shapely.line_interpolate_point(l, np.clip(s + k, 0, l.length))) for k in (-1., 1.)); u = b - a; n = np.stack([-u[:, 1], u[:, 0]], 1) / np.hypot(*u.T)[:, None]; n *= np.sign(n[:, 1:]); d = ((q - (a + b) / 2) * n).sum(1)
+        t = np.clip((np.hypot(*(q - q[np.hypot(*(q - np.array([3763.5, 7035.])).T).argmin()]).T)) / 26, 0, 1); return n * (np.clip(7.7 - d, 0, None) * t * t * (3 - 2 * t))[:, None]
+    nudge(E, pos, lambda e: e['name'] == LHR and not e['bridge'] and inside(e, 3785, 7000, 3825, 7030), beside, c, 6., 'lane beside the flyover')
+    # A path below the expressway at the river runs between the leg of a frame and the carriageway
+    nudge(E, pos, lambda e: 281984583 in e['ways'] and max(q[0] for q in e['p']) > 4910, lambda q: np.stack([np.clip(4910. - q[:, 0], 0, 5) * np.clip((7072 - q[:, 1]) / 14, 0, 1), 0 * q[:, 0]], 1), c, 2.4, 'path at the river')
+    return E
+
+def inside(e, x0, z0, x1, z1): x, z = LineString(e['p']).interpolate(.5, normalized=True).coords[0]; return x0 < x < x1 and z0 < z < z1
+
+def nudge(E, pos, pick, by, c, w, what):
+    """Pieces of road pushed aside: `by` gives the way for an array of points. Side roads follow."""
+    mine, moved = [e for e in E if not e.get('given') and pick(e)], {}
+    for e in mine:
+        q = shapely.get_coordinates(LineString(e['p']).segmentize(3.)); g = q + by(q); e.update(w=w, w0=w, lanes=1, fix=True)
+        for k, i in ((e['a'], 0), (e['b'], -1)): g[i] = moved.setdefault(k, (np.array(pos[k], float), g[i].copy()))[1]
+        e['p'] = g
+    X.follow(E, pos, mine, moved); c(what + ':', len(mine), 'pieces, moved by up to', round(max((float(np.hypot(*(b - a))) for a, b in moved.values()), default=0), 1), 'm at the ends')
 
 
 def ground():

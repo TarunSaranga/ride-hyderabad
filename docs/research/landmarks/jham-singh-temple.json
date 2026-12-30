@@ -1,0 +1,14 @@
+{
+ "id": "jham-singh-temple",
+ "osm": ["way/357691681"],
+ "parts": [{ "name": "Court", "osm": "way/357691681" }],
+ "facts": [
+  { "what": "Outline of the court", "value": "As mapped, 46 by 35 m, square to the compass within 4 degrees.", "evidence": "measured", "source": "https://www.openstreetmap.org/way/357691681" },
+  { "what": "Year", "value": 1810, "evidence": "measured", "source": "MIT Libraries, Dome, https://dome.mit.edu/handle/1721.3/20243 (its text only; the photo there is not free and was not used)" },
+  { "what": "Layout", "value": "A high wall; a gopuram facing east over the main gate; a room for drums behind it; a hall of 12 pillars before the shrine; a pillar with Garuda near the hall; a well with a Persian inscription at the south wall.", "evidence": "measured", "source": "MIT Libraries, Dome, the same text" },
+  { "what": "Stone horses at both sides of the gate", "value": 2, "evidence": "counted", "source": "https://www.thehansindia.com/posts/index/Hyderabad-Tab/2013-08-26/The-shrines-of-Hyderabad-Jham-Singh-Balaji-Mahadev-temple/70239" },
+  { "what": "Hall along the north wall, 30 by 11 m, highest at its west end; lower rooms along the west and south wall", "value": 5.4, "unit": "m", "evidence": "estimated", "source": "Google Open Buildings 2.5D Temporal, 2023 (CC BY 4.0), +-1.5 m" },
+  { "what": "Colours, heights of the gate tower (10.5 m) and the shrine's tower, pillars, windows, place of the gate in the east wall, place of the well", "value": "Plain", "evidence": "guess", "source": "no open photo" }
+ ],
+ "unknown": ["all fronts", "the room for drums", "the smaller shrines of Shiva, Krishna and Hanuman"]
+}

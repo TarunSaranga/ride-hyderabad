@@ -13,7 +13,8 @@ NAME, RAMP, BELOW = 'P. V. Narasimha Rao Expressway', 'P. V. Narasimha Rao Expre
 HALF, WAY = 8.48, 7.78      # one half with its barrier and half the median: both together are 17 m wide in the clouds of points, +-.3 m; the width that the road gets for that (the deck adds .7 m of barriers)
 BARRIER, MEDIAN = .42, .7
 
-# Number on the plate, and where the pier stands. From the photos of June 2020 (every plate from 043 to 158 was read), +-4 m along the road; 095, 096, 135 and 150 to 161 are spaced evenly between read ones.
+# Number on the plate, and where the pier stands. From the photos of June 2020 (every plate from 043 to 158 was read), +-4 m along the road; 095, 096, 135 and 150 to 161 are spaced evenly between read ones,
+# but 156 and 157 give way to an opening of the divider that OpenStreetMap has.
 PIERS = [('038', 5282.7, 4691.5), ('039', 5252.2, 4674.3), ('040', 5219.8, 4664.5), ('041', 5184.1, 4666.4), ('042', 5151.1, 4680.4), ('043', 5122.7, 4706.8), ('044', 5106.2, 4739.7), ('44A', 5101.7, 4768.3),
          ('045', 5101.4, 4796.3), ('046', 5101.5, 4832.3), ('047', 5101.5, 4865.3), ('048', 5101.5, 4901.3), ('049', 5101.6, 4936.3), ('050', 5101.7, 4969.3), ('051', 5100.4, 5004.3), ('052', 5097.0, 5040.1),
          ('053', 5091.9, 5074.7), ('054', 5085.1, 5108.0), ('055', 5076.5, 5140.9), ('056', 5067.5, 5173.7), ('057', 5057.7, 5208.4), ('058', 5048.1, 5242.0), ('059', 5038.6, 5275.7), ('060', 5029.1, 5309.4),
@@ -28,8 +29,8 @@ PIERS = [('038', 5282.7, 4691.5), ('039', 5252.2, 4674.3), ('040', 5219.8, 4664.
          ('125', 4908.4, 7568.4), ('126', 4904.5, 7604.2), ('127', 4900.0, 7640.9), ('128', 4894.1, 7676.5), ('129', 4887.3, 7706.7), ('130', 4881.3, 7737.1), ('131', 4874.8, 7770.5), ('132', 4868.3, 7803.9),
          ('133', 4862.6, 7835.4), ('134', 4855.9, 7870.7), ('135', 4848.8, 7910.1), ('136', 4841.7, 7952.5), ('137', 4836.3, 7985.1), ('138', 4830.7, 8018.6), ('139', 4824.7, 8054.1), ('140', 4819.6, 8084.7),
          ('141', 4813.8, 8119.2), ('142', 4808.4, 8151.7), ('143', 4802.3, 8188.2), ('144', 4796.7, 8221.8), ('145', 4790.6, 8258.2), ('146', 4784.4, 8294.7), ('147', 4778.5, 8330.2), ('148', 4772.2, 8367.7),
-         ('149', 4766.0, 8405.2), ('150', 4760.0, 8440.7), ('151', 4753.9, 8476.2), ('152', 4745.6, 8510.2), ('153', 4732.0, 8542.4), ('154', 4713.1, 8571.7), ('155', 4689.3, 8597.3), ('156', 4662.5, 8619.9),
-         ('157', 4635.3, 8641.8), ('158', 4608.1, 8663.9), ('159', 4581.4, 8686.5), ('160', 4555.4, 8710.0), ('161', 4530.1, 8734.1)]
+         ('149', 4766.0, 8405.2), ('150', 4760.0, 8440.7), ('151', 4753.9, 8476.2), ('152', 4745.6, 8510.2), ('153', 4732.0, 8542.4), ('154', 4713.1, 8571.7), ('155', 4689.3, 8597.3), ('156', 4659.9, 8622.0),
+         ('157', 4633.8, 8643.0), ('158', 4608.1, 8663.9), ('159', 4581.4, 8686.5), ('160', 4555.4, 8710.0), ('161', 4530.1, 8734.1)]
 # Frames over the carriageway that passes from one side of the expressway to the other at both ends of the bridges over the Musi: x of the eastern and the western leg
 FRAMES = {}
 
@@ -83,6 +84,15 @@ def middle():
     """The median where it lies inside this section: [[x, z, height of the deck]], for POTS."""
     l = axis(); s = np.arange(0, l.length, 4.); p = shapely.get_coordinates(shapely.line_interpolate_point(l, s)); y = deck(s); k = np.isfinite(y) & (p[:, 0] > PX0) & (p[:, 0] < PX1) & (p[:, 1] > PZ0) & (p[:, 1] < PZ1); return [[*map(float, q), float(v)] for q, v in zip(p[k], y[k])]
 
+def follow(E, pos, mine, moved):
+    """Side roads and crossings after the roads `mine` were moved. `moved`: {node: (old place, new place)}; the first 30 m of a side road take up the difference."""
+    for e in E:
+        if e.get('given') or any(e is f for f in mine): continue
+        for k, i in ((e['a'], 0), (e['b'], -1)):
+            if k not in moved or np.hypot(*(d := moved[k][1] - moved[k][0])) < .05: continue
+            q = shapely.get_coordinates(LineString(e['p']).segmentize(5.)); s = cum(q); s = s if i == 0 else s[-1] - s; t = np.clip(1 - s / min(30., max(s.max(), .1)), 0, 1); e['p'] = q + (t * t * (3 - 2 * t))[:, None] * d
+    for k, (_, q) in moved.items(): pos[k] = q
+
 def lay(E, pos, pick, side, table, c, what, most=9.):
     """Roads beside the axis get the distance from it that was seen. `side`: 1 = west of it, -1 = east; `table`: [(z of a point of the axis, metres from it, share 0 to 1)], in between evenly. Crossings and side roads follow."""
     l = axis(); zs = shapely.get_coordinates(shapely.line_interpolate_point(l, np.arange(0, l.length, 2.)))[:, 1]; at = [float(np.abs(zs - z).argmin() * 2.) for z, *_ in table]; moved, mine = {}, []
@@ -93,12 +103,7 @@ def lay(E, pos, pick, side, table, c, what, most=9.):
         g = q + n * side * ((off - v) * w)[:, None]; mine.append(e)
         for k, i in ((e['a'], 0), (e['b'], -1)): g[i] = moved.setdefault(k, (np.array(pos[k], float), g[i].copy()))[1]
         e['p'] = g
-    for e in E:
-        if e.get('given') or any(e is f for f in mine): continue
-        for k, i in ((e['a'], 0), (e['b'], -1)):
-            if k not in moved or np.hypot(*(d := moved[k][1] - moved[k][0])) < .05: continue
-            q = shapely.get_coordinates(LineString(e['p']).segmentize(5.)); s = cum(q); s = s if i == 0 else s[-1] - s; t = np.clip(1 - s / min(30., max(s.max(), .1)), 0, 1); e['p'] = q + (t * t * (3 - 2 * t))[:, None] * d
-    for k, (_, q) in moved.items(): pos[k] = q
+    follow(E, pos, mine, moved)
     c(what + ':', len(mine), 'pieces laid beside the axis of the expressway, crossings moved by up to', round(max((float(np.hypot(*(b - a))) for a, b in moved.values()), default=0), 1), 'm'); return mine
 
 def halves(E, pos, c):
@@ -132,3 +137,18 @@ def deck_more(o):
         if n in FRAMES: a, b = (l.interpolate(t + k) for k in (-1, 1)); u = np.array([b.x - a.x, b.y - a.y]); u /= np.hypot(*u); m, r = frame(along([(x, z)])); v += [round(float((w - m[0, 0]) * r[0, 0]), 1) for w in FRAMES[n]]
         L.append(v)
     o['piers'] = sorted(L)
+
+
+def plates():
+    """Piers of this section with their plates for src/landmarks/pvnr-expressway: [number, x, z, compass direction of the way south, height of the road above it]. Frames of two columns carry none.
+
+        HYD_AREA=<id> data/.venv/bin/python pipeline/section/expressway.py"""
+    f = os.path.join(ROOT, 'src/landmarks/pvnr-expressway/piers.json'); T = json.load(open(f)) if os.path.exists(f) else {}; own('facts'); L = []
+    for n, x, z in PIERS:
+        if n in FRAMES or not (PX0 <= x < PX1 and PZ0 <= z < PZ1): continue
+        s = along([(x, z)]); m, r = frame(s); y = float(deck(s)[0])
+        if np.isfinite(y): L.append([n, round(float(m[0, 0]), 1), round(float(m[0, 1]), 1), round(float(np.degrees(np.arctan2(r[0, 1], r[0, 0]))) % 360, 1), round(y, 2)])
+    T[AREA] = L; open(f, 'w').write('{\n' + ',\n'.join(f'{json.dumps(k)}: [\n ' + ',\n '.join(json.dumps(r) for r in v) + ']' for k, v in sorted(T.items())) + '\n}\n'); print(AREA, len(L), 'piers with a plate')
+
+
+if __name__ == '__main__': plates()
