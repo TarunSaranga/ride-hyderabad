@@ -18,8 +18,10 @@ W.decks.forEach((k: any, i: number) => {
 // The strips go where the lane goes: round the bend of the road that goes on, and closer together as it narrows (over 20 m, as pipeline/ground_polys.py lays it). Where only a crossing road goes on, they end at the edge of its carriageway.
 // A strip counts as stepped when every road that goes on from here has a step in it. Straight on, as this was measured until 30 December 2026, seven of ten "steps" were the kerb of a divider beside a bend.
 const mouths: any[] = [], half = (s: number, w: number, to: number) => (w + (Math.min(w, to) - w) * Math.max(0, Math.min(1, (s - 3) / 17))) / 2
+/** Where every road starts and ends: x, z, x, z. Its points are packed, unpacked when one asks for them and soon folded again (src/core/roads.ts), so asking all roads at every end of a deck left gigabytes behind. */
+const ends = new Float64Array(W.roads.edges.length * 4); W.roads.edges.forEach((e: any, i: number) => { const p = e.pts, q = p[p.length - 1]; ends.set([p[0][0], p[0][2], q[0], q[2]], i * 4) })
 /** The roads that meet a deck's end, from there outwards. */
-const roads = (a: number[]) => W.roads.edges.flatMap((e: any) => [e.pts, [...e.pts].reverse()].filter(p => Math.hypot(p[0][0] - a[0], p[0][2] - a[2]) < 1.5).map(p => ({ w: e.w, pts: p })))
+const roads = (a: number[]) => { const R: { w: number; pts: number[][] }[] = []; for (let k = 0; k < ends.length; k += 2) if (Math.hypot(ends[k] - a[0], ends[k + 1] - a[2]) < 1.5) { const e = W.roads.edges[k >> 2] as any; R.push({ w: e.w, pts: k & 2 ? [...e.pts].reverse() : e.pts }) } return R }
 /** The place s metres on along a road and its direction there; the bend at its start is spread over the first `soft` metres. */
 const along = (p: number[][], s: number) => { let j = 1, at = 0, l = 0; for (; j < p.length; j++) { l = Math.hypot(p[j][0] - p[j - 1][0], p[j][2] - p[j - 1][2]) || 1e-6; if (at + l >= s || j === p.length - 1) break; at += l } const a = p[j - 1], b = p[j], t = (s - at) / l; return [a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t, (b[0] - a[0]) / l, (b[2] - a[2]) / l] }
 const off = (x: number, z: number, p: number[][]) => { let d = 1e9; for (let j = 1; j < p.length; j++) d = Math.min(d, seg(x, z, p[j - 1][0], p[j - 1][2], p[j][0], p[j][2])); return d }
