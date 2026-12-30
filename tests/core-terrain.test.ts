@@ -26,7 +26,7 @@ test('with all areas there, in whatever order they came, every height is that of
 })
 test('at the start there is what lies near, and the rough ground elsewhere is close', { skip }, async t => {
   const [x, z] = mid('hitec'), g = new Ground(), T = new Terrain(g, get, false); read.length = 0; await T.start(x, z); const h = AREAS[0].box
-  assert.ok(off(g, h) < 0.011); for (const [k, a] of AREAS.entries()) { const b = a.box, d = Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - z, 0, z - b[3])); assert.equal(g.missing.has(k), d >= IN[1], a.id); const o = off(g, b); if (d >= IN[1]) t.diagnostic(`${a.id} up to ${o.toFixed(2)} m off`); assert.ok(o < 8) }
+  assert.ok(off(g, h) < 0.011); for (const [k, a] of AREAS.entries()) { const b = a.box, d = Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - z, 0, z - b[3])); assert.equal(g.missing.has(k), d >= IN[1], a.id); const l: number[] = []; for (let x = b[0]; x <= b[2]; x += 13) for (let y = b[1]; y <= b[3]; y += 13) l.push(Math.abs(g.base(x, y) - W.base(x, y))); l.sort((p, q) => p - q); const at = (f: number) => l[Math.floor(l.length * f)]; if (d >= IN[1]) t.diagnostic(`${a.id}: half within ${at(0.5).toFixed(2)} m, 99 % within ${at(0.99).toFixed(2)}, all within ${at(0.99999).toFixed(1)}`); assert.ok(at(0.5) < 0.1 && at(0.99) < 1.5) }
   assert.ok(read.length < 2 + 2 * AREAS.length); t.diagnostic(`${T.stats().mb} MB of ${(W.bytes / 1e6).toFixed(1)}`); assert.ok(!g.knows(...mid('miyapur'), ...mid('miyapur')))
 })
 test('the rider never comes to an area before its heights, and what is far behind goes', { skip }, async () => {
