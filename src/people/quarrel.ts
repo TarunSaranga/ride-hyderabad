@@ -27,8 +27,9 @@ const LINES: L[] = [
   ['you', 'సారీ అండి, చేయి జారింది.', 'sorry andi, cheyi jaarindi.', 'Sorry, my hand slipped.'], ['you', 'हल्लू बोलो मियाँ, हल्लू।', 'hallu bolo miyaan, hallu.', 'Softly, friend, softly.'], ['you', 'It is only a small dent, boss.', '', ''], ['you', 'You were standing in my way.', '', ''],
 ]
 export const STAGE = { SIT: 0, COME: 1, ROW: 2, FLEE: 3, BACK: 4, LIFT: 5 } as const
-export interface Row { /** number in the crowd, -1 while in the vehicle */ i: number; serial: number; car: number; stage: number; /** seconds in this stage, and in the whole row */ t: number; all: number; blows: number; next: number; turn: number; clip: number; side: number; wait: number; /** which end of the car they go round, 0: the way is clear */ end: number; /** sat behind the rider */ mate?: boolean; /** the vehicle burns or has blown up: no way back */ lost?: boolean }
+export interface Row { /** number in the crowd, -1 while in the vehicle */ i: number; serial: number; car: number; stage: number; /** seconds in this stage, and in the whole row */ t: number; all: number; blows: number; next: number; turn: number; clip: number; /** `next` at which the gesture is over */ rest?: number; side: number; wait: number; /** which end of the car they go round, 0: the way is clear */ end: number; /** sat behind the rider */ mate?: boolean; /** the vehicle burns or has blown up: no way back */ lost?: boolean }
 /** who can have a row at the same time */ const MOST = 4, /** how long somebody argues before giving up, s */ TEMPER = 30
+/** what an argument looks like, one after the other */ const ROWS = [CLIP.ANGRY, CLIP.SCOLD, CLIP.VAST, CLIP.FLICK, CLIP.POINT, CLIP.PLEAD, CLIP.ASK, CLIP.ANGRY, CLIP.SCOLD, CLIP.TALK, CLIP.FLICK]
 export class Quarrels {
   readonly list: Row[] = []; private c: Crowd; private g: Garage; private say: (s: Spoken) => void; private last = new Map<string, number>(); private quiet = 0; /** vehicles nobody will come back to */ private left = new Set<number>(); private out = new Float32Array(2)
   /** a sound without words at a place: a cry, a scream; drops of blood from a place along (dx, dz), n of them, v m/s. Set by index.ts. */ cry: (id: string, x: number, y: number, z: number, gain: number) => void = () => {}; bleed: (x: number, y: number, z: number, dx: number, dz: number, n: number, v: number) => void = () => {}
@@ -101,8 +102,8 @@ export class Quarrels {
       c.look(i, r.x, r.z, 1, 1); c.face[i] = Math.atan2(dx, -dz); const free = d > (q.stage === STAGE.ROW ? 2.1 : 1.6) ? round(r.x, r.z, d > 4 ? 2.6 : 1.9, 1.5) : true; if (!free) c.face[i] = NaN
       if (q.stage === STAGE.COME && (d < 1.75 && free || q.t > 12 && d < 4)) { q.stage = STAGE.ROW; q.t = 0; q.next = Math.min(q.next, .6) }
       if (v && Math.hypot(c.x[i] - v.x, c.z[i] - v.z) > 26 || d > 30) { this.speak(q, 'off', true); this.home(q) } else if (q.all > TEMPER) { this.speak(q, 'leave', true); this.home(q) }
-      else if (q.next <= 0 && (q.stage === STAGE.ROW || d < 9)) { q.turn++; q.next = 3.4 + c.rnd() * 1.4; q.clip = q.turn; if (q.turn % 3 === 0 && d < 4) this.voiceAt(r.x, r.y + 1.7, r.z, 'you', 'You'); else this.speak(q, 'row') }
-      c.want[i] = q.turn % 3 === 0 && q.turn ? CLIP.LISTEN : [CLIP.ANGRY, CLIP.POINT, CLIP.ANGRY, CLIP.STOP_HAND, CLIP.TALK][q.clip % 5]
+      else if (q.next <= 0 && (q.stage === STAGE.ROW || d < 9)) { q.turn++; q.next = 3.4 + c.rnd() * 1.4; q.clip = q.turn; q.rest = q.next - c.clipDur[ROWS[q.clip % ROWS.length]] + .3; if (q.turn % 3 === 0 && d < 4) this.voiceAt(r.x, r.y + 1.7, r.z, 'you', 'You'); else this.speak(q, 'row') }
+      c.want[i] = q.turn % 3 === 0 && q.turn ? CLIP.LISTEN : c.clipLoop[ROWS[q.clip % ROWS.length]] || q.next > (q.rest ?? 0) ? ROWS[q.clip % ROWS.length] : CLIP.HIPS
     } else if (q.stage === STAGE.FLEE && q.lost) { // away from the fire; then they watch it burn and call for help
       const X = c.x[i] - (v?.x ?? r.x), Z = c.z[i] - (v?.z ?? r.z), D = Math.hypot(X, Z) || 1; if (D < 17 && q.t < 12) { gx = X / D * 3.6; gz = Z / D * 3.6; c.face[i] = NaN } else { c.face[i] = Math.atan2(-X, Z); c.want[i] = q.mate ? CLIP.POINT : CLIP.CALL; if (d > 45 || q.t > 55) { this.list.splice(this.list.indexOf(q), 1); c.gx[i] = c.gz[i] = 0; c.amble(i); return } }
     } else if (q.stage === STAGE.FLEE) {
