@@ -30,6 +30,8 @@ Two-way roads are one edge with `oneway: false`; vehicles keep left of the centr
 **Edge and node numbers are only good for the roads.json they were made with:** every ground bake numbers them anew. A file that keeps an `edge` (gates, stops, signals) also keeps x, z and heading, and its reader checks the place and
 finds the road by position and direction when it does not fit (`home()` in `src/traffic/mark.ts`). On 24 December 64 of 76 gates lay on wrong roads until this was done.
 
+The page keeps the roads of the whole map, packed (`src/core/roads.ts`): route planning and the map need all of them, and road numbers never change. `edge.pts` and `edge.cum` are unpacked at each call, so read them once and keep them in a variable. Traffic lanes and junctions are made area by area, about 1.2 km before the rider gets there, and stay (`src/traffic/coming.ts`). So link numbers depend on where one rode, `net.nLinks` grows, and a list with a place for each link must grow with it.
+
 ### `decks.json`: elevated and sunken surfaces (flyovers, cable bridge, underpasses, metro viaduct, foot bridges)
 `[{ id, kind, name, edge?, edges?, level, pts: [[x,y,z]...], w, thick, rail, walk: [left, right], fill?, cover? }]`. A deck is a ribbon along `pts`.
 `level` is 1..3, or -1 for an underpass. `fill: [[s0,s1]...]` metres along `pts` where it rests on solid earth between retaining walls

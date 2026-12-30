@@ -9,20 +9,23 @@ import type { AudioApi, EngineKind } from '../audio/api'
 import { TrafficDraw, FXK, PLATES, plateShapes } from './draw'
 import { loadLibrary, type Library, type Shape } from './library'
 import { crewOf, dressBox, dressPerson, dressPlate, dressVehicle, foodPaint, foodSeed, paintAt } from './looks'
-import { mark } from './mark'
+import { markNew } from './mark'
 import { CAR, GOING, Metro, metroShapes, Rolling, SETS } from './metro'
 import { track } from '../landmarks/metro-stations/line.ts'
 import { LINES, STATIONS } from './places.ts'
 import { LEAD } from '../areas/miyapur/depot-lead.ts'
 import { Net, roadSurface } from './net'
-import { bind, bindBlows, trains, type Thrown } from './api'
+import { Coming, gap } from './coming'
+import { AREAS } from '../core/geo'
+import { bind, bindBlows, newRoads, trains, type Thrown } from './api'
 import { packets } from './thin'
 import { SIGNALS } from './places'
 import { Parked } from './parked'
 import { MOUTH } from '../people/life'
 import { Posture, SEAT, type Going } from './posture'
 import { loadMarks, VEHICLE_KINDS } from '../people/marks'
-import { sortMarks } from './stands'
+import { sortNew, type Row, type Stand } from './stands'
+import type { Mark } from '../people/marks'
 import { Signals } from './signals'
 import { AREA, K, TYPES } from './types'
 import { Springs } from './springs'
@@ -234,6 +237,7 @@ const passengers = (i: number) => { let n = 0; for (let k = 1; k < SEATS; k++) i
 let wailT = 0
 /** Alarms of parked cars that were hit. */
 function alarms(ctx: Ctx, dt: number) { if ((wailT += dt) < 0.62 || !Q) return; wailT = 0; let n = 0; for (const q of Q.list) if (q.alarm && q.alarm > S!.time && n++ < 2) ctx.bus.emit('horn', { x: q.x, y: q.y + 0.8, z: q.z, kind: 'car', by: 'traffic' }) }
+/** brings the roads of an area before the rider gets there */ let near: Coming | null = null
 let gateList: (() => { id: string; x: number; z: number; up: number }[]) | null = null, boomNo = new Map<string, number>()
 function people(ctx: Ctx, s: TrafficSim, dt: number) { s.beginPeople(); movers = ctx.movers; movers.each(s.me.x, s.me.z, 75, person); if (bodyOn) fallen(ctx, s, dt); if (Q) for (const q of Q.blocks) { const t = TYPES[q.type]; s.addBlock(q.x, q.y, q.z, Math.sin(q.h), -Math.cos(q.h), t.L / 2, t.W / 2) } }
 /** Tells everybody else where vehicle i is. */
@@ -248,12 +252,12 @@ const sys: System = {
   async init(ctx) {
     const { MeshoptDecoder } = await import('meshoptimizer'), lamp = await import('../props/lightgrid').then(m => m.lampLight, () => null)
     L = await loadLibrary(ctx.assets, MeshoptDecoder, [...metroShapes(), ...plateShapes()], ctx.params.get('thin') === '1' ? (await import('./thin.json')).default : null); if (L.missing.length) console.warn('[traffic] stand-ins for', L.missing.join(', '))
-    const net = new Net(ctx.roads, SIGNALS), want = parseInt(ctx.params.get('cars') ?? ''); cap = Number.isFinite(want) ? Math.min(200, want) : Math.min(150, Math.round(ctx.quality.p.cars * 1.37))
+    const net = new Net(ctx.roads, SIGNALS, false), want = parseInt(ctx.params.get('cars') ?? ''); cap = Number.isFinite(want) ? Math.min(200, want) : Math.min(150, Math.round(ctx.quality.p.cars * 1.37))
     net.setSurface(roadSurface(ctx.ground)); ctx.ground.given.push(() => net.setSurface(net.surface)) // what was measured on rough heights is measured again
     S = new TrafficSim(net, new Signals(net), cap, 1 + Math.abs(parseInt(ctx.params.get('seed') ?? '1')))
     const breakers = await ctx.assets.json('world/bumps.json').catch(() => []); sp = new Springs(cap, TYPES, ctx.ground, new Bumps(Array.isArray(breakers) ? breakers : [])); bp = sp.nose; br = sp.side
     const f = () => new Float32Array(cap); fresh = new Fresh(cap); hold = new Posture(cap, SEATS); head = f(); turn = f(); lean = f(); rolled = f(); steer = f(); brake = f(); hurtOf = new Uint8Array(cap); away = new Uint8Array(cap); lodOf = new Uint8Array(cap); fine = new Uint8Array(cap); bits = new Uint8Array(cap); who = new Int16Array(cap * SEATS).fill(-1); seat = new Int8Array(cap * SEATS); gear = new Uint8Array(cap * SEATS); door = f(); slot = new Int16Array(cap * SEATS).fill(-1); own.fill(-1); used.fill(-9); bodies = null; clip = L.shapes.map(q => CLIP[q.id.replace(/-f$/, '')] ?? '')
-    D = new TrafficDraw(ctx, L, cap * (3 + SEATS) + 1 + PARK + 2, lamp, harm); W = new Hurts({ s: S, lib: L, harm, fresh, ground: ctx.ground, bus: ctx.bus, parked: () => Q, head, lean, bp, br, hurtOf, away, riders, passengers, seen: (x, y, z) => inView(x, y + 0.6, z, 4) }); bindBlows(W); for (const k of [0, 1]) dressBox(D.pal, cap * (3 + SEATS) + 1 + PARK + k, k); const spots: any = await ctx.assets.json('world/scatter/props_places.json').catch(() => null); mark(S, breakers, ctx.ground.decks as any, spots?.stops, spots?.gates); boomNo = new Map(S.boomId.map((q, k) => [q, k])); void import('../props/api').then(m => { gateList = m.gates }).catch(() => {}); bind(S, (id, out) => { const i = fresh.place(id); return i >= 0 && !!S!.on[i] && paintAt(D!.pal, i, out) }); ground = ctx.ground; PLATE = ['plate-long', 'plate-long-f', 'plate-square', 'plate-square-f'].map(k => L.byId.get(k) ?? 0)
+    D = new TrafficDraw(ctx, L, cap * (3 + SEATS) + 1 + PARK + 2, lamp, harm); W = new Hurts({ s: S, lib: L, harm, fresh, ground: ctx.ground, bus: ctx.bus, parked: () => Q, head, lean, bp, br, hurtOf, away, riders, passengers, seen: (x, y, z) => inView(x, y + 0.6, z, 4) }); bindBlows(W); for (const k of [0, 1]) dressBox(D.pal, cap * (3 + SEATS) + 1 + PARK + k, k); const spots: any = await ctx.assets.json('world/scatter/props_places.json').catch(() => null); void import('../props/api').then(m => { gateList = m.gates }).catch(() => {}); bind(S, (id, out) => { const i = fresh.place(id); return i >= 0 && !!S!.on[i] && paintAt(D!.pal, i, out) }); ground = ctx.ground; PLATE = ['plate-long', 'plate-long-f', 'plate-square', 'plate-square-f'].map(k => L.byId.get(k) ?? 0)
     if (ctx.params.get('metro') !== '0') {
       const deck = (name: string) => ctx.ground.decks.find(d => d.name === name); for (const l of LINES) { const at = STATIONS[l.stations[0]], r = track(ctx.ground.decks, at.x, at.z, l.deck, 60); if (r) { const m = new Metro(r.pts, l); lines.push(m); boards.set(m, l.to) } } M = lines[0] ?? null
       const main = deck(LINES[1].deck), lead = deck(LEAD); if (main && lead) { const { DepotTrain, stabled } = await import('../areas/miyapur/depot-train.ts'); lines.push(new DepotTrain(main, lead), ...stabled((x, z) => ctx.ground.base(x, z))) }
@@ -262,7 +266,12 @@ const sys: System = {
     sound = await import('../audio/api').then(m => m.audio, () => null)
     see = ctx.params.get('glass') !== '0'
     if (ctx.params.get('parked') !== '0') Q = new Parked(ctx, S, [90, 150, 210, PARK][ctx.quality.level])
-    if (ctx.params.get('marks') !== '0') { const m = sortMarks(net, await loadMarks('VEHICLES', VEHICLE_KINDS, 'traffic').catch(() => [])); S.setStands(m.stands); if (Q) Q.rows = m.rows }
+    let found: Awaited<ReturnType<typeof loadMarks>> = []; if (ctx.params.get('marks') !== '0') found = await loadMarks('VEHICLES', VEHICLE_KINDS, 'traffic').catch(() => [])
+    const sim = S, stands: Stand[] = [], rows: Row[] = [], sorted = new Set<Mark>(), whole = (m: Mark) => { if (sorted.has(m) || AREAS.some((a, k) => !net.has.has(k) && gap(a.box, m.x, m.z) < 60)) return false; sorted.add(m); return true } // its road may be the neighbour's
+    if (Q) Q.rows = rows; near = new Coming(net, AREAS.map(a => a.box), function* (from, junction) {
+      sim.grown(from); sim.sig.grown(junction); Q?.grown(); newRoads(); yield; yield* markNew(sim, from, true, breakers, ctx.ground.decks as any, spots?.stops, spots?.gates); boomNo = new Map(sim.boomId.map((q, k) => [q, k])); yield
+      const n = stands.length; yield* sortNew(net, found, whole, stands, rows); sim.setStands(stands, n)
+    }); near.all(ctx.player.x, ctx.player.z)
     // Out of sight: outside the picture, or behind a wall. The ray is only asked about places where something wants to appear or vanish.
     S.seen = (x, y, z) => { if (!inView(x, y + 0.6, z, 4)) return false; const dx = x - cam.px, dz = z - cam.pz, l = Math.hypot(dx, dz) || 1; return l < 300 && ctx.solids.ray(cam.px, Math.min(cam.py, y + 1.5), cam.pz, dx / l, dz / l, l) > l - 5 }
     const s = S; ctx.bus.on('fall', e => { bodyOn = 1; s.body.x = e.x; s.body.y = e.y; s.body.z = e.z }); ctx.bus.on('up', e => { bodyOn = e.riding ? 0 : 2; if (bodyOn) { s.body.x = e.x; s.body.y = e.y; s.body.z = e.z } })
@@ -271,7 +280,7 @@ const sys: System = {
   },
   update(dt, ctx) {
     const s = S; if (!s || !D) return; const t0 = performance.now(); eye(ctx); me(ctx, s); people(ctx, s, dt); if (gateList && boomNo.size && frameNo % 6 === 0) { s.boomUp.fill(1); for (const q of gateList()) { const k = boomNo.get(q.id); if (k !== undefined) s.boomUp[k] = (q.x - ctx.player.x) ** 2 + (q.z - ctx.player.z) ** 2 > 12000 ? 1 : q.up } } /* gates of tiles not loaded stand open, and so do those beyond 110 m: the props move arms within 120 m only */ if (++frameNo === 2) void import('../people/riders').then(async m => { const q = await m.riders(ctx, SLOTS), p = (await m.thePack(ctx)).pack, b = p.meshes.find(k => k.tags.includes('delivery')); shirts = b ? b.palettes.map(k => p.palettes[k][3]) : []; bodies = q }).catch(e => console.warn('traffic: own riders kept,', e)) // after the crowd, whose textures they share
-    if (Math.hypot(s.me.x - jx, s.me.z - jz) > 60) s.arrive(); jx = s.me.x; jz = s.me.z
+    if (Math.hypot(s.me.x - jx, s.me.z - jz) > 60) { near?.all(s.me.x, s.me.z); s.arrive() } else near?.step(s.me.x, s.me.z); jx = s.me.x; jz = s.me.z
     if (dt > 0) { if (dt > 0.034) { s.step(dt / 2); s.step(dt / 2) } else s.step(dt) }
     if ((signalT += dt) > 0.25) { signalT = 0; for (const c of s.sig.list) { const q = s.sig.code(c); if (q !== c.last) { c.last = q; for (const n of c.nodes) ctx.bus.emit('signal', { node: n, state: q }) } } }
     alarms(ctx, dt); Q?.update(s.me.x, s.me.z); W?.step(dt); const t1 = performance.now(); draw(dt, ctx)
@@ -282,6 +291,6 @@ const sys: System = {
   stats() { const s = S; return { vehicles: s?.count ?? 0, want: s?.target ?? 0, sim: s?.ms ?? 0, draw: drawMs, tris: D?.tris ?? 0, packets: D?.nPk ?? 0, over: D?.full ?? 0, parked: Q?.list.length ?? 0, trains: trains.length } },
 }
 /** For tests and pictures. */
-export const peek = () => ({ s: S, d: D, l: L, m: M, q: Q, b: bodies, w: W })
+export const peek = () => ({ near, s: S, d: D, l: L, m: M, q: Q, b: bodies, w: W })
 export default sys
 void K; void MODE; void NK
