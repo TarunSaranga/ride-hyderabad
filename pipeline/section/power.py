@@ -46,6 +46,14 @@ def beside(lines, seen):
     return out, slim
 
 
+def clear_of_roads(yard):
+    """The yard's outline drawn back to 1.2 m from the asphalt where the bake lays a road wider than the map leaves room for; untouched where no road reaches it. Needs the roads of the first bake."""
+    f = Path(geo.WORLD, 'roads.json')
+    if not f.exists(): return yard
+    ways = [LineString(np.array(e['pts'])[:, [0, 2]]).buffer(e['w'] / 2 + 1.2) for e in json.loads(f.read_text())['edges'] if e['cls'] != 'foot' and len(e['pts']) > 1 and not e['bridge']]; lanes = shapely.union_all([w for w in ways if w.intersects(yard)])
+    if lanes.intersection(yard).area < 1: return yard
+    return max(shapely.get_parts(yard.difference(lanes)), key=lambda g: g.area).buffer(-.5, join_style='mitre').simplify(.6).buffer(.4, join_style='mitre')
+
 def main():
     zone = box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1); at = lambda n: ((n['lon'] - geo.LON0) * geo.MX, -(n['lat'] - geo.LAT0) * geo.MZ)
     towers = np.array([at(n) for n in geo.load_osm('nodes') if n.get('tags', {}).get('power') in ('tower', 'portal')]).reshape(-1, 2); drawn = set()
@@ -67,6 +75,7 @@ def main():
             lines.append(dict(way=w['id'], kv=int(t.get('voltage', '132000').split(';')[0]) // 1000, from_=lo, p=[[round(float(v), 1) for v in q] for q in p[lo:hi]], towers=[i for i, m in enumerate(mine) if m], spans=spans))
         elif t.get('power') == 'substation' and len(p) > 3 and zone.contains(Polygon(p).centroid) and Polygon(p).area > 400:
             half = Polygon(p).buffer(0).intersection(box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1))      # beyond the border the neighbour's trees and lamps stand, so the yard ends there
+            half = clear_of_roads(half)
             if half.area < 400 or half.geom_type != 'Polygon': continue
             if half.area < Polygon(p).area - 1: o = half.exterior; p = np.array((o if o.is_ccw == Polygon(p).exterior.is_ccw else o.reverse()).coords)
             yards.append(dict(way=w['id'], name=t.get('name', ''), kv=int(t.get('voltage', '33000').split(';')[0]) // 1000, ring=[[round(float(v), 1) for v in q] for q in p[:-1]]))

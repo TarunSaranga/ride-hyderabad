@@ -1,0 +1,73 @@
+{
+ "_": [
+  "Street photos of Mapillary (CC BY-SA 4.0, looked at only) of 2018 to 2026: a metal railing and a paved footpath only on parts of National Highway 65, bare earth before the shops elsewhere; Jagathgiri Gutta Road, Vivekananda Nagar Road, Gajularamaram Road and the lanes of Allwyn Colony run without a footpath to the doorsteps, on worn grey concrete.",
+  "guess: roads without a photo are like these.",
+  "trade: Jagathgiri Gutta Road, a bazaar with fruit carts and huts on both sides on every photo of 2019, is a tertiary road like most here."
+ ],
+ "share": {
+  "trunk": 0.3,
+  "primary": 0.1,
+  "secondary": 0.05,
+  "tertiary": 0.03
+ },
+ "old": [
+  "Jagathgiri Gutta Road",
+  "Kukatpally-Jagathgiri Gutta Road",
+  "Vivekananda Nagar Road",
+  "Ramalayam Road",
+  "High Tension Road",
+  "Chittaramma Temple Road",
+  "Dr. Ambedkar Road"
+ ],
+ "trade": {
+  "tertiary": 2.8,
+  "secondary": 1.8,
+  "primary": 1.0
+ },
+ "walls": [
+  [
+   "open",
+   [
+    2718,
+    -7000
+   ],
+   [
+    2742,
+    -6880
+   ]
+  ],
+  [
+   "open",
+   [
+    2697,
+    -7060
+   ],
+   [
+    2722,
+    -7000
+   ]
+  ]
+ ],
+ "clean": [
+  [
+   [
+    3625,
+    -5470
+   ],
+   [
+    3612,
+    -5700
+   ]
+  ],
+  [
+   [
+    3697,
+    -5358
+   ],
+   [
+    3824,
+    -5443
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{"_": {"about": "Roof heights above the ground beside them, from NASA ICESat-2 ATL03 v7 (public domain). Made by pipeline/section/laser.py. raster_fix: the correction of the Open Buildings height map found in the main area, checked here.", "raster_fix": [0.66, 0.84, -0.129, 1.773]},
+"v99925b55c8": {"h": 6.4, "sd": 0.9, "date": "2020-03-10", "photons": 18, "passes": 1},
+"va1f07f25e2": {"h": 17.6, "sd": 3.2, "date": "2021-03-09", "photons": 8, "passes": 1},
+"vc449509949": {"h": 2.9, "sd": 1.7, "date": "2022-12-04", "photons": 8, "passes": 1},
+"w1096295556": {"h": 11.5, "sd": 0.9, "date": "2023-03-02", "photons": 26, "passes": 1},
+"w355875298": {"h": 8.7, "sd": 3.2, "date": "2021-03-09", "photons": 10, "passes": 1},
+"w355879995": {"h": 10.6, "sd": 3.2, "date": "2023-03-02", "photons": 9, "passes": 1},
+"w355880013": {"h": 7.7, "sd": 1.7, "date": "2023-03-02", "photons": 14, "passes": 1},
+"w355895781": {"h": 7.8, "sd": 0.9, "date": "2021-12-06", "photons": 19, "passes": 1},
+"w355959918": {"h": 6.4, "sd": 3.2, "date": "2023-03-02", "photons": 10, "passes": 1},
+"w355995435": {"h": 2.5, "sd": 0.9, "date": "2022-12-04", "photons": 16, "passes": 1},
+"w630910723": {"h": 15.4, "sd": 1.3, "date": "2021-12-06", "photons": 80, "passes": 1}
+}

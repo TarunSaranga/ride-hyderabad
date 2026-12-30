@@ -1,0 +1,53 @@
+{
+ "id": "jagathgirigutta-arch",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Place of the middle pillar",
+   "value": [
+    4577.3,
+    -7118.6
+   ],
+   "evidence": "estimated",
+   "source": "directions and sizes on five photos of 2 February 2019 (763669351015571, 2887279061588769, 808464086439869, 1414463565556227, 319948646193849), Mapillary, CC BY-SA 4.0, looked at only; +-3 m, moved 3.7 m to the mapped line of the street"
+  },
+  {
+   "what": "Between the outer pillars",
+   "value": 13.6,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same photos"
+  },
+  {
+   "what": "Width of the ledge",
+   "value": 15.8,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same photos"
+  },
+  {
+   "what": "Room under the beam",
+   "value": 4.9,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same photos, +-0.4 m"
+  },
+  {
+   "what": "Three pillars in painted bands, the middle one with a shrine under a round arch; ledge of green and white tiles; three niches with figures, the middle one larger",
+   "value": "seen",
+   "evidence": "counted",
+   "source": "the same photos"
+  },
+  {
+   "what": "Order of the colours, the figures (without faces), the side to the north",
+   "value": "as the side seen",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "whether it still stands as in 2019",
+  "the words on its boards"
+ ]
+}

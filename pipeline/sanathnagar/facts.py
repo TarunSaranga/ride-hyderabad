@@ -63,7 +63,7 @@ PLANTERS = {
     BALANAGAR: dict(kind='planter_black', hedge=1.05, step=1.05, lamp=31, where=lambda x, z: x < 6240),      # as next door in Balanagar (21 November 2026); beside the flyover its ramp stands there
     MAIN: dict(kind='planter_yb', bushes=[('oleander', .5, .85), ('oleander', .45, .8), ('tecoma', .4, .7), ('bougpink', .7, 1.1), ('bougwhite', .6, .9), ('lantana', .8, 1.2)], step=1.5, lamp=29),
     # Walls of squared stone with a coping in yellow and black, 1.1 m high; young trees of one kind close together, green plants between them (525765501803339 of February 2021, 583397791409826 of April 2025)
-    BALKAM: dict(kind='planter_stone', bushes=[('conocarpus', .6, 1.), ('conocarpus', .7, 1.05), ('oleander', .4, .7), ('duranta', .9, 1.4), ('potcroton', .8, 1.2)], step=1.9, lamp=30),
+    BALKAM: dict(kind='planter_stone_yb', bushes=[('conocarpus', .6, 1.), ('conocarpus', .7, 1.05), ('oleander', .4, .7), ('duranta', .9, 1.4), ('potcroton', .8, 1.2)], step=1.9, lamp=30),
 }
 POTS = {BJR: (30., 1)}      # lamps with two arms on the median
 

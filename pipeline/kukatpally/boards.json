@@ -1,0 +1,374 @@
+{
+ "_": "Read by eye on Mapillary's street photos (CC BY-SA 4.0, looked at only), each put on its house by pipeline/section/photos.py. x, z: the house, good to 3 to 8 m. Only boards whose name could be read. Telugu written from the English name. guess: shops change; those of 2018 to 2020 may have gone. The blocks along the highway carry theirs in towers.py.",
+ "struck": {"v972adb39a2": ["ment Enterprises Full Fledge"], "w355712509": ["Exide Exide"], "vdaf2e22adc": ["Lab-xray-cog"], "w355895731": ["Nitrogen Tyre, change"], "w355888702": ["Sin Medical & General Stores"], "w356190777": ["a fresh fish"], "w776418254": ["Shankar Hardi"], "w356211781": ["TVS"], "w356211805": ["TVS"], "w356211821": ["TVS"], "w356211829": ["Fresh Chicken Company Outlet"], "w355909542": ["Bajaj Bhavani Bajaj"]},
+ "boards": [
+  {
+   "id": "w343607662",
+   "x": 2142,
+   "z": -6143,
+   "name": "Arjun",
+   "te": "అర్జున్",
+   "kind": "shop=gift",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343607662",
+   "x": 2150,
+   "z": -6143,
+   "name": "Garden Vareli",
+   "te": "గార్డెన్ వరేలి",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343607662",
+   "x": 2146,
+   "z": -6143,
+   "name": "Moksha Sri Chit Fund",
+   "te": "మోక్ష శ్రీ చిట్ ఫండ్",
+   "kind": "office=financial",
+   "floor": 1,
+   "wide": 6,
+   "colors": [
+    "yellow",
+    "red"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343607662",
+   "x": 2154,
+   "z": -6143,
+   "name": "Study Visa Experts",
+   "te": "స్టడీ వీసా ఎక్స్‌పర్ట్స్",
+   "kind": "office=educational_institution",
+   "floor": 2,
+   "wide": 6,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343653833",
+   "x": 2607,
+   "z": -5880,
+   "name": "Raja Rani Ruchulu",
+   "te": "రాజా రాణి రుచులు",
+   "kind": "amenity=restaurant",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "v8eab9cd8a0",
+   "x": 2619,
+   "z": -5868,
+   "name": "S.K. Pan Shop",
+   "te": "ఎస్.కె. పాన్ షాప్",
+   "kind": "shop=tobacco",
+   "floor": 0,
+   "wide": 3,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w1161973357",
+   "x": 2576,
+   "z": -5910,
+   "name": "Bachpan Play School",
+   "te": "బచ్‌పన్ ప్లే స్కూల్",
+   "kind": "amenity=kindergarten",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "yellow",
+    "red"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "vdb0003bf47",
+   "x": 2691,
+   "z": -5769,
+   "name": "Dream Hair Studio",
+   "te": "డ్రీమ్ హెయిర్ స్టూడియో",
+   "kind": "shop=hairdresser",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w355953467",
+   "x": 2696,
+   "z": -5763,
+   "name": "Shivam Furniture",
+   "te": "శివం ఫర్నిచర్",
+   "kind": "shop=furniture",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w355953317",
+   "x": 2700,
+   "z": -5738,
+   "name": "Ashtok",
+   "te": "అష్టోక్",
+   "kind": "shop=clothes",
+   "floor": 1,
+   "wide": 6,
+   "colors": [
+    "pink",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w913891125",
+   "x": 2737,
+   "z": -5688,
+   "name": "Duroflex",
+   "te": "డ్యూరోఫ్లెక్స్",
+   "kind": "shop=furniture",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w913891125",
+   "x": 2733,
+   "z": -5694,
+   "name": "Centuary Mattresses",
+   "te": "సెంచురీ మ్యాట్రెస్",
+   "kind": "shop=furniture",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w355953041",
+   "x": 2752,
+   "z": -5685,
+   "name": "Pavan No.1 Restaurant & Bar",
+   "te": "పవన్ నం.1 రెస్టారెంట్ & బార్",
+   "kind": "amenity=bar",
+   "floor": 1,
+   "wide": 9,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w355953041",
+   "x": 2750,
+   "z": -5681,
+   "name": "R.K. Lights",
+   "te": "ఆర్.కె. లైట్స్",
+   "kind": "shop=lighting",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "vc383301734",
+   "x": 2825,
+   "z": -5608,
+   "name": "Royal Cane Interior",
+   "te": "రాయల్ కేన్ ఇంటీరియర్",
+   "kind": "shop=furniture",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "brown",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w355963036",
+   "x": 2937,
+   "z": -5403,
+   "name": "New Highway Wines",
+   "te": "న్యూ హైవే వైన్స్",
+   "kind": "shop=alcohol",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "v41950e2434",
+   "x": 2610,
+   "z": -7546,
+   "name": "Sri Godha Krishna Gardens",
+   "te": "శ్రీ గోధా కృష్ణ గార్డెన్స్",
+   "kind": "amenity=events_venue",
+   "floor": 1,
+   "wide": 8,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2025-10",
+   "sure": "yes"
+  },
+  {
+   "id": "w355995508",
+   "x": 2636,
+   "z": -7698,
+   "name": "Balaji Manish Mithai Bhandar",
+   "te": "బాలాజీ మనీష్ మిఠాయి భండార్",
+   "kind": "shop=confectionery",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2025-10",
+   "sure": "yes"
+  },
+  {
+   "id": "w355995668",
+   "x": 2625,
+   "z": -7433,
+   "name": "D.D.M Fabrics",
+   "te": "డి.డి.ఎం ఫ్యాబ్రిక్స్",
+   "kind": "shop=fabric",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2025-10",
+   "sure": "yes"
+  },
+  {
+   "id": "w355995575",
+   "x": 2631,
+   "z": -7383,
+   "name": "Aditya Pharmacy",
+   "te": "ఆదిత్య ఫార్మసీ",
+   "kind": "amenity=pharmacy",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "seen": "2025-10",
+   "sure": "yes"
+  },
+  {
+   "id": "w355712541",
+   "x": 3186,
+   "z": -7412,
+   "name": "Deepika",
+   "te": "దీపిక",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "pink",
+    "white"
+   ],
+   "seen": "2019-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355903168",
+   "x": 3304,
+   "z": -7403,
+   "name": "Masha Chicken Centre",
+   "te": "మాషా చికెన్ సెంటర్",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2019-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w362510750",
+   "x": 3982,
+   "z": -7187,
+   "name": "Muthoot Gold Loans",
+   "te": "ముత్తూట్ గోల్డ్ లోన్స్",
+   "kind": "amenity=bank",
+   "floor": 1,
+   "wide": 6,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2019-02",
+   "sure": "yes"
+  }
+ ]
+}

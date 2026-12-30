@@ -1,0 +1,211 @@
+{
+ "_": "Names of the map screen. Places: OpenStreetMap (src). Quarters: Overture Maps. Telugu: written from the English name, not checked by a reader.",
+ "places": [
+  {
+   "id": "pvnr-expressway",
+   "name": "P. V. Narasimha Rao Expressway",
+   "te": "పి. వి. నరసింహారావు ఎక్స్‌ప్రెస్‌వే",
+   "kind": "seen",
+   "x": 4929,
+   "z": 6500,
+   "r": 30,
+   "src": "w375638015"
+  },
+  {
+   "id": "m-cube-mall",
+   "name": "M Cube Mall",
+   "te": "ఎం క్యూబ్ మాల్",
+   "kind": "mall",
+   "x": 5015,
+   "z": 7338,
+   "r": 40,
+   "src": "w964199989"
+  },
+  {
+   "id": "langar-hauz-lake",
+   "name": "Langar Hauz Lake",
+   "te": "లంగర్ హౌజ్ చెరువు",
+   "kind": "lake",
+   "x": 3521,
+   "z": 6393,
+   "r": 110,
+   "src": "r1988400"
+  },
+  {
+   "id": "jham-singh-temple",
+   "name": "Jham Singh Balaji Temple",
+   "te": "ఝాంసింగ్ బాలాజీ దేవాలయం",
+   "kind": "temple",
+   "x": 5284,
+   "z": 5882,
+   "r": 25,
+   "src": "w357691681"
+  },
+  {
+   "id": "kings-kohinoor",
+   "name": "King's Kohinoor Convention",
+   "te": "కింగ్స్ కోహినూర్ కన్వెన్షన్",
+   "kind": "seen",
+   "x": 5060,
+   "z": 5545,
+   "r": 40,
+   "src": "w1087194001"
+  },
+  {
+   "id": "kings-classic",
+   "name": "King's Classic Garden",
+   "te": "కింగ్స్ క్లాసిక్ గార్డెన్",
+   "kind": "seen",
+   "x": 5130,
+   "z": 5590,
+   "r": 40,
+   "src": "w1087192019"
+  },
+  {
+   "id": "eashwar-theatre",
+   "name": "SVC Eshwar Theatre",
+   "te": "ఎస్‌వీసీ ఈశ్వర్ థియేటర్",
+   "kind": "seen",
+   "x": 4740,
+   "z": 7907,
+   "r": 20,
+   "src": "n10789525450"
+  },
+  {
+   "id": "majestic-hospital",
+   "name": "Majestic Hospital",
+   "te": "మెజెస్టిక్ హాస్పిటల్",
+   "kind": "hospital",
+   "x": 4038,
+   "z": 6421,
+   "r": 15,
+   "src": "n6496875044"
+  },
+  {
+   "id": "vasu-hospital",
+   "name": "Vasu Hospital",
+   "te": "వాసు హాస్పిటల్",
+   "kind": "hospital",
+   "x": 3824,
+   "z": 6861,
+   "r": 15,
+   "src": "n6485889000"
+  },
+  {
+   "id": "salamah-hospital",
+   "name": "Salamah Hospital",
+   "te": "సలామా హాస్పిటల్",
+   "kind": "hospital",
+   "x": 4615,
+   "z": 5071,
+   "r": 15,
+   "src": "n6811749134"
+  },
+  {
+   "id": "netaji-park",
+   "name": "Netaji Nagar Park",
+   "te": "నేతాజీ నగర్ పార్క్",
+   "kind": "park",
+   "x": 4610,
+   "z": 6484,
+   "r": 20,
+   "src": "w331977012"
+  },
+  {
+   "id": "nanal-nagar",
+   "name": "Nanal Nagar Junction",
+   "te": "నానల్ నగర్ జంక్షన్",
+   "kind": "junction",
+   "x": 4755,
+   "z": 4649,
+   "r": 20,
+   "src": ""
+  }
+ ],
+ "areas": [
+  {
+   "name": "Attapur",
+   "te": "అత్తాపూర్",
+   "x": 5069,
+   "z": 7833
+  },
+  {
+   "name": "Langar Houz",
+   "te": "లంగర్‌హౌస్",
+   "x": 4103,
+   "z": 6681
+  },
+  {
+   "name": "Rethibowli",
+   "te": "రేతిబౌలి",
+   "x": 4882,
+   "z": 4898
+  },
+  {
+   "name": "Kakatiya Nagar",
+   "te": "కాకతీయ నగర్",
+   "x": 4559,
+   "z": 4813
+  },
+  {
+   "name": "Rambagh Colony",
+   "te": "రాంబాగ్ కాలనీ",
+   "x": 5102,
+   "z": 8369
+  },
+  {
+   "name": "Moghal Nagar",
+   "te": "మొఘల్ నగర్",
+   "x": 5063,
+   "z": 6941
+  },
+  {
+   "name": "Balaji Nagar",
+   "te": "బాలాజీ నగర్",
+   "x": 5094,
+   "z": 5980
+  },
+  {
+   "name": "Maruti Nagar",
+   "te": "మారుతీ నగర్",
+   "x": 4693,
+   "z": 6176
+  },
+  {
+   "name": "Prashant Nagar",
+   "te": "ప్రశాంత్ నగర్",
+   "x": 3620,
+   "z": 6902
+  },
+  {
+   "name": "Radha Krishna Nagar",
+   "te": "రాధాకృష్ణ నగర్",
+   "x": 4346,
+   "z": 8127
+  },
+  {
+   "name": "Sirimalle Nagar",
+   "te": "సిరిమల్లె నగర్",
+   "x": 3475,
+   "z": 7781
+  },
+  {
+   "name": "Baghdad Colony",
+   "te": "బాగ్దాద్ కాలనీ",
+   "x": 3499,
+   "z": 6067
+  },
+  {
+   "name": "Akbarpura",
+   "te": "అక్బర్‌పురా",
+   "x": 3760,
+   "z": 4843
+  },
+  {
+   "name": "Padmanabha Nagar Colony",
+   "te": "పద్మనాభ నగర్ కాలనీ",
+   "x": 4912,
+   "z": 5491
+  }
+ ]
+}

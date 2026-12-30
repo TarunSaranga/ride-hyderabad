@@ -1,0 +1,1463 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). by: who else has these words: text, a second reader on the same picture; twice, a photo of another day; list, the open list of places. Boards read by a person (boards.json) win.",
+"boards": [
+{
+"id": "v038becb2ea",
+"x": 3007.41,
+"z": -6683.28,
+"name": "Andhra House Function Needs",
+"trade": "gifts",
+"floor": 0,
+"wide": 1.9,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v0cc2838e71",
+"x": 3314.15,
+"z": -5656.73,
+"name": "Yamaha",
+"trade": "bikes",
+"floor": 1,
+"wide": 3.6,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v2802907f72",
+"x": 3261.51,
+"z": -5906.68,
+"name": "Anil Mobiles",
+"trade": "mobile",
+"floor": 0,
+"wide": 1.8,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v80477177c7",
+"x": 3981.63,
+"z": -7156.79,
+"name": "Fashion Hub",
+"trade": "clothes",
+"floor": 0,
+"wide": 2.1,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vc5035333ae",
+"x": 2721.99,
+"z": -6620.84,
+"name": "Sajavat Designer Studio",
+"trade": "photo",
+"floor": 0,
+"wide": 6.2,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vc8438b5a77",
+"x": 3369.89,
+"z": -6640.79,
+"name": "Venna Cement",
+"trade": "hardware",
+"floor": 0,
+"wide": 2.5,
+"seen": "2019-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vc8438b5a77",
+"x": 3372.28,
+"z": -6639.32,
+"name": "Sri Sai Krishna Traders",
+"trade": "kirana",
+"floor": 0,
+"wide": 1.8,
+"seen": "2019-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vc8438b5a77",
+"x": 3370.95,
+"z": -6640.13,
+"name": "Nagarjuna Cement",
+"trade": "hardware",
+"floor": 0,
+"wide": 1.6,
+"seen": "2019-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vca3c7c9e91",
+"x": 4543.11,
+"z": -7053.73,
+"name": "IIFL Gold Loan",
+"trade": "jewellery",
+"floor": 1,
+"wide": 4.7,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "vca3c7c9e91",
+"x": 4543.72,
+"z": -7056.06,
+"name": "Aditya Computers Print, Copy",
+"trade": "computer",
+"floor": 1,
+"wide": 1.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vca3c7c9e91",
+"x": 4543.35,
+"z": -7054.65,
+"name": "Sri Hanuman Mithai Bhandar",
+"trade": "sweets",
+"floor": 0,
+"wide": 2.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vd91b13f347",
+"x": 2902.18,
+"z": -6146.33,
+"name": "Luxury Salon & Makeover Studio",
+"trade": "salon",
+"floor": 1,
+"wide": 4.1,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vd91b13f347",
+"x": 2899.3,
+"z": -6143.41,
+"name": "Tipsy Topsy Bakers",
+"trade": "bakery",
+"floor": 0,
+"wide": 6.0,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vd91b13f347",
+"x": 2901.51,
+"z": -6145.65,
+"name": "Cakes Burger Pizza",
+"trade": "bakery",
+"floor": 0,
+"wide": 1.6,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vd91b13f347",
+"x": 2903.59,
+"z": -6147.75,
+"name": "Juice Xpress fusion",
+"trade": "juice",
+"floor": 0,
+"wide": 3.8,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w1124083218",
+"x": 3033.38,
+"z": -6714.71,
+"name": "Shilpareddy Designer Studio",
+"trade": "clothes",
+"floor": 2,
+"wide": 3.4,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343604518",
+"x": 2067.5,
+"z": -6174.68,
+"name": "Meenakshi Hardware & Plywood",
+"trade": "hardware",
+"floor": 0,
+"wide": 8.9,
+"seen": "2025-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343607661",
+"x": 2105.4,
+"z": -6162.79,
+"name": "Element E7 Resto Bar",
+"trade": "restaurant",
+"floor": 0,
+"wide": 9,
+"seen": "2025-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343607661",
+"x": 2099.71,
+"z": -6165.42,
+"name": "Safe Pharmacy",
+"trade": "pharmacy",
+"floor": 0,
+"wide": 4.4,
+"seen": "2025-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343607662",
+"x": 2144.48,
+"z": -6142.26,
+"name": "Titan World",
+"trade": "clothes",
+"floor": 0,
+"wide": 1.6,
+"seen": "2025-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343607662",
+"x": 2150.15,
+"z": -6139.85,
+"name": "IVY Overseas",
+"trade": "tutor",
+"floor": 0,
+"seen": "2025-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343608214",
+"x": 2452.68,
+"z": -6465.31,
+"name": "Women's World",
+"trade": "gifts",
+"floor": 1,
+"wide": 3.8,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343669954",
+"x": 2795.62,
+"z": -6037.79,
+"name": "CSB BANK",
+"trade": "bank",
+"floor": 0,
+"wide": 4.5,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343669954",
+"x": 2799.23,
+"z": -6041.14,
+"name": "Globalart",
+"trade": "tutor",
+"floor": 0,
+"wide": 2.8,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343669957",
+"x": 2805.95,
+"z": -6049.03,
+"name": "Hotel Riya Food Nest",
+"trade": "sweets",
+"floor": 0,
+"wide": 3.8,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343669958",
+"x": 2821.2,
+"z": -6064.45,
+"name": "Smart Wings Abroad Services",
+"trade": "tutor",
+"floor": 0,
+"seen": "2025-06",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343669963",
+"x": 2848.24,
+"z": -6094.49,
+"name": "O-Cakes",
+"trade": "bakery",
+"floor": 0,
+"wide": 1.6,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343669979",
+"x": 2888.6,
+"z": -6135.14,
+"name": "Friends Boutique & Beauty Salon",
+"trade": "salon",
+"floor": 1,
+"wide": 5.9,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343669979",
+"x": 2888.48,
+"z": -6135.03,
+"name": "Green Trends Salon",
+"trade": "salon",
+"floor": 0,
+"wide": 7.6,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343669979",
+"x": 2888.81,
+"z": -6135.34,
+"name": "Unisex Hair & Style Salon",
+"trade": "salon",
+"floor": 1,
+"wide": 6.5,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343678076",
+"x": 3049.85,
+"z": -6298.79,
+"name": "School of Beauty & Makeup",
+"trade": "salon",
+"floor": 1,
+"wide": 9,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343678076",
+"x": 3051.77,
+"z": -6300.74,
+"name": "Cosmos Clinics",
+"trade": "clinic",
+"floor": 0,
+"wide": 9,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343681164",
+"x": 2505.58,
+"z": -6488.97,
+"name": "Ladies Emporium",
+"trade": "gifts",
+"floor": 1,
+"wide": 4.2,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343681165",
+"x": 2520.58,
+"z": -6500.12,
+"name": "Sai Saritha Digital Studio",
+"trade": "photo",
+"floor": 0,
+"wide": 3.2,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343681176",
+"x": 2534.85,
+"z": -6510.8,
+"name": "Fitlifez Gym and Spa",
+"trade": "spa",
+"floor": 1,
+"wide": 1.6,
+"seen": "2021-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343681176",
+"x": 2537.8,
+"z": -6512.33,
+"name": "TVS",
+"trade": "bikes",
+"floor": 0,
+"wide": 1.6,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343681176",
+"x": 2536.37,
+"z": -6511.58,
+"name": "Shrinivasa Automobile",
+"trade": "garage",
+"floor": 0,
+"wide": 2.1,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343681176",
+"x": 2533.53,
+"z": -6510.11,
+"name": "Dental Clinic Implant Center",
+"trade": "clinic",
+"floor": 0,
+"wide": 3.4,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343681176",
+"x": 2531.88,
+"z": -6509.25,
+"name": "Reliance Mobile Store",
+"trade": "mobile",
+"floor": 0,
+"wide": 1.6,
+"seen": "2021-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w343681177",
+"x": 2551.06,
+"z": -6515.53,
+"name": "Santhos Rice Mart",
+"trade": "supermarket",
+"floor": 1,
+"wide": 1.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343682796",
+"x": 2720.6,
+"z": -6589.13,
+"name": "Sugar Cane Juice",
+"trade": "juice",
+"floor": 0,
+"wide": 2.0,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343687621",
+"x": 3067.95,
+"z": -6314.52,
+"name": "Nutrition Juice Bar",
+"trade": "bar",
+"floor": 0,
+"wide": 6.0,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355683102",
+"x": 3297.24,
+"z": -6031.02,
+"name": "Sri Venkateshwara Traders",
+"trade": "kirana",
+"floor": 0,
+"wide": 3.7,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355683149",
+"x": 3305.13,
+"z": -6047.88,
+"name": "Komali Womens Beauty Clinic",
+"trade": "clinic",
+"floor": 0,
+"wide": 1.6,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355683154",
+"x": 3258.15,
+"z": -5882.65,
+"name": "Niche Clinics",
+"trade": "clinic",
+"floor": 0,
+"wide": 2.7,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355692003",
+"x": 3315.32,
+"z": -6076.41,
+"name": "New Tipsy Bakers",
+"trade": "bakery",
+"floor": 0,
+"wide": 1.9,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355692264",
+"x": 3299.95,
+"z": -5990.81,
+"name": "Premium Dry Fruits",
+"trade": "fruit",
+"floor": 0,
+"wide": 3.9,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355692408",
+"x": 3096.71,
+"z": -6282.99,
+"name": "Theran Super Speciality Dental Hospital",
+"trade": "dental",
+"floor": 0,
+"wide": 2.8,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355692708",
+"x": 3278.86,
+"z": -5928.58,
+"name": "Sudha Collection",
+"trade": "clothes",
+"floor": 0,
+"wide": 2.9,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355692708",
+"x": 3277.24,
+"z": -5922.33,
+"name": "Ravi Kishore Mens Tailor's",
+"trade": "tailor",
+"floor": 0,
+"wide": 2.3,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355692734",
+"x": 3273.29,
+"z": -5894.22,
+"name": "T.I.M.E Kids Pre School",
+"trade": "preschool",
+"floor": 0,
+"wide": 1.6,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355692776",
+"x": 3301.8,
+"z": -6001.07,
+"name": "Herbal Beauty Parlour",
+"trade": "salon",
+"floor": 0,
+"wide": 2.9,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355693117",
+"x": 3289.15,
+"z": -5960.02,
+"name": "KPN Fresh",
+"trade": "kirana",
+"floor": 0,
+"wide": 2.0,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355704568",
+"x": 3332.48,
+"z": -6583.92,
+"name": "Sri Sai Maruti Motors",
+"trade": "garage",
+"floor": 0,
+"wide": 4.7,
+"seen": "2019-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355712439",
+"x": 3488.94,
+"z": -6884.91,
+"name": "Sri Thirumala Bakers",
+"trade": "bakery",
+"floor": 0,
+"wide": 3.5,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355712525",
+"x": 3249.12,
+"z": -7407.78,
+"name": "Sanjana Store",
+"trade": "gifts",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-11",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355725385",
+"x": 2417.83,
+"z": -6470.21,
+"name": "General Store",
+"trade": "kirana",
+"floor": 0,
+"wide": 2.7,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355875233",
+"x": 3980.35,
+"z": -6208.08,
+"name": "Super cooling juice",
+"trade": "juice",
+"floor": 0,
+"wide": 3.2,
+"seen": "2020-03",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355875290",
+"x": 3964.88,
+"z": -6338.81,
+"name": "Male Jeans Corner",
+"trade": "gifts",
+"floor": 0,
+"wide": 5.1,
+"seen": "2020-03",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355875341",
+"x": 3474.32,
+"z": -6902.5,
+"name": "Shri Balaji Traders",
+"trade": "kirana",
+"floor": 0,
+"wide": 2.3,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355875341",
+"x": 3478.52,
+"z": -6902.32,
+"name": "Vijaya Dental",
+"trade": "dental",
+"floor": 0,
+"wide": 1.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355887782",
+"x": 3619.08,
+"z": -6949.09,
+"name": "Raymond",
+"trade": "clothes",
+"floor": 1,
+"wide": 3.3,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355887815",
+"x": 3667.49,
+"z": -7003.87,
+"name": "Fedbank Financial Services",
+"trade": "bank",
+"floor": 1,
+"wide": 3.6,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355888018",
+"x": 3576.16,
+"z": -6955.64,
+"name": "I-care Opticals",
+"trade": "optician",
+"floor": 0,
+"wide": 2.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355888018",
+"x": 3572.69,
+"z": -6960.99,
+"name": "Mobile Hub",
+"trade": "electronics",
+"floor": 1,
+"wide": 4.4,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355888176",
+"x": 3541.79,
+"z": -6936.6,
+"name": "Maxx Cycle Store",
+"trade": "gifts",
+"floor": 0,
+"wide": 4.0,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355888252",
+"x": 3550.02,
+"z": -6937.14,
+"name": "Balaji World Store",
+"trade": "gifts",
+"floor": 0,
+"wide": 1.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355888446",
+"x": 3736.98,
+"z": -7052.59,
+"name": "Vijaya Dental",
+"trade": "dental",
+"floor": 0,
+"wide": 1.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355888645",
+"x": 3678.33,
+"z": -7010.21,
+"name": "Bike Point",
+"trade": "garage",
+"floor": 0,
+"wide": 2.9,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355888645",
+"x": 3678.62,
+"z": -7010.37,
+"name": "Yamaha",
+"trade": "bikes",
+"floor": 0,
+"wide": 1.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355888942",
+"x": 3756.39,
+"z": -7031.39,
+"name": "Aayush Clinic",
+"trade": "clinic",
+"floor": 0,
+"wide": 3.3,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355889030",
+"x": 3705.75,
+"z": -7003.68,
+"name": "Ratna Laundry",
+"trade": "laundry",
+"floor": 0,
+"wide": 3.3,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355889547",
+"x": 3511.21,
+"z": -6917.6,
+"name": "Mini Cafe",
+"trade": "cafe",
+"floor": 0,
+"wide": 2.4,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355889547",
+"x": 3515.36,
+"z": -6917.46,
+"name": "Raheema Cycle Repair Shop",
+"trade": "gifts",
+"floor": 0,
+"wide": 1.6,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355894625",
+"x": 3379.54,
+"z": -5381.26,
+"name": "Mari Chicken Pakodi",
+"trade": "meat",
+"floor": 1,
+"wide": 2.2,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355895670",
+"x": 2589.19,
+"z": -6612.11,
+"name": "Sravya Computers",
+"trade": "computer",
+"floor": 1,
+"wide": 4.1,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355895670",
+"x": 2589.88,
+"z": -6611.58,
+"name": "Laptop & Desktops And Services",
+"trade": "computer",
+"floor": 1,
+"wide": 1.8,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355895676",
+"x": 2838.4,
+"z": -6665.71,
+"name": "KPN Fresh",
+"trade": "kirana",
+"floor": 1,
+"wide": 2.4,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355895717",
+"x": 2594.67,
+"z": -6557.57,
+"name": "Andhra Bank",
+"trade": "bank",
+"floor": 0,
+"wide": 2.5,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355895732",
+"x": 2642.41,
+"z": -6711.07,
+"name": "Anil Medical & Surgicals+",
+"trade": "pharmacy",
+"floor": 0,
+"wide": 4.7,
+"seen": "2025-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355895738",
+"x": 2802.65,
+"z": -6652.9,
+"name": "Epic Smiles Dental Clinic",
+"trade": "dental",
+"floor": 0,
+"seen": "2019-02",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355895788",
+"x": 2696.68,
+"z": -6775.23,
+"name": "Sri Dwaraka Motors",
+"trade": "garage",
+"floor": 0,
+"wide": 6.3,
+"seen": "2025-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355903030",
+"x": 3341.9,
+"z": -7405.65,
+"name": "Gayatri Kirana and General Store",
+"trade": "kirana",
+"floor": 0,
+"seen": "2020-11",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355903140",
+"x": 3320.65,
+"z": -7414.75,
+"name": "Sainath Hair Style",
+"trade": "salon",
+"floor": 0,
+"seen": "2020-11",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355909065",
+"x": 3820.38,
+"z": -7092.6,
+"name": "Manna & General Store",
+"trade": "kirana",
+"floor": 0,
+"wide": 2.4,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355909405",
+"x": 3836.35,
+"z": -7101.25,
+"name": "Bajaj Bhavani Bajaj",
+"trade": "cars",
+"floor": 0,
+"seen": "2019-02",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355914601",
+"x": 3247.88,
+"z": -5479.99,
+"name": "Medical General Stores",
+"trade": "pharmacy",
+"floor": 0,
+"wide": 1.7,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w355941786",
+"x": 3939.23,
+"z": -7138.94,
+"name": "Prakash Electricals and Electronics",
+"trade": "electronics",
+"floor": 0,
+"wide": 5.3,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w355953317",
+"x": 2701.28,
+"z": -5736.07,
+"name": "Unique Gift Ideas",
+"trade": "gifts",
+"floor": 0,
+"wide": 4.5,
+"seen": "2025-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356190819",
+"x": 2977.57,
+"z": -6200.14,
+"name": "spex Opticals",
+"trade": "optician",
+"floor": 0,
+"wide": 2.6,
+"seen": "2020-03",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356211707",
+"x": 3998.98,
+"z": -7148.09,
+"name": "Fresh Chicken Company Outlet",
+"trade": "meat",
+"floor": 1,
+"wide": 2.8,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356211741",
+"x": 4090.92,
+"z": -7132.27,
+"name": "TVS",
+"trade": "bikes",
+"floor": 1,
+"wide": 2.1,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356211821",
+"x": 4070.92,
+"z": -7137.24,
+"name": "Contact Lenses Clinic & Optical",
+"trade": "optician",
+"floor": 0,
+"wide": 4.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356211865",
+"x": 4175.01,
+"z": -7115.03,
+"name": "Srimahi Women's Wear",
+"trade": "clothes",
+"floor": 0,
+"wide": 3.9,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356211881",
+"x": 4131.99,
+"z": -7123.47,
+"name": "Suzuki",
+"trade": "bikes",
+"floor": 1,
+"wide": 3.7,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356211899",
+"x": 4069.48,
+"z": -7137.06,
+"name": "Metra Opticals",
+"trade": "optician",
+"floor": 0,
+"wide": 4.8,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w362510763",
+"x": 3954.64,
+"z": -7179.37,
+"name": "Harini Priya Restaurant and Bar",
+"trade": "biryani",
+"floor": 1,
+"wide": 3.9,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w362510937",
+"x": 3948.32,
+"z": -7173.01,
+"name": "Sidhi Vinayaka Traders",
+"trade": "kirana",
+"floor": 0,
+"wide": 3.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w362510964",
+"x": 3965.09,
+"z": -7177.86,
+"name": "Fine Chicken Mart",
+"trade": "supermarket",
+"floor": 0,
+"wide": 3.0,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w776418250",
+"x": 3071.86,
+"z": -6730.47,
+"name": "Santosh Dhaba",
+"trade": "biryani",
+"floor": 0,
+"wide": 7.3,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w776418250",
+"x": 3071.66,
+"z": -6730.41,
+"name": "Children's Clinic",
+"trade": "clinic",
+"floor": 0,
+"wide": 4.9,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w776418252",
+"x": 3045.85,
+"z": -6724.62,
+"name": "Asha Shop",
+"trade": "gifts",
+"floor": 0,
+"wide": 3.0,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w776428996",
+"x": 3469.59,
+"z": -6871.23,
+"name": "Ramesh Tiffins&chat",
+"trade": "tiffin",
+"floor": 1,
+"wide": 8.1,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+}
+]
+}

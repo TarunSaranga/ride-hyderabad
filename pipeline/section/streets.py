@@ -1,7 +1,7 @@
 """Street furniture and plants of a new section, by the rules of town.py.   HYD_AREA=<id> python pipeline/section/streets.py
 
 What was seen on the spot goes into pipeline/<area>/streets.json, all optional: "names" {road: [Telugu, English]} for the street signs, "places" [[Telugu, English, x, z]] (a road without
-a name gets the nearest one within a kilometre), "seen" [[kind, x, z, room in metres]], "trees" [[kind, x, z, size]], "rows" [[kind, [x, z], [x, z], step, size]],
+a name gets the nearest one within a kilometre), "seen" [[kind, x, z, room in metres, compass turn if it should not face the road]], "trees" [[kind, x, z, size]], "rows" [[kind, [x, z], [x, z], step, size]],
 "along" [[kind, road, metres from its kerb (below 0: in the divider), step, size, [x0, z0, x1, z1]]] for trees all along a road, "pylons" [[[x, z], ...]] for a power line that the map lacks.
 "bare" [[[x, z], ...]] ground where no tree or bush stands but those of "trees" and "rows", "lawns" [[[x, z], ...]] kept ground, such as a park round a monument: only trees of the height map stand there, none drawn by lot.
 What a landmark keeps free stands in data/dossier/clear/<landmark>.json: rings "plants" and "props" (nothing grows or stands there), "paved" (no grass either)."""
@@ -57,7 +57,8 @@ def power(t):
 
 
 def along(t):
-    """Trees seen all along a road (its name, or OpenStreetMap's number for one without a name), one row on each side of it or in its divider."""
+    """Trees seen all along a road (its name, or OpenStreetMap's number for one without a name), one row on each side of it or in its divider. A row has a gap where a landmark keeps the ground free (data/dossier/clear, "plants")."""
+    free = shapely.union_all([Polygon(r).buffer(0) for r in kept('plants')]); shapely.prepare(free)
     for kind, road, off, step, size, *where in KNOWN.get('along', []):
         n, done, low = 0, [], kind in ('hedge', 'ixora', 'duranta')      # clipped hedges stand in line and turn with the road
         way = shapely.union_all([LineString(e['p']) for e in load('graph')['edges'] if road in e['ways']]).buffer(.5) if isinstance(road, int) else None
@@ -67,7 +68,7 @@ def along(t):
             for d in np.arange(t.rng.uniform(2, step), line.length - 3, step):
                 for side in ((-1,) if off < 0 else (1,) if e['oneway'] else (1, -1)):
                     x, z, h = sample(line, d + (0 if low else t.rng.uniform(-1, 1)), side * (e['w'] / 2 + abs(off)))
-                    if where and not (where[0][0] < x < where[0][2] and where[0][1] < z < where[0][3]) or off < 0 and t.surface(x, z) not in MEDIAN or any((x - u) ** 2 + (z - v) ** 2 < (.8 * step) ** 2 for u, v in done[-400:]): continue
+                    if where and not (where[0][0] < x < where[0][2] and where[0][1] < z < where[0][3]) or off < 0 and t.surface(x, z) not in MEDIAN or any((x - u) ** 2 + (z - v) ** 2 < (.8 * step) ** 2 for u, v in done[-400:]) or shapely.contains_xy(free, x, z): continue
                     if t.plant(kind, x, z, size * (t.rng.uniform(.95, 1.05) if low else t.rng.uniform(.85, 1.15)), h if low else None, hand=True): n += 1; done.append((x, z))
         print(n, kind, 'along', road, flush=True)
 
@@ -88,12 +89,15 @@ def floating(t):
 
 def pots(t):
     """Clay pots with shrubs and lamps with two arms on the median between the two halves of a flyover: POTS = {name of the road: (metres from one to the next, every how many-th is a lamp)} in facts.py. The median itself
-    comes from `median=1` in deck_more. For decks without a name the key is '' and a place on each pair of halves follows: the two decks nearest to it."""
+    comes from `median=1` in deck_more. For decks without a name the key is '' and a place on each pair of halves follows: the two decks nearest to it. A flyover of more than two pieces gives its middle itself, as a third thing: a function
+    without arguments -> [[x, z, height of the deck], ...]"""
     P = getattr(own('facts'), 'POTS', {}); D = [(d['name'], [(p[0], p[2], p[1]) for p in d['pts']]) for d in json.loads(Path(WORLD, 'decks.json').read_text())] if P else []
     for name, step, lamp, q in ((k, v[0], v[1], q) for k, v in P.items() for q in v[2:] or [None]):
-        L = [p for m, p in D if m == name]; a, b = L if q is None else sorted((p for p in L if len(p) > 9), key=lambda p: LineString([r[:2] for r in p]).distance(Point(q)))[:2]; la, lb = LineString([p[:2] for p in a]), LineString([p[:2] for p in b]); n = [0, 0]
+        if callable(q): a = b = q(); la = lb = LineString([p[:2] for p in a]); n = [0, 0]
+        else:
+            L = [p for m, p in D if m == name]; a, b = L if q is None else sorted((p for p in L if len(p) > 9), key=lambda p: LineString([r[:2] for r in p]).distance(Point(q)))[:2]; la, lb = LineString([p[:2] for p in a]), LineString([p[:2] for p in b]); n = [0, 0]
         s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(np.array(a)[:, :2], axis=0).T))]); mid = LineString([((q := la.interpolate(v)).x / 2 + (r := lb.interpolate(lb.project(q))).x / 2, q.y / 2 + r.y / 2) for v in np.arange(1, la.length, 3.)])
-        for k, v in enumerate(np.arange(2. if q is None else 14., mid.length - (1 if q is None else 13), step)):
+        for k, v in enumerate(np.arange(2. if q is None or callable(q) else 14., mid.length - (1 if q is None or callable(q) else 13), step)):
             x, z, h = sample(mid, v); y = float(np.interp(la.project(Point(x, z)), s, [p[2] for p in a])) + .3; n[k % lamp == lamp // 2] += 1
             if k % lamp == lamp // 2: t.put('lamp_twin', x, y, z, h, tint=0)
             else: t.lift[len(t.plants)] = y; t.plants.append((x, z, PLANTS['potcroton'][0], 0, float(t.rng.uniform(1.1, 1.5)), True))
@@ -110,7 +114,7 @@ def grounds(t):
         g, q = w.get('geometry') or [], w.get('tags', {})
         if w['type'] == 'way' and len(g) > 1 and q.get('railway') in ('rail', 'light_rail') and q.get('tunnel') != 'yes': t.clear.append(LineString(way_xz(w)).buffer(6.5))
         if w['type'] == 'way' and len(g) > 3 and q.get('railway') == 'platform': t.clear.append(Polygon(way_xz(w)).buffer(1.5))
-    t.clear += [Polygon(way_xz(w)).buffer(-4) for w in load_osm('land') if w['type'] == 'way' and w.get('tags', {}).get('natural') == 'water' and len(w.get('geometry') or []) > 3]      # no trees in the bed of a lake, also where it is dry today
+    t.clear += [Polygon(way_xz(w)).buffer(-4) for w in load_osm('land') if w['type'] == 'way' and w.get('tags', {}).get('natural') == 'water' and len(w.get('geometry') or []) > 3 and w['id'] not in getattr(own('facts'), 'DRY', ())]      # no trees in the bed of a lake, also where it is dry today
     return yards
 
 
@@ -120,7 +124,7 @@ def main():
     weeds, paved = kept('plants'), kept('paved'); t.clear += [Polygon(r).buffer(0) for r in weeds + paved + kept('props')]
     t.bare += t.clear[yards:]      # in the yards the trees of the height map stand, on these grounds not even those
     t.clear += [Polygon(p) for p in KNOWN.get('lawns', [])]
-    for kind, x, z, r in KNOWN.get('seen', []): t.seen(kind, x, z, r)
+    for kind, x, z, *r in KNOWN.get('seen', []): t.seen(kind, x, z, *r)
     power(t); roadside.seen(t)
     t.transit(); planters(t); edges.poles(t); t.streets(name_of(t)); roadside.walls(t); roadside.huts(t); pots(t); t.write_props(); c('furniture')
     bare = [Polygon(p) for p in KNOWN.get('bare', [])]; t.clear += bare; t.bare += bare
