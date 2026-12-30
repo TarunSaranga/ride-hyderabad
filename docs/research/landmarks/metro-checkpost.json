@@ -1,0 +1,48 @@
+{
+  "id": "metro-checkpost",
+  "note": "Model: src/landmarks/metro-stations/checkpost.ts with plain.ts.",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Middle line of the box: (3198.74, 1017.0) to (3325.18, 1150.53)",
+      "value": 183.9,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "OpenStreetMap (ODbL), outline of the station"
+    },
+    {
+      "what": "Piers from C1620 at the north-west end to C1608 at the south-east end",
+      "value": 13,
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), drive AwHaNReE5Pmj8zUbtX3fuF, 7 February 2026"
+    },
+    {
+      "what": "Wide portals over both carriageways instead of single piers",
+      "value": 13,
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), drive AwHaNReE5Pmj8zUbtX3fuF, 7 February 2026"
+    },
+    {
+      "what": "Platform above the sea less 560 m",
+      "value": 54.0,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "NASA ICESat-2 ATL03, public domain (pipeline/jubilee-hills/laser.json) on the viaduct beside the station"
+    },
+    {
+      "what": "Name on the boards",
+      "value": "Jubilee Hills Checkpost",
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), drive AwHaNReE5Pmj8zUbtX3fuF, 7 February 2026"
+    }
+  ],
+  "guess": [
+    "inside of the rooms",
+    "lengths of the stairs +-2 m",
+    "heights of the rooms above the street +-1 m"
+  ],
+  "unknown": [
+    "height of the street under the station: open sources differ by up to 3 m"
+  ]
+}

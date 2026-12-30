@@ -8,9 +8,15 @@ export const SHUT: readonly (readonly [x: number, z: number, why: string])[] = [
   [-370.1, 535.5, 'Knowledge City west, wall'], [-306, 581.2, 'Knowledge City west, post'], [-1884.7, -2042.3, 'east of Sarath City, building'], [-306.4, 769.5, 'Knowledge Park, wall'], [251.2, 456.2, 'Vega, wall'], [533.6, 200.4, 'Vega, gate posts'],
   [-281.5, 1077, 'Commerzone, post'], [-679.4, -532.7, 'north of Raidurg station, wall'], [-93.6, 655.9, 'Nexity, building'], [-306.3, 346.6, 'T-Hub, building'], [-91.5, 215.7, 'offices at the flyover, wall'], [-54.6, 175.7, 'offices at the flyover, building'],
   [251.9, 92, 'Mindspace south, columns of the porch'], [-230, -620.5, 'Mindspace, wall of the yard'], [-2169.9, 41.5, 'tower w568476325']]
+/** Grounds for walkers only, with paths that the map has as service roads: no vehicle but the player's goes there. */
+export const PARKS: readonly { why: string; ring: readonly (readonly [x: number, z: number])[] }[] = [
+  { why: 'Qutb Shahi tombs and Deccan Park', ring: [[1040, 4738], [1160, 4700], [1195, 4570], [1320, 4500], [1520, 4520], [1520, 4606], [1610, 4622], [1836, 4640], [1836, 4740], [1800, 4950], [1400, 4990], [1080, 4990]] }]
+const inside = (r: readonly (readonly [number, number])[], x: number, z: number) => { let on = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > z !== r[j][1] > z && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) on = !on; return on }
 /** Which edges of the graph are shut. A place that fits no road any more (the map was baked anew) shuts nothing. */
 export function shutEdges(g: RoadGraph, places = SHUT): Set<number> {
   const out = new Set<number>()
+  if (places === SHUT) for (const { ring } of PARKS) { const X = ring.map(p => p[0]), Z = ring.map(p => p[1])
+    for (const id of g.within(Math.min(...X), Math.min(...Z), Math.max(...X), Math.max(...Z))) { const e = g.edges[id], m = e.pts[e.pts.length >> 1]; if (e.cls === 'service' && inside(ring, m[0], m[2])) out.add(id) } }
   for (const [x, z] of places) { let best = REACH, id = -1
     for (const id0 of g.within(x - REACH, z - REACH, x + REACH, z + REACH)) { const e = g.edges[id0]; if (e.cls !== 'service' && e.cls !== 'residential') continue
       for (let k = 1; k < e.pts.length; k++) { const a = e.pts[k - 1], b = e.pts[k], dx = b[0] - a[0], dz = b[2] - a[2], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1))), D = Math.hypot(a[0] + dx * t - x, a[2] + dz * t - z); if (D < best) { best = D; id = e.id } } }

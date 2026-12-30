@@ -4,7 +4,7 @@
  "osm": ["way/253509403", "way/975069779", "way/976464954", "way/975069794", "way/253509400", "relation/17605615"],
  "parts": [
   {"name": "arcade of the tomb of Abdullah Qutb Shah", "osm": "way/253509403", "height": 8, "evidence": "measured", "source": "https://www.openstreetmap.org/way/253509403", "by": "tomb-abdullah-qutb-shah"},
-  {"name": "arcade of the tomb of Hayat Bakshi Begum", "osm": "way/253509400", "height": 7.6, "evidence": "guess", "source": "https://www.openstreetmap.org/way/253509400", "by": "tomb-hayat-bakshi"},
+  {"name": "arcade of the tomb of Hayat Bakshi Begum", "osm": "way/253509400", "height": 9.6, "evidence": "estimated", "source": "https://www.openstreetmap.org/way/253509400", "by": "tomb-hayat-bakshi"},
   {"name": "prayer hall of the Great Mosque", "osm": "relation/17605615", "height": 9.2, "evidence": "guess", "source": "https://www.openstreetmap.org/relation/17605615", "by": "qutb-great-mosque"},
   {"name": "chamber, drum and dome of the tomb of Abdullah Qutb Shah", "roof": true, "local": [[1669.6, 4517.3], [1695.2, 4518.7], [1693.8, 4544.3], [1668.2, 4542.9]], "height": 31, "evidence": "estimated", "source": "roof of the chamber 17 m and top of the drum 21 m on OpenStreetMap; the bulb above them after Open Buildings Temporal 2.5D (2023), https://sites.research.google/gr/open-buildings/temporal/: 29 m and more. 31 m is the dome half way out from its crown (33.4 m)", "by": "tomb-abdullah-qutb-shah"},
   {"name": "chamber, drum and dome of the tomb of Hayat Bakshi Begum", "roof": true, "local": [[1478.0, 4563.0], [1501.7, 4564.7], [1500.0, 4588.4], [1476.3, 4586.7]], "height": 28.5, "evidence": "guess", "source": "Open Buildings Temporal 2.5D (2023), https://sites.research.google/gr/open-buildings/temporal/: at least 26.5 m; the same proportions", "by": "tomb-hayat-bakshi"}
@@ -28,7 +28,8 @@
   {"what": "Tomb of Hayat Bakshi Begum: place", "value": "The open height map of 2023 has the building about 8 m further north than the map; two satellite pictures of 2026 do not (they put it at the map or south of it), and the lanes of the map fit its outline. The map was followed", "evidence": "estimated", "source": "Open Buildings Temporal 2.5D (2023), https://sites.research.google/gr/open-buildings/temporal/"},
   {"what": "Tomb of Hayat Bakshi Begum: arches", "value": "seven open ones on every side below, five deep blind ones above", "evidence": "measured", "source": "https://karnatakatravel.blogspot.com"},
   {"what": "Tomb of Hayat Bakshi Begum: crown of the dome", "value": "30.8 m; the open height map shows at least 26.5 m", "evidence": "estimated", "source": "Open Buildings Temporal 2.5D (2023), https://sites.research.google/gr/open-buildings/temporal/"},
-  {"what": "Tomb of Hayat Bakshi Begum: height of the storeys, width of the chamber and of the drum", "value": "in the proportions of the tomb of Abdullah Qutb Shah, her son, which is of the same pattern", "evidence": "guess"},
+  {"what": "Tomb of Hayat Bakshi Begum: height of the storeys, width of the chamber and of the dome, wide platform of 2.2 m without towers on the arcade", "value": "arcade 9.6 m, chamber 17.8 m, dome 9.7 m in radius", "evidence": "estimated", "source": "https://commons.wikimedia.org/wiki/Category:Tomb_of_Hayath_Bakshi_Begum"},
+  {"what": "Tomb of Abdullah Qutb Shah: dome", "value": "forty shallow ribs; platform of 1.4 m, 5 m wide", "evidence": "counted", "source": "https://commons.wikimedia.org/wiki/Category:Tomb_of_Abdullah_Qutb_Shah"},
   {"what": "Great Mosque: name and year", "value": "Great Mosque of the Qutb Shahi tombs, also Hayat Bakshi Mosque, 1666", "evidence": "measured", "source": "https://en.wikipedia.org/wiki/Hayat_Bakshi_Mosque"},
   {"what": "Great Mosque: hall", "value": "25.4 by 17.5 m, long side turned 6 degrees from north", "evidence": "measured", "source": "https://www.openstreetmap.org/relation/17605615"},
   {"what": "Great Mosque: small domes on the roof", "value": 15, "evidence": "measured", "source": "https://en.wikipedia.org/wiki/Qutb_Shahi_tombs"},
@@ -39,7 +40,6 @@
   {"what": "Great Mosque: height of the towers (22 m), rows of three by five domes, yard in front, plinth of 1 m", "value": "as built", "evidence": "guess"}
  ],
  "unknown": [
-  "No photo under a free licence could be opened while this was built (Wikimedia Commons and Openverse refused the requests), so nobody has compared the model with a picture yet",
   "Tomb of Abdullah Qutb Shah: what the parapets look like in detail",
   "Tomb of Abdullah Qutb Shah: the sarcophagi and the crypt inside; the model is dark behind its doors",
   "Tomb of Hayat Bakshi Begum: all heights: no source gives one",

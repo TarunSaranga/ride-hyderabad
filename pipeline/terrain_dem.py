@@ -98,8 +98,14 @@ def main():
     bare = map_coordinates(h, [(gz - TZ0 + M) / S, (gx - TX0 + M) / S], order=3)
     rawg = Grid(z, TX0 - M, TZ0 - M, S)
     import terrain_laser as TL
+    seen = getattr(own('facts'), 'ground', None)      # x, z, height of streets where the radar saw a viaduct or roofs in place of the ground (pipeline/jubilee-hills/facts.py); fades out within 190 m
+    if seen is not None:
+        P_ = np.array(seen(), float); P_ = np.c_[P_[:, :3], np.full(len(P_), .3), np.arange(len(P_))]; r_ = P_[:, 2] - Grid(bare).at(P_[:, 0], P_[:, 1]); bare = bare + TL.correction(P_, r_, gx, gz, sig=6., reach=75., nug=.4)
+        c(f'streets with known heights: {len(P_)} points, the radar ground lay {-r_.min():.1f} m above to {r_.max():.1f} m below them')
     PT = TL.points(); sheet = bare.astype(np.float32); res = PT[:, 2] - Grid(bare).at(PT[:, 0], PT[:, 1]); ok, more = TL.sure(PT, res); print('    laser on main roads far from the radar ground, now used:', int(more.sum()), [(round(a), round(b), round(v, 1)) for (a, b, *_), v in zip(PT[more], res[more])]); PT, res = PT[ok], res[ok]; bare = bare + TL.correction(PT, res, gx, gz); r2_ = PT[:, 2] - Grid(bare).at(PT[:, 0], PT[:, 1]); q = lambda v: 'no points here' if not len(v) else f'middle half {np.percentile(v, 25):.2f} .. {np.percentile(v, 75):.2f}, median {np.median(v):.2f}, mean abs {np.abs(v).mean():.2f}'
     c(f'laser correction from {len(PT)} points: before {q(res)}; after {q(r2_)}')
+    F = own('facts')
+    if hasattr(F, 'hill'): bare = F.hill(gx, gz, bare, rawg.at(gx, gz))      # a section's own shape of the land, such as a steep hill that the sheet cuts off (pipeline/golconda/hill.py)
     from shapely import contains_xy
     for name, g in W:
         x0, z0, x1, z1 = g.bounds; a, b = np.meshgrid(np.arange(x0, x1, 6), np.arange(z0, z1, 6)); k = contains_xy(g.buffer(-12) if g.area > 9000 else g, a, b)
@@ -110,7 +116,7 @@ def main():
         lv = float(np.percentile(v, 25)); bank = float(np.percentile(fine.at(rim[:, 0], rim[:, 1]), 15))
         now = g if name in KEEP else seen_water(name, g); print(f'    {name:24s} area {g.area:8.0f}  water now {now.area / g.area:4.0%}  raw {lv:6.2f}  bank {bank:6.2f}')
         levels.append({'name': name, 'y': LASER.get(name, round(min(lv, bank), 2)), 'raw': lv, 'bank': bank, 'poly': now, 'bed': g})
-    F = own('facts'); levels += F.water() if hasattr(F, 'water') else []      # a river that the map has as a line only (pipeline/narsingi/facts.py)
+    levels += F.water() if hasattr(F, 'water') else []      # a river that the map has as a line only (pipeline/narsingi/facts.py)
     levels = [w for w in levels if w['poly'].area > 300] + [{**w, 'gone': True} for w in levels if w['poly'].area <= 300]; save('dem', {'dry': [w for w in levels if w.get('gone')], 'bare': bare.astype(np.float32), 'sheet': sheet, 'raw': rawg.at(gx, gz).astype(np.float32), 'water': [w for w in levels if not w.get('gone')], 'src': src}); c('saved dem')
 
 if __name__ == '__main__': main()

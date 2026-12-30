@@ -2,12 +2,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Mesher } from '../src/core/mesh.ts'
-import { hasWorld, loadWorld } from './ride-world.ts'
+import { hasWorld, loadWorld, whole } from './ride-world.ts'
 import { readFileSync } from 'node:fs'
 const at = (f: string) => new URL('../src/landmarks/petrol-stations/' + f, import.meta.url).href
 const { ALL, GROUPS, columns, pumps, rect, spot, uv, ISLAND } = await import(at('stations.ts')), { ids } = await import(at('ids.ts')), { each } = await import(at('index.ts')), { walls } = await import(at('walls.ts'))
-const skip = !hasWorld && 'public/world is not baked', W = hasWorld ? await loadWorld() : null as any
-const recs: any[] = hasWorld ? JSON.parse(readFileSync(new URL('../public/world/buildings/all.json', import.meta.url), 'utf8')) : [], edges: any[] = hasWorld ? JSON.parse(readFileSync(new URL('../public/world/roads.json', import.meta.url), 'utf8')).edges : []
+const skip = !hasWorld && 'public/world is not baked', W = hasWorld ? await loadWorld({ solids: false }) : null as any
+const recs: any[] = hasWorld ? JSON.parse(readFileSync(new URL('../public/world/buildings/all.json', import.meta.url), 'utf8')) : [], edges: any[] = hasWorld ? (await whole('roads.json')).edges : []
 const seg = (x: number, z: number, a: number[], b: number[]) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t) }
 const inPoly = (p: number[][], x: number, z: number) => { let o = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > z !== p[j][1] > z && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) o = !o; return o }
 /** Wall pieces of one station. */
@@ -32,7 +32,8 @@ test('from both sides of every pump a rider gets to the road', { skip }, () => {
   const bad: string[] = []
   for (const s of ALL) { const C = 0.4, R = 0.45, N = 200, x0 = s.x - N * C / 2, z0 = s.z - N * C / 2, P = pieces(s), free = new Int8Array(N * N).fill(-1), other = recs.filter(r => !ids.includes(r.id) && Math.hypot(r.p[0][0] - s.x, r.p[0][1] - s.z) < 90)
     const ok = (i: number, j: number) => { const k = j * N + i; if (free[k] < 0) { const x = x0 + i * C, z = z0 + j * C; free[k] = P.every(p => seg(x, z, [p[0], p[1]], [p[2], p[3]]) > R) && !other.some(r => inPoly(r.p, x, z)) ? 1 : 0 } return free[k] === 1 }
-    const seen = new Uint8Array(N * N), todo: number[] = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (W.ground.surfaceAt(x0 + i * C, z0 + j * C) === 1 && ok(i, j)) { seen[j * N + i] = 1; todo.push(j * N + i) }
+    const mains = edges.filter(e => !['residential', 'service', 'foot'].includes(e.cls) && e.pts.some((p: number[]) => Math.hypot(p[0] - s.x, p[2] - s.z) < 90)), road = (x: number, z: number) => { const k = W.ground.surfaceAt(x, z); return k === 1 || k === 2 && mains.some(e => e.pts.some((p: number[], i: number) => i && seg(x, z, [e.pts[i - 1][0], e.pts[i - 1][2]], [p[0], p[2]]) < e.w / 2)) }     // 2: a main road of old tarmac
+    const seen = new Uint8Array(N * N), todo: number[] = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (road(x0 + i * C, z0 + j * C) && ok(i, j)) { seen[j * N + i] = 1; todo.push(j * N + i) }
     while (todo.length) { const k = todo.pop()!, i = k % N, j = (k - i) / N; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = i + a, v = j + b, q = v * N + u; if (u < 0 || v < 0 || u >= N || v >= N || seen[q] || !ok(u, v)) continue; seen[q] = 1; todo.push(q) } }
     for (const p of pumps(s)) for (const k of [1, -1]) { const [x, z] = spot(s, ...uv(s, p.a, p.b + k * (ISLAND / 2 + 0.9)) as [number, number]); if (!seen[Math.round((z - z0) / C) * N + Math.round((x - x0) / C)]) bad.push(`${s.id}: pump at ${p.a.toFixed(1)}, side ${k}`) } }
   assert.deepEqual(bad, [])

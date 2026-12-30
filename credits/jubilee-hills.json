@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Jubilee Hills with KBR National Park: streets, buildings, park, temple, stations and names",
+  "author": "OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/jubilee-hills and the area's tiles in public/world under ODbL 1.0."
+ },
+ {
+  "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+  "author": "Google Research",
+  "source": "https://sites.research.google/gr/open-buildings/temporal/",
+  "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Percentiles inside each outline; outlines of buildings that are on no map"
+ },
+ {
+  "title": "ICESat-2 ATL03 v7 Global Geolocated Photon Data over Jubilee Hills",
+  "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+  "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+  "licence": "Public domain (NASA open data)",
+  "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+  "changes": "Heights of the viaduct, the station roofs, roads and roofs of buildings derived; photons themselves are not shipped"
+ },
+ {
+  "title": "Street photos of Jubilee Hills, 2018 to 2020 (drives 1453318, 2080274, 2080666, 2447286, 3273805)",
+  "author": "KartaView contributors",
+  "source": "https://kartaview.org/details/3273805",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: floors, colours, fronts, words on boards. No picture is shipped"
+ },
+ {
+  "title": "Street photos of Jubilee Hills and KBR Park, May 2018 to November 2026 (sequences AwHaNReE5Pmj8zUbtX3fuF, 8v4h2PnDNb0yCILcGwdY56, p2ynf1WKYhIZwDQtXgesrH, WIyAkaewNVFDpXord0jGvs, ArWjmN4YQZkK0VRw9thiSg, b8udb993nn1pap5568ht0f, m2gwtkfb8lwk4zhg4ofvj7, 3fvs17h4ckngnfwfqq4ir2, tRaOkuFK5JE7Axk1ndObFU, c87yfqotpgczwtbmiy2loa, nz9fulh22jo10qxc5ssiqg, it3xcx0lkx8ep58phxr4zr, DFqlp3dBT2-FX5f5FGpeDg, MMr2uHajQhSrkw0MXIdE9w, WEcsmMmuRSa7grxVlZMjvA, KPWX7yjOYrvHRaId6b14tf)",
+  "author": "Mapillary contributors",
+  "source": "https://www.mapillary.com/",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: floors, colours, fronts, words on boards. No picture is shipped"
+ }
+]

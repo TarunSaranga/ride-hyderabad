@@ -56,6 +56,8 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 | `facts.py`, `LAKES` | `{name of the lake in OpenStreetMap: water level}` in game metres (metres above sea less 560), where the radar map of 2011 to 2015 saw it dry or at another level. `laser.py make` prints the level of every lake by day. `known` can then lift roads beside it, `hold` can build a dam (Ameenpur does both) | `dem` |
 | `facts.py`, `WATER_DAY` | `{name of the lake: day of a satellite scene in data/raw/<id>/sat}`. Open water is taken from the scene of 13 December 2026; a lake that was drained for works then can take that of 7 April (Nallagandla Lake) | `dem` |
 | `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places; `land(land)` changes the kinds of ground themselves | `polys` |
+| `facts.py`, `hill(X, Z, bare, raw)` | The ground itself where the radar map is too coarse, such as a steep hill with laser points of its own (`pipeline/golconda/hill.py`) | `dem` |
+| `facts.py`, `PITS` | `[outline, …]`: the ground is cut open there, for a stepwell or a deep basin whose walls a landmark draws (Badi Baoli) | `polys` |
 | `readings.json`, `boards.json`, `laser.json`, `towers.json` | Floors, colours and shops of single buildings; shop boards; measured roofs; the shape of towers (`pipeline/section/buildings.py`) | `buildings` |
 | `fronts.json`, `boards_read.json` | The same colours, kinds of front and shop boards, read by a small open picture model instead of by you (`pipeline/section/fronts.py`, below). What stands in `readings.json` and `boards.json` wins | `buildings` |
 | `traced.json` | Outlines of buildings that no map has, traced from the height map; see below | `buildings` |
@@ -82,7 +84,7 @@ When the laser points of a railway scatter (trains stand on it, bridges cross it
 
 **Divided roads that the map draws too close together:** OpenStreetMap often has the two sides of a divided road 6 to 9 m apart, and the common step then makes them narrower. `spread()` in `pipeline/section/dual.py`, called from `shape()` in `facts.py`, moves the sides apart to the width of a side and of the divider that you read from street photos (`pipeline/masjid-banda/facts.py` shows how).
 
-**In `streets.json`:** `along` plants a row on each side of a named road, or in its divider (kind, road, distance from the kerb, step, size); `hedge`, `ixora` and `duranta` stand in line there and turn with the road; instead of a name, `along` takes OpenStreetMap's number of a way without one. `pylons` is a list of overhead power lines that the map lacks. Lines that it has (`power=line`) get their lattice towers and wires without a word. In a section that uses `power.py`, the lines of `pylons` become models as well, and `{"p": [...], "k": 0.75}` sets up smaller towers of 33 kV. A tower that the map has between the two sides of a divided road stays in the divider on a narrow foot (High Tension Line Road in Miyapur).
+**In `streets.json`:** `along` plants a row on each side of a named road, or in its divider (kind, road, distance from the kerb, step, size); `hedge`, `ixora` and `duranta` stand in line there and turn with the road; instead of a name, `along` takes OpenStreetMap's number of a way without one. `pylons` is a list of overhead power lines that the map lacks. Lines that it has (`power=line`) get their lattice towers and wires without a word. In a section that uses `power.py`, the lines of `pylons` become models as well, and `{"p": [...], "k": 0.75}` sets up smaller towers of 33 kV. A tower that the map has between the two sides of a divided road stays in the divider on a narrow foot (High Tension Line Road in Miyapur). `lawns` are rings of kept ground, such as a park round a monument: only the trees of the height map stand there, none drawn by lot. When a park's drives are service roads on the map, add its ring to `PARKS` in `src/traffic/shut.ts`, else cars use them.
 
 **A neighbour's ground made without laser can be metres off** (Gachibowli's is about 5 m too high along Old Bombay Road). Next to it your own laser points would make a ramp out of the difference: `NO_LASER = [(x, z, radius)]` in `facts.py` leaves them out there.
 
@@ -106,7 +108,7 @@ A border may lie exactly on the edge of a tile (Ameenpur against Chandanagar): t
 
 Landmarks are models in `src/landmarks/<id>/` with a file of facts in `docs/research/landmarks/<id>.json`, as everywhere ([how](../src/landmarks/README.md)). The planting fills every green or empty patch with trees, also a stadium's field: rings in `data/dossier/clear/<id>.json` keep them out ([format](CONTRACTS.md)), then bake from `streets`. Places to visit, awards and jobs stand in `src/game/`.
 
-**Landmarks are not made by the common steps.** Give a model the OpenStreetMap ids it draws in its file of facts (`"osm": ["way/…"]`); the common building step then leaves these houses to it. Outlines that OpenStreetMap does not know go into `gone` in `readings.json`.
+**Landmarks are not made by the common steps.** Give a model the OpenStreetMap ids it draws in its file of facts (`"osm": ["way/…"]`); the common building step then leaves these houses to it. Outlines that OpenStreetMap does not know go into `gone` in `readings.json`. So do the houses under a ruin: a house gives way by itself only where the model covers most of its plan, and a ruin has no roof.
 
 ### Metro lines
 
@@ -116,6 +118,11 @@ Landmarks are models in `src/landmarks/<id>/` with a file of facts in `docs/rese
 - **A line with a gap in it** has its trains per piece: `LINES` in `src/traffic/places.ts`. A piece without a terminus says `through`. When a section closes the gap, take its piece out and add its stations to the line it now belongs to.
 - **Wires and masts** are cut into blocks along the line by hand: `CUTS` in `src/landmarks/metro-line/index.ts`. When a line grows, look at its blocks again.
 - **Stations** are models: `src/landmarks/metro-stations/<name>.ts` on a site in `line.ts`; names in four scripts come from `tools/metro-names.py`. Keep the facts in a file of their own, `docs/research/landmarks/metro-<name>.json`: `metro-stations.json` sets the levels of HITEC City's part of the line.
+- **A viaduct over a street** stands with its piers in the divider; the map's carriageways often lie metres beside that. `pipeline/section/viaduct.py` lays them round the piers (`around`) and adds a carriageway that the map lacks (`twin`); call both from `shape()`, as `pipeline/jubilee-hills/facts.py` does.
+- **Radar maps see the viaduct, the trees and the houses instead of the street.** Give the street's own heights in `ground()` in `facts.py`: a list of points that go into the ground before anything is solved.
+- **An elevated station of the usual kind** (box over the street, curved roof, stairs on both sides) is `src/landmarks/metro-stations/plain.ts` with a dozen numbers; `peddamma.ts`, `road5.ts` and `checkpost.ts` use it.
+
+**Temples of the south** have a gate tower in stepped storeys: `src/landmarks/gopuram.ts` builds one from storeys, widths and colours (`peddamma-temple` uses it).
 
 ## 4. Files that everybody changes
 
