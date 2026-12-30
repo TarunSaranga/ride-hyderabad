@@ -1,7 +1,7 @@
 import { cmIn, heightIn, type Relief } from './relief.ts'
 import { SURF, SURFACES } from './surfaces.ts'
 export interface Hit { y: number; nx: number; ny: number; nz: number; surface: number; deck: number }
-export interface Deck { id: string; kind: string; name: string; pts: [number, number, number][]; w: number; thick: number; rail?: string; surf?: number; walk?: [number, number]
+export interface Deck { id: string; kind: string; name: string; pts: [number, number, number][]; w: number; thick: number; rail?: string; surf?: number; walk?: [number, number]; /** metres along pts [from, to] of the footway behind a kerb, where it does not go all the way: side roads come in at the foot of a ramp */ kerb?: [number, number]
   /** all road edges carried; `edge` is the first */ edge?: number; edges?: number[]; /** 1..3, -1 for an underpass */ level?: number
   /** metres along pts [from, to]: solid earth between retaining walls, and boxed-over parts of an underpass */ fill?: [number, number][]; cover?: [number, number][]
   /** flyover: metres along pts [from, to] whose piers and girders a landmark draws */ held?: [number, number][]
