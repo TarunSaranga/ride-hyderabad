@@ -1,0 +1,41 @@
+{
+  "id": "kphb-footbridge",
+  "note": "Model: src/landmarks/kphb-footbridge. Not on OpenStreetMap.",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Place: square to the viaduct at pier A738, 17.4949 N, 78.3995 E",
+      "value": "(1749.4, -6288.8)",
+      "evidence": "measured",
+      "source": "NASA ICESat-2 ATL03 met its roof (pipeline/kphb/facts.py); pier number on Mapillary (CC BY-SA 4.0), 990289541375912"
+    },
+    {
+      "what": "Roof above the sea less 560 m",
+      "value": 35.92,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "NASA ICESat-2 ATL03, public domain"
+    },
+    {
+      "what": "Lattice deck under the viaduct between two towers, a banded pier in the median beside pier A738",
+      "value": "",
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), 943823219777935, 779534436036395, 805138550116177, 990289541375912, 204738507897008 (2019)"
+    },
+    {
+      "what": "Still there, without the hoardings of 2019",
+      "value": "3 June 2025",
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), 1777365756510158"
+    }
+  ],
+  "guess": [
+    "deck 6.25 m over the road, from the roof less 2.7 m",
+    "towers 3.6 m square and 12.4 m high, +-1 m",
+    "where the stairs come down"
+  ],
+  "unknown": [
+    "whether the lifts run"
+  ]
+}

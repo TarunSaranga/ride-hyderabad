@@ -6,8 +6,8 @@ import type { Ctx } from '../../core/types'
  * right of that way, `h` metres above the platform floor. In the Mesher that is x = v, y = h, z = -s.
  * The track is the one in decks.json. While it lies lower or beside the measured one, station and platforms follow it, so that trains keep to the edge.
  */
-export interface Site { id: string; name: string; /** the two ends of the box, x and z, along the middle of the road */ a: [number, number]; b: [number, number]; /** measured height of the platform floor, m above 560 */ platform: number }
-export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddamma' | 'checkpost' | 'road5' | 'yusufguda' | 'erragadda', Site> = {
+export interface Site { id: string; name: string; /** the two ends of the box, x and z, along the middle of the road */ a: [number, number]; b: [number, number]; /** measured height of the platform floor, m above 560 */ platform: number; /** the spine sits this much shallower on its piers than at the measured stations, m */ lift?: number }
+export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddamma' | 'checkpost' | 'road5' | 'yusufguda' | 'jntu' | 'kphb' | 'erragadda', Site> = {
   raidurg: { id: 'metro-raidurg', name: 'Raidurg metro station', a: [-619.1, -536.1], b: [-616.7, -397.1], platform: 50.0 },
   hitec: { id: 'metro-hitec', name: 'HITEC City metro station', a: [-20.9, -1265.5], b: [65.4, -1157.6], platform: 37.4 },
   durgam: { id: 'metro-durgam', name: 'Durgam Cheruvu metro station', a: [464.9, -603.4], b: [517.2, -474.3], platform: 27.0 },
@@ -16,6 +16,9 @@ export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddam
   /** level +-1.5 m, from the slope of the line beside it */ checkpost: { id: 'metro-checkpost', name: 'Jubilee Hills Check Post metro station', a: [3198.74, 1017], b: [3325.18, 1150.53], platform: 54.0 },
   /** laser on the ridge of the roof */ road5: { id: 'metro-road5', name: 'Road No. 5 Jubilee Hills metro station', a: [4195.6, 855.85], b: [4327.05, 900.25], platform: 17.9 },
   /** level not measured: 15 m from the street to the deck, as at the others (pipeline/section/metro.py) */ yusufguda: { id: 'metro-yusufguda', name: 'Yusufguda metro station', a: [4681.55, 384.6], b: [4731.05, 254.85], platform: 5.9 },
+  // Red Line, east of Miyapur. Boxes: OpenStreetMap ways 635386173 and 635386174. Levels: NASA's laser on the viaduct 80 and 160 m east of JNTU College and between the roof halves of KPHB Colony (pipeline/kphb/facts.py).
+  jntu: { id: 'metro-jntu', name: 'JNTU College metro station', a: [557.55, -6721.35], b: [695.35, -6702.45], platform: 49.92, lift: 1.4 },
+  kphb: { id: 'metro-kphb', name: 'KPHB Colony metro station', a: [1931.15, -6203.8], b: [2056.2, -6142.4], platform: 38.04, lift: 1.4 },
   /** on the Red Line; level not measured either */ erragadda: { id: 'metro-erragadda', name: 'Erragadda metro station', a: [5336.25, -2193.05], b: [5391.75, -2062.4], platform: 5.6 },
 }
 /** Platform floor over the line of decks.json: top of the rail 0.34 (src/ground/deck.ts, PLAN.rail in src/traffic/metro.ts) and door sill 0.95 above it, 3 cm to spare. */
@@ -24,6 +27,10 @@ const OVER = 1.32
 export const LV = { floor: -7.3, box: -7.5, spine: -10.3, eave: 3.8, crown: 7.3, soffit: -0.55, half: 10, edge: 3.55 }
 /** Lowest clear height under the spine in the middle of the road; the box itself stays higher. */
 const CLEAR = 5.1
+/** Where the shallower spine of the Red Line stations begins to differ, and where all of the difference is reached: below the floor of the box, above the heads of the piers; only between the edges of the box. */
+const KINK = -7.7, FULL = -10.3, SIDE = 9.99
+const raise = (h: number, d: number) => !d || h >= KINK ? h : h <= FULL ? h + d : h + d * (KINK - h) / (KINK - FULL)
+const lower = (h: number, d: number) => !d || h >= KINK ? h : h <= FULL + d ? h - d : KINK - (KINK - h) / (1 - d / (KINK - FULL))
 
 /** The viaduct that passes a place: a line whose middle part is not built yet has several pieces of one name. */
 export const track = <D extends { kind: string; name?: string; pts: readonly (readonly number[])[] }>(decks: readonly D[] | undefined, x: number, z: number, name?: string, within = 40): D | undefined => {
@@ -45,26 +52,26 @@ export class Frame {
     for (let i = 0; i < N; i++) { const s = i - Frame.LIM; let best = seg[0], bd = 1e9; for (const g of seg) { const d = Math.max(Math.min(g[0], g[1]) - s, s - Math.max(g[0], g[1]), 0); if (d < bd) { bd = d; best = g } } const t = Math.max(0, Math.min(1, (s - best[0]) / (best[1] - best[0]))); this.off[i] = best[2] + (best[3] - best[2]) * t; this.py[i] = best[4] + (best[5] - best[4]) * t + OVER }
     // Beyond the ends the station keeps the level it has there: bridges and stairs start level.
     const i0 = Math.ceil(Frame.LIM - H), i1 = Math.floor(Frame.LIM + H); for (let i = 0; i < N; i++) if (i < i0 || i > i1) { const e = i < i0 ? i0 : i1; this.py[i] = this.py[e]; this.off[i] = this.off[e] }
-    for (let i = i0; i <= i1; i++) { const p = this.at(i - Frame.LIM, 0); lo = Math.min(lo, (this.py[i] - ground.base(p[0], p[1]) - CLEAR) / -LV.spine) } this.k.fill(Math.max(0.5, Math.min(1, lo)))
+    for (let i = i0; i <= i1; i++) { const p = this.at(i - Frame.LIM, 0); lo = Math.min(lo, (this.py[i] - ground.base(p[0], p[1]) - CLEAR) / -(LV.spine + (site.lift ?? 0))) } this.k.fill(Math.max(0.5, Math.min(1, lo)))
   }
   s(x: number, z: number) { return (x - this.x) * this.ux + (z - this.z) * this.uz }
   v(x: number, z: number) { return -(x - this.x) * this.uz + (z - this.z) * this.ux }
   private tab(t: Float32Array, s: number) { const q = Math.max(0, Math.min(t.length - 1.001, s + Frame.LIM)), i = q | 0; return t[i] + (t[i + 1] - t[i]) * (q - i) }
   /** World x and z of a point of the station. */
   at(s: number, v: number): [number, number] { const o = v + this.tab(this.off, s); return [this.x + this.ux * s - this.uz * o, this.z + this.uz * s + this.ux * o] }
-  /** World height of level h at s. */
-  y(s: number, h: number) { return this.tab(this.py, s) + (h < 0 ? h * this.tab(this.k, s) : h) }
+  /** World height of level h at s; `v` matters under the box only, where the spine of some stations is shallower. */
+  y(s: number, h: number, v = 1e9) { const q = Math.abs(v) < SIDE ? raise(h, this.site.lift ?? 0) : h; return this.tab(this.py, s) + (q < 0 ? q * this.tab(this.k, s) : q) }
   /** Level that has world height y at s. */
-  lev(s: number, y: number) { const d = y - this.tab(this.py, s); return d < 0 ? d / this.tab(this.k, s) : d }
+  lev(s: number, y: number, v = 1e9) { const d = y - this.tab(this.py, s), q = d < 0 ? d / this.tab(this.k, s) : d; return Math.abs(v) < SIDE ? lower(q, this.site.lift ?? 0) : q }
   /** Ground under a point, world height and as a level. */
-  ground0(s: number, v: number) { const p = this.at(s, v); return this.ground.base(p[0], p[1]) } low(s: number, v: number) { return this.lev(s, this.ground0(s, v)) }
+  ground0(s: number, v: number) { const p = this.at(s, v); return this.ground.base(p[0], p[1]) } low(s: number, v: number) { return this.lev(s, this.ground0(s, v), v) }
   /** Compass heading of a direction given in the station's frame: 0 = along the line, 90 = to its right. */
   head(d: number) { return ((this.h + d) % 360 + 360) % 360 }
   /** Runs `f` in the station's frame (x = v, y = level, z = -s) and then lays the new corners on the real line. */
   draw(m: Mesher, at: readonly [number, number], y0: number, f: () => void) {
     const n0 = m.b.map(b => b.nv), box = m.b.map(b => b.box); for (const b of m.b) b.box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]
     m.push().move(this.x - at[0], 0, this.z - at[1]).turn(this.h); f(); m.pop(); const ox = this.x - at[0], oz = this.z - at[1], { ux, uz } = this
-    m.b.forEach((b, i) => { const P = b.pos, B = box[i]; for (let j = n0[i] * 3, e = b.nv * 3; j < e; j += 3) { const s = (P[j] - ox) * ux + (P[j + 2] - oz) * uz, o = this.tab(this.off, s), X = P[j] -= uz * o, Y = P[j + 1] = this.y(s, P[j + 1]) - y0, Z = P[j + 2] += ux * o
+    m.b.forEach((b, i) => { const P = b.pos, B = box[i]; for (let j = n0[i] * 3, e = b.nv * 3; j < e; j += 3) { const s = (P[j] - ox) * ux + (P[j + 2] - oz) * uz, v = (P[j + 2] - oz) * ux - (P[j] - ox) * uz, o = this.tab(this.off, s), X = P[j] -= uz * o, Y = P[j + 1] = this.y(s, P[j + 1], v) - y0, Z = P[j + 2] += ux * o
       if (X < B[0]) B[0] = X; if (Y < B[1]) B[1] = Y; if (Z < B[2]) B[2] = Z; if (X > B[3]) B[3] = X; if (Y > B[4]) B[4] = Y; if (Z > B[5]) B[5] = Z } b.box = B })
   }
 }

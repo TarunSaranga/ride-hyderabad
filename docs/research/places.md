@@ -1,6 +1,6 @@
 # Places: positions, facts, sources
 
-Used by `src/game/places.ts`. 66 places. Collected on 2026-12-24; the three in Gachibowli on 2026-12-29, the one in Ameenpur on 2026-12-30.
+Used by `src/game/places.ts`. 70 places. Collected on 2026-12-24; the three in Gachibowli on 2026-12-29, the one in Ameenpur on 2026-12-30, four in KPHB Colony on 2026-12-30.
 
 **Positions** are the coordinates of the OpenStreetMap element named in the second column (w way, n node, r relation; data © OpenStreetMap contributors, ODbL).
 For large sites the point is a node of the outline beside a public road, given after the element. Where a rider stops is then the nearest rideable road, worked out from `roads.json` when the game starts.
@@ -91,3 +91,7 @@ Where a page speaks about the city or a custom and not about the spot, the remar
 | erragadda-metro | n2422989021 | 17.45723, 78.43337 | This station on the Red Line opened on 29 November 2017, the day of the first metro trains in the city. | [Wikipedia](https://en.wikipedia.org/wiki/Erragadda_metro_station) | “The stations was opened on 29 November 2017” … “This elevated metro station is situated on the Red Line” | the first part of the metro, Miyapur to Nagole, opened to the public that day |
 | borabanda-station | w654716473 | 17.45896, 78.40765 | The MMTS local trains stop here on their way to Lingampalli, Nampally and Falaknuma. | [Wikipedia](https://en.wikipedia.org/wiki/Borabanda) | “Borabanda railway station of the Hyderabad Multi-Modal Transport System provides railway transport towards Falaknuma, Lingampally and Nampally.” |  |
 | moti-nagar | n3166227196 | 17.45421, 78.42255 | Many television artists live in Moti Nagar, with several film studios close by. | [Wikipedia](https://en.wikipedia.org/wiki/Moti_Nagar,_Hyderabad) | “It houses many television artists and business personalities as it has many film studios in the vicinity.” | the page names no source for it |
+| jntu-metro | w635386173 | 17.4986490, 78.3888986 | This station on the Red Line opened on 29 November 2017. | [Wikipedia](https://en.wikipedia.org/wiki/JNTU_College_metro_station) | “It was opened on 29 November 2017.” |  |
+| kphb-metro | w635386174 | 17.4937804, 78.4017709 | This station on the Red Line opened on 29 November 2017. | [Wikipedia](https://en.wikipedia.org/wiki/KPHB_Colony_metro_station) | “It was opened on 29 November 2017.” |  |
+| jntu | w493740300 n5742765297 | 17.4966031, 78.3934411 | It began in 1965 as Nagarjuna Sagar Engineering College and became a university on 2 October 1972. | [Wikipedia](https://en.wikipedia.org/wiki/Jawaharlal_Nehru_Technological_University,_Hyderabad) | “Founded in 1965 as the Nagarjuna Sagar Engineering College, it was established as a university in 1972 … on 2 October 1972, by an act of State Legislature.” |  |
+| lulu-mall | w880054935 n3899238750 | 17.4897762, 78.3926035 | Lulu opened here in September 2023, after two years of rebuilding the former Manjeera Mall. | [Wikipedia](https://en.wikipedia.org/wiki/Lulu_Mall,_Hyderabad) | “The mall was inaugurated in September 2023 … a two-year redevelopment of the former Manjeera Mall site” |  |

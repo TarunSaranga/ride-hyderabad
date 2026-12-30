@@ -1,0 +1,50 @@
+[
+ {
+  "title": "KPHB Colony, JNTU and Hydernagar: streets, buildings, parks, metro tracks and names",
+  "author": "OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/kphb and the area's tiles in public/world under ODbL 1.0."
+ },
+ {
+  "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+  "author": "Google Research",
+  "source": "https://sites.research.google/gr/open-buildings/temporal/",
+  "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Percentiles inside each outline; outlines of roofs that no map has; the shape of Lulu Mall and the two Manjeera towers"
+ },
+ {
+  "title": "ICESat-2 ATL03 v7 Global Geolocated Photon Data over KPHB Colony",
+  "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+  "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+  "licence": "Public domain (NASA open data)",
+  "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+  "changes": "Heights of roofs, of the metro viaduct and of the flyover derived; photons themselves are not shipped"
+ },
+ {
+  "title": "Street photos of KPHB Colony and JNTU, October 2024 and August 2025",
+  "author": "KartaView contributors",
+  "source": "https://kartaview.org/",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: places and sizes of Lulu Mall, Manjeera Trinity Corporate and Manjeera Majestic, colours, words on boards. No picture is shipped"
+ },
+ {
+  "title": "Street photos of KPHB Colony, JNTU and Hydernagar, 2018 to 2026",
+  "author": "Mapillary contributors",
+  "source": "https://www.mapillary.com/",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: the two metro stations, the foot bridge, signals, kerbs, fronts of houses. No picture is shipped"
+ },
+ {
+  "title": "Noto Sans Telugu, Noto Sans Devanagari, Noto Nastaliq Urdu, Overpass",
+  "author": "The Noto Project Authors; Red Hat, Inc.",
+  "source": "https://github.com/google/fonts",
+  "licence": "SIL Open Font License 1.1",
+  "licenceUrl": "https://openfontlicense.org/open-font-license-official-text/",
+  "changes": "The names of JNTU College and KPHB Colony stations as outlines (tools/metro-names.py); the font files themselves are not shipped"
+ }
+]
