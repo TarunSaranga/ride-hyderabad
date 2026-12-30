@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Narsingi and Manchirevula: streets, buildings, cycle track, river and names",
+  "author": "OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/narsingi and the area's tiles in public/world under ODbL 1.0."
+ },
+ {
+  "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+  "author": "Google Research",
+  "source": "https://sites.research.google/gr/open-buildings/temporal/",
+  "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Percentiles inside each outline; outlines of 581 buildings that no map has"
+ },
+ {
+  "title": "ICESat-2 ATL03 v7 Global Geolocated Photon Data over Narsingi",
+  "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+  "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+  "licence": "Public domain (NASA open data)",
+  "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+  "changes": "Heights of the ground, of the Outer Ring Road and its bridges, and of 19 roofs derived; photons themselves are not shipped"
+ },
+ {
+  "title": "Sentinel-2 L2A scene of 2026-12-13 over Narsingi",
+  "author": "Contains modified Copernicus Sentinel data 2026",
+  "source": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+  "licence": "Copernicus Sentinel data terms (free, attribution)",
+  "licenceUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+  "changes": "Looked at for the outlines of 15 new towers and the water of the Musi; says how green each spot is. No picture is shipped"
+ },
+ {
+  "title": "Street photos of Narsingi, February 2020 and October 2024 (drives 2080658, 2079814, 10069929)",
+  "author": "KartaView contributors",
+  "source": "https://kartaview.org/details/10069929",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: fronts, signs, kerbs, hedges and the roof of the cycle track. No picture is shipped"
+ }
+]

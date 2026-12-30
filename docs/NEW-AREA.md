@@ -73,6 +73,8 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 | `pipeline/section/rail.py` | The railway: plan from OpenStreetMap, height of the rails from the laser, roads that pass below, platforms. Writes `src/landmarks/<id>-rail/line.json`; `src/landmarks/rail.ts` draws it (`chandanagar-rail` shows how, with a station) | `publish` is not needed: it is a landmark |
 | `pipeline/section/metro.py` | The viaducts of the metro; `bake` runs it when `facts.py` names the stations. See [Metro lines](#metro-lines) | |
 
+Things that cost time in Narsingi: a river that the map has as a line only gets its water from `water()` in `facts.py` (one entry for each level pool, `firm=True` where it is only a few cells wide, so that the banks do not fill its bed). A road that passes under an embankment on a short bridge leaves cliffs beside the bridge: lengthen the opening there with the bridge's own class and give it walls (`emb`). Medians narrower than 1.6 m are paved unless `planted()` in `local.py` names the place. Rows of clipped hedge go into `"rows"` of `streets.json`; `pipeline/narsingi/track.py` lays them along a kerb.
+
 Things that cost time in Chandanagar: a lane that the map calls a tunnel under a railway usually runs level through a high bank (`WAYS[...] = dict(tunnel=False, layer=0)`); mapped stairs of a foot bridge need `dict(bridge=True, layer=1, keep=True)` and a height for their foot in `pins`; outlines of Overture beside a highway can be the stairs of a foot bridge (`gone` in `readings.json`).
 
 A height in OpenStreetMap that cannot belong to its own number of storeys is left out when the height map knows the house: one mapper in Yousufguda had written 90 m at houses of five floors.

@@ -10,6 +10,7 @@ edges.json, all optional, is used by the ground (ground_polys.py, ground_paint.p
   "seen"   [{"line": [[x, z], ...], "left": w, "right": w}]      what was seen along a road, left and right in the direction of `line`: 0 bare earth without a kerb, a number: a footpath so many
                                                                 metres wide; left out: not seen
   "old"    [name of a road]           main roads with light, worn, patched tarmac and no lines on it
+  "green"  [name of a road]           main roads with grass or a hedge right behind the kerb, such as an expressway and its service roads: no bare earth, no posts with cables
   "share"  {class of road: share}     how much of the other roads' edges have a footpath (default: SHARE)
   "earth"  metres                     how far the bare earth reaches where there is no footpath (default: EARTH)
 
@@ -49,6 +50,11 @@ def old(e):
     return e['name'] in KNOWN.get('old', ()) and e['cls'] in ('primary', 'secondary', 'tertiary')
 
 
+def green(e):
+    """Does grass or a hedge begin right behind the kerb of this main road?"""
+    return e['name'] in KNOWN.get('green', ()) and e['cls'] in ('trunk', 'primary', 'secondary', 'tertiary')
+
+
 # ---- the street furniture
 def _runs(t, classes=('trunk', 'primary', 'secondary', 'tertiary')):
     """Roads as long lines, over their crossings: (line, half the width, sides with an outer edge)."""
@@ -66,7 +72,7 @@ def poles(t):
     from town import sample
     n = 0; rng = t.rng
     for name, line, hw, sides in _runs(t):
-        if line.length < 30: continue
+        if line.length < 30 or name in KNOWN.get('green', ()): continue
         full = 1 if len(sides) == 1 or zlib.crc32(name.encode()) & 1 else -1; a, b = line.coords[0], line.coords[-1]; full = full if a <= b or len(sides) == 1 else -full      # the same side in every piece of a road
         for side in sides:
             step, wires = (25, ((7.95, 3), (6.35, 7), (5.7, 6), (5.3, 3))) if side == full else (40, ((6.3, 4), (5.6, 2))); prev = None
