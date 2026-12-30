@@ -112,8 +112,8 @@ const wallSide = (part: 0 | 1, side: 'campus' | 'other', half: 0 | 1): Piece => 
   const y0 = ground(ctx, -52.8, -9.8); m.look({ tex: TEX.concrete, col: 0xa9a69c, rough: 0.9, age: 0.7 }).box(-52.75, y0 - 0.4, 9.83, 0.24, 0.78, 3.7)
   const y1 = ground(ctx, 52, -11.6); m.look({ tex: TEX.plaster_stained, col: 0xdad7cd, rough: 0.85, age: 0.6 }).box(52, y1 - 0.4, 11.55, 0.62, 1.05, 0.62, 'b'); m.look({ col: 0x24503f, rough: 0.8, age: 0.5 }).box(52, y1 + 0.65, 11.55, 0.68, 0.09, 0.68, '')
 })
-/** Planted terrace before JPMorgan, road frame. */
-export const TERRACE = { a0: -62, a1: -27.5, c0: 17.6, c1: 22.4 }
+/** Planted terrace before JPMorgan, road frame. In the south-east it ends 2.2 m beside the side lane, whose mouth is measured (a -61 to -52, pipeline/ground_sattva.py). */
+export const TERRACE = { a0: -50, a1: -27.5, c0: 17.6, c1: 22.4 }
 /** A piece that is drawn in the road frame; g is the ground there. */
 const beside = (f: (m: Mesher, ctx: Ctx, g: (a: number, c: number) => number) => void): Piece => (m, ctx) => road(m, () => f(m, ctx, (a, c) => ground(ctx, a, c)))
 export const portals: readonly Piece[] = [(m, ctx, near) => portal(m, ctx, PORTAL.O, near), (m, ctx, near) => portal(m, ctx, PORTAL.N, near)]
@@ -236,7 +236,7 @@ export const front: readonly Piece[] = [
     const y2 = g(23.5, 22); cabin(m, 22, 25.4, 20.7, 24.8, y2, y2 + 1.05, 33.55, BRICK, 0.75, 0.2); m.look(BRICK).box(22.15, y2, -20.85, 0.4, 33.55 - y2, 0.4, 'tb')
   }), beside((m, ctx, g) => { planter(m, g); visitors(m, g); banks(m, ctx) }), beside((m, _, g) => exits(m, g)), beside(gateN), beside(stoneWall), beside((m, ctx, g) => {
     for (const [a, c, s] of [[40.6, 24.6, 1], [52, 25, 1], [66, 24.8, 1], [80, 25, 1], [94, 25, 1], [-14, 25.6, 1], [-34, 24, 1]]) lampArm(m, a, g(a, c), c, 5.4, s)
-    // Before JPMorgan: rubble wall 1.5 m high with a planted terrace behind it, on which ten Bismarck palms stand in a row (April 2026; the palms are plants of data/dossier/clear/knowledge-city.json). guess: depth of the terrace
+    // Before JPMorgan: rubble wall 1.5 m high with a planted terrace behind it, on which ten Bismarck palms stand in a row (April 2026; the palms are plants of data/dossier/clear/knowledge-city.json). guess: depth of the terrace, distance from palm to palm
     const T0 = TERRACE, y = g(-45, 17.6) + 1.5; bank(m, ctx, T0.a0, T0.a1, T0.c0, y, 0.45); m.look({ col: 0xb9b4a8, rough: 0.8, age: 0.5 }).box((T0.a0 + T0.a1) / 2, y, -T0.c0, T0.a1 - T0.a0, 0.08, 0.55, '')
     m.look({ tex: TEX.plaster_stained, col: 0xb7b2a7, rough: 0.85, age: 0.6 }).box((T0.a0 + T0.a1) / 2, y - 2.6, -(T0.c0 + T0.c1) / 2, T0.a1 - T0.a0, 2.5, T0.c1 - T0.c0, 'bt'); m.look({ tex: TEX.lawn, col: 0x5d6f35, rough: 0.95, age: 0 }).quad([T0.a0, y - 0.1, -T0.c0], [T0.a1, y - 0.1, -T0.c0], [T0.a1, y - 0.1, -T0.c1], [T0.a0, y - 0.1, -T0.c1], T0.a0, T0.c0, T0.a1, T0.c1)
     // Free white letters on thin posts over the stone wall north-west of the pavilion (April 2026). guess: size and exact place
