@@ -19,16 +19,16 @@ LANE_Y = -1.6 - .8 - 3.
 
 WAYS = {LANE: dict(tunnel=False, layer=0, name='Goods Shed Road')}
 
-NAMES = {'borabanda allahapur road': 'Borabanda–Allapur Road', 'allapur road': 'Allapur Road', 'Borabanda Mothinagar road': 'Borabanda–Moti Nagar Road', 'Moti Nagar Main road': 'Moti Nagar Main Road', 'PR Nagar road': 'PR Nagar Road',
+NAMES = {'Borabanda Allahapur Road': 'Borabanda–Allapur Road', 'Borabanda Mothinagar Road': 'Borabanda–Moti Nagar Road', 'Rajeev Nagar Road Numbaer 2': 'Rajeev Nagar Road No. 2', 'Siddartha Nagar Road Number 1': 'Siddhartha Nagar Road No. 1', 'Siddartha Nagar Road Number 2': 'Siddhartha Nagar Road No. 2', 'allapur road': 'Allapur Road', 'Moti Nagar Main road': 'Moti Nagar Main Road', 'PR Nagar road': 'PR Nagar Road',
          'Borabanda Railway station road': 'Borabanda Railway Station Road', 'Don Bosco road': 'Don Bosco Road', 'Leela Hospital road': 'Leela Hospital Road', 'Ghareeb Nawaz road': 'Ghareeb Nawaz Road', 'RK Society road': 'RK Society Road',
-         'Rajeev Nagar road Numbaer 2': 'Rajeev Nagar Road No. 2', 'Road Numbaer 10 C': 'Road No. 10C', 'Swaraj Nagar Main road': 'Swaraj Nagar Main Road', 'Goods Shed Road, Moosapet': 'Goods Shed Road', 'AG Colony Road No.1': 'AG Colony Road No. 1',
-         'Siddartha Nagar Road number 2': 'Siddhartha Nagar Road No. 2', 'Siddartha Nagar Road number 3': 'Siddhartha Nagar Road No. 3', 'Resident Parking Access Rd': '', 'Resident Parking Access Road': '', 'Vikaspuri Colony': 'Vikaspuri Colony Road'}
+         'Road Numbaer 10 C': 'Road No. 10C', 'Swaraj Nagar Main road': 'Swaraj Nagar Main Road', 'Goods Shed Road, Moosapet': 'Goods Shed Road', 'AG Colony Road No.1': 'AG Colony Road No. 1',
+         'Siddartha Nagar Road number 3': 'Siddhartha Nagar Road No. 3', 'Resident Parking Access Rd': '', 'Resident Parking Access Road': '', 'Vikaspuri Colony': 'Vikaspuri Colony Road'}
 
 
 def shape(E, pos, split, c):
-    n = len(E); E[:] = [e for e in E if e.get('given') or not (STATION | FOOT) & set(e['ways'])]
+    BY = {k.lower(): v for k, v in NAMES.items()}; n = len(E); E[:] = [e for e in E if e.get('given') or not (STATION | FOOT) & set(e['ways'])]
     for e in E:
-        if not e.get('given'): e['name'] = NAMES.get(e['name'], e['name'])
+        if not e.get('given'): e['name'] = BY.get((e['name'] or '').lower(), e['name'])
     c('paths of the two stations left to their models:', n - len(E)); return E
 
 
@@ -44,3 +44,12 @@ def known(E):
         if LANE in e['ways']: out += [(i, float(t), LANE_Y, 60.) for t in s]
         for k in np.flatnonzero(np.hypot(*(e['p'] - CROSSING).T) < 5): out.append((i, float(s[k]), float(given().height(*e['p'][k])) - .05, 60.))
     return out
+
+
+def hold(E, goal, wr, near):
+    """Behind the platforms of the station a bank falls 1 in 2 where the land lies lower: the radar's ground is up to 4.4 m below their floor in the west. guess: a bank and not a wall; no open photo shows it."""
+    import geo, numpy as np, shapely
+    from section.rail import given
+    plats = shapely.union_all([shapely.Polygon(geo.way_xz(w)) for k in ('roads', 'land') for w in geo.load_osm(k) if w['tags'].get('railway') == 'platform' and len(w.get('geometry') or []) > 3])
+    X, Z = np.meshgrid(geo.TX0 + np.arange(geo.NX) * geo.STEP, geo.TZ0 + np.arange(geo.NZ) * geo.STEP); P = shapely.points(X, Z); k = shapely.dwithin(plats, P, 14) & (near > 1.5) & (wr < 1e6)
+    y = np.full(X.shape, -1e3); y[k] = given().height(X[k], Z[k]) - .1 - np.maximum(shapely.distance(plats, P[k]) - 2.5, 0) * .5; m = k & (y > geo.Grid(geo.load('dem')['bare']).at(X, Z)) & (wr < 5e3); goal[m], wr[m] = y[m], 5e3

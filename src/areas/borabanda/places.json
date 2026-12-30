@@ -1,0 +1,5 @@
+[
+  { "id": "erragadda-metro", "name": "Erragadda metro station", "te": "ఎర్రగడ్డ మెట్రో", "kind": "metro", "x": 5364, "z": -2128, "r": 70, "src": "n2422989021", "fact": "This station on the Red Line opened on 29 November 2017, the day of the first metro trains in the city." },
+  { "id": "borabanda-station", "name": "Borabanda Railway Station", "te": "బోరబండ రైల్వే స్టేషన్", "kind": "metro", "x": 2618, "z": -2320, "r": 70, "src": "w654716473", "fact": "The MMTS local trains stop here on their way to Lingampalli, Nampally and Falaknuma." },
+  { "id": "moti-nagar", "name": "Moti Nagar X Roads", "te": "మోతీ నగర్ చౌరస్తా", "kind": "junction", "x": 4201, "z": -1794, "r": 45, "src": "n3166227196", "fact": "Many television artists live in Moti Nagar, with several film studios close by." }
+]
