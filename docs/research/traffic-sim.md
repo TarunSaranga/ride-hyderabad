@@ -11,7 +11,7 @@ Code: `src/traffic/`. Facts about the real traffic: `docs/research/street/traffi
 | `types.ts` | the kinds of vehicle: sizes from vehicles.json, accelerations, shares by hour |
 | `mark.ts` | bus stops, breakers, shelters under flyovers, office gates, laid on the links |
 | `stands.ts` | where autos, cabs and drop-offs wait: the marks of `src/people/marks.ts` laid on the links |
-| `parked.ts`, `metro.ts` | parked rows by tile; the timetable of the Blue Line |
+| `parked.ts`, `metro.ts` | parked groups by stretch of road; the timetable of the Blue Line |
 | `api.ts` | for the others: `signalState`, `walkState`, `trains`, `METRO`, `busesAt`, `cabsAt` |
 | `library.ts`, `glb.ts`, `draw.ts`, `pal.ts`, `looks.ts`, `riders.ts` | one packet draw for all bodies, one for shadows, one for light and contact shade |
 | `near.ts`, `near.worker.ts` | finest level of a vehicle (`near/<id>.glb`), fetched after the start, unpacked in a worker, copied into the textures |
@@ -81,7 +81,7 @@ Cyber Towers 51, Madhapur road 35, metro foot 18, Mindspace 21, Inorbit 11, brid
 
 ## Guessed (also marked `// guess:` in the code)
 - Women ride one scooter in six and one motorbike in fifty; three in ten two-wheelers carry a pillion; autos are empty in one case of three.
-- Kinds, number and places of parked vehicles. The rule is only: beside the road, not on it, not in a wall.
+- Kinds and places of parked vehicles: beside the road, not on it, not in a wall, in small groups and mostly before houses. Their number on main roads is counted on street photos of one road (street-kit.md, section 16) and raised by half; on other roads it is guessed.
 - Metro: 25 s in a station (Raidurg 110 s), 60 km/h. The timetable is a fact of the stations' dossier: a train every 3 min 40 s from 7:30 to 11 and 16:30 to 21 h, every 5 min 20 s otherwise, 6 to 23 h; the bounds of the peak are guessed. Deck and stations are data; the top of the rails, 0.34 m above the deck, is what `src/ground/deck.ts` draws.
 - Street lamps reach vehicles at 0.4 of their strength on the road.
 - Food riders: 2 to 11 in a hundred scooters and motorbikes, by the hour. The street dossiers have no share for the traffic; `foodShare` (looks.ts) takes numbers and course of the day from people.md, "Delivery on foot", which counts people on foot. Helmet always on, no pillion, no women yet. Box and shirt red #d4232f or orange #f2701d (people.md); the crowd's real body has one orange-red shirt for both.
