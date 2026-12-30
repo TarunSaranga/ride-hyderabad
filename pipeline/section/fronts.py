@@ -6,6 +6,7 @@
     data/.venv/bin/python pipeline/section/fronts.py <area> boards          -> pipeline/<area>/boards_read.json: boards that a second witness has too
     data/.venv/bin/python pipeline/section/fronts.py <area> make            (after boards) -> pipeline/<area>/fronts.json, which section/buildings.py takes after readings.json
                                                                             Then look at the houses beside their photos: "struck" in fronts.json takes out by id what a photo does not show
+                                                                            and "struck" in boards.json ({id: [names]}) single boards that were misread
     data/.venv/bin/python pipeline/section/fronts.py <area> check           how often the reading agrees with what a person read (readings.json, boards.json)
 
 Only facts leave the photos: storeys, the colour of the wall, what kind of front it is, the words on shop boards. Pictures and cut-outs stay in data/raw. The model: Qwen3-VL-4B-Instruct
@@ -145,6 +146,7 @@ def judge(L, high=0):
 
 
 NOT = re.compile(r'\b(?:parking|to-? ?let|for (?:sale|rent)|end of season|sale|discount|offer|go slow|side road|narrow road|ahead|one way|approved|available|chief guest|wash ?room|entrance|exit|welcome|admissions?|flats|vote|traffic|police|pollution|petrol|diesel)\b', re.I)      # road signs, notices, posters
+RUDE = re.compile(r'\b(?:sex|sexy|porn|xxx|escorts?|nude|rape|cock|dick|shit|fuck)\b', re.I)      # surely misread
 BRANDS = tuple((re.compile(rf'^(?:{w})\b', re.I), t) for w, t in (('exide|amaron|luminous', 'electronics'), ('honda|tvs|hero|bajaj|yamaha|suzuki', 'bikes'), ('mrf|ceat|bridgestone|jk tyre', 'tyres'), ('axis|hdfc|icici|sbi|canara|indusind|kotak', 'bank'), ('adidas|nike|puma|reebok', 'sports'), ('levi|raymond|peter england', 'clothes'), ('bata|skechers|woodland', 'shoes'), ('apollo', 'pharmacy'), ('domino|pizza|kfc|mcdonald|subway|burger', 'restaurant')))
 PLAIN = ((re.compile(r'\b(?:fast foods?|food court)\b', re.I), 'tiffin'), (re.compile(r'\b(?:foods?|sweets?|snacks)\b', re.I), 'sweets'), (re.compile(r'\b(?:pan (?:shop|house|palace)|general|kirana|stores)\b', re.I), 'kirana'), (re.compile(r'\b(?:store|shop|needs?|world|emporium|enterprises|bazaa?r|novelties|corner|tent house|collection)\b', re.I), 'gifts'))      # guess: what a shop sells whose board says no more than this
 squash = lambda t: re.sub('[^a-z0-9]', '', t.lower())
@@ -198,7 +200,7 @@ def boards(*_):
     for q in map(json.loads, open(f)) if os.path.exists(f) else ():
         n, no = open_names.board((q.get('names') or {}).get('primary') or '-', known)
         if n and (q.get('confidence') or 0) > .3 and q.get('operating_status') in (None, 'open'): x, z = geo.ll2xz(*q['geom']['coordinates'][1::-1]); near.append((float(x), float(z), n, q))
-    right = lexicon([q[2] for q in near]); g = f'{ROOT}/pipeline/{AREA}/boards.json'; hand = json.load(open(g))['boards'] if os.path.exists(g) else []
+    right = lexicon([q[2] for q in near]); g = f'{ROOT}/pipeline/{AREA}/boards.json'; hand = json.load(open(g)) if os.path.exists(g) else {}; struck, hand = hand.get('struck', {}), hand.get('boards', [])
     W = {r['cut']: r['lines'] for g in sorted(os.listdir(D)) if g.startswith('words.') for r in map(json.loads, open(f'{D}/{g}'))}; out, why = [], collections.Counter()
     for i, L in sorted(answers().items()):
         got = []
@@ -225,6 +227,7 @@ def boards(*_):
             place = best[1] if best and same(n, best[1][2]) >= .8 else None; twice = any(same(n, m) >= .75 and q['photo'] != p['photo'] and q['date'] != p['date'] for m, q, _ in got)
             if not (place or box or twice): why['nobody else read it'] += 1; continue
             if NOT.search(n): why['a road sign or a notice'] += 1; continue
+            if RUDE.search(n) or any(same(n, q) >= .8 for q in struck.get(i, ())): why['misread'] += 1; continue
             t = next((v for r, v in BRANDS if r.search(n)), None) or place and open_names.trade(place[3], place[2]) or open_names.trade({}, n) or next((v for r, v in PLAIN if r.search(n)), None)
             if not t: why['no trade in the words'] += 1; continue
             read_ = squash(' '.join(str(t) for _, a in L for t in a.get('boards') or [])) + ' ' + squash(' '.join(l[4] for q, _ in L for l in W.get(mark(q), [])))

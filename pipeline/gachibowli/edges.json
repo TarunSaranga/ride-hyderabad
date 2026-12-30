@@ -1,8 +1,13 @@
 {
  "_": ["Read on some 70 street photos along the main roads (Mapillary, CC BY-SA 4.0, March 2018 to June 2026, looked at only) and on 145 pieces of road seen from above, made by edges.py. Side lanes: bare earth on every piece that shows its edge.",
        "ISB Road: a paved footpath with a green and white kerb and a railing at 6 of 7 places; at the seventh it was being dug up in June 2026. Gopanpally - Wipro Road: footpath at 3 of 5. Pullela Gopichand Road: slabs over the drain at about half of 13, else earth under the trees.",
-       "Old Bombay Road, both names: earth with parked vehicles or grass at 15 of 19 places where the edge shows. DLF Road: earth and parked vehicles at 5 of 5, paved on a piece of the south side seen from above.",
-       "guess: Masjid Banda Road as on its north end, where 5 photos show earth and parked vehicles; Outer Ring Road as in Narsingi: grass behind the kerb, no posts with cables."],
- "roads": {"ISB Road": 0.85, "Gopanpally - Wipro Road": 0.5, "Pullela Gopichand Road": 0.5, "Old Bombay Road": 0.2, "Old Bombay Road - Gachibowli Main Road": 0.2, "DLF Road": 0.2, "Masjid Banda Road": 0.2},
+       "Old Bombay Road, both names: earth with parked vehicles or grass at 15 of 19 places where the edge shows. DLF Road: earth and parked vehicles at 5 of 5, paved on a piece of the south side seen from above. Seen for itself: the north edge near (-2945, -1186), earth with stalls and parked scooters, April 2025.",
+       "Masjid Banda Road: earth, parked vehicles and tarmac without lines on the 5 photos of its north end; guess: the same up to Old Bombay Road, as north of the border. guess: Outer Ring Road as in Narsingi: grass behind the kerb, no posts with cables.",
+       "Huts and carts on the same photos: about 10 on 30 views of Old Bombay Road, none on 7 of ISB Road, 5 of Gopanpally - Wipro Road and 13 of Pullela Gopichand Road, a few on DLF Road. Of 17 stretches without a house 9 have a wall of stone or blocks, 1 blue sheets, 7 are open."],
+ "trade": {"primary": 0.8, "secondary": 0.4, "tertiary": 0.4},
+ "empty": {"sheet": 0.06, "plot": 0.53},
+ "roads": {"ISB Road": 0.85, "Gopanpally - Wipro Road": 0.5, "Pullela Gopichand Road": 0.5, "Old Bombay Road": 0.2, "Old Bombay Road - Gachibowli Main Road": 0.2, "DLF Road": 0.2, "Masjid Banda Road": 0.05},
+ "seen": [{"line": [[-2963.9, -1188.5], [-2906.0, -1182.5], [-2889.2, -1182.6]], "left": 0}],
+ "old": ["Masjid Banda Road"],
  "green": ["Outer Ring Road"]
 }

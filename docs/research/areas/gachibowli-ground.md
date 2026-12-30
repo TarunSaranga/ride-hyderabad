@@ -19,7 +19,8 @@ Sources: OpenStreetMap for every line (ODbL), Copernicus DEM for the ground, Kar
 | Old Bombay Road, DLF Road | kerbs yellow and black, as in the rest of the city | read, 2024 |
 | ISB Road | paved footpath and railing at 6 of 7 places; at the seventh it was being dug up in June 2026 | Mapillary, 2018 to 2026 (`edges.json`) |
 | Gopanpally - Wipro Road, Pullela Gopichand Road | footpath on about half of the length, else earth | Mapillary, 2019 to 2026 |
-| Old Bombay Road, DLF Road, Masjid Banda Road | earth with parked vehicles or grass at 4 of 5 places | Mapillary, 2018 to 2026 |
+| Old Bombay Road, DLF Road | earth with parked vehicles or grass at 4 of 5 places | Mapillary, 2018 to 2026 |
+| Masjid Banda Road | earth and parked vehicles, light tarmac without lines | Mapillary, 2019 and 2024, its north end only |
 | Side lanes | bare earth on every one of the pieces seen from above | Mapillary |
 
 The brown truss with round hoops over Old Bombay Road at (-3091, -679) looks like a foot bridge from afar. A sharp photo (KartaView 1175118749) shows an empty frame for banners, without floor or stairs. It is a model (`src/landmarks/gachibowli-street`).

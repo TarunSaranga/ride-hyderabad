@@ -24,10 +24,21 @@ Everything stands in `pipeline/gachibowli/known.py`, each building with its evid
 | GMC Balayogi Indoor Stadium | the same | `docs/research/landmarks/gachibowli-indoor.json` |
 | Foot bridge on ISB Road, banner arch over Old Bombay Road | place and form from street photos | `docs/research/landmarks/gachibowli-street.json` |
 
+## Fronts, trees and stops
+| What | Source |
+|---|---|
+| 398 real names of shops on 257 houses | Overture Maps, places (CDLA Permissive 2.0, Apache 2.0, CC0) of December 2026, and OpenStreetMap; 40 boards from street photos, 24 of them read by eye (`boards.json`), 16 by a program (`boards_read.json`) |
+| Kind of front of 126 houses, colour of 124 | Street photos on Mapillary (CC BY-SA 4.0), 2018 to 2026, read by a program (`fronts.json`; `pipeline/section/fronts.py`). Looked at for facts only. All were compared with the photos by eye; 29 more readings were struck out, because the photo shows a gap, a tree or a lorry |
+| 98,700 trees | Canopy Height Maps v2 of WRI and Meta, 1 m (CC BY 4.0, © 2016 Maxar), kept where a satellite picture of April 2026 still shows green |
+| 24 bus stops | OpenStreetMap, and the timetable of TGSRTC of February 2026: contains data provided by TGSRTC |
+| Edges of the streets | Some 70 street photos and 145 pieces of road seen from above, put together from such photos (`edges.json`): see `gachibowli-ground.md` |
+
+guess: which house a name of Overture belongs to (its points lie 10 to 18 m off), the kind of each tree, and the fronts of all houses that no photo shows: they take after the read houses round about.
+
 ## Still wrong or missing
 - The 676 traced houses are good in place, size and height, not in their corners. Compared with houses that the map has, a traced outline covers about 55 % of what the two have together, 70 % where height map and map agree.
 - **Guess:** the fronts of ISB, Infosys, Microsoft, Wipro and TCS Synergy Park. They stand behind trees and walls, and no open picture shows them; only outline and height are known. The walls of My Home Krishe too.
 - **Guess:** use, wall and colour of all houses away from the main roads follow rules.
-- No shop board was read. Shops have the names that OpenStreetMap has; 1,213 are invented by the rule of the building kit.
+- Shops without a real name have one invented by the rule of the building kit.
 - Not modelled: the campuses, the Aquatics Complex, the Gopichand academy, Sundarayya Vignana Kendram, the gates of the university.
 - Built after mid 2023 and on no map: not there.
