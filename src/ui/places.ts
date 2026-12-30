@@ -14,7 +14,7 @@ const whole = (s: string) => s.split(/[,:]/)[0].trim()
 /** Trials, and strips of road and roadside: they have no name anybody would look for. */
 const nameless = (id: string) => /^(zz-|corridor-)/.test(id)
 /** Folders that build a stretch of street or a group of small things: a working title, not a place anybody would look for. */
-const HELPER = new Set(['inorbit-east', 'pit-site', 'petrol-stations', 'tech-park-dc', 'kc-around', 'shilpa-around', 'sarath-north', 'sarath-east', 'sarath-south', 'sarath-west', 'cr-rao', 'dallas-cut', 'flyover-offices', 'raidurg-north', 'bhooja-west', 'tube-bridge', 'metro-stations'])
+const HELPER = new Set(['gachibowli-street', 'inorbit-east', 'pit-site', 'petrol-stations', 'tech-park-dc', 'kc-around', 'shilpa-around', 'sarath-north', 'sarath-east', 'sarath-south', 'sarath-west', 'cr-rao', 'dallas-cut', 'flyover-offices', 'raidurg-north', 'bhooja-west', 'tube-bridge', 'metro-stations'])
 /** What the sign at the gate says, where our table has a longer or an older name. */
 const SIGN: Record<string, string> = { deloitte: 'Meenakshi Tech Park', 'sarat-city': 'Sarath City Capital Mall' }
 /** What everybody in the city knows, best known first; then what people of the area know. */

@@ -1,6 +1,6 @@
 # Places: positions, facts, sources
 
-Used by `src/game/places.ts`. 62 places. Collected on 2026-12-24.
+Used by `src/game/places.ts`. 65 places. Collected on 2026-12-24; the last three, in Gachibowli, on 2026-12-29.
 
 **Positions** are the coordinates of the OpenStreetMap element named in the second column (w way, n node, r relation; data © OpenStreetMap contributors, ODbL).
 For large sites the point is a node of the outline beside a public road, given after the element. Where a rider stops is then the nearest rideable road, worked out from `roads.json` when the game starts.
@@ -74,3 +74,6 @@ Where a page speaks about the city or a custom and not about the spot, the remar
 | madhapur-metro | n9144573053 | 17.437264, 78.400426 | This station opened on 13 April 2019. | [Wikipedia](https://en.wikipedia.org/wiki/Madhapur_metro_station) | “It was opened on 13 April 2019.” |  |
 | jubilee | w309354679 | 17.4358148, 78.4012659 | Jubilee Hills was first imagined in 1963. Its first resident moved in in 1967. | [Telangana Today](https://telanganatoday.com/jubilee-hills-constituency-a-home-to-glamour-development-and-history) | “Jubilee Hills’s genesis goes back to the year 1963 … In 1967 … became the first resident” |  |
 | braou | w277808163 n7955921746 | 17.4307821, 78.3969837 | The first open university in India, founded on 26 August 1982. | [BRAOU](https://demo4.cgg.gov.in/BRAOUWEBSITE/menu/getSubMenuPages/20) | “FIRST OPEN UNIVERSITY OF INDIA … was set up on 26th August 1982” |  |
+| gachibowli-stadium | w116087827 n1310057222 | 17.4467823, 78.3432580 | It bears the name of G. M. C. Balayogi, a Speaker of the Lok Sabha who died in an air crash. The Afro-Asian Games of 2003 were held here. | [Wikipedia](https://en.wikipedia.org/wiki/G._M._C._Balayogi_Athletic_Stadium) | “The stadium was named in the memory of G. M. C. Balayogi, an incumbent Speaker of Lok Sabha who died in an air crash. … The 2003 Afro-Asian Games were held in this stadium.” | the page gives 2001, 2002 and 2003 for the building, so no year is told |
+| gopichand | w187918702 n1985562009 | 17.4392934, 78.3487272 | Pullela Gopichand, who won the All England Open in 2001, founded this academy. Saina Nehwal and P. V. Sindhu trained here. | [Wikipedia](https://en.wikipedia.org/wiki/Gopichand_Badminton_Academy) | “Founded in 2004 by the 2001 All England Open Badminton champion Pullela Gopichand … trains several badminton players such as Saina Nehwal, P. V. Sindhu, Srikanth Kidambi.” | the year it opened is given as 2004 and as 2008, so none is told |
+| iiit | w31355320 n349003506 | 17.4447574, 78.3511577 | Founded in 1998, it was the first IIIT in India run by the state and private partners together. | [Wikipedia](https://en.wikipedia.org/wiki/International_Institute_of_Information_Technology,_Hyderabad) | “IIIT Hyderabad was founded in 1998 under the public-private partnership Deemed University model. It is the first IIIT in India under this model.” |  |

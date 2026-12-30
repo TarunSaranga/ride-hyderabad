@@ -81,6 +81,10 @@ const ROWS: Row[] = [
   ['madhapur-metro', 'Madhapur metro station', 'మాధాపూర్', 'station', 17.4372640, 78.4004260, 'n9144573053', 'This station opened on 13 April 2019.'],
   ['jubilee', 'Road No. 36, Jubilee Hills', 'జూబ్లీ హిల్స్', 'junction', 17.4358148, 78.4012659, 'w309354679', 'Jubilee Hills was first imagined in 1963. Its first resident moved in in 1967.'],
   ['braou', 'Dr B.R. Ambedkar Open University', '', 'learning', 17.4307821, 78.3969837, 'w277808163 n7955921746', 'The first open university in India, founded on 26 August 1982.'],
+  // Gachibowli
+  ['gachibowli-stadium', 'GMC Balayogi Athletic Stadium', 'జిఎంసి బాలయోగి స్టేడియం', 'landmark', 17.4467823, 78.3432580, 'w116087827 n1310057222', 'It bears the name of G. M. C. Balayogi, a Speaker of the Lok Sabha who died in an air crash. The Afro-Asian Games of 2003 were held here.'],
+  ['gopichand', 'Pullela Gopichand Badminton Academy', 'పుల్లెల గోపీచంద్ బ్యాడ్మింటన్ అకాడమీ', 'landmark', 17.4392934, 78.3487272, 'w187918702 n1985562009', 'Pullela Gopichand, who won the All England Open in 2001, founded this academy. Saina Nehwal and P. V. Sindhu trained here.'],
+  ['iiit', 'IIIT Hyderabad', 'ఐఐఐటీ హైదరాబాద్', 'learning', 17.4447574, 78.3511577, 'w31355320 n349003506', 'Founded in 1998, it was the first IIIT in India run by the state and private partners together.'],
 ]
 const types: Record<string,PlaceKind> = { school:'learning', metro:'station', junction:'junction', lake:'lake', park:'park', temple:'culture', food:'food', culture:'culture', bus:'landmark' }
 export const PLACES: readonly Place[] = [

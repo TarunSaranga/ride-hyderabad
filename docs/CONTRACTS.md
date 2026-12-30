@@ -148,10 +148,11 @@ Lights the ground, people, plants and cars beside a landmark at night. `export f
 Only lamps the model draws, none that the street lamps of the props already give. Brightness without a night photo is marked as a guess.
 
 ## Room in front of landmarks: `data/dossier/clear/<landmark id>.json`
-Written by the landmark's builder, read by `pipeline/scatter_props.py` and `pipeline/scatter_plants.py`. World metres; rings are `[[x, z], ...]`.
+Written by the landmark's builder, read by `pipeline/scatter_props.py` and `pipeline/scatter_plants.py`, and for a new section by `pipeline/section/streets.py` (only the rings). World metres; rings are `[[x, z], ...]`.
 | Field | Meaning |
 |---|---|
 | `props` | rings in which no street furniture is scattered; `keepProps` lists kinds that may stay (`street_lamp`) |
+| `paved` | rings with paving of the landmark's own: no plants, and no grass either |
 | `plants` | rings in which nothing is planted, except |
 | `trees` | real trees seen in photos: `{kind, x, z, h, thin?}`; `any-...` in `kind` leaves the species to the plants agent |
 | `why`, `source` | one line each |
