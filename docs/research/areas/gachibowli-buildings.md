@@ -1,6 +1,6 @@
 # Gachibowli: buildings
 
-5,601 buildings in `public/world/areas/gachibowli/buildings/all.json`, made by the common step (`pipeline/section/buildings.py`). Outlines come from OpenStreetMap (ODbL), where it has none from Overture Maps, and about 740 that no map has from the open height map: 60 large ones (`pipeline/gachibowli/mass.py`) and 676 mostly small ones (`pipeline/section/trace.py`). Metres of the one map (`docs/AREAS.md`).
+5,600 buildings in `public/world/areas/gachibowli/buildings/all.json`, made by the common step (`pipeline/section/buildings.py`). Outlines come from OpenStreetMap (ODbL), where it has none from Overture Maps, and about 740 that no map has from the open height map: 60 large ones (`pipeline/gachibowli/mass.py`) and 676 mostly small ones (`pipeline/section/trace.py`). Metres of the one map (`docs/AREAS.md`).
 
 ## Heights
 | Source | Buildings | Share |
