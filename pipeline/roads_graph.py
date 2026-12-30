@@ -173,7 +173,7 @@ def main():
 
     # merge chains through nodes that join exactly two like edges
     def like(e, f): return all(e[k] == f[k] for k in ('cls', 'hw', 'name', 'oneway', 'layer', 'bridge', 'tunnel', 'emb', 'rab', 'steps', 'passage')) and (e['lanes'] or 0) == (f['lanes'] or 0) and (e['surf'] or 'asphalt') == (f['surf'] or 'asphalt')
-    sig = {n['id'] for n in load_osm('nodes') if n['tags'].get('highway') == 'traffic_signals'}; cross = {n['id'] for n in load_osm('nodes') if n['tags'].get('highway') == 'crossing'}
+    sig = {n['id'] for n in load_osm('nodes') if n['tags'].get('highway') == 'traffic_signals'} - set(getattr(own('facts') if AREA != 'hitec' else None, 'NO_SIGNAL', ())); cross = {n['id'] for n in load_osm('nodes') if n['tags'].get('highway') == 'crossing'}
     inc = defaultdict(set)
     for i, e in enumerate(E): inc[e['a']].add(i); inc[e['b']].add(i)
     crossings = []; merged = 0

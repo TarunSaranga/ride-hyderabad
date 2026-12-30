@@ -1,0 +1,1093 @@
+{
+ "_": "Read by eye on Mapillary's street photos (CC BY-SA 4.0, looked at only), each put on its house by pipeline/section/photos.py (fit .06 or more). x, z: the point on the wall behind the board, good to 1 to 3 m. Only boards whose name could be read. Telugu: read on Piles Clinic, Wedding Cards, Vijay Rice, Sri Balaji Tiffins, Cotton Bazar and S.L.N. Textiles, otherwise written from the English name. guess: shops change; those of 2018 to 2021 may have gone.",
+ "boards": [
+  {
+   "id": "w355970166",
+   "x": -7106.2,
+   "z": -6014.6,
+   "name": "Shree Srinivasa Jewellers",
+   "te": "శ్రీ శ్రీనివాస జ్యువెల్లర్స్",
+   "kind": "shop=jewelry",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "white",
+    "black"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w356195475",
+   "x": -7065.8,
+   "z": -5910.7,
+   "name": "Jai Matha Traders",
+   "te": "జై మాతా ట్రేడర్స్",
+   "kind": "shop=hardware",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w356165400",
+   "x": -7037.8,
+   "z": -5905.8,
+   "name": "Shakti Fancy Saree House",
+   "te": "శక్తి ఫ్యాన్సీ శారీ హౌస్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "grey",
+    "white"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w356009970",
+   "x": -6947.2,
+   "z": -5804.6,
+   "name": "Cotton Bazar",
+   "te": "కాటన్ బజార్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w416957542",
+   "x": -6789.7,
+   "z": -5728.2,
+   "name": "SK Cycle Store",
+   "te": "ఎస్‌కే సైకిల్ స్టోర్",
+   "kind": "shop=bicycle",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "yellow",
+    "red"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w355869423",
+   "x": -6713.4,
+   "z": -4448.6,
+   "name": "Dental Galaxy",
+   "te": "డెంటల్ గెలాక్సీ",
+   "kind": "amenity=dentist",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w356009160",
+   "x": -7310.0,
+   "z": -5756.9,
+   "name": "Drape Furnishing",
+   "te": "డ్రేప్ ఫర్నిషింగ్",
+   "kind": "shop=interior_decoration",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "dark blue",
+    "white"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w356009160",
+   "x": -7313.5,
+   "z": -5740.8,
+   "name": "Om Bakers & Food Court",
+   "te": "ఓం బేకర్స్ అండ్ ఫుడ్ కోర్ట్",
+   "kind": "shop=bakery",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w355866862",
+   "x": -7980.0,
+   "z": -7431.4,
+   "name": "Wedding Cards",
+   "te": "పెండ్లి పత్రికలు",
+   "kind": "shop=stationery",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355866944",
+   "x": -7953.7,
+   "z": -7413.5,
+   "name": "Tirumala Driving School",
+   "te": "తిరుమల డ్రైవింగ్ స్కూల్",
+   "kind": "amenity=driving_school",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "yellow",
+    "red"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355866851",
+   "x": -7922.8,
+   "z": -7396.9,
+   "name": "Vinayaka Wines",
+   "te": "వినాయక వైన్స్",
+   "kind": "shop=alcohol",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "dark green",
+    "yellow"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355866783",
+   "x": -7915.6,
+   "z": -7392.1,
+   "name": "Hotel Chitralahari",
+   "te": "హోటల్ చిత్రలహరి",
+   "kind": "amenity=restaurant",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355866783",
+   "x": -7915.6,
+   "z": -7392.1,
+   "name": "Anitha Dental Hospital",
+   "te": "అనిత డెంటల్ హాస్పిటల్",
+   "kind": "amenity=dentist",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355866941",
+   "x": -7879.6,
+   "z": -7368.7,
+   "name": "Sree Bakers",
+   "te": "శ్రీ బేకర్స్",
+   "kind": "shop=bakery",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355866941",
+   "x": -7883.5,
+   "z": -7371.0,
+   "name": "Sri Pallavi Hospital",
+   "te": "శ్రీ పల్లవి హాస్పిటల్",
+   "kind": "amenity=hospital",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "teal",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356156053",
+   "x": -6562.0,
+   "z": -5243.3,
+   "name": "Deccan Cafe",
+   "te": "దక్కన్ కేఫ్",
+   "kind": "amenity=cafe",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355909523",
+   "x": -6233.2,
+   "z": -6285.0,
+   "name": "Brand Adda",
+   "te": "బ్రాండ్ అడ్డా",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "black",
+    "yellow"
+   ],
+   "seen": "2019-12",
+   "sure": "yes"
+  },
+  {
+   "id": "w355909228",
+   "x": -6218.5,
+   "z": -6284.7,
+   "name": "Kottakkal Arya Vaidya Sala",
+   "te": "కొట్టక్కల్ ఆర్య వైద్య శాల",
+   "kind": "amenity=pharmacy",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2019-12",
+   "sure": "yes"
+  },
+  {
+   "id": "w355723159",
+   "x": -7859.8,
+   "z": -4271.2,
+   "name": "Mithra AC Restaurant & Bar",
+   "te": "మిత్ర ఏసీ రెస్టారెంట్ అండ్ బార్",
+   "kind": "amenity=bar",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2018-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w355878983",
+   "x": -7859.4,
+   "z": -4339.8,
+   "name": "Star Diagnostics",
+   "te": "స్టార్ డయాగ్నస్టిక్స్",
+   "kind": "healthcare=laboratory",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2018-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w355878983",
+   "x": -7859.9,
+   "z": -4337.4,
+   "name": "Xerox Book Stationery",
+   "te": "జిరాక్స్ బుక్ స్టేషనరీ",
+   "kind": "shop=copyshop",
+   "floor": 0,
+   "wide": 3,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2018-08",
+   "sure": "yes"
+  },
+  {
+   "id": "v3294965ff9",
+   "x": -6721.7,
+   "z": -4468.8,
+   "name": "H Trend'z Beauty Salon",
+   "te": "హెచ్ ట్రెండ్జ్ బ్యూటీ సెలూన్",
+   "kind": "shop=beauty",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "dark blue",
+    "white"
+   ],
+   "seen": "2018-08",
+   "sure": "yes"
+  },
+  {
+   "id": "v9597f41e1a",
+   "x": -6648.6,
+   "z": -4388.7,
+   "name": "Domino's Pizza",
+   "te": "డామినోస్ పిజ్జా",
+   "kind": "amenity=fast_food",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2018-08",
+   "sure": "yes"
+  },
+  {
+   "id": "v9597f41e1a",
+   "x": -6653.6,
+   "z": -4390.0,
+   "name": "India Buys",
+   "te": "ఇండియా బయ్స్",
+   "kind": "shop=department_store",
+   "floor": 2,
+   "wide": 5,
+   "colors": [
+    "white",
+    "grey"
+   ],
+   "seen": "2018-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w356192668",
+   "x": -6902.0,
+   "z": -6290.7,
+   "name": "Royal Mandi",
+   "te": "రాయల్ మండీ",
+   "kind": "amenity=restaurant",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356192668",
+   "x": -6911.7,
+   "z": -6290.8,
+   "name": "Trigun Wines",
+   "te": "త్రిగుణ్ వైన్స్",
+   "kind": "shop=alcohol",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355868339",
+   "x": -6716.9,
+   "z": -4458.7,
+   "name": "Dance, Music & Fitness Studio",
+   "te": "డాన్స్, మ్యూజిక్ అండ్ ఫిట్‌నెస్ స్టూడియో",
+   "kind": "leisure=fitness_centre",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "orange",
+    "white"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w356010010",
+   "x": -7099.2,
+   "z": -5993.4,
+   "name": "Sai Book House",
+   "te": "సాయి బుక్ హౌస్",
+   "kind": "shop=books",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w359473262",
+   "x": -7072.0,
+   "z": -5919.8,
+   "name": "Surya Men's Wear",
+   "te": "సూర్య మెన్స్ వేర్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "dark blue",
+    "yellow"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "s-7068x-5966",
+   "x": -7070.7,
+   "z": -5962.1,
+   "name": "Sri Ram Emporium",
+   "te": "శ్రీ రామ్ ఎంపోరియం",
+   "kind": "shop=gift",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w356221154",
+   "x": -7057.8,
+   "z": -5934.5,
+   "name": "Telkar's Fashions",
+   "te": "తెల్కర్స్ ఫ్యాషన్స్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "grey",
+    "red"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w356165398",
+   "x": -7030.4,
+   "z": -5896.6,
+   "name": "Sri Meenakshi Steel Centre",
+   "te": "శ్రీ మీనాక్షి స్టీల్ సెంటర్",
+   "kind": "shop=houseware",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w356165410",
+   "x": -7024.6,
+   "z": -5885.7,
+   "name": "Sri Shakti Collection",
+   "te": "శ్రీ శక్తి కలెక్షన్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "grey",
+    "white"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w356009961",
+   "x": -6860.2,
+   "z": -5788.0,
+   "name": "Sri Krishna Hot Chips",
+   "te": "శ్రీ కృష్ణ హాట్ చిప్స్",
+   "kind": "amenity=fast_food",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "purple",
+    "white"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "s-6837x-5798",
+   "x": -6838.9,
+   "z": -5784.7,
+   "name": "Indian Bank",
+   "te": "ఇండియన్ బ్యాంక్",
+   "kind": "amenity=bank",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "blue",
+    "yellow"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "s-6837x-5798",
+   "x": -6839.5,
+   "z": -5784.9,
+   "name": "OYO",
+   "te": "ఓయో",
+   "kind": "tourism=hotel",
+   "floor": 1,
+   "wide": 4,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "vb418818d33",
+   "x": -6804.9,
+   "z": -5744.1,
+   "name": "Satya Sreenivas Ceramics",
+   "te": "సత్య శ్రీనివాస్ సిరామిక్స్",
+   "kind": "shop=tiles",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "grey",
+    "white"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w356156834",
+   "x": -6782.3,
+   "z": -5746.5,
+   "name": "Genuine Spare Parts",
+   "te": "జెన్యూన్ స్పేర్ పార్ట్స్",
+   "kind": "shop=car_parts",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "light blue",
+    "white"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w356156660",
+   "x": -6732.4,
+   "z": -5695.2,
+   "name": "Sri Balaji Tiffins & Meals",
+   "te": "శ్రీ బాలాజీ టిఫిన్స్ అండ్ మీల్స్",
+   "kind": "amenity=restaurant",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "dark blue",
+    "yellow"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w356156206",
+   "x": -6701.9,
+   "z": -5647.0,
+   "name": "National Bike Point",
+   "te": "నేషనల్ బైక్ పాయింట్",
+   "kind": "shop=motorcycle_repair",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "seen": "2025-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w356009985",
+   "x": -7219.3,
+   "z": -6049.4,
+   "name": "AS Mobiles",
+   "te": "ఏఎస్ మొబైల్స్",
+   "kind": "shop=mobile_phone",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "dark blue",
+    "white"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356009985",
+   "x": -7222.6,
+   "z": -6040.5,
+   "name": "Bismillah Chicken Center",
+   "te": "బిస్మిల్లా చికెన్ సెంటర్",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "dark green",
+    "white"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356009985",
+   "x": -7221.2,
+   "z": -6044.3,
+   "name": "Alpha Chicken Center",
+   "te": "ఆల్ఫా చికెన్ సెంటర్",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356009987",
+   "x": -7111.3,
+   "z": -6042.3,
+   "name": "Sree Lakshmi Jewellers",
+   "te": "శ్రీ లక్ష్మి జ్యువెల్లర్స్",
+   "kind": "shop=jewelry",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "white",
+    "dark blue"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355951556",
+   "x": -7098.1,
+   "z": -6106.7,
+   "name": "Gokul Jewellers",
+   "te": "గోకుల్ జ్యువెల్లర్స్",
+   "kind": "shop=jewelry",
+   "floor": 1,
+   "wide": 8,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355951556",
+   "x": -7097.9,
+   "z": -6100.4,
+   "name": "Sri Satyanarayana Jewellers",
+   "te": "శ్రీ సత్యనారాయణ జ్యువెల్లర్స్",
+   "kind": "shop=jewelry",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "white",
+    "black"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355951465",
+   "x": -6969.9,
+   "z": -6097.6,
+   "name": "Sri Vaishnavi Diagnostics",
+   "te": "శ్రీ వైష్ణవి డయాగ్నస్టిక్స్",
+   "kind": "healthcare=laboratory",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355951465",
+   "x": -6972.2,
+   "z": -6096.4,
+   "name": "Sri Sai Medical & General Store",
+   "te": "శ్రీ సాయి మెడికల్ అండ్ జనరల్ స్టోర్",
+   "kind": "amenity=pharmacy",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355951459",
+   "x": -6954.0,
+   "z": -6106.8,
+   "name": "Vijay Rice",
+   "te": "విజయ్ రైస్",
+   "kind": "shop=convenience",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "yellow",
+    "red"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "s-6878x-6152",
+   "x": -6886.1,
+   "z": -6151.4,
+   "name": "Vinod Store",
+   "te": "వినోద్ స్టోర్",
+   "kind": "shop=convenience",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "white",
+    "light blue"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w359473224",
+   "x": -7246.9,
+   "z": -5964.1,
+   "name": "Limra",
+   "te": "లిమ్రా",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355970341",
+   "x": -7236.5,
+   "z": -5999.7,
+   "name": "Om Sairam Assam Tea Traders",
+   "te": "ఓం సాయిరాం అస్సాం టీ ట్రేడర్స్",
+   "kind": "shop=tea",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355970341",
+   "x": -7237.2,
+   "z": -5996.7,
+   "name": "Lucky Chicken Centre",
+   "te": "లక్కీ చికెన్ సెంటర్",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355970341",
+   "x": -7237.8,
+   "z": -5993.8,
+   "name": "Sai Balaji Fertilisers",
+   "te": "సాయి బాలాజీ ఫర్టిలైజర్స్",
+   "kind": "shop=trade",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356165403",
+   "x": -7221.7,
+   "z": -6023.3,
+   "name": "Baba Chicken & Eggs Market",
+   "te": "బాబా చికెన్ అండ్ ఎగ్స్ మార్కెట్",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "white",
+    "dark green"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "v0e91d0ea40",
+   "x": -7194.3,
+   "z": -6074.2,
+   "name": "Star Chicken Centre",
+   "te": "స్టార్ చికెన్ సెంటర్",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "dark blue",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356195043",
+   "x": -7188.9,
+   "z": -6085.3,
+   "name": "Piles Clinic",
+   "te": "మూలముల దవాఖానా",
+   "kind": "amenity=clinic",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "light blue",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356010008",
+   "x": -7169.6,
+   "z": -6093.7,
+   "name": "Cellbay",
+   "te": "సెల్‌బే",
+   "kind": "shop=mobile_phone",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356010008",
+   "x": -7167.5,
+   "z": -6094.0,
+   "name": "Jai Balaji Kirana & General Stores",
+   "te": "జై బాలాజీ కిరాణా అండ్ జనరల్ స్టోర్స్",
+   "kind": "shop=convenience",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "dark blue",
+    "yellow"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355970047",
+   "x": -7161.8,
+   "z": -6094.3,
+   "name": "Hamsa",
+   "te": "హంస",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "grey",
+    "brown"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355951692",
+   "x": -7154.3,
+   "z": -6095.4,
+   "name": "S.L.N. Textiles & Tailors",
+   "te": "ఎస్.ఎల్.ఎన్. టెక్స్‌టైల్స్ అండ్ టైలర్స్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "dark blue",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355889066",
+   "x": -7105.1,
+   "z": -6194.6,
+   "name": "Jodhpur Sweet House",
+   "te": "జోధ్‌పూర్ స్వీట్ హౌస్",
+   "kind": "shop=confectionery",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "white",
+    "black"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355888436",
+   "x": -7107.1,
+   "z": -6156.4,
+   "name": "M.A. Dresses",
+   "te": "ఎం.ఏ. డ్రెస్సెస్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "black",
+    "yellow"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355888436",
+   "x": -7107.3,
+   "z": -6164.6,
+   "name": "Shyam Bhojanalaya",
+   "te": "శ్యామ్ భోజనాలయ",
+   "kind": "amenity=restaurant",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "light blue",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355889865",
+   "x": -7103.6,
+   "z": -6141.4,
+   "name": "City Opticals",
+   "te": "సిటీ ఆప్టికల్స్",
+   "kind": "shop=optician",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355889865",
+   "x": -7104.2,
+   "z": -6145.3,
+   "name": "Prabhu General Stores",
+   "te": "ప్రభు జనరల్ స్టోర్స్",
+   "kind": "shop=convenience",
+   "floor": 0,
+   "wide": 3,
+   "colors": [
+    "grey",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355889865",
+   "x": -7105.0,
+   "z": -6151.1,
+   "name": "Hameed Cycle Store",
+   "te": "హమీద్ సైకిల్ స్టోర్",
+   "kind": "shop=bicycle",
+   "floor": 0,
+   "wide": 4,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w355889708",
+   "x": -7104.2,
+   "z": -6131.7,
+   "name": "Lucky Wine Mall",
+   "te": "లక్కీ వైన్ మాల్",
+   "kind": "shop=alcohol",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  }
+ ]
+}

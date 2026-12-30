@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Lingampally, BHEL Township and Ramachandrapuram: streets, buildings, railway, lakes, power lines, names",
+  "author": "OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/lingampally and the area's tiles in public/world under ODbL 1.0."
+ },
+ {
+  "title": "Overture Maps buildings 2026-12-16.0: Google Open Buildings v3 outlines",
+  "author": "Google, via Overture Maps Foundation",
+  "source": "https://docs.overturemaps.org/attribution/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Outlines round Lingampally that OpenStreetMap does not have."
+ },
+ {
+  "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+  "author": "Google Research",
+  "source": "https://sites.research.google/gr/open-buildings/temporal/",
+  "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Percentiles inside each outline; 1,199 outlines of buildings that no map has, traced from it; the canopies of petrol stations."
+ },
+ {
+  "title": "Copernicus Sentinel-2 L2A, scenes of 7 April and 13 December 2026",
+  "author": "European Union, Copernicus; contains modified Copernicus Sentinel data 2026",
+  "source": "https://dataspace.copernicus.eu/",
+  "licence": "Copernicus Sentinel data terms (free, full and open)",
+  "licenceUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+  "changes": "Water in the lakes, greenery. No picture is in the game."
+ },
+ {
+  "title": "ICESat-2 ATL03 v7 Global Geolocated Photon Data over Lingampally (2018 to 2026)",
+  "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+  "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+  "licence": "Public domain (NASA open data)",
+  "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+  "changes": "1,264 heights of the ground, 51 roofs, the rails, the decks of both flyovers and the level of a lake, as numbers."
+ },
+ {
+  "title": "Street photographs of Lingampally, May 2018 to April 2026",
+  "author": "Mapillary contributors",
+  "source": "https://www.mapillary.com/",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for storeys, colours, words on boards, widths of roads, trees, pylons, the station, the gate of BHEL Township, petrol stations and a water tank. No picture and no part of one is in the game."
+ }
+]
