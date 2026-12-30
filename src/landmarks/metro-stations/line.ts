@@ -7,12 +7,13 @@ import type { Ctx } from '../../core/types'
  * The track is the one in decks.json. While it lies lower or beside the measured one, station and platforms follow it, so that trains keep to the edge.
  */
 export interface Site { id: string; name: string; /** the two ends of the box, x and z, along the middle of the road */ a: [number, number]; b: [number, number]; /** measured height of the platform floor, m above 560 */ platform: number }
-export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'yusufguda', Site> = {
+export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'yusufguda' | 'erragadda', Site> = {
   raidurg: { id: 'metro-raidurg', name: 'Raidurg metro station', a: [-619.1, -536.1], b: [-616.7, -397.1], platform: 50.0 },
   hitec: { id: 'metro-hitec', name: 'HITEC City metro station', a: [-20.9, -1265.5], b: [65.4, -1157.6], platform: 37.4 },
   durgam: { id: 'metro-durgam', name: 'Durgam Cheruvu metro station', a: [464.9, -603.4], b: [517.2, -474.3], platform: 27.0 },
   madhapur: { id: 'metro-madhapur', name: 'Madhapur metro station', a: [1809.9, 8.8], b: [1879.8, 127.7], platform: 32.3 },
   /** level not measured: 15 m from the street to the deck, as at the others (pipeline/section/metro.py) */ yusufguda: { id: 'metro-yusufguda', name: 'Yusufguda metro station', a: [4681.55, 384.6], b: [4731.05, 254.85], platform: 5.9 },
+  /** on the Red Line; level not measured either */ erragadda: { id: 'metro-erragadda', name: 'Erragadda metro station', a: [5336.25, -2193.05], b: [5391.75, -2062.4], platform: 5.6 },
 }
 /** Platform floor over the line of decks.json: top of the rail 0.34 (src/ground/deck.ts, PLAN.rail in src/traffic/metro.ts) and door sill 0.95 above it, 3 cm to spare. */
 const OVER = 1.32
