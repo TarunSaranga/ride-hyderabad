@@ -21,7 +21,12 @@ export interface Lines { /** name, font size and base line */ left: readonly (re
 /** Name board on the plane facing +z round x = 0 (the bar), y = 0. */
 export function names(m: Mesher, L: Lines, part: 'front' | 'sides') {
   m.look(NAVY); for (const [n, em, y] of L.left) word(m, NAMES[n], -0.28, y, 0, em, 0.09, part, true); for (const [n, em, y] of L.right) word(m, NAMES[n], 0.28, y, 0, em, 0.09, part)
-  if (part === 'sides') return; m.box(0, L.bar[0], 0.05, 0.1, L.bar[1] - L.bar[0], 0.1); const y = L.bar[1] + 0.14 + L.badge, R = L.badge // plain round plate of the operator: ring, white field, three strokes
+  if (part === 'sides') return; m.box(0, L.bar[0], 0.05, 0.1, L.bar[1] - L.bar[0], 0.1); badge(m, L.bar[1] + 0.14 + L.badge, L.badge)
+}
+/** Name in lines one below the other, each in the middle, the badge over them. */
+export function stacked(m: Mesher, L: readonly (readonly [Name, number, number])[], top: number, R: number, part: 'front' | 'sides') { m.look(NAVY); for (const [n, em, y] of L) word(m, NAMES[n], -NAMES[n].w * em / 2000, y, 0, em, 0.09, part); if (part === 'front') badge(m, top, R) }
+/** Plain round plate of the operator: ring, white field, three strokes. */
+function badge(m: Mesher, y: number, R: number) {
   const disc = (r0: number, r1: number, z: number, col: number) => { m.look({ col, rough: 0.4, age: 0.1 }); let a = -1, b = -1; for (let i = 0; i <= 28; i++) { const t = i / 28 * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), p = m.v(c * r0, y + s * r0, z, 0, 0, 1, c, s), q = m.v(c * r1, y + s * r1, z, 0, 0, 1, c, s); if (i) m.tri(a, b, q).tri(a, q, p); a = p; b = q } }
   disc(0, R * 0.68, 0.1, 0xe9ebec); disc(R * 0.68, R, 0.11, 0x23335c); for (let i = 0; i < 28; i++) { const t = (j: number) => j / 28 * Math.PI * 2, a = [Math.cos(t(i)) * R, y + Math.sin(t(i)) * R], b = [Math.cos(t(i + 1)) * R, y + Math.sin(t(i + 1)) * R]; m.quad([b[0], b[1], 0], [a[0], a[1], 0], [a[0], a[1], 0.11], [b[0], b[1], 0.11]) }
   for (const [t, col] of [[100, 0xc23a34], [220, 0x2f6fb8], [340, 0x3a9a4c]] as const) { m.look({ col, rough: 0.4, age: 0.1 }); const c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180), r = R * 0.6, w = R * 0.055, z = 0.115; m.quad([-s * w, y + c * w, z], [s * w, y - c * w, z], [c * r + s * w, y + s * r - c * w, z], [c * r - s * w, y + s * r + c * w, z]) }

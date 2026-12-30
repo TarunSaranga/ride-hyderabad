@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import { Fresh, KNOWN, NEW, SEATED } from '../src/traffic/fresh.ts'
 import { Metro, Rolling } from '../src/traffic/metro.ts'
 import { Net } from '../src/traffic/net.ts'
-import { SIGNALS } from '../src/traffic/places.ts'
+import { LINES, SIGNALS } from '../src/traffic/places.ts'
 import { Signals } from '../src/traffic/signals.ts'
 import { MODE, TrafficSim } from '../src/traffic/sim.ts'
 import { TYPES } from '../src/traffic/types.ts'
@@ -24,7 +24,7 @@ test('somebody gets into an auto: same vehicle, same number', { skip: !worldFile
 })
 const decks = new URL('../public/world/decks.json', import.meta.url)
 test('the sound of a train ends with the train, also when the clock jumps', { skip: !existsSync(decks) }, () => {
-  const j = JSON.parse(readFileSync(decks, 'utf8')), m = new Metro((j.decks ?? j).find((d: any) => d.kind === 'metro').pts), live = new Set<number>(); let next = 1, begun = 0
+  const j = JSON.parse(readFileSync(decks, 'utf8')), m = new Metro((j.decks ?? j).find((d: any) => d.kind === 'metro').pts, { ...LINES[0], stations: [0, 1, 2, 3] }), live = new Set<number>(); let next = 1, begun = 0
   const a = { loopAt: () => { live.add(next); begun++; return next++ }, move: (h: number) => assert.ok(live.has(h)), level: (h: number) => assert.ok(live.has(h)), stop: (h: number) => assert.ok(live.delete(h), 'stopped twice') }, r = new Rolling()
   const heard = (hour: number, t: number, x: number, z: number) => { const all = m.update(t, hour); r.step(all, a, x, z); const near = all.filter(q => Math.hypot(q.x - x, q.z - z) < 330).length; assert.equal(live.size, near, `${live.size} sounds for ${near} trains at ${t.toFixed(1)} s`); assert.equal(r.count, near) }
   const end = m.point(40, 0), x = end.x, z = end.z; for (let k = 0; k < 6000; k++) heard(18, 1000 + k / 4, x, z); const b = begun; for (let k = 0; k < 40; k++) heard(k & 1 ? 9 : 21, 2500 + k * 37, x, z); heard(18, 9000, 1e6, 1e6); assert.ok(b > 3 && begun > b, `trains heard ${b}, ${begun}`); assert.equal(live.size, 0)

@@ -6,7 +6,7 @@ import { bind, signalState, walkState } from '../src/traffic/api.ts'
 import { dressPlate } from '../src/traffic/looks.ts'
 import { Metro, CAR } from '../src/traffic/metro.ts'
 import { Net } from '../src/traffic/net.ts'
-import { SIGNALS } from '../src/traffic/places.ts'
+import { LINES, SIGNALS } from '../src/traffic/places.ts'
 import { LIGHT, Signals } from '../src/traffic/signals.ts'
 import { MODE, TAG, TrafficSim, WHY } from '../src/traffic/sim.ts'
 import { K, mixAt, TYPES, busyOn } from '../src/traffic/types.ts'
@@ -51,15 +51,17 @@ test('rain slows traffic and two-wheelers take shelter', () => {
   const [a, da] = mean(0), [b, db] = mean(1); assert.ok(b < a * 0.93, `dry ${a.toFixed(2)} wet ${b.toFixed(2)}`); assert.equal(da, 0); assert.ok(db > 0, 'nobody took shelter')
 })
 test('buses stop at marked stops', { skip: !net }, () => { const s = new TrafficSim(net!, new Signals(net!), 10); const m = marks(s); assert.ok(m.stops >= 8, 'stops ' + m.stops); assert.ok(m.shelters > 20) })
+/** The piece of the Blue Line in HITEC City's own file: public/world/decks.json ends before Peddamma Gudi. */
+const HITEC = { ...LINES[0], stations: [0, 1, 2, 3] }
 test('trains keep left, stop at the platforms and never meet', { skip: !worldFile }, () => {
-  const m = new Metro(world('decks.json').find((d: any) => d.kind === 'metro').pts), stood = new Set<number>(); let last = new Map<number, number>()
+  const m = new Metro(world('decks.json').find((d: any) => d.kind === 'metro').pts, HITEC), stood = new Set<number>(); let last = new Map<number, number>()
   for (let t = 0; t < 1500; t += 0.5) { const l = m.update(t + 5000, 18), now = new Map<number, number>(); for (const a of l) { if (a.station >= 0) { stood.add(a.station); assert.ok(Math.abs(a.s - m.at[a.station]) < 0.6) } const p = last.get(a.id); if (p !== undefined) assert.ok(Math.abs(a.s - p) <= 16.6 * 0.5 + 0.1, 'a train jumped'); now.set(a.id, a.s); for (const b of l) if (a !== b && a.dir === b.dir) assert.ok(Math.abs(a.s - b.s) > CAR.L * 3 + 20, `trains ${a.id} and ${b.id} too close`) } last = now }
   assert.equal(stood.size, 4); assert.equal(m.update(9000, 2).length, 0)
 })
 test('trains: every 3 min 40 s in the peak, 5 min 20 s otherwise, doors open only at a stand, the last ones finish their round', { skip: !worldFile }, () => {
-  const line = world('decks.json').find((d: any) => d.kind === 'metro').pts, gone = (hour: number, secs: number) => { const m = new Metro(line), at: number[] = []; let was = -1; for (let t = 7000; t < 7000 + secs; t += 0.5) { const q = m.update(t, hour).find(a => a.station === 1 && a.dir === -1); for (const a of m.trains) { assert.ok(a.open === 0 || a.station >= 0 && a.v === 0, 'doors open under way'); assert.ok(!a.doors || a.left > 3) } if (q && q.id !== was) { was = q.id; at.push(t) } } return at }
+  const line = world('decks.json').find((d: any) => d.kind === 'metro').pts, gone = (hour: number, secs: number) => { const m = new Metro(line, HITEC), at: number[] = []; let was = -1; for (let t = 7000; t < 7000 + secs; t += 0.5) { const q = m.update(t, hour).find(a => a.station === 1 && a.dir === -1); for (const a of m.trains) { assert.ok(a.open === 0 || a.station >= 0 && a.v === 0, 'doors open under way'); assert.ok(!a.doors || a.left > 3) } if (q && q.id !== was) { was = q.id; at.push(t) } } return at }
   const gaps = (a: number[]) => a.slice(1).map((v, k) => v - a[k]); for (const v of gaps(gone(9, 1800)).slice(1)) assert.ok(Math.abs(v - 220) < 1.1, 'peak ' + v); for (const v of gaps(gone(13, 2400)).slice(1)) assert.ok(Math.abs(v - 320) < 1.1, 'off peak ' + v)
-  const m = new Metro(line); let hour = 22.9; for (let t = 0; t < 1500; t++) { hour = Math.min(23.2, 22.9 + t / 400); m.update(100 + t, hour); if (t === 200) assert.ok(m.trains.length > 0, 'vanished at closing time') } assert.equal(m.trains.length, 0)
+  const m = new Metro(line, HITEC); let hour = 22.9; for (let t = 0; t < 1500; t++) { hour = Math.min(23.2, 22.9 + t / 400); m.update(100 + t, hour); if (t === 200) assert.ok(m.trains.length > 0, 'vanished at closing time') } assert.equal(m.trains.length, 0)
 })
 test('number plates: invented, right pattern and colours', () => {
   const P = new Uint8Array(64), A = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', read = () => Array.from(P.slice(8, 20), c => A[c] ?? ' ').join(''); for (let i = 0; i < 300; i++) { dressPlate(P, 0, TYPES[K.HATCH], i / 300, 0, false); assert.match(read(), /^[A-Z]{2}\d\d [A-Z]{2} \d{4}$/); dressPlate(P, 0, TYPES[K.SCOOTER], i / 300, 0, true); assert.match(read(), /^[A-Z]{2}\d\d {2}[A-Z]{2}\d{4}$/) }

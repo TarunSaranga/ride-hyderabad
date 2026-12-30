@@ -1,0 +1,34 @@
+{
+  "id": "road-2-footbridge",
+  "note": "Model: src/landmarks/road-2-footbridge/index.ts.",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Ends of the walkway",
+      "value": "(4751.1, 1573.8) and (4760.9, 1597.8)",
+      "evidence": "measured",
+      "source": "OpenStreetMap (ODbL), way/913449488, Cinemax Foot Over"
+    },
+    {
+      "what": "Green lattice, boards on both faces, lamps on top, white shaft with a stepped cap at the south end, columns at the kerbs and in the divider",
+      "value": "",
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), 806744140257255 (11 July 2020), 1146769972767498 and 130117392960446 (May 2022)"
+    },
+    {
+      "what": "Height of the boards over the walkway",
+      "value": 5,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "the same photos, scaled by the length"
+    }
+  ],
+  "guess": [
+    "tubes of the lattice",
+    "pictures on the boards are the game's own"
+  ],
+  "unknown": [
+    "covered stairs on the north side: the game has the plain stairs of the map"
+  ]
+}
