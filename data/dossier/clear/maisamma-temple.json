@@ -1,0 +1,45 @@
+{
+ "id": "maisamma-temple",
+ "why": "the hall, its plinth, awning and the two columns",
+ "source": "src/landmarks/maisamma-temple/index.ts",
+ "plants": [
+  [
+   [
+    6434.4,
+    6986.7
+   ],
+   [
+    6452.2,
+    6989.3
+   ],
+   [
+    6449.8,
+    7005.1
+   ],
+   [
+    6432.0,
+    7002.5
+   ]
+  ]
+ ],
+ "props": [
+  [
+   [
+    6434.4,
+    6986.7
+   ],
+   [
+    6452.2,
+    6989.3
+   ],
+   [
+    6449.8,
+    7005.1
+   ],
+   [
+    6432.0,
+    7002.5
+   ]
+  ]
+ ]
+}

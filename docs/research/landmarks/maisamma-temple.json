@@ -1,0 +1,56 @@
+{
+ "id": "maisamma-temple",
+ "osm": [
+  "way/1122033441"
+ ],
+ "iouGate": false,
+ "note": "OpenStreetMap draws the outline 15 by 11 m, partly on the road; the model stands 3 m further back, where the height map of 2023 has the roof. Photos were looked at only.",
+ "parts": [
+  {
+   "name": "hall",
+   "osm": "way/1122033441",
+   "height": 4,
+   "outline": false,
+   "evidence": "estimated",
+   "source": "https://commons.wikimedia.org/wiki/File:Streetviews_around_Karwan_Road_(19980).jpg"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Name",
+   "value": "Darbar Maisamma Temple ('matha temple' on OpenStreetMap)",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/1122033441 and Overture Maps' place beside it"
+  },
+  {
+   "what": "Hall",
+   "value": "A low hall behind wire grilles on a painted plinth, gods between golden pillars over the door, small shrines along the roof",
+   "evidence": "measured",
+   "source": "https://commons.wikimedia.org/wiki/File:Streetviews_around_Karwan_Road_(19980).jpg"
+  },
+  {
+   "what": "Awning, railing, footpath, columns with lions",
+   "value": "Blue corrugated sheet, blue pipes, red and grey tiles",
+   "evidence": "measured",
+   "source": "https://commons.wikimedia.org/wiki/File:Streetviews_around_Karwan_Road_(58830).jpg"
+  },
+  {
+   "what": "Tower on the roof",
+   "value": "Four storeys in pink, green and blue",
+   "evidence": "estimated",
+   "source": "https://commons.wikimedia.org/wiki/File:Streetviews_around_Karwan_Road_(58830).jpg"
+  },
+  {
+   "what": "Heights: plinth, roof, top of the tower",
+   "value": "1.2, 4.0 and 12.6 m",
+   "evidence": "estimated",
+   "source": "by eye against people and scooters on the same photos"
+  },
+  {
+   "what": "Back and inside",
+   "value": "plain walls, one shrine",
+   "evidence": "guess",
+   "source": "seen on no photo"
+  }
+ ]
+}

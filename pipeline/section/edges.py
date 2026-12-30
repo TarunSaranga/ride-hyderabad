@@ -9,7 +9,7 @@ The pictures come from Mapillary (CC BY-SA 4.0): looked at, never shipped, not i
 edges.json, all optional, is used by the ground (ground_polys.py, ground_paint.py) and by the street furniture (streets.py):
   "seen"   [{"line": [[x, z], ...], "left": w, "right": w}]      what was seen along a road, left and right in the direction of `line`: 0 bare earth without a kerb, a number: a footpath so many
                                                                 metres wide; left out: not seen
-  "old"    [name of a road]           main roads with light, worn, patched tarmac and no lines on it
+  "old"    [name of a road]           main roads with light, worn, patched tarmac and no lines on it; [name, [x0, z0, x1, z1]] for the part of a road inside a box
   "green"  [name of a road]           main roads with grass or a hedge right behind the kerb, such as an expressway and its service roads: no bare earth, no posts with cables
   "share"  {class of road: share}     how much of the other roads' edges have a footpath (default: SHARE)
   "roads"  {name of a road: share}    the same for one main road, where photos along it were counted but do not tell every piece
@@ -53,7 +53,9 @@ def bare(e, rule):
 
 def old(e):
     """Is this a main road of old tarmac without lines?"""
-    return e['name'] in KNOWN.get('old', ()) and e['cls'] in ('primary', 'secondary', 'tertiary')
+    if e['cls'] not in ('primary', 'secondary', 'tertiary'): return False
+    def here(q): (x, z), = shapely.get_coordinates(LineString(e['p']).interpolate(.5, normalized=True)); return q[1][0] <= x <= q[1][2] and q[1][1] <= z <= q[1][3]
+    return any(e['name'] == (q if isinstance(q, str) else q[0]) and (isinstance(q, str) or here(q)) for q in KNOWN.get('old', ()))
 
 
 def green(e):

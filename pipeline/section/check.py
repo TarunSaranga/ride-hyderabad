@@ -33,6 +33,8 @@ def main():
     R = js('roads'); N = np.array(R['nodes'], float); S = seam.sides(); mine = np.flatnonzero(N[:, 3].astype(int) & seam.EDGE); play = shapely.box(PX0, PZ0, PX1, PZ1); theirs = []
     for s in S: n = np.array(s('roads')['nodes'], float); theirs.append(n[n[:, 3].astype(int) & seam.EDGE > 0])
     T = np.vstack(theirs) if theirs else np.zeros((0, 4)); line = shapely.boundary(seam.built()); on = [i for i in mine if S and line.distance(Point(N[i, 0], N[i, 2])) < seam.SHORT]
+    ends = lambda x, z: any(abs(v - at) < .02 and not shapely.contains_xy(seam.built(), *(np.array([x, z]) + n)) for v, at, n in ((x, PX0, (-1, 0)), (x, PX1, (1, 0)), (z, PZ0, (0, -1)), (z, PZ1, (0, 1))))
+    on = [i for i in on if not ends(N[i, 0], N[i, 2])]      # a road that leaves our box a few metres past the neighbour's corner has nobody to meet yet (Tappachabutra's south-west corner)
     d = [np.abs(T[:, [0, 2]] - N[i, [0, 2]]).max(1) for i in on]; lost = [N[i, [0, 2]].tolist() for i, q in zip(on, d) if not ((q < .3) & (np.abs(T[:, 1] - N[i, 1]) < 1)).any()]; say(len(lost) <= .05 * len(on), f'roads that go through at the borders: {len(on) - len(lost)} of {len(on)}', 'without a partner:', lost[:8])
     dy = [float(np.abs(T[q.argmin(), 1] - N[i, 1])) for i, q in zip(on, d) if q.min() < .3]; say(max(dy, default=0) < .03, f'steps in the road there: at most {max(dy, default=0) * 100:.1f} cm')
     h = np.frombuffer(seam.raw(f'{WORLD}/height.bin'), '<i2').reshape(NZ, NX) / 100.; q, own_ = seam.heights()[:2]; e = float(np.abs(h - q)[own_].max(initial=0)); say(e < .011, f'heights inside the neighbours\' borders: off by at most {e * 100:.1f} cm')

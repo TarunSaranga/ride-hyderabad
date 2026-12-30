@@ -1,0 +1,45 @@
+{
+ "id": "toli-masjid",
+ "why": "the hall, the terrace with tank and grave, the steps",
+ "source": "src/landmarks/toli-masjid/index.ts",
+ "plants": [
+  [
+   [
+    5960.7,
+    6992.9
+   ],
+   [
+    5958.8,
+    7022.9
+   ],
+   [
+    5916.9,
+    7020.3
+   ],
+   [
+    5918.7,
+    6990.4
+   ]
+  ]
+ ],
+ "props": [
+  [
+   [
+    5960.7,
+    6992.9
+   ],
+   [
+    5958.8,
+    7022.9
+   ],
+   [
+    5916.9,
+    7020.3
+   ],
+   [
+    5918.7,
+    6990.4
+   ]
+  ]
+ ]
+}
