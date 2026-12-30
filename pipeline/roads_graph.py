@@ -8,7 +8,7 @@ from shapely import STRtree, LineString, Point, Polygon, points as mkpoints
 import shapely
 
 HW = {'motorway': 'trunk', 'trunk': 'trunk', 'primary': 'primary', 'secondary': 'secondary', 'tertiary': 'tertiary', 'unclassified': 'residential', 'residential': 'residential',
-      'living_street': 'residential', 'service': 'service', 'track': 'service', 'motorway_link': 'link', 'primary_link': 'link', 'secondary_link': 'link', 'tertiary_link': 'link',
+      'living_street': 'residential', 'service': 'service', 'track': 'service', 'motorway_link': 'link', 'trunk_link': 'link', 'primary_link': 'link', 'secondary_link': 'link', 'tertiary_link': 'link',
       'footway': 'foot', 'path': 'foot', 'steps': 'foot', 'pedestrian': 'foot', 'cycleway': 'foot'}
 RANK = {'trunk': 0, 'primary': 1, 'secondary': 2, 'link': 3, 'tertiary': 4, 'residential': 5, 'service': 6, 'foot': 7}
 KMH = {'trunk': 80, 'primary': 60, 'secondary': 50, 'tertiary': 40, 'link': 40, 'residential': 30, 'service': 20, 'foot': 5}   # where OSM has no maxspeed
@@ -389,7 +389,7 @@ def beside_ramps(E, pos, c):
     bad = settle(E, pos, job, node)
     c('roads moved out from under ramps:', n, 'nodes moved', len(node), 'ends mended', bad)
 
-STATIONS = (854204711,)
+STATIONS = (854204711, *getattr(own('facts'), 'OVERHEAD', ()))      # stations over a road that are mapped as plain buildings; a section names its own in facts.py
 def squeeze(E, c):
     """Widths that really fit: never into a neighbouring carriageway, never into a mapped building."""
     B = []

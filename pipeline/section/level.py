@@ -9,14 +9,18 @@ FACTS = own('facts')
 BLEND = 52.      # metres over which the ground passes from the neighbours' heights to ours
 
 def water(W):
-    """Lakes that a border cuts have one level, the neighbour's; what lies inside its borders is in its own tables."""
-    R = seam.built(); out = []
-    theirs = [(shapely.Polygon(w['rings'][0]).buffer(0), w) for s in seam.sides() for w in s('water')]
+    """Lakes that a border cuts have one level, the neighbour's; what lies inside its borders is in its own tables. Where the neighbour already draws such a lake on beyond the border, its
+    water stands here too, even if the satellite saw a dry bed: half a lake would end in a straight line."""
+    R = seam.built(); out = []; own_ = shapely.box(PX0, PZ0, PX1, PZ1)
+    theirs = [(shapely.Polygon(w['rings'][0], w['rings'][1:]).buffer(0), w) for s in seam.sides() for w in s('water')]
+    on = [dict(name=o['name'], y=o['y'], raw=o['y'], bank=o['y'], poly=g, bed=g, given=True) for g, o in theirs if not R.is_empty and g.difference(R.buffer(.01)).intersection(own_).area > 60]
+    for w in on: print(f"    {w['name']} goes on from next door, level {w['y']}")
     for w in W:
+        if any(w['bed'].intersection(o['poly']).area > .3 * w['bed'].area for o in on): continue
         if R.is_empty or not w['poly'].intersects(R): out.append(w); continue
         q = w['poly'].difference(R.buffer(.01)); hit = sorted(((g.intersection(w['bed'].buffer(2)).area, o['y']) for g, o in theirs if g.intersects(w['bed'].buffer(2))), reverse=True); w = dict(w, y=hit[0][1] if hit else w['y'])
         if q.area > 60: out.append(dict(w, poly=q)); print(f"    {w['name']} goes on beyond the border, level {w['y']}")
-    return out
+    return on + out
 
 def known(E):
     """Heights of the neighbours' roads, vertex by vertex: they are not solved again."""
@@ -56,6 +60,10 @@ def pins(E, e, p):
             u = np.hypot(*(d['p'][k] - d['p'][m])); g = (d['y'][k] - d['y'][m]) / u; q = range(1, min(3, len(p))) if e['a'] == n else range(len(p) - 2, max(len(p) - 4, -1), -1)
             for i in q: a = min(i, len(p) - 2); s = sc[i] if e['a'] == n else sc[-1] - sc[i]; out.append((a, float(i - a), float(d['y'][k] + g * s), 8000.))
     return out
+
+def metro(g, under, given, c):
+    from . import metro as line
+    return line.build(g, under, given, c)
 
 def survey(): return FACTS.survey() if hasattr(FACTS, 'survey') else []
 
