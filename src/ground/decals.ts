@@ -2,7 +2,8 @@
 // same draw call. guess: how many there are is by eye from street photos, not a survey; every place is drawn from the edge number.
 import { Rng, hash2 } from '../core/rng.ts'
 import { OV, TILE, type GroundMesh, type Locator } from './build.ts'
-export interface DecalEdge { pts: [number, number, number][]; w: number; cls: string; surf: number; oneway: boolean; flat: boolean; a: number; b: number }
+/** A road as the maker of the ground gets it with a tile (roads.ts). */
+export interface TileRoad { /** number in the graph: chance is drawn from it */ id: number; tone: number; pts: [number, number, number][]; w: number; cls: string; surf: number; oneway: boolean; flat: boolean; a: number; b: number }
 interface Rate { patch: number; trench: number; manhole: number; crack: number; croc: number; stain: number; dust: number; grate: number }
 /** Mean metres between two of a kind. */
 const MAIN: Rate = { patch: 70, trench: 210, manhole: 85, crack: 34, croc: 130, stain: 30, dust: 24, grate: 40 }
@@ -25,10 +26,10 @@ export class Sheet {
   mesh(): GroundMesh { return { nv: this.nv, pos: new Float32Array(this.pos), nrm: new Int8Array(this.nrm), a: new Uint8Array(this.a), b: new Uint16Array(this.b), c: new Uint16Array(this.c), index: new Uint32Array(this.index) } }
 }
 /** All decals whose middle lies in tile (i, j). */
-export function decals(edges: DecalEdge[], ids: number[], i: number, j: number, at: Locator): GroundMesh {
+export function decals(roads: readonly TileRoad[], i: number, j: number, at: Locator): GroundMesh {
   const s = new Sheet(), x0 = i * TILE, z0 = j * TILE
-  for (const id of ids) {
-    const e = edges[id], r = RATES[e.cls]; if (!r || !e.flat || e.surf > 3) continue // earth tracks have neither tar nor manholes
+  for (const e of roads) {
+    const id = e.id, r = RATES[e.cls]; if (!r || !e.flat || e.surf > 3) continue // earth tracks have neither tar nor manholes
     const cum = [0]; for (let k = 1; k < e.pts.length; k++) cum.push(cum[k - 1] + Math.hypot(e.pts[k][0] - e.pts[k - 1][0], e.pts[k][2] - e.pts[k - 1][2]))
     const L = cum[cum.length - 1], half = e.w / 2
     const put = (kind: number, every: number, salt: number, size: (g: Rng) => { l: number; w: number; side: number; turn?: number; lift?: number; hair?: boolean }) => {

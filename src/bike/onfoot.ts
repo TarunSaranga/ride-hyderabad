@@ -1,8 +1,10 @@
 // The player off the bike: walks, runs, steps up kerbs, is stopped by walls, cars and people, punches, and swings a baseball bat. The body is posed
 // by the same skeleton as on the bike (rig.ts); feet stand still on the road while the body moves over them. Pure numbers, no three.js.
+// How he stands, walks and runs comes from recordings (stride.ts) as soon as the crowd has loaded them; until then, in the air and while he fights, it is worked out here.
 // guess: speeds, poses and times are what looks and feels right in a game, not a measured film.
-import { B, SAVED, type Rig } from './rig.ts'
+import { ARM, B, SAVED, type Rig } from './rig.ts'
 import { hand } from './getup.ts'
+import type { Stride } from './stride.ts'
 const clamp = (v: number, a: number, b: number) => v < a ? a : v > b ? b : v, ease = (t: number) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t) }, mix = (a: number, b: number, k: number) => a + (b - a) * k
 export const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 export const JOG = 2.4, RUN = 5.4, R = .28, /** highest kerb or step he walks up, m */ STEP = .45, /** the bat: length, m */ BAT = .84, /** from the middle of the body to where the barrel lands */ REACH = 1.75
@@ -45,8 +47,9 @@ export class OnFoot {
   private amp = 0; private phase = 0; private pace = .5; private mx = 0; private mz = -1; private foot = [0, 0]; private lean = 0; private breath = 0; private lx = 0; private lz = 0; private turn = 0
   /** the pose he came with, in the frame of the body, and how much of it is left */ readonly from = new Float64Array(SAVED); left = 0
   /** the bat in the frame of the body: middle of the right hand, way of the barrel, how much of it is in the hand */ readonly bat = { x: 0, y: 0, z: 0, dx: 0, dy: 1, dz: 0, held: 0 }
+  /** the recorded walk, if there is one; m/s he means to go, and which way; he may go another way than he faces */ stride: Stride | null = null; goal = 0; course = 0; askew = false; /** how much of the pose is worked out here instead, 0..1: with the bat in full swing; in the air */ private brace = 0; private fly = 0; private S1 = new Float64Array(SAVED); private S2 = new Float64Array(SAVED)
   private H = new Float64Array(9); private K = new Float64Array(9); private o = [0, 0]
-  start(x: number, y: number, z: number, yaw: number, cam = yaw) { this.on = true; this.x = this.lx = x; this.y = y; this.z = this.lz = z; this.yaw = yaw; this.cam = cam; this.vx = this.vz = this.vy = this.speed = this.amp = this.phase = this.shove = this.turn = 0; this.swing = -1; this.stick = this.guard = this.dash = 0; this.air = false; this.struck = true; this.queued = false; this.foot[0] = this.foot[1] = 0 }
+  start(x: number, y: number, z: number, yaw: number, cam = yaw) { this.on = true; this.x = this.lx = x; this.y = y; this.z = this.lz = z; this.yaw = yaw; this.cam = cam; this.vx = this.vz = this.vy = this.speed = this.amp = this.phase = this.shove = this.turn = 0; this.swing = -1; this.stick = this.guard = this.dash = 0; this.air = false; this.struck = true; this.queued = false; this.foot[0] = this.foot[1] = this.brace = this.fly = this.goal = 0; this.stride?.start(yaw) }
   /** Bat out, or back where it was. */
   draw(on = this.want === 0) { if (this.swing >= 0) return; this.want = on ? 1 : 0 }
   /** With the bat in the hand it swings, with empty hands he punches. Pressed during a blow the next one follows. */
@@ -62,7 +65,7 @@ export class OnFoot {
     const fist = this.swing > 2, land = fist ? LAND : BLOW, runs = this.speed > 3.2 ? 0 : 1; this.guard = clamp(this.guard + (fist || this.hot > 0 && !this.want && this.out <= 0 && runs ? dt / .10 : -dt / .35), 0, 1)
     let blow = false; if (this.swing >= 0) { const was = this.t; if (this.stick > 0) this.stick -= dt; else this.t += dt; if (!this.struck && was < land && this.t >= land) this.struck = blow = true; if (this.t >= (fist ? PUNCH : SWING)) this.swing = -1 }
     let a = w.ahead, r = w.right; const l = Math.hypot(a, r), busy = this.swing >= 0; if (l > 1) { a /= l; r /= l } const go = Math.min(1, l) * (busy ? 1.1 : w.run ? RUN : JOG) * (w.lock && w.ahead < 0 ? .6 : 1)
-    const dir = this.cam + (l > .05 ? Math.atan2(r, a) : 0), tx = Math.sin(dir) * go * +(l > .05), tz = -Math.cos(dir) * go * +(l > .05)
+    this.goal = l > .05 ? go : 0; this.askew = w.lock || busy; const dir = this.cam + (l > .05 ? Math.atan2(r, a) : 0), tx = Math.sin(this.course = dir) * go * +(l > .05), tz = -Math.cos(dir) * go * +(l > .05)
     // shoes on the road: he gets going and stops within a step
     if (!this.air) { const k = (l > .05 ? 13 : 16) * dt, ex = tx - this.vx, ez = tz - this.vz, d = Math.hypot(ex, ez); if (d <= k) { this.vx = tx; this.vz = tz } else { this.vx += ex / d * k; this.vz += ez / d * k } }
     const aim = face === face ? face : w.lock ? this.cam : l > .05 && !busy ? dir : this.yaw, D = wrap(aim - this.yaw) * (1 - Math.exp(-dt * (busy ? 18 : 11))), top = (busy ? 14 : 9) * dt; this.yaw = wrap(this.yaw + clamp(D, -top, top)); this.turn += (clamp(D / dt, -3, 3) - this.turn) * (1 - Math.exp(-dt * 8))
@@ -97,9 +100,9 @@ export class OnFoot {
   }
   /** Once a frame: how the legs go, from the way the body really went. */
   walk(dt: number, W: FootWorld) {
-    if (dt <= 0) return; const mx = this.x - this.lx, mz = this.z - this.lz, m = Math.hypot(mx, mz), v = m / dt, s = Math.sin(this.yaw), c = Math.cos(this.yaw); this.lx = this.x; this.lz = this.z; this.breath += dt; if (m > 2) return
+    if (dt <= 0) return; const mx = this.x - this.lx, mz = this.z - this.lz, m = Math.hypot(mx, mz), v = m / dt, s = Math.sin(this.yaw), c = Math.cos(this.yaw); this.lx = this.x; this.lz = this.z; this.breath += dt; this.stride?.move(dt, this); this.brace = clamp(this.brace + (this.swing >= 0 && this.swing < 3 ? dt : -dt) / .10, 0, 1); this.fly = clamp(this.fly + (this.air ? dt : -dt) / .14, 0, 1); if (m > 2) return
     this.amp += (Math.min(1, v / .9) - this.amp) * (1 - Math.exp(-dt * 11)); if (m > 1e-5) { const k = 1 - Math.exp(-dt * 13); this.mx += ((mx * c + mz * s) / m - this.mx) * k; this.mz += ((-mx * s + mz * c) / m - this.mz) * k }
-    this.pace += (clamp(.30 + .16 * v, .32, 1.02) - this.pace) * (1 - Math.exp(-dt * 10)); this.phase = (this.phase + m / (2 * this.pace)) % 1; this.lean += (clamp(v - 1.5, 0, 4) * .055 - this.lean) * (1 - Math.exp(-dt * 7)); this.left = Math.max(0, this.left - dt / .38)
+    this.pace += (clamp(.30 + .16 * v, .32, 1.02) - this.pace) * (1 - Math.exp(-dt * 10)); this.phase = this.stride ? this.stride.pair - Math.floor(this.stride.pair) : (this.phase + m / (2 * this.pace)) % 1; this.lean += (clamp(v - 1.5, 0, 4) * .055 - this.lean) * (1 - Math.exp(-dt * 7)); this.left = Math.max(0, this.left - dt / .38)
     for (let q = 0; q < 2; q++) { const k = q ? 1 : -1, h = W.ground.at(this.x + c * .13 * k + s * .13, this.z + s * .13 * k - c * .13, this.y + .3).y - this.y; this.foot[q] += ((Math.abs(h) < .3 ? h : 0) - this.foot[q]) * (1 - Math.exp(-dt * 16)) }
   }
   /** Where hands and bat are now. */
@@ -114,11 +117,8 @@ export class OnFoot {
   private fists(): Float64Array {
     const G = this.G; for (let i = 0; i < 8; i++) G[i] = GUARD[i]; if (this.swing > 2) { const S = P3[this.swing - 3]; let i = 1; while (i < S.length - 1 && S[i][0] < this.t) i++; const a = S[i - 1], b = S[i], k = clamp((this.t - a[0]) / (b[0] - a[0]), 0, 1), u = i === 2 ? k * k * (2 - k) : ease(k); for (let j = 0; j < 8; j++) G[j] = mix(a[1][j], b[1][j], u) } else { const s = Math.sin(this.breath * 5.2) * .008; G[1] += s; G[4] -= s } return G
   }
-  /** The body in its own frame: it stands at (x, y, z), turned by yaw, forward is -z. `look`: pitch of the head. */
-  pose(g: Rig, look = 0, eyes = false) {
-    const w = this.amp * +!this.air, S = this.pace, run = clamp((this.speed - 2.6) / 2, 0, 1), H = this.hold(), reach = this.out > 0 || this.want ? 1 : 0, up = ease(this.guard) * (1 - reach), F = this.fists(), sw = this.swing >= 0 && this.swing < 3 ? 1 : up, bob = Math.cos(this.phase * 4 * Math.PI), idle = Math.sin(this.breath * 1.6) * .004 * (1 - w)
-    // through his own eyes the hands come up into the picture and the barrel points ahead
-    if (eyes && reach) { const k = this.swing < 0 ? 1 : clamp(Math.max(1 - this.t / .1, (this.t - SWING + .12) / .12), 0, 1); H[0] += .10 * k; H[1] += mix(.24, .13, k); H[2] -= mix(.17, .27, k); H[3] = mix(H[3], -.10, k); H[4] = mix(H[4], .60, k); H[5] = mix(H[5], -.79, k) }
+  /** Trunk and legs, worked out: hips over the feet, feet by the clock of the step. */
+  private legs(g: Rig, look: number, w: number, S: number, run: number, H: Float64Array, F: Float64Array, reach: number, up: number, sw: number, bob: number, idle: number) {
     // the hips sink with the length of the stride: the leg behind has to reach the road
     const hy = .915 - w * (.045 + .03 * run) - w * bob * mix(.012, .03, run) - sw * .05 + idle, roll = w * .03 * Math.sin(this.phase * 2 * Math.PI), tw = H[6] * reach + F[6] * up, bend = H[7] * reach + F[7] * up
     g.trunk(w * .015 * Math.sin(this.phase * 2 * Math.PI), hy, .01, -.02 - w * .03 - this.lean * .6, tw * .3 + w * .10 * Math.cos(this.phase * 2 * Math.PI), roll, -.04 - this.lean + bend, tw - w * .13 * Math.cos(this.phase * 2 * Math.PI) * (1 - sw), -roll); g.head(-.03 - this.lean * .3 + look, 0, 0)
@@ -127,11 +127,21 @@ export class OnFoot {
       let bx = mix(k * (wide + .015), k * wide - this.mx * r * S, w), by = .004 + this.foot[q] + w * lift * mix(.10, .26, run), bz = mix(-.135 + fwd, -.135 - this.mz * r * S, w), tilt = mix(0, down ? Math.min(0, .1 - r) * 1.1 : mix(-.6, .05, ease((f - stay) / .3)) - .15 * lift * run, w); if (this.air) { by = .10; tilt = -.4; bz = -.1 + k * .08; bx = k * .13 }
       g.leg(q, bx, by, bz, tilt, .10, .12)
     }
+  }
+  /** The body in its own frame: it stands at (x, y, z), turned by yaw, forward is -z. `look`: pitch of the head. */
+  pose(g: Rig, look = 0, eyes = false) {
+    const w = this.amp * +!this.air, S = this.pace, run = clamp((this.speed - 2.6) / 2, 0, 1), H = this.hold(), reach = this.out > 0 || this.want ? 1 : 0, up = ease(this.guard) * (1 - reach), F = this.fists(), sw = this.swing >= 0 && this.swing < 3 ? 1 : up, bob = Math.cos(this.phase * 4 * Math.PI), idle = Math.sin(this.breath * 1.6) * .004 * (1 - w)
+    // through his own eyes the hands come up into the picture and the barrel points ahead
+    if (eyes && reach) { const k = this.swing < 0 ? 1 : clamp(Math.max(1 - this.t / .1, (this.t - SWING + .12) / .12), 0, 1); H[0] += .10 * k; H[1] += mix(.24, .13, k); H[2] -= mix(.17, .27, k); H[3] = mix(H[3], -.10, k); H[4] = mix(H[4], .60, k); H[5] = mix(H[5], -.79, k) }
+    const R = this.stride, own = R ? Math.max(ease(this.brace), up, ease(this.fly)) : 1; if (own > 0) this.legs(g, look, w, S, run, H, F, reach, up, sw, bob, idle)
+    let rec = 0; if (R && own < 1) { if (own > 0) g.save(this.S1); R.lay(g, look); g.save(this.S2); g.blend(this.S1, ease(own)); rec = 1 } const W1 = this.S2
     // arms against the legs; elbows bend when he runs
     const swing = (k: number) => { const s = Math.cos(this.phase * 2 * Math.PI) * k * w, e = mix(0, 1, run); return [k * mix(.24, .23, e), mix(.90, 1.10, e) + Math.abs(s) * mix(.02, .10, e), -.05 - s * mix(.20, .26, e) - e * .16] as const }
-    const L = swing(-1), Q = swing(1), two = reach ? ease(H[8] * 1.6) : 0, b = this.bat
+    let L: ArrayLike<number> = swing(-1), Q: ArrayLike<number> = swing(1); if (rec && !eyes) { const l = B.hand * 3, r = (B.hand + ARM) * 3; L = W1.subarray(l, l + 3); Q = W1.subarray(r, r + 3) } const two = reach ? ease(H[8] * 1.6) : 0, b = this.bat
+    if (rec && reach) { H[1] += (g.P[1] - .93) * (1 - own); if (this.swing < 0) H[2] += (Q[2] + .15) * .35 * w } // the bat goes with the body
     if (reach) { const u = this.want || this.out > .45 ? 1 : ease(this.out / .45), near = this.out < .45 ? ease(this.out / .45) : 1, gx = mix(Q[0], H[0], near * u), gy = mix(Q[1], H[1], near * u), gz = mix(Q[2], H[2], near * u); if (near > .35) g.arm(1, gx, gy, gz, -H[3], -H[4], -H[5], 0); else hand(g, 1, gx, gy, gz); b.x = gx; b.y = gy; b.z = gz; b.dx = H[3]; b.dy = H[4]; b.dz = H[5]; b.held = this.out >= .45 ? 1 : 0 } else { const o = this.lift(F[5]), e = eyes ? 1 - o : 0; hand(g, 1, mix(Q[0], F[3] + e * .09, up), mix(Q[1], F[4] - e * .10 + o * this.aimY, up), mix(Q[2], F[5] - e * .17, up), .35, mix(-.4, -1, up), mix(.85, .25, up), up); b.held = 0 }
     if (two > .5) g.arm(0, H[0] - H[3] * .105, H[1] - H[4] * .105, H[2] - H[5] * .105, -H[3], -H[4], -H[5], 0); else if (up > 0) { const o = this.lift(F[2]), e = eyes ? 1 - o : 0, k = this.swing === 5 ? up : 0; hand(g, 0, mix(L[0], F[0] - e * .09, up), mix(L[1], F[1] - e * .10 + o * this.aimY, up), mix(L[2], F[2] - e * .12, up), mix(.35, 1, k), mix(-.4, mix(-1, -.1, k), up), mix(.85, .25, up), up) } else hand(g, 0, mix(L[0], H[0] - .06, two), mix(L[1], H[1], two), mix(L[2], H[2], two))
-    if (this.left > 0) g.blend(this.from, ease(this.left)); void B
+    if (rec && !eyes) { const k = Math.max(own, reach ? this.out : up) * 3; g.blend(W1, 1 - ease(k), 14, 20); g.blend(W1, 1 - ease(Math.max(own, up, two) * 3), 7, 13) } // arms that have nothing to do swing as they were recorded; through his own eyes a runner's fists would fill the picture
+    if (this.left > 0) g.blend(this.from, ease(this.left))
   }
 }

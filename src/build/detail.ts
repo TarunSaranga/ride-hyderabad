@@ -5,7 +5,7 @@ import { BALC, BLANK, BLIND, cellHash, colType, FRONT, hasPlinth, ledged, lowOf,
 import { between, eave, plinthPanel, roofs, shopsOf, special, type Shop } from './city.ts'
 import { acUnit, at01, balcony, board, frame, hex, lettered, pipes, pt, shade, taste, windowAt, type Taste } from './kit.ts'
 import { parapet, roofKit } from './roofs.ts'
-import { shop, tone } from './shops.ts'
+import { shop, sign, tone } from './shops.ts'
 import { HOUSES, inventedOf, realOf, type Lettering } from './names.ts'
 import { BOARD, smallUv } from './signs.ts'
 import { LV, MODE, type Skin } from './skin.ts'
@@ -62,10 +62,12 @@ function wall(pl: Plan, w: Wall, wi: number, t: Taste, k: Skin, m: Mesher, lod: 
   if (hasPlinth(w)) { if (lod === 2) plinthPanel(k, pl, w); plinth(pl, w, t, k, m, lod, gy) } if (steep) drawFlight(m, steep, lod, gy, at01(w.seed, 1) < 0.5 ? 0x9a958b : 0x86827a, t.metal)
   // Ground storey.
   if (shops.length) {
-    for (const s of shops) shop(k, m, pl, w, t, s, env.names, lod, w.road, gy); y0 = pl.gh; k0 = 1
+    for (const s of shops) shop(k, m, pl, w, t, s, env.names, lod, w.road, gy, roomOver(pl, w, wi, s)); y0 = pl.gh; k0 = 1
     if (lod === 2) for (const r of between(pl, w, shops)) { if (r.as === 'stilt') { stilt(pl, w, t, k, m, foot, holes, r.a, r.b); parking(pl, w, t, m, r.a, r.b, gy) } else if (r.as === 'lobby') glazed(pl, w, t, k, m, foot, r.a, r.b); else k.wall(pl, w).panel(w, pl.yb, r.a, r.b, foot, pl.gh, r.as === 'wall' ? w.pat : holes) }
   } else if (w.ground === 'stilt' && w.L > 2) { if (lod === 2) stilt(pl, w, t, k, m, foot, holes); y0 = pl.gh; k0 = 1 }
   else if (w.ground === 'lobby') { if (lod === 2) lobby(pl, w, wi, t, k, m, foot, gy); y0 = pl.gh; k0 = 1 }
+  // Where boards hang: no air conditioner sticks out of them.
+  const signs = [...shops.map(s => { const [y, h] = sign(pl, s, roomOver(pl, w, wi, s)); return [s.s0, s.s1, y, y + h] }), ...hung(pl, w).map(u => { const y = upperAt(pl, u); return [u.s - u.W / 2, u.s + u.W / 2, y, y + upperHigh(u)] })]
   const cols: number[] = [], pun = !glassy(w.pat) && w.pat !== PAT.net && w.kind !== BLIND && w.L >= 1.6
   if (pun) for (let i = 0; i < w.nb; i++) { const h = cellHash(w.seed, i, 255); cols.push(w.pat === PAT.sheet ? at01(h, 0) < 0.16 ? WIN : BLANK : w.pat === PAT.big ? at01(h, 1) < st.glass && w.kind < NARROW ? WIN : BLANK : colType(w.seed, i, w.kind, bal)) }
   const bw = w.L / w.nb, lim = w.kind === FRONT ? 12 : 4.6, tier = (y: number) => lod === 2 && w.kind < NARROW ? y < lim ? 2 : y < 24 ? 1 : 0 : y < 20 ? 1 : 0, yOf = (f: number) => f ? pl.gh + (f - 1) * pl.fh : 0, hOf = (f: number) => f ? pl.fh : pl.gh
@@ -80,7 +82,7 @@ function wall(pl: Plan, w: Wall, wi: number, t: Taste, k: Skin, m: Mesher, lod: 
         const H = hOf(f), y = yOf(f), h = cellHash(w.seed, i, f); if (f === 0 && i === door) { if (lod === 2) mainDoor(m, t, sc, Math.min(1.25, bw - 0.4), H, h, gy, w.road); continue }
         if (c === BLANK || w.pat === PAT.sheet && f > 0) continue; const q = tier(y); if (q === 0 && c !== BALC) continue; windowAt(k, m, pl, w, t, c, sc, y, H, h, q, bw)
         if (c === BALC && f > 0 && D > 0.55) balcony(k, m, pl, w, t, sc, bw, y, D, h, q, H)
-        if (c === WIN && at01(h, 1) < st.clutter.ac && w.gap > 1.2 && bw > 2) { const [ww, wh, sill] = opening(st, c, bw, H), under = at01(h, 6) < 0.6 && (f > 0 || sill > 0.8); acUnit(m, under ? sc : Math.min(w.L - 0.5, sc + ww / 2 + 0.52), under ? y + sill - 0.68 : y + sill + wh * 0.3, q, h) }
+        if (c === WIN && at01(h, 1) < st.clutter.ac && w.gap > 1.2 && bw > 2) { const [ww, wh, sill] = opening(st, c, bw, H), under = at01(h, 6) < 0.6 && (f > 0 || sill > 0.8); const a = under ? sc : Math.min(w.L - 0.5, sc + ww / 2 + 0.52), v = under ? y + sill - 0.68 : y + sill + wh * 0.3; if (!signs.some(b => b[0] < a + 0.5 && b[1] > a - 0.5 && b[2] < v + 0.65 && b[3] > v - 0.05)) acUnit(m, a, v, q, h) }
       }
     }
     // One long sunshade over each floor instead of one over each window.
@@ -199,30 +201,46 @@ export function hung(pl: { lv: number }, w: { L: number; tenants: Tenant[] }): H
   }
   return out
 }
+const upperHigh = (u: Hung) => Math.min(1.25, Math.max(0.62, u.W / 4.4)), upperAt = (pl: Plan, u: Hung) => pl.gh + (u.b.up! - 1) * pl.fh - 0.12
 /** A business upstairs with a large board of its own, between the windows of its storey and those below. */
-function upperBoard(pl: Plan, w: Wall, { b, s, W }: Hung, k: Skin, m: Mesher, env: Env) {
-  const f = realOf(env.names, b.name, b.te); if (!f) return
-  const H = Math.min(1.25, Math.max(0.62, W / 4.4)), y = pl.gh + (b.up! - 1) * pl.fh - 0.12, bal = pl.st.balcony[1]
+function upperBoard(pl: Plan, w: Wall, u: Hung, k: Skin, m: Mesher, env: Env) {
+  const { b, s, W } = u, f = realOf(env.names, b.name, b.te); if (!f) return
+  const H = upperHigh(u), y = upperAt(pl, u), bal = pl.st.balcony[1]
   // In front of the rails where a balcony lies behind the board.
   let out = pl.st.pattern === 'balcony'; for (let i = Math.floor((s - W / 2) / w.bw); i * w.bw < s + W / 2 && !out; i++) out = i >= 0 && i < w.nb && !glassy(w.pat) && colType(w.seed, i, w.kind, bal) === BALC
   const z = out ? Math.max(0.14, Math.min(pl.st.balcony[0], w.gap - 0.7, w.road > 90 ? 9 : w.road + 0.2)) + 0.12 : 0.14 + proud(w); if (z > w.road + 0.4 && w.road > 0.2) return
   lettered(k, pl, w, s - W / 2, s + W / 2, y, y + H, z, z, f, BOARD[b.bc ?? cellHash(w.seed, b.up!, 613) % BOARD.length], 0.55); m.look({ col: 0x55595b, rough: 0.6, metal: 0.3 }).box(s, y - 0.03, z - 0.05, W + 0.06, H + 0.06, 0.08, '')
 }
 const PLAIN: [number, number][] = [[0xf0ede4, 0x1f2937], [0x1b1d20, 0xe3c574], [0xf0ede4, 0x7d1c1c], [0x23405f, 0xf2f2ee]]
+/** How far the board of a shop can reach up in front of the storey above it: to the windows there, or to the edge of a low roof, and not at all below a balcony or another board. */
+function roomOver(pl: Plan, w: Wall, wi: number, s: Shop) {
+  if (pl.lv < 2) return Math.min(0.8, Math.max(0, pl.par - 0.05))
+  const bal = pl.st.balcony[1], near = (a: number, b: number) => b > s.s0 - 0.1 && a < s.s1 + 0.1, front = wi === pl.front
+  if (pl.st.pattern === 'balcony' || w.tenants.some(b => !b.up || b.up === 1) || front && pl.rec.name && pl.rec.use !== 'house') return 0
+  if (!glassy(w.pat)) for (let i = Math.max(0, Math.floor(s.s0 / w.bw)); i < w.nb && i * w.bw < s.s1; i++) if (colType(w.seed, i, w.kind, bal) === BALC) return 0
+  const u = front && w.kind === FRONT && !tenants(pl.rec).length ? upperSign(pl, w, true) : null; if (u && (u.flat && near(u.flat[0], u.flat[0] + u.flat[1]) || u.out !== null && near(u.out - 0.1, u.out + 0.1))) return 0
+  return Math.min(0.8, pl.st.win[2] + (w.pat === PAT.ribbon ? -0.12 : 0.05))
+}
 /** The real name of the building itself, over its entrance, or on the edge of the roof where businesses upstairs have their boards. Not where a shop with that name has its board already. */
 function nameBoard(pl: Plan, w: Wall, shops: Shop[], k: Skin, m: Mesher, env: Env) {
   const f = realOf(env.names, pl.rec.name); if (!f || pl.rec.use === 'house' || w.L < 3 || shops.some(s => s.name === pl.rec.name)) return false
   const W = Math.min(w.L * 0.8, 6, 2.6 + pl.rec.name!.length * 0.12), H = Math.min(1.1, W / 4), z = pl.st.pattern === 'balcony' && pl.lv > 1 ? 1.32 : 0.14 + proud(w), high = w.tenants.some(b => b.up), y = high ? pl.roof - pl.yb + Math.min(0, pl.par - H) - 0.05 : pl.lv > 1 ? pl.gh + 0.15 : Math.max(2.3, pl.gh - H - 0.1), s = w.L / 2, c = PLAIN[cellHash(pl.seed, 1, 612) % PLAIN.length]; if (z > w.road && w.road > 0.2) return false
   lettered(k, pl, w, s - W / 2, s + W / 2, y, y + H, z, z, f, c, 0.5); m.look({ col: 0x55595b, rough: 0.6, metal: 0.3 }).box(s, y - 0.03, z - 0.05, W + 0.06, H + 0.06, 0.08, ''); return true
 }
+/** Where boards hang above the shops: one flat on the wall (from, width), one at right angles to it. */
+function upperSign(pl: Plan, w: Wall, shops: boolean) {
+  const id = pl.st.id, q = cellHash(pl.seed, 3, 601), busy = shops ? 0.75 : id === 'apt_balcony' ? 0.2 : id === 'office_small' ? 0.8 : id === 'mixed_shop' ? 0.6 : 0.03; if (pl.lv < 2 || at01(q, 0) > busy || w.L < 4 || w.tenants.some(b => b.up)) return null
+  const W = Math.min(w.L * 0.7, 2.6 + at01(q, 5) * 3)
+  return { q, flat: at01(q, 4) < 0.6 ? [0.2 + at01(q, 6) * (w.L - W - 0.4), W] as const : null, out: at01(q, 7) > 0.45 || Math.min(1.15, w.road) < 0.6 ? null : at01(q, 5) < 0.5 ? 0.25 : w.L - 0.25 }
+}
 /** Boards above the shops: a hostel, a clinic on the first floor, a tall board down the corner, a sheet on the balcony rail. */
 function upperSigns(pl: Plan, w: Wall, k: Skin, m: Mesher, env: Env, shops: boolean, lod: number) {
-  const id = pl.st.id, q = cellHash(pl.seed, 3, 601), busy = shops ? 0.75 : id === 'apt_balcony' ? 0.2 : id === 'office_small' ? 0.8 : id === 'mixed_shop' ? 0.6 : 0.03; if (pl.lv < 2 || at01(q, 0) > busy || w.L < 4 || w.tenants.some(b => b.up)) return
+  const u = upperSign(pl, w, shops); if (!u) return; const q = u.q
   const trade = ['hostel', 'clinic', 'tutor', 'gym', 'salon', 'office', 'dental', 'hostel'][q >>> 9 & 7], c = BOARD[(q >>> 13) % BOARD.length], uv = inventedOf(env.names, trade, pl.seed, 0).uv, y = pl.gh + 0.02
-  if (at01(q, 4) < 0.6) { const W = Math.min(w.L * 0.7, 2.6 + at01(q, 5) * 3), a = 0.2 + at01(q, 6) * (w.L - W - 0.4), z = pl.st.pattern === 'balcony' ? 1.3 : 0.12 + proud(w), H = Math.min(0.82, W / 4 * 1.1); if (z < w.road) { board(k, pl, w, a, a + W, y + 0.02, y + 0.02 + H, z, z, uv, c, 0.55); m.look({ col: 0x55595b, rough: 0.6, metal: 0.3 }).box(a + W / 2, y + 0.02, z - 0.04, W, H, 0.06, lod === 2 ? 's' : 'sb') } }
-  const W = Math.min(1.15, w.road); if (at01(q, 7) > 0.45 || W < 0.6) return
+  if (u.flat) { const [a, W] = u.flat, z = pl.st.pattern === 'balcony' ? 1.3 : 0.12 + proud(w), H = Math.min(0.82, W / 4 * 1.1); if (z < w.road) { board(k, pl, w, a, a + W, y + 0.02, y + 0.02 + H, z, z, uv, c, 0.55); m.look({ col: 0x55595b, rough: 0.6, metal: 0.3 }).box(a + W / 2, y + 0.02, z - 0.04, W, H, 0.06, lod === 2 ? 's' : 'sb') } }
+  const W = Math.min(1.15, w.road); if (u.out === null) return
   // Board at right angles to the wall, read along the street from both sides.
-  const s = at01(q, 5) < 0.5 ? 0.25 : w.L - 0.25, H = 0.75 + at01(q, 2) * 0.9, y1 = pl.gh + 0.9 + at01(q, 3) * Math.max(0, pl.fh - 1.2), P = (z: number, yy: number, o: number) => [w.ax + w.dx * (s + o) + w.nx * z, pl.yb + yy, w.az + w.dz * (s + o) + w.nz * z], n = H > 1.1 ? 2 : 1; k.attr(...tone(c[0]), 150, ...tone(c[1]), 128)
+  const s = u.out, H = 0.75 + at01(q, 2) * 0.9, y1 = pl.gh + 0.9 + at01(q, 3) * Math.max(0, pl.fh - 1.2), P = (z: number, yy: number, o: number) => [w.ax + w.dx * (s + o) + w.nx * z, pl.yb + yy, w.az + w.dz * (s + o) + w.nz * z], n = H > 1.1 ? 2 : 1; k.attr(...tone(c[0]), 150, ...tone(c[1]), 128)
   for (let i = 0; i < n; i++) { const a = y1 + H * i / n, b = y1 + H * (i + 1) / n, u = i ? inventedOf(env.names, trade, pl.seed, 1).uv : uv; k.quad(P(0.2 + W, a, 0.06), P(0.2, a, 0.06), P(0.2, b, 0.06), P(0.2 + W, b, 0.06), MODE.SIGN, u[0], u[3], u[2], u[1], true); k.quad(P(0.2, a, -0.06), P(0.2 + W, a, -0.06), P(0.2 + W, b, -0.06), P(0.2, b, -0.06), MODE.SIGN, u[0], u[3], u[2], u[1], true) }
   m.look({ col: 0x4b4e50, rough: 0.6, metal: 0.4 }).box(s, y1 + H, 0.2 + W / 2, 0.13, 0.04, W, '').box(s, y1 - 0.04, 0.2 + W / 2, 0.13, 0.04, W, '').box(s, y1, 0.2 + W, 0.13, H, 0.03, 'tb').bar([s, y1 + H * 0.8, 0], [s, y1 + H * 0.8, 0.22], 0.03, 0.03, 4).bar([s, y1 + H * 0.2, 0], [s, y1 + H * 0.2, 0.22], 0.03, 0.03, 4)
 }

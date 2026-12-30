@@ -29,6 +29,17 @@ Order: bake once without `traced.json`, `trace.py`, `tidy.py`, then `bake from b
 ## Names
 23 places and 35 roads in English and Telugu (`places.json`, `streets.json`). The English names are OpenStreetMap's. guess: the Telugu is the English name written by its sound, with the usual words for road, colony and hospital; only the station's name was read off its own boards. Somebody who reads Telugu should look through them.
 
+## Fronts, trees and stops
+| What | Source |
+|---|---|
+| 304 real names of shops on 219 houses | Overture Maps, places (CDLA Permissive 2.0, Apache 2.0, CC0) of December 2026; 31 boards on 24 houses from street photos |
+| Kind of front of 98 houses, colour of 97 | Street photos on Mapillary (CC BY-SA 4.0), 2018 to 2026, most of July 2020, read by a program (`fronts.json`, `boards_read.json`; `pipeline/section/fronts.py`). Looked at for facts only. 36 of the readings were compared with the photos by eye |
+| 51,700 trees | Canopy Height Maps v2 of WRI and Meta, 1 m (CC BY 4.0, © 2016 Maxar), kept where a satellite picture of April 2026 still shows green |
+| 11 bus stops | OpenStreetMap, and the timetable of TGSRTC of February 2026: contains data provided by TGSRTC |
+| Edges of the streets | 95 pieces of road (3.5 km) seen from above, put together from the same street photos (`edges.json`). Bare earth nearly everywhere; a painted kerb with grass behind it on Hitex Road |
+
+guess: which house a name of Overture belongs to (its points lie 10 to 18 m off), the kind of each tree, and the fronts of all houses that no photo shows: they take after the read houses round about.
+
 ## Guesses
 Every one is marked `# guess:` in the scripts. The important ones:
 - Free height in the station's underpass (5.5 m) and in the two old subways (3.6 m); two boxes with walls of 0.9 m.
@@ -38,4 +49,3 @@ Every one is marked `# guess:` in the scripts. The important ones:
 
 ## Not built
 - HICC and the Novotel, Kohinoor, Lodha Bellezza, Yashoda Hospital and Indis One City are ordinary houses with the right size, not models of their own.
-- Shop names: the shared texture of names is full, so 845 of the 1,757 real names of all areas have no room.

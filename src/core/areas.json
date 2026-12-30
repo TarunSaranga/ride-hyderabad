@@ -11,6 +11,7 @@
     { "id": "yousufguda", "name": "Yousufguda and Krishna Nagar", "box": [2230, -512, 5376, 512], "fetch": [17.4322, 78.4028, 17.4438, 78.4348] },
     { "id": "khanamet", "name": "Khanamet, Izzat Nagar and KPHB 9th Phase", "box": [-1282, -5300.076, 2048, -2435], "fetch": [17.4588, 78.3697, 17.4871, 78.4035] },
     { "id": "ameenpur", "name": "Ameenpur", "box": [-7680, -10240, -3958.452, -7680], "fetch": [17.5062, 78.3095, 17.5317, 78.347] },
+    { "id": "narsingi", "name": "Narsingi and Manchirevula", "box": [-3840, 3584, -2230, 7680], "fetch": [17.3674, 78.3456, 17.4068, 78.3632] },
     { "id": "shaikpet", "name": "Shaikpet", "box": [768, 2435, 2816, 4608], "fetch": [17.3952, 78.389, 17.4172, 78.4107] }
   ]
 }
