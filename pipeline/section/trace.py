@@ -135,6 +135,9 @@ def main(test=False):
         I = np.array(I); ok = I[:, 0] > .65; print(len(I), 'houses of the map that stand alone in the height map too. Overlap with their outline, median: the height map itself', round(float(np.median(I[:, 0])), 2), 'traced', round(float(np.median(I[:, 1])), 2))
         print(int(ok.sum()), 'of them where height map and map agree (over 0.65): traced', round(float(np.median(I[ok, 1])), 2)); return
     T = {i: (f, h) for i, (f, h) in trace(H, x0, z0, polys, mask(polys, H, x0, z0), near).items() if zone.contains(f.representative_point())}
+    # What was set by hand stays as it is. Flyovers and lorries on a road are no houses, nor is anything much higher than it is wide: masts, cranes, single trees.
+    hand = shapely.union_all([Polygon(p) for p in sec.SEEN.get('outlines', {}).values()]); road = shapely.union_all([LineString([(q[0], q[2]) for q in e['pts']]).buffer(e['w'] / 2, cap_style='flat') for e in json.loads(Path(geo.WORLD, 'roads.json').read_text())['edges'] if e['cls'] != 'foot' and len(e['pts']) > 1])
+    shapely.prepare(hand); shapely.prepare(road); n = len(T); T = {i: (f, h) for i, (f, h) in T.items() if f.intersection(hand).area < .3 * f.area and f.intersection(road).area < .3 * f.area and h < 2.4 * f.area ** .5}; print(n - len(T), 'left out: drawn by hand already, on a road, or a mast')
     P = {i: [[round(x, 1), round(y, 1)] for x, y in list(f.exterior.coords)[:-1]] for i, (f, h) in sorted(T.items())}; a = sum(f.area for f, _ in T.values())
     head = dict(about='Outlines of buildings that no map has, traced from the open height map of mid 2023 (Google Open Buildings 2.5D Temporal, CC BY 4.0) by pipeline/section/trace.py. Estimated: good to about 3 m.')
     (sec.HERE / 'traced.json').write_text(json.dumps({'_': head})[:-1] + ''.join(f',\n"{i}": {json.dumps(p, separators=(",", ":"))}' for i, p in P.items()) + '\n}\n'); h = np.array([h for _, h in T.values()])

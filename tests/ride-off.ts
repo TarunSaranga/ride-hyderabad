@@ -27,7 +27,7 @@ for (let seed = +first; seed < +first + +runs; seed++) {
   else { const [px, pz, r] = PLACES[seed % PLACES.length]; x = px + rnd(-r, r); z = pz + rnd(-r, r); if (city.at(x, z) >= 0 || G.surfaceAt(x, z) === 19) continue; y = G.base(x, z) + 0.4; h = rnd(-3.1, 3.1); v = 3; sec = 30 }
   if (indoors(x, z, y) || scene === 'mall' && W.solids.query(x, z, 2.5).n) continue // a ride that starts inside a house or a transformer's fence proves nothing
   trials++; count[scene] = (count[scene] ?? 0) + 1; b.reset(W.world, x, z, h, y, v); w.moved(); const I = b.input; I.analogue = true; I.assist = 1; I.hop = false; I.sprint = 0; I.reverse = false
-  let next = 0, want = o.heading, cap = v + 2, since = 0, ax = o.x, az = o.z, walk = 0, tries = 0, ms = 0, gone = 0, rx = 0, rz = 0, after = -1, was = 0, ty = o.y, tm = 0, aloft = 0; const e0 = R.nearest(x, z, 60, y)?.edge ?? -1
+  let last = -1, next = 0, want = o.heading, cap = v + 2, since = 0, ax = o.x, az = o.z, walk = 0, tries = 0, ms = 0, gone = 0, rx = 0, rz = 0, after = -1, was = 0, ty = o.y, tm = 0, aloft = 0; const e0 = R.nearest(x, z, 60, y)?.edge ?? -1
   for (let k = 0; k < sec * 120; k++) {
     if (k >= next && walk <= 0) { next = k + Math.floor(rnd(60, 500)); if (scene !== 'edge' || k > 900) want += k ? rnd(-1.6, 1.6) : 0; cap = rnd(3, id === 'cycle' ? 8 : 15); I.hop = id === 'cycle' && g.next() < 0.2 } else I.hop = false
     const al = want - o.heading, d = al - Math.round(al / 6.28318531) * 6.28318531; I.steer = after > 0 ? 0 : steerFor(b, Math.max(-0.4, Math.min(0.4, d * 0.35)), o.speed); I.throttle = walk > 0 ? 0 : Math.max(0, Math.min(1, 0.4 + (cap - o.speed) * 0.6)); I.brake = walk > 0 ? 1 : o.speed > cap + 1.5 ? 0.6 : 0
@@ -48,7 +48,9 @@ for (let seed = +first; seed < +first + +runs; seed++) {
     if (k % 24 === 0) {
       if (o.x < BOUNDS.x0 - 3 || o.x > BOUNDS.x1 + 3 || o.z < BOUNDS.z0 - 3 || o.z > BOUNDS.z1 + 3) { if (!gone++) w.add('leaves the world', '-', e0, `${scene} ${seed}: ground ${G.surfaceAt(o.x, o.z)}, ${o.speed.toFixed(0)} m/s`); if (o.x < BOUNDS.x0 - 60 || o.x > BOUNDS.x1 + 60 || o.z < BOUNDS.z0 - 60 || o.z > BOUNDS.z1 + 60) break }
       const q = indoors(o.x, o.z, o.y); if (q) w.add('in a building', `${q.r.use} ${q.r.id}`, e0, `${scene} ${seed}: ${q.r.name ?? ''} floor ${o.y.toFixed(1)}, building ${q.pl.foot.toFixed(1)} to ${q.pl.top.toFixed(1)}`)
+      if (scene === 'under' && onDeck && last >= 0 && last !== o.deck && W.decks[o.deck] === onDeck) onDeck = null // over from the deck beside it (Inorbit's two car ramps touch), not from below
       if (scene === 'under' && o.deck >= 0 && W.decks[o.deck] === onDeck && onDeck.level > 0 && o.y > G.base(o.x, o.z) + 1.2 && ++ms > 0) { w.add('onto a deck from below', onDeck.id, e0, `${scene} ${seed}`); onDeck = null }
+      last = o.deck
       if (scene === 'deck' && onDeck && o.y < alongDeck(onDeck, 0).y - 30) onDeck = null
     }
     if (Math.hypot(o.x - ax, o.z - az) > 1.5) { ax = o.x; az = o.z; since = 0; tries = 0 } else if ((since += DT) > 4 && walk <= 0) { since = 0; walk = 2.2; if (++tries >= 4) { w.add('trapped', w.lastHit || '-', e0, `${scene} ${seed}: four times back and round, still there`); break } }
