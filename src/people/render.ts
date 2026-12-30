@@ -11,7 +11,7 @@ import { dull, fabricTile, FOLD, tilt } from './fabric'
 import { HURT, wound } from './wounds'
 import { scatter } from './scatter'
 import { columns, fold, TALL } from './fold'
-import { chestOf, eyesOf, glance, look, paint, shade, speak, stir } from './life'
+import { chestOf, eyesOf, glance, hurtOf, leaned, look, paint, shade, speak, stir } from './life'
 import { legTable, plant, shift } from './feet-shader'
 
 export const ROWS = 384, COLS = 8, PKT = 64 // people rows, texels per person, triangles per packet
@@ -70,8 +70,9 @@ export class CrowdDraw {
     const grip = vec3(J[1], J[2], J[3]).div(255).mul(vec3(...GEAR_BOX.size)).add(vec3(...GEAR_BOX.min)).toVar()
     p.assign(select(plumb, turn(grip).add(t).add(p.sub(grip)), turn(p).add(t))); n.assign(select(plumb, n, turn(n)))
     // the head (and half the neck) looks where the person looks, the trunk above the hips and the arms turn after it
-    const hw = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, j.equal(4).select(0.45, this.tilt ? j.greaterThan(5).and(j.lessThan(9)).and(plain.not()).select(1, 0) : 0)))), float(0)), trunk = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.lessThan(20).select(j.greaterThan(2).select(1, j.equal(2).select(0.6, j.equal(1).select(0.25, 0))), 0))), float(0)), ya = d2.x.mul(hw).add(chestOf(d7.y).mul(trunk)).toVar(), cy = cos(ya), sy = sin(ya), q = p.xz.sub(d2.zw)
+    const hw = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, j.equal(4).select(0.45, this.tilt ? j.greaterThan(5).and(j.lessThan(9)).and(plain.not()).select(1, 0) : 0)))), float(0)).toVar(), trunk = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.lessThan(20).select(j.greaterThan(2).select(1, j.equal(2).select(0.6, j.equal(1).select(0.25, 0))), 0))), float(0)).toVar(), ya = d2.x.mul(hw).add(chestOf(d7.y).mul(trunk)).toVar(), cy = cos(ya), sy = sin(ya), q = p.xz.sub(d2.zw)
     p.assign(vec3(q.x.mul(cy).sub(q.y.mul(sy)).add(d2.z), p.y, q.x.mul(sy).add(q.y.mul(cy)).add(d2.w))); n.assign(vec3(n.x.mul(cy).sub(n.z.mul(sy)), n.y, n.x.mul(sy).add(n.z.mul(cy))))
+    leaned(p, n, d7.x, trunk, hw, bsize.w, d2.w)
     p.mulAssign(d1.w)
     if (this.life.wind) stir(E, p, n, loose.div(255).mul(select(own.and(zone.greaterThan(0.5)).and(zone.lessThan(3.5)), float(1), float(0))).toVar(), d0.xyz, d0.w)
     plant(this.tLegs, (D(3) as any).w.toVar(), J, W, exact, p, n)
@@ -81,7 +82,7 @@ export class CrowdDraw {
     }
     const ch = cos(d0.w), sh = sin(d0.w)
     const world = vec3(p.x.mul(ch).sub(p.z.mul(sh)), p.y, p.x.mul(sh).add(p.z.mul(ch))).add(d0.xyz), nw = vec3(n.x.mul(ch).sub(n.z.mul(sh)), n.y, n.x.mul(sh).add(n.z.mul(ch)))
-    const pal = (k: number): any => textureLoad(this.tPal, ivec2(int(zone).mul(2).add(k), row)); return { bend: u8(vb.x, 3).div(255), world, nw, tuv, ao: this.life.face && exact ? shade(ao, row19, eye) : ao, zone: zoneIn, fade: d2.y, seed: fract(d7.y), wound: vec4(rest.x, rest.y.sub(d7.z), rest.z.sub(d7.w), select(thing, 0, d7.x)), main: pal(0).xyz.mul(select(thing, vec3(u8(va.z, 0), u8(va.z, 1), u8(va.z, 2)).div(255), vec3(1))), second: this.life.face && exact ? select(eye, (textureLoad(this.tPal, ivec2(int(0), row)) as any).xyz, pal(1).xyz) : pal(1).xyz, life: this.life.face && exact ? look(row19, loose, eye, gum, J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, 0))), float(0)).mul(select(thing, 0, 1))) : float(0) }
+    const pal = (k: number): any => textureLoad(this.tPal, ivec2(int(zone).mul(2).add(k), row)); return { bend: u8(vb.x, 3).div(255), world, nw, tuv, ao: this.life.face && exact ? shade(ao, row19, eye) : ao, zone: zoneIn, fade: d2.y, seed: fract(d7.y), wound: vec4(rest.x, rest.y.sub(d7.z), rest.z.sub(d7.w), select(thing, 0, hurtOf(d7.x))), main: pal(0).xyz.mul(select(thing, vec3(u8(va.z, 0), u8(va.z, 1), u8(va.z, 2)).div(255), vec3(1))), second: this.life.face && exact ? select(eye, (textureLoad(this.tPal, ivec2(int(0), row)) as any).xyz, pal(1).xyz) : pal(1).xyz, life: this.life.face && exact ? look(row19, loose, eye, gum, J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, 0))), float(0)).mul(select(thing, 0, 1))) : float(0) }
   }
   private material(ctx: Ctx, far: boolean, hurt = false) {
     const m = new MeshStandardNodeMaterial(); m.name = far ? 'people-far' : 'people'; const pos4 = varying(vec4(0), 'v_pos' + (far ? 'F' : '')) as any, pos = pos4.xyz, nor = varying(vec4(0, 1, 0, 0), 'v_nor' + (far ? 'F' : '')), c0 = varying(vec4(0), 'v_c0' + (far ? 'F' : '')), c1 = varying(vec4(0), 'v_c1' + (far ? 'F' : '')), tu = varying(vec4(0), 'v_tu' + (far ? 'F' : '')), sd = tu.w, wo = varying(vec4(0), 'v_wo' + (far ? 'F' : ''))
@@ -130,7 +131,7 @@ export class CrowdDraw {
   /** Call after all far packets and before the shadow packets. */
   endFar() { this.farStart = this.nPk; const f = this.far; f.count = this.nPk; f.visible = this.nPk > 0; f.userData.base = 0; this.tris += this.nPk * PKT }
   /** The wounds cost 4 to 5 ms a frame when every person's shader holds them (Apple M4, start of the ride, 25 December), hurt or not. So only a body shape in which somebody is hurt gets that shader. */
-  private anyHurt(k: Kind) { if (!this.pack.meshes.includes(k.mesh)) return false /* a bag or a helmet */; for (let i = 0; i < k.n; i++) if (this.data[k.list[i] * COLS * 4 + 28] > HURT) return true; return false }
+  private anyHurt(k: Kind) { if (!this.pack.meshes.includes(k.mesh)) return false /* a bag or a helmet */; for (let i = 0; i < k.n; i++) if (this.data[k.list[i] * COLS * 4 + 28] % 1 > HURT) return true; return false }
   end(blob: Int16Array, nBlob: number) {
     let o = 0; for (const k of this.kinds) { const d = k.draw; d.visible = k.n > 0; d.count = k.n; if (!k.n) continue; if (this.matHurt) d.material = this.anyHurt(k) ? this.matHurt : this.mat; d.userData.base = o; for (let i = 0; i < k.n && o < IDS; i++) this.ids[o++ * 4] = k.list[i]; this.tris += k.n * k.mesh.lods[k.lod].ni / 3 }
     const b = this.blobs; b.userData.base = o; let n = 0; for (; n < nBlob && o < IDS; n++) this.ids[o++ * 4] = blob[n]; b.count = n; b.visible = n > 0

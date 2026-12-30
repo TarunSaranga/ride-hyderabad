@@ -3,6 +3,7 @@
 // Pure: node can test it.
 import type { ClipInfo, PackData, SkelInfo } from './pack.ts'
 import { gestures } from './gestures.ts'
+import { local } from './local.ts'
 import { CL, ax, half, mul, rot, type Q, type V } from './standin.ts'
 const H = (v: number) => { const s = v & 0x8000 ? -1 : 1, e = v >> 10 & 31, m = v & 1023; return s * (e ? 2 ** (e - 15) * (1 + m / 1024) : m * 2 ** -24) }, conj = (q: Q): Q => [-q[0], -q[1], -q[2], q[3]], unit = (q: Q): Q => { const l = Math.hypot(...q) || 1; return [q[0] / l, q[1] / l, q[2] / l, q[3] / l] }
 export const lerp = (a: Q, b: Q, t: number): Q => { const s = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3] < 0 ? -1 : 1; return unit([0, 1, 2, 3].map(k => a[k] * (1 - t) + b[k] * t * s) as Q) }
@@ -62,13 +63,13 @@ function byHand(p: PackData, s: SkelInfo, name: string): { frames: Frame[]; info
 }
 // ---- work with the hands: both wrists are told where to be, the arms follow
 /** Rotation that carries two directions at right angles at rest into two others. */
-const turnTo = (a: V, b: V, a2: V, b2: V): Q => {
+export const turnTo = (a: V, b: V, a2: V, b2: V): Q => {
   const X = (p: V, q: V): V => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], c = X(a, b), c2 = X(a2, b2), m = [0, 1, 2].map(i => [0, 1, 2].map(j => a2[i] * a[j] + b2[i] * b[j] + c2[i] * c[j])), t = m[0][0] + m[1][1] + m[2][2]
   if (t > 0) { const s = Math.sqrt(t + 1) * 2; return unit([(m[2][1] - m[1][2]) / s, (m[0][2] - m[2][0]) / s, (m[1][0] - m[0][1]) / s, s / 4]) } const i = m[0][0] > m[1][1] && m[0][0] > m[2][2] ? 0 : m[1][1] > m[2][2] ? 1 : 2, j = (i + 1) % 3, k = (i + 2) % 3, s = Math.sqrt(1 + m[i][i] - m[j][j] - m[k][k]) * 2, q: Q = [0, 0, 0, (m[k][j] - m[j][k]) / s]; q[i] = s / 4; q[j] = (m[j][i] + m[i][j]) / s; q[k] = (m[k][i] + m[i][k]) / s; return unit(q)
 }
-const N3 = (v: V): V => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l] }, D3 = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], off = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], square = (v: V, n: V): V => { const d = D3(v, n); return N3([v[0] - n[0] * d, v[1] - n[1] * d, v[2] - n[2] * d]) }
+export const N3 = (v: V): V => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l] }, D3 = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], off = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], square = (v: V, n: V): V => { const d = D3(v, n); return N3([v[0] - n[0] * d, v[1] - n[1] * d, v[2] - n[2] * d]) }
 /** Puts a wrist at a point: the elbow hangs down and a little out. `u` is the upper arm bone, 7 left or 14 right. */
-function reach(s: SkelInfo, f: Frame, u: 7 | 14, to: V) {
+export function reach(s: SkelInfo, f: Frame, u: 7 | 14, to: V) {
   const P = pose(s, f), up = u - 1, A = P.at[u], a = joint(s, u), e = joint(s, u + 2), w = joint(s, u + 4), r1 = N3(off(e, a)), r2 = N3(off(w, e)), l1 = Math.hypot(...off(e, a)), l2 = Math.hypot(...off(w, e)), d0 = off(to, A), L = Math.min(l1 + l2 - 0.012, Math.max(0.12, Math.hypot(...d0))), d = N3(d0), out = u === 7 ? -1 : 1
   const h = (l1 * l1 + L * L - l2 * l2) / (2 * L), r = Math.sqrt(Math.max(0, l1 * l1 - h * h)), pole = square([out * 0.45, -1, 0.3], d), E: V = [A[0] + d[0] * h + pole[0] * r, A[1] + d[1] * h + pole[1] * r, A[2] + d[2] * h + pole[2] * r], W: V = [A[0] + d[0] * L, A[1] + d[1] * L, A[2] + d[2] * L]
   const d1 = N3(off(E, A)), d2 = N3(off(W, E)), hinge = N3([d1[1] * d2[2] - d1[2] * d2[1], d1[2] * d2[0] - d1[0] * d2[2], d1[0] * d2[1] - d1[1] * d2[0]]), k: V = hinge[0] < 0 ? [-hinge[0], -hinge[1], -hinge[2]] : hinge // the elbow's own axis lies across the body at rest
@@ -127,7 +128,7 @@ export function extra(p: PackData): PackData {
   for (const s of p.skels) { // a skeleton's rows must stay together, so each is copied with its new clips behind it
     const end = Math.max(...s.clips.map(c => c.row0 + c.n + (c.loop ? 1 : 0))), old = p.anim.slice(s.row0 * 256, (s.row0 + end) * 256), clips = s.clips.map(c => TRAVEL.includes(c.name) ? settle(p, s, c, old) : c.name === 'jog' ? calm(p, s, c, old) : c), t: SkelInfo = { ...s, row0: rows, clips }; parts.push(old); let at = end
     const add = (r: ReturnType<typeof jog>) => { if (!r) return; parts.push(pack(s, r.frames)); clips.push({ ...r.info, row0: at }); at += r.frames.length }
-    if (!clip(s, 'jog')) add(jog(p, s)); for (const n of WANTED) if (!clip(s, n)) add(byHand(p, s, n)); for (const n of Object.keys(WORK)) if (!clip(s, n)) add(work(p, s, n)); if (!clip(s, 'umbrella')) add(armed(p, s, 'umbrella', 'idle')); if (!clip(s, 'umbrella_walk')) add(armed(p, s, 'umbrella_walk', s.name === 'f' ? 'walk_f' : 'walk')); for (const g of gestures(p, p.skels[0], s)) add(g); rows += at; skels.push(t)
+    if (!clip(s, 'jog')) add(jog(p, s)); for (const n of WANTED) if (!clip(s, n)) add(byHand(p, s, n)); for (const n of Object.keys(WORK)) if (!clip(s, n)) add(work(p, s, n)); if (!clip(s, 'umbrella')) add(armed(p, s, 'umbrella', 'idle')); if (!clip(s, 'umbrella_walk')) add(armed(p, s, 'umbrella_walk', s.name === 'f' ? 'walk_f' : 'walk')); for (const g of gestures(p, p.skels[0], s)) add(g); for (const g of local(p, s)) add(g); rows += at; skels.push(t)
   }
   const anim = new Uint16Array(rows * 256); let o = 0; for (const a of parts) { anim.set(a, o); o += a.length } return { ...p, anim, rows, skels }
 }
