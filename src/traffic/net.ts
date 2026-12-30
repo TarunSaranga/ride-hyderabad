@@ -21,6 +21,8 @@ export interface Junction { id: number; x: number; y: number; z: number; r: numb
 export interface Pt { x: number; y: number; z: number; tx: number; tz: number; lo: number; hi: number; slope: number }
 
 interface Profile { n: number; k: number; ds: number; d0: number; h: Float32Array; has: Uint8Array }
+/** Points of a chain that nobody needs any more. */
+const DONE: number[] = []
 export class Net {
   g: RoadGraph
   // points
@@ -36,72 +38,97 @@ export class Net {
   /** by half edge (edge * 2 + direction): link and distance of the edge's start along it */
   linkOf: Int32Array; offOf: Float32Array
   /** stop-line signals: link -> true if it carries a signal marker */ marked: Uint8Array = new Uint8Array(0)
-  private chains: Chain[] = []
+  /** by number of link; connectors have none */ private chains: Chain[] = []
   private grid = new Map<number, number[]>()
   readonly nodeJ: Int32Array
 
   /** `signals`: places of traffic lights that the graph does not mark, mostly at stop lines ahead of a crossing. */
-  constructor(g: RoadGraph, signals: readonly (readonly [number, number])[] = []) {
-    this.g = g; const nH = g.edges.length * 2; this.linkOf = new Int32Array(nH).fill(-1); this.offOf = new Float32Array(nH); this.nodeJ = new Int32Array(g.nodes.length).fill(-1)
-    this.makeChains(); this.marks(signals); this.makeJunctions(); this.makeLinks()
+  constructor(g: RoadGraph, signals: readonly (readonly [number, number])[] = [], all = true) {
+    this.g = g; this.signals = signals; const nH = g.edges.length * 2, N = g.nodes.length; this.linkOf = new Int32Array(nH).fill(-1); this.offOf = new Float32Array(nH); this.nodeJ = new Int32Array(N).fill(-1); this.seen = new Uint8Array(nH)
+    this.up = new Int32Array(N); for (let i = 0; i < N; i++) this.up[i] = i; this.deg = new Uint16Array(N); this.border = new Uint8Array(N); this.shut = shutEdges(g)
+    const of = new Int16Array(N).fill(-1); g.parts.forEach((from, k) => { for (let e = from; e < (g.parts[k + 1] ?? g.edges.length); e++) for (const n of [g.edges[e].a, g.edges[e].b]) if (of[n] < 0) of[n] = k; else if (of[n] !== k) this.border[n] = 1 })
+    if (all) for (let k = 0; k < g.parts.length; k++) this.all(k)
+  }
+  private signals: readonly (readonly [number, number])[]; private seen: Uint8Array; private up: Int32Array; private deg: Uint16Array; private shut: Set<number>
+  /** nodes where the roads of two areas meet */ private border: Uint8Array
+  /** the areas whose roads are there */ readonly has = new Set<number>()
+  /** first link and first junction of the area being made */ private l0 = 0; private j0 = 0
+  /** Makes the roads of one area, whole. */
+  all(part: number) { for (const _ of this.add(part)); }
+  /**
+   * The same in pieces of well under a millisecond, for during the ride; one area at a time. Numbers that were given stay. Links get theirs at the start, for junctions near the rider may be built meanwhile. The rider
+   * must be far from its border until it is finished: a junction there is only complete when the areas on both sides are there.
+   */
+  *add(part: number): Generator<void> {
+    const g = this.g; if (this.has.has(part) || part >= g.parts.length) return
+    const list: Chain[] = []; yield* this.makeChains(g.parts[part], g.parts[part + 1] ?? g.edges.length, list)
+    const b = this.l0 = this.ns, n = list.length; this.j0 = this.junctions.length; this.grow(0, n); this.ns += n; list.forEach((c, i) => { if (c.twin >= 0) c.twin += b; this.chains[b + i] = c }); yield
+    this.marks(this.signals); yield; yield* this.makeJunctions(); yield* this.makeLinks()
+    this.nLinks = b + n; this.has.add(part)
+    for (let i = b; i < b + n; i++) { const c = this.chains[i]; c.x = c.y = c.z = c.w = c.cum = DONE } // the links have their own points now, and these take more memory than all of them
   }
 
   // ---- building -----------------------------------------------------------------------------------------------------------
-  private makeChains() {
-    const { nodes, edges } = this.g, shut = shutEdges(this.g), ok = edges.map(e => e.cls !== 'foot' && e.w >= 2.4 && e.pts.length > 1 && e.len > 0.5 && !shut.has(e.id))
-    const inc: number[][] = nodes.map(() => []); edges.forEach((e, i) => { if (ok[i]) { inc[e.a].push(i); if (e.b !== e.a) inc[e.b].push(i) } })
-    const pass = nodes.map((n, i) => {
-      const l = inc[i]; if (l.length !== 2 || n[3] & (NODE.ROUNDABOUT | NODE.WORLD_EDGE)) return false
+  private *makeChains(e0: number, e1: number, chains: Chain[]): Generator<void> {
+    const { nodes, edges } = this.g, shut = this.shut, ok = edges.slice(e0, e1).map(e => e.cls !== 'foot' && e.w >= 2.4 && e.pts.length > 1 && e.len > 0.5 && !shut.has(e.id))
+    yield; const inc = new Map<number, number[]>(), put = (n: number, i: number) => { const l = inc.get(n); if (l) l.push(i); else inc.set(n, [i]) }; for (let i = e0; i < e1; i++) if (ok[i - e0]) { const e = edges[i]; put(e.a, i); if (e.b !== e.a) put(e.b, i) }
+    yield
+    const pass = (i: number) => {
+      const l = inc.get(i)!, n = nodes[i]; if (l.length !== 2 || this.border[i] || n[3] & (NODE.ROUNDABOUT | NODE.WORLD_EDGE)) return false
       const a = edges[l[0]], b = edges[l[1]]; if (a.a === a.b || b.a === b.b) return false; if (a.oneway !== b.oneway) return false
       return !a.oneway || (a.b === i && b.a === i) || (b.b === i && a.a === i)
-    })
-    const seen = new Uint8Array(edges.length * 2), H = (e: number, node: number) => e * 2 + (edges[e].a === node ? 0 : 1)
+    }
+    const seen = this.seen, H = (e: number, node: number) => e * 2 + (edges[e].a === node ? 0 : 1)
     const walk = (h0: number) => {
       const c: Chain = { from: 0, to: 0, halves: [], x: [], y: [], z: [], w: [], cum: [], len: 0, two: !edges[h0 >> 1].oneway, rank: 0, kmh: 0, marks: [], t0: 0, t1: 0, inner: false, ring: false, twin: -1, level: 0 }
       let h = h0, at = h & 1 ? edges[h >> 1].b : edges[h >> 1].a, lw = 0; c.from = at
       for (;;) {
         const e = edges[h >> 1], n = e.pts.length, rev = h & 1; seen[h] = 1; c.halves.push(h); this.offOf[h] = c.len; lw += e.len; c.rank = Math.max(c.rank, RANK[e.cls] ?? 1); c.kmh += e.kmh * e.len; c.level += (e.layer || 0) * e.len
         for (let k = c.x.length ? 1 : 0; k < n; k++) { const p = e.pts[rev ? n - 1 - k : k], m = c.x.length; if (m) { const L = Math.hypot(p[0] - c.x[m - 1], p[2] - c.z[m - 1]); if (L < 0.05) continue; c.len += L } c.x.push(p[0]); c.y.push(p[1]); c.z.push(p[2]); c.w.push(e.w); c.cum.push(c.len) }
-        at = rev ? e.a : e.b; if (!pass[at] || at === c.from) break; if (nodes[at][3] & NODE.SIGNAL) c.marks.push({ s: c.len, node: at })
-        const nx = inc[at][0] === h >> 1 ? inc[at][1] : inc[at][0], hn = H(nx, at); if (seen[hn]) break; h = hn
+        at = rev ? e.a : e.b; if (!pass(at) || at === c.from) break; if (nodes[at][3] & NODE.SIGNAL) c.marks.push({ s: c.len, node: at })
+        const l = inc.get(at)!, nx = l[0] === h >> 1 ? l[1] : l[0], hn = H(nx, at); if (seen[hn]) break; h = hn
       }
-      c.to = at; c.kmh /= lw || 1; c.level /= lw || 1; c.ring = !!(nodes[c.from][3] & nodes[c.to][3] & NODE.ROUNDABOUT) && !c.two; if (c.x.length > 1) this.chains.push(c)
+      c.to = at; c.kmh /= lw || 1; c.level /= lw || 1; c.ring = !!(nodes[c.from][3] & nodes[c.to][3] & NODE.ROUNDABOUT) && !c.two; if (c.x.length > 1) chains.push(c)
     }
-    for (let i = 0; i < nodes.length; i++) if (!pass[i]) for (const e of inc[i]) { const q = edges[e]; if (q.a === i && !seen[e * 2]) walk(e * 2); if (q.b === i && !q.oneway && !seen[e * 2 + 1]) walk(e * 2 + 1) }
-    for (let i = 0; i < edges.length; i++) if (ok[i]) { if (!seen[i * 2]) walk(i * 2); if (!edges[i].oneway && !seen[i * 2 + 1]) walk(i * 2 + 1) } // closed loops without a junction
-    const first = new Map<number, number>(); this.chains.forEach((c, i) => first.set(c.halves[0], i)); this.chains.forEach(c => { if (c.two) c.twin = first.get(c.halves[c.halves.length - 1] ^ 1) ?? -1 })
+    let n = 0; for (const i of [...inc.keys()].sort((a, b) => a - b)) if (!pass(i)) for (const e of inc.get(i)!) { if (++n % 32 === 0) yield; const q = edges[e]; if (q.a === i && !seen[e * 2]) walk(e * 2); if (q.b === i && !q.oneway && !seen[e * 2 + 1]) walk(e * 2 + 1) }
+    for (let i = e0; i < e1; i++) if (ok[i - e0]) { if (!seen[i * 2]) walk(i * 2); if (!edges[i].oneway && !seen[i * 2 + 1]) walk(i * 2 + 1) } // closed loops without a junction
+    const first = new Map<number, number>(); chains.forEach((c, i) => first.set(c.halves[0], i)); chains.forEach(c => { if (c.two) c.twin = first.get(c.halves[c.halves.length - 1] ^ 1) ?? -1 })
   }
   private marks(at: readonly (readonly [number, number])[]) {
     for (const [x, z] of at) {
-      let best = 5, bc: Chain | null = null, bs = 0; for (const c of this.chains) { if (c.two || c.rank === 3 && this.g.edges[c.halves[0] >> 1].cls === 'link') continue; for (let k = 0; k + 1 < c.x.length; k++) { const dx = c.x[k + 1] - c.x[k], dz = c.z[k + 1] - c.z[k], ex = x - c.x[k], ez = z - c.z[k]; if (Math.abs(ex) > 60 || Math.abs(ez) > 60) continue; const L2 = dx * dx + dz * dz || 1e-9; let t = (ex * dx + ez * dz) / L2; t = t < 0 ? 0 : t > 1 ? 1 : t; const d = Math.hypot(ex - dx * t, ez - dz * t); if (d < best) { best = d; bc = c; bs = c.cum[k] + Math.sqrt(L2) * t } } }
+      let best = 5, bc: Chain | null = null, bs = 0; for (let i = this.l0; i < this.chains.length; i++) { const c = this.chains[i]; if (c.two || c.rank === 3 && this.g.edges[c.halves[0] >> 1].cls === 'link') continue; for (let k = 0; k + 1 < c.x.length; k++) { const dx = c.x[k + 1] - c.x[k], dz = c.z[k + 1] - c.z[k], ex = x - c.x[k], ez = z - c.z[k]; if (Math.abs(ex) > 60 || Math.abs(ez) > 60) continue; const L2 = dx * dx + dz * dz || 1e-9; let t = (ex * dx + ez * dz) / L2; t = t < 0 ? 0 : t > 1 ? 1 : t; const d = Math.hypot(ex - dx * t, ez - dz * t); if (d < best) { best = d; bc = c; bs = c.cum[k] + Math.sqrt(L2) * t } } }
       if (bc && bs > 4 && bc.len - bs > 1) { bc.marks.push({ s: bs, node: -1 }) }
     }
   }
-  private makeJunctions() {
-    const { nodes } = this.g, ch = this.chains, up = new Int32Array(nodes.length); for (let i = 0; i < up.length; i++) up[i] = i
+  private *makeJunctions(): Generator<void> {
+    const { nodes } = this.g, ch = this.chains, { up, deg, border, l0: c0 } = this, c1 = ch.length
     const find = (a: number): number => { while (up[a] !== a) a = up[a] = up[up[a]]; return a }
-    const deg = new Uint16Array(nodes.length); ch.forEach((c, i) => { if (c.twin < 0 || c.twin > i) { deg[c.from]++; deg[c.to]++ } })
-    const box = nodes.map(n => [n[0], n[2], n[0], n[2]])
-    const short = ch.map((_, i) => i).filter(i => { const c = ch[i]; return c.len < CLUSTER_LEN && !c.ring && c.from !== c.to && deg[c.from] >= 3 && deg[c.to] >= 3 && !(nodes[c.from][3] & NODE.ROUNDABOUT) && !(nodes[c.to][3] & NODE.ROUNDABOUT) }).sort((a, b) => ch[a].len - ch[b].len)
+    for (let i = c0; i < c1; i++) { const c = ch[i]; if (c.twin < 0 || c.twin > i) { deg[c.from]++; deg[c.to]++ } }
+    const box = new Map<number, number[]>(), boxOf = (n: number) => box.get(n) ?? [nodes[n][0], nodes[n][2], nodes[n][0], nodes[n][2]], both = (a: number, b: number) => { const p = boxOf(a), q = boxOf(b); return [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])] }
+    const short: number[] = []; for (let i = c0; i < c1; i++) { const c = ch[i]; if (c.len < CLUSTER_LEN && !c.ring && c.from !== c.to && deg[c.from] >= 3 && deg[c.to] >= 3 && !border[c.from] && !border[c.to] && !(nodes[c.from][3] & NODE.ROUNDABOUT) && !(nodes[c.to][3] & NODE.ROUNDABOUT)) short.push(i) } short.sort((a, b) => ch[a].len - ch[b].len)
     for (const i of short) {
-      const a = find(ch[i].from), b = find(ch[i].to); if (a === b) continue; const p = box[a], q = box[b], u = [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])]
+      const a = find(ch[i].from), b = find(ch[i].to); if (a === b) continue; const u = both(a, b)
       // A run of small side streets must not grow into one giant junction: long ones may join only where big roads cross.
-      const d = Math.hypot(u[2] - u[0], u[3] - u[1]); if (d > CLUSTER_DIAG || (ch[i].rank < 3 && d > 26)) continue; up[a] = b; box[b] = u
+      const d = Math.hypot(u[2] - u[0], u[3] - u[1]); if (d > CLUSTER_DIAG || (ch[i].rank < 3 && d > 26)) continue; up[a] = b; box.set(b, u)
     }
-    this.group(find); for (const j of this.junctions) this.trim(j)
+    yield; yield* this.group(find)
     // What is left of some links is a stub on which nobody can turn (round Mindspace above all): its two ends are one junction.
-    let more = false; ch.forEach(c => {
-      if (c.inner || c.len - c.t0 - c.t1 > STUB || c.len > CLUSTER_LEN || c.from === c.to || deg[c.from] < 3 || deg[c.to] < 3) return; const a = find(c.from), b = find(c.to); if (a === b) return
-      const p = box[a], q = box[b], u = [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])]; if (Math.hypot(u[2] - u[0], u[3] - u[1]) > 30) return; up[a] = b; box[b] = u; more = true
-    })
-    if (more) { this.group(find); for (const j of this.junctions) this.trim(j) } this.trimmed.clear()
+    let more = false; for (let i = c0; i < c1; i++) { const c = ch[i]
+      if (c.inner || c.len - c.t0 - c.t1 > STUB || c.len > CLUSTER_LEN || c.from === c.to || deg[c.from] < 3 || deg[c.to] < 3 || border[c.from] || border[c.to]) continue; const a = find(c.from), b = find(c.to); if (a === b) continue
+      const u = both(a, b); if (Math.hypot(u[2] - u[0], u[3] - u[1]) > 30) continue; up[a] = b; box.set(b, u); more = true
+    }
+    if (more) yield* this.group(find); this.trimmed.clear()
+    // Where the road goes on in an area that came before, both halves are one junction from now on.
+    for (let k = this.j0; k < this.junctions.length; k++) { const j = this.junctions[k], n = j.nodes[0]; if (!border[n]) continue; const had = this.met.get(n); if (!had) { this.met.set(n, j); continue } had.ins.push(...j.ins); had.outs.push(...j.outs); j.ins = []; j.outs = []; had.built = false; this.nodeJ[n] = had.id }
   }
-  private group(find: (a: number) => number) {
-    const { nodes } = this.g, ch = this.chains; this.junctions.length = 0; for (const c of ch) { c.inner = false; c.t0 = c.t1 = 0 }
-    const ids = new Map<number, number>(), used = new Uint8Array(nodes.length); for (const c of ch) used[c.from] = used[c.to] = 1
-    for (let i = 0; i < nodes.length; i++) if (used[i]) { const r = find(i); let k = ids.get(r); if (k === undefined) { k = this.junctions.length; ids.set(r, k); this.junctions.push({ id: k, x: 0, y: 0, z: 0, r: 0, nodes: [], ins: [], outs: [], con0: 0, nCon: 0, conf: new Float32Array(0), built: false, ring: false, signal: false, ctl: -1, inner: [] }) } const j = this.junctions[k]; j.nodes.push(i); this.nodeJ[i] = k; if (nodes[i][3] & NODE.ROUNDABOUT) j.ring = true; if (nodes[i][3] & NODE.SIGNAL) j.signal = true }
-    for (const j of this.junctions) { for (const n of j.nodes) { j.x += nodes[n][0] / j.nodes.length; j.y += nodes[n][1] / j.nodes.length; j.z += nodes[n][2] / j.nodes.length } for (const n of j.nodes) j.r = Math.max(j.r, Math.hypot(nodes[n][0] - j.x, nodes[n][2] - j.z)); j.r += 8 }
-    ch.forEach((c, i) => { const a = this.nodeJ[c.from], b = this.nodeJ[c.to]; if (a === b && c.len < CLUSTER_LEN * 1.3 && c.from !== c.to) { c.inner = true; this.junctions[a].inner.push(i); return } this.junctions[a].outs.push(i); this.junctions[b].ins.push(i) })
+  /** junctions at the border between two areas, by node */ private met = new Map<number, Junction>()
+  private *group(find: (a: number) => number): Generator<void> {
+    const { nodes } = this.g, ch = this.chains, { l0: c0, j0 } = this, c1 = ch.length, J = this.junctions; J.length = j0; for (let i = c0; i < c1; i++) { const c = ch[i]; c.inner = false; c.t0 = c.t1 = 0 }
+    const ids = new Map<number, number>(), used = new Set<number>(); for (let i = c0; i < c1; i++) { used.add(ch[i].from); used.add(ch[i].to) }
+    for (const i of [...used].sort((a, b) => a - b)) { const r = find(i); let k = ids.get(r); if (k === undefined) { k = J.length; ids.set(r, k); J.push({ id: k, x: 0, y: 0, z: 0, r: 0, nodes: [], ins: [], outs: [], con0: 0, nCon: 0, conf: new Float32Array(0), built: false, ring: false, signal: false, ctl: -1, inner: [] }) } const j = J[k]; j.nodes.push(i); this.nodeJ[i] = k; if (nodes[i][3] & NODE.ROUNDABOUT) j.ring = true; if (nodes[i][3] & NODE.SIGNAL) j.signal = true }
+    for (let k = j0; k < J.length; k++) { const j = J[k]; for (const n of j.nodes) { j.x += nodes[n][0] / j.nodes.length; j.y += nodes[n][1] / j.nodes.length; j.z += nodes[n][2] / j.nodes.length } for (const n of j.nodes) j.r = Math.max(j.r, Math.hypot(nodes[n][0] - j.x, nodes[n][2] - j.z)); j.r += 8 }
+    yield; for (let i = c0; i < c1; i++) { const c = ch[i], a = this.nodeJ[c.from], b = this.nodeJ[c.to]; if (a === b && c.len < CLUSTER_LEN * 1.3 && c.from !== c.to) { c.inner = true; J[a].inner.push(i); continue } J[a].outs.push(i); J[b].ins.push(i) }
+    for (let k = j0; k < J.length; k++) { this.trim(J[k]); if (k % 8 === 0) yield }
   }
   private trimmed = new Map<string, number[]>()
   /** Finds how far back from the junction each road is clear of the others: there the stop line goes. */
@@ -114,7 +141,7 @@ export class Net {
       for (let k = 0; k + 1 < n; k++) { const a = end ? n - 2 - k : k, dx = c.x[a + 1] - c.x[a], dz = c.z[a + 1] - c.z[a], L2 = dx * dx + dz * dz || 1e-9; let t = ((x - c.x[a]) * dx + (z - c.z[a]) * dz) / L2; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = x - c.x[a] - dx * t, ez = z - c.z[a] - dz * t, d = ex * ex + ez * ez > far ? 1e9 : Math.hypot(ex, ez); /* hypot is slow, and most pieces are plainly farther off */ if (d < near.d) { far = d * d * 1.000001; const L = Math.sqrt(L2); near.d = d; near.tx = dx / L; near.tz = dz / L; near.w = c.w[a] } run += Math.sqrt(L2); if (run > 45 && !inner) break }
     }
     for (const q of all) {
-      const c = ch[q.i], max = Math.min(TRIM_MAX, c.len * 0.42); let t = solo ? 0 : 1.5; const prev = new Float32Array(all.length + j.inner.length).fill(-1)
+      const c = ch[q.i], max = Math.min(TRIM_MAX, c.len * 0.42); let t = solo ? 0 : 1.5; const edge = this.border[j.nodes[0]] ? Math.min(2, max) : 0 /* where areas meet the turn from one half of the road to the other needs some length */, prev = new Float32Array(all.length + j.inner.length).fill(-1)
       if (!solo) for (; t < max; t += 1) {
         const s = q.end ? c.len - t : t; let k = 0; while (k < c.cum.length - 2 && c.cum[k + 1] < s) k++
         const L = c.cum[k + 1] - c.cum[k] || 1e-6, f = (s - c.cum[k]) / L, x = c.x[k] + (c.x[k + 1] - c.x[k]) * f, z = c.z[k] + (c.z[k + 1] - c.z[k]) * f, ux = (c.x[k + 1] - c.x[k]) / L, uz = (c.z[k + 1] - c.z[k]) / L, hw = c.w[k] / 2; let clear = true
@@ -126,31 +153,31 @@ export class Net {
         }
         if (clear) break
       }
-      t = Math.min(t, max); if (q.end) for (const m of c.marks) { const b = c.len - m.s; if (b > t && b < 55 && b < c.len * 0.7) t = b }
+      t = Math.max(edge, Math.min(t, max)); if (q.end) for (const m of c.marks) { const b = c.len - m.s; if (b > t && b < 55 && b < c.len * 0.7) t = b }
       if (q.end) c.t1 = t; else c.t0 = t; got.push(t)
     }
   }
   private grow(points: number, segs: number) {
     const f = (a: any, n: number) => { const b = new a.constructor(n); b.set(a); return b }
-    if (this.np + points > this.px.length) { const n = Math.ceil((this.np + points) * 1.5); for (const k of ['px', 'py', 'pz', 'tx', 'tz', 'lo', 'hi'] as const) this[k] = f(this[k], n) }
-    if (this.ns + segs > this.p0.length) { const n = Math.ceil((this.ns + segs) * 1.5); for (const k of ['p0', 'pn', 'len', 'step', 'con', 'rank', 'vmax', 'jn', 'js', 'cin', 'cout', 'turn', 'prio', 'c0', 'c1', 'w0', 'w1', 'out0', 'outN', 'flag', 'wide', 'tight', 'room'] as const) (this as any)[k] = f(this[k], n) }
+    if (this.np + points > this.px.length) { const n = Math.ceil((this.np + points) * 1.2) + 20000; for (const k of ['px', 'py', 'pz', 'tx', 'tz', 'lo', 'hi'] as const) this[k] = f(this[k], n) }
+    if (this.ns + segs > this.p0.length) { const n = Math.ceil((this.ns + segs) * 1.2) + 3000; for (const k of ['p0', 'pn', 'len', 'step', 'con', 'rank', 'vmax', 'jn', 'js', 'cin', 'cout', 'turn', 'prio', 'c0', 'c1', 'w0', 'w1', 'out0', 'outN', 'flag', 'wide', 'tight', 'room'] as const) (this as any)[k] = f(this[k], n) }
   }
-  private makeLinks() {
-    const ch = this.chains, nodes = this.g.nodes; let pts = 0; for (const c of ch) pts += Math.ceil(c.len / 4) + 3; this.grow(pts + 40000, ch.length + 6000); this.nLinks = ch.length; this.marked = new Uint8Array(ch.length)
-    ch.forEach((c, i) => {
-      const L = Math.max(0.5, c.len - c.t0 - c.t1), n = Math.max(2, Math.ceil(L / 4) + 1), st = L / (n - 1), o = this.np, two = c.two; let k = 0, wide = 0
+  private *makeLinks(): Generator<void> {
+    const ch = this.chains, nodes = this.g.nodes, { l0: c0 } = this, c1 = ch.length; let pts = 0; for (let i = c0; i < c1; i++) pts += Math.ceil(ch[i].len / 4) + 3; this.grow(pts, 0); const M = new Uint8Array(c1); M.set(this.marked); this.marked = M; yield
+    for (let i = c0; i < c1; i++) { const c = ch[i]; if (i % 16 === 0) yield
+      const L = Math.max(0.5, c.len - c.t0 - c.t1), n = Math.max(2, Math.ceil(L / 4) + 1), st = L / (n - 1), o = this.np, two = c.two; this.grow(n, 0); /* turns made meanwhile may have used the room */ let k = 0, wide = 0
       for (let q = 0; q < n; q++) {
         const s = c.t0 + st * q; while (k < c.cum.length - 2 && c.cum[k + 1] < s) k++; const D = c.cum[k + 1] - c.cum[k] || 1e-6, f = Math.max(0, Math.min(1, (s - c.cum[k]) / D)), p = o + q, w = c.w[k] + (c.w[k + 1] - c.w[k]) * f
         this.px[p] = c.x[k] + (c.x[k + 1] - c.x[k]) * f; this.py[p] = c.y[k] + (c.y[k + 1] - c.y[k]) * f; this.pz[p] = c.z[k] + (c.z[k + 1] - c.z[k]) * f
         this.lo[p] = -w / 2 + 0.15; this.hi[p] = two ? (w < 5.6 ? Math.min(0.9, (5.6 - w) * 0.5) : -0.05) : w / 2 - 0.15; wide = Math.max(wide, this.hi[p] - this.lo[p])
       }
-      this.smooth(o, n); this.tangents(o, n); this.np += n; const e = this.ns++
+      this.smooth(o, n); this.tangents(o, n); this.np += n; const e = i
       this.p0[e] = o; this.pn[e] = n; this.length(e); this.rank[e] = c.rank; this.vmax[e] = c.kmh / 3.6; this.wide[e] = wide; this.tight[e] = two && Math.min(...c.w) < 4.6 ? 1 : 0
       const a = this.nodeJ[c.from], b = this.nodeJ[c.to]; this.js[e] = a; this.jn[e] = b
       this.flag[e] = (c.inner ? 1 : 0) | (nodes[c.to][3] & NODE.WORLD_EDGE ? 2 : 0) | (nodes[c.to][3] & NODE.DEAD_END ? 4 : 0) | (c.ring ? 8 : 0) | (two ? 16 : 0)
       for (const h of c.halves) { this.linkOf[h] = i; this.offOf[h] -= c.t0 } if (c.marks.some(m => Math.abs(c.len - m.s - c.t1) < 0.5)) this.marked[i] = 1
       if (!c.inner) for (let q = o; q < o + n; q += 3) { const key = (Math.floor(this.px[q] / 32) + 2048) * 4096 + Math.floor(this.pz[q] / 32) + 2048, l = this.grid.get(key); if (l) { if (l[l.length - 1] !== e) l.push(e) } else this.grid.set(key, [e]) }
-    })
+    }
   }
   /** Rounds the corners of a resampled line, leaving the ends alone. */
   private smooth(o: number, n: number) { for (let r = 0; r < 2; r++) for (const a of [this.px, this.pz]) { let prev = a[o]; for (let q = o + 1; q < o + n - 1; q++) { const v = a[q]; a[q] = v * 0.5 + (prev + a[q + 1]) * 0.25; prev = v } } }
@@ -246,6 +273,8 @@ export class Net {
   surface: ((x: number, z: number, y: number) => number) | null = null
   private prof: (Profile | undefined)[] = []
   setSurface(f: ((x: number, z: number, y: number) => number) | null) { this.surface = f; this.prof = []; this.pit.clear() }
+  /** Runs `f` with heights from the middle lines alone. For whoever asks all over the map: each place would get its cross profile, 78 MB for eight areas, and from the rough heights of areas that are not near. */
+  plain<T>(f: () => T): T { const s = this.surface; this.surface = null; try { return f() } finally { this.surface = s } }
   /** Height under a wheel at s = q[0], d = q[1] of segment e; the answer goes to q[2]. */
   level(e: number) {
     let P = this.prof[e]; if (P === undefined) P = this.profile(e); const q = this.q, h = P.h, K = P.k; let u = q[0] / P.ds, v = q[1] - P.d0

@@ -12,7 +12,7 @@ export const SHUT: readonly (readonly [x: number, z: number, why: string])[] = [
 export function shutEdges(g: RoadGraph, places = SHUT): Set<number> {
   const out = new Set<number>()
   for (const [x, z] of places) { let best = REACH, id = -1
-    for (const e of g.edges) { if (e.cls !== 'service' && e.cls !== 'residential') continue
+    for (const id0 of g.within(x - REACH, z - REACH, x + REACH, z + REACH)) { const e = g.edges[id0]; if (e.cls !== 'service' && e.cls !== 'residential') continue
       for (let k = 1; k < e.pts.length; k++) { const a = e.pts[k - 1], b = e.pts[k], dx = b[0] - a[0], dz = b[2] - a[2], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1))), D = Math.hypot(a[0] + dx * t - x, a[2] + dz * t - z); if (D < best) { best = D; id = e.id } } }
     if (id >= 0) out.add(id) }
   return out

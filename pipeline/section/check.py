@@ -16,7 +16,7 @@ def rim(world, i, j, axis, at):
     finally: seam.PUB = keep
     if m is None: return None
     import struct; b = seam.raw(f'{world}/ground/t_{i}_{j}.bin'); _, nv, _, y0, ys = struct.unpack('<4sIIff', b[:20]); v = np.frombuffer(b, seam._dt, nv, 20); X = m[0]; rise = np.array([next((r for q, r in seam.SURF.values() if q == s), 0) for s in range(256)])
-    k = (np.abs(X[:, axis] - at) < 1e-6) & (np.abs(v['nx'].astype(int)) + np.abs(v['nz'].astype(int)) < 120) & np.isin(v['s'], [seam.SURF[n][0] for n in ('asphalt', 'asphalt_old', 'concrete', 'dirt', 'soil', 'scrub', 'plot', 'plaza', 'shoulder', 'path', 'rock')]); o = np.argsort(X[k, 1 - axis]); return X[k, 1 - axis][o], (v['y'][k] * ys + y0)[o]
+    k = (np.abs(X[:, axis] - at) < 1e-6) & (np.abs(v['nx'].astype(int)) + np.abs(v['nz'].astype(int)) < 120) & ~np.isin(v['s'], [seam.SURF[n][0] for n in ('kerb', 'kerb_yb', 'kerb_bw', 'median', 'median_hard')]); o = np.argsort(X[k, 1 - axis]); return X[k, 1 - axis][o], (v['y'][k] * ys + y0 - rise[v['s'][k]])[o]      # every surface without its own thickness: one left out would be bridged by a straight line
 
 def main():
     R = js('roads'); N = np.array(R['nodes'], float); S = seam.sides(); mine = np.flatnonzero(N[:, 3].astype(int) & seam.EDGE); play = shapely.box(PX0, PZ0, PX1, PZ1); theirs = []
@@ -38,11 +38,11 @@ def main():
             if TI0 <= i + di <= TI1 and TJ0 <= j + dj <= TJ1: continue
             a, b = rim(TILES, i, j, axis, at), rim(seam.PUB, i + di, j + dj, axis, at)
             if a is None or b is None or min(len(a[0]), len(b[0])) < 2: continue
-            t = np.arange(max(a[0][0], b[0][0]), min(a[0][-1], b[0][-1]), 1.); P = np.stack([np.full(len(t), at), t] if axis == 0 else [t, np.full(len(t), at)], 1); k = shapely.contains_xy(seam.built().buffer(-1), *P.T)
+            t = np.arange(max(a[0][0], b[0][0]), min(a[0][-1], b[0][-1]), 1.); P = np.stack([np.full(len(t), at), t] if axis == 0 else [t, np.full(len(t), at)], 1); k = shapely.contains_xy(shapely.union(seam.built().buffer(-1), seam.on_edge()), *P.T)
             if not k.any(): continue
             g = np.abs(np.interp(t, *a) - np.interp(t, *b))[k]; m = int(g.argmax())
             if g[m] > worst: worst, where = float(g[m]), P[k][m].tolist()
-    say(worst < .1, f'gap between our tiles and the unchanged ones beside them, inside the neighbours\' borders: at most {worst * 100:.1f} cm', where or '')
+    say(worst < .1, f'gap between our tiles and the unchanged ones beside them, inside and on the neighbours\' borders: at most {worst * 100:.1f} cm', where or '')
     D = js('decks'); O = [(s, d) for s in S for d in s('decks') if not seam.stub(d, s.box)]; joints = 0; off = 0.
     for d in D:
         p = np.array(d['pts'])

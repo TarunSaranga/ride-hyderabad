@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Where people gather: gates, bus stops, metro stations, parks, and a 64 m grid of how many places to eat, shop and work there are.
 // Reads data/raw (OSM, ODbL; Overture places, CDLA-Permissive-2.0) and writes src/people/places.json, or public/world/areas/<id>/crowd.json with HYD_AREA=<id>. Run: node src/people/bake/places.mjs
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 const AREA = process.env.HYD_AREA ?? 'hitec', local = AREA !== 'hitec', MAP = JSON.parse(readFileSync(new URL('../../core/areas.json', import.meta.url), 'utf8'))
 const [x0, z0, x1, z1] = MAP.areas.find(a => a.id === AREA).box
 const LAT0 = MAP.lat, LON0 = MAP.lon, MX = 106212, MZ = 110668, X = lon => (lon - LON0) * MX, Z = lat => -(lat - LAT0) * MZ, r1 = v => Math.round(v * 10) / 10
@@ -21,7 +21,8 @@ const keys = new Set([...food.keys(), ...shop.keys(), ...work.keys()]), grid = [
 // Gates: OSM barriers. Those on the edge of (or inside) an IT campus count as IT gates.
 const gates = N.filter(n => /^(gate|lift_gate)$/.test(n.tags.barrier ?? '')).map(n => { const x = X(n.lon), z = Z(n.lat); const c = IT.find(l => pip(l.p, x, z) || edgeDist(l.p, x, z) < 25); return [r1(x), r1(z), c ? 1 : 0] })
 const uniq = (a, d) => a.filter((p, i) => !a.slice(0, i).some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < d))
-const bus = uniq(N.filter(n => n.tags.highway === 'bus_stop').map(n => [r1(X(n.lon)), r1(Z(n.lat)), n.tags.name ?? '']), 12)
+const timetable = new URL('../../../data/raw/' + (local ? AREA + '/' : '') + 'bus_stops.json', import.meta.url)      // OpenStreetMap's stops with those of TGSRTC, where tools/fetch-tgsrtc.py ran
+const bus = uniq(existsSync(timetable) ? JSON.parse(readFileSync(timetable, 'utf8')).map(s => [r1(X(s.lon)), r1(Z(s.lat)), s.name]).filter(s => inside(s[0], s[1])) : N.filter(n => n.tags.highway === 'bus_stop').map(n => [r1(X(n.lon)), r1(Z(n.lat)), n.tags.name ?? '']), 12)
 const metro = uniq(N.filter(n => n.tags.railway === 'station').map(n => [r1(X(n.lon)), r1(Z(n.lat)), n.tags.name ?? '']), 60)
 const parks = LAND.filter(l => /^(park|garden)$/.test(l.t.leisure ?? '')).map(l => { const x = l.p.reduce((s, q) => s + q[0], 0) / l.p.length, z = l.p.reduce((s, q) => s + q[1], 0) / l.p.length; return [r1(x), r1(z), Math.round(Math.max(...l.p.map(q => Math.hypot(q[0] - x, q[1] - z)))), l.t.name ?? ''] }).filter(p => inside(p[0], p[1]))
 const it = IT.map(l => { const x = l.p.reduce((s, q) => s + q[0], 0) / l.p.length, z = l.p.reduce((s, q) => s + q[1], 0) / l.p.length; return [r1(x), r1(z), Math.round(Math.max(...l.p.map(q => Math.hypot(q[0] - x, q[1] - z)))), l.t.name ?? ''] }).filter(p => inside(p[0], p[1]) && p[2] > 30)

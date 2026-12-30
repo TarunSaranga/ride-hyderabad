@@ -110,3 +110,18 @@ same rides before and after (speed at which the rider is thrown, motorbike):
 - Knee, foot and body weight catch the machine at the lean limit, 14 degrees past the wanted lean, and at 23 degrees of pitch with one wheel up (`save` and `over` in `physics.ts`). Off with `assist = 0`.
 - `agile` and `bite` (0.5 to 2) come from the two sliders under Controls. The tyres stay the limit at every setting.
 - After a fall he stays down 2 to 4 s (was 6 to 8), a key gets him up after 0.9 s (was 1.2).
+
+## Play before realism, 30 December 2026: a turn begins with the key
+
+A two-wheeler falls into a bend because it first steers the other way. That is right, but on the keyboard it felt late: the heading swung 1 to 17 degrees the wrong way and passed 2 degrees the right way only after 0.50 to 0.63 s.
+While the wanted lean changes, the rider's body now leans the machine and the handlebar goes straight into the bend (`lend`, `act` and `nose` in `ride()`). At full throttle the first 2 degrees come after 0.29 to 0.37 s (before: 0.52 to 0.56). The steady bend, the straight ride and what happens at a kerb are as before.
+
+| seconds from the key to 2 degrees of heading | before | slider 50 % | 100 % | 200 % |
+|---|---|---|---|---|
+| Bicycle, 12 / 20 / 30 km/h | 0.56 / 0.55 / 0.51 | 0.63 / 0.62 / 0.62 | 0.22 / 0.20 / 0.21 | 0.22 / 0.16 / 0.15 |
+| Scooter, 25 / 40 / 60 km/h | 0.50 / 0.51 / 0.54 | 0.60 / 0.62 / 0.67 | 0.24 / 0.28 / 0.33 | 0.17 / 0.22 / 0.25 |
+| Motorbike, 25 / 60 / 100 km/h | 0.53 / 0.57 / 0.63 | 0.63 / 0.70 / 0.82 | 0.24 / 0.32 / 0.34 | 0.17 / 0.23 / 0.23 |
+
+- The slider for steering decides how much the body does: nothing at 50 %, all from 100 % on, and above that the lean comes quicker. About 80 % feels like the game before this change.
+- No rider can lean a motorbike like this with the body alone. It is a choice for play, not a fact. At 50 % the machine still countersteers as the real one does.
+- The work of the body is taken from the speed. Without that, weaving held a bicycle at 28 km/h without pedalling.

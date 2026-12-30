@@ -14,8 +14,8 @@ import { Sieve, veil, type Share } from '../core/veil.ts'
 import type { Landmark } from '../landmarks/index.ts'
 import { claims, known } from './claims.ts'
 import { running } from '../core/engine.ts'
-import { footing } from './recipe.ts'
-import type { Ask, Done, Info, Start, Started } from './worker.ts'
+import { footing, type Tower } from './recipe.ts'
+import type { Ask, Done, Info, Stand, Start, Started, Stood } from './worker.ts'
 /** ?towers=lean: shorter reaches and smaller cells, a trial until it has been seen and measured (docs/research/towers-render.md, "Cost") */
 const LEAN = typeof location !== 'undefined' && new URLSearchParams(location.search).get('towers') === 'lean'
 const BLOCK = 512, CELLSZ = LEAN ? 96 : 192, LEAF = 40, REACH = LEAN ? { base: [420, 480, 560, 800], near: [90, 110, 120, 200], close: [45, 65, 80, 110], leaf: [12, 18, 24, 34] } : { base: [420, 560, 700, 1000], near: [100, 130, 150, 240], close: [45, 65, 80, 110], leaf: [12, 18, 24, 34] }, PLAIN = LEAN ? 160 : 210, /** closer than this balconies, hoods and fins cast shadows of their own; further off the closed boxes of `tower-shadow` do it alone */ CAST = 70, FADE = 0.55, MB2 = 2e6
@@ -71,6 +71,11 @@ function sift(ctx: Ctx, m: Mesh, at: number[]) {
   const list: Share[] = [], block: number[] = []; for (let i = 0; i < at.length; i += 8) { block.push(at[i + 1]); list.push({ from: at[i + 2], n: at[i + 3], x: at[i + 4], z: at[i + 5], r: at[i + 6], top: at[i + 7] }) }
   ctx.scene.add(new Sieve(m, m.geometry.index!.array as Uint32Array, list, i => S.blocks.v[block[i]] < 1).mesh)
 }
+/** What there is to run into in a tile. */
+const firm = (ctx: Ctx, key: string) => { const own = 'tw:' + key, l = S.byTile.get(key)!; ctx.solids.begin(own); for (const i of l) { const w = S.info[i].walls; for (let o = 0; o < w.length; o += 6) if (w[o + 2] !== w[o + 2]) ctx.solids.addCircle(w[o], w[o + 1], w[o + 3], w[o + 4], w[o + 5]); else ctx.solids.addWall(w[o], w[o + 1], w[o + 2], w[o + 3], w[o + 4], w[o + 5]) } ctx.solids.end() }
+/** Towers of an area whose exact ground has come: they are planned anew, before anybody is near. */
+const settle = (ctx: Ctx, all: Tower[], box: readonly number[]) => { const by = new Map(all.map(t => [t.id, t])), list = S.info.flatMap((q, i) => q.x > box[0] - 60 && q.x < box[2] + 60 && q.z > box[1] - 60 && q.z < box[3] + 60 ? [i] : []); if (list.length) S.worker.postMessage({ type: 'stand', h: footing(ctx.ground, list.map(i => by.get(S.info[i].id)!)), list } satisfies Stand) }
+const stood = (ctx: Ctx, m: Stood) => { const moved = new Set<number>(); for (const { i, walls } of m.list) { S.info[i].walls = walls; moved.add(i) } for (const key of S.solid) if (S.byTile.get(key)!.some(i => moved.has(i))) { ctx.solids.remove('tw:' + key); firm(ctx, key) } }
 const sys: System = {
   name: 'towers', first: true,
   async init(ctx) {
@@ -79,7 +84,7 @@ const sys: System = {
     S.worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'hyd:towers' })
     const far = (l: Landmark) => { const [x, z] = l.at, y = g.base(x, z), m = new Mesher(); l.far(m, ctx, y); return { built: m.out(), x, y, z } }, msg: Start = { type: 'start', claims: gallery ? [] : await claims(IDS, MODELS, ctx.params, far, undefined, known), towers, fonts: new URL(ctx.assets.url('assets/props/'), location.href).href, url: new URL(ctx.assets.url('world/towers.json'), location.href).href, tex: { ...TEX }, h: g.nx && towers ? footing(g, towers) : null, block: BLOCK, cell: CELLSZ, leaf: LEAF }
     const st = await new Promise<Started>((ok, no) => { S.worker.onmessage = e => e.data.type === 'started' ? ok(e.data) : no(new Error(e.data.error)); S.worker.onerror = e => no(new Error('towers worker: ' + e.message)); S.worker.postMessage(msg) })
-    S.worker.onmessage = e => { if (e.data.type === 'done') done(e.data) }; S.info = st.info; S.startMs = st.ms; S.bad = st.bad.length; S.gone = st.gone; for (const n of st.note) console.warn('[towers]', n); if (st.bad.length) console.warn('[towers] left out:', st.bad.slice(0, 5).join(' | '))
+    S.worker.onmessage = e => { if (e.data.type === 'done') done(e.data); else if (e.data.type === 'stood') stood(ctx, e.data) }; S.info = st.info; if (towers && !gallery) { const all = towers; g.given.push(b => settle(ctx, all, b)) } S.startMs = st.ms; S.bad = st.bad.length; S.gone = st.gone; for (const n of st.note) console.warn('[towers]', n); if (st.bad.length) console.warn('[towers] left out:', st.bad.slice(0, 5).join(' | '))
     S.blocks = new Blocks(st.blocks.length); st.blocks.forEach((b, i) => S.slots.push(slot('base', 1, b.list, i))); for (const c of st.cells) S.slots.push(slot('near', 2, c.list)); st.info.forEach((_, i) => S.slots.push(slot('close', 3, [i]))); for (const c of st.leaves) S.slots.push({ ...slot('leaf', 3, c.list), x0: c.x, z0: c.z, x1: c.x + LEAF, z1: c.z + LEAF })
     let bi = 0; hidden.add(st.solid); const cells = st.farCell.filter((_, i) => st.far[i].ni); for (const m of ctx.mats.meshes(st.far, 'tower-far', true)) { cellAttr(m.geometry, cells[bi++]); m.material = S.blocks.far(m.material as Material); m.frustumCulled = false; m.castShadow = false; m.renderOrder = 130; ctx.scene.add(m); S.far.push(m); if (HIDING) sift(ctx, m, st.farAt[m.userData.bucket]) }
     for (const m of ctx.mats.meshes(st.hull, 'tower-shadow')) { m.layers.set(LAYER.SHADOW_NEAR); m.layers.enable(LAYER.SHADOW_FAR); m.castShadow = true; m.frustumCulled = false; ctx.scene.add(m) }
@@ -96,7 +101,7 @@ const sys: System = {
   },
   async tile(t: TileKey, on, ctx) {
     const l = S.byTile.get(t.key), own = 'tw:' + t.key; if (!l) return; const have = S.solid.has(t.key), need = on && t.lod === 0
-    if (need && !have) { S.solid.add(t.key); ctx.solids.begin(own); for (const i of l) { const w = S.info[i].walls; for (let o = 0; o < w.length; o += 6) if (w[o + 2] !== w[o + 2]) ctx.solids.addCircle(w[o], w[o + 1], w[o + 3], w[o + 4], w[o + 5]); else ctx.solids.addWall(w[o], w[o + 1], w[o + 2], w[o + 3], w[o + 4], w[o + 5]) } ctx.solids.end() } else if (!need && have) { S.solid.delete(t.key); ctx.solids.remove(own) }
+    if (need && !have) { S.solid.add(t.key); firm(ctx, t.key) } else if (!need && have) { S.solid.delete(t.key); ctx.solids.remove(own) }
     // After a jump the picture must be complete before riding goes on; in normal riding everything here is long done.
     if (need) { decide(ctx.player.x, ctx.player.z); const todo = S.slots.filter(s => s.want && s.state !== 2 && s.list.some(i => l.includes(i))); if (todo.length) await Promise.race([Promise.all(todo.map(s => new Promise<void>(f => s.wait.push(f)))), new Promise(f => setTimeout(f, 4000)), pumpUntil(todo)]) }
   },

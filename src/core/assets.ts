@@ -1,7 +1,7 @@
 import type { Ahead, Early } from './ahead'
 import { dated } from './dated.ts'
 import { readIndex, type Town } from '../build/blocks.ts'
-import { crowds, heights, JOINED, joined, sounds } from './join.ts'
+import { crowds, JOINED, joined, sounds } from './join.ts'
 import { open, openJson } from './pack.ts'
 const base = import.meta.env.BASE_URL
 /** Files by path under public/, each fetched once. */
@@ -25,8 +25,7 @@ export class Assets {
   /** Raw bytes, unpacked if they came packed (pack.ts). Not cached: the caller owns the buffer. */
   async bin(p: string, /** the first area's own file, not that of all areas joined */ own = false): Promise<ArrayBuffer> { if (!own && JOINED.has(p)) return joined(p, this.piece); const r = await this.get(p); const b = await r.arrayBuffer(); this.bytes += b.byteLength; return open(b) }
   /** One file by its real path, for join.ts. */
-  private piece = <T = any>(p: string, kind: 'json' | 'bin'): Promise<T> => this.get(p).then(r => r.arrayBuffer()).then((b): Promise<any> => { this.bytes += b.byteLength; return kind === 'json' ? openJson<T>(b) : open(b) })
-  heights() { return heights(this.piece) }
+  piece = <T = any>(p: string, kind: 'json' | 'bin'): Promise<T> => this.get(p).then(r => r.arrayBuffer()).then((b): Promise<any> => { this.bytes += b.byteLength; return kind === 'json' ? openJson<T>(b) : open(b) })
   /** Which blocks of buildings there are, and what must be known of all of them (build/blocks.ts). */
   town(): Promise<Town> { return this.once('town', () => readIndex(this.piece)) }
   crowds() { return crowds(this.piece) }

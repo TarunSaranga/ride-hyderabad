@@ -15,11 +15,11 @@ export const floor = (side: Side, u: number) => { const [a, b] = PLATFORM[side].
 const cuts = (side: Side) => { const [a, b] = PLATFORM[side].u, o = [a, a + RAMP]; for (let u = a + RAMP + 14; u < b - RAMP - 4; u += 14) o.push(u); return [...o, b - RAMP, b] }
 const RED = { tex: TEX.footpath_tile, col: 0xa3574a, rough: .85, age: .45 }, FACE = { tex: TEX.plaster_clean, col: 0x9c4a3a, rough: .92, age: .6 }
 /** Across a platform: from, to (metres from its edge) and look; the last strip ends at the back. */
-const STRIPS = [[0, .3, { tex: TEX.concrete, col: 0xd9d4c8, rough: .9, age: .5 }], [.3, 1.8, RED], [1.8, 2.3, { tex: TEX.tactile_yellow, col: 0xc39a45, rough: .9, age: .4 }], [2.3, 99, { tex: TEX.concrete, col: 0xa7a299, rough: .9, age: .45 }]] as const
-export function slabs(m: Mesher, lo: number, hi: number) {
+const STRIPS = [[0, .3, { tex: TEX.concrete, col: 0xd9d4c8, rough: .9, age: .5 }], [.3, 1.8, RED], [1.8, 2.3, { tex: TEX.tactile_yellow, col: 0xc39a45, rough: .9, age: .4 }], [2.3, 99, { tex: TEX.concrete, col: 0xa7a299, rough: .9, age: .45 }]] as const, /** the same from afar */ BROAD = [[0, 99, STRIPS[3][2]]] as const
+export function slabs(m: Mesher, lo: number, hi: number, flat = false) {
   for (const s of SIDES) { const c = cuts(s); for (let i = 1; i < c.length; i++) { if (c[i] <= lo || c[i] > hi) continue
     const [p, q] = [c[i - 1], c[i]], A = floor(s, p), B = floor(s, q), wa = back(s, p), wb = back(s, q), side = (y0: number, v0: number, y1: number, v1: number, d: number) => m.quad([p, y0 - d, v0], [q, y1 - d, v1], [q, y1, v1], [p, y0, v0]), rear = (y0: number, v0: number, y1: number, v1: number, d: number) => m.quad([q, y1 - d, v1], [p, y0 - d, v0], [p, y0, v0], [q, y1, v1])
-    for (const [from, to, look] of STRIPS) { const a0 = A.v + s * from, b0 = B.v + s * from, a1 = to > 9 ? wa : A.v + s * to, b1 = to > 9 ? wb : B.v + s * to; m.look(look); if (s < 0) m.quad([p, A.y, a0], [q, B.y, b0], [q, B.y, b1], [p, A.y, a1], p, 0, q, Math.abs(a1 - a0)); else m.quad([q, B.y, b0], [p, A.y, a0], [p, A.y, a1], [q, B.y, b1], -q, 0, -p, Math.abs(a1 - a0)) }
+    for (const [from, to, look] of flat ? BROAD : STRIPS) { const a0 = A.v + s * from, b0 = B.v + s * from, a1 = to > 9 ? wa : A.v + s * to, b1 = to > 9 ? wb : B.v + s * to; m.look(look); if (s < 0) m.quad([p, A.y, a0], [q, B.y, b0], [q, B.y, b1], [p, A.y, a1], p, 0, q, Math.abs(a1 - a0)); else m.quad([q, B.y, b0], [p, A.y, a0], [p, A.y, a1], [q, B.y, b1], -q, 0, -p, Math.abs(a1 - a0)) }
     m.look(FACE); if (s > 0) rear(A.y, A.v, B.y, B.v, 1.7); else side(A.y, A.v, B.y, B.v, 1.7); m.look({ ...concrete, col: 0x9c968b, age: .7 }); if (s > 0) side(A.y, wa, B.y, wb, 1.7); else rear(A.y, wa, B.y, wb, 1.7)
   } }
 }
