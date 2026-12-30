@@ -1,0 +1,46 @@
+{
+ "id": "palace-hall",
+ "osm": [],
+ "iouGate": false,
+ "parts": [
+  {
+   "name": "Hall"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Outline",
+   "value": "six corners, 52 m of front",
+   "evidence": "measured",
+   "source": "Open Buildings 2.5D of 2023 (CC BY 4.0), traced by pipeline/section/trace.py (s4397x10677), +-2 m"
+  },
+  {
+   "what": "Front",
+   "value": "a high middle with a round gable between scrolls, two half-round windows and an oval; two corner pavilions with broken gables and urns; wings with gilded bands; cream and sand-coloured plaster",
+   "evidence": "counted",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) 1455217651488941, 296473255291433 (13 June 2020), 1163957621961036 (27 January 2025)"
+  },
+  {
+   "what": "Heights: eaves 11.2 m, pavilions 13 m, middle 15.4 m, gable 21 m",
+   "value": "",
+   "evidence": "estimated",
+   "source": "the same photos with the traced width as the scale; the height map has 19 m"
+  },
+  {
+   "what": "White fence with three gates like half wheels",
+   "value": "",
+   "evidence": "counted",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) 3896431153809633, 13 June 2020"
+  },
+  {
+   "what": "Other sides, depth of the relief",
+   "value": "plain walls with windows",
+   "evidence": "guess",
+   "source": "no photo"
+  }
+ ],
+ "unknown": [
+  "name of the hall",
+  "other sides"
+ ]
+}

@@ -100,7 +100,7 @@ def ground():
 
 def houses():
     seen = {}
-    for f in sorted((WORLD/'buildings').glob('b_*.json')):
+    for f in sorted((WORLD/'buildings').glob('*.json')):
         for b in json.loads(f.read_text()): seen.setdefault(b['id'], b)
     return list(seen.values())
 

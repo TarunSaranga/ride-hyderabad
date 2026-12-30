@@ -1,0 +1,62 @@
+{
+ "id": "mir-alam-dam",
+ "osm": [
+  "relation/39024"
+ ],
+ "iouGate": false,
+ "parts": [
+  {
+   "name": "Dam",
+   "osm": "relation/39024"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Line",
+   "value": "21 arches between buttresses, taken arch by arch from the shoreline of the lake in OpenStreetMap, 1.2 km",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/relation/39024"
+  },
+  {
+   "what": "Kind",
+   "value": "21 semicircular arches of constant thickness and varying span, about 12 m high",
+   "evidence": "reported",
+   "source": "https://sethna.lassp.cornell.edu/SimScience/cracks/advanced/butt_hist1.html"
+  },
+  {
+   "what": "Built",
+   "value": "20 July 1804 to 8 June 1806",
+   "evidence": "reported",
+   "source": "https://en.wikipedia.org/wiki/Mir_Alam_Tank"
+  },
+  {
+   "what": "Buttresses",
+   "value": "stepped, on the land side",
+   "evidence": "counted",
+   "source": "engraving by J. F. Hurst on Wikimedia Commons, MirAlamTank JFHurst.jpg (public domain)"
+  },
+  {
+   "what": "Level of the water",
+   "value": 518.25,
+   "unit": "m above sea",
+   "evidence": "measured",
+   "source": "ICESat-2 and GEDI over the open water, pipeline/attapur-zoo/laser.json"
+  },
+  {
+   "what": "Ground behind the dam",
+   "value": "504 to 511 m above sea",
+   "evidence": "measured",
+   "source": "the same lasers"
+  },
+  {
+   "what": "Crest 1.35 m over the water, 2.6 m thick, parapet",
+   "value": "",
+   "evidence": "guess",
+   "source": "no photo from near"
+  }
+ ],
+ "unknown": [
+  "crest seen from near",
+  "gates and outlets"
+ ]
+}
