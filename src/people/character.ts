@@ -59,8 +59,8 @@ export function aim(role: number, hour: number, u: number, not = -1): number {
 }
 /** Are they late? Only where there is something to be late for. */
 export function tardy(goal: number, hour: number, haste: number, u: number) { return u < (goal === AIM.WORK ? at(hour, 8.6, 10.6) ? .42 : at(hour, 13.6, 14.6) ? .4 : .12 : goal === AIM.TRAIN || goal === AIM.BUS ? .28 : goal === AIM.HOME ? .1 : 0) * (.3 + 1.4 * haste) }
-/** Do these two know each other? guess: one pair in fourteen; those who like to talk know more people. */
-export function known(a: number, b: number, talk: number) { return part((a ^ b) >>> 0, 9) < .02 + .1 * talk }
+/** Do these two know each other? guess: one pair in eight; those who like to talk know more people. */
+export function known(a: number, b: number, talk: number) { return part((a ^ b) >>> 0, 9) < .03 + .12 * talk }
 
 /** What someone who belongs to a place remembers of the player while they are out of sight. */
 export interface Memory { grudge: number; met: number; at: number }

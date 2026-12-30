@@ -93,8 +93,8 @@ export class Crowd {
   // --- who they are (character.ts)
   /** TRAITS numbers a person, 0..1 */ nature = new Float32Array(MAXP * TRAITS); /** how they walk and stand, WAY */ way = new Uint8Array(MAXP); /** what they are out for, AIM; 1 if they are late for it */ aim = new Uint8Array(MAXP); tardy = new Uint8Array(MAXP)
   /** the place that suits it, once one is near: an anchor (>= 0), a door (-2 - its number) or -1, and where it is */ private toWhat = new Int16Array(MAXP).fill(-1); private toX = new Float32Array(MAXP); private toZ = new Float32Array(MAXP)
-  /** what they hold against the player, -1 (likes them) .. 1; how often they have met */ grudge = new Float32Array(MAXP); met = new Uint16Array(MAXP); private metAt = new Float32Array(MAXP); private mindAt = new Float32Array(MAXP); private thanked = new Float32Array(MAXP)
-  /** who belongs to a place is remembered while they are away: by seed */ readonly regulars = new Map<number, Memory>(); /** 1: such a person */ regular = new Uint8Array(MAXP); /** whom they chat with */ private mate = new Int16Array(MAXP).fill(-1)
+  /** what they hold against the player, -1 (likes them) .. 1; how often they have met */ grudge = new Float32Array(MAXP); met = new Uint16Array(MAXP); private metAt = new Float32Array(MAXP); private mindAt = new Float32Array(MAXP); thanked = new Float32Array(MAXP)
+  /** who belongs to a place is remembered while they are away: by seed */ readonly regulars = new Map<number, Memory>(); /** 1: such a person */ regular = new Uint8Array(MAXP); /** whom they chat with */ mate = new Int16Array(MAXP).fill(-1)
   trait(i: number, k: number) { return this.nature[i * TRAITS + k] }
   // --- surroundings
   anchors: Anchor[] = []; doors: Door[] = []; veh = new Float32Array(VEH * 160); nVeh = 0
@@ -171,7 +171,9 @@ export class Crowd {
       if (this.t[i] > 0.5 + (i % 5) * 0.15 && g > need) { this.st[i] = ST.PATH; this.crossings++; if (g < 2.6) this.hand[i] = 2.2 }
       else if (this.t[i] > 32) this.backToStrip(i)
       if (this.lookFor[i] <= 0) { const a = this.face[i] + (Math.floor(this.time * 0.6 + i * 0.37) & 1 ? 1.15 : -1.15); this.look(i, this.x[i] + Math.sin(a) * 20, this.z[i] - Math.cos(a) * 20, 1.4, 0) }
-    } else if (st === ST.AT) { this.attend(i, dt, r); const a = this.anc[i]; if (this.st[i] === ST.AT && a >= 0) { const A = this.anchors[a], k = this.slot[i] * 4; gx = (A.slot[k] - this.x[i]) * 1.6; gz = (A.slot[k + 1] - this.z[i]) * 1.6; const L = Math.hypot(gx, gz); if (L < 0.12) gx = gz = 0; else if (L > 0.7) { gx *= 0.7 / L; gz *= 0.7 / L } } }
+    } else if (st === ST.AT) { this.attend(i, dt, r); const a = this.anc[i], j = this.st[i] === ST.AT && this.act[i] === ACT.GREET ? this.mate[i] : -1
+      if (j >= 0) { const dx = this.x[j] - this.x[i], dz = this.z[j] - this.z[i], d = Math.hypot(dx, dz) || 1; this.face[i] = Math.atan2(dx, -dz); if (d > 1.35 && !isRoad(this.w.surf(this.x[i] + dx / d * 0.5, this.z[i] + dz / d * 0.5))) { const k = Math.min(0.7, (d - 1.1) * 0.7) / d; gx = dx * k; gz = dz * k } } // up to each other, to shake hands
+      if (this.st[i] === ST.AT && a >= 0) { const A = this.anchors[a], k = this.slot[i] * 4; gx = (A.slot[k] - this.x[i]) * 1.6; gz = (A.slot[k + 1] - this.z[i]) * 1.6; const L = Math.hypot(gx, gz); if (L < 0.12) gx = gz = 0; else if (L > 0.7) { gx *= 0.7 / L; gz *= 0.7 / L } } }
     else if (st === ST.FOLLOW) { this.follow(i, dt); return this.steer(i, this.gx[i], this.gz[i], dt, r) }
     else if (st === ST.ROW) { this.gx[i] = this.gz[i] = 0; if (this.rowing) this.rowing(i, dt, r); else this.amble(i); return this.steer(i, this.gx[i], this.gz[i], dt, r) }
     else if (st === ST.HELP) { this.help(i, dt, r); return this.steer(i, this.gx[i], this.gz[i], dt, r) }
@@ -210,7 +212,9 @@ export class Crowd {
       if (this.w.push(this.x[i], y, this.z[i], 0.27, o)) { this.x[i] += o[0]; this.z[i] += o[1] }
     }
     if (this.st[i] === ST.HELP && slow < 0.9) slow = 0.9 // who runs to help does not queue behind strollers
+    if (this.st[i] === ST.AT && this.anc[i] < 0 && this.act[i] >= ACT.GREET) { ax *= 0.35; az *= 0.35 } // who talks or looks gives way by a shuffle, the others walk round them
     const lim = rush ? 3.4 : Math.max(g, 0.9) * 1.25; gx = gx * slow + ax; gz = gz * slow + az; if (this.w.soft && !door && this.st[i] !== ST.AT && this.pd[i] < 90 && this.roundBeds(i, x, z, gx, gz)) { gx = this.o3[0]; gz = this.o3[1] } const L = Math.hypot(gx, gz); if (L > lim) { gx *= lim / L; gz *= lim / L }
+    if (this.st[i] === ST.AT && this.anc[i] < 0 && this.act[i] >= ACT.GREET && isRoad(this.w.surf(x + gx * 0.5, z + gz * 0.5))) gx = gz = 0 // nobody makes room for a chat by stepping on to the road
     this.gx[i] = gx; this.gz[i] = gz
     // stuck for a while: turn round or give up
     // whoever wants to walk and has not come 0.6 m far in three seconds is stuck, even if walls push them to and fro
@@ -286,9 +290,9 @@ export class Crowd {
   /** seconds for which it still counts that the player has slowed down from a ride to a stop */ private gave = 0; private rode = 0
   /** Two who know each other and come towards each other: a wave in passing, or a talk if both have the time. */
   private greets(i: number) {
-    if (this.size[i] > 1 || this.tardy[i] || this.pd[i] > 60 || this.road[i] > 0.4 || this.gear[i] & GEAR.PHONE || this.rain > 0.2 || !this.stands(i)) return false; const cx = Math.floor(this.x[i] / HC), cz = Math.floor(this.z[i] / HC)
+    if (this.size[i] > 3 || this.tardy[i] || this.pd[i] > 60 || this.road[i] > 0.4 || this.gear[i] & GEAR.PHONE || this.rain > 0.2 || !this.stands(i)) return false; const cx = Math.floor(this.x[i] / HC), cz = Math.floor(this.z[i] / HC)
     for (let a = cx - 1; a <= cx + 1; a++) for (let b = cz - 1; b <= cz + 1; b++) for (let j = this.head[this.key(a, b)]; j >= 0; j = this.nextIn[j]) {
-      if (j === i || this.st[j] !== ST.WALK || this.size[j] > 1 || this.tardy[j] || this.gear[j] & GEAR.PHONE || this.strip[j] !== this.strip[i] || this.road[j] > 0.4 || this.role[j] === ROLE.JOGGER) continue; const dx = this.x[j] - this.x[i], dz = this.z[j] - this.z[i], d = Math.hypot(dx, dz); if (d < 1 || d > 2.6 || this.dir[i] === this.dir[j] || !this.stands(j)) continue
+      if (j === i || this.st[j] !== ST.WALK || this.lead[j] !== j || this.size[j] > 3 || this.tardy[j] || this.gear[j] & GEAR.PHONE || this.strip[j] !== this.strip[i] || this.road[j] > 0.4 || this.role[j] === ROLE.JOGGER) continue; const dx = this.x[j] - this.x[i], dz = this.z[j] - this.z[i], d = Math.hypot(dx, dz); if (d < 1 || d > 3.6 || this.dir[i] === this.dir[j] || !this.stands(j)) continue
       if (dx * this.vx[i] + dz * this.vz[i] < 0.3 * d || !known(this.seed[i], this.seed[j], this.trait(i, TRAIT.TALK) + this.trait(j, TRAIT.TALK))) continue
       const long = this.trait(i, TRAIT.TALK) + this.trait(j, TRAIT.TALK) > 1 ? this.between(9, 28) : this.between(2.6, 4); for (const [p, q] of [[i, j], [j, i]]) { const D = this.dir[p]; this.stop(p, ACT.GREET, long); this.dir[p] = D; this.mate[p] = q; this.want[p] = CLIP.WAVE; this.nextDo[p] = this.time + 1.3 + 0.2 * (p & 1); this.face[p] = Math.atan2(this.x[q] - this.x[p], -(this.z[q] - this.z[p])); this.look(p, this.x[q], this.z[q], long, 0) } this.chats++; return true
     }
@@ -410,8 +414,8 @@ export class Crowd {
   private attend(i: number, dt: number, r: Rider) {
     this.t[i] -= dt; const a = this.anc[i], act = this.act[i], A = a >= 0 ? this.anchors[a] : null
     if (act === ACT.CHAI && this.t[i] <= 0 && A?.crew) { this.act[i] = ACT.CUSTOMER; this.gear[i] &= ~GEAR.CUP; this.t[i] = this.between(90, 300); this.nextDo[i] = 0; return } // the night is long: the glass goes back and they stay
-    if (act === ACT.GREET) { const j = this.mate[i]; if (this.t[i] <= 0 || j < 0 || this.st[j] !== ST.AT || this.mate[j] !== i) { this.mate[i] = -1; this.st[i] = ST.WALK; this.face[i] = NaN; this.nextDo[i] = this.time + 8; return } if (this.time >= this.nextDo[i]) { const mine = (Math.floor(this.time / 3.4 + Math.min(i, j) * 0.37) & 1) === (i < j ? 0 : 1), q = this.rnd(); this.nextDo[i] = this.time + 1.2; this.want[i] = this.t[i] < 1.5 ? CLIP.WAVE : mine ? CLIP.TALK : q < 0.6 ? CLIP.LISTEN : q < 0.8 ? CLIP.LAUGH : CLIP.IDLE } return }
-    if (act === ACT.SHELTER ? this.rain < 0.05 && this.t[i] < 1e8 - 4 - (i % 9) : this.t[i] <= 0) { if (a >= 0) this.errand(i, this.aim[i]); this.backToStrip(i); return }
+    if (act === ACT.GREET) { const j = this.mate[i]; if (this.t[i] <= 0 || j < 0 || this.st[j] !== ST.AT || this.mate[j] !== i || isRoad(this.w.surf(this.x[i], this.z[i])) /* pushed off the kerb: time to go on */) { this.mate[i] = -1; this.st[i] = ST.WALK; this.face[i] = NaN; this.nextDo[i] = this.time + 8; return } if (this.time >= this.nextDo[i]) { const mine = (Math.floor(this.time / 3.4 + Math.min(i, j) * 0.37) & 1) === (i < j ? 0 : 1), q = this.rnd(); this.nextDo[i] = this.time + 1.2; this.want[i] = this.t[i] < 1.5 ? CLIP.WAVE : mine ? CLIP.TALK : q < 0.6 ? CLIP.LISTEN : q < 0.8 ? CLIP.LAUGH : CLIP.IDLE } return }
+    if (act === ACT.SHELTER ? this.rain < 0.05 && this.t[i] < 1e8 - 4 - (i % 9) : this.t[i] <= 0 || act === ACT.GAWK && isRoad(this.w.surf(this.x[i], this.z[i]))) { if (a >= 0) this.errand(i, this.aim[i]); this.backToStrip(i); return }
     if (A && !A.on) { this.gone(i, 0.3); return }
     if (A && act === ACT.SWEEP) { // a few strokes, then a step further along the kerb; home when the morning is over
       this.hold[i] -= dt; if (this.hold[i] <= 0) { this.hold[i] = this.between(6, 13); if (this.hour > 9.3 || this.hour < 5) { this.leaveSlot(i); this.backToStrip(i); return }
@@ -475,7 +479,7 @@ export class Crowd {
   private follow(i: number, dt: number) {
     const l = this.lead[i], x = this.x[i], z = this.z[i]; if (!this.st[l] || this.lead[l] !== l) { this.lead[i] = i; this.size[i] = 1; this.rank[i] = 0; this.strip[i] = -1; this.backToStrip(i); return }
     const ls = this.st[l], n = this.size[l], k = this.rank[i], act = this.act[l]; let tx: number, tz: number
-    if (ls === ST.AT && act !== ACT.SELFIE && act !== ACT.LEAN && act !== ACT.PHONE) { // a circle in front of the first one
+    if (ls === ST.AT && act !== ACT.SELFIE && act !== ACT.LEAN && act !== ACT.PHONE && act < ACT.GREET) { // a circle in front of the first one; who greets or looks at something has the others beside them
       const R = n < 3 ? 0.45 : 0.36 + n * 0.1, h = this.h[l], cx = this.x[l] + Math.sin(h) * R, cz = this.z[l] - Math.cos(h) * R, a = h + Math.PI + TAU * k / n + (n === 2 ? 0 : 0); tx = cx + Math.sin(a) * R; tz = cz - Math.cos(a) * R; this.face[i] = Math.atan2(cx - x, -(cz - z))
       if (this.time >= this.nextDo[i]) { this.nextDo[i] = this.time + this.between(3, 7); this.want[i] = this.pose(i, act === ACT.CHAI ? ACT.CHAI : ACT.CIRCLE) }
       if (this.lookFor[i] <= 0) { const j = this.speaker(l); if (j >= 0 && j !== i) this.look(i, this.x[j], this.z[j], 1.6, 0) }
@@ -496,8 +500,10 @@ export class Crowd {
     const lim = Math.max(1.1, Math.hypot(this.vx[l], this.vz[l]) * 1.45), L = Math.hypot(gx, gz); if (L > lim) { gx *= lim / L; gz *= lim / L } if (still && d > 0.6) this.face[i] = NaN
     this.gx[i] = gx; this.gz[i] = gz; if (d > 25) { this.lead[i] = i; this.size[i] = 1; this.rank[i] = 0; this.backToStrip(i) }
   }
-  /** is this a place to stand and talk, also when somebody squeezes past: no flower bed within half a step */
-  private stands(i: number) { const s = this.w.soft, x = this.x[i], z = this.z[i]; return !s || !(s.call(this.w, x, z) || s.call(this.w, x + 0.5, z) || s.call(this.w, x - 0.5, z) || s.call(this.w, x, z + 0.5) || s.call(this.w, x, z - 0.5)) }
+  /** is this a place to stand and talk, also when somebody squeezes past: not on the carriageway, no flower bed within half a step */
+  private stands(i: number) {
+    const w = this.w, x = this.x[i], z = this.z[i]; for (let k = 0; k < 5; k++) { const a = x + (k === 1 ? 0.5 : k === 2 ? -0.5 : 0), b = z + (k === 3 ? 0.5 : k === 4 ? -0.5 : 0); if (isRoad(w.surf(a, b)) || w.soft?.(a, b)) return false } return true
+  }
   private green(x: number, z: number) { return !!(this.w.soft?.(x, z) || this.w.bush?.(x, z)) }
   /** somebody else already stands there */
   private crowdedBy(x: number, z: number, i: number) { const a = Math.floor(x / HC), b = Math.floor(z / HC); for (let p = a - 1; p <= a + 1; p++) for (let q = b - 1; q <= b + 1; q++) for (let k = this.head[this.key(p, q)]; k >= 0; k = this.nextIn[k]) if (k !== i && (this.x[k] - x) ** 2 + (this.z[k] - z) ** 2 < 0.27) return true; return false }
@@ -524,13 +530,13 @@ export class Crowd {
   }
   /** Bodies are solid to each other: a velocity never carries anybody closer than 0.62 m to a stranger or 0.54 m to a friend, and whoever stands closer is let out softly. Who has stood jammed for a while may squeeze past. */
   private apart(i: number, vx: number, vz: number, dt: number) {
-    const x = this.x[i], z = this.z[i], y = this.y[i], cx = Math.floor(x / HC), cz = Math.floor(z / HC), mine = this.lead[i], still = this.st[i] === ST.AT, v0 = Math.max(1.1, Math.hypot(vx, vz)), tight = Math.min(0.16, this.t2[i] * 0.08)
+    const x = this.x[i], z = this.z[i], y = this.y[i], cx = Math.floor(x / HC), cz = Math.floor(z / HC), mine = this.lead[i], still = this.st[i] === ST.AT || this.st[i] === ST.HELP && this.act[i] !== AID.COME /* who kneels beside the rider stays there */, v0 = Math.max(1.1, Math.hypot(vx, vz)), tight = Math.min(0.16, this.t2[i] * 0.08)
     for (let pass = 0; pass < 2; pass++) { let any = false
       for (let a = cx - 1; a <= cx + 1; a++) for (let b = cz - 1; b <= cz + 1; b++) for (let j = this.head[this.key(a, b)]; j >= 0; j = this.nextIn[j]) {
         if (j === i || !this.st[j] || this.held[i] === j || this.held[j] === i) continue; const dx = x - this.x[j], dz = z - this.z[j], d2 = dx * dx + dz * dz; if (d2 > 0.9 || Math.abs(y - this.y[j]) > 1) continue
-        const sj = this.st[j], rest = sj === ST.AT || sj === ST.FALL; if (still && rest) continue /* the places of an activity are laid out apart */
+        const sj = this.st[j], rest = sj === ST.AT || sj === ST.FALL || sj === ST.HELP && this.act[j] !== AID.COME; if (still && rest) continue /* the places of an activity are laid out apart */
         const d = Math.sqrt(d2), nx = d > 0.01 ? dx / d : i < j ? 1 : -1, nz = d > 0.01 ? dz / d : 0, room = d - (this.lead[j] === mine ? 0.54 : rest && this.anc[i] >= 0 && this.anc[j] === this.anc[i] ? 0.42 /* past the others to one's place at a stall */ : 0.62 - tight), need = room > 0 ? -room / Math.max(0.1, dt) * 0.5 : Math.min(0.7, -room * 4), fix = need - ((vx - this.vx[j]) * nx + (vz - this.vz[j]) * nz)
-        if (fix <= 0) continue; const k = fix * (rest ? 1 : still ? 0.25 : pass ? 0.5 : 0.6); vx += nx * k; vz += nz * k; any = true
+        if (fix <= 0) continue; const k = fix * (rest ? 1 : still ? (this.st[i] === ST.HELP ? 0 : 0.25) : pass ? 0.5 : 0.6); vx += nx * k; vz += nz * k; any = true
       }
       if (!any) break
     }

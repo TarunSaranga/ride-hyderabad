@@ -18,7 +18,7 @@ game uses them, which numbers are guesses, and how to connect to it.
 | `render.ts`, `index.ts`, `riders.ts` | GPU skinning, level of detail, shadows; the System; bodies for the riders of the traffic |
 | `gait.ts` | where in each walk the left foot is in front, so that the legs keep in step when somebody changes to another one |
 | `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs, and feet near by that stay where they were put down: the numbers (tested in node), and the few lines of shader that use them |
-| `talk.ts`, `lines.json` | what they say (120 lines of `chatter.md`, made by `bake/lines.mjs`) |
+| `talk.ts`, `lines.json` | what they say (135 lines of `chatter.md`, made by `bake/lines.mjs`) |
 | `standin.ts` | plain figures, only when the pack cannot be read |
 
 ## Where things are
