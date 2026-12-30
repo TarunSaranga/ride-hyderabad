@@ -3,8 +3,11 @@
   "South edge of Old Bombay Highway: read by eye on 179 photos of one drive on Mapillary of 22 August 2025 (CC BY-SA 4.0, looked at only), which look at the edge every 6 m from x 2048 to 941, after the flyover was opened. North edge east of the flyover: a drive of 28 April 2023. Manikonda Road: 15 June 2025. left and right in the direction of the line.",
   "Seen there: red and white tiles with a yellow and black kerb and a planted bed along the old wall (x 950 to 1140), stone kerbs with bollards by the shops (x 1600 to 1840), between them bare earth, forecourts and narrow planted strips.",
   "On 247 pieces of road seen from above (pipeline/section/edges.py, most of June and July 2020, when the flyover was being built) no other main road has a paved footpath: bare earth along Film Nagar Road, the road to Jubilee Hills, Manikonda Road and OU Colony Road.",
-  "guess: the north edge of Old Bombay Highway beside the flyover has been bare earth in 2020 and nobody has photographed it since; it gets a footpath along half its length, as the south edge has now. Widths are good to half a metre."
+  "guess: the north edge of Old Bombay Highway beside the flyover has been bare earth in 2020 and nobody has photographed it since; it gets a footpath along half its length, as the south edge has now. Widths are good to half a metre.",
+  "Huts, carts and walls by the road: read by eye on 20 forward views spread along the main roads (Mapillary, CC BY-SA 4.0, August 2018 to April 2025, looked at only): a stall here and there on Old Bombay Highway, a hut and a cart on 5 views of Film Nagar Main Road, fruit carts in a row on both sides of Abdul Waheed Khan Marg; of 8 empty stretches 2 have blue sheets, 2 a wall, 4 are open or rock. guess: the numbers in trade and empty that follow from this."
  ],
+ "trade": {"primary": 0.3, "secondary": 0.6, "tertiary": 1.8},
+ "empty": {"sheet": 0.25, "plot": 0.25, "heaps": 0.6},
  "share": {
   "primary": 0.5,
   "secondary": 0.05,

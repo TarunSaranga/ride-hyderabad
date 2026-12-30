@@ -5,6 +5,7 @@ streets.py calls seen(), walls() and huts() for every section. What was seen on 
   "huts"   [[kind, x, z]]                a hut, cart or stall by its name in src/core/kinds.ts
   "clean"  [[[x, z], ...]]               lines along a road where photos show no huts and carts: none stands by lot within 30 m
   "empty"  {"sheet": s, "plot": s}       shares of the other stretches without a house (default: SHARE)
+                                         "heaps" in it: how much of the sand, rubble and refuse of Manikonda lies there (default: all of it)
   "trade"  {class of road: number}       huts and carts to the 100 m elsewhere (default: HUTS); give a small number in office and villa quarters
 
 Counted on 18 forward views of Manikonda's main road, 900 m, one every 50 m (Mapillary, June 2020; looked at only): of 17 stretches without a house 7 have sheets, 7 a wall of blocks, 3 are open. 2 to 3 huts, carts and
@@ -59,14 +60,19 @@ def _wall(t, kind, line, a, b, off, gate=True):
             if kind != 'plot': x, z, h = sample(line, s + 7, off - side * 2.3); t.add(rng.choice(('sand_pile', 'sand_pile', 'gravel_pile', 'brick_pile')), x, z, h - 90 * side, 1.7)
             s += PANEL; hole = None; continue
         l = next((l for l in (PANEL, PANEL / 2) if s + l < b + .5 and _panel(t, kind, line, s, off, seed, l)), 0); done += l; s += l or .8      # half a piece where a whole one does not fit
-    for s in np.arange(a + rng.uniform(3, 20), b - 3, rng.uniform(18, 40)): x, z, h = sample(line, s, off - side * 1.); t.add('garbage_heap', x, z, h - 90 * side, .8, scale=rng.uniform(.8, 1.3))
+    for s in filter(lambda _: _heap(t), np.arange(a + rng.uniform(3, 20), b - 3, rng.uniform(18, 40))): x, z, h = sample(line, s, off - side * 1.); t.add('garbage_heap', x, z, h - 90 * side, .8, scale=rng.uniform(.8, 1.3))
     return done
+
+
+def _heap(t):
+    """Does a heap lie here?"""
+    return 'heaps' not in SHARE or t.rng.random() < SHARE['heaps']
 
 
 def _open(t, line, a, b, off):
     from town import sample
     side = 1 if off > 0 else -1
-    for s in np.arange(a + 4, b - 3, t.rng.uniform(11, 18)): x, z, h = sample(line, s, off - side * t.rng.uniform(0, 1.4)); t.add(t.rng.choice(('garbage_heap', 'garbage_heap', 'garbage_heap', 'soil_pile', 'sand_pile', 'gravel_pile')), x, z, h + t.rng.uniform(0, 360), 1.2, scale=t.rng.uniform(.8, 1.3))
+    for s in filter(lambda _: _heap(t), np.arange(a + 4, b - 3, t.rng.uniform(11, 18))): x, z, h = sample(line, s, off - side * t.rng.uniform(0, 1.4)); t.add(t.rng.choice(('garbage_heap', 'garbage_heap', 'garbage_heap', 'soil_pile', 'sand_pile', 'gravel_pile')), x, z, h + t.rng.uniform(0, 360), 1.2, scale=t.rng.uniform(.8, 1.3))
 
 
 def _empty(t, green, line, hw, side, s):

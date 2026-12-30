@@ -2,7 +2,10 @@
  "_": [
   "Read by eye on the ground seen from above that pipeline/section/edges.py makes from Mapillary's street photos (CC BY-SA 4.0, looked at only) of 2018 to 2026.",
   "On 216 pieces of road hardly any paved footpath was seen: bare earth along High Tension Line Road and Medak Road and in the streets of Phases 1, 6 and 9; painted kerbs along NH 65 and JNTU Road.",
-  "guess: roads without a photo are like these; a footpath may have been built since."
+  "guess: roads without a photo are like these; a footpath may have been built since.",
+  "Huts, carts and walls by the road: read by eye on 20 forward views spread along the main roads (Mapillary, CC BY-SA 4.0, February 2019 to July 2026, looked at only): a row of huts on JNTU Road, stalls or an umbrella on 6 of 15 views of the other roads; few empty plots, with a wall, blue sheets or open. guess: the numbers in trade and empty that follow from this."
  ],
+ "trade": {"primary": 0.6, "secondary": 1.0, "tertiary": 0.8},
+ "empty": {"sheet": 0.15, "plot": 0.4},
  "share": {"secondary": 0.05, "tertiary": 0.05}
 }

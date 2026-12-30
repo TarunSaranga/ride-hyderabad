@@ -99,8 +99,8 @@ def pots(t):
         print(name, '- pots on the median', n[0], 'lamps', n[1], flush=True)
 
 
-def main():
-    c = Clock(); t = Town(zlib.crc32(AREA.encode()) % 10 ** 6, pillars(AREA)); c('ground, roads, houses, pillars')
+def grounds(t):
+    """Where only what was seen may stand: yards, tracks, lakes. Gives the number of the first one that keeps the trees of the height map out too."""
     for w in load_osm('lines'):      # yards of schools, temples and hospitals stay as they are mapped; only what was seen stands there
         g, q = w.get('geometry') or [], w.get('tags', {})
         if w['type'] == 'way' and len(g) > 3 and q.get('amenity') in ('school', 'college', 'place_of_worship', 'hospital', 'grave_yard'): p = Polygon(way_xz(w)).buffer(0); p.is_empty or t.clear.append(p)
@@ -110,6 +110,12 @@ def main():
         if w['type'] == 'way' and len(g) > 1 and q.get('railway') in ('rail', 'light_rail') and q.get('tunnel') != 'yes': t.clear.append(LineString(way_xz(w)).buffer(6.5))
         if w['type'] == 'way' and len(g) > 3 and q.get('railway') == 'platform': t.clear.append(Polygon(way_xz(w)).buffer(1.5))
     t.clear += [Polygon(way_xz(w)).buffer(-4) for w in load_osm('land') if w['type'] == 'way' and w.get('tags', {}).get('natural') == 'water' and len(w.get('geometry') or []) > 3]      # no trees in the bed of a lake, also where it is dry today
+    return yards
+
+
+def main():
+    c = Clock(); t = Town(zlib.crc32(AREA.encode()) % 10 ** 6, pillars(AREA)); c('ground, roads, houses, pillars')
+    yards = grounds(t)
     weeds, paved = kept('plants'), kept('paved'); t.clear += [Polygon(r).buffer(0) for r in weeds + paved + kept('props')]
     t.bare += t.clear[yards:]      # in the yards the trees of the height map stand, on these grounds not even those
     t.clear += [Polygon(p) for p in KNOWN.get('lawns', [])]
