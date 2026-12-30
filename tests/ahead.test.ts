@@ -9,7 +9,7 @@ const until = async (done: () => boolean) => { for (const t = Date.now(); !done(
 const file = (p: string): Early => ({ bytes: new TextEncoder().encode(p).buffer as ArrayBuffer, type: 'x/' + p }), name = (e: Early | null) => e && new TextDecoder().decode(e.bytes)
 
 test('every file fetched ahead is there, and none twice', () => {
-  for (const half of [true, false]) { const all = Object.values(files(half)).flat(); assert.equal(new Set(all).size, all.length); for (const f of all) assert.ok(existsSync(new URL(f, pub)) && statSync(new URL(f, pub)).size > 10_000, f) } // not empty: the smallest is the sound map of Kondapur, a narrow area, with 14 kB
+  for (const half of [true, false]) { const all = Object.values(files(half)).flat(); assert.equal(new Set(all).size, all.length); for (const f of all) assert.ok(existsSync(new URL(f, pub)) && statSync(new URL(f, pub)).size > 5_000, f) } // not empty: the smallest is the sound map of Yousufguda, an area of 3 km², with 8 kB
   assert.ok(files(true).veg.some(f => f.endsWith('.s.webp')) && !Object.values(files(false)).flat().some(f => f.endsWith('.s.webp')))
 })
 test('every system has its place in the order', () => { const have = readdirSync(src).filter(d => d !== 'core' && existsSync(new URL(d + '/index.ts', src))); assert.deepEqual([...ORDER].sort(), have.sort()); for (const s in files(true)) assert.ok(ORDER.includes(s), s) })

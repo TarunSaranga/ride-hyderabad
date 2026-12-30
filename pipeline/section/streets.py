@@ -1,7 +1,8 @@
 """Street furniture and plants of a new section, by the rules of town.py.   HYD_AREA=<id> python pipeline/section/streets.py
 
 What was seen on the spot goes into pipeline/<area>/streets.json, all optional: "names" {road: [Telugu, English]} for the street signs, "places" [[Telugu, English, x, z]] (a road without
-a name gets the nearest one within a kilometre), "seen" [[kind, x, z, room in metres]], "trees" [[kind, x, z, size]], "rows" [[kind, [x, z], [x, z], step, size]].
+a name gets the nearest one within a kilometre), "seen" [[kind, x, z, room in metres]], "trees" [[kind, x, z, size]], "rows" [[kind, [x, z], [x, z], step, size]],
+"bare" [[[x, z], ...]] ground where no tree or bush stands but those of "trees" and "rows".
 What a landmark keeps free stands in data/dossier/clear/<landmark>.json: rings "plants" and "props" (nothing grows or stands there), "paved" (no grass either)."""
 import json, os, sys, zlib
 from pathlib import Path

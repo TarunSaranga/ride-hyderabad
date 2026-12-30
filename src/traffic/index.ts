@@ -11,7 +11,8 @@ import { loadLibrary, type Library } from './library'
 import { crewOf, dressBox, dressPerson, dressPlate, dressVehicle, foodPaint, foodSeed, paintAt } from './looks'
 import { mark } from './mark'
 import { CAR, GOING, Metro, metroShapes, Rolling, SETS } from './metro'
-import { LINES } from './places.ts'
+import { track } from '../landmarks/metro-stations/line.ts'
+import { LINES, STATIONS } from './places.ts'
 import { LEAD } from '../areas/miyapur/depot-lead.ts'
 import { Net, roadSurface } from './net'
 import { bind, bindBlows, trains, type Thrown } from './api'
@@ -166,7 +167,7 @@ function draw(dt: number, ctx: Ctx) {
 }
 const hum = new Rolling()
 /** Every line that runs, and the train of the depot: M is the first of them. */
-const lines: Metro[] = [], ofLine: Metro[] = []
+const lines: Metro[] = [], ofLine: Metro[] = [], /** which pair of GOING its trains show, the Red Line's unless it is said here */ boards = new Map<Metro, number>()
 /** Trains: two bogies on the line hold each car. */
 function metro(ctx: Ctx, d: TrafficDraw) {
   const v = d.v; let n = 0; for (const l of lines) for (const t of l.update(S!.time, ctx.env.hour)) { trains[n] = t; ofLine[n++] = l } trains.length = n
@@ -178,7 +179,7 @@ function metro(ctx: Ctx, d: TrafficDraw) {
       if (t.open > 0 && dist < 90) { const right = (t.dir < 0) !== c < 0; /* the platform is on the left of the way */ if (c) o = right ? 0 : 3; else { o = 6; if (!right) turn = Math.PI } sh = openCar[o] } const s1 = turn === flip ? 1 : -1; v.fill(0); v[0] = x; v[1] = y; v[2] = z; v[3] = Math.atan2(ax - b.x, -(az - b.z)) + turn; v[4] = g * s1; v[10] = v[15] = 1; v[16] = c && !front && !t.rest ? 0.9 : 0; v[17] = front ? 1 + 2 * nightF : 0; v[18] = v[19] = t.open > 0 ? 1.2 : 0; /* amber lamps over the doors */ const row = d.put(sh, cap * (3 + SEATS)); if (row < 0) continue
       d.add(row, sh, l)
       // Where it goes and the number of the set, near enough to be read.
-      if (!t.rest && dist < (c ? 110 : 55)) { const w = (line === lines[0] ? 0 : 2) + (t.dir > 0 ? 0 : 1); for (const q of c ? [signs[w * 2 + 1], signs[GOING.length * 2 + t.id % SETS.length]] : [signs[w * 2]]) { const r = q >= 0 ? d.put(q, cap * (3 + SEATS)) : -1; if (r >= 0) d.add(r, q, 0) } }
+      if (!t.rest && dist < (c ? 110 : 55)) { const w = (boards.get(line) ?? 2) + (t.dir > 0 ? 0 : 1); for (const q of c ? [signs[w * 2 + 1], signs[GOING.length * 2 + t.id % SETS.length]] : [signs[w * 2]]) { const r = q >= 0 ? d.put(q, cap * (3 + SEATS)) : -1; if (r >= 0) d.add(r, q, 0) } }
       if (o >= 0) for (const k of [1, 2]) { v[14] = (k === 1 ? -0.72 : 0.72) * t.open; const r = d.put(openCar[o + k], cap * (3 + SEATS)); if (r >= 0) d.add(r, openCar[o + k], 0) }
     }
   }
@@ -241,7 +242,7 @@ const sys: System = {
     const f = () => new Float32Array(cap); fresh = new Fresh(cap); head = f(); turn = f(); lean = f(); rolled = f(); steer = f(); brake = f(); hurtOf = new Uint8Array(cap); away = new Uint8Array(cap); lodOf = new Uint8Array(cap); fine = new Uint8Array(cap); bits = new Uint8Array(cap); who = new Int16Array(cap * SEATS).fill(-1); seat = new Int8Array(cap * SEATS); gear = new Uint8Array(cap * SEATS); door = f(); slot = new Int16Array(cap * SEATS).fill(-1); own.fill(-1); used.fill(-9); bodies = null; clip = L.shapes.map(q => CLIP[q.id.replace(/-f$/, '')] ?? '')
     D = new TrafficDraw(ctx, L, cap * (3 + SEATS) + 1 + PARK + 2, lamp, harm); W = new Hurts({ s: S, lib: L, harm, fresh, ground: ctx.ground, bus: ctx.bus, parked: () => Q, head, lean, bp, br, hurtOf, away, riders, passengers, seen: (x, y, z) => inView(x, y + 0.6, z, 4) }); bindBlows(W); for (const k of [0, 1]) dressBox(D.pal, cap * (3 + SEATS) + 1 + PARK + k, k); const spots: any = await ctx.assets.json('world/scatter/props_places.json').catch(() => null); mark(S, breakers, ctx.ground.decks as any, spots?.stops, spots?.gates); boomNo = new Map(S.boomId.map((q, k) => [q, k])); void import('../props/api').then(m => { gateList = m.gates }).catch(() => {}); bind(S, (id, out) => { const i = fresh.place(id); return i >= 0 && !!S!.on[i] && paintAt(D!.pal, i, out) }); ground = ctx.ground; PLATE = ['plate-long', 'plate-long-f', 'plate-square', 'plate-square-f'].map(k => L.byId.get(k) ?? 0)
     if (ctx.params.get('metro') !== '0') {
-      const deck = (name: string) => ctx.ground.decks.find(d => d.name === name); for (const l of LINES) { const r = deck(l.deck); if (r) lines.push(new Metro(r.pts, l)) } M = lines[0] ?? null
+      const deck = (name: string) => ctx.ground.decks.find(d => d.name === name); for (const l of LINES) { const at = STATIONS[l.stations[0]], r = track(ctx.ground.decks, at.x, at.z, l.deck, 60); if (r) { const m = new Metro(r.pts, l); lines.push(m); boards.set(m, l.to) } } M = lines[0] ?? null
       const main = deck(LINES[1].deck), lead = deck(LEAD); if (main && lead) { const { DepotTrain, stabled } = await import('../areas/miyapur/depot-train.ts'); lines.push(new DepotTrain(main, lead), ...stabled((x, z) => ctx.ground.base(x, z))) }
       signs = [...GOING.flatMap((_, k) => ['metro-to-' + k, `metro-to-${k}-cab`]), ...SETS.map((_, k) => 'metro-no-' + k)].map(n => L!.byId.get(n) ?? -1); cab = L.byId.get('metro-cab') ?? -1; mid2 = L.byId.get('metro-mid') ?? -1; ['cab-r', 'cab-ra', 'cab-rb', 'cab-l', 'cab-la', 'cab-lb', 'mid-r', 'mid-ra', 'mid-rb'].forEach((n, k) => { openCar[k] = L.byId.get('metro-' + n) ?? cab })
     }
