@@ -25,7 +25,7 @@ from scipy import ndimage as nd
 from scipy.spatial import cKDTree
 import geo
 
-ROOT = Path(geo.ROOT); AREA = geo.AREA; WORLD = Path(os.environ.get('HYD_WORLD') or ROOT/'public/world')/'areas'/AREA
+ROOT = Path(geo.ROOT); AREA = geo.AREA; WORLD = Path(os.environ.get('HYD_WORLD') or ROOT/'public/world')/('.' if AREA == 'hitec' else f'areas/{AREA}')
 RAW = ROOT/'data/raw'/AREA/'photos'; NEAR, SLANT, EYE, SIDE, OVER, UNDER, KEEP = 38., 68., 1.7, 2., 4., 1., 3
 FIELDS = 'id,captured_at,sequence,camera_type,camera_parameters,computed_geometry,computed_rotation,width,height,quality_score,sfm_cluster'
 
