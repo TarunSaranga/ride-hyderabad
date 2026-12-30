@@ -1,0 +1,34 @@
+{
+  "id": "annapurna-studios",
+  "note": "Model: src/landmarks/annapurna-studios/index.ts, both gates. The studio floors are in pipeline/jubilee-hills/towers.json.",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Place of the main gate",
+      "value": "(4314.5, 954.6)",
+      "evidence": "measured",
+      "source": "OpenStreetMap (ODbL), node/11221891210"
+    },
+    {
+      "what": "Place of the east gate",
+      "value": "(4427.6, 996.8)",
+      "by": "annapurna-east-gate",
+      "evidence": "measured",
+      "source": "OpenStreetMap (ODbL), node/11221891211"
+    },
+    {
+      "what": "Founded in 1976, 22 acres",
+      "value": "",
+      "evidence": "published",
+      "source": "https://en.wikipedia.org/wiki/Annapurna_Studios"
+    }
+  ],
+  "guess": [
+    "shape and colours of both gates, lettering, cabins",
+    "fronts of the studio floors"
+  ],
+  "unknown": [
+    "no open photo of the gates was found; own photos would help"
+  ]
+}

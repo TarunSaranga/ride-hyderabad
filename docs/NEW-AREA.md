@@ -116,6 +116,11 @@ Landmarks are models in `src/landmarks/<id>/` with a file of facts in `docs/rese
 - **A line with a gap in it** has its trains per piece: `LINES` in `src/traffic/places.ts`. A piece without a terminus says `through`. When a section closes the gap, take its piece out and add its stations to the line it now belongs to.
 - **Wires and masts** are cut into blocks along the line by hand: `CUTS` in `src/landmarks/metro-line/index.ts`. When a line grows, look at its blocks again.
 - **Stations** are models: `src/landmarks/metro-stations/<name>.ts` on a site in `line.ts`; names in four scripts come from `tools/metro-names.py`. Keep the facts in a file of their own, `docs/research/landmarks/metro-<name>.json`: `metro-stations.json` sets the levels of HITEC City's part of the line.
+- **A viaduct over a street** stands with its piers in the divider; the map's carriageways often lie metres beside that. `pipeline/section/viaduct.py` lays them round the piers (`around`) and adds a carriageway that the map lacks (`twin`); call both from `shape()`, as `pipeline/jubilee-hills/facts.py` does.
+- **Radar maps see the viaduct, the trees and the houses instead of the street.** Give the street's own heights in `ground()` in `facts.py`: a list of points that go into the ground before anything is solved.
+- **An elevated station of the usual kind** (box over the street, curved roof, stairs on both sides) is `src/landmarks/metro-stations/plain.ts` with a dozen numbers; `peddamma.ts`, `road5.ts` and `checkpost.ts` use it.
+
+**Temples of the south** have a gate tower in stepped storeys: `src/landmarks/gopuram.ts` builds one from storeys, widths and colours (`peddamma-temple` uses it).
 
 ## 4. Files that everybody changes
 

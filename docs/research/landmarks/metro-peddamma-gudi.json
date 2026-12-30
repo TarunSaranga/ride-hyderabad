@@ -1,0 +1,48 @@
+{
+  "id": "metro-peddamma-gudi",
+  "note": "Model: src/landmarks/metro-stations/peddamma.ts with plain.ts.",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Middle line of the box: (2648.75, 783.54) to (2765.72, 858.46)",
+      "value": 138.9,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "OpenStreetMap (ODbL), outline of the station"
+    },
+    {
+      "what": "Piers from C1649 at the north-west end to C1640 at the south-east end",
+      "value": 10,
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), drive AwHaNReE5Pmj8zUbtX3fuF, 7 February 2026"
+    },
+    {
+      "what": "Platform above the sea less 560 m",
+      "value": 42.5,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "NASA ICESat-2 ATL03, public domain (pipeline/jubilee-hills/laser.json) on the viaduct beside the station"
+    },
+    {
+      "what": "Stairs and lifts on both sides of the road, at both ends of the box",
+      "value": 4,
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), drive AwHaNReE5Pmj8zUbtX3fuF, 7 February 2026"
+    },
+    {
+      "what": "Name boards in Telugu, English and Hindi over the entrances",
+      "value": "Peddamma Gudi",
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), drive AwHaNReE5Pmj8zUbtX3fuF, 7 February 2026"
+    }
+  ],
+  "guess": [
+    "inside of the rooms",
+    "lengths of the stairs +-2 m",
+    "heights of the rooms above the street +-1 m"
+  ],
+  "unknown": [
+    "lifts: number of doors"
+  ]
+}

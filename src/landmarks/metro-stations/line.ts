@@ -7,11 +7,14 @@ import type { Ctx } from '../../core/types'
  * The track is the one in decks.json. While it lies lower or beside the measured one, station and platforms follow it, so that trains keep to the edge.
  */
 export interface Site { id: string; name: string; /** the two ends of the box, x and z, along the middle of the road */ a: [number, number]; b: [number, number]; /** measured height of the platform floor, m above 560 */ platform: number; /** the spine sits this much shallower on its piers than at the measured stations, m */ lift?: number }
-export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'yusufguda' | 'jntu' | 'kphb' | 'erragadda', Site> = {
+export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddamma' | 'checkpost' | 'road5' | 'yusufguda' | 'jntu' | 'kphb' | 'erragadda', Site> = {
   raidurg: { id: 'metro-raidurg', name: 'Raidurg metro station', a: [-619.1, -536.1], b: [-616.7, -397.1], platform: 50.0 },
   hitec: { id: 'metro-hitec', name: 'HITEC City metro station', a: [-20.9, -1265.5], b: [65.4, -1157.6], platform: 37.4 },
   durgam: { id: 'metro-durgam', name: 'Durgam Cheruvu metro station', a: [464.9, -603.4], b: [517.2, -474.3], platform: 27.0 },
   madhapur: { id: 'metro-madhapur', name: 'Madhapur metro station', a: [1809.9, 8.8], b: [1879.8, 127.7], platform: 32.3 },
+  /** laser on the tracks, 41.3 */ peddamma: { id: 'metro-peddamma', name: 'Peddamma Gudi metro station', a: [2648.75, 783.54], b: [2765.72, 858.46], platform: 42.5 },
+  /** level +-1.5 m, from the slope of the line beside it */ checkpost: { id: 'metro-checkpost', name: 'Jubilee Hills Check Post metro station', a: [3198.74, 1017], b: [3325.18, 1150.53], platform: 54.0 },
+  /** laser on the ridge of the roof */ road5: { id: 'metro-road5', name: 'Road No. 5 Jubilee Hills metro station', a: [4195.6, 855.85], b: [4327.05, 900.25], platform: 17.9 },
   /** level not measured: 15 m from the street to the deck, as at the others (pipeline/section/metro.py) */ yusufguda: { id: 'metro-yusufguda', name: 'Yusufguda metro station', a: [4681.55, 384.6], b: [4731.05, 254.85], platform: 5.9 },
   // Red Line, east of Miyapur. Boxes: OpenStreetMap ways 635386173 and 635386174. Levels: NASA's laser on the viaduct 80 and 160 m east of JNTU College and between the roof halves of KPHB Colony (pipeline/kphb/facts.py).
   jntu: { id: 'metro-jntu', name: 'JNTU College metro station', a: [557.55, -6721.35], b: [695.35, -6702.45], platform: 49.92, lift: 1.4 },

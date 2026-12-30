@@ -17,6 +17,7 @@
     { "id": "borabanda", "name": "Borabanda and Moti Nagar", "box": [2230, -2435, 5376, -512], "fetch": [17.4415, 78.4028, 17.4612, 78.4348] },
     { "id": "kphb", "name": "KPHB Colony, JNTU and Hydernagar", "box": [-502.452, -7680, 2048, -5300.076], "fetch": [17.4847, 78.377, 17.5086, 78.4035] },
     { "id": "nallagandla", "name": "Nallagandla", "box": [-8960, -4096, -5888, -1536], "fetch": [17.4507, 78.2974, 17.4762, 78.3288] },
-    { "id": "financial-district", "name": "Financial District and Nanakramguda", "box": [-5888, 1280, -2230, 3584], "fetch": [17.4044, 78.3263, 17.4276, 78.3632] }
+    { "id": "financial-district", "name": "Financial District and Nanakramguda", "box": [-5888, 1280, -2230, 3584], "fetch": [17.4044, 78.3263, 17.4276, 78.3632] },
+    { "id": "jubilee-hills", "name": "Jubilee Hills", "box": [2230, 512, 5376, 2435], "fetch": [17.4148, 78.4028, 17.4345, 78.4348] }
   ]
 }

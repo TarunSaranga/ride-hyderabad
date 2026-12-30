@@ -98,6 +98,10 @@ def main():
     bare = map_coordinates(h, [(gz - TZ0 + M) / S, (gx - TX0 + M) / S], order=3)
     rawg = Grid(z, TX0 - M, TZ0 - M, S)
     import terrain_laser as TL
+    seen = getattr(own('facts'), 'ground', None)      # x, z, height of streets where the radar saw a viaduct or roofs in place of the ground (pipeline/jubilee-hills/facts.py); fades out within 190 m
+    if seen is not None:
+        P_ = np.array(seen(), float); P_ = np.c_[P_[:, :3], np.full(len(P_), .3), np.arange(len(P_))]; r_ = P_[:, 2] - Grid(bare).at(P_[:, 0], P_[:, 1]); bare = bare + TL.correction(P_, r_, gx, gz, sig=6., reach=75., nug=.4)
+        c(f'streets with known heights: {len(P_)} points, the radar ground lay {-r_.min():.1f} m above to {r_.max():.1f} m below them')
     PT = TL.points(); sheet = bare.astype(np.float32); res = PT[:, 2] - Grid(bare).at(PT[:, 0], PT[:, 1]); ok, more = TL.sure(PT, res); print('    laser on main roads far from the radar ground, now used:', int(more.sum()), [(round(a), round(b), round(v, 1)) for (a, b, *_), v in zip(PT[more], res[more])]); PT, res = PT[ok], res[ok]; bare = bare + TL.correction(PT, res, gx, gz); r2_ = PT[:, 2] - Grid(bare).at(PT[:, 0], PT[:, 1]); q = lambda v: 'no points here' if not len(v) else f'middle half {np.percentile(v, 25):.2f} .. {np.percentile(v, 75):.2f}, median {np.median(v):.2f}, mean abs {np.abs(v).mean():.2f}'
     c(f'laser correction from {len(PT)} points: before {q(res)}; after {q(r2_)}')
     from shapely import contains_xy
