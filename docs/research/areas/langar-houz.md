@@ -27,7 +27,7 @@ No photo is in the game.
 - **Height of the deck.** Laser at 16 places from z 4696 to 5925, at 7135, 8222 to 8340 and 8610, +-.2 m. Between them it keeps the free height that the clouds of points show.
 - **Ramps of Laxmi Nagar.** Opened in March 2022: 195 m long, 7 m wide. The way up lies on the east side, the way down on the west side. The laser met the western one at one place. The rest of their slopes is a guess that keeps to 4 %.
 - **On top** (KartaView 9024217, June 2024): barriers with a red pipe, a median with clay pots and lamps with two arms, yellow edge lines.
-- **Below:** three lanes a side and a divider of 7 m in which the piers stand; two lanes beside the ramps.
+- **Below:** three lanes a side and a divider of 7 m in which the piers stand; two lanes beside the ramps. North of the Musi the divider has walls of dark concrete with yellow bars, south of it walls of grey stone in four courses behind a painted kerb, .75 m high; green shrubs grow between them (Mapillary 2990142771275344, 322037902901549 and 4092813110784698, June 2020; `PLANTERS` in facts.py). guess: which shrubs, and that the walls change at the river.
 
 ## Set by hand
 - **Langar House Flyover:** two halves on single round piers, yellow and black parapets.
@@ -35,9 +35,9 @@ No photo is in the game.
 - **Nanal Nagar junction** (`nanal-nagar-junction`): the island with palms, the figures in gold and the hand.
 - **Jham Singh Balaji Temple** (`jham-singh-temple`): court, gate tower, hall of twelve pillars, stone horses.
 - **Plates and poster boards on the piers** (`pvnr-expressway`). The posters carry plain words, no real advertisement.
-- **Seven petrol stations** (`petrol-stations`), each from a photo.
+- **Seven petrol stations** (`petrol-stations`), six of them from photos; `clear.py` keeps trees and stalls off them and off the temple gate.
 - **King's wedding halls** at Gudimalkapur: OpenStreetMap has their whole grounds as one building each; the halls come from the height map.
-- **252 buildings** with front, colour and storeys (`readings.json`), **137 shop boards** with their words as painted (`boards.json`).
+- **258 buildings** with front, colour and storeys (`readings.json`), **137 shop boards** with their words as painted (`boards.json`).
 - Four places to visit, 12 names for the map screen, 29 street names in Telugu, written from the English names, not checked by a reader.
 
 ## Guesses
@@ -49,7 +49,6 @@ No photo is in the game.
 - Fronts and colours away from the main roads.
 
 ## Still missing or out of date
-- The divider under the expressway is planted between low walls: yellow and black bars north of the river, grey stone south of it. In the game it is a plain planted divider so far. The common step for such walls (`pipeline/section/planters.py`) comes with Balanagar.
 - Two petrol stations east of Rethibowli, (5157, 4770) and (5217, 4948): no open photo shows them, so they stand as houses.
 - Jham Singh Balaji Temple: no open photo exists. Its layout follows a text of the MIT Libraries and the height map; every front and colour is a guess.
 - Bapu Ghat, the memorial for Mahatma Gandhi, lies some 80 m west of our border at (3247, 7239).

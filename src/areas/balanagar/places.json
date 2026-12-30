@@ -1,0 +1,7 @@
+[
+  {"id": "idpl", "name": "Indian Drugs and Pharmaceuticals (IDPL)", "te": "ఐడీపీఎల్", "kind": "landmark", "x": 5700, "z": -4300, "r": 60, "src": "w176772112", "fact": "This public works for bulk drugs dates from 1967. Work stopped in 2003, and trees have closed over its concrete halls."},
+  {"id": "a2a-central", "name": "A2A Central", "te": "ఏటూఏ సెంట్రల్", "kind": "landmark", "x": 6975, "z": -4908.4, "r": 60, "src": "n8389405333", "fact": "A supermarket fills the lower floors, and Miraj Cinemas has its screens in the same house."},
+  {"id": "idpl-sai-baba", "name": "Sai Baba Temple", "te": "సాయిబాబా దేవాలయం", "kind": "temple", "x": 7162.6, "z": -5444.4, "r": 60, "src": "w356236357", "fact": "It stands a few steps from the foot bridge with lifts at the IDPL crossing."},
+  {"id": "sha-shahensha", "name": "Asian Sha Shahensha", "te": "ఏషియన్ షా షహెన్‌షా", "kind": "culture", "x": 7306, "z": -6002.9, "r": 60, "src": "n6822126629", "fact": "A film theatre on the main road of Chintal, run by Asian Cinemas."},
+  {"id": "chintal-gandhi", "name": "Gandhi statue", "te": "గాంధీ విగ్రహం", "kind": "landmark", "x": 8129.8, "z": -6083.6, "r": 60, "src": "n7465741955", "fact": "A statue of Gandhi stands where the lanes meet, with a small memorial beside it."}
+]

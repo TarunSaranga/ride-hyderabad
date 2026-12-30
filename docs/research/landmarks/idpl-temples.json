@@ -1,0 +1,82 @@
+{
+ "id": "idpl-temples",
+ "iouGate": false,
+ "osm": [
+  "way/355916757",
+  "way/355954066"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Sri Prasanna Anjaneya Swamy Devasthanam: words in Telugu on the board",
+   "value": "శ్రీ ప్రసన్న ఆంజనేయ స్వామి దేవస్థానము",
+   "evidence": "counted",
+   "source": "1515123561, KartaView, 11 June 2022, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Its wall in upright red and yellow stripes, the board over it, a pink and green ledge with painted buds behind",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "1515123561, KartaView, 11 June 2022, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Length of that wall, height of wall and board",
+   "value": [
+    11,
+    1.7,
+    1.75
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same picture, with a parked scooter as the scale"
+  },
+  {
+   "what": "Durga Mata temple: pale yellow plaster, black and golden grilles, wavy ledge, niche with a dark picture, two ribbed domes, painted squares on the plinth",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "1515123865 and 1515123897, KartaView, 11 June 2022, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Its front",
+   "value": 10,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same pictures and the outline of way 355954066"
+  },
+  {
+   "what": "Shrine at the bus stop: red columns and grilles, blue sheet iron in front, small tower in orange, green and yellow, saffron flags",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "1515123993 and 1515124025, KartaView, 11 June 2022, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Places of the three along the road",
+   "value": [
+    [
+     7040.3,
+     -5007
+    ],
+    [
+     7096.4,
+     -5314
+    ],
+    [
+     7109,
+     -5396
+    ]
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "positions and directions of the pictures; good to about 5 m, then moved by up to 9 m between the mapped lanes"
+  },
+  {
+   "what": "Everything behind the fronts, the tower of the first temple, the figures",
+   "value": "simple shapes",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "name of the shrine at the bus stop",
+  "the backs"
+ ]
+}

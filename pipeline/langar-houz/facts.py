@@ -52,6 +52,10 @@ MUSI_BRIDGE = {431916192, 431916193, 1291209874}
 X.FRAMES.update({'109': (4922.6, 4907.0), '110': (4923.2, 4907.8), '118': (4914.6, 4896.4), '119': (4915.6, 4897.4)})
 
 
+# The strip below the expressway in which the piers stand: green shrubs behind walls, north of the Musi of concrete with yellow bars, south of it of grey stone (photos of June 2020). No walls between the frames at the river
+UNDER = dict(wide=8.2, step=1.9, rows=[.75, 1.75, 2.9], bushes=[('duranta', 1.3, 1.9), ('duranta', 1.4, 2.), ('conocarpus', .24, .36), ('conocarpus', .2, .3), ('conocarpus', .26, .4), ('conocarpus', .2, .34), ('lantana', .8, 1.2), ('castor', .5, .8), ('areca', .4, .6), ('oleander', .45, .65)])
+PLANTERS = {IRR: [dict(UNDER, kind='planter_bars', where=lambda x, z: z < 6935), dict(UNDER, kind='planter_stone', where=lambda x, z: z > 7420)]}
+
 def shape(E, pos, split, c):
     own_ = lambda e: not e.get('given')
     for e in E:

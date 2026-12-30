@@ -72,6 +72,8 @@ class Town:
         self.taken = defaultdict(list); self.items = defaultdict(list); self.count = Counter(); self.missed = Counter()
         self.stops, self.stalls, self.plants, self.names = [], [], [], [['', '']]
         self.lift = {}       # number in plants: height of what stands on a deck
+        self.lit = set()     # names of roads that have their lamps in the divider (section/planters.py)
+        self.planted = {}    # name of a road whose divider planters.py has planted already: its width there; only where it is wider do bushes of the common kind stand
         self.clear = []      # polygons in which only what is put by hand may stand
         self.bare = []       # polygons in which not even a tree of the height map may stand
         self.mapped = False  # True once the trees come from the height map: the rules add none then
@@ -200,7 +202,7 @@ class Town:
             if major and length > 48: x, z, h = sample(line, 18, hw + .7); self.add(rng.choice(['sign_sp50' if cls == 'primary' else 'sign_sp40', 'sign_nopark', 'sign_pedwarn', 'sign_hump']), x, z, h, .28)
             if length > 24 and rng.random() < (busy if major else .07):
                 for at in np.arange(15, length - 7, rng.uniform(33, 66)): sd = 1 if e['oneway'] or rng.random() < .5 else -1; x, z, h = sample(line, at, sd * (hw + 2.4)); self.stall(x, z, h - 90 * sd)
-            for at in np.arange(rng.uniform(7, 22), length - 5, 29 if major else 36): x, z, h = sample(line, at, side * (hw + .75)); self.add('lamp_single' if major else 'lamp_lane', x, z, h + turn, .38)
+            for at in np.arange(rng.uniform(7, 22), length - 5, 29 if major else 36) if e['name'] not in self.lit else (): x, z, h = sample(line, at, side * (hw + .75)); self.add('lamp_single' if major else 'lamp_lane', x, z, h + turn, .38)
             if not major and length > 44 and rng.random() < .62:      # concrete posts with their drooping wires, on the other side; a run ends before a crossing
                 prev = None
                 for at in np.arange(8, length - 5, 28):
@@ -312,6 +314,7 @@ class Town:
                 mid = side == -1 and e['oneway'] and main
                 for s in np.arange(rng.uniform(6, 11), line.length - 6, 4 if mid else 8):
                     if mid:
+                        if e['name'] in self.planted and self.surface(*sample(line, s, -(e['w'] / 2 + self.planted[e['name']]))[:2]) != SURF['median']: continue
                         for o in (1.2, 2.6, 4.2):      # as far as the strip is planted: under a flyover it is wide
                             x, z, h = sample(line, s + rng.uniform(-.8, .8), -(e['w'] / 2 + o))
                             if self.surface(x, z) != SURF['median']: break
