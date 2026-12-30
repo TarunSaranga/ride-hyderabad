@@ -49,6 +49,8 @@ SEEN = [  # house, wall from the left to the right as seen from the street, metr
     ('w357310697', ((6599.6, 281.8), (6616.1, 273.9)), [(8.5, 'India Bazar', 'shop=clothes', 1, 14, 'white red', '609642742184133')]),
     ('w357310697', ((6588.9, 259.5), (6599.6, 281.8)), [(17, 'India Bazar', 'shop=clothes', 1, 7, 'white red', '951010870183117')]),
     ('vab33534aec', ((6621.9, 275.2), (6632.4, 272.7)), [(6, 'Om Sai Cement Traders', 'shop=hardware', 0, 6, 'white black', '609642742184133'), (7, 'RK Boys Hostel', 'tourism=hotel', 2, 5, 'yellow red', '609642742184133')]),
+    ('w356480509', ((7738, 776), (7748, 732)), [(5, 'Ishan ENT Centre', 'amenity=clinic', 0, 7, 'white blue', '971742301539026'), (13, 'Vivekananda Hospital', 'amenity=hospital', 0, 8, 'blue white', '1333606627739039'), (12, 'SEW Infrastructure Ltd', 'office=company', 4, 12, 'black white', '971742301539026')]),
+    ('w356480677', ((7725, 836), (7733, 796)), [(5, 'G. Pulla Reddy Sweets', 'shop=confectionery', 0, 8, 'yellow red', '1362677648368859'), (5, 'Axis Bank', 'amenity=bank', 1, 8, 'maroon white', '1362677648368859'), (31, 'Global Tree', 'office=educational_institution', 2, 8, 'white blue', '1362677648368859')]),
     ('w1124046737', ((7516.5, 1535.4), (7502.2, 1508.3)), [(26.6, 'The Raymond Shop', 'shop=clothes', 0, 7.6, 'red white', '911283898507770')]),
     ('w356535217', ((7485.6, 1488.1), (7483.3, 1472.5)), [(8.1, 'Akson Restaurant', 'amenity=restaurant', 1, 3.6, 'brown red', '879309158235459'), (8.5, 'Manyavar', 'shop=clothes', 0, 14.0, 'black white', '879309158235459')]),
     ('w646826665', ((7447.9, 1408.0), (7438.8, 1391.0)), [(3.1, 'Shareef Ice Depot', 'shop=ice_cream', 0, 5.5, 'white black', '2521228071613215'), (18, 'The Swayamvar', 'shop=clothes', 1, 2, 'brown white', '3432118126940589')])]
@@ -69,7 +71,7 @@ def main():
     out, have, pair = [], set(), set()
     for house, wall, L in SEEN:
         for d, name, k, floor, wide, col, photo in L:
-            x, z = along(wall, d); out.append(dict(id=house, x=x, z=z, name=name, kind=k, floor=floor, wide=wide, colors=col.split(), seen='2026-06' if photo[:4] in ('1553', '1519') else '2025-08' if photo[:4] in ('1492', '7537') else '2025-07' if photo[:4] == '6096' else '2024-10' if photo[:4] == '9510' else '2026-02', photo=photo, sure='yes')); have.add(name.lower())
+            x, z = along(wall, d); out.append(dict(id=house, x=x, z=z, name=name, kind=k, floor=floor, wide=wide, colors=col.split(), seen='2026-06' if photo[:4] in ('1553', '1519') else '2025-08' if photo[:4] in ('1492', '7537') else '2025-07' if photo[:4] == '6096' else '2025-06' if photo[:4] in ('9717', '1333', '1362') else '2024-10' if photo[:4] == '9510' else '2026-02', photo=photo, sure='yes')); have.add(name.lower())
     other = '|'.join(w for _, _, w in BLOCKS.values()); P = [json.loads(q) for q in RAW.read_text().splitlines() if q.strip()]
     for block, (house, walls, words) in BLOCKS.items():
         L = {}

@@ -199,7 +199,7 @@ export function groundMaterials(ctx: Ctx): GroundMats {
       If(id.equal(ST.STEEL), () => { met.assign(0.55); rou.assign(0.45) })
       If(id.equal(ST.PIPE).and(vC.w.greaterThan(0.5)), () => { col.assign(select(vC.w.greaterThan(0.8), vec3(0.33, 0.2, 0.045), vec3(0.42, 0.075, 0.035)).mul(hgt.mul(0.3).add(0.85)).mul(float(1).sub(smoothstep(0.55, 0.75, n1.y).mul(0.35)))) }) // yellow-brown or red paint, dull in places. guess: the exact tones
       // Reinforced-earth panels, 1.6 by 1.5 m, set like bricks; rain streaks below every edge of the structure.
-      // Other walls by vC.z: 1 cast blocks of half a metre that stand out by turns (Begumpet flyover, Mapillary 2479995179018500), .25 ribbed panels of 3 m (Punjagutta flyover, 2571160456510921), .5 a smooth band painted sand, .75 the same bare. guess: sizes, tones
+      // Other walls by vC.z: 1 cast blocks of half a metre that stand out by turns (Begumpet flyover, Mapillary 2479995179018500), .25 ribbed panels of 3 m (Punjagutta flyover, 2571160456510921), .5 a smooth band painted sand, .75 the same bare; .35 and .65 ribs and band with a painting (Punjagutta flyover in Begumpet, 688447590711505 of June 2025). guess: sizes, tones, the shapes of the painting
       const kind = vC.z, warm = vec3(1.16, 1.03, 0.84), calm = smoothstep(70, 260, dist)
       If(id.equal(ST.CONCRETE).and(abs(kind.sub(0.5)).lessThan(0.1)), () => { col.mulAssign(warm) })
       If(id.equal(ST.PANEL), () => { If(kind.lessThan(0.1), () => { const r = vec2(vC.x.mul(64 / 1.6) /* 30 to the 48 m after which the coordinate starts again */, vC.y.mul(64 / 1.5)).toVar(), row = floor(r.y), fx = fract(r.x.add(row.mul(0.5))), fy = fract(r.y), j = min(min(fx, float(1).sub(fx)).mul(1.6), min(fy, float(1).sub(fy)).mul(1.5)), aa = max(dist.mul(0.0012), 0.008); col.mulAssign(mix(float(0.35), float(1), smoothstep(0.008, float(0.012).add(aa), j)).mul(fract(sin(floor(r.x.add(row.mul(0.5))).mul(12.9).add(row.mul(78.2))).mul(437.5)).mul(0.12).add(0.92))) }).ElseIf(kind.greaterThan(0.9), () => {
@@ -208,7 +208,15 @@ export function groundMaterials(ctx: Ctx): GroundMats {
       }).ElseIf(kind.lessThan(0.4), () => {
         const x = abs(fract(vC.x.mul(64 / 0.3)).sub(0.5)).mul(2), px = fract(vC.x.mul(64 / 3)), py = fract(vC.y.mul(64 / 1.5)), seam = min(min(px, float(1).sub(px)).mul(3), min(py, float(1).sub(py)).mul(1.5))
         col.mulAssign(mix(mix(float(0.6), float(1.02), smoothstep(0.25, 0.6, x)), float(0.86), calm).mul(mix(float(0.45), float(1), smoothstep(0.012, max(dist.mul(0.0012), 0.008).add(0.016), seam))))
-      }).ElseIf(kind.lessThan(0.6), () => { col.mulAssign(warm) }) })
+        If(kind.greaterThan(0.3), () => {      // maroon with a circle, ring or diamond in most squares of 3 m
+          const g = vec2(vC.x, vC.y).mul(64 / 3).toVar(), cell = floor(g), rnd = fract(sin(vec4(cell.x.mul(12.9).add(cell.y.mul(78.2))).add(vec4(0, 2.1, 4.7, 7.9))).mul(437.5)).toVar(), d = abs(g.sub(cell).sub(0.5)).mul(2), r = mix(length(d), d.x.add(d.y), step(0.6, rnd.x)), aa = max(dist.mul(0.0012), 0.012)
+          const hue = (h: any) => cos(vec3(0, 2.1, 4.2).add(h.mul(6.28))).mul(0.21).add(vec3(0.3, 0.27, 0.23)), shape = float(1).sub(smoothstep(float(0.86).sub(aa), float(0.86).add(aa), r)), core = float(1).sub(smoothstep(float(0.5).sub(aa), float(0.5).add(aa), r))
+          col.assign(mix(vec3(0.17, 0.028, 0.035), mix(hue(rnd.y), mix(hue(rnd.z), vec3(0.17, 0.028, 0.035), step(0.55, rnd.x)), core), shape.mul(step(0.3, rnd.w))).mul(dot(col, vec3(1.2)).add(0.25)))
+        })
+      }).ElseIf(kind.lessThan(0.6), () => { col.mulAssign(warm) }).ElseIf(kind.lessThan(0.7), () => {      // scenes of 8 m on green, blue and ochre
+        const g = vC.x.mul(64 / 8).toVar(), k = fract(sin(floor(g).mul(12.9)).mul(437.5)), hill = sin(g.mul(12.6)).mul(0.25).add(0.75)
+        col.assign(mix(mix(vec3(0.05, 0.19, 0.045), vec3(0.16, 0.33, 0.42), step(0.45, k)), vec3(0.45, 0.27, 0.08), step(0.8, k)).mul(hill).mul(dot(col, vec3(1.2)).add(0.25)))
+      }) })
       const st = T(rd(noise.sample(vec2(q.x.mul(0.31), q.y.mul(0.021))), dx.mul(0.31), dy.mul(0.31))), streak = smoothstep(0.52, 0.78, st.x).mul(select(side, float(0.34), float(0.08))); col.mulAssign(float(1).sub(streak.mul(vec3(0.85, 0.9, 1))))
     })
     if (!off.has('nopaint')) If(painted.greaterThan(0.5), () => {

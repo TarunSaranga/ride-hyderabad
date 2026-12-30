@@ -101,6 +101,7 @@ def deck_more(o):
     """Both flyovers have a kerb of yellow and black blocks, a plain parapet above it and a thick dark pipe on top (street photos of June 2020 and June 2025)."""
     if o['name'] in ('Begumpet Railway Flyover', 'Punjagutta Flyover', SLIP): o['paint'] = 3
     if o['name'] == 'Punjagutta Flyover': o['wall'] = 'ribs'      # ramps between ribbed panels (2571160456510921)
+    if o['name'] == 'Punjagutta Flyover' and abs(o['pts'][0][0] - 7777) + abs(o['pts'][0][2] - 746) < 30: o['art'] = True      # the ramp in Begumpet has been painted since (688447590711505, 1362677648368859 of June 2025)
     elif o.get('paint') == 3: o.update(wall='blocks', tone='sand')      # cast blocks under a sand-coloured band (1229427905260890, 2479995179018500)
 
 
