@@ -82,7 +82,7 @@ export class Town {
   private isOpen(s: Shop) { const h = this.ctx.env.hour, [a, b] = s.hours; return (h >= a && h < b) || h + 24 < b }
   private set(s: Shop, open: boolean, now = false) {
     if (!now && s.open === open) return; s.open = open; const F = this.F; for (const i of s.with) F.show(i, open)
-    if (s.kind === 'tea_kiosk') { /* the hut stays; its seller, goods and light go */ } else if (s.roll < 0) { F.setKind(s.i, open || !s.keep ? s.kind0 : F.id.stall_shut); F.show(s.i, open || s.keep) } else if (now) { s.shut = open ? 0 : 1; s.lag = 0; F.stretch(s.roll, 0.05 + 1.34 * s.shut) } else s.lag = open ? 0.01 : 7
+    if (s.kind === 'tea_kiosk') { /* the hut stays; its seller, goods and light go */ } else if (s.roll < 0) { const hut = s.kind === 'tarp_hut'; F.setKind(s.i, open || !s.keep && !hut ? s.kind0 : hut ? F.id.tarp_shut : F.id.stall_shut); F.show(s.i, open || s.keep || hut) } else if (now) { s.shut = open ? 0 : 1; s.lag = 0; F.stretch(s.roll, 0.05 + 1.34 * s.shut) } else s.lag = open ? 0.01 : 7
     this.lampVer++; own.touch()
   }
   update(dt: number) {
