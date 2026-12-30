@@ -34,6 +34,20 @@ def at(o, side, share):
     a, b = o['p'][side], o['p'][(side + 1) % len(o['p'])]; return a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share
 
 
+def drawn(p):
+    """The walls of an outline that the game draws, by their number: it takes out corners that lie in line, and the longer of two pieces gives its number to the whole wall (clean() in src/build/plan.ts)."""
+    n = len(p); P = [(q, i) for i, q in enumerate(p)]
+    if sum(p[i - 1][0] * p[i][1] - p[i][0] * p[i - 1][1] for i in range(n)) > 0: P = P[::-1]; P = [(P[k][0], P[(k + 1) % n][1]) for k in range(n)]
+    while len(P) > 3:
+        for i in range(len(P)):
+            a, b, c = P[i - 1][0], P[i][0], P[(i + 1) % len(P)][0]; l = math.hypot(c[0] - a[0], c[1] - a[1]) or 1e-6; off = abs((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / l
+            if math.dist(a, b) < .12 or off < .12:
+                if math.dist(a, b) < math.dist(b, c): P[i - 1] = (P[i - 1][0], P[i][1])
+                del P[i]; break
+        else: break
+    return {i for _, i in P}
+
+
 def there(rows):
     """What has its name already: shops, boards, and houses that are called something."""
     out = []
@@ -138,6 +152,7 @@ def main():
     tree = shapely.STRtree([b['poly'] for b in bs]); city.fronts(bs, tree, lib.roads()[0]); lost = 0
     for b, o in zip(bs, rows):      # the walls by their number in the game's own outline
         if len(b['ring']) != len(o['p']) or np.abs(b['ring'] - np.array(o['p'])).max() > .06: b['edges'], b['front'] = [], None; lost += 1
+        else: k = drawn(o['p']); b['edges'] = [e for e in b['edges'] if e[0] in k]
     for b, o in zip(bs, rows):      # a board on a wall that went when the house was cut back
         for q in o.get('boards', []):
             if q['side'] >= len(o['p']): q['side'] = max(b['edges'], key=lambda e: (-FAR[e[2]], e[1]))[0] if b['edges'] else 0; print('  put on another wall:', o['id'], q['name'])
