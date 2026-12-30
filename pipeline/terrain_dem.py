@@ -25,9 +25,9 @@ def contour(field, level, smooth=0):
     return P
 
 def seen_water(name, g):
-    """The part of a mapped water body that is open water in the satellite scene of 2026-12-13."""
+    """The part of a mapped water body that is open water in the satellite scene of 2026-12-13, or of another day that the section names (`WATER_DAY` in its facts.py: a lake that is drained for works)."""
     from shapely.geometry import Polygon; from shapely.ops import unary_union
-    d = np.load(f'{RAW}/sat/s2_2026-12-13.npz'); n, r = d['B08'].astype(float), d['B03'].astype(float); garden = name in ('water 29251808', 'water 29251810')      # ponds under trees in the Botanical Garden: darker than their surroundings is all 10 m pixels can show
+    d = np.load(f"{RAW}/sat/s2_{getattr(own('facts'), 'WATER_DAY', {}).get(name, '2026-12-13')}.npz"); n, r = d['B08'].astype(float), d['B03'].astype(float); garden = name in ('water 29251808', 'water 29251810')      # ponds under trees in the Botanical Garden: darker than their surroundings is all 10 m pixels can show
     w = np.clip((1500 - n) / 250, -1, 1) if garden else np.minimum(np.clip((1150 - n) / 250, -1, 1), np.clip(((r - n) / (r + n) + .22) / .1, -1, 1))
     q = [p.intersection(g.buffer(3)) for p in contour(w, 0., .7) if p.intersects(g)]; q = unary_union([Polygon(x.exterior) if x.geom_type == 'Polygon' else x for x in q if x.area > 350]) if q else Polygon()
     return q.buffer(-3).buffer(6).buffer(-3).intersection(g).simplify(.6)
