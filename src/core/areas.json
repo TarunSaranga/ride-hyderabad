@@ -33,6 +33,7 @@
     { "id": "tappachabutra", "name": "Tappachabutra", "box": [5376, 6144, 6656, 8704], "fetch": [17.3582, 78.4324, 17.3837, 78.4469] },
     { "id": "nizampet", "name": "Nizampet and Pragathi Nagar", "box": [-502.452, -10240, 2560, -7680], "fetch": [17.5062, 78.377, 17.5317, 78.4083] },
     { "id": "attapur-zoo", "name": "Mir Alam Tank, the zoo and Bahadurpura", "box": [3328, 8704, 8192, 11264], "fetch": [17.335, 78.4131, 17.3605, 78.4614] },
-    { "id": "hussain-sagar", "name": "Hussain Sagar, Tank Bund and Khairatabad", "box": [8192, 0, 11264, 3584], "fetch": [17.4044, 78.4589, 17.4392, 78.4903] }
+    { "id": "hussain-sagar", "name": "Hussain Sagar, Tank Bund and Khairatabad", "box": [8192, 0, 11264, 3584], "fetch": [17.4044, 78.4589, 17.4392, 78.4903] },
+    { "id": "sanathnagar", "name": "Sanathnagar, Erragadda and SR Nagar", "box": [5376, -3584, 8192, -768], "fetch": [17.4438, 78.4324, 17.4716, 78.4614] }
   ]
 }
