@@ -74,7 +74,7 @@ export class Menu implements Layer {
   }
   private picture() {
     const e = this.ctx.env, q = this.ctx.quality; this.fps = h('p.fps', { role: 'status' }, ' ')
-    return [this.fps, this.pick('Quality', [[-1, 'Auto'], [0, 'Low'], [1, 'Medium'], [2, 'High'], [3, 'Very high']], prefs.quality < 0 ? -1 : q.level, v => { setPref('quality', v); if (q.lean && v > 0) { forget(); q.on(q.device, 0) } else q.choose(v); api()?.set({ quality: v < 0 && !q.device ? q.best : Math.max(0, v) }) }), this.tick_('Draw fewer pixels when frames run long', q.auto, v => { setPref('adapt', v); q.auto = v; if (!v) { q.scale = 1; api()?.set({ quality: q.level }) } }), ...(api()?.engine.blur && q.p.blur ? [this.tick_('Motion blur', prefs.blur, v => setPref('blur', v))] : []),
+    return [this.fps, this.pick('Quality', [[-1, 'Auto'], [0, 'Low'], [1, 'Medium'], [2, 'High'], [3, 'Very high']], prefs.quality < 0 ? -1 : q.level, v => { setPref('quality', v); if (q.lean && v > 0) { forget(); q.on(q.device, 0) } else q.choose(v); api()?.set({ quality: v < 0 && !q.device ? q.best : Math.max(0, v) }) }), this.tick_('Draw fewer pixels when frames run long', q.auto, v => { setPref('adapt', v); q.auto = v; if (!v) { q.scale = 1; api()?.set({ quality: q.level }) } }), ...(api()?.engine.blur && q.p.blur ? [this.tick_('Motion blur', prefs.blur, v => setPref('blur', v))] : []), ...(q.device || q.lean ? [] : [this.tick_('Faster picture: draw fewer pixels and fill in the rest from the last pictures (from the next start)', prefs.upscale, v => setPref('upscale', v))]),
       ...this.hour(),
       this.pick('Time passes', FLOW, FLOW.reduce((a, b) => Math.abs(b[0] - this.day.pace) < Math.abs(a[0] - this.day.pace) ? b : a)[0], v => { this.day.pace = v }), ...this.weather()]
   }

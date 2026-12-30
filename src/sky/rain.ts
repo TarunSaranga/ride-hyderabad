@@ -2,6 +2,7 @@
 // Everything moves in the vertex shader; the CPU only looks up a few heights a frame so nothing falls through a flyover.
 import { AdditiveBlending, BufferAttribute, DataTexture, FloatType, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, MeshBasicNodeMaterial, NearestFilter, RedFormat, RepeatWrapping } from 'three/webgpu'
 import { attribute, cameraPosition, cross, exp, float, floor, fract, max, mix, normalize, positionWorld, sin, smoothstep, step, texture, time, uniform, uv, varying, vec2, vec3 } from 'three/tsl'
+import { fleeting } from '../core/fleeting'
 import type { Ctx } from '../core/types'
 const R = 32, CELL = 2 // the height patch: 32 x 32 cells of 2 m that wraps round as the rider moves
 /** The height of whatever is on top at (x, z), within 32 m of the camera, as a shader node; `wanted` keeps it up to date while it does not rain. */
@@ -17,12 +18,12 @@ export class Rain {
     { // Streaks fill a box round the camera and wrap in it, so they stay put in the world while the rider moves through them.
       const B = vec3(26, 16, 26), wind = vec3((u.wind as any).x.mul(1.1), -8.6, (u.wind as any).y.mul(1.1)), speed = seed.w.mul(0.25).add(0.88), c = cameraPosition as any
       const fell = vec3((u.drift as any).x, time.mul(-8.6), (u.drift as any).y), p = fract(seed.xyz.add(fell.mul(speed).sub(c).div(B))).mul(B).add(c).sub(vec3(13, 7, 13)), dir = normalize(wind), side = normalize(cross(p.sub(c), dir)), d = p.sub(c).length(), w = max(d.mul(0.00075), 0.0011), xy = attribute<'vec3'>('position', 'vec3') as any
-      const m = new MeshBasicNodeMaterial(); m.name = 'rain'; m.transparent = true; m.depthWrite = false; m.fog = false; m.positionNode = p.add(side.mul(xy.x.mul(w))).add(dir.mul(xy.y.mul(seed.w.mul(0.22).add(0.30)))).add(step(p.y, top(p.xz)).mul(-1e4))
+      const m = new MeshBasicNodeMaterial(); m.name = 'rain'; fleeting(m); m.fog = false; m.positionNode = p.add(side.mul(xy.x.mul(w))).add(dir.mul(xy.y.mul(seed.w.mul(0.22).add(0.30)))).add(step(p.y, top(p.xz)).mul(-1e4))
       m.colorNode = light; const q = uv() as any; m.opacityNode = varying(smoothstep(0.5, 2, d).mul(smoothstep(14, 7, d)).mul(0.34).mul(this.amount.mul(0.5).add(0.5))).mul(smoothstep(0, 0.35, q.y)).mul(smoothstep(1, 0.75, q.y)).mul(q.x.mul(2).sub(1).abs().oneMinus()); this.streaks = new Mesh(quad(n), m)
     }
     { // Crowns: each lives a quarter of a second at a new spot, on whatever surface is on top there.
       const life = time.mul(3.6).add(seed.w.mul(17)), turn = floor(life), f = fract(life), h = (a: any, b: number) => fract(sin(a.mul(127.1).add(turn.mul(b))).mul(43758.5453)), B = 22, c = cameraPosition as any, xz = fract(vec2(h(seed.x, 11.7), h(seed.y, 7.3)).sub(c.xz.div(B))).mul(B).add(c.xz).sub(B / 2), y = top(xz), p = vec3(xz.x, y.add(0.012), xz.y), d = p.sub(c).length(), xy = attribute<'vec3'>('position', 'vec3') as any, right = normalize(cross(p.sub(c), vec3(0, 1, 0))), s = f.mul(0.045).add(0.018).mul(seed.z.mul(0.7).add(0.65))
-      const m = new MeshBasicNodeMaterial(); m.name = 'rain crowns'; m.transparent = true; m.depthWrite = false; m.fog = false; m.positionNode = p.add(right.mul(xy.x.mul(s))).add(vec3(0, 1, 0).mul(xy.y.mul(s).mul(f.oneMinus().mul(1.2).add(0.35))))
+      const m = new MeshBasicNodeMaterial(); m.name = 'rain crowns'; fleeting(m); m.fog = false; m.positionNode = p.add(right.mul(xy.x.mul(s))).add(vec3(0, 1, 0).mul(xy.y.mul(s).mul(f.oneMinus().mul(1.2).add(0.35))))
       m.colorNode = light.mul(1.25); const q = uv() as any, x = q.x.mul(2).sub(1), cup = exp(q.y.sub(x.mul(x).mul(0.75).add(0.12)).mul(7).pow(2).negate()); m.opacityNode = cup.mul(varying(f.oneMinus().mul(smoothstep(13, 5, d)).mul(0.6))); this.crowns = new Mesh(quad(k), m)
     }
     for (const m of [this.streaks, this.crowns]) { m.frustumCulled = false; m.matrixAutoUpdate = false; m.visible = false; m.renderOrder = 2000; m.name = (m.material as any).name; ctx.scene.add(m) }
