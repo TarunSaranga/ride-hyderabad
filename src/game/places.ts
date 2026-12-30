@@ -4,6 +4,9 @@
 import { toX, toZ, toLat, toLon } from '../core/geo.ts'
 import colony from '../areas/miyapur/places.json' with { type: 'json' }
 import yousufguda from '../areas/yousufguda/places.json' with { type: 'json' }
+import narsingi from '../areas/narsingi/places.json' with { type: 'json' }
+import masjidBanda from '../areas/masjid-banda/places.json' with { type: 'json' }
+import kphb from '../areas/kphb/places.json' with { type: 'json' }
 
 export type PlaceKind = 'landmark' | 'junction' | 'lake' | 'station' | 'chai' | 'culture' | 'learning' | 'health' | 'park' | 'food'
 export interface Place {
@@ -88,16 +91,11 @@ const ROWS: Row[] = [
   ['iiit', 'IIIT Hyderabad', 'ఐఐఐటీ హైదరాబాద్', 'learning', 17.4447574, 78.3511577, 'w31355320 n349003506', 'Founded in 1998, it was the first IIIT in India run by the state and private partners together.'],
   // Ameenpur
   ['ameenpur-lake', 'Ameenpur Lake', 'అమీన్‌పూర్ చెరువు', 'lake', 17.5224613, 78.3423665, 'w115772000 n7901312775', 'In November 2016 it became the first lake in India to be named a Biodiversity Heritage Site.'],
-  // KPHB Colony
-  ['jntu-metro', 'JNTU College metro station', 'జేఎన్‌టీయూ కాలేజ్ మెట్రో', 'station', 17.4986490, 78.3888986, 'w635386173', 'This station on the Red Line opened on 29 November 2017.'],
-  ['kphb-metro', 'KPHB Colony metro station', 'కేపీహెచ్‌బీ కాలనీ మెట్రో', 'station', 17.4937804, 78.4017709, 'w635386174', 'This station on the Red Line opened on 29 November 2017.'],
-  ['jntu', 'JNTU Hyderabad', 'జేఎన్‌టీయూ హైదరాబాద్', 'learning', 17.4966031, 78.3934411, 'w493740300 n5742765297', 'It began in 1965 as Nagarjuna Sagar Engineering College and became a university on 2 October 1972.'],
-  ['lulu-mall', 'Lulu Mall', 'లులు మాల్', 'landmark', 17.4897762, 78.3926035, 'w880054935 n3899238750', 'Lulu opened here in September 2023, after two years of rebuilding the former Manjeera Mall.'],
 ]
 const types: Record<string,PlaceKind> = { school:'learning', metro:'station', junction:'junction', lake:'lake', park:'park', temple:'culture', food:'food', culture:'culture', bus:'landmark' }
 export const PLACES: readonly Place[] = [
   ...ROWS.map(([id, name, te, kind, lat, lon, osm, fact, deck]) => ({ id, name, te, kind, lat, lon, osm, fact, deck: !!deck, x: toX(lon), z: toZ(lat) })),
-  ...[...colony, ...yousufguda].map(({id,name,te,src,x,z,kind,fact}) => ({ id,name,te,x,z,fact,osm:src,lat:toLat(z),lon:toLon(x),kind:types[kind] ?? 'landmark',deck:false })),
+  ...[...colony, ...yousufguda, ...narsingi, ...masjidBanda, ...kphb].map(({id,name,te,src,x,z,kind,fact}) => ({ id,name,te,x,z,fact,osm:src,lat:toLat(z),lon:toLon(x),kind:types[kind] ?? 'landmark',deck:false })),
 ]
 const byId = new Map(PLACES.map(p => [p.id, p]))
 export const place = (id: string) => { const p = byId.get(id); if (!p) throw new Error('no place ' + id); return p }

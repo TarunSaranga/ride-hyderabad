@@ -19,7 +19,7 @@ This is what the project is open source for. Today the map is HITEC City (4.5 by
 
 - **Say which area, and collect what belongs there:** the ten places nobody may leave out, your own photos, how the traffic behaves. This needs no code.
 - **Model a place** in code, one folder each: [how to make one](../src/landmarks/README.md). A place inside today's map can go in at once.
-- **Make the map able to grow.** The limits stand in `src/core/geo.ts` and `pipeline/geo.py`, and once more in `pipeline/buildings_fetch_overture.py`, `src/ui/build/mapdata.mjs` and `src/people/bake/places.mjs`. They should stand in one place. Ordinary buildings (`src/build/blocks.ts`), the meshes of flyovers (`src/ground/decks.ts`) and plants (`src/veg/plot.ts`) are loaded only round the rider since 29 December 2026. Still loaded for the whole map at the start: `roads.json`, the heights (the page alone holds the whole table; workers get pieces of it, `src/core/relief.ts`), the far models of towers and landmarks, and the one texture with all names of shops and buildings, which is full (662 of 1,574 real names have no room). **This is the step that everything else waits for.**
+- **Make the map able to grow.** The limits stand in `src/core/geo.ts` and `pipeline/geo.py`, and once more in `pipeline/buildings_fetch_overture.py`, `src/ui/build/mapdata.mjs` and `src/people/bake/places.mjs`. They should stand in one place. Ordinary buildings (`src/build/blocks.ts`), the meshes of flyovers (`src/ground/decks.ts`) plants (`src/veg/plot.ts`) and exact ground heights (`src/core/terrain.ts`) are loaded only round the rider since 29 December 2026. Still loaded for the whole map at the start: `roads.json`, the far models of towers and landmarks, and the one texture with all names of shops and buildings, which is full (662 of 1,574 real names have no room). **This is the step that everything else waits for.**
 - **Build a section.** The city inside the ring from Miyapur to Secunderabad and Santoshnagar is divided into 51 sections, and those of one round can be built at the same time: [the list](SECTIONS.md), [the steps](NEW-AREA.md). They run on an empty Linux or Mac computer with open data.
 
 ### 2. A faster game
@@ -48,7 +48,7 @@ Today there are 28 jobs, 4 time trials, 12 hidden things and 27 awards. Each is 
 No deep knowledge of the code needed.
 
 - **Read the Telugu, Hindi and Dakhni lines.** No native speaker has read them. They are in `src/game/`, `src/people/quarrel.ts`, `src/ui/moments.ts` and, on boards and signs, `src/props/art.ts`; background in `docs/research/street/chatter.md`.
-- **Report wrong names, colours and shop fronts** on streets you know. Most colours of ordinary houses, the adverts, and shop names that nobody has mapped are invented.
+- **Report wrong names, colours and shop fronts** on streets you know. Most colours of ordinary houses, the adverts, and shop names that nobody has mapped are invented. In the sections, many names come from open lists and may stand a door or two off, or be out of date.
 - **Mark the speed breakers.** None is mapped here, so all of them are guessed. Adding them to OpenStreetMap helps everybody.
 - **Try it on your phone or computer** and report the device, the browser and what happened. No real iPhone or gamepad has been tried by the developers.
 - **Try it on Linux or Windows** and correct the README where it is wrong.
@@ -75,6 +75,11 @@ The automatic check leaves it out by name (`.github/workflows/check.yml`). Whoev
 - Inorbit: the pit of the pond is not built. Aparna lacks its white window bands.
 - The mouth of Dallas Centre Road falls 12 %. The depth of its cutting is calculated, not measured.
 - Something solid still stands in a lane at Bhooja, the corner of the IKEA hall, Orion, Avance, the corner of the T-Hub site, Pakwan Grand on CR Rao Road, and the west gate of Cyber Gateway.
+- Roads that something solid closes (`node tests/ride-scan.ts bullet`), each looked at in the game on 30 December 2026:
+  - **Shut on purpose.** Gates 12 and 9 of Knowledge City lead into the basement (17.433113, 78.379483 and 17.432446, 78.380404). The two north-east gates of Knowledge Park (17.430941, 78.380182 and 17.431050, 78.380124) are private gates in OpenStreetMap as well, but no gate is drawn there: the rider stops at nothing one can see. A photo of them is missing.
+  - **The map is older than the building.** At Hafeezpet station a lane of 33 m runs into the hall of 2026 (17.482904, 78.362491).
+  - **A house over the lane.** In Miyapur the last 6 m of a private lane lie under an ordinary building (17.501028, 78.365690).
+- The same scan finds nine places where one has to leave the road to get past something. Nobody has looked at them yet: Vega (17.433797, 78.385298 and 17.433690, 78.385203), CR Rao (17.426097, 78.376969), the offices at the flyover (17.436409, 78.382486 and 17.436025, 78.382159), Mindspace (17.441046, 78.377729), the tech park (17.435851, 78.382382), Nexity (17.432045, 78.382103) and tower w1413617252 (17.460028, 78.370964).
 - More notes for some places: `docs/handover/`.
 
 ## Behaviour

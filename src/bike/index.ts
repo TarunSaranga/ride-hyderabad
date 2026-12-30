@@ -19,6 +19,7 @@ import type { VehicleId } from './params'
 import { batMesh } from './bat'
 import { foot as told, rider } from './api'
 import { HIGH, OnFoot, REACH, wrap, type Wish, FIST, LUNGE } from './onfoot'
+import { Stride } from './stride'
 import { smash } from '../traffic/api'
 import { Shards } from './shards'
 import { Fx } from './fx'
@@ -47,6 +48,9 @@ function room(x: number, z: number, y: number) {
   if (Math.abs(C.ground.at(x, z, y + .5).y - y) > .4) return false; const S = C.solids, D = S.data, q = S.query(x, z, .3); for (let m = 0; m < q.n; m++) { const o = q.idx[m] * 10; if (D[o + 6] > y + 1.6 || D[o + 7] < y + .35) continue; const ex = D[o + 3] - D[o + 1], ez = D[o + 4] - D[o + 2], w = Math.max(0, Math.min(1, ((x - D[o + 1]) * ex + (z - D[o + 2]) * ez) / (ex * ex + ez * ez || 1))); if (Math.hypot(D[o + 1] + ex * w - x, D[o + 2] + ez * w - z) < .28 + D[o + 5]) return false }
   let ok = true; C.movers.each(x, z, 8, i => { const d = C.movers.d, o = i * C.movers.stride, s = Math.sin(d[o + 3]), c = Math.cos(d[o + 3]), a = (x - d[o]) * s - (z - d[o + 2]) * c, l = (x - d[o]) * c + (z - d[o + 2]) * s; if (Math.abs(a) < d[o + 4] + .3 && Math.abs(l) < d[o + 5] + .3 && Math.abs(d[o + 1] - y) < 2) ok = false }); return ok
 }
+/** the crowd's module: it has the recorded motions once they are loaded */ let folk: typeof import('../people/index') | null = null
+/** From the moment there are recordings, he walks as they do. */
+function learn() { const p = folk?.motions(); if (!p) return; foot.stride = Stride.from(p, C.ground, folk!.crowd?.w.pads); folk = null; foot.stride?.start(foot.yaw) }
 /** The machine stands: over the back with a leg, on the left if there is room, as everybody does. */
 function getOff() {
   off.want = false; const l = beside(-1), r = beside(1); off.side = room(l[0], l[1], pose.y) ? -1 : room(r[0], r[1], pose.y) ? 1 : 0; if (!off.side) { C.bus.emit('toast', { text: 'No room to get off here', sub: 'Roll on a little.' }); return } off.t = 0; bike.input.throttle = bike.input.brake = 0
@@ -223,7 +227,7 @@ const sys: System = {
   async init(ctx) {
     C = ctx; const p = ctx.player, want = (ctx.params.get('vehicle') || prefs.vehicle || p.vehicle || 'bullet') as VehicleId, id = IDS.includes(want) ? want : 'bullet'
     const [list, bumps, dec, who] = await Promise.all([ctx.assets.json('assets/vehicles/vehicles.json').catch(() => null), ctx.assets.json('world/bumps.json').catch(() => []), import('three/addons/libs/meshopt_decoder.module.js').catch(() => null), ctx.params.get('rider') === 'old' ? null : ctx.assets.bin('assets/people/rider.glb').then(b => readPerson(b as any, !!ctx.quality.small)).catch(e => { console.warn('[bike] rider.glb', e); return null })])
-    { const { Carrier } = await import('../areas/miyapur/cargo/index.ts'); parcels = new Carrier(ctx) }
+    { const { Carrier } = await import('../areas/miyapur/cargo/index.ts'); parcels = new Carrier(ctx) } if (ctx.params.get('stride') !== '0') void import('../people/index').then(m => { folk = m }).catch(() => {})
     entries = ((list as any)?.vehicles ?? []).filter((v: any) => v.player); decoder = (dec as any)?.MeshoptDecoder ?? null
     world = { ground: ctx.ground, solids: ctx.solids, movers: ctx.movers, roads: ctx.roads as any, bumps: new Bumps(Array.isArray(bumps) ? bumps : []), moverAge: 0, wet: 0, windX: 0, windZ: 0 }
     bike = new Bike(id); cam = new CameraRig(); seen = Object.create(bike.out, { riderOff: { value: true }, riderX: { value: 0, writable: true }, riderY: { value: 0, writable: true }, riderZ: { value: 0, writable: true } })
@@ -288,7 +292,7 @@ const sys: System = {
     if (i.enabled && foot.on) walkKeys(i); else if (i.enabled && off.down) { if (i.pressed('KeyR')) getOn(true) } else if (i.enabled && i.pressed('KeyF') && told.can) off.want = !off.want; if (off.want && free && Math.abs(o.speed) < .3 && Math.abs(pose.roll) < .3) getOff(); click = false
     if (i.enabled && !walking && off.t < 0) { if (i.pressed('KeyR')) if (o.mode === MODE.CRASH && !fell.up) fell.up = true /* first press: up, here; second: back to the road */; else { toRoad(o.x, o.z, o.heading, o.y); arrive(Math.hypot(o.x - pose.x, o.z - pose.z) > 12) } if (i.pressed('KeyH')) toot = true; if (i.pressed('KeyC')) setPref('camera', mode === 'ride' ? 'chase' : 'ride') /* comes back through onPrefs */; if (i.pressed('KeyV') && o.mode !== MODE.CRASH) { const id = IDS[(IDS.indexOf(now) + 1) % IDS.length]; setPref('vehicle', id); C.bus.emit('vehicle', { id }); C.bus.emit('toast', { text: NAME[id], sub: 'Press again for the next' }) } cam.look(i.lookX, i.lookY) } else if (i.enabled) { if (foot.on) { foot.cam = wrap(foot.cam + i.lookX); cam.look(0, i.lookY) } else cam.look(i.lookX, i.lookY) } i.lookX = i.lookY = 0; cam.back = i.enabled && i.held('KeyB')
     world.moverAge = 0; bike.pose(ctx.alpha, pose); if (off.down) { if (up.on) { up.step(dt, up as any, ctx.ground); if (up.t > 1.02) onFeet() } } else if (up.on) { const ready = up.step(dt, pose, ctx.ground); if (ready) mountUp(); else up.machine(pose) }
-    if (foot.on || off.down || off.t >= 0) { const k = off.t >= 0 ? Math.min(1, off.t) : 1; if (off.t < 0) { pose.roll = off.lean; pose.steer = .32 * k } else pose.roll += ((off.side > 0 ? -STAND * .6 : STAND) - pose.roll) * k; quat(pose.heading, pose.pitch, pose.roll, pose) } if (foot.on) foot.walk(dt, { ground: C.ground } as any); write()
+    if (foot.on || off.down || off.t >= 0) { const k = off.t >= 0 ? Math.min(1, off.t) : 1; if (off.t < 0) { pose.roll = off.lean; pose.steer = .32 * k } else pose.roll += ((off.side > 0 ? -STAND * .6 : STAND) - pose.roll) * k; quat(pose.heading, pose.pitch, pose.roll, pose) } if (foot.on) { if (folk) learn(); foot.walk(dt, { ground: C.ground } as any) } write()
     told.far = Math.hypot(foot.x - pose.x, foot.z - pose.z); told.near = foot.on && told.far < GETON
     if (foot.on || off.down) ctx.movers.add(pose.x, pose.y, pose.z, pose.heading, .95, .32, 1.1, 0, 0, MOVER.VEHICLE, 180, 1)
     // pushing and going nowhere (a bank too steep, a wall, soft ground): say what helps

@@ -15,7 +15,7 @@ Changed only by the lead. If something here blocks you, say so in your report.
 Every file is little-endian and gzip-friendly. JSON is for small tables. `manifest.json` lists every file with its size and hash.
 
 ### `height.bin` + `height.json`
-Ground height grid, 4 m spacing, `Int16`, centimetres, row-major with z outer. The json has `{x0, z0, nx, nz, step}`. The table is held once, by `ctx.ground`. A worker is sent the piece its job needs (`cut` and `mosaic` in `src/core/relief.ts`), never the whole table.
+Ground height grid, 4 m spacing, `Int16`, centimetres, row-major with z outer. The json has `{x0, z0, nx, nz, step}`. The game loads that of an area when the rider comes within about 2 km (`src/core/terrain.ts`). `ctx.ground.base` answers everywhere, but far away only roughly, from `world/around.bin`: the same heights 16 m apart for the whole map, brought up to date by `node src/build/pack.mjs` (half within 3 cm, 99 % within 0.6 m). Whatever is worked out from a height once and kept has to be worked out again in `ctx.ground.given`, or wait until `ctx.ground.knows(x0, z0, x1, z1)`. A worker is sent the piece its job needs (`cut` and `mosaic` in `src/core/relief.ts`).
 Terrain is already flattened under roads, plots and the lake. This is the ground, not bridge decks.
 
 ### `roads.json`: the road graph (traffic, minimap, names, tests)
@@ -29,6 +29,8 @@ Terrain is already flattened under roads, plots and the lake. This is the ground
 Two-way roads are one edge with `oneway: false`; vehicles keep left of the centreline.
 **Edge and node numbers are only good for the roads.json they were made with:** every ground bake numbers them anew. A file that keeps an `edge` (gates, stops, signals) also keeps x, z and heading, and its reader checks the place and
 finds the road by position and direction when it does not fit (`home()` in `src/traffic/mark.ts`). On 24 December 64 of 76 gates lay on wrong roads until this was done.
+
+The page keeps the roads of the whole map, packed (`src/core/roads.ts`): route planning and the map need all of them, and road numbers never change. `edge.pts` and `edge.cum` are unpacked at each call, so read them once and keep them in a variable. Traffic lanes and junctions are made area by area, about 1.2 km before the rider gets there, and stay (`src/traffic/coming.ts`). So link numbers depend on where one rode, `net.nLinks` grows, and a list with a place for each link must grow with it.
 
 ### `decks.json`: elevated and sunken surfaces (flyovers, cable bridge, underpasses, metro viaduct, foot bridges)
 `[{ id, kind, name, edge?, edges?, level, pts: [[x,y,z]...], w, thick, rail, walk: [left, right], fill?, cover? }]`. A deck is a ribbon along `pts`.
@@ -55,7 +57,7 @@ Kerb faces are part of this mesh. Lane paint is in `paint/t_i_j.bin` with the sa
 `style` is an id from `src/build/styles.ts`. `lm` names the landmark module that replaces the generic building. `src` tells where `h` came from (dossier|tag|laser|raster|guess). `h` counts from `y`, the lowest ground along the outline; `dy` is how far the ground rises along it. Ids `g<x>_<z>` are outlines traced from the height raster, `<id>.b` is the second part of a split building. `buildings/all.json` is the full list of an area; the bake, the tools and the tests read it, the game does not. Bake buildings, then towers, again after every ground bake.
 
 ### `buildings/b_i_j.json` and `buildings/index.json`
-What the game reads instead of the full list, cut from it by `node src/build/pack.mjs` (all areas; the last step after anything that writes `all.json` or `towers.json`; `--check` only says whether it was forgotten, as `tests/build-blocks.test.ts` does). One file for each square of 1024 m, `x = -256 + 1024 i`, `z = -512 + 1024 j`, with the same records in the same order. A record with `rim: 1` is at home in a neighbouring block and is there only because a wall looks up to 14 m out. So a new area can change block files of the area beside it. `index.json` has `blocks` (`[i, j, buildings]`), `special` (buildings with a name, a shop or a landmark: their lettering is one texture for the whole map) and `looks` (one building for each look, for reflections).
+What the game reads instead of the full list, cut from it by `node src/build/pack.mjs` (all areas; the last step after anything that writes `all.json` or `towers.json`; `--check` only says whether it was forgotten, as `tests/build-blocks.test.ts` does). One file for each square of 1024 m, `x = -256 + 1024 i`, `z = -512 + 1024 j`, with the same records in the same order. A record with `rim: 1` is at home in a neighbouring block and is there only because a wall looks up to 14 m out. So a new area can change block files of the area beside it. `index.json` has `blocks` (`[i, j, buildings]`), `special` (buildings with a landmark). Shop names are not in the index: they come with the blocks, and the lettering is drawn round the rider only (`src/build/loans.ts`), so a section can have any number of them and `looks` (one building for each look, for reflections).
 `src/build/blocks.ts` decides from where the rider is, how fast they ride and how fast their vehicle can go what each block is: whole near by, one light mesh of outlines and flat roofs up to 3.5 to 6 km away, and beyond that not there.
 
 ### `light/b_i_j.bin`: baked light, 512 m blocks

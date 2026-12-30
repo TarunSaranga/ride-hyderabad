@@ -1,4 +1,5 @@
 // The interface as a System: HUD, map, menu, photo mode, touch and gamepad. Plain DOM; the maps are painted in a worker.
+import { census } from '../landmarks/census.ts'
 import { AREAS } from '../core/geo.ts'
 import { inArea } from '../core/join.ts'
 import './style.css'
@@ -34,7 +35,8 @@ const lists = (): Folder[] => Object.entries(LISTS).map(([p, m]) => ({ id: folde
 let later: (() => Promise<void>) | null = null
 async function names(ctx: Ctx, file: MapFile, own: MapFile['places']) {
   if (!api().systems?.some((s: System) => s.name === 'landmarks')) return; const only = (ctx.params.get('lm') ?? '').split(',').filter(Boolean), all = lists()
-  for (const p of Object.keys(MODELS)) { const id = folder(p); if (only.length && !only.includes(id)) continue; try { const model = (await MODELS[p]()).default; if (!model) continue; const f = all.find(q => q.id === id); if (f) f.model = model; else all.push({ id, model }) } catch { /* src/landmarks has said so already */ } }
+  const put = (id: string, model: NonNullable<Folder['model']>) => { const f = all.find(q => q.id === id); if (f) f.model = model; else all.push({ id, model }) }, c = await census(ctx.params)
+  if (c) for (const p of c.places) { if (p.name !== undefined) put(p.folder, { name: p.name, at: [p.at[0][0], p.at[0][1]], r: p.at[0][2] }) } else for (const p of Object.keys(MODELS)) { const id = folder(p); if (only.length && !only.includes(id)) continue; try { const model = (await MODELS[p]()).default; if (model) put(id, model) } catch { /* src/landmarks has said so already */ } }
   const next = join(own, all); if (next.length === file.places.length && next.every((p, i) => p.id === file.places[i].id)) return; file.places = next; full.setFile(file); map.send({ t: 'places', places: next })
 }
 

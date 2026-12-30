@@ -50,4 +50,13 @@ Knowledge City, those further away stay a massing although they are within `reac
 nothing turns from massing to detail or back in the picture nearer than that; and the place one stands at (20 m) is complete. Metres count from the squares of 16 m that `far()` covers, not from the
 circle `r`: let `far()` cover all that is large (a wing it leaves out would come late), and nothing where nothing stands. `closeReach` still counts from `r`.
 The massings of all places are joined into one mesh per material. A massing with a material of its own (the cable bridge) stays by itself and costs its own draws.
+From 900, 2,000 and 3,600 m on a massing loses the triangles that one could not make out from there (`thin.ts`), by itself: draw `far()` for a view from 150 to 900 m and don't make another one. `?thin-far=0` shows all of them.
 A place with fewer triangles leaves more room for its neighbours. `node --test tests/landmark-plan.test.ts` rides every street; `tests/landmark-massing.test.ts` checks the joined massings.
+
+## When it is loaded
+
+Nothing is shown beyond 5 km (`SIGHT` in `plan.ts`), so the game loads only the landmarks within 6 km of the rider and the others when he comes nearer (`index.ts`). The landmarks of one area come together; a folder with places in several areas, such as a metro line, comes for itself.
+
+For that the build asks every folder beforehand where its places are (`at`, `r`), and which towers and houses its far view covers: `tools/census.ts`, about two seconds, nothing to run by hand. So `index.ts` and `far()` must also run in Node: no `document` or `window` in them before `near()`, and `far()` may use of `ctx` only `ground`, `roads`, `solids`, `rng`, `env.hour`, `env.night`, `params` and `quality` (`if (ctx.scene)` guards the rest, as in `cable-bridge`). `node tools/census.ts` prints what it finds and says why a house stays. `tests/census.test.ts` fails if a folder cannot be asked. `?census=0` loads all of them at once and asks them in the browser, as before, to compare.
+
+Other code must not expect a landmark to be there: it may come during the ride.

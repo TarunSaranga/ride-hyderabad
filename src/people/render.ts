@@ -2,7 +2,7 @@
 // quaternions read from the animation texture, two clips blended per person. All people far off share one draw, and so do all shadows:
 // there the triangles are cut into packets of the same size and the vertex shader fetches the mesh itself.
 import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, DataTexture, DoubleSide, FloatType, HalfFloatType, InterleavedBuffer, InterleavedBufferAttribute, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, NearestFilter, NoColorSpace, RGBAFormat, RGIntegerFormat, RedIntegerFormat, SRGBColorSpace, Sphere, Texture, UnsignedByteType, UnsignedIntType, Vector3 } from 'three/webgpu'
-import { Fn, If, abs, attribute, cos, cross, dot, float, floor, instanceIndex, int, ivec2, length, mix, positionLocal, positionViewDirection, select, sin, smoothstep, texture, textureLoad, transformNormalToView, faceDirection, uint, uniform, uv, varying, vec2, vec3, vec4, vertexIndex } from 'three/tsl'
+import { Fn, If, abs, attribute, cos, cross, dot, float, floor, fract, instanceIndex, int, ivec2, length, mix, positionLocal, positionViewDirection, select, sin, smoothstep, texture, textureLoad, transformNormalToView, faceDirection, uint, uniform, uv, varying, vec2, vec3, vec4, vertexIndex } from 'three/tsl'
 import { LAYER, type Ctx } from '../core/types'
 import { dither } from '../core/dither'
 import type { MeshInfo, PackData } from './pack'
@@ -11,7 +11,7 @@ import { dull, fabricTile, FOLD, tilt } from './fabric'
 import { HURT, wound } from './wounds'
 import { scatter } from './scatter'
 import { columns, fold, TALL } from './fold'
-import { look, paint, shade, speak, stir } from './life'
+import { chestOf, eyesOf, glance, look, paint, shade, speak, stir } from './life'
 import { legTable, plant, shift } from './feet-shader'
 
 export const ROWS = 384, COLS = 8, PKT = 64 // people rows, texels per person, triangles per packet
@@ -21,13 +21,14 @@ const N: any = null; void N
 /** Everything on the GPU for one pack: textures, materials and the two ways of drawing. */
 export class CrowdDraw {
   pack: PackData; /** per person: see fill() in index.ts */ data = new Float32Array(ROWS * COLS * 4); palette = new Uint8Array(ROWS * 16 * 4); ids = new Float32Array(IDS * 4); packets = new Float32Array(PK * 4)
-  tData: DataTexture; tPal: DataTexture; tIds: DataTexture; tPk: DataTexture; tAnim: DataTexture; /** eight rows for limp bodies */ tDoll: DataTexture; readonly dolls = new Float32Array(64 * 8 * 4); dollDirty = false; /** legs that fit the ground (feet.ts) */ readonly tLegs = legTable(); legs = 0; tVert: DataTexture; tIdx: DataTexture; tColor: Texture
+  tData: DataTexture; tPal: DataTexture; tIds: DataTexture; tPk: DataTexture; tAnim: DataTexture; /** eight rows for limp bodies */ tDoll: DataTexture; readonly dolls: Float32Array; dollDirty = false; /** legs that fit the ground (feet.ts) */ readonly tLegs = legTable(); legs = 0; tVert: DataTexture; tIdx: DataTexture; tColor: Texture
   kinds: Kind[] = []; far!: Mesh; cast!: Mesh; blobs!: Mesh; mat: MeshStandardNodeMaterial; matFar: MeshStandardNodeMaterial; /** with bruises and blood */ matHurt: MeshStandardNodeMaterial | null = null; nIds = 0; nPk = 0; palDirty = true; tris = 0; private tilt = false; private exact = false; private lamp: ((p: any, n: any, night: any) => any) | null = null
-  constructor(ctx: Ctx, pack: PackData, name: string, o: { /** pitch and roll per body (animals) */ tilt?: boolean; beast?: boolean; lamp?: ((p: any, n: any, night: any) => any) | null; /** use the big textures of another draw of the same pack */ share?: CrowdDraw; /** only the two shared draws, for riders */ pulled?: boolean; /** four bones a vertex in the shared draw too */ exact?: boolean; /** can be hurt */ wounds?: boolean } = {}) {
+  constructor(ctx: Ctx, pack: PackData, name: string, o: { /** pitch and roll per body (animals) */ tilt?: boolean; beast?: boolean; lamp?: ((p: any, n: any, night: any) => any) | null; /** use the big textures of another draw of the same pack */ share?: CrowdDraw; /** only the two shared draws, for riders */ pulled?: boolean; /** four bones a vertex in the shared draw too */ exact?: boolean; /** can be hurt */ wounds?: boolean; /** bodies whose bones come fresh every picture, if not the eight that `share` has */ dolls?: number } = {}) {
     this.pack = pack; this.tilt = !!o.tilt; this.lamp = o.lamp ?? null; { const cut = (ctx.params.get('cut') ?? '').split(','); this.life = { wind: !cut.includes('wind'), face: !cut.includes('faces') } } const data = (a: any, w: number, h: number, f: any, t: any, filter: any = NearestFilter) => { const x = new DataTexture(a, w, h, f, t); x.minFilter = x.magFilter = filter; x.wrapS = x.wrapT = ClampToEdgeWrapping; x.generateMipmaps = false; x.colorSpace = NoColorSpace; x.needsUpdate = true; return x }
     this.tData = data(this.data, COLS, ROWS, RGBAFormat, FloatType); this.tPal = data(this.palette, 16, ROWS, RGBAFormat, UnsignedByteType); this.tIds = data(this.ids, 256, IDS / 256, RGBAFormat, FloatType); this.tPk = data(this.packets, 256, PK / 256, RGBAFormat, FloatType)
-    const sh = o.share; this.exact = !!o.exact; if (sh) { this.tAnim = sh.tAnim; this.tDoll = sh.tDoll; this.tVert = sh.tVert; this.tIdx = sh.tIdx; this.tColor = sh.tColor } else {
-    const poses = fold(pack.anim, pack.rows); this.tAnim = data(poses.data, poses.w, poses.h, RGBAFormat, HalfFloatType, LinearFilter); this.tDoll = data(this.dolls, 64, 8, RGBAFormat, FloatType)
+    const own = o.dolls ?? 8; this.dolls = new Float32Array(64 * own * 4); this.tDoll = o.share && !o.dolls ? o.share.tDoll : data(this.dolls, 64, own, RGBAFormat, FloatType)
+    const sh = o.share; this.exact = !!o.exact; if (sh) { this.tAnim = sh.tAnim;  this.tVert = sh.tVert; this.tIdx = sh.tIdx; this.tColor = sh.tColor } else {
+    const poses = fold(pack.anim, pack.rows); this.tAnim = data(poses.data, poses.w, poses.h, RGBAFormat, HalfFloatType, LinearFilter); 
     const nw = pack.verts.length / 6, vh = Math.ceil(nw * 3 / 1536), va = new Uint32Array(1536 * vh * 2); va.set(pack.verts); this.tVert = data(va, 1536, vh, RGIntegerFormat, UnsignedIntType)
     const ih = Math.ceil(pack.index.length / 2048), ia = new Uint32Array(2048 * ih); ia.set(pack.index); this.tIdx = data(ia, 2048, ih, RedIntegerFormat, UnsignedIntType) // three's WebGPU side knows no 16 bit one
     if (pack.color) { const t = this.tColor = new Texture(pack.color); t.flipY = false; t.colorSpace = SRGBColorSpace; t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 4; t.needsUpdate = true } else { const t = data(new Uint8Array([255, 255, 255, 255]), 1, 1, RGBAFormat, UnsignedByteType); this.tColor = t }
@@ -56,7 +57,7 @@ export class CrowdDraw {
     const zoneRaw = u8(va.y, 2).toVar(), thing = zoneRaw.greaterThan(31.5)
     const p = vec3(u16(va.x, false), u16(va.x, true), u16(va.y, false)).mul(select(thing, vec3(...GEAR_BOX.size), bsize.xyz)).add(select(thing, vec3(...GEAR_BOX.min), bmin.xyz)).toVar(), rest = p.toVar(), n = vec3(i8(vb.x, 0), i8(vb.x, 1), i8(vb.x, 2)).toVar(), zone0 = zoneRaw.sub(select(thing, 32, 0)).toVar(), plumb = thing.and(zone0.mod(16).greaterThan(7.5)).toVar(), zoneIn = zone0.sub(select(plumb, 8, 0)).toVar(), plain = zoneIn.greaterThan(15.5), zone = zoneIn.sub(select(plain, 16, 0)).toVar(), ao = u8(va.y, 3).div(255), tuv = vec2(u16(va.z, false), u16(va.z, true))
     const J = [0, 1, 2, 3].map(k => u8(vb.y, k).toVar()), W = [0, 1, 2, 3].map(k => u8(vb.z, k).div(255).toVar())
-    const own: any = thing.or(plain).not(), loose: any = u8(vb.x, 3).toVar(), eye: any = own.and(zone.greaterThan(6.5)), gum: any = plain.and(thing.not()).and(zone.greaterThan(6.5)).and(loose.greaterThan(0.5)), row19: any = (D(4) as any).w.toVar(); if (this.life.face && exact) speak(p, va.x, uint, row19, select(own, float(1), float(0)))
+    const own: any = thing.or(plain).not(), loose: any = u8(vb.x, 3).toVar(), eye: any = own.and(zone.greaterThan(6.5)), gum: any = plain.and(thing.not()).and(zone.greaterThan(6.5)).and(loose.greaterThan(0.5)), row19: any = (D(4) as any).w.toVar(); if (this.life.face && exact) { speak(p, va.x, uint, row19, select(own, float(1), float(0))); glance(p, eyesOf(d7.y), loose, eye) }
     // rows behind the last one of the pack are bodies that have gone limp (limp.ts): their bones come fresh every frame
     const clip = (r: any): any => { const col = floor(r.div(TALL)).toVar(), v = r.sub(col.mul(TALL)).add(0.5).div(TALL + 1).toVar(), a = vec4(0).toVar(), b = vec4(0).toVar(), blend = (get: (j: any, k: number) => any) => { const re = get(J[0], 0).toVar(); a.assign(re.mul(W[0])); b.assign(get(J[0], 1).mul(W[0]))
       for (let k = 1; k < (exact ? 4 : 2); k++) If(W[k].greaterThan(0.004), () => { const q = get(J[k], 0).toVar(), s = W[k].mul(select(dot(q, re).lessThan(0), -1, 1)).toVar(); a.addAssign(q.mul(s)); b.addAssign(get(J[k], 1).mul(s)) }) }
@@ -68,8 +69,8 @@ export class CrowdDraw {
     // a bag hangs straight down from the hand: only the point where it is held moves with the bone (gear.ts, plumb)
     const grip = vec3(J[1], J[2], J[3]).div(255).mul(vec3(...GEAR_BOX.size)).add(vec3(...GEAR_BOX.min)).toVar()
     p.assign(select(plumb, turn(grip).add(t).add(p.sub(grip)), turn(p).add(t))); n.assign(select(plumb, n, turn(n)))
-    // the head (and half the neck) looks where the person looks
-    const hw = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, j.equal(4).select(0.45, this.tilt ? j.greaterThan(5).and(j.lessThan(9)).and(plain.not()).select(1, 0) : 0)))), float(0)), ya = d2.x.mul(hw).toVar(), cy = cos(ya), sy = sin(ya), q = p.xz.sub(d2.zw)
+    // the head (and half the neck) looks where the person looks, the trunk above the hips and the arms turn after it
+    const hw = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, j.equal(4).select(0.45, this.tilt ? j.greaterThan(5).and(j.lessThan(9)).and(plain.not()).select(1, 0) : 0)))), float(0)), trunk = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.lessThan(20).select(j.greaterThan(2).select(1, j.equal(2).select(0.6, j.equal(1).select(0.25, 0))), 0))), float(0)), ya = d2.x.mul(hw).add(chestOf(d7.y).mul(trunk)).toVar(), cy = cos(ya), sy = sin(ya), q = p.xz.sub(d2.zw)
     p.assign(vec3(q.x.mul(cy).sub(q.y.mul(sy)).add(d2.z), p.y, q.x.mul(sy).add(q.y.mul(cy)).add(d2.w))); n.assign(vec3(n.x.mul(cy).sub(n.z.mul(sy)), n.y, n.x.mul(sy).add(n.z.mul(cy))))
     p.mulAssign(d1.w)
     if (this.life.wind) stir(E, p, n, loose.div(255).mul(select(own.and(zone.greaterThan(0.5)).and(zone.lessThan(3.5)), float(1), float(0))).toVar(), d0.xyz, d0.w)
@@ -80,7 +81,7 @@ export class CrowdDraw {
     }
     const ch = cos(d0.w), sh = sin(d0.w)
     const world = vec3(p.x.mul(ch).sub(p.z.mul(sh)), p.y, p.x.mul(sh).add(p.z.mul(ch))).add(d0.xyz), nw = vec3(n.x.mul(ch).sub(n.z.mul(sh)), n.y, n.x.mul(sh).add(n.z.mul(ch)))
-    const pal = (k: number): any => textureLoad(this.tPal, ivec2(int(zone).mul(2).add(k), row)); return { bend: u8(vb.x, 3).div(255), world, nw, tuv, ao: this.life.face && exact ? shade(ao, row19, eye) : ao, zone: zoneIn, fade: d2.y, seed: d7.y, wound: vec4(rest.x, rest.y.sub(d7.z), rest.z.sub(d7.w), select(thing, 0, d7.x)), main: pal(0).xyz.mul(select(thing, vec3(u8(va.z, 0), u8(va.z, 1), u8(va.z, 2)).div(255), vec3(1))), second: this.life.face && exact ? select(eye, (textureLoad(this.tPal, ivec2(int(0), row)) as any).xyz, pal(1).xyz) : pal(1).xyz, life: this.life.face && exact ? look(row19, loose, eye, gum, J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, 0))), float(0)).mul(select(thing, 0, 1))) : float(0) }
+    const pal = (k: number): any => textureLoad(this.tPal, ivec2(int(zone).mul(2).add(k), row)); return { bend: u8(vb.x, 3).div(255), world, nw, tuv, ao: this.life.face && exact ? shade(ao, row19, eye) : ao, zone: zoneIn, fade: d2.y, seed: fract(d7.y), wound: vec4(rest.x, rest.y.sub(d7.z), rest.z.sub(d7.w), select(thing, 0, d7.x)), main: pal(0).xyz.mul(select(thing, vec3(u8(va.z, 0), u8(va.z, 1), u8(va.z, 2)).div(255), vec3(1))), second: this.life.face && exact ? select(eye, (textureLoad(this.tPal, ivec2(int(0), row)) as any).xyz, pal(1).xyz) : pal(1).xyz, life: this.life.face && exact ? look(row19, loose, eye, gum, J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, 0))), float(0)).mul(select(thing, 0, 1))) : float(0) }
   }
   private material(ctx: Ctx, far: boolean, hurt = false) {
     const m = new MeshStandardNodeMaterial(); m.name = far ? 'people-far' : 'people'; const pos4 = varying(vec4(0), 'v_pos' + (far ? 'F' : '')) as any, pos = pos4.xyz, nor = varying(vec4(0, 1, 0, 0), 'v_nor' + (far ? 'F' : '')), c0 = varying(vec4(0), 'v_c0' + (far ? 'F' : '')), c1 = varying(vec4(0), 'v_c1' + (far ? 'F' : '')), tu = varying(vec4(0), 'v_tu' + (far ? 'F' : '')), sd = tu.w, wo = varying(vec4(0), 'v_wo' + (far ? 'F' : ''))

@@ -29,7 +29,7 @@ def main():
     if not Far.is_empty:
         shapely.prepare(Far)
         for i, j in tiles():
-            if not Far.intersects(shapely.box(i * TILE, j * TILE, (i + 1) * TILE, (j + 1) * TILE)): continue
+            if Far.intersection(shapely.box(i * TILE, j * TILE, (i + 1) * TILE, (j + 1) * TILE)).area < 1e-6: continue      # a border that only touches the tile does not count, as in seam.py
             a, b = (np.frombuffer(seam.raw(f'{w}/surf/t_{i}_{j}.bin'), np.uint8).reshape(1024, 1024) for w in (TILES, seam.PUB)); x, z = np.meshgrid(i * TILE + (np.arange(1024) + .5) / 4, j * TILE + (np.arange(1024) + .5) / 4); k = shapely.contains_xy(Far, x, z); n += k.sum(); same += (a[k] == b[k]).sum()
         say(same > .995 * n, f'surfaces inside the neighbours\' borders: {same / max(n, 1):.3%} the same')
     worst, where = 0., None      # the outer edges of our tiles against the tiles beside them that stay as they are

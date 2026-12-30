@@ -2,7 +2,7 @@
 ## State
 Everything is committed; types clean under src/traffic, all traffic tests pass (`node --test tests/traffic-<name>.test.ts`, one at a time). Not seen in the game: everything since 24 December 22:30.
 - `src/traffic/sim.ts` pure simulation; `net.ts` roads; `signals.ts` lights; `mark.ts`, `stands.ts` gates, stops, stands; `api.ts` what others may ask.
-- `fresh.ts` is this vehicle new, its number in ctx.movers; `index.ts` places, dresses, people, sounds; `draw.ts` buffers and the one material; `looks.ts` colours.
+- `fresh.ts` is this vehicle new, its number in ctx.movers; `index.ts` places, dresses, people, sounds; `draw.ts` buffers and the one material; `looks.ts` colours; `posture.ts` how the people on the machines hold themselves (the bodies: `src/people/riders.ts`, `astride.ts`).
 - `library.ts`, `glb.ts` load models; `thin.ts` + `thin.json` cheaper levels (`?thin=1`, off); `parked.ts` rows beside the road; `metro.ts` trains and their sound; `riders.ts` simple people.
 - Soaks, 10 simulated minutes, after the lane rule: Mindspace and Cyber Towers 0 overlaps, longest stand 38.6 and 24.1 s, off the road 1.36 m at most.
 - GPU: 0.71 ms for all traffic, budget 0.6, measured with a fault that is fixed now: measure again.

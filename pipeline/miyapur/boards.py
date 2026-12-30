@@ -41,14 +41,14 @@ def trade(kind):
     return OTHER[kind] if kind in OTHER else trades.of_osm({k: v}) or ('office' if k == 'office' else 'gifts' if k == 'shop' else None)
 
 
-def add(named, why):
+def add(named, why, file=None, mark='b'):
     """The places of named_places() with the boards in front. A shop that is on the map as well stands where its board was seen."""
-    if not FILE.exists(): return named
-    out = []
-    for i, b in enumerate(json.loads(FILE.read_text())['boards']):
-        t = trade(b['kind'])
+    file, out = file or FILE, []
+    if not file.exists(): return named
+    for i, b in enumerate(json.loads(file.read_text())['boards']):
+        t = b.get('trade') or trade(b['kind'])
         if not t or b.get('sure') != 'yes': continue
-        out.append(dict(id=f'b{i}', bid=b.get('id'), x=b['x'], z=b['z'], trade=t, name=b['name'], te=b.get('te'), level=str(b.get('floor', 0)), w=trades.words(b['name']), wide=b.get('wide') or 4, bc=colours(b)))
+        out.append(dict(id=f'{mark}{i}', bid=b.get('id'), x=b['x'], z=b['z'], trade=t, name=b['name'], te=b.get('te'), level=str(b.get('floor', 0)), w=trades.words(b['name']), wide=b.get('wide') or 4, bc=colours(b)))
     for p in named:
         twin = next((q for q in out if math.hypot(p['x']-q['x'], p['z']-q['z']) < 40 and (p['w'] <= q['w'] or q['w'] <= p['w'])), None)
         if twin: why[p['id']] = 'its board was seen from the street'

@@ -1,0 +1,4 @@
+[
+  { "id": "uoh", "name": "University of Hyderabad", "te": "హైదరాబాద్ విశ్వవిద్యాలయం", "kind": "school", "x": -5450, "z": -3243, "r": 60, "src": "w277804473", "fact": "Founded by an Act of Parliament on 2 October 1974. Its campus is about 2,300 acres of greenery." },
+  { "id": "kudikunta", "name": "Kudikunta Lake", "te": "కుడికుంట చెరువు", "kind": "lake", "x": -3914, "z": -3238, "r": 60, "src": "w221156977", "fact": "The city and the people who live here brought this lake of 7.78 acres back to life in eight months. That was in 2018." }
+]

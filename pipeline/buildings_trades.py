@@ -1,5 +1,5 @@
 """Maps OSM shop/amenity tags and Overture place categories to the trades in src/build/styles.ts, and picks the real names that may be shown.
-Names come from OpenStreetMap only (ODbL), exactly as mapped. Overture names stay behind: its licence for places is not cleared."""
+Names in OpenStreetMap (ODbL) are taken exactly as mapped. Names of Overture's places (CDLA Permissive 2.0, Apache 2.0 and CC0) are sorted by open_names.py, for the sections only."""
 import re, unicodedata
 
 OSM = {

@@ -44,7 +44,7 @@ test('painted blocks keep their half metre along every kerb side', { skip: !real
   assert.ok(off <= len * 0.002, `${off.toFixed(0)} of ${len.toFixed(0)} m`) })
 test('skirt hangs down on all four sides and merge keeps every part', () => { const s = synthTile(0, 0), m = groundMesh(unpack(s.ground, 0, 0)), k = skirt(m, 0, 0, 5), all = merge([m, k]); assert.equal(all.nv, m.nv + k.nv); assert.equal(all.index.length, m.index.length + k.index.length); let lo = 1e9; for (let v = 1; v < k.nv * 3; v += 3) lo = Math.min(lo, k.pos[v]); assert.ok(lo < -5) })
 test('road marks are repeatable and stay on asphalt', () => {
-  const s = synthTile(0, 0), m = groundMesh(unpack(s.ground, 0, 0)), at = new Locator(m, 0, 0), e = [{ pts: [[116, 0, 4], [116, 0, 250]] as [number, number, number][], w: 9.8, cls: 'secondary', surf: 1, oneway: true, flat: true, a: 0, b: 1 }], a = decals(e, [0], 0, 0, at), b = decals(e, [0], 0, 0, at); assert.ok(a.nv > 20); assert.deepEqual(a.pos, b.pos)
+  const s = synthTile(0, 0), m = groundMesh(unpack(s.ground, 0, 0)), at = new Locator(m, 0, 0), e = [{ pts: [[116, 0, 4], [116, 0, 250]] as [number, number, number][], w: 9.8, cls: 'secondary', surf: 1, oneway: true, flat: true, a: 0, b: 1, id: 0, tone: 1 }], a = decals(e, 0, 0, at), b = decals(e, 0, 0, at); assert.ok(a.nv > 20); assert.deepEqual(a.pos, b.pos)
   for (let v = 0; v < a.nv; v++) { assert.ok(a.a[v * 4] >= 36, 'mark id'); assert.ok(a.pos[v * 3] > 109 && a.pos[v * 3] < 122, `mark at x ${a.pos[v * 3]}`) }
 })
 test('decks: sound geometry, piers clear of the roads below, no barrier where a landmark draws it', { skip: !real }, t => {
@@ -77,7 +77,7 @@ test('a foot bridge that turns a corner: floor without a hole, railing round the
   assert.equal(below, 0, 'places where one falls'); assert.ok(there, 'the way down is open')
 })
 test('lakes: the sheet covers the outline, the middle is deep, dry land is not', { skip: !real }, () => {
-  const bodies = JSON.parse(readFileSync(W + 'water.json', 'utf8')), m = JSON.parse(readFileSync(W + 'height.json', 'utf8')), g = { ...m, h: new Int16Array(read('height.bin')) }, S = bodies.map((b: any) => sheet(b)), d = depths(S, g); let deep = 0, n = 0
+  const bodies = JSON.parse(readFileSync(W + 'water.json', 'utf8')), m = JSON.parse(readFileSync(W + 'height.json', 'utf8')), g = new Ground(), S = bodies.map((b: any) => sheet(b)); g.setHeights(m, new Int16Array(read('height.bin'))); const d = depths(S, g, 4, 0, 0, m.nx, m.nz); let deep = 0, n = 0
   const b = bodies[0], s = S[0]; assert.equal(b.name, 'Durgam Cheruvu'); assert.ok(s.area > 250000 && s.area < 450000, `${s.area} m2`)
   for (let x = s.box[0]; x < s.box[2]; x += 12) for (let z = s.box[1]; z < s.box[3]; z += 12) if (inside(b, x, z)) { n++; if (d[Math.round((z - m.z0) / m.step) * m.nx + Math.round((x - m.x0) / m.step)] > 40) deep++ } assert.ok(deep / n > 0.75, `${(deep / n * 100).toFixed(0)} % deeper than 0.6 m`); assert.equal(d[0], 0)
   for (const r of b.rings) for (const p of r) assert.ok(p[0] >= s.box[0] && p[0] <= s.box[2] && p[1] >= s.box[1] && p[1] <= s.box[3])
