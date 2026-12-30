@@ -17,7 +17,7 @@ MOUNT = dict(at=(1536., 4786.), reach=(35., 47.), foot=-18.8, top=-9.4)
 CENTRE, IN, OUT = (1770., 5990.), 300., 470.      # inside IN metres the radar map as it is, from OUT on the common sheet
 
 
-def ground(X, Z, bare, raw):
+def hill(X, Z, bare, raw):
     """bare: the common sheet, raw: the radar map, both on the grid X, Z. Returns the ground with the hill as it is."""
     from scipy.interpolate import RegularGridInterpolator
     from scipy.ndimage import gaussian_filter

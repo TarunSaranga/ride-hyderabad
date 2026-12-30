@@ -105,7 +105,7 @@ def main():
     PT = TL.points(); sheet = bare.astype(np.float32); res = PT[:, 2] - Grid(bare).at(PT[:, 0], PT[:, 1]); ok, more = TL.sure(PT, res); print('    laser on main roads far from the radar ground, now used:', int(more.sum()), [(round(a), round(b), round(v, 1)) for (a, b, *_), v in zip(PT[more], res[more])]); PT, res = PT[ok], res[ok]; bare = bare + TL.correction(PT, res, gx, gz); r2_ = PT[:, 2] - Grid(bare).at(PT[:, 0], PT[:, 1]); q = lambda v: 'no points here' if not len(v) else f'middle half {np.percentile(v, 25):.2f} .. {np.percentile(v, 75):.2f}, median {np.median(v):.2f}, mean abs {np.abs(v).mean():.2f}'
     c(f'laser correction from {len(PT)} points: before {q(res)}; after {q(r2_)}')
     F = own('facts')
-    if hasattr(F, 'ground'): bare = F.ground(gx, gz, bare, rawg.at(gx, gz))      # a section's own shape of the land, such as a steep hill that the sheet cuts off (pipeline/golconda/hill.py)
+    if hasattr(F, 'hill'): bare = F.hill(gx, gz, bare, rawg.at(gx, gz))      # a section's own shape of the land, such as a steep hill that the sheet cuts off (pipeline/golconda/hill.py)
     from shapely import contains_xy
     for name, g in W:
         x0, z0, x1, z1 = g.bounds; a, b = np.meshgrid(np.arange(x0, x1, 6), np.arange(z0, z1, 6)); k = contains_xy(g.buffer(-12) if g.area > 9000 else g, a, b)

@@ -1,6 +1,6 @@
 """What is known of Golconda's ground and roads; read by pipeline/section/roads.py and level.py. Ways are OpenStreetMap's numbers, points are metres on the map, heights the game's (metres above sea less 560)."""
 from geo import *
-from golconda.hill import ground
+from golconda.hill import hill
 
 # Water by day in the laser points of NASA's ICESat-2 (pipeline/section/laser.py): the Musi lies at -64.8 to -65.4 on three days along 1.5 km, Shah Hatim Talab at -40.1 to -40.3.
 MUSI = -65.2
