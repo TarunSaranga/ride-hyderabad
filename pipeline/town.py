@@ -282,11 +282,12 @@ class Town:
         geo.save('market', self.stalls); geo.save('taken', dict(self.taken))
         print(f'{sum(self.count.values())} things of {len(self.count)} kinds, {len(self.stops)} stops, {len(self.stalls)} stalls, {self.count["signal_arm"]} signals; left out: {dict(self.missed)}', flush=True)
 
-    def write_plants(self, clear=()):
+    def write_plants(self, clear=(), strict=0):
+        """clear: rings without weeds, from number `strict` on without grass too."""
         x, z, k, h, s, free = np.array(self.plants).T; k = k.astype(int); y = self.ground.at(x, z) + self.raised[[self.surface(u, v) for u, v in zip(x, z)]]
         for i, q in self.lift.items(): y[i] = q      # pots on a flyover
         u, v = np.meshgrid(np.arange(int((TX1 - TX0) / 16)) * 16 + TX0 + 8, np.arange(int((TZ1 - TZ0) / 16)) * 16 + TZ0 + 8); green = np.clip(self.green.at(u, v) * 255, 0, 255).astype(np.uint8)      # for the grass
-        data = scatter_pack.plants(PLANTS, list(clear), 0, x, z, y, k, h, s, np.random.default_rng(8367).random(len(k)) < .057, green, False, free.astype(bool)); (OUT / 'plants_all.bin').write_bytes(data)
+        data = scatter_pack.plants(PLANTS, list(clear), strict, x, z, y, k, h, s, np.random.default_rng(8367).random(len(k)) < .057, green, False, free.astype(bool)); (OUT / 'plants_all.bin').write_bytes(data)
         names = {v[0]: n for n, v in PLANTS.items()}; print(len(k), 'plants', Counter(names[i] for i in k).most_common(8), len(data), 'bytes', flush=True)
 
 
