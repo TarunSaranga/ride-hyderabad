@@ -268,3 +268,6 @@ Courtyard walls of Octave and JPMorgan, Novartis SW side; SW and SE sides of the
 - Outlines v0c2a321d06, v4c0692ecc9, g-46_427 and v5c027fab8a of the height raster are the white canopy of triangles over the court (y 35), not buildings. v8507c5f03b lies in the open court: spill between two towers. g-94_533 is Elixir.
 - v6932a06b6d is Elixir's grey lift tower: real, corners (-73.1,503.3) (-67.1,497) (-59.7,503.3) (-66.1,510), top y 65 (41 m, not 29). Still to be modelled, see docs/handover/knowledge-city.md. v09122a7142 was not looked at.
 - Elixir's roof is an open terrace at y 56 to 59, not a silver box up to 68. guess: the "silver box" seen from the road is the lift tower with the walls beside it.
+
+## The palm terrace, 30 December 2026
+It reached from a -62 to -27.5 and so stood across the side lane, whose mouth is measured at a -61 to -52 (above, frames 154, 156 and 157) and which OpenStreetMap has as way 117508708. It now begins at a -50. The ten palms stand 2.2 m apart instead of 3.5 m: that there are about ten in one row is seen, the distance between them is a guess. The plants were moved with `pipeline/plants_moved.py`, without a new bake.

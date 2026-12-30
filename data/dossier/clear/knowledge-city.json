@@ -1,7 +1,7 @@
 {
  "id": "knowledge-city",
  "why": "photos of 2020 to 2023 show no poles, stalls or walls in front of the campus; the landmark draws its own walls, gates, cabins, bins and boards",
- "source": "agent a9e45f09dcd5556d0 from data/raw/photos/knowledge-city; the ten palms before JPMorgan: street view of April 2026 (looked at only), guess: spacing 3.5 m and height 5 to 6 m over the terrace; six dense trees there were wrong (frames 154 to 156 show low shrubs) and are gone; trees along Novartis (a 160 to 232): aerial_2026_08_21 with a solved camera and frame 167, guess: species, single places; heights of hedge and duranta are given so that the top of the model (1.2 and 1.54 times the nominal height) meets the photo",
+ "source": "agent a9e45f09dcd5556d0 from data/raw/photos/knowledge-city; the ten palms before JPMorgan: street view of April 2026 (looked at only), guess: spacing 2.2 m, so that all ten fit between the side lane and portal O, and height 5 to 6 m over the terrace; six dense trees there were wrong (frames 154 to 156 show low shrubs) and are gone; trees along Novartis (a 160 to 232): aerial_2026_08_21 with a solved camera and frame 167, guess: species, single places; heights of hedge and duranta are given so that the top of the model (1.2 and 1.54 times the nominal height) meets the photo",
  "props": [
   [
    [
@@ -4512,62 +4512,62 @@
   },
   {
    "kind": "bismarck",
-   "x": 72.3,
-   "z": 411.2,
+   "x": 63.1,
+   "z": 403.9,
    "h": 6.8
   },
   {
    "kind": "bismarck",
-   "x": 69.6,
-   "z": 408.9,
+   "x": 61.4,
+   "z": 402.5,
    "h": 6.8
   },
   {
    "kind": "bismarck",
-   "x": 66.3,
-   "z": 406.8,
+   "x": 59.7,
+   "z": 401.1,
    "h": 7.2
-  },
-  {
-   "kind": "bismarck",
-   "x": 63.8,
-   "z": 404.7,
-   "h": 6.7
-  },
-  {
-   "kind": "bismarck",
-   "x": 61.3,
-   "z": 402.2,
-   "h": 6.6
   },
   {
    "kind": "bismarck",
    "x": 58.0,
-   "z": 400.2,
-   "h": 7.2
-  },
-  {
-   "kind": "bismarck",
-   "x": 55.5,
-   "z": 397.7,
+   "z": 399.8,
    "h": 6.7
   },
   {
    "kind": "bismarck",
-   "x": 52.6,
-   "z": 395.7,
+   "x": 56.3,
+   "z": 398.4,
+   "h": 6.6
+  },
+  {
+   "kind": "bismarck",
+   "x": 54.5,
+   "z": 397.0,
+   "h": 7.2
+  },
+  {
+   "kind": "bismarck",
+   "x": 52.8,
+   "z": 395.6,
+   "h": 6.7
+  },
+  {
+   "kind": "bismarck",
+   "x": 51.1,
+   "z": 394.2,
    "h": 7.3
   },
   {
    "kind": "bismarck",
-   "x": 50.0,
-   "z": 393.1,
+   "x": 49.4,
+   "z": 392.8,
    "h": 7.0
   },
   {
    "kind": "bismarck",
-   "x": 47.2,
-   "z": 391.1,
+   "x": 47.7,
+   "z": 391.5,
    "h": 6.6
   },
   {
