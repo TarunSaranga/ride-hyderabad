@@ -24,6 +24,8 @@ No photo is in the game.
 ## Set by hand
 - **Police command centre** (`src/landmarks/command-centre`): both towers, the two storeys across the square, the hanging block, helipad, auditorium. OpenStreetMap's outline lies 17 m too far east; place and plan follow one open street photo of 2021, the height map and the ring road.
 - **Jagannath Temple** (`jagannath-temple`) and **Film Nagar Temple** with the painted retaining wall and the front of the Film Nagar Cultural Center (`filmnagar-temple`).
+- **Lotus Pond**: beds of leaves and flowers (`lotus-pond`) and a walk round the water, which no map has (`shape()` in `facts.py`).
+- **HP petrol station** on Old Bombay Highway (`petrol-stations`).
 - **118 buildings** with front, colour and storeys (`readings.json`), **126 shop boards** with their words as painted (`boards.json`).
 - Five places to visit, 15 names for the map screen, 32 street names in Telugu (`streets.json`, `places.json`), written out from the English names, not checked by a reader.
 
@@ -32,10 +34,13 @@ No photo is in the game.
 - Jagannath Temple: metres of each part to about 1 m, all carving.
 - Film Nagar Temple: everything away from the road. The scaffold and nets of 2020 are left out.
 - The flyover's deck between and east of the two laser passes: level over the hollow, 7.3 m over the street, down with 4 %. Its length, 770 m, fits the newspapers of 2015.
+- Lotus Pond: where the lotuses grow; the course of the walk, 5.5 m from the shore, 0.6 km of the 1.2 km that newspapers give, and its height over the water (0.9 to 2.3 m).
 - The hill of the dargah to both sides of the laser's line.
 - Which quarter an unnamed lane belongs to (its street sign).
 - Fronts and colours away from the main roads.
 
 ## Still missing or out of date
+- Small bridges and the gazebo at Lotus Pond: a travel report names them, no open photo shows where they stand.
 - The dargah on its hill, the Hare Krishna Golden Temple on Road No. 12, the Apollo Hospitals and the Ravi Narayana Reddy Auditorium stand as plain houses with their names. No clear open photo was found.
+- Four small places are steeper than 1 in 3: a footpath of 7 m at (3040, 3206) that may be steps, a corner at (2832, 3064), and two at the border of Jubilee Hills.
 - The building site at the gate of Salarjung Colony is that of August 2025.

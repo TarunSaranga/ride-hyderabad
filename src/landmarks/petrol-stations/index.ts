@@ -1,4 +1,4 @@
-// The petrol stations of the area (stations.ts), in ten groups of neighbours, and the low sheet roofs beside Inorbit Mall that used to look like one (sheds.ts).
+// The petrol stations of the area (stations.ts), in fourteen groups of neighbours, and the low sheet roofs beside Inorbit Mall that used to look like one (sheds.ts).
 import type { Landmark, Part } from '../index'
 import { ALL, GROUPS, type P, type Station } from './stations'
 import { station } from './model'
