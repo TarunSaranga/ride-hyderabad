@@ -1,0 +1,7 @@
+{
+ "_": ["Read by eye on Mapillary's street photos of June 2020 to October 2026 and on KartaView's drives 10835785 and 11401049 of 2025 (CC BY-SA 4.0, looked at only).",
+       "Office roads there show pink pavers, black iron fences and hedges. Nobody counted along how much of them.",
+       "guess: both shares, and that the carriageways of the Ring Road have a hedge behind the kerb all along, as on every photograph of it."],
+ "green": ["Outer Ring Road", "ORR Service Road", "Narsingi - Nanakramguda Service Road"],
+ "share": {"secondary": 0.7, "tertiary": 0.6}
+}

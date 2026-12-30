@@ -1,5 +1,5 @@
-// Made by pipeline/narsingi/track.py from OpenStreetMap (ODbL). `roof`: under the solar roof; `end`: the last piece of its stretch; `side`: 1 when the service road lies to the right of the direction of the points; `p`: x, z of every pair of posts.
-export interface Piece { roof: number; end: number; side: number; p: number[][] }
+// Made by pipeline/section/track.py from OpenStreetMap (ODbL). `roof`: under the solar roof; `end`: the last piece of its stretch; `side`: 1 when the service road lies to the right of the direction of the points; `p`: x, z of every pair of posts.
+import type { Piece } from './index.ts'
 export const PIECES: Piece[] = [
   { roof: 1, end: 1, side: 1, p: [[-3099.2,3689.4],[-3097.3,3679.8],[-3095.5,3670.3],[-3093.6,3660.7],[-3091.7,3651.1],[-3089.9,3641.5],[-3088.0,3631.9],[-3086.2,3622.3],[-3084.3,3612.8],[-3082.4,3603.2],[-3080.6,3593.6],[-3078.7,3584.0]] },
   { roof: 1, end: 0, side: 1, p: [[-3119.7,3794.9],[-3117.8,3785.3],[-3115.9,3775.7],[-3114.1,3766.1],[-3112.2,3756.5],[-3110.4,3746.9],[-3108.5,3737.4],[-3106.6,3727.8],[-3104.8,3718.2],[-3102.9,3708.6],[-3101.1,3699.0],[-3099.2,3689.4]] },

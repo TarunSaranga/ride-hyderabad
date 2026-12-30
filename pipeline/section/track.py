@@ -1,7 +1,9 @@
 """The covered cycle track beside the Outer Ring Road ("Healthway"): its line in pieces for src/landmarks/healthway, and the hedges beside it.
 
-    HYD_AREA=narsingi python pipeline/narsingi/track.py        after the bake step `level` -> src/landmarks/healthway/line.ts, data/dossier/clear/healthway.json, "rows" and "bare" of streets.json; then bake from `streets`
+    HYD_AREA=<id> python pipeline/section/track.py        after the bake step `level` -> src/landmarks/healthway/<id>.ts, data/dossier/clear/healthway-<id>.json, "rows" and "bare" of the section's streets.json; then bake from `streets`
 
+A new section's file also needs its line in src/landmarks/healthway/index.ts. The roof goes on over a border without a post of its own there.
+Its service roads are called ORR Service Road; a section with another name for them lists all of them as TRACK_ROADS in facts.py.
 Line and roofed stretches: OpenStreetMap (`covered=yes`), as the baked roads have them. A roofed stretch is cut into bays of about 10 m, one pair of posts each (counted on KartaView drive 10069929,
 photographs 142 to 168: about ten bays to 100 m of road). The high side of the roof is the one at the service road (same photographs).
 A clipped hedge, green and for some stretches dark red, fills the strip between the kerb and the track; shrubs with yellow flowers stand behind it (same photographs; guess: where the colours change)."""
@@ -14,6 +16,7 @@ from shapely import LineString, Point
 from shapely.ops import linemerge, substring
 
 LONG, BAY = 118., 10.
+ROADS = getattr(own('facts'), 'TRACK_ROADS', ('ORR Service Road',))
 
 def tidy(k):
     """JSON with one entry of a list or a table on each line."""
@@ -27,9 +30,9 @@ def main():
     E = [e for e in load('level')['edges'] if not e.get('given')]; box = shapely.box(PX0, PZ0, PX1, PZ1)
     L = linemerge([LineString(e['p']) for e in E if e['name'] == 'Healthway' and not e['bridge']]); L = list(getattr(L, 'geoms', [L]))
     roof = shapely.union_all([LineString(way_xz(e)).buffer(1.2, cap_style='flat') for e in load_osm('roads') if e['tags'].get('name') == 'Healthway' and e['tags'].get('covered') == 'yes'])
-    roads = shapely.union_all([LineString(e['p']) for e in E if e['name'] == 'ORR Service Road']); cross = shapely.union_all([LineString(e['p']).buffer(e['w'] / 2 + 1.2) for e in E if e['cls'] != 'foot'])
+    roads = shapely.union_all([LineString(e['p']) for e in E if e['name'] in ROADS]); cross = shapely.union_all([LineString(e['p']).buffer(e['w'] / 2 + 1.2) for e in E if e['cls'] != 'foot'])
     out, keep, rows = [], [], []
-    wide = shapely.union_all([LineString(e['p']).buffer(e['w'] / 2) for e in E if e['name'] == 'ORR Service Road'])
+    wide = shapely.union_all([LineString(e['p']).buffer(e['w'] / 2) for e in E if e['name'] in ROADS])
     for l in L:
         l = shapely.intersection(l, box)
         for g in getattr(l, 'geoms', [l]):
@@ -53,7 +56,7 @@ def main():
     med = [p for k, p in load('polys')['polys'] if k == 'median' and p.intersects(roads.buffer(12))]; T = shapely.STRtree(med); bare, m = set(), 0
     for e in E:
         l = LineString(e['p'])
-        if e['name'] != 'ORR Service Road' or not e['oneway'] or e['bridge'] or e['p'][-1][1] > e['p'][0][1]: continue
+        if e['name'] not in ROADS or not e['oneway'] or e['bridge'] or e['p'][-1][1] > e['p'][0][1]: continue
         last = None
         for d in np.arange(0, l.length, 14.):
             a, b = (np.array(l.interpolate(min(max(q, 0), l.length)).coords[0]) for q in (d - .5, d + .5)); u = (b - a) / np.hypot(*(b - a)); v = np.array([-u[1], u[0]]); c = np.array(l.interpolate(d).coords[0]); ray = LineString([c + v * e['w'] / 2, c + v * (e['w'] / 2 + 6)])
@@ -68,10 +71,10 @@ def main():
             last = now
     bare = [[[round(x, 1), round(z, 1)] for x, z in med[i].exterior.simplify(.2).coords] for i in sorted(bare)]
     out.sort(key=lambda o: (-o['roof'], o['p'][0][1])); f = Path(ROOT, 'src/landmarks/healthway'); f.mkdir(exist_ok=True)
-    (f / 'line.ts').write_text('// Made by pipeline/narsingi/track.py from OpenStreetMap (ODbL). `roof`: under the solar roof; `end`: the last piece of its stretch; `side`: 1 when the service road lies to the right of the direction of the points; `p`: x, z of every pair of posts.\n'
-        'export interface Piece { roof: number; end: number; side: number; p: number[][] }\nexport const PIECES: Piece[] = [\n' + ',\n'.join(f"  {{ roof: {o['roof']}, end: {o['end']}, side: {o['side']}, p: {json.dumps(o['p'], separators=(',', ':'))} }}" for o in out) + '\n]\n')
+    (f / f'{AREA}.ts').write_text('// Made by pipeline/section/track.py from OpenStreetMap (ODbL). `roof`: under the solar roof; `end`: the last piece of its stretch; `side`: 1 when the service road lies to the right of the direction of the points; `p`: x, z of every pair of posts.\n'
+        'import type { Piece } from \'./index.ts\'\nexport const PIECES: Piece[] = [\n' + ',\n'.join(f"  {{ roof: {o['roof']}, end: {o['end']}, side: {o['side']}, p: {json.dumps(o['p'], separators=(',', ':'))} }}" for o in out) + '\n]\n')
     g = shapely.union_all(keep); rings = [[[round(x, 1), round(z, 1)] for x, z in q.simplify(.4).exterior.coords] for q in getattr(g, 'geoms', [g])]
-    Path(ROOT, 'data/dossier/clear/healthway.json').write_text(json.dumps(dict(id='healthway', why='the cycle track, its roof and the strip up to the kerb: only the hedges of streets.json', source='pipeline/narsingi/track.py', plants=rings, props=rings)) + '\n'); 
-    f = Path(ROOT, 'pipeline/narsingi/streets.json'); k = json.loads(f.read_text()) if f.exists() else {}; k['rows'], k['bare'] = rows, bare; f.write_text(tidy(k)); print(len(rows), 'rows of hedge and shrubs;', len(out), 'pieces,', sum(o['roof'] for o in out), 'with a roof,', round(sum(LineString(o['p']).length for o in out if o['roof'])), 'm of roof; sides', [o['side'] for o in out if o['roof']])
+    Path(ROOT, f'data/dossier/clear/healthway-{AREA}.json').write_text(json.dumps(dict(id=f'healthway-{AREA}', why='the cycle track, its roof and the strip up to the kerb: only the hedges of streets.json', source='pipeline/section/track.py', plants=rings, props=rings)) + '\n'); 
+    f = Path(ROOT, 'pipeline', AREA, 'streets.json'); k = json.loads(f.read_text()) if f.exists() else {}; k['rows'], k['bare'] = rows, bare; f.write_text(tidy(k)); print(len(rows), 'rows of hedge and shrubs;', len(out), 'pieces,', sum(o['roof'] for o in out), 'with a roof,', round(sum(LineString(o['p']).length for o in out if o['roof'])), 'm of roof; sides', [o['side'] for o in out if o['roof']])
 
 if __name__ == '__main__': main()
