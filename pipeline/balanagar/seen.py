@@ -47,7 +47,7 @@ tower('s6969x-4893', 'A2A Central', 30.2, 7, dict(stripes(), signs=[dict(text='A
 def blue(): return dict(sides=dict(all=dict(sys='punched', bay=2.6, win=[2.1, 2.1, .7], col='#e6e4e0', trim='#8f2f45', tint='#2a6a9c', mirror=.4, cornice=dict(every=3, h=.5, deep=.35, col='#8f2f45'), zones=[dict(sys='curtain', u=[.45, .54], d=.6, tint='#1f5480', mirror=.4, col='#8f2f45', len=[25, 80])])),
     ground=dict(h=4., face='shops', col='#8f2f45'), crown=dict(type='parapet', h=1.2, col='#8f2f45'), roof=['tank', 'lift'], night=dict(lit=.4))
 tower('w355953208', 'Bhagyaradhi', 13.8, 4, dict(blue(), signs=[dict(text='AISHWARYA METRO', side='east', at='top', h=1.1, col='#e9f0f4', lit=True, u=.24), dict(text='BANQUET HALL', side='east', at='top', h=1.1, col='#e9f0f4', lit=True, u=.76)]), EV(s='seen'))
-tower('w355953700', 'Bajaj Electronics', 13.9, 4, dict(sides=dict(all=dict(sys='ribbon', glass='dark', bay=3.2, spandrel=1.1, col='#e8e8e6', trim='#b9bcbd')), ground=dict(h=4., face='shops', col='#e8e8e6'), crown=dict(type='parapet', h=1.2, col='#8a2c2c'), roof=['tank', 'lift'],
+tower('w355953700', 'Bajaj Electronics', 13.9, 4, dict(sides=dict(all=dict(sys='ribbon', glass='dark', bay=3.2, spandrel=1.1, col='#e8e8e6', trim='#b9bcbd')), ground=dict(h=4., face='glass', col='#e8e8e6'), crown=dict(type='parapet', h=1.2, col='#8a2c2c'), roof=['tank', 'lift'],
     night=dict(lit=.5), signs=[dict(text='BAJAJ ELECTRONICS', side='east', at='podium', h=1., col='#c22f2b', lit=True)]), EV(s='seen'))
 
 # ---- Other high houses. guess: their fronts, for no photograph shows them near by
