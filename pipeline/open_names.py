@@ -29,7 +29,7 @@ SAYS = [(re.compile(rf'\b(?:{w})\b', re.I), t) for w, t in (
     ('automobiles?|motors|bike (?:servic(?:e|ing)|point)|garage|car care|servic(?:e|ing) (?:centre|center|point)', 'garage'), ('hostel|pg', 'hostel'), ('travels?|tours', 'travel'), ('couriers?|cargo|logistics', 'courier'), ('real ?estates?|realty|propert(?:y|ies)|infra|developers|constructions?', 'estate'),
     ('tuitions?|tutorials?|coaching|academy|institute|classes|training', 'tutor'), ('play ?school|preschool|kids', 'preschool'), ('pets?|aquariums?', 'pets'), ('flowers?|florists?', 'florist'), ('sports', 'sports'))]
 SAME = [{'atm', 'bank'}, trades.FOOD, {'clinic', 'dental', 'pharmacy', 'lab', 'optician'}, {'clothes', 'saree', 'tailor'}, {'kirana', 'supermarket', 'dairy', 'fruit'}, {'garage', 'bikes', 'cars', 'tyres'}, {'electronics', 'mobile', 'computer'}]
-SEARCH = re.compile(r'^best\b|^top \d|\bnear me\b|\bservices? in\b|\b(?:dealers?|training|removal|installation|repair|consultants?|suppliers?|manufacturers?|agency|company|test|check-?up) in\b|insurance agent|\bagent ?:|\bfor (?:sale|rent)\b|home cleaning|packers|movers|escort|astrolog|call (?:us|now)|www\.|https?:|\.com\b|@|\boffice of\b|offsite|web ?services|app development|surgeon|metro station', re.I)
+SEARCH = re.compile(r'^best\b|^top \d|\bnear me\b|\bservices? in\b|\b(?:dealers?|training|removal|installation|repair|consultants?|suppliers?|manufacturers?|agency|company|test|check-?up) in\b|insurance agent|\bagent ?:|\bfor (?:sale|rent)\b|home cleaning|packers|movers|escort|astrolog|call (?:us|now)|www\.|https?:|\.com\b|@|\boffice of\b|offsite|web ?services|app development|surgeon|metro station|tuition classes|\w near \w', re.I)
 DOCTOR = re.compile(r'^\W*(?:dr|prof|adv|ca)\b\.?', re.I)
 PRACTICE = re.compile(r'clinic|hospital|dental|centre|center|care|nursing|diagnostic|lab|pharmacy|studio|institute|associates|sons?\b|chamber', re.I)
 FIRM = re.compile(r'[\s,]*(?:\(?\b(?:pvt|private|p)\b\.?\)?\s*)?\b(?:ltd|limited|llp)\b\.?.*$', re.I)
@@ -66,9 +66,9 @@ def elsewhere(address, x, z, known):
 
 def board(name, known):
     """The words of a place as they would stand on its board, or (None, reason). Only what follows the name is cut off: a branch, a quarter, a legal form, a slogan."""
-    n = ' '.join(unicodedata.normalize('NFC', name).split())
+    n = ' '.join(re.sub('[®™©]', ' ', unicodedata.normalize('NFC', name)).split())
     if SEARCH.search(n): return None, 'words for a search engine'
-    n = re.split(r'\s[|•·]\s?|\s[-–—]\s|\s?\(', n)[0].strip(' ,.-|')
+    n = re.split(r'\s?[|•·]\s?|\s[-–—]\s|\s?\(', n)[0].strip(' ,.-|')
     parts = [q.strip() for q in n.split(',')]
     while len(parts) > 1 and (fold(parts[-1]) in known or set(fold(parts[-1]).split()) <= PLACES): parts.pop()
     n = ', '.join(parts); n = FIRM.sub('', n).strip(' ,.-')
