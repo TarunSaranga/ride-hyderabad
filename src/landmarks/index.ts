@@ -50,7 +50,7 @@ const spots: Spot[] = [], live = new Map<Spot, Live>(), eye: Eye = { x: 0, z: 0,
 /** What was built goes to the GPU mesh by mesh, a frame for each: one place is up to 4 MB, the most for one mesh. */
 const upload = async (g: Group) => { for (const k of g.children) { await running.engine?.prepare(k); await frame() } }
 const steer = (dt: number, ctx: Ctx) => {
-  const p = ctx.player, C = ctx.camera, ride = riding(), E = running.engine, show = (v: Live, on: boolean) => { massings!.show(v.far, on) }; if (!spots.length) for (const v of all) { const s = spot(v.l.id, v.l.at[0], v.l.at[1], v.l.r, v.l.reach, v.l.closeReach, v.more.length > 0, v.tris[0], v.cells); spots.push(s); live.set(s, v) }
+  const p = ctx.player, C = ctx.camera, ride = riding(), E = running.engine, show = (v: Live, on: boolean, step = 0) => { massings!.show(v.far, on, step) }; if (!spots.length) for (const v of all) { const s = spot(v.l.id, v.l.at[0], v.l.at[1], v.l.r, v.l.reach, v.l.closeReach, v.more.length > 0, v.tris[0], v.cells); if (massings!.changes(v.far)) s.form = k => massings!.form(v.far, k); spots.push(s); live.set(s, v) }
   if (!ride || ctx.frame % 8 === 0) {
     for (const s of spots) { const v = live.get(s)!; s.level = v.close ? 2 : v.near ? 1 : 0 }
     const M = C.matrixWorld.elements, l = Math.hypot(M[8], M[10]) || 1, q = ctx.quality.level; eye.x = p.x; eye.z = p.z; eye.dx = -M[8] / l; eye.dz = -M[10] / l; eye.half = Math.atan(Math.tan(C.fov * Math.PI / 360) * C.aspect); eye.vx = p.vx; eye.vz = p.vz
@@ -59,8 +59,8 @@ const steer = (dt: number, ctx: Ctx) => {
       // The one shadow map reaches 44 m from the rider: houses farther off cast nothing into it that he would see.
       for (const s of spots) { const v = live.get(s)!; for (const g of [v.near, v.close]) if (g) for (const k of g.children) if (s.gap < 45) k.layers.enable(LAYER.SHADOW_NEAR); else k.layers.disable(LAYER.SHADOW_NEAR) } }
     for (const s of spots) { const v = live.get(s)!; if (s.want >= s.level || v.busy) continue
-      drop(ctx, v.close); v.close = null; if (!s.want) { drop(ctx, v.near); v.near = null; show(v, !s.out) } s.level = s.want }
-    for (const s of spots) { const v = live.get(s)!; if (!v.near && !v.busy) show(v, !s.out) }
+      drop(ctx, v.close); v.close = null; if (!s.want) { drop(ctx, v.near); v.near = null; show(v, !s.out, s.step) } s.level = s.want }
+    for (const s of spots) { const v = live.get(s)!; if (!v.near && !v.busy) show(v, !s.out, s.step) }
   }
   // Behind the loading screen what must not appear before the rider's eyes comes first, and the screen waits for it.
   const lacks = !ride && spots.some(s => owes(s) || live.get(s)!.busy); if (E && lacks !== owed) { owed = lacks; E.pending += lacks ? 1 : -1 }
@@ -96,7 +96,7 @@ const sys: System = {
       for (const l of mod.each ?? [mod.default]) try { const y = ctx.ground.base(l.at[0], l.at[1]), f = group(ctx, l, y, m => l.far(m, ctx, y), l.id + ':far', LAYER.SHADOW_FAR); ctx.scene.add(f.g); if (most) { f.g.visible = false; far.push(f.g) } firm(ctx, l, y); all.push({ l, pieces: [l.near.bind(l), ...l.parts ?? []], more: [...l.close ? [l.close.bind(l)] : [], ...l.closeParts ?? []], y, far: f.g, near: null, close: null, level: 0, busy: false, ms: 0, tris: [f.tris, 0, 0], cells: most ? covers((f.g.children as Mesh[]).map(k => ({ pos: k.geometry.attributes.position.array, index: k.geometry.index!.array })), l.at[0], l.at[1]) : [] }) } catch (e) { ctx.solids.end(); console.error(`[landmark ${l?.id ?? id}]`, e) }
     }
     ctx.ground.given.push(b => settle(ctx, b))
-    if (most) { await null; massings = new Massings(ctx, far); massings.veil(ctx) } // hidden until here, so nothing was sent to the GPU yet; the cable bridge finds its massing in the scene and paints it a moment after it was made
+    if (most) { const S = ctx.params.get('thin-far') === '0' ? null : await import('meshoptimizer').then(async m => { await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier }).catch(e => { console.warn('[landmarks] far places keep all their triangles', e); return null }); massings = new Massings(ctx, far, S); massings.veil(ctx) } // hidden until here, so nothing was sent to the GPU yet; the cable bridge finds its massing in the scene and paints it a moment after it was made
   },
   update(dt, ctx) {
     if (massings) return steer(dt, ctx)

@@ -1,11 +1,13 @@
 // Which hand-made places stand in full detail, and which one is built next. Numbers only, no three.js: tests/landmark-plan.test.ts rides it through every street without a browser.
+import { stepAt } from './thin.ts'
 /** One place. `near` and `close` in triangles are what was built last; before that the ceilings of src/landmarks/README.md. */
 export interface Spot { id: string; x: number; z: number; r: number; reach: number; closeReach: number; more: boolean; far: number; near: number; close: number
   /** what stands now: 0 the massing, 1 near, 2 near and close */ level: number; /** what should stand */ want: number; /** what the two rules ask for, whatever the limit says */ due: number; /** no rule lets go of it before this second */ held: number
   /** what its massing covers, north-south runs of squares, stored as x, z0 and z1 */ cells: number[]; /** metres to the nearest of them */ gap: number
   /** metres to the circle its builder drew round it; its reach counts from there */ away: number; /** some of it is in the picture, if nothing stands before it */ seen: boolean; /** how much of its detail the rider can see */ score: number
-  /** it had to give way: not back before this second */ rest: number; /** still loading something of its own */ busy: boolean; /** too far away to be seen: its massing is neither drawn nor counted */ out: boolean }
-export const spot = (id: string, x: number, z: number, r: number, reach = 450, closeReach = 120, more = true, far = 3000, cells: number[] = []): Spot => ({ id, x, z, r, reach, closeReach, more, far, cells, gap: 1e9, near: 45000, close: 25000, level: 0, want: 0, due: 0, held: 0, away: 1e9, seen: false, score: 0, rest: 0, busy: false, out: false })
+  /** it had to give way: not back before this second */ rest: number; /** still loading something of its own */ busy: boolean; /** too far away to be seen: its massing is neither drawn nor counted */ out: boolean
+  /** which form of its massing stands, 0 as it was made, higher ones for farther away (thin.ts); `far` is what that one has */ step: number; /** triangles of a form; without it there is only the first */ form?: (step: number) => number }
+export const spot = (id: string, x: number, z: number, r: number, reach = 450, closeReach = 120, more = true, far = 3000, cells: number[] = []): Spot => ({ id, x, z, r, reach, closeReach, more, far, cells, gap: 1e9, near: 45000, close: 25000, level: 0, want: 0, due: 0, held: 0, away: 1e9, seen: false, score: 0, rest: 0, busy: false, out: false, step: 0 })
 const CELL = 6
 /** The squares that the triangles of a massing cover, seen from above. (x, z) is what its positions count from. */
 export function covers(list: { pos: ArrayLike<number>; index: ArrayLike<number> }[], x: number, z: number): number[] {
@@ -62,7 +64,7 @@ export function plan(all: Spot[], e: Eye, limit: number, now = 0): number {
   let sum = 0
   // How large its details are and how much of the picture they fill grow with nearness, so distance squared. The size of the place counts up to 40 m only: a foot bridge at 70 m
   // shows more than a block of 150 m at 100.
-  for (const s of all) { const d = Math.hypot(e.x - s.x, e.z - s.z) - s.r, g = (s.away = d, gap(s, e.x, e.z)), a = g < 20 ? 20 : g; s.gap = g; s.seen = sees(s, e); s.want = s.due = 0; s.score = Math.min(40, s.r) / (a * a) * (s.level ? KEEP : 1) * (s.seen ? 1 : UNSEEN); s.out = d > SIGHT + (s.out ? 0 : 200); if (!s.out) sum += s.far }
+  for (const s of all) { const d = Math.hypot(e.x - s.x, e.z - s.z) - s.r, g = (s.away = d, gap(s, e.x, e.z)), a = g < 20 ? 20 : g; s.gap = g; s.seen = sees(s, e); s.want = s.due = 0; s.score = Math.min(40, s.r) / (a * a) * (s.level ? KEEP : 1) * (s.seen ? 1 : UNSEEN); s.out = d > SIGHT + (s.out ? 0 : 200); if (s.form && !s.out) { const k = stepAt(d, s.step); if (k !== s.step) { s.step = k; s.far = s.form(k) } } if (!s.out) sum += s.far }
   all.sort(better)
   // What the rules ask for, whatever its own reach says; seen or not, for the rider may turn into the next street.
   for (const s of all) {
