@@ -1,6 +1,6 @@
 # Jubilee Hills with KBR National Park
 
-6.1 km² east of HITEC City and north-east of Shaikpet: x 2230 to 5376, z 512 to 2435. The Blue Line from Raidurg to Yousufguda with three stations, Roads No. 36, 10, 5, 45 and 2, the Checkpost, Peddamma Temple, Annapurna Studios, the north of Banjara Hills and the middle of KBR Park. The park is one model that also stands south of z 2435. Made by the common steps ([NEW-AREA.md](../../NEW-AREA.md)) and the files in `pipeline/jubilee-hills/`.
+6.0 km² east of HITEC City and north-east of Shaikpet: x 2230 to 5376, z 512 to 2435. The Blue Line from Raidurg to Yousufguda with three stations, Roads No. 36, 10, 5, 45 and 2, the Checkpost, Peddamma Temple, Annapurna Studios, the north of Banjara Hills and the middle of KBR Park. The park is one model that also stands south of z 2435. Made by the common steps ([NEW-AREA.md](../../NEW-AREA.md)) and the files in `pipeline/jubilee-hills/`.
 
 ## Where things come from
 | What | Source |
@@ -19,7 +19,7 @@
 ## Set by hand
 - **287 buildings** with floors, use and colours (`readings.json`), **13 with a front of their own** (`towers.json`): the two Phoenix towers, Karma, Trendset Towers, Park Hyatt, NTR Trust Blood Bank, RK Cineplex, the building site at the Checkpost with its cranes, the floors of Annapurna Studios.
 - **53 shop boards** with their words as painted (`boards.json`). Other names come from open data at the place of the map, or are invented by the rule in CLAUDE.md.
-- **Models**: Peddamma Gudi, Jubilee Hills Check Post and Road No. 5 stations (`metro-stations/`), KBR Park's walls, fences and gates (`kbr-park`), Peddamma Temple, D. E. Shaw, the foot bridge over Road No. 2, the gates of Annapurna Studios.
+- **Models**: Peddamma Gudi, Jubilee Hills Check Post and Road No. 5 stations (`metro-stations/`), KBR Park's walls, fences and gates (`kbr-park`), Peddamma Temple, the substation beside it with its lines (`jubilee-hills-power`), D. E. Shaw, the foot bridge over Road No. 2, the gates of Annapurna Studios.
 - **Roads under the metro**: the piers stand in the divider on every photo; `shape()` in `facts.py` lays the carriageways beside them and adds the second one of Road No. 5, which the map lacks (`pipeline/section/viaduct.py`, for any section with a viaduct over a street).
 - Telugu names of streets and places (`streets.json`, `places.json`), written out from the English names, not checked by a reader.
 
@@ -33,7 +33,7 @@
 ## Still missing or out of date
 - **The flyover round KBR Park.** A steel flyover from the Checkpost over Road No. 2 is being built (132 piers, the first ones stood in December 2026). The game shows the roads as before the works.
 - Chiran Palace in the park: its outline stands there as a plain house. No open photo.
-- The 132 kV substation west of Road No. 45 and its lines; the lattice pylon beside NTR Trust Bhavan.
-- Hedges and climbers on the park's fence, where photos show them.
+- The western third of the substation beside Peddamma Temple lies in HITEC City's section, where trees stand; the model ends at the border. The lattice pylon beside NTR Trust Bhavan is on no map.
+- Climbers stand along the park's fence on Roads No. 1, 92 and 10; which kinds and how dense is a guess (`rows` in `streets.json`).
 - A lane that OpenStreetMap leads down a 1.9 m bank into Shaikpet's road at (2819, 2433), without a junction, ends above the bank.
 - One bank inside Annapurna Studios is grass in the game, though the map calls the whole ground paved.
