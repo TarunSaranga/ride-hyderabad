@@ -11,18 +11,20 @@ export const ORDER = ['ground', 'sky', 'weather', 'landmarks', 'build', 'towers'
 const CARS = 'auto auto_cargo bicycle bike_classic bike_commuter bus_city bus_staff hatch_micro hatch_modern mini_truck mpv scooter sedan_city sedan_mid suv_box suv_ladder suv_soft tanker truck'.split(' ')
 /** What the plants' worker reads besides its small list; `half`: Quality.small. */
 export const VEG = (half: boolean) => ['models.bin.gz', ...['leaf', 'imp'].flatMap(n => ['col', 'cut', 'dat'].map(k => `${n}-${k}${half ? '.s' : ''}.webp`))].map(f => 'assets/veg/' + f)
-const each = (p: string) => AREAS.map(a => inArea(p, a.id))
+const each = (p: string) => AREAS.map(a => inArea(p, a.id)), plants = each('world/scatter/plants_all.bin')
+/** Lists of plants of areas this far from the start (m) are not fetched ahead: src/veg/index.ts reads them when the rider comes near. */ const NEAR = 900
+const away = (at?: { x: number; z: number }) => new Set(at ? plants.filter((_, k) => { const b = AREAS[k].box; return Math.hypot(Math.max(b[0] - at.x, 0, at.x - b[2]), Math.max(b[1] - at.z, 0, at.z - b[3])) > NEAR }) : [])
 /** Files of about 60 KB and more under public/, by the system that asks first. Only those that are read through Assets: a worker or a font that fetches for itself would load them a second time. */
 export const files = (half: boolean): Record<string, string[]> => ({
   traffic: CARS.map(c => `assets/vehicles/${c}.glb`), bike: ['assets/people/rider.glb', 'assets/vehicles/player_bullet.glb'],
   people: ['assets/people/people-mesh.bin.gz', 'assets/people/people-anim.bin.gz', `assets/people/people-color${half ? '.s' : ''}.webp`, 'assets/people/animals-color.webp', 'assets/people/animals-anim.bin.gz'],
-  veg: [...each('world/scatter/plants_all.bin'), ...VEG(half)], audio: each('assets/audio/places.bin.gz'), ui: [...each('world/scatter/props.bin') /* the streets, right after the last system */],
+  veg: [...plants, ...VEG(half)], audio: each('assets/audio/places.bin.gz'), ui: [...each('world/scatter/props.bin') /* the streets, right after the last system */],
 })
 export interface Early { bytes: ArrayBuffer; type: string }
 export class Ahead {
   private waiting: string[]; private here = new Map<string, Promise<Early | null>>(); private over = false; private get: (p: string) => Promise<Early>; private line: number
-  /** `line`: how many at once. */
-  constructor(half: boolean, skip: string[], get: (p: string) => Promise<Early>, line = 4) { this.get = get; this.line = line; const all = files(half); this.waiting = ORDER.flatMap(s => skip.includes(s) ? [] : all[s] ?? []) }
+  /** `line`: how many at once; `at`: where the ride starts. */
+  constructor(half: boolean, skip: string[], get: (p: string) => Promise<Early>, line = 4, at?: { x: number; z: number }) { const far = away(at); this.get = get; this.line = line; const all = files(half); this.waiting = ORDER.flatMap(s => skip.includes(s) ? [] : (all[s] ?? []).filter(f => !far.has(f))) }
   /** Once the map and the scripts are there, for nothing may slow those down. */
   start() { for (let i = 0; i < this.line; i++) void this.next() }
   private async next() { for (let p = this.waiting.shift(); p; p = this.waiting.shift()) { const f = this.get(p).catch(() => null); this.here.set(p, f); await f } }

@@ -94,6 +94,6 @@ One pull request at a time can be merged this way; the next one runs the three c
 
 ## What limits the map as a whole
 
-- **Loaded at the start for the whole map**, however far away: `roads.json`, heights, the list of plants, the meshes of flyovers, the far models of towers. Each section adds to everybody's wait. Ordinary buildings, ground and light load round the rider only. [Open work](OPEN-WORK.md) has the state of this.
+- **Loaded at the start for the whole map**, however far away: `roads.json`, heights, the far models of towers. Each section adds to everybody's wait. Ordinary buildings, flyovers, plants, ground and light load round the rider only. [Open work](OPEN-WORK.md) has the state of this.
 - **Number of files.** A section adds 250 to 700 files, by its size. The free plan of Cloudflare Pages takes 20,000 files a site, the paid ones 100,000 ([limits](https://developers.cloudflare.com/pages/platform/limits/)). Counted over the list of sections, the free plan is full in about round 9; before that, tiles have to be put together in packs.
 - **Size of the repository.** Tiles of new sections are stored compressed.

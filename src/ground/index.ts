@@ -2,15 +2,19 @@ import { Box2, BufferAttribute, BufferGeometry, DataTexture, LinearFilter, Mesh,
 import { LAYER, type Ctx, type System } from '../core/types'
 import { groundMaterials, type GroundMats } from './material'
 import { FarGround } from './far'
-import type { Packed } from './worker'
+import type { DeckPart, Packed } from './worker'
+import { gapOf, rankOf, type Rank } from './decks'
+import { squareOf, withRoads } from './deck'
 import { TEX_SETS, TexArrays } from '../core/texindex'
 import { Spray } from './spray'
-import { withRoads } from './deck'
 import { toneOf } from './tones'
 interface Slot { i: number; j: number; key: string; want: number; have: number; mesh: Mesh | null; tris: number; done: (() => void)[] }
 const slots = new Map<string, Slot>(), queue: any[] = []
 let mats: GroundMats, worker: Worker, far: FarGround, synth = false, lastUpdate = -1e9, src: DataTexture | null = null, loadMs = 0, buildMs = 0, built = 0, applyMs = 0, applyMax = 0, missing = 0, tex: TexArrays | null = null, full = false, sorted = false, spray: Spray | null = null, noise: Uint8Array | null = null
-const chunks: { mesh: Mesh; fine: boolean; x: number; z: number; r: number }[] = [], waiting: ((v: void) => void)[] = []
+interface Chunk { mesh: Mesh; fine: boolean; x: number; z: number; r: number }
+/** A square of flyovers (decks.ts). `asked`: what the worker is making for it. */
+interface Square { key: string; d: number; have: Rank; asked: Rank | -1; solid: boolean; base: Chunk | null; fine: Chunk | null; /** `base` is the coarse one */ coarse: boolean; wait: (() => void)[]; /** a failed one rests until then, ms */ rest: number }
+const from = { x: 1e9, z: 1e9 }, chunks: Chunk[] = [], waiting: ((v: void) => void)[] = [], squares = new Map<string, Square>()
 const dst = new Vector2(), region = new Box2(new Vector2(0, 0), new Vector2(512, 512))
 export function geometry(p: Packed) {
   const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(p.pos, 3)); g.setAttribute('normal', new BufferAttribute(p.nrm, 4, true)); g.setAttribute('ga', new BufferAttribute(p.a, 4, true)); g.setAttribute('gb', new BufferAttribute(p.b, 4, true)); g.setAttribute('gc', new BufferAttribute(p.c, 4, true)); g.setIndex(new BufferAttribute(p.index, 1))
@@ -33,6 +37,29 @@ function apply(m: any, ctx: Ctx) {
   }
   settle(s)
 }
+const cut = (ctx: Ctx, c: Chunk | null) => { if (!c) return; ctx.scene.remove(c.mesh); c.mesh.geometry.dispose(); chunks.splice(chunks.indexOf(c), 1) }
+function chunk(ctx: Ctx, p: Packed, fine: boolean, coarse = false): Chunk { const k = make(p, fine ? 'deck detail' : 'deck', true, true), q = p.sphere; if (!fine) { k.castShadow = true; k.layers.enable(LAYER.SHADOW_NEAR); k.layers.enable(LAYER.SHADOW_FAR) } else k.visible = false; if (coarse) k.material = midOf(); ctx.scene.add(k); const c = { mesh: k, fine, x: q[0], z: q[2], r: q[3] }; chunks.push(c); return c }
+/** Asks for the squares of flyovers that should be other than they are, all in one go because neighbours share most of the work. */
+function span(ctx: Ctx, only = 3) {
+  const p = ctx.player, q = ctx.quality.p, list: DeckPart[] = [], now = performance.now()
+  for (const s of squares.values()) {
+    s.d = gapOf(s.key, p); const want = rankOf(s.d, q.near, Math.max(3000, q.far), s.have); if (s.asked >= 0) continue
+    if (want === 3) { if (s.have < 3) { cut(ctx, s.base); cut(ctx, s.fine); s.base = s.fine = null; s.have = 3 } settled(s) } else if (want > s.have) { if (want === 2) { if (!s.coarse) ask(s, want) } else { cut(ctx, s.fine); s.fine = null; s.have = want } } else if (want < s.have) ask(s, want)
+    if (want > 0 && s.solid) { s.solid = false; ctx.solids.remove('ground:deck:' + s.key) }
+  }
+  function ask(s: Square, want: Rank) { if (want > only || s.rest > now) return; s.asked = want; list.push({ key: s.key, base: want < 2 && (s.coarse || !s.base), fine: want === 0, far: want === 2, solids: want === 0 }) }
+  if (list.length) worker.postMessage({ t: 'decks', list })
+}
+const settled = (s: Square) => { const w = s.wait; s.wait = []; for (const f of w) f() }
+function spanned(ctx: Ctx, m: { key: string; base: Packed | null; fine: Packed | null; far: Packed | null; solids: { walls: Float32Array; posts: Float32Array } | null }) {
+  const s = squares.get(m.key)!, got = s.asked as Rank; s.asked = -1
+  if (got === 2) { cut(ctx, s.base); cut(ctx, s.fine); s.fine = null; s.base = m.far ? chunk(ctx, m.far, false, true) : null; s.coarse = true } else { if (s.coarse || !s.base) { cut(ctx, s.base); s.base = m.base ? chunk(ctx, m.base, false) : null } s.coarse = false; if (got === 0) { cut(ctx, s.fine); s.fine = m.fine ? chunk(ctx, m.fine, true) : null } }
+  s.have = got
+  if (m.solids) { const own = 'ground:deck:' + s.key, { walls: w, posts: p } = m.solids; ctx.solids.remove(own); ctx.solids.begin(own); for (let k = 0; k < w.length; k += 6) ctx.solids.addWall(w[k], w[k + 1], w[k + 2], w[k + 3], w[k + 4], w[k + 5]); for (let k = 0; k < p.length; k += 5) ctx.solids.addCircle(p[k], p[k + 1], p[k + 2], p[k + 3], p[k + 4]); ctx.solids.end(); s.solid = true }
+  settled(s)
+}
+/** Until the flyovers over one tile stand, with their walls. */
+const over = (i: number, j: number, tries = 4): Promise<void> | null => { const s = squares.get(squareOf((i + 0.5) * 256, (j + 0.5) * 256)); return s && s.have > 0 && tries ? new Promise<void>(f => s.wait.push(f)).then(() => over(i, j, tries - 1) ?? undefined) : null }
 /** The ground shader wets and greens the shore of one lake: the one nearest to the rider. Box and level of each. */
 let shores: number[][] = [], shore = -1
 function shoreAt(x: number, z: number) { let best = -1, near = 1e9; for (let i = 0; i < shores.length; i++) { const s = shores[i], d = Math.hypot(Math.max(s[0] - x, 0, x - s[2]), Math.max(s[1] - z, 0, z - s[3])) + (i === shore ? -20 : 0); if (d < near) { near = d; best = i } } if (best < 0 || best === shore) return; shore = best; const s = shores[best]; mats.u.lake.value.set(s[0], s[1], s[2], s[3]); mats.u.lakeY.value = s[4] }
@@ -47,12 +74,13 @@ const sys: System = {
     const g = ctx.ground, base = new URL(ctx.assets.url(''), location.href).href, edges = ctx.roads.edges
     worker.onmessage = ev => {
       const m = ev.data
-      if (m.t === 'noise') { noise = m.data; mats.setNoise(m.data) } else if (m.t === 'decks') {
-        for (const c of m.chunks) { const k = make(c.mesh, c.cable ? 'deck detail' : 'deck', true, true); if (!c.cable) { k.castShadow = true; k.layers.enable(LAYER.SHADOW_NEAR); k.layers.enable(LAYER.SHADOW_FAR) } k.visible = !c.cable; ctx.scene.add(k); const q = c.mesh.sphere; chunks.push({ mesh: k, fine: c.cable, x: q[0], z: q[2], r: q[3] }) }
-        ctx.solids.begin('ground:decks'); const w = m.walls; for (let k = 0; k < w.length; k += 6) ctx.solids.addWall(w[k], w[k + 1], w[k + 2], w[k + 3], w[k + 4], w[k + 5]); const p = m.posts; for (let k = 0; k < p.length; k += 5) ctx.solids.addCircle(p[k], p[k + 1], p[k + 2], p[k + 3], p[k + 4]); ctx.solids.end()
-        for (const f of waiting) f(); waiting.length = 0
+      if (m.t === 'noise') { noise = m.data; mats.setNoise(m.data) } else if (m.t === 'squares') {
+        for (const key of m.keys) squares.set(key, { key, d: 1e9, have: 3, asked: -1, solid: false, base: null, fine: null, coarse: false, wait: [], rest: 0 })
+        // The loading screen waits for what is near; what is far follows at once.
+        span(ctx, 1); const near = [...squares.values()].filter(s => s.asked >= 0); void Promise.all(near.map(s => new Promise<void>(f => s.wait.push(f)))).then(() => { for (const f of waiting) f(); waiting.length = 0; span(ctx) })
+      } else if (m.t === 'decks') { for (const q of m.list) spanned(ctx, q); if (squares.size && !waiting.length) span(ctx)
       } else if (m.t === 'tile') { m.key = `${m.i}_${m.j}`; ctx.assets.bytes += m.bytes; loadMs += m.load; buildMs += m.build; built++; if (performance.now() - lastUpdate > 80) apply(m, ctx); else queue.push(m) }
-      else if (m.t === 'error') { console.error('[ground worker]', m.of, m.i, m.j, m.text); const s = slots.get(`${m.i}_${m.j}`); if (s) settle(s); if (m.of === 'init') { for (const f of waiting) f(); waiting.length = 0 } }
+      else if (m.t === 'error') { console.error('[ground worker]', m.of, m.i, m.j, m.text); const s = slots.get(`${m.i}_${m.j}`); if (s) settle(s); for (const k of m.keys ?? []) { const q = squares.get(k)!; q.asked = -1; q.rest = performance.now() + 5000; settled(q) } if (m.of === 'init') { for (const f of waiting) f(); waiting.length = 0 } }
     }
     worker.onerror = e => { console.error('[ground worker]', e.message); for (const f of waiting) f(); waiting.length = 0; for (const s of slots.values()) settle(s) }
     ctx.assets.json('world/water.json').then((b: { y: number; rings: [number, number][][] }[]) => { shores = b.flatMap(q => { const a = q.rings[0]; if (!a) return []; const x = a.map(p => p[0]), z = a.map(p => p[1]); return [[Math.min(...x) - 15, Math.min(...z) - 15, Math.max(...x) + 15, Math.max(...z) + 15, q.y]] }); shoreAt(ctx.player.x, ctx.player.z) }).catch(() => {}) // without the file the shores are dry ground
@@ -70,19 +98,20 @@ const sys: System = {
     if (lod !== 0) ctx.ground.surf.delete(t.key)
     if (lod < 0 || lod === 2) { if (s.mesh || s.have !== lod) drop(s, ctx); s.have = lod; settle(s); return }
     if (s.have === lod) return
-    worker.postMessage({ t: 'tile', i: t.i, j: t.j, lod }); return new Promise<void>(r => s.done.push(r))
+    worker.postMessage({ t: 'tile', i: t.i, j: t.j, lod }); const mine = new Promise<void>(r => s.done.push(r)); if (lod > 0 || !squares.size) return mine
+    if (ctx.player.x !== from.x || ctx.player.z !== from.z) { from.x = ctx.player.x; from.z = ctx.player.z; span(ctx) } const deck = over(t.i, t.j); return deck ? Promise.all([mine, deck]).then(() => {}) : mine
   },
   update(dt, ctx) {
     lastUpdate = performance.now(); const p = ctx.player
     if (queue.length) { apply(queue.shift(), ctx); applyMs = performance.now() - lastUpdate; if (applyMs > applyMax) applyMax = applyMs }
     if (sorted && (ctx.frame & 7) === 0) { const near = (m: Mesh) => { const q = m.geometry.boundingSphere!; m.renderOrder = 400 + Math.min(9, Math.max(0, Math.hypot(q.center.x - p.x, q.center.z - p.z) - q.radius) / 400) }; for (const s of slots.values()) if (s.mesh) near(s.mesh); for (const c of chunks) near(c.mesh) } // ?gsort=1, for measuring
-    if ((ctx.frame & 31) === 0) shoreAt(p.x, p.z)
+    if ((ctx.frame & 31) === 0) { shoreAt(p.x, p.z); span(ctx) }
     if ((ctx.frame & 7) === 0) for (const c of chunks) { const d = Math.hypot(c.x - p.x, c.z - p.z) - c.r; if (c.fine) c.mesh.visible = d < 150; else { const m = d < 180 ? deckOf() : midOf(); if (c.mesh.material !== m) c.mesh.material = m } }
     // The rider's own lamp, for the glass beads in the paint.
     if (level !== ctx.quality.level) { level = ctx.quality.level; mats.u.detail.value = [0.02, 0.3, 1, 1][level] }
     const a = p.heading * Math.PI / 180, u = mats.u; u.head.value = p.mode === 'ride' ? Math.max(0, ctx.env.night - 0.2) * 1.25 : 0; u.headPos.value.set(p.x, p.y + 0.95, p.z); u.headDir.value.set(Math.sin(a) * 0.998, -0.06, -Math.cos(a) * 0.998)
     spray?.update(dt, ctx); mats.shade?.update(dt, ctx); far.update(ctx); if (tex && tex.pump()) tex = null; if (!full && !tex) { const M = ctx.mats as any; if (!M.ready || M.ready.value && !M.tex) { full = true; mats.full(true) } }
   },
-  stats: () => { let t0 = 0, t1 = 0; for (const s of slots.values()) { if (s.have === 0) t0 += s.tris; else if (s.have === 1) t1 += s.tris } return { trisNear: t0, trisMid: t1, deckTris: chunks.reduce((n, c) => n + (c.mesh.geometry.index!.count / 3), 0), loadMs: Math.round(loadMs / Math.max(1, built)), buildMs: Math.round(buildMs / Math.max(1, built)), applyMax: +applyMax.toFixed(2), sprayBorn: spray?.born ?? 0, splashes: spray?.splashes ?? 0, queued: queue.length, missing } },
+  stats: () => { let t0 = 0, t1 = 0; for (const s of slots.values()) { if (s.have === 0) t0 += s.tris; else if (s.have === 1) t1 += s.tris } return { trisNear: t0, trisMid: t1, deckSquares: squares.size, decksIn: [...squares.values()].filter(s => s.have < 3).length, deckMb: +(chunks.reduce((n, c) => { const g = c.mesh.geometry; let b = g.index!.array.byteLength; for (const a of Object.values(g.attributes) as { array: ArrayBufferView }[]) b += a.array.byteLength; return n + b }, 0) / 1e6).toFixed(1), deckTris: chunks.reduce((n, c) => n + (c.mesh.geometry.index!.count / 3), 0), loadMs: Math.round(loadMs / Math.max(1, built)), buildMs: Math.round(buildMs / Math.max(1, built)), applyMax: +applyMax.toFixed(2), sprayBorn: spray?.born ?? 0, splashes: spray?.splashes ?? 0, queued: queue.length, missing } },
 }
 export default sys
