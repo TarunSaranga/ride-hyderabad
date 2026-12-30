@@ -69,7 +69,7 @@ function newLook(i: number, d: CrowdDraw) {
 /** Box, size and steps that go with body mesh[i]. */
 function fitted(i: number, d: CrowdDraw, seed: number) {
   const c = C!, m = P.meshes[mesh[i]], sk = P.skels[m.skel], T = table[m.skel]; d.palDirty = true; box(d.data, i, m, sk.rest); if (c.child[i] && m.scale && m.tags.includes('child')) c.tall[i] = (m.scale[0] + (m.scale[1] - m.scale[0]) * ((seed >>> 3) % 101) / 100) * sk.height / 1.7; size[i] = c.tall[i] * 1.7 / sk.height
-  for (let k = 0, o = i * CLIPS; k < CLIPS; k++, o++) { const q = sk.clips[T[k]]; c.stride[o] = c.clipSpeed[k] > 0 ? (q.speed || c.clipSpeed[k]) * size[i] * q.dur : 0; c.secs[o] = q.dur }
+  for (let k = 0, o = i * CLIPS; k < CLIPS; k++, o++) { const q = sk.clips[T[k]]; c.stride[o] = c.clipSpeed[k] > 0 ? (q.speed || c.clipSpeed[k]) * size[i] * q.dur : 0; c.secs[o] = q.dur; c.laps[o] = q.laps ?? 1; c.foot[o] = q.foot ?? 0 }
   const g = c.child[i] && !m.tags.includes('child8') ? undefined : sk.clips[T[c.child[i] ? CLIP.WALK_HAND : CLIP.WALK_LEAD]].grip; c.palm[i * 2] = g ? g[0] * size[i] : NaN; if (g) c.palm[i * 2 + 1] = g[2] * size[i]
 }
 /** Adds what a person has with them; everything goes into the one shared draw. */
@@ -134,7 +134,7 @@ function features(c: Crowd, i: number, t: number, limp: number) { const what = l
 function footing(c: Crowd, i: number, dist: number, far: number) { const st = c.st[i]; return dist > far || st === ST.FALL || c.rise[i] > 0 || c.floor[i] === c.floor[i] || st === ST.AT && c.act[i] === ACT.SIT || L && L.row(i) >= 0 || beyond(c.x[i], c.z[i]) > -1 ? 0 : Math.min(1, (far - dist) / 6) }
 function draw(ctx: Ctx, dt: number) {
   const c = C!, d = D!, cam = ctx.camera, e = cam.matrixWorld.elements, X = d.data, px = cam.position.x, py = cam.position.y, pz = cam.position.z, th = Math.tan(cam.fov * Math.PI / 360), tw = th * cam.aspect, H = ctx.renderer.domElement.height / (2 * th), q = ctx.quality.level, K = q === 0 ? 0.55 : q === 1 ? 0.8 : q === 3 ? 1.3 : 1; let nb = 0
-  d.begin(); F?.begin(); const casters = near, sure = 36 * K; let nc = 0
+  d.begin(); F?.begin(); const casters = near, sure = 36 * K, still = 26 * K; let nc = 0
   for (let i = 0; i < c.max; i++) {
     if (!c.st[i]) continue; if (dressed[i] !== c.serial[i]) newLook(i, d); if (c.fade[i] <= 0) continue
     const x = c.x[i], y = c.y[i], z = c.z[i], dx = x - px, dy = y + 0.9 - py, dz = z - pz, depth = -(dx * e[8] + dy * e[9] + dz * e[10]), sx = Math.abs(dx * e[0] + dy * e[1] + dz * e[2]), sy = Math.abs(dx * e[4] + dy * e[5] + dz * e[6]), dist = Math.hypot(dx, dy, dz)
@@ -142,7 +142,7 @@ function draw(ctx: Ctx, dt: number) {
     const m = P.meshes[mesh[i]], sk = P.skels[m.skel], T = table[m.skel], a = sk.clips[T[c.ca[i]]], b = sk.clips[T[c.cb[i]]], o = i * 32, ra = sk.row0 + a.row0 + c.pa[i] * (a.loop ? a.n : a.n - 1), rb = sk.row0 + b.row0 + c.pb[i] * (b.loop ? b.n : b.n - 1), t = c.mix[i], pv = Math.round(ra) * 2
     X[o] = x; X[o + 1] = y; X[o + 2] = z; X[o + 3] = c.h[i]; X[o + 4] = ra; X[o + 5] = rb; X[o + 6] = t * t * (3 - 2 * t); X[o + 7] = size[i]; X[o + 8] = c.yaw[i]; X[o + 9] = c.fade[i]; X[o + 10] = pivot[pv]; X[o + 11] = pivot[pv + 1]
     const doll = L ? L.row(i) : -1; if (doll >= 0) { const w = L!.out(i), u = w * w * (3 - 2 * w); X[o + 4] = c.mix[i] > 0.5 || w <= 0 ? ra : rb; X[o + 5] = P.rows + doll; X[o + 6] = u; if (w <= 0) X[o + 4] = X[o + 5]; X[o + 8] *= u }
-    X[o + 15] = 0; if (F) { X[o + 15] = pack(F.step(i, c, sk, a, b, c.pa[i], c.pb[i], ra, rb, X[o + 6], size[i], footing(c, i, dist, sure), dt), F.y - y); X[o + 1] = F.y }
+    X[o + 15] = 0; if (F) { X[o + 15] = pack(F.step(i, c, sk, a, b, c.pa[i], c.pb[i], ra, rb, X[o + 6], size[i], footing(c, i, dist, sure), dt, dist < still ? Math.min(1, (still - dist) / 5) : 0), F.y - y); X[o + 1] = F.y }
     X[o + 28] = c.hurt[i]; X[o + 29] = c.seed[i] % 997 / 997; X[o + 30] = nose[mesh[i] * 2]; X[o + 31] = nose[mesh[i] * 2 + 1]
     const flat = c.st[i] === ST.FALL && c.act[i] > 0 && c.act[i] !== 4; X[o + 12] = dist < 60 ? 1 : 0.7; X[o + 13] = flat ? 0.75 : 0.42 * c.tall[i]; X[o + 14] = flat ? 1.3 : 1
     if (seen) {

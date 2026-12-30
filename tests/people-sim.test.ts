@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { Crowd, ST, ACT, SAY, CLIP, ANCHOR, GEAR, SELLS, VEH, anchor, type SimWorld, type Rider } from '../src/people/sim.ts'
+import { Crowd, ST, ACT, SAY, CLIP, ANCHOR, GEAR, SELLS, VEH, CLIPS, seen, anchor, type SimWorld, type Rider } from '../src/people/sim.ts'
 import { Net, type NetEdge } from '../src/people/net.ts'
 import { PLACE, ROLE, busy } from '../src/people/day.ts'
 import { Animals, BEAST, DO } from '../src/people/animals.ts'
@@ -39,14 +39,14 @@ test('a jump of the clock fills the street in front of the rider at once', () =>
   run(c, r, 5, 2.2); const night = seen(); run(c, r, 2, 9.3); assert.ok(seen() > want * 0.5, `${seen()} people ahead after the jump, ${night} at night, ${want} on a morning that started so`)
 })
 test('people keep apart, walk at human speed and never slide', () => {
-  const c = new Crowd(town(), { max: 160, radius: 140 }), r = rider(); let close = 0, pairs = 0, fast = 0, seen = 0, slip = 0, steps = 0; run(c, r, 5)
+  const c = new Crowd(town(), { max: 160, radius: 140 }), r = rider(); let close = 0, pairs = 0, fast = 0, all = 0, slip = 0, steps = 0; run(c, r, 5)
   const px = c.x.slice(), pz = c.z.slice(), ph = c.pa.slice(), pc = c.ca.slice(), id = c.serial.slice(); let f = 0
   run(c, r, 40, 13, 0, () => {
-    f++; for (let i = 0; i < c.max; i++) { if (!c.st[i]) continue; const v = Math.hypot(c.vx[i], c.vz[i]); seen++; if (v > 3.6) fast++
-      if (id[i] === c.serial[i] && pc[i] === c.ca[i] && c.clipSpeed[c.ca[i]] > 0 && c.st[i] !== ST.OFF) { const d = Math.hypot(c.x[i] - px[i], c.z[i] - pz[i]); let dp = c.pa[i] - ph[i]; if (dp < -0.5) dp += 1; const foot = dp * c.clipSpeed[c.ca[i]] * c.clipDur[c.ca[i]] * c.tall[i]; if (d < 0.2) { slip += Math.abs(foot - d); steps += d } } px[i] = c.x[i]; pz[i] = c.z[i]; ph[i] = c.pa[i]; pc[i] = c.ca[i]; id[i] = c.serial[i] }
+    f++; for (let i = 0; i < c.max; i++) { if (!c.st[i]) continue; const v = Math.hypot(c.vx[i], c.vz[i]); all++; if (v > 3.6) fast++
+      if (id[i] === c.serial[i] && pc[i] === c.ca[i] && c.clipSpeed[c.ca[i]] > 0 && c.st[i] !== ST.OFF) { const d = Math.hypot(c.x[i] - px[i], c.z[i] - pz[i]); let dp = c.pa[i] - ph[i]; if (dp < -0.5) dp += 1; const long = (k: number) => c.stride[i * CLIPS + k], u = seen(c.mix[i]), part = u < 1 ? long(c.ca[i]) * u + long(c.cb[i]) * (1 - u) : long(c.ca[i]) /* who sets off or goes slowly takes shorter steps */, foot = dp * part; if (d < 0.2) { slip += Math.abs(foot - d); steps += d } } px[i] = c.x[i]; pz[i] = c.z[i]; ph[i] = c.pa[i]; pc[i] = c.ca[i]; id[i] = c.serial[i] }
     if (f % 30 === 0) for (let i = 0; i < c.max; i++) if (c.st[i]) for (let j = i + 1; j < c.max; j++) if (c.st[j]) { const d = Math.hypot(c.x[i] - c.x[j], c.z[i] - c.z[j]); if (d < 3) { pairs++; if (d < 0.28) close++ } }
   })
-  assert.equal(fast, 0, 'nobody flies'); assert.ok(seen > 1000); assert.ok(close / pairs < 0.03, `overlaps ${close} of ${pairs}`); assert.ok(slip / steps < 0.02, `foot slip ${(slip / steps * 100).toFixed(2)} %`)
+  assert.equal(fast, 0, 'nobody flies'); assert.ok(all > 1000); assert.ok(close / pairs < 0.03, `overlaps ${close} of ${pairs}`); assert.ok(slip / steps < 0.02, `foot slip ${(slip / steps * 100).toFixed(2)} %`)
   assert.ok(c.crossings > 3, `crossings ${c.crossings}`)
 })
 test('people stay where people walk', () => {
