@@ -43,6 +43,11 @@ def there(rows):
     return out
 
 
+def twice(p, L):
+    """The same words close by, however they are cut: "Titan Eyeplus" and "Titan Eye Plus"."""
+    q = lambda t: re.sub(r'\W', '', t.lower()); return any(math.hypot(p['x'] - o['x'], p['z'] - o['z']) < 60 and q(p['name']) == q(o['name']) for o in L)
+
+
 def free(o, side, L):
     """Pieces of a wall without a shop, in metres."""
     a, out = .4, []
@@ -112,7 +117,7 @@ def photos(bs, rows):
     for p in boards.add([], {}, H / 'boards_read.json', 'r'):
         j = index.get(p['bid']); up = int(p['level'])
         if j is None or 'lm' in rows[j]: did['board on a house that is not here'] += 1; continue
-        if any(math.hypot(p['x'] - q['x'], p['z'] - q['z']) < 40 and (p['w'] <= q['w'] or q['w'] <= p['w']) for q in old): did['board that is there already'] += 1; continue
+        if twice(p, old) or any(math.hypot(p['x'] - q['x'], p['z'] - q['z']) < 40 and (p['w'] <= q['w'] or q['w'] <= p['w']) for q in old): did['board that is there already'] += 1; continue
         city.seen_wall(bs[j], p)
         if bs[j]['edges']: did[(board(bs[j], rows[j], p, up) if up else shop(bs[j], rows[j], p) or board(bs[j], rows[j], p, 0)) or 'no room for a board'] += 1
     print('from photos:', dict(did.most_common()))
@@ -140,6 +145,7 @@ def main():
     old = there(rows); mapped, why = city.named_places(); new = open_names.places([*mapped, *old], why); did = Counter()
     print(lost, 'outlines are turned round;', len(old), 'names are there;', len(new), 'in the open list besides')
     for p in new:
+        if twice(p, old): did['there already'] += 1; continue
         P = Point(p['x'], p['z']); J = tree.query(P, predicate='dwithin', distance=REACH); inside = [j for j in J if bs[j]['poly'].distance(P) < 1]
         if any('lm' in rows[j] for j in inside): did['in a landmark, which draws its own fronts'] += 1; continue
         up = [int(v) for v in re.findall(r'-?\d+', p['level'] or '')]; up = up[0] if up and up[0] > 0 else 0; flat = not up and p['trade'] not in trades.UPSTAIRS
@@ -152,6 +158,7 @@ def main():
             b, o = bs[j], rows[j]; ok = shop(b, o, p) if flat else board(b, o, p, up if up < o['lv'] else 0)
             if ok: break
         did[ok or 'no fitting house within reach'] += 1
+        if ok: old.append(p)
         if '--say' in sys.argv: print(f"  {p['x']:.0f},{p['z']:.0f} {p['name']} ({p['trade']}, {p['level']}) {ok or 'nowhere'}" + (f": {o['id']} {o.get('name', '')} {o['style']}, {o['lv']} storeys, {b['poly'].distance(P):.0f} m" if ok else ''))
     after = Counter(('named' if 'name' in s else 'invented') for o in rows for s in o.get('shop', []))
     print('shops before', dict(before), 'now', dict(after), '; boards with a name', sum(len(o.get('boards', [])) for o in rows), '; houses with a real name', sum(any('name' in s for s in o.get('shop', []) + o.get('boards', [])) for o in rows)); print(dict(did.most_common()))
