@@ -42,7 +42,7 @@ These checks do not all pass for HITEC City either. A road that is too steep or 
 Gachibowli and Khanamet were built this way on an empty Linux machine to test the steps, and thrown away again. Both fitted their neighbours (82 of 82 and 75 of 77 roads go through, no step above 2 cm, heights on the border equal), and Gachibowli was looked at in the game. What a section still needs after that:
 
 - **Gachibowli:** has been built since, and both its faults had the same kind of cause: a level that no map says in full. The PJR Flyover was not too low; the lane at (-2384, 454) goes *under* the Ring Road, and OpenStreetMap has only the 47 m between the walls as a tunnel, not the slopes that lead down to it. `head` and `dip` in `facts.py` say so now. The foot bridge at (-3514, -778) is 7 m of level path between two doors; `bridge=False` puts it on the ground. Where real stairs are tied to no path on the map, as on ISB Road, `pins()` ties their foot to the ground.
-- **Khanamet:** a step of 2.2 m where the Hitec–Kukatpally Main Road goes under the railway, at about (152, -3732); this road needs its levels in `facts.py` before anything else. A quarry with banks 5 m high at (320, -2560). Two tests fail because of these two places (`ground-mesh`, `ground-far`), all others pass.
+- **Khanamet:** built since; what the step under the railway and the "quarry" turned out to be stands in [its notes](research/areas/khanamet.md).
 - **Everywhere:** heights of buildings come from an open height map of 2023, which knows no floors; fronts, colours, shop names and landmarks are missing. Stairs of foot bridges are often mapped on the traffic lane, because the map draws a road as a line: look at each one, and move it in `shape()` of `facts.py`.
 
 ## 3. Add what you know
@@ -51,8 +51,9 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 
 | File | For | Bake from |
 |---|---|---|
-| `facts.py` | Lanes, widths, names, layers and bridges of roads; lanes that are steeper than usual; signals; levels that were measured (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
-| `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places | `polys` |
+| `facts.py` | Lanes, widths, names, layers and bridges of roads; lanes that are steeper than usual; signals; levels that were measured; stations of the metro (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
+| `facts.py`, functions for what the lists cannot say | `hold` lays ground at a known height, such as a railway's bed; `below` says what roads must clear; `deck_more` adds to a flyover, for instance `held`: metres whose piers a landmark draws. Khanamet uses all three | `level` |
+| `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places; `land(land)` changes the kinds of ground themselves | `polys` |
 | `readings.json`, `boards.json`, `laser.json`, `towers.json` | Floors, colours and shops of single buildings; shop boards; measured roofs; the shape of towers (`pipeline/section/buildings.py`) | `buildings` |
 | `traced.json` | Outlines of buildings that no map has, traced from the height map; see below | `buildings` |
 | `streets.json` | Street signs in Telugu, trees and things seen on the spot (`pipeline/section/streets.py`) | `streets` |
@@ -66,16 +67,28 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 | `pipeline/section/laser.py` (`fetch`, `make`) | Points of NASA's ICESat-2 laser: heights of the ground (`ground_points.csv`), of a dozen or more roofs (`laser.json`), and of the stones of a railway (note `railway`). Run it after `fetch`, before `bake` | `bake` |
 | `pipeline/section/trace.py` | Finds buildings that no map has; see below | `bake` from `buildings` |
 | `pipeline/section/rail.py` | The railway: plan from OpenStreetMap, height of the rails from the laser, roads that pass below, platforms. Writes `src/landmarks/<id>-rail/line.json`; `src/landmarks/rail.ts` draws it (`chandanagar-rail` shows how, with a station) | `publish` is not needed: it is a landmark |
+| `pipeline/section/metro.py` | The viaducts of the metro; `bake` runs it when `facts.py` names the stations. See [Metro lines](#metro-lines) | |
 
 Things that cost time in Chandanagar: a lane that the map calls a tunnel under a railway usually runs level through a high bank (`WAYS[...] = dict(tunnel=False, layer=0)`); mapped stairs of a foot bridge need `dict(bridge=True, layer=1, keep=True)` and a height for their foot in `pins`; outlines of Overture beside a highway can be the stairs of a foot bridge (`gone` in `readings.json`).
 
+A height in OpenStreetMap that cannot belong to its own number of storeys is left out when the height map knows the house: one mapper in Yousufguda had written 90 m at houses of five floors.
+
 The street photos of [KartaView](https://kartaview.org) (CC BY-SA 4.0, looked at only) cover most main roads and are the best source for floors, colours and signs. Its interface is `api.kartaview.org`, pictures come from `cdn.kartaview.org`.
 
-**Buildings that no map has.** Where much was built in the last years, OpenStreetMap and Overture are empty or still show the small houses of before (in Manikonda 0.5 km² of roofs were missing). After the bake has passed `tables`, `HYD_AREA=<id> HYD_WORLD=data/build/world data/.venv/bin/python pipeline/section/trace.py` finds them in the height map of 2023 and writes `traced.json`; bake again from `buildings`. The same command with `test` at its end traces houses that the map does have and tells how well that went. Place, size and height are good, corners are not. Outlines drawn by hand are left alone. Towers that the file gets wrong are drawn by hand in `readings.json` under `outlines`, and what is gone or drawn wrongly goes under `gone`.
+**Buildings that no map has.** Where much was built in the last years, OpenStreetMap and Overture are empty or still show the small houses of before (in Manikonda 0.5 km² of roofs were missing). After the bake has passed `tables`, `HYD_AREA=<id> HYD_WORLD=data/build/world data/.venv/bin/python pipeline/section/trace.py` finds them in the height map of 2023 and writes `traced.json`; bake again from `buildings`. The same command with `test` at its end traces houses that the map does have and tells how well that went. Place, size and height are good, corners are not. Outlines drawn by hand are left alone. Towers that the file gets wrong are drawn by hand in `readings.json` under `outlines`, and what is gone or drawn wrongly goes under `gone`. The script also takes viaducts, stations and roofs of landmarks for houses: look for traced outlines beside them and put these under `gone` too.
 
 Landmarks are models in `src/landmarks/<id>/` with a file of facts in `docs/research/landmarks/<id>.json`, as everywhere ([how](../src/landmarks/README.md)). The planting fills every green or empty patch with trees, also a stadium's field: rings in `data/dossier/clear/<id>.json` keep them out ([format](CONTRACTS.md)), then bake from `streets`. Places to visit, awards and jobs stand in `src/game/`.
 
-**Not made by the common steps:** the viaducts and stations of the metro (`src/landmarks/metro-line` and `metro-stations` cover HITEC City, `miyapur-metro` the end of the Red Line), and all landmarks.
+**Landmarks are not made by the common steps.** Give a model the OpenStreetMap ids it draws in its file of facts (`"osm": ["way/…"]`); the common building step then leaves these houses to it. Outlines that OpenStreetMap does not know go into `gone` in `readings.json`.
+
+### Metro lines
+
+`pipeline/section/metro.py` lays a viaduct along every line that OpenStreetMap has in the section, from the end of the neighbour's viaduct to 100 m past the border. What it needs from you, in `facts.py`: `METRO` (the ends of the stations, where the line runs straight and level), `OVERHEAD` (outlines of stations, which stand over the road and not in it) and, if the carriageways are mapped beside the viaduct instead of on both sides of it, `shape()`. `pipeline/yousufguda/facts.py` shows all three.
+
+- **Every piece of a line has the same `name`.** Where the ends of two pieces meet, the game makes one line of them (`joinMetro` in `src/core/join.ts`).
+- **A line with a gap in it** has its trains per piece: `LINES` in `src/traffic/places.ts`. A piece without a terminus says `through`. When a section closes the gap, take its piece out and add its stations to the line it now belongs to.
+- **Wires and masts** are cut into blocks along the line by hand: `CUTS` in `src/landmarks/metro-line/index.ts`. When a line grows, look at its blocks again.
+- **Stations** are models: `src/landmarks/metro-stations/<name>.ts` on a site in `line.ts`; names in four scripts come from `tools/metro-names.py`. Keep the facts in a file of their own, `docs/research/landmarks/metro-<name>.json`: `metro-stations.json` sets the levels of HITEC City's part of the line.
 
 ## 4. Files that everybody changes
 
@@ -97,7 +110,7 @@ data/.venv/bin/python pipeline/section/make.py <id> publish
 
 `publish` takes the bake that is still in `data/build/world`. It has to be baked again only if a neighbour of yours changed. If the map has not grown since, it does not download anything.
 
-Lists in `src/game/places.ts`, `src/game/awards.ts` and `credits/` are ordinary text: put your entries in a block of their own at the end, and keep both sides when they clash.
+Places to visit go into `src/areas/<id>/places.json`, with one line for the file in `src/game/places.ts`, their names in `live/look.js` and their sources in `docs/research/places.md`. These lists, `src/game/awards.ts` and `credits/` are ordinary text: put your entries at the end, and keep both sides when they clash.
 
 One pull request at a time can be merged this way; the next one runs the three commands again. That is about five minutes of computer time and no thinking.
 

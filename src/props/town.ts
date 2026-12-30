@@ -11,18 +11,19 @@ import { landmarkLamps, type Lot } from './landmark-lamps'
 import { darkRun, dusk, moment, paintLamps, TWIN, type Lamp } from './lightgrid'
 import type { Meta } from './meta'
 import { Packed, type Row } from './pack'
+import { Plates } from './plates'
 import { SignalPosts } from './signals'
 interface Shop extends Stall { /** in which half of the tile's list it stands */ part: 0 | 1; /** seconds until the shutter comes down: the seller goes out first */ lag: number; i: number; kind0: number; with: number[]; roll: number; shut: number; keep: boolean; rnd: number; lamps: Lamp[]; r: number; /** half width and half depth of its body */ hw: number; hd: number; cool: number; spill: Meta['spill'] }
 interface Boom extends Gate { arm: number; ax: number; az: number; ah: number; len: number; hold: number; wait: number; solid: boolean; want: number; /** a vehicle stood before it at the last look, eight frames apart */ car: boolean }
 /** ids, lamps, seats and stops are kept by part (0 seen from afar, 1 the rest), because part 1 comes and goes while part 0 stays. */
-interface Tile { ids: number[][]; shops: Shop[]; booms: Boom[]; lamps: Lamp[][]; seats: Seat[][]; stops: Seat[][]; /** how near it is wanted now: 0 all, 1 only part 0 */ lod: number; /** which parts stand complete */ done: boolean[]; /** goes up whenever part 1 is cleared, so that a filling under way knows it is out of date */ gen: number; /** the one filling under way */ busy: Promise<void> | null }
+interface Tile { ids: number[][]; shops: Shop[]; booms: Boom[]; lamps: Lamp[][]; seats: Seat[][]; stops: Seat[][]; /** places of its street name boards in the atlas */ plates: number[][]; /** how near it is wanted now: 0 all, 1 only part 0 */ lod: number; /** which parts stand complete */ done: boolean[]; /** goes up whenever part 1 is cleared, so that a filling under way knows it is out of date */ gen: number; /** the one filling under way */ busy: Promise<void> | null }
 /** places along the machine, metres before the rider */ const NOSE = [1.1, 0.7, 0.2, -0.3, -0.8]
 const hash = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s) }, D = Math.PI / 180, breath = () => new Promise<void>(f => setTimeout(f, 0))
 /** local (right, back) at heading h, in the world */ const at = (x: number, z: number, h: number, lx: number, lz: number): [number, number] => { const s = Math.sin(h * D), c = Math.cos(h * D); return [x + lx * c - lz * s, z + lx * s + lz * c] }
 /** half size of what is solid, along x (0) or z (1) */ const ext = (M: Meta, k: 0 | 1) => (M.solid ?? []).reduce((m, s) => Math.max(m, Math.abs(s[k]), s.length > 4 ? Math.abs(s[k + 2]) : 0), 0)
 const STOOLS = new Set(['stool', 'chair']), SEATS = new Set(['bench', 'bench_stone']), HIDE = new Set(['stool', 'chair', 'crate', 'bottle_crate', 'water_can', 'gas_cyl', 'carton', 'sack', 'basket', 'bucket', 'coconut'])
 export class Town {
-  tiles = new Map<string, Tile>(); private F: Field; private wires: Cables; private posts = new SignalPosts(); bodies: Bodies; private lampAt = { x: 1e9, z: 1e9, n: -1, on: false, hour: 99, t: 0, /** the clock runs (T key): the lamps follow within a second or so, and finish that even if the run ends before */ quick: false }; private lampVer = 0; ms = { lamps: 0, tile: 0 }; private all: Promise<Packed> | null = null; private fails = 0; private wait = 2; private t = 0; private spilled: { i: number; t: number }[] = []; private frame = 0
+  tiles = new Map<string, Tile>(); private F: Field; private wires: Cables; private posts = new SignalPosts(); readonly plates = new Plates(); bodies: Bodies; private lampAt = { x: 1e9, z: 1e9, n: -1, on: false, hour: 99, t: 0, /** the clock runs (T key): the lamps follow within a second or so, and finish that even if the run ends before */ quick: false }; private lampVer = 0; ms = { lamps: 0, tile: 0 }; private all: Promise<Packed> | null = null; private fails = 0; private wait = 2; private t = 0; private spilled: { i: number; t: number }[] = []; private frame = 0
   private ctx: Ctx
   constructor(ctx: Ctx, F: Field) { this.ctx = ctx; this.F = F; this.wires = new Cables(ctx); this.bodies = new Bodies(F) }
   get cables() { return this.wires.n }
@@ -30,7 +31,7 @@ export class Town {
   private load(t: TileKey) { const all = this.all ??= this.ctx.assets.bin('world/scatter/props.bin').then(b => new Packed(b)); return all.then(p => { this.fails = 0; return p.rows(t.key) }, e => { if (this.all === all) { this.all = null; console.warn(`[props] props.bin did not load, again in ${this.wait = Math.min(30, 2 ** ++this.fails)} s:`, String(e)) } return null }) }
   async tile(t: TileKey, on: boolean) {
     const lod = !on || t.lod === 2 ? 9 : t.lod, old = this.tiles.get(t.key); if (lod === 9) { if (old) this.drop(t.key, old, 0); return }
-    const T: Tile = old ?? { ids: [[], []], shops: [], booms: [], lamps: [[], []], seats: [[], []], stops: [[], []], lod, done: [false, false], gen: 0, busy: null }; if (old && T.lod !== lod && lod !== 0) this.drop(t.key, T, 1); T.lod = lod; this.tiles.set(t.key, T)
+    const T: Tile = old ?? { ids: [[], []], shops: [], booms: [], lamps: [[], []], seats: [[], []], stops: [[], []], plates: [[], []], lod, done: [false, false], gen: 0, busy: null }; if (old && T.lod !== lod && lod !== 0) this.drop(t.key, T, 1); T.lod = lod; this.tiles.set(t.key, T)
     return T.busy ??= this.work(t, T)
   }
   /** Brings a tile to what is wanted, one part after the other, however often that changes meanwhile. Only one of these runs for a tile. */
@@ -49,7 +50,7 @@ export class Town {
       const r = rows[q], n = PROPS[r[0] - PROP0] as string; if (n === 'wire') { if (!part === r[5] > 90) wires.push(r); continue }
       const k = F.id[n]; if (k === undefined) continue; const M = F.meta[k], far = (M.range?.[2] ?? (F.lib.bounds[n][1] > 5 ? 480 : 230)) > 260; if (far === !!part) { if (part) this.solid(r, M, S); if (part && n.startsWith('signal') && r[7]) { /* its lamps are set from part 0 */ } continue }
       const [, x, y, z, h, sc, seed] = r, u = hash(seed + 0.37), sig = n.startsWith('signal'), boom = n === 'boom_post', sx = !r[7] || sig || boom ? sc : r[7]; let tb = M.tintsB ? M.tintsB[Math.floor(hash(seed + 5.1) * M.tintsB.length)] : 0xffffff
-      if (n === 'name_board') tb = NAME0 + (r[8] ?? 0); else if (n === 'gantry_panel' || n === 'dir_board') tb = PIC.gan0 + (r[8] ?? 0); else if (M.pics) tb = PIC[M.pics[(r[8] ?? Math.floor(u * 997)) % M.pics.length]]; else if (sig) tb = 1; const dark = darkRun(n, x, z); if (dark) tb = -1 // its circuit is off: material.ts leaves the head dark
+      if (n === 'name_board') { const s = this.plates.take(r[8] ?? 0); T.plates[part].push(s); tb = NAME0 + s } else if (n === 'gantry_panel' || n === 'dir_board') tb = PIC.gan0 + (r[8] ?? 0); else if (M.pics) tb = PIC[M.pics[(r[8] ?? Math.floor(u * 997)) % M.pics.length]]; else if (sig) tb = 1; const dark = darkRun(n, x, z); if (dark) tb = -1 // its circuit is off: material.ts leaves the head dark
       const i = F.add(k, x, y, z, h, sc, sx, M.tints ? M.tints[Math.floor(u * M.tints.length)] : 0xffffff, tb); ids.push(i); if (part) this.solid(r, M, S); if (sig) posts.push({ i, x, z, h, node: r[7] ?? 0, edge: r[8] ?? 0 })
       if (M.lamp && !M.hours && !dark) this.lamp(T.lamps[part], r, M); if (HIDE.has(n)) small.push({ i, x, z, n }); if (SEATS.has(n)) T.seats[part].push({ x, y, z, heading: (h + 180) % 360, kind: n }); if (n.startsWith('bus_shelter')) T.stops[part].push({ x, y, z, heading: (h + 180) % 360, kind: n }); if (boom) this.boom(key, T, ids, r); if (M.hours) this.shop(key, T, part, r, i, k, M)
     }
@@ -75,7 +76,7 @@ export class Town {
   private bar(b: Boom, on: boolean) { if (b.solid === on) return; b.solid = on; const S = this.ctx.solids; if (on) { const [x, z] = at(b.ax, b.az, b.ah, b.len, 0); S.begin('boom:' + b.id); S.addWall(b.ax, b.az, x, z, b.y + 0.6, b.y + 1.15); S.end() } else S.remove('boom:' + b.id) }
   private drop(key: string, T: Tile, from: 0 | 1) {
     T.gen++
-    for (let p = from; p < 2; p++) { for (const i of T.ids[p]) { this.bodies.drop(i); this.F.remove(i) } T.ids[p] = []; T.lamps[p] = []; T.seats[p] = []; T.stops[p] = []; T.done[p] = false; this.wires.drop(key + p); this.posts.drop(key + p) } this.ctx.solids.remove('props:' + key); for (const b of T.booms) this.bar(b, false); T.booms = []; T.shops = T.shops.filter(s => s.part < from); for (const s of T.shops) { s.with = []; s.stools = [] } own.drop(key); this.lampVer++
+    for (let p = from; p < 2; p++) { for (const i of T.ids[p]) { this.bodies.drop(i); this.F.remove(i) } T.ids[p] = []; T.lamps[p] = []; T.seats[p] = []; T.stops[p] = []; for (const s of T.plates[p]) this.plates.give(s); T.plates[p] = []; T.done[p] = false; this.wires.drop(key + p); this.posts.drop(key + p) } this.ctx.solids.remove('props:' + key); for (const b of T.booms) this.bar(b, false); T.booms = []; T.shops = T.shops.filter(s => s.part < from); for (const s of T.shops) { s.with = []; s.stools = [] } own.drop(key); this.lampVer++
     if (from === 0) this.tiles.delete(key)
   }
   private isOpen(s: Shop) { const h = this.ctx.env.hour, [a, b] = s.hours; return (h >= a && h < b) || h + 24 < b }

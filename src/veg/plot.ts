@@ -48,6 +48,8 @@ export function rankOf(d: number, far: number, was: number): number { const at =
 /** The nearest that a block comes in the next seconds. */
 export const near = (b: ArrayLike<number>, p: { x: number; z: number; vx: number; vz: number }) => Math.min(gap(b, p.x, p.z), gap(b, p.x + p.vx * LEAD, p.z + p.vz * LEAD))
 
+/** Rows of 512 plants in the table: on phones and on "low", and elsewhere. It must hold what is seen from the fullest place of the map; tests/veg-plot.test.ts measures that and wants 15 % to spare. */
+export const ROWS = [384, 768]
 /** Rows of a table given out in runs. */
 export class Rows {
   private free: number[][]; constructor(n: number) { this.free = [[0, n]] }
