@@ -1,5 +1,9 @@
 {
  "_": ["Seen on KartaView's photographs along 5 km of the service road (drives 10069929 of October 2024, 2080658 and 2079814 of February 2020, CC BY-SA 4.0, looked at only): a clipped hedge or grass begins right behind the kerb, and no post with cables stands there.",
-       "guess: along the carriageways of the Ring Road itself it is the same."],
+       "guess: along the carriageways of the Ring Road itself it is the same.",
+  "Huts, carts and walls by the road: read by eye on 20 forward views spread along the main roads (Mapillary, CC BY-SA 4.0, June and November 2020, looked at only): one stall on 6 views of Gandipet Road, none on 14 of the service road of the Outer Ring Road; before the empty plots of Gandipet Road blue sheets, a wall of blocks or nothing. guess: the numbers in trade and empty that follow from this."
+ ],
+ "trade": {"primary": 0.4, "secondary": 0.6, "tertiary": 1.0},
+ "empty": {"sheet": 0.3, "plot": 0.2, "heaps": 0.3},
  "green": ["Outer Ring Road", "ORR Service Road", "Narsingi - Nanakramguda Service Road"]
 }
