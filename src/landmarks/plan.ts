@@ -4,8 +4,10 @@ export interface Spot { id: string; x: number; z: number; r: number; reach: numb
   /** what stands now: 0 the massing, 1 near, 2 near and close */ level: number; /** what should stand */ want: number; /** what the two rules ask for, whatever the limit says */ due: number; /** no rule lets go of it before this second */ held: number
   /** what its massing covers, north-south runs of squares, stored as x, z0 and z1 */ cells: number[]; /** metres to the nearest of them */ gap: number
   /** metres to the circle its builder drew round it; its reach counts from there */ away: number; /** some of it is in the picture, if nothing stands before it */ seen: boolean; /** how much of its detail the rider can see */ score: number
-  /** it had to give way: not back before this second */ rest: number; /** still loading something of its own */ busy: boolean; /** too far away to be seen: its massing is neither drawn nor counted */ out: boolean }
-export const spot = (id: string, x: number, z: number, r: number, reach = 450, closeReach = 120, more = true, far = 3000, cells: number[] = []): Spot => ({ id, x, z, r, reach, closeReach, more, far, cells, gap: 1e9, near: 45000, close: 25000, level: 0, want: 0, due: 0, held: 0, away: 1e9, seen: false, score: 0, rest: 0, busy: false, out: false })
+  /** it had to give way: not back before this second */ rest: number; /** still loading something of its own */ busy: boolean; /** metres from which on its massing is left away */ sight: number; /** too far away to be seen: its massing is neither drawn nor counted */ out: boolean }
+export const spot = (id: string, x: number, z: number, r: number, reach = 450, closeReach = 120, more = true, far = 3000, cells: number[] = [], tall = Infinity): Spot => ({ id, x, z, r, reach, closeReach, more, far, cells, gap: 1e9, near: 45000, close: 25000, level: 0, want: 0, due: 0, held: 0, away: 1e9, seen: false, score: 0, rest: 0, busy: false, sight: Math.min(SIGHT, Math.max(tall * SEEN, FLAT)), out: false })
+/** How high a massing rises above the ground its positions count from. */
+export const rises = (list: { pos: ArrayLike<number> }[]) => { let y = 0; for (const { pos } of list) for (let i = 1; i < pos.length; i += 3) if (pos[i] > y) y = pos[i]; return y }
 const CELL = 6
 /** The squares that the triangles of a massing cover, seen from above. (x, z) is what its positions count from. */
 export function covers(list: { pos: ArrayLike<number>; index: ArrayLike<number> }[], x: number, z: number): number[] {
@@ -51,6 +53,9 @@ export const LIMIT = [150e3, 260e3, 400e3, 800e3]
 export const CALM = 150, HERE = 20
 /** Metres from which on a massing is left away. The map is 10 km long; from one end nobody makes out a house at the other through the haze. */
 export const SIGHT = 5000
+/** And a low one sooner: from this many of its heights on. It is then two or three pixels high, the same measure as for plants (src/veg/limits.ts). Railway tracks 4 km away are not worth thousands of triangles.
+ * But never before FLAT metres: a lawn or a lake's green cover has no height and is still seen from a flyover. */
+export const SEEN = 330, FLAT = 1500
 /** So what the rider comes nearer to has to stand before it is CALM metres away. Building takes a second or two and others may be before it in the line: metres, and seconds at the speed he nears it. */
 export const AHEAD = 20, SECS = 2
 /** He may turn at the next corner: a place to the side or behind counts as neared at this share of his speed. Without it 29 changes stood in the picture on 602 rides round the tube bridge, with it 19; the triangles stay the same. */
@@ -64,7 +69,7 @@ export function plan(all: Spot[], e: Eye, limit: number, now = 0): number {
   let sum = 0
   // How large its details are and how much of the picture they fill grow with nearness, so distance squared. The size of the place counts up to 40 m only: a foot bridge at 70 m
   // shows more than a block of 150 m at 100.
-  for (const s of all) { const d = Math.hypot(e.x - s.x, e.z - s.z) - s.r, g = (s.away = d, gap(s, e.x, e.z)), a = g < 20 ? 20 : g; s.gap = g; s.seen = sees(s, e); s.want = s.due = 0; s.score = Math.min(40, s.r) / (a * a) * (s.level ? KEEP : 1) * (s.seen ? 1 : UNSEEN); s.out = d > SIGHT + (s.out ? 0 : 200); if (!s.out) sum += s.far }
+  for (const s of all) { const d = Math.hypot(e.x - s.x, e.z - s.z) - s.r, g = (s.away = d, gap(s, e.x, e.z)), a = g < 20 ? 20 : g; s.gap = g; s.seen = sees(s, e); s.want = s.due = 0; s.score = Math.min(40, s.r) / (a * a) * (s.level ? KEEP : 1) * (s.seen ? 1 : UNSEEN); s.out = d > s.sight + (s.out ? 0 : 200); if (!s.out) sum += s.far }
   all.sort(better)
   // What the rules ask for, whatever its own reach says; seen or not, for the rider may turn into the next street.
   for (const s of all) {

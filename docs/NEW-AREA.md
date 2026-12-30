@@ -53,6 +53,7 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 |---|---|---|
 | `facts.py` | Lanes, widths, names, layers and bridges of roads; lanes that are steeper than usual; signals; levels that were measured; stations of the metro (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
 | `facts.py`, functions for what the lists cannot say | `hold` lays ground at a known height, such as a railway's bed; `below` says what roads must clear; `deck_more` adds to a flyover, for instance `held`: metres whose piers a landmark draws. Khanamet uses all three | `level` |
+| `facts.py`, `LAKES` | `{name of the lake in OpenStreetMap: water level}` in game metres (metres above sea less 560), where the radar map of 2011 to 2015 saw it dry or at another level. `laser.py make` prints the level of every lake by day. `known` can then lift roads beside it, `hold` can build a dam (Ameenpur does both) | `dem` |
 | `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places; `land(land)` changes the kinds of ground themselves | `polys` |
 | `readings.json`, `boards.json`, `laser.json`, `towers.json` | Floors, colours and shops of single buildings; shop boards; measured roofs; the shape of towers (`pipeline/section/buildings.py`) | `buildings` |
 | `traced.json` | Outlines of buildings that no map has, traced from the height map; see below | `buildings` |
@@ -75,6 +76,10 @@ Things that cost time in Chandanagar: a lane that the map calls a tunnel under a
 A height in OpenStreetMap that cannot belong to its own number of storeys is left out when the height map knows the house: one mapper in Yousufguda had written 90 m at houses of five floors.
 
 The street photos of [KartaView](https://kartaview.org) (CC BY-SA 4.0, looked at only) cover most main roads and are the best source for floors, colours and signs. Its interface is `api.kartaview.org`, pictures come from `cdn.kartaview.org`.
+
+[Mapillary](https://www.mapillary.com) (CC BY-SA 4.0, looked at only as well) has pictures where KartaView has none, for instance in Ameenpur. Its interface `graph.mapillary.com` needs a free key: `images?fields=id,computed_geometry,compass_angle,captured_at,thumb_2048_url&bbox=<west,south,east,north>`, in boxes of about 0.005 degrees.
+
+A border may lie exactly on the edge of a tile (Ameenpur against Chandanagar): the neighbour's tiles then stay as they are and `check` compares both edges.
 
 **Buildings that no map has.** Where much was built in the last years, OpenStreetMap and Overture are empty or still show the small houses of before (in Manikonda 0.5 km² of roofs were missing). After the bake has passed `tables`, `HYD_AREA=<id> HYD_WORLD=data/build/world data/.venv/bin/python pipeline/section/trace.py` finds them in the height map of 2023 and writes `traced.json`; bake again from `buildings`. The same command with `test` at its end traces houses that the map does have and tells how well that went. Place, size and height are good, corners are not. Outlines drawn by hand are left alone. Towers that the file gets wrong are drawn by hand in `readings.json` under `outlines`, and what is gone or drawn wrongly goes under `gone`. The script also takes viaducts, stations and roofs of landmarks for houses: look for traced outlines beside them and put these under `gone` too.
 

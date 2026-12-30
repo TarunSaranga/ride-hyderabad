@@ -62,9 +62,10 @@ No deep knowledge of the code needed.
 ## Tests that fail
 
 - `tests/build-detail.test.ts`, "every 7th building of the real city": ordinary buildings average more than 900 triangles near by.
-- `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s": 489,000 triangles at 17.435066, 78.383368 by the tube bridge (with Khanamet, 30 December 2026); the limit is 480,000. Which streets it rides changes with every section that is added, so it passes with some sets of sections and fails with others. Since 30 December 2026 the plan looks ahead to the sides too (`TURN` in `src/landmarks/plan.ts`), which does not change the triangles. Riding from every third main street within 1.8 km of the tube bridge still shows 19 changes nearer than 150 m on 602 rides (29 before), most of them at 25 m/s after a turn, so that part can fail too with another section.
 
-The automatic check leaves out these two by name (`.github/workflows/check.yml`). Whoever repairs one takes its name out there.
+The automatic check leaves it out by name (`.github/workflows/check.yml`). Whoever repairs it takes its name out there.
+
+**Close to its limit:** `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s", passes again since 30 December 2026 with 478,810 of 480,000 triangles at the crossing by the tube bridge (17.435066, 78.383368). Every section within 5 km adds the far models of its landmarks there, so keep those small. Which streets the test rides also changes with every section. For more room, the places around that crossing have to become lighter: Mindspace has 58,000 triangles in detail, the guide allows 45,000.
 
 ## Places
 
