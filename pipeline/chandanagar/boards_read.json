@@ -1,0 +1,47 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). by: who else has these words: text, a second reader on the same picture; twice, a photo of another day; list, the open list of places. Boards read by a person (boards.json) win.",
+"boards": [
+{
+"id": "g-5141_-5891",
+"x": -5139.5,
+"z": -5899.0,
+"name": "Spring Valley",
+"trade": "preschool",
+"floor": 0,
+"seen": "2018-12",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "vf55799a810",
+"x": -5458.79,
+"z": -6012.99,
+"name": "Apollo Pharmacy",
+"trade": "pharmacy",
+"floor": 0,
+"wide": 2.9,
+"seen": "2018-12",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356006084",
+"x": -5432.86,
+"z": -6064.29,
+"name": "Sri Ramdev Electricals",
+"trade": "electronics",
+"floor": 1,
+"wide": 5.0,
+"seen": "2019-01",
+"by": [
+"text"
+],
+"sure": "yes"
+}
+]
+}
