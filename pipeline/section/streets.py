@@ -3,6 +3,7 @@
 What was seen on the spot goes into pipeline/<area>/streets.json, all optional: "names" {road: [Telugu, English]} for the street signs, "places" [[Telugu, English, x, z]] (a road without
 a name gets the nearest one within a kilometre), "seen" [[kind, x, z, room in metres]], "trees" [[kind, x, z, size]], "rows" [[kind, [x, z], [x, z], step, size]],
 "along" [[kind, road, metres from its kerb (below 0: in the divider), step, size, [x0, z0, x1, z1]]] for trees all along a road, "pylons" [[[x, z], ...]] for a power line that the map lacks.
+"bare" [[[x, z], ...]] ground where no tree or bush stands but those of "trees" and "rows".
 What a landmark keeps free stands in data/dossier/clear/<landmark>.json: rings "plants" and "props" (nothing grows or stands there), "paved" (no grass either)."""
 import json, os, sys, zlib
 from pathlib import Path
@@ -79,6 +80,7 @@ def main():
     for kind, x, z, r in KNOWN.get('seen', []): t.seen(kind, x, z, r)
     power(t)
     t.transit(); t.streets(name_of(t)); t.write_props(); c('furniture')
+    t.clear += [Polygon(p) for p in KNOWN.get('bare', [])]
     for k, x, z, s in KNOWN.get('trees', []): t.plant(k, x, z, s, hand=True) or print('   no room for the', k, x, z)
     for k, a, b, step, s in KNOWN.get('rows', []):
         l = LineString([a, b])

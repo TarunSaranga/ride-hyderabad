@@ -1,5 +1,5 @@
 import type { Marks } from '../../people/marks'
-// Stair feet, platforms, ticket halls and the autos before the four Blue Line stations. Places come from the model (kit in this folder), who stands there from the photos in data/raw/photos/metro and docs/research/landmarks/metro-stations.md.
+// Stair feet, platforms, ticket halls and the autos before the Blue Line stations. Places come from the model (kit in this folder), who stands there from the photos in data/raw/photos/metro and docs/research/landmarks/metro-stations.md.
 // guess: all numbers. `y` is the level of the platform or the hall over the line of decks.json as baked on 24 December 2026; the marks lie on the measured axes.
 export const PEOPLE: Marks = {
   exit: [
@@ -18,6 +18,11 @@ export const PEOPLE: Marks = {
     { x: 1866.6, z: 135.2, h: 150, n: 6, note: 'Madhapur: foot of the stair, SW footpath, S end' },
     { x: 1894.3, z: 122.9, h: 150, n: 4, note: 'Madhapur: foot of the stair, NE footpath, S end' },
     { x: -569.9, z: -351.7, h: 179, n: 5, note: 'Raidurg: foot of the SE stair, before the porch' },
+    { x: 4669.8, z: 379.1, h: 201, n: 5, note: 'Yusufguda: foot of the stair, W footpath, S end' },
+    { x: 4690.3, z: 325.4, h: 21, n: 5, note: 'Yusufguda: foot of the stair, W footpath, middle' },
+    { x: 4715.5, z: 259.5, h: 21, n: 7, note: 'Yusufguda: foot of the stair, W footpath, N end' },
+    { x: 4716.1, z: 330.3, h: 201, n: 5, note: 'Yusufguda: foot of the stair, E footpath, middle' },
+    { x: 4738.9, z: 270.6, h: 21, n: 6, note: 'Yusufguda: foot of the stair, E footpath, N end' },
   ],
   wait: [
     { x: -607.0, z: -582.4, h: 269, n: 4, hours: [7, 23], note: 'Raidurg: waiting for an auto or a cab by the stair, E footpath, entrance C' },
@@ -60,6 +65,15 @@ export const PEOPLE: Marks = {
     { x: -587.8, z: -364.4, h: 37, n: 7, hours: [6, 23], note: 'Raidurg: tea at the stalls under the SE stair' },
     { x: -13.3, z: -1281.8, h: 51, n: 3, hours: [7, 22], note: 'HITEC City: at the food stall under the N stair' },
     { x: 494.1, z: -484.1, h: 248, n: 4, hours: [8, 22], note: 'Durgam Cheruvu: at the cafe stall' },
+    { x: 4718.7, z: 257.5, h: 111, n: 4, hours: [7, 23], note: 'Yusufguda: waiting for an auto or a cab by the stair, W footpath, N end' },
+    { x: 4737.8, z: 266.9, h: 291, n: 4, hours: [7, 23], note: 'Yusufguda: waiting for an auto or a cab by the stair, E footpath, N end' },
+    { x: 4699.3, z: 354.0, h: 291, n: 5, y: 5.89, hours: [6, 23], gap: 1.1, row: 21, note: 'Yusufguda: platform, before the yellow line' },
+    { x: 4710.1, z: 325.6, h: 291, n: 6, y: 5.89, hours: [6, 23], gap: 1.1, row: 21, note: 'Yusufguda: platform, before the yellow line' },
+    { x: 4722.3, z: 293.4, h: 291, n: 4, y: 5.89, hours: [6, 23], gap: 1.1, row: 21, note: 'Yusufguda: platform, before the yellow line' },
+    { x: 4686.8, z: 355.1, h: 111, n: 5, y: 5.89, hours: [6, 23], gap: 1.1, row: 21, note: 'Yusufguda: platform, before the yellow line' },
+    { x: 4697.6, z: 326.7, h: 111, n: 6, y: 5.89, hours: [6, 23], gap: 1.1, row: 21, note: 'Yusufguda: platform, before the yellow line' },
+    { x: 4709.9, z: 294.5, h: 111, n: 4, y: 5.89, hours: [6, 23], gap: 1.1, row: 21, note: 'Yusufguda: platform, before the yellow line' },
+    { x: 4709.9, z: 324.3, h: 291, n: 4, y: -0.79, hours: [7, 22], gap: 0.8, note: 'Yusufguda: at the ticket counter of the hall' },
   ],
   work: [
     { x: -621.3, z: -480.0, h: 179, n: 1, y: 42.61, hours: [6, 23], note: 'Raidurg: guard at the ticket gates of the hall' },
@@ -70,6 +84,8 @@ export const PEOPLE: Marks = {
     { x: -21.7, z: -1286.0, h: 321, n: 1, hours: [6, 23], note: 'HITEC City: guard in khaki beside the stair, N corner' },
     { x: 448.9, z: -596.1, h: 338, n: 1, hours: [6, 23], note: 'Durgam Cheruvu: guard in khaki beside the stair, NW entrance' },
     { x: 1824.4, z: -3.2, h: 330, n: 1, hours: [6, 23], note: 'Madhapur: guard in khaki beside the stair, NE entrance' },
+    { x: 4704.5, z: 333.5, h: 21, n: 1, y: -0.79, hours: [6, 23], note: 'Yusufguda: guard at the ticket gates of the hall' },
+    { x: 4715.7, z: 264.9, h: 21, n: 1, hours: [6, 23], note: 'Yusufguda: guard in khaki beside the stair, W footpath, N end' },
   ],
 }
 export const VEHICLES: Marks = {
@@ -82,6 +98,8 @@ export const VEHICLES: Marks = {
     { x: 532.0, z: -468.7, h: 158, n: 5, note: 'Durgam Cheruvu: autos at the E kerb after the stair' },
     { x: 1810.8, z: -10.3, h: 150, n: 6, note: 'Madhapur: autos at the NE kerb' },
     { x: 1873.6, z: 140.7, h: 330, n: 5, note: 'Madhapur: autos at the SW kerb after the stair' },
+    { x: 4721.7, z: 256.5, h: 21, n: 6, note: 'Yusufguda: autos at the W kerb after the N stair' },
+    { x: 4736.5, z: 263.2, h: 201, n: 5, note: 'Yusufguda: autos at the E kerb before the N stair' },
   ],
   twoWheelers: [
     { x: -585.7, z: -360.1, h: 37, n: 14, note: 'Raidurg: row before the kiosks under the SE stair, aerial picture of 2026' },

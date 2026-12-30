@@ -389,7 +389,7 @@ def beside_ramps(E, pos, c):
     bad = settle(E, pos, job, node)
     c('roads moved out from under ramps:', n, 'nodes moved', len(node), 'ends mended', bad)
 
-STATIONS = (854204711,)
+STATIONS = (854204711, *getattr(own('facts'), 'OVERHEAD', ()))      # stations over a road that are mapped as plain buildings; a section names its own in facts.py
 def squeeze(E, c):
     """Widths that really fit: never into a neighbouring carriageway, never into a mapped building."""
     B = []

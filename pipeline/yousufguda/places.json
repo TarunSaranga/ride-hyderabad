@@ -1,0 +1,184 @@
+{
+ "_": "Names of the map screen. Places and names: OpenStreetMap (src). Telugu: OpenStreetMap for the metro station and Krishnakanth Park, the others written from the English name.",
+ "places": [
+  {
+   "id": "metro-yusufguda",
+   "name": "Yusufguda metro",
+   "te": "యూసుఫ్‌గూడ మెట్రో",
+   "kind": "metro",
+   "x": 4706,
+   "z": 320,
+   "r": 80,
+   "src": "w635428048"
+  },
+  {
+   "id": "kvbr-stadium",
+   "name": "KVBR Indoor Stadium",
+   "te": "కోట్ల విజయభాస్కర రెడ్డి ఇండోర్ స్టేడియం",
+   "kind": "culture",
+   "x": 4625,
+   "z": 328,
+   "r": 70,
+   "src": "w417154055"
+  },
+  {
+   "id": "krishnakanth-park",
+   "name": "Krishnakanth Park",
+   "te": "కృష్ణకాంత్ పార్కు",
+   "kind": "park",
+   "x": 5014,
+   "z": -244,
+   "r": 200,
+   "src": "w108233467"
+  },
+  {
+   "id": "st-marys-college",
+   "name": "St. Mary's College",
+   "te": "సెయింట్ మేరీస్ కాలేజ్",
+   "kind": "school",
+   "x": 4639,
+   "z": 87,
+   "r": 60,
+   "src": "w356233785"
+  },
+  {
+   "id": "nimsme",
+   "name": "NI-MSME",
+   "te": "ఎన్ఐ-ఎంఎస్ఎంఈ",
+   "kind": "office",
+   "x": 4776,
+   "z": 67,
+   "r": 70,
+   "src": "w356233769"
+  },
+  {
+   "id": "mcrhrdi",
+   "name": "MCR HRD Institute",
+   "te": "మర్రి చెన్నారెడ్డి మానవ వనరుల అభివృద్ధి సంస్థ",
+   "kind": "office",
+   "x": 2761,
+   "z": -393,
+   "r": 150,
+   "src": "osm"
+  },
+  {
+   "id": "yousufguda-x",
+   "name": "Yousufguda Check Post",
+   "te": "యూసుఫ్‌గూడ చెక్ పోస్ట్",
+   "kind": "junction",
+   "x": 4790,
+   "z": 165,
+   "r": 60,
+   "src": "osm bus stop"
+  },
+  {
+   "id": "jh-urban-park",
+   "name": "Jubilee Hills Urban Park",
+   "te": "జూబ్లీ హిల్స్ అర్బన్ పార్క్",
+   "kind": "park",
+   "x": 3012,
+   "z": 248,
+   "r": 70,
+   "src": "osm"
+  },
+  {
+   "id": "obul-reddy-school",
+   "name": "P. Obul Reddy Public School",
+   "te": "పి. ఓబుల్ రెడ్డి పబ్లిక్ స్కూల్",
+   "kind": "school",
+   "x": 2881,
+   "z": 24,
+   "r": 80,
+   "src": "osm"
+  },
+  {
+   "id": "srivision",
+   "name": "Srivision Eye Hospital",
+   "te": "శ్రీవిజన్ కంటి ఆసుపత్రి",
+   "kind": "hospital",
+   "x": 3657,
+   "z": 391,
+   "r": 40,
+   "src": "w356459557"
+  },
+  {
+   "id": "pochamma-yousufguda",
+   "name": "Pochamma Temple",
+   "te": "పోచమ్మ దేవాలయం",
+   "kind": "temple",
+   "x": 4657,
+   "z": 405,
+   "r": 25,
+   "src": "street photo, February 2020 (KartaView 2080250)"
+  },
+  {
+   "id": "sai-baba-yousufguda",
+   "name": "Sai Baba Temple",
+   "te": "సాయి బాబా దేవాలయం",
+   "kind": "temple",
+   "x": 5177,
+   "z": -404,
+   "r": 30,
+   "src": "w356261439"
+  },
+  {
+   "id": "mosque-yousufguda",
+   "name": "Mosque",
+   "te": "మసీదు",
+   "kind": "mosque",
+   "x": 4822,
+   "z": 278,
+   "r": 30,
+   "src": "w740788798"
+  }
+ ],
+ "areas": [
+  {
+   "name": "Yousufguda",
+   "te": "యూసుఫ్‌గూడ",
+   "x": 4950,
+   "z": 80
+  },
+  {
+   "name": "Yousufguda Basti",
+   "te": "యూసుఫ్‌గూడ బస్తీ",
+   "x": 5240,
+   "z": 340
+  },
+  {
+   "name": "Jubilee Hills",
+   "te": "జూబ్లీ హిల్స్",
+   "x": 3250,
+   "z": 60
+  }
+ ],
+ "streets": {
+  "Yousufguda Main Road": "యూసుఫ్‌గూడ మెయిన్ రోడ్డు",
+  "Yousufguda Basti": "యూసుఫ్‌గూడ బస్తీ",
+  "Road No. 36, Jubilee Hills": "రోడ్ నం. 36, జూబ్లీ హిల్స్",
+  "Madhuranagar Main Road": "మధురానగర్ మెయిన్ రోడ్డు",
+  "Siddartha Nagar Road Number 3": "సిద్ధార్థ నగర్ రోడ్ నం. 3",
+  "Navodaya Colony Road": "నవోదయ కాలనీ రోడ్డు",
+  "Road No. 10": "రోడ్ నం. 10",
+  "Road No. 10A": "రోడ్ నం. 10A",
+  "Road No. 10B": "రోడ్ నం. 10B",
+  "Road No. 10C": "రోడ్ నం. 10C",
+  "Road No. 13": "రోడ్ నం. 13",
+  "Road No. 22": "రోడ్ నం. 22",
+  "Road No. 23": "రోడ్ నం. 23",
+  "Road No. 23A": "రోడ్ నం. 23A",
+  "Road No. 24": "రోడ్ నం. 24",
+  "Road No. 25": "రోడ్ నం. 25",
+  "Road No. 27": "రోడ్ నం. 27",
+  "Road No. 29": "రోడ్ నం. 29",
+  "Road No. 31": "రోడ్ నం. 31",
+  "Road No. 32": "రోడ్ నం. 32",
+  "Road No. 5": "రోడ్ నం. 5",
+  "Street No. 1": "వీధి నం. 1",
+  "Street No. 4": "వీధి నం. 4",
+  "Cross Road 6": "క్రాస్ రోడ్ 6",
+  "Cross Road 7": "క్రాస్ రోడ్ 7",
+  "Cross Road 8": "క్రాస్ రోడ్ 8",
+  "Cross Road 10": "క్రాస్ రోడ్ 10"
+ }
+}
