@@ -12,10 +12,10 @@ import shapely
 from shapely import LineString, Polygon, box
 import buildings_lib as lib
 import geo
+from deck_cross import SECTION, meets, says
 from section.stations import station
 
 PUB = Path(geo.ROOT, 'public/world'); BOX = box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1)
-SECTION = ('w', 'walk', 'median', 'paint', 'rail')
 LEAST = .1      # square metres on the road from which on a house is cut
 
 
@@ -26,15 +26,17 @@ def lanes():
 
 
 def decks(f, own, roads):
-    """A flyover that goes on next door gets the cross-section that deck_more in this section's facts.py gave it here (width, footpath, median, paint, railing), so that it does not change at the border. `f`: the neighbour's folder."""
+    """A flyover that goes on next door gets the cross-section that deck_more in this section's facts.py gave it here (width, footpath, median, paint, railing), so that it does not change at the border. `f`: the neighbour's folder.
+    The neighbour's ground keeps the old width until it is baked again; its bake then takes the new one from here by itself (deck_cross.py)."""
     if not (f / 'decks.json').exists(): return
-    L = json.loads((f / 'decks.json').read_text()); R = json.loads((f / 'roads.json').read_text()); n = 0; ends = lambda d: [(d['pts'][k][0], d['pts'][k][2]) for k in (0, -1)]
+    L = json.loads((f / 'decks.json').read_text()); R = json.loads((f / 'roads.json').read_text()); n = 0; wider = []
     for d in L:
-        o = next((o for o in own if o['name'] and o['name'] == d['name'] and o['kind'] == d['kind'] and any(np.hypot(p[0] - q[0], p[1] - q[1]) < 1 for p in ends(o) for q in ends(d))), None)
-        if not o or not any(o.get(k) for k in ('median', 'paint')) and not any(o['walk']) or all(o.get(k) == d.get(k) for k in SECTION): continue
+        o = next((o for o in own if meets(o, d)), None)
+        if not o or not says(o) or all(o.get(k) == d.get(k) for k in SECTION): continue
+        if o['w'] > d['w'] + .3: wider.append(d['id'])
         n += 1; d.update({k: o[k] for k in SECTION if k in o})
         for e in d.get('edges', []): R['edges'][e]['w'] = roads['edges'][o['edge']]['w']; R['edges'][e]['lanes'] = roads['edges'][o['edge']]['lanes']
-    if n: (f / 'decks.json').write_text(json.dumps(L, separators=(',', ':'), ensure_ascii=False)); (f / 'roads.json').write_text(json.dumps(R, separators=(',', ':'), ensure_ascii=False)); print(f'{f.name}: {n} flyovers go on with the cross-section they have here')
+    if n: (f / 'decks.json').write_text(json.dumps(L, separators=(',', ':'), ensure_ascii=False)); (f / 'roads.json').write_text(json.dumps(R, separators=(',', ':'), ensure_ascii=False)); print(f'{f.name}: {n} flyovers go on with the cross-section they have here', *([f'- where they come down there, kerbs of the old width stand in the lane (node tests/ride-edges.ts): bake {f.name} from polys and publish it:', *wider] if wider else []))
 
 
 def main():
