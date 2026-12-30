@@ -105,6 +105,8 @@ hall(1, 'w355654811 w355610737 w355610875 w355611399 w355611247 w355611411 w3556
 work = ('office', 'office_small'); say(work, 1, None, 'w355611270 w355610993 w355610727 w355611064 w359150998 w355636309'); say(work, 4, None, 'w355654815 w355635543 w355611114 w355610868')
 # The depots and the works for bus bodies: six bays of sheds side by side on the satellite picture, cream blocks of two floors with flat roofs behind the wall on Mapillary 192581145930344 and 377295910259840, 4 September 2018
 hall(1, 'v82cccb2670 v0cff1eb211 v8bdd94ac7b v737ac5b8c2 ve9c35368e0 vd77ada45b3 v62f432fed6 v970a4fecf2'); say(('office', 'institute'), 2, 2, 's-2402x-8237 s-2422x-8341 ve31d67f905 s-2372x-8204 vb3730975fc'); say(('office', 'institute'), 0, 3, 'vb74ffd38ea v980165c92c'); say(work, 1, None, 'v6d97bab73a')
+# GRIET's campus: the blocks inside the college's outline on the map (way 1043474630) are lecture halls and hostels, no flats. guess: the colour, for no street photograph shows them
+say(('school', 'institute'), 2, None, 's-1732x-9138 s-1940x-9147 s-1591x-9328 s-1978x-9181 s-1831x-9136 s-1938x-9127 s-1718x-9129 s-1758x-9129 s-1868x-9149 s-1977x-9044 s-2033x-9051 s-1965x-9142 w355676687 w355676836 w355676723 w355676924 w355676940 w355676858 v3d416cf8f3 v7d2d3b4449 vaebeff1f2d v26ff6c8c4d v2f1222d649 v10ed1fffa7 v14f5fe7391 v796a4d94dd v47e74aa7fb vc122057951 v2d14b5b96c vf4150ef2e7')
 # What models in src/landmarks stand for: canopies, temple with its shed, water tanks
 GONE += 'v2682abe69d w355726363 vc118c79c4c v489c33a916 s-3846x-8701 v0863358225 vf5c3a70d87 vb71afd49c5 s-3359x-8117 s-2700x-10236 v96108dd449'.split()
 

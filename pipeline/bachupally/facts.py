@@ -41,7 +41,8 @@ SPELL = {'K T R Colony Road No 5': 'KTR Colony Road No. 5', 'KTR Colony Number 2
 # Private drives that swing a few metres over the border and were mapped after Miyapur was built: they would end at its edge.
 CUT = {354533686, 354534676, 1200990149, 1200990150, 1459544909, 822434153}
 RING = {1459361796, 1459361798, 1459361799, 1459361801}        # the drive round the three towers of Candeur 40, 21 m over the border on the south side
-EDGE = -7327.                                                  # it turns back here instead, a road's width before the border
+EDGE = -7334.                                                  # it ends here instead: further on, the towers next door stand on its line
+WAYS.update({w: dict(w=3.8, fix=True) for w in RING})           # guess: a private drive one car and a half wide; Miyapur's outlines of the towers come up to it
 
 # Water by day on NASA's laser (section/laser.py make): 10.41 and 9.93 m in November 2022 and October 2024, 34.51 m in April 2026, 22.23 m in February 2021. The radar map of 2011 to 2015 saw other levels.
 LAKES = {'Kandi Kunta': 9.9, 'Achari Kunta Lake': 34.5, 'Rajivgandhi Nagar Pond': 22.2}
@@ -52,12 +53,17 @@ SIGNALS = [((-2203, -7520), 24, 'Bachupally Road and High Tension Line Road, Map
 
 def shape(E, pos, split, c):
     n = len(E); E = [e for e in E if e.get('given') or not CUT & set(e['ways']) or 822434153 in e['ways'] and LineString(e['p']).length > 120]; c('private drives over the border left out:', n - len(E))
-    ring = [e for e in E if RING & set(e['ways']) and not e.get('given')]; new = {}
-    for e in ring:      # ends of their own, or they would count as roads that go on next door
-        for k in 'ab':
-            if pos[e[k]][1] > EDGE - 1: new[e[k]] = ('ring', len(new)); pos[new[e[k]]] = np.array([pos[e[k]][0], EDGE])
-    for e in ring:
-        p = shapely.get_coordinates(LineString(e['p']).segmentize(4.)); p[:, 1] = np.minimum(p[:, 1], EDGE); e['p'] = p; e['a'], e['b'] = new.get(e['a'], e['a']), new.get(e['b'], e['b'])
+    out = []
+    for e in E:      # each piece north of the edge ends there, with ends of its own, or it would count as a road that goes on next door
+        if e.get('given') or not RING & set(e['ways']): out.append(e); continue
+        g = LineString(e['p']).segmentize(4.).intersection(shapely.box(-1e5, -1e5, 1e5, EDGE)); first, last = np.array(e['p'][0]), np.array(e['p'][-1])
+        for q in getattr(g, 'geoms', [g]):
+            if q.geom_type != 'LineString' or q.length < 8: continue
+            p, m = shapely.get_coordinates(q), dict(e); m['p'] = p
+            for k, at, was in (('a', p[0], first), ('b', p[-1], last)):
+                if np.hypot(*(at - was[:2])) > .01: m[k] = ('ring', len(pos)); pos[m[k]] = np.array(at)
+            out.append(m)
+    c('pieces of the drive round Candeur 40:', sum(bool(RING & set(e['ways'])) for e in out if not e.get('given'))); E = out
     for e in E:
         if e.get('given'): continue
         e['name'] = SPELL.get(e['name'], e['name'])

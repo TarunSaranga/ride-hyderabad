@@ -18,7 +18,7 @@
 - **Roads** (`facts.py`): widths and dividers of the main roads, the new link from KPHB to Mayuri Nagar, the concrete road north of Mayuri Nagar, one signal. Names that OpenStreetMap spells in several ways are made one.
 - **56 towers** (`seen.py` writes `towers.json`): Candeur Twins, NYLA by Team4, SMR Vinay City, Lakshmi's Emperia, Buddhas Virtue Heights, Landmark Towers, Fortune Green Homes Mayura, Dhivya @ Shakthi, ARK Towers, Hill County and others. Where a photo shows a tower its floors were counted and its colours seen; elsewhere the height map gives the height and the front is a guess (each entry says which).
 - **ARIA by Team4** is a building site: OpenStreetMap already has three towers of 48 floors, but a board of June 2025 says "coming soon", the project's registration runs to May 2031 ([Square Yards](https://www.squareyards.com/hyderabad-residential-property/team4-aria/343094/project)) and the satellite scene of 13 December 2026 shows pits.
-- **139 fronts and 22 shop boards** (`readings.json`, `boards.json`). The halls and laboratories of the industrial estate along Coca Cola Road are told apart by their roofs on the satellite picture.
+- **169 fronts and 22 shop boards** (`readings.json`, `boards.json`), 30 of them the blocks on GRIET's campus, which are lecture halls and hostels and no flats. The halls and laboratories of the industrial estate along Coca Cola Road are told apart by their roofs on the satellite picture.
 - **Power lines** (`src/landmarks/bachupally-power`): 34 towers. Eight stand in the divider of High Tension Line Road, as on the photos. Two lines along Bachupally Road are on no map; their towers were placed from the directions in which one drive shows them, to about 15 m.
 - **Models**: Sri Abhaya Anjaneya Swamy temple and a small shrine, the gate of Dhivya @ Shakthi, the bus depots Miyapur 1 and 2 with the blue gate, seven water tanks, three petrol stations (`docs/research/landmarks/`).
 - **Trees and hedges** along the main roads, black and white kerbs and a footpath along the link road (`streets.json`, `local.py`). Nowhere else was a footpath seen, only bare earth.
@@ -31,6 +31,8 @@
 - The form of the water tanks.
 
 ## Still missing or out of date
+- The private drive round the towers of Candeur 40 ends before the border: Miyapur's outlines of the towers stand on the rest of it.
+- A courtyard lane at (-1651, -7803) and a drive at (-1860, -8422) touch the towers beside them, as on the map.
 - The concrete blocks that divide Bachupally Road for 200 m near z -9400, and the large hoardings on single posts beside it.
 - The temple in the divider of High Tension Line Road near (-1173, -7684) and the golden statue near (-615, -7615).
 - GRIET, BVRIT, SLG Hospitals, Vignan School and D-Mart have their outlines, heights and names but no models of their own.

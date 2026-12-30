@@ -9,9 +9,9 @@ import { frame } from '../../areas/miyapur/geometry.ts'
  * standing on the front beam, a guard room of rough yellow stone with a white roof below it, a boom, grey wall. Sizes from the picture with the eye at 1.6 m and the road's edge from the map: +-0.7 m along, +-0.4 m in height.
  * guess: the depth from front to back, the back of the guard room.
  */
-const { world, align } = frame([-1626.9, -8373.2], 322)
+const { world, align } = frame([-1626.1, -8373.8], 322)
 const plain = (col: number, rough = 0.7) => ({ tex: TEX.plaster_clean, col, rough, age: 0.3 }), WHITE = 0xe4e2dc, BLUE = 0x2f6db0, MAROON = 0x7d3a36, STONE = { tex: TEX.granite_clad, col: 0x4a4246, rough: 0.5, age: 0.2 }
-const A = -12, B = 3.9, UNDER = 5.3, TOP = 5.75, D = 1.7, ROOM = [-11.6, -3.4] as const
+const A = -12, B = 4.5, UNDER = 5.3, TOP = 5.75, D = 1.7, ROOM = [-11.6, -3.4] as const
 const POSTS: readonly number[] = [-11.4, -8.6, -4.6, -3.6]
 function roof(m: Mesher, fine: boolean) {
   m.look(plain(WHITE)); for (const z of [-D, D]) m.box((A + B) / 2, UNDER, z, B - A, TOP - UNDER, 0.3, ''); for (const x of [A + 0.15, B - 0.15]) m.box(x, UNDER, 0, 0.3, TOP - UNDER, 2 * D - 0.3, 'ns')
@@ -33,7 +33,7 @@ function dress(m: Mesher) {
   m.look({ col: 0x8d9294, rough: 0.5, metal: 0.4 }); m.push().move(3.2, 0, -0.6).turn(-80); for (const y of [0.12, 0.7, 1.75]) m.box(-1.6, y, 0, 3.2, 0.06, 0.05, ''); for (let i = 0; i <= 16; i++) m.box(-i * 0.2, 0.12, 0, 0.03, 1.65, 0.03, 'bt'); m.pop()
 }
 const landmark: Landmark = {
-  id: 'dhivya-shakthi-gate', name: 'Gate of Dhivya @ Shakthi', at: [-1626.9, -8373.2], r: 17, reach: 240,
+  id: 'dhivya-shakthi-gate', name: 'Gate of Dhivya @ Shakthi', at: [-1626.1, -8373.8], r: 17, reach: 240,
   far: align(m => { roof(m, false); posts(m); const [a, b] = ROOM; m.look(plain(0xcdb482)); m.box((a + b) / 2, -0.6, -0.1, b - a, 3.4, 2.6, 'b') }), near: align(m => roof(m, true)), parts: [align(posts), align(room), align(dress)],
   solids(s, _, y) {
     const w = (a: [number, number], b: [number, number], h: number) => s.addWall(...world(a), ...world(b), y - 1, y + h), [a, b] = ROOM; w([a, 1.8], [b, 1.8], 3); w([b, 1.8], [b, -1.8], 3); w([b, -1.8], [a, -1.8], 3); w([a, -1.8], [a, 1.8], 3); w([6, 0.2], [28, 0.2], 1.9)

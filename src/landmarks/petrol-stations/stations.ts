@@ -44,7 +44,7 @@ export const GROUPS: readonly { id: string; name: string; at: P; r: number; list
   { id: 'fuel-miyapur-depot', name: 'HP station at the bus depots, Miyapur', at: [-2366, -8323], r: 34, list: [
     { id: 'v2682abe69d', brand: 'HP', x: -2366.2, z: -8322.8, f: 82, L: 11.5, W: 8.3, rows: 1, isl: 7, pumps: 2, slab: [9, 9, 8], board: [-2349, -8317], air: [-2371.5, -8315], src: 'node 8386169031; guess: the outline v2682abe69d of 4.7 m beside it is the canopy' }] },
   { id: 'fuel-nizampet', name: 'Indian Oil, Nizampet Road', at: [-850, -9356], r: 34, list: [
-    { id: 'w355726363', brand: 'IOC', x: -851.8, z: -9358.3, f: 274, L: 12.6, W: 8.6, rows: 1, isl: 7.5, pumps: 2, slab: [8, 8, 7], board: [-866.8, -9347.5], air: [-846.6, -9366.5], src: 'node 9887289842 and its lane loop, outline w355726363; place and size from the height map of 2023 (5.5 m)' }] },
+    { id: 'w355726363', brand: 'IOC', x: -851.8, z: -9358.3, f: 274, L: 12.6, W: 8.6, rows: 1, isl: 7.5, pumps: 2, slab: [8, 8, 7], board: [-859.5, -9343.5], air: [-846.6, -9366.5], src: 'node 9887289842 and its lane loop, outline w355726363; place and size from the height map of 2023 (5.5 m)' }] },
   { id: 'fuel-bachupally', name: 'Indian Oil, Bachupally Road', at: [-2934, -10206], r: 40, list: [
     { id: 'g-2936_-10207', brand: 'IOC', x: -2936.3, z: -10207.4, f: 116.5, L: 13, W: 23, rows: 2, isl: 8, pumps: 1, office: { u: -15, v: -9, w: 9, d: 5 }, slab: [19.5, 17, 14], board: [-2908.5, -10211], air: [-2941, -10216], src: 'node 13189937439 and its lane loop; canopy in the height map of 2023 (22 by 13 m, 6 m); orange band with the name, tall board and white office on Mapillary 478031303410550 and 3954414391294735, 4 September 2018; guess: pumps' }] },
 ]
