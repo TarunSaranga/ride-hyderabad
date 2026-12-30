@@ -1,0 +1,64 @@
+{
+ "id": "idpl-tanks",
+ "iouGate": false,
+ "osm": [
+  "way/356160025",
+  "way/356160028",
+  "way/356160026",
+  "way/356180514",
+  "way/356180513",
+  "way/356180511",
+  "way/356236292"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Seven water tanks: place and width",
+   "value": 7,
+   "evidence": "measured",
+   "source": "OpenStreetMap man_made=water_tower, ways 356160025, 356160028, 356160026, 356180514, 356180513, 356180511, 356236292"
+  },
+  {
+   "what": "Tank beside the main road: a wide tank on columns, streaky grey white, sand-coloured dome, railing",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "1515123225 and 1515123257, KartaView, 11 June 2022, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Its top",
+   "value": 16.6,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same two pictures; the height map of 2023 says 40 m there, which the pictures rule out"
+  },
+  {
+   "what": "Heights of the three wide ones",
+   "value": [
+    6.2,
+    7,
+    6.5
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Open Buildings 2.5D Temporal, 2023: low there, so reservoirs on the ground"
+  },
+  {
+   "what": "Heights of the other three",
+   "value": [
+    18,
+    16,
+    14
+   ],
+   "unit": "m",
+   "evidence": "guess"
+  },
+  {
+   "what": "Columns and colours of all but the first",
+   "value": "the usual forms in the city",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "no open photograph shows the six others"
+ ]
+}
