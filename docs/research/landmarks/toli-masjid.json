@@ -1,0 +1,102 @@
+{
+ "id": "toli-masjid",
+ "osm": [],
+ "iouGate": false,
+ "note": "OpenStreetMap has no outline of the mosque; place and plan come from Overture Maps (outline 48c53fab, 19 by 18 m with the bay of the prayer niche, and cbd2dc96, the court). Photos were looked at only.",
+ "parts": [
+  {
+   "name": "hall",
+   "local": [
+    [
+     5953.1,
+     6999.0
+    ],
+    [
+     5937.4,
+     6998.1
+    ],
+    [
+     5936.4,
+     7015.6
+    ],
+    [
+     5952.2,
+     7016.6
+    ]
+   ],
+   "height": 13.0,
+   "evidence": "estimated",
+   "source": "https://commons.wikimedia.org/wiki/File:Toli_Masjid_in_Hyderabad.jpg"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Year",
+   "value": "1082 of the Hijra, 1671 or 1672",
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Toli_Masjid"
+  },
+  {
+   "what": "Builder",
+   "value": "Musa Khan, chamberlain of Abdullah Qutb Shah, from his commission of one damri in the rupee on Mecca Masjid",
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Toli_Masjid"
+  },
+  {
+   "what": "Platform and steps",
+   "value": "A platform of 6 feet with steps on three sides, the hall 4 feet higher",
+   "evidence": "measured",
+   "source": "MIT Libraries, Dome, https://dome.mit.edu/handle/1721.3/36766 (its text only)"
+  },
+  {
+   "what": "Halls",
+   "value": "An outer hall with five arches, an inner one with three; three flat domes over the inner hall; a domed bay for the prayer niche",
+   "evidence": "measured",
+   "source": "MIT Libraries, Dome, the same text"
+  },
+  {
+   "what": "Distance between the axes of the minarets",
+   "value": 15.6,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "https://commons.wikimedia.org/wiki/File:Toli_Masjid_in_Hyderabad.jpg (camera solved from the photo: lens 18 mm, 22 m before the front, tilted up by 25.5 degrees); fits the mapped width of 18 m"
+  },
+  {
+   "what": "Height of the minarets over the floor of the hall",
+   "value": 22,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same photo, +-1 m; texts say 60 feet"
+  },
+  {
+   "what": "Three galleries on each minaret, their heights",
+   "value": "7.6 to 10.6 m, 13.1 to 15.4 m, 16.2 to 18.1 m over the floor",
+   "evidence": "estimated",
+   "source": "the same photo"
+  },
+  {
+   "what": "Front: arches, pierced stone, bulbs",
+   "value": "5 arches, 15 bays of pierced stone (13 screens, 2 open), 6 slender bulbs, black roundels in the spandrels",
+   "evidence": "counted",
+   "source": "https://commons.wikimedia.org/wiki/File:Jali_wall_and_Minarets_on_the_facade_of_Toli_Masjid.jpg"
+  },
+  {
+   "what": "Colours",
+   "value": "Cream and brown stucco, grey granite, black basalt; piers painted white; green iron grilles; a turquoise board in the middle arch",
+   "evidence": "measured",
+   "source": "https://commons.wikimedia.org/wiki/File:Entrance_arches_of_Toli_Masjid_5.jpg"
+  },
+  {
+   "what": "Sides and back",
+   "value": "plain plaster with blind arches, two stouter bulbs on the corners",
+   "evidence": "guess",
+   "source": "seen on no free photo; tops of the bulbs show on https://commons.wikimedia.org/wiki/File:Toli_Masjid_in_Hyderabad.jpg"
+  },
+  {
+   "what": "Tank for washing and the grave of Musa Khan",
+   "value": "in the court; their exact places",
+   "evidence": "guess",
+   "source": "texts name both; the map has a square of 7.5 m in the court"
+  }
+ ]
+}

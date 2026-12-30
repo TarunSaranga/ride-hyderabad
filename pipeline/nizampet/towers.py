@@ -25,7 +25,7 @@ OUTLINES = {'s-prathik-d': plan(354, -8629, 25, 56, 29, 5), 's-prathik-e': plan(
             's-courts-n': [[201.5, -8037.8], [382.9, -8033.1], [382.1, -8011], [201.6, -8013]], 's-courts-w': [[203.3, -8012.8], [235.6, -8012.6], [235.3, -7993.5], [203, -7992.8]], 's-courts-m': [[279.3, -8011.4], [305.6, -8011.7], [304.9, -7991.9], [278.7, -7992.2]],
             's-courts-e': [[350.8, -8010.8], [375.7, -8010.8], [375.1, -7990.2], [350.2, -7990.4]], 's-courts-s': [[212.6, -7992.6], [371.8, -7989.9], [371, -7964.8], [212.5, -7969.7]]}
 #: The map's outline that the five wings replace; small houses that stood where Prathik's blocks D to F are now
-GONE = ['r5314076', 'v56708d6e0e', 'v97e13dc421', 's-340x-8820', 's-227x-8799', 's-344x-9002', 'w845714172']      # the last four: roofs of two petrol stations, a water tank and a switchyard, which are models
+GONE = ['r5314076', 'v56708d6e0e', 'v97e13dc421', 's-340x-8820', 's-227x-8799', 's-344x-9002', 'w845714172', 'w845901080']      # the last five: roofs of three petrol stations, a water tank and a switchyard, which are models
 
 SMALL = lambda col, w=1.0: dict(sys='punched', col=col, win=[w, 1.3, .95], bay=2.9)
 STACK = lambda col, rail='bars': dict(sys='balcony', col=col, d=-1.2, veranda=dict(deep=1.2, rail=rail, col=col))

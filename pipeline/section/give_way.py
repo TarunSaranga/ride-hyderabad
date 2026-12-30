@@ -1,7 +1,7 @@
 """Houses that the sections next door built inside this one, up to 40 m past their border so that the last street had both its sides, know nothing of this section's lanes: here they are cut back
 to the edge of the road, by the same rule as the section's own houses.   HYD_AREA=<id> python pipeline/section/give_way.py      -> buildings/all.json of the neighbours
 
-Metro stations that a neighbour took for houses (stations.py) go as well.
+Metro stations that a neighbour took for houses (stations.py) go as well, and what this section names under "gone" in pipeline/<id>/readings.json because a model of its own stands there (the roof of a petrol station).
 
 `make.py publish` runs it. It may run again at any time; what is cut already stays as it is. The sections that were merged before this step existed (pull request 34) had not cut their neighbours' houses:
 it was run for all of them on 30 December 2026. After a change the baked light and the block files are made anew, as `publish` does (tools/bake-lightmap.mjs, `join.py finish`)."""
@@ -82,6 +82,7 @@ def whole(b, p, q, road):
 
 
 def main():
+    f = Path(geo.ROOT, 'pipeline', geo.AREA, 'readings.json'); model = set(json.loads(f.read_text()).get('gone', [])) if f.exists() else set()
     T = lanes(); own = [json.loads((PUB / 'areas' / geo.AREA / n).read_text()) for n in ('decks.json', 'roads.json')]
     for a in geo.AREAS['areas']:
         f = (PUB if a['id'] == 'hitec' else PUB / 'areas' / a['id']) / 'buildings/all.json'
@@ -90,7 +91,7 @@ def main():
         L = json.loads(f.read_text()); out, cut, gone = [], 0, 0
         for b in L:
             p = Polygon(b['p'])
-            if station(p) and b.get('lm') != 'metro-stations': gone += 1; continue
+            if station(p) and b.get('lm') != 'metro-stations' or b['id'] in model: gone += 1; continue
             near = T.query(p, predicate='intersects') if p.intersects(BOX.buffer(-1)) or BOX.buffer(12).contains(p.representative_point()) else []
             road = shapely.union_all(T.geometries[near]) if len(near) else None
             if road is None or p.intersection(road.buffer(-.25)).area < LEAST: out.append(b); continue
