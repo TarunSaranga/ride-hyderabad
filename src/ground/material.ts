@@ -211,7 +211,7 @@ export function groundMaterials(ctx: Ctx): GroundMats {
         If(kind.greaterThan(0.3), () => {      // maroon with a circle, ring or diamond in most squares of 3 m
           const g = vec2(vC.x, vC.y).mul(64 / 3).toVar(), cell = floor(g), rnd = fract(sin(vec4(cell.x.mul(12.9).add(cell.y.mul(78.2))).add(vec4(0, 2.1, 4.7, 7.9))).mul(437.5)).toVar(), d = abs(g.sub(cell).sub(0.5)).mul(2), r = mix(length(d), d.x.add(d.y), step(0.6, rnd.x)), aa = max(dist.mul(0.0012), 0.012)
           const hue = (h: any) => cos(vec3(0, 2.1, 4.2).add(h.mul(6.28))).mul(0.21).add(vec3(0.3, 0.27, 0.23)), shape = float(1).sub(smoothstep(float(0.86).sub(aa), float(0.86).add(aa), r)), core = float(1).sub(smoothstep(float(0.5).sub(aa), float(0.5).add(aa), r))
-          col.assign(mix(vec3(0.17, 0.028, 0.035), mix(hue(rnd.y), mix(hue(rnd.z), vec3(0.17, 0.028, 0.035), step(0.55, rnd.x)), core), shape.mul(step(0.3, rnd.w))).mul(dot(col, vec3(1.2)).add(0.25)))
+          col.assign(mix(vec3(0.1, 0.027, 0.028), mix(hue(rnd.y), mix(hue(rnd.z), vec3(0.1, 0.027, 0.028), step(0.55, rnd.x)), core), shape.mul(step(0.18, rnd.w))).mul(dot(col, vec3(1.2)).add(0.25)))
         })
       }).ElseIf(kind.lessThan(0.6), () => { col.mulAssign(warm) }).ElseIf(kind.lessThan(0.7), () => {      // scenes of 8 m on green, blue and ochre
         const g = vC.x.mul(64 / 8).toVar(), k = fract(sin(floor(g).mul(12.9)).mul(437.5)), hill = sin(g.mul(12.6)).mul(0.25).add(0.75)
