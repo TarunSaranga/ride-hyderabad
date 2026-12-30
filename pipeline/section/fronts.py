@@ -5,6 +5,7 @@
     <python with rapidocr> pipeline/section/fronts.py <area> words [part/of] a plain text reader looks at the same pictures, as a second witness for the boards
     data/.venv/bin/python pipeline/section/fronts.py <area> boards          -> pipeline/<area>/boards_read.json: boards that a second witness has too
     data/.venv/bin/python pipeline/section/fronts.py <area> make            (after boards) -> pipeline/<area>/fronts.json, which section/buildings.py takes after readings.json
+                                                                            Then look at the houses beside their photos: "struck" in fronts.json takes out by id what a photo does not show
     data/.venv/bin/python pipeline/section/fronts.py <area> check           how often the reading agrees with what a person read (readings.json, boards.json)
 
 Only facts leave the photos: storeys, the colour of the wall, what kind of front it is, the words on shop boards. Pictures and cut-outs stay in data/raw. The model: Qwen3-VL-4B-Instruct
@@ -227,7 +228,7 @@ def boards(*_):
             t = next((v for r, v in BRANDS if r.search(n)), None) or place and open_names.trade(place[3], place[2]) or open_names.trade({}, n) or next((v for r, v in PLAIN if r.search(n)), None)
             if not t: why['no trade in the words'] += 1; continue
             read_ = squash(' '.join(str(t) for _, a in L for t in a.get('boards') or [])) + ' ' + squash(' '.join(l[4] for q, _ in L for l in W.get(mark(q), [])))
-            name = place[2] if place and sum(w in read_ for w in open_names.fold(place[2]).split()) >= .6 * len(place[2].split()) else n      # the list may say more than the board does
+            name = place[2] if place and (same(n, place[2]) >= .9 or sum(w in read_ for w in open_names.fold(place[2]).split()) >= .6 * len(place[2].split())) else n      # the list may say more than the board does
             if name == n and all(w in LOOSE or w in open_names.PLACES or len(w) < 3 or any(q.fullmatch(w) for q, _ in open_names.SAYS) for w in open_names.fold(n).split()): why['no name of its own'] += 1; continue
             if any(same(name, d) >= .7 for d in done): continue
             if any(same(name, b['name']) >= .7 and (b.get('id') == i or math.hypot(b['x'] - X, b['z'] - Z) < 40) for b in hand): why['a person read it'] += 1; done.append(name); used.append(box); continue
@@ -248,12 +249,13 @@ def own_storeys():
 def make(*_):
     f = f'{ROOT}/pipeline/{AREA}/boards_read.json'; high = collections.Counter(); out = {}
     for b in json.load(open(f))['boards'] if os.path.exists(f) else (): high[b['id']] = max(high[b['id']], b['floor'])
+    g = f'{ROOT}/pipeline/{AREA}/fronts.json'; struck = json.load(open(g)).get('struck', []) if os.path.exists(g) else []
     for i, L in answers().items():
         r = judge(L, high[i])
-        if not r: continue
+        if not r or i in struck: continue
         c = paint(r['style'], r.get('wall')); r.update({'col': c[1]} if c else {}, **({'look': c[0]} if c and c[0] else {})); out[i] = r
-    note = "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). wall: colour in the reader's words, col and look the nearest paint of the building kit; seen: month of the newest photo; cuts: photos that showed the house. What a person read (readings.json) wins."
-    json.dump({'_': note, 'buildings': out}, open(f'{ROOT}/pipeline/{AREA}/fronts.json', 'w'), ensure_ascii=False, indent=0); print(len(out), 'houses read;', sum('col' in r for r in out.values()), 'with a colour;', dict(collections.Counter(r['style'] for r in out.values())))
+    note = "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). wall: colour in the reader's words, col and look the nearest paint of the building kit; seen: month of the newest photo; cuts: photos that showed the house. What a person read (readings.json) wins. struck: houses that a person took out, because their photos show something else; add ids by hand, they stay."
+    json.dump({'_': note, **({'struck': struck} if struck else {}), 'buildings': out}, open(g, 'w'), ensure_ascii=False, indent=0); print(len(out), 'houses read;', sum('col' in r for r in out.values()), 'with a colour;', dict(collections.Counter(r['style'] for r in out.values())))
 
 
 def check(*_):
