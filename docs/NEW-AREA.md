@@ -166,7 +166,7 @@ data/.venv/bin/python pipeline/section/make.py <id> publish
 
 `publish` takes the bake that is still in `data/build/world`. It has to be baked again only if a neighbour of yours changed. If the map has not grown since, it does not download anything.
 
-Places to visit go into `src/areas/<id>/places.json`, with one line for the file in `src/game/places.ts`, their names in `live/look.js` and their sources in `docs/research/places.md`. These lists, `src/game/awards.ts` and `credits/` are ordinary text: put your entries at the end, and keep both sides when they clash.
+Places to visit go into `src/areas/<id>/places.json`, with one line for the file in `src/game/places.ts`, their names in `live/look.js` and their sources in `docs/research/places.md`. A place needs a way there **and back** by the rules of the road: `node --test tests/game-places.test.ts` says early whether a section hangs on one-way roads that end in a part not built yet (Balanagar, Hussain Sagar); then its places wait until the neighbour is in. These lists, `src/game/awards.ts` and `credits/` are ordinary text: put your entries at the end, and keep both sides when they clash.
 
 One pull request at a time can be merged this way; the next one runs the three commands again. That is about five minutes of computer time and no thinking.
 
