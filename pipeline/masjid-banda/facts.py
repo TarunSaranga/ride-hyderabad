@@ -32,6 +32,11 @@ NORTH, SOUTH = (1292551587, 1292551589), (1457074691, 1457074693)
 WAYS = {1359244978: dict(lanes=2, w=8.), 1422029376: dict(lanes=2, w=8.), 105576153: dict(lanes=2, w=8.), 105576152: dict(lanes=2, w=8.6)}
 
 
+# Gachibowli's ground was made without the laser and lies 5 m too high where Old Bombay Road comes in (37.5 at the border, the laser has 32 to 33 on both sides of it). The step has to go somewhere: without the
+# laser points of the last metres the road climbs it over 200 m instead of 60.
+NO_LASER = [(-4850, -2420, 130)]
+
+
 def lane(E, pos, split, c):
     """The underpass becomes one piece with 40 m of its slopes on the north side; the two halves of the road come together where the slope begins."""
     mine = lambda ways: [e for e in E if set(ways) & set(e['ways']) and not e.get('given')]

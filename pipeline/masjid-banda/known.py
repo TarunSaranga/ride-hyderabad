@@ -54,6 +54,8 @@ for k, (x, z) in enumerate(((-5606, -4030), (-5612, -3973), (-5611, -3917), (-56
     OUT[f'gopi_{k+1}'] = slab(x, z, 1, 55, 33)
     tower(f'gopi_{k+1}', '', 45, 140., flats('#d3cdc6', '#a79c94', '#6d6a69', rail='glass'), dict(h='estimated', floors='guess', plan='measured', sides='estimated'), ['Mapillary 516717324638217', 'Sentinel-2', 'Open Buildings 2.5D 2023'], crown=dict(type='frame', h=4.5, col='#d3cdc6'),
           night=dict(lit=.3 if k < 3 else .06))
+# Two overhead water tanks (src/landmarks/masjid-banda-tanks)
+GONE += ['v06bdc6b836', 's-5630x-5195', 'w793420287']
 GONE += ['w1591812390', 's-5596x-4024', 's-5613x-3972', 's-5612x-3918', 's-5590x-3867', 's-5614x-3947', 's-5630x-4026', 'v057f155f0f', 'w416848970']
 
 # ---- SMR Vinay Iconia ------------------------------------------------------------------------------------------------------------------------------------
