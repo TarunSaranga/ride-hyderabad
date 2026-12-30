@@ -11,6 +11,8 @@
 | Height of the viaduct and of the flyover | The same laser: nine crossings, 2019 to 2024 (`survey()` in `facts.py`) |
 | Stations, foot bridge, Lulu Mall, Manjeera's towers, fronts and colours | Street photos on Mapillary (2018 to 2026) and KartaView (24 October 2024, 28 August 2025), both CC BY-SA 4.0. Only facts were read; no picture is in the game |
 
+**Names of shops.** 675 shops carry a real name: the boards read here, OpenStreetMap, and Overture's open list of places (`pipeline/open_names.py`), which gives the right block and not always the right door. Trees stand where the canopy map of 1 m shows crowns, and of the 29 bus stops 17 come from TGSRTC's timetable alone.
+
 **Buildings on no map.** `pipeline/section/trace.py` drew the outlines of roofs that stand in the height map of 2023 but on no map (`traced.json`). Place, size and height are good to a few metres, corners are not.
 
 ## Set by hand
@@ -20,6 +22,7 @@
 - **Flyover**: three lanes each way on one deck with a low painted kerb between them, opened in April 2019.
 - **House fronts** (`readings.json`, 102 houses) and **shop boards** (`boards.json`, 54) were read by eye on street photos that `pipeline/section/photos.py` cut out and put on their houses: Vijay Textiles, JC Brothers, Joyalukkas, Chutneys, Adishwar and the streets of small shops in Phases 1 and 6. Each board has the month of its photo.
 - **Two petrol stations** on NH 65 (`src/landmarks/petrol-stations/stations.ts`, group `fuel-kphb`): IndianOil at JNTU, its canopy measured on three photos, and Bharat Petroleum on the north side.
+- **Edges of the streets** (`edges.json`): on strips of road seen from above, made by `pipeline/section/edges.py` from the same photos, 216 pieces of road show hardly any paved footpath. High Tension Line Road, Medak Road and the streets of the phases have bare earth beside them.
 - **Bare earth** round the two stations and the row of foxtail palms in front of Manjeera Majestic (`streets.json`), as on the photos.
 - **Six models**: `metro-jntu`, `metro-kphb`, `kphb-footbridge`, `lulu-mall`, `manjeera-trinity`, `manjeera-majestic` in `docs/research/landmarks/`. The cameras of the photos were solved on numbered piers of the viaduct and on known corners; the fronts were then measured on the straightened pictures, to about half a metre.
 
