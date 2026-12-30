@@ -1,0 +1,49 @@
+{
+ "id": "mantra-mall",
+ "osm": [
+  "way/1122014051"
+ ],
+ "parts": [
+  {
+   "name": "Mall",
+   "osm": "way/1122014051"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Outline",
+   "value": "As mapped",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/1122014051"
+  },
+  {
+   "what": "Height of the roof edge",
+   "value": 32.6,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) 1165688343912894 and 1942405879265862 (13 June 2020), five corners of the mapped outline sighted, 28 to 34.5 m; the height map of 2023 has 37.9 m with what stands on the roof"
+  },
+  {
+   "what": "Front",
+   "value": "cream stone without windows from 17.3 m up, a brown ledge at 16.3 and 11 m, dark grey panels and glass between them",
+   "evidence": "measured",
+   "source": "the same photos"
+  },
+  {
+   "what": "Boards",
+   "value": "pantaloons, CENTRO, Cinépolis, max, MANTRA, TRENDS, easybuy and two tall posters, as they hung on 13 June 2020; in plain letters",
+   "evidence": "counted",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) 1165688343912894, 951331838974254, 300781798264054, 333543875155939"
+  },
+  {
+   "what": "Two lowest floors, back",
+   "value": "shops behind columns; plain walls with small windows",
+   "evidence": "guess",
+   "source": "sheds stood before them; the back is seen from 145 m"
+  }
+ ],
+ "unknown": [
+  "two lowest floors",
+  "posters today"
+ ]
+}

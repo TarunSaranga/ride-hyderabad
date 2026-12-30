@@ -1,0 +1,309 @@
+{
+ "_": "Written by pipeline/nizampet/towers.py. Read by eye on street photos of Mapillary and KartaView (CC BY-SA 4.0, looked at only), each put on its house by pipeline/section/photos.py. x, z: the front, good to 3 to 8 m. Only boards whose name could be read. Telugu written from the English name. guess: shops change; those of 2020 and 2021 may have gone.",
+ "boards": [
+  {
+   "id": "w865332013",
+   "x": 1431,
+   "z": -9366,
+   "name": "Gismat",
+   "te": "గిస్మత్",
+   "kind": "amenity=restaurant",
+   "floor": 1,
+   "wide": 6,
+   "colors": [
+    "black",
+    "yellow"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w865332013",
+   "x": 1433,
+   "z": -9356,
+   "name": "Jaguar Gym",
+   "te": "జాగ్వార్ జిమ్",
+   "kind": "leisure=fitness_centre",
+   "floor": 3,
+   "wide": 7,
+   "colors": [
+    "black",
+    "red"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w865332013",
+   "x": 1430,
+   "z": -9374,
+   "name": "Green Trends",
+   "te": "గ్రీన్ ట్రెండ్స్",
+   "kind": "shop=hairdresser",
+   "floor": 2,
+   "wide": 6,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "s1280x-9721",
+   "x": 1272,
+   "z": -9722,
+   "name": "ICICI Bank",
+   "te": "ఐసిఐసిఐ బ్యాంక్",
+   "kind": "amenity=bank",
+   "floor": 0,
+   "wide": 5.0,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w355924449",
+   "x": 1273,
+   "z": -9738,
+   "name": "Orient Mobile World",
+   "te": "ఓరియంట్ మొబైల్ వరల్డ్",
+   "kind": "shop=mobile_phone",
+   "floor": 0,
+   "wide": 5.0,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w355688085",
+   "x": 1427,
+   "z": -8892,
+   "name": "Bajrang Jewellers",
+   "te": "బజరంగ్ జ్యువెలర్స్",
+   "kind": "shop=jewelry",
+   "floor": 1,
+   "wide": 8,
+   "colors": [
+    "beige",
+    "maroon"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w355678978",
+   "x": 1424,
+   "z": -8641,
+   "name": "Cera",
+   "te": "సెరా",
+   "kind": "shop=bathroom_furnishing",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w355678981",
+   "x": 1424,
+   "z": -8608,
+   "name": "MK Dental",
+   "te": "ఎంకే డెంటల్",
+   "kind": "amenity=dentist",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w845709418",
+   "x": 1534,
+   "z": -8495,
+   "name": "Tirumala Furnitures",
+   "te": "తిరుమల ఫర్నిచర్స్",
+   "kind": "shop=furniture",
+   "floor": 1,
+   "wide": 14,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w845709418",
+   "x": 1534,
+   "z": -8490,
+   "name": "Kurlon Home",
+   "te": "కుర్లాన్ హోమ్",
+   "kind": "shop=furniture",
+   "floor": 3,
+   "wide": 10,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "s1544x-8524",
+   "x": 1538,
+   "z": -8524,
+   "name": "Titan",
+   "te": "టైటాన్",
+   "kind": "shop=watches",
+   "floor": 0,
+   "wide": 5.0,
+   "colors": [
+    "white",
+    "black"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w847478236",
+   "x": 1488,
+   "z": -8551,
+   "name": "Mana Bazar",
+   "te": "మన బజార్",
+   "kind": "shop=supermarket",
+   "floor": 1,
+   "wide": 8,
+   "colors": [
+    "teal",
+    "white"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "w847478237",
+   "x": 1462,
+   "z": -8549,
+   "name": "Trends Footwear",
+   "te": "ట్రెండ్స్ ఫుట్‌వేర్",
+   "kind": "shop=shoes",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "s1437x-8976",
+   "x": 1430,
+   "z": -8976,
+   "name": "Pro Kidz",
+   "te": "ప్రో కిడ్జ్",
+   "kind": "shop=clothes",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2026-04",
+   "sure": "yes"
+  },
+  {
+   "id": "s-22x-8535",
+   "x": -30,
+   "z": -8536,
+   "name": "Vijetha Supermarket",
+   "te": "విజేత సూపర్ మార్కెట్",
+   "kind": "shop=supermarket",
+   "floor": 0,
+   "wide": 9,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "v62a2897552",
+   "x": 176,
+   "z": -7986,
+   "name": "CMR",
+   "te": "సీఎంఆర్",
+   "kind": "shop=clothes",
+   "floor": 1,
+   "wide": 8,
+   "colors": [
+    "maroon",
+    "yellow"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "s2112x-8047",
+   "x": 2116,
+   "z": -8041,
+   "name": "Jai Bhavani Kirana & General Store",
+   "te": "జై భవాని కిరాణా & జనరల్ స్టోర్",
+   "kind": "shop=convenience",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "yellow",
+    "red"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356016054",
+   "x": 2541,
+   "z": -8011,
+   "name": "Mateswari Electricals",
+   "te": "మాతేశ్వరి ఎలక్ట్రికల్స్",
+   "kind": "shop=electrical",
+   "floor": 0,
+   "wide": 5.0,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  },
+  {
+   "id": "ve5e4232c2b",
+   "x": 2502,
+   "z": -8090,
+   "name": "New Popular Chicken & Mutton",
+   "te": "న్యూ పాపులర్ చికెన్ & మటన్",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "wide": 5.0,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2021-02",
+   "sure": "yes"
+  }
+ ]
+}

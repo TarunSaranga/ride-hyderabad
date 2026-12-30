@@ -1,15 +1,15 @@
 """Water hyacinth on the IDL lake and Kamuni Cheruvu: where the satellite saw plants on the water on 7 April 2026 (Sentinel-2, 10 m a pixel; open water is nearly black in the near infrared, plants and wet silt are not).     HYD_AREA=moosapet python pipeline/moosapet/mats.py   -> mats.json
-For another section: HYD_AREA=<id> python pipeline/moosapet/mats.py '<name of the water>' ... after its step `dem`; it goes into pipeline/<id>/mats.json.
+For another section: HYD_AREA=<id> python pipeline/moosapet/mats.py '<name of the water>' ... after its step `dem`; it goes into pipeline/<id>/mats.json. DAY=2026-12-13 before it takes the other scene.
 The beds drift with the wind and are cleared before each Ganesh festival (telanganatoday.com, September 2026), so this is one day in spring; guess: that it stands for the year."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from geo import *
 import shapely
 from scipy.ndimage import gaussian_filter, map_coordinates
-LAKES, S, LIMIT = tuple(sys.argv[1:]) or ('IDPL Tank', 'Kamuni Cheruvu'), 4., 1350.
+DAY = os.environ.get('DAY', '2026-04-07'); LAKES, S, LIMIT = tuple(sys.argv[1:]) or ('IDPL Tank', 'Kamuni Cheruvu'), 4., 1350.
 
 if __name__ == '__main__':
-    s = np.load(f'{RAW}/sat/s2_2026-04-07.npz'); v = s['B08'].astype(float); out = {}
+    s = np.load(f'{RAW}/sat/s2_{DAY}.npz'); v = s['B08'].astype(float); out = {}
     for w in load('dem')['water']:
         if w['name'] not in LAKES: continue
         x0, z0, x1, z1 = w['poly'].bounds; x, z = np.meshgrid(np.arange(x0, x1, S) + S / 2, np.arange(z0, z1, S) + S / 2); q = gaussian_filter(map_coordinates(v, [(z - TZ0) / STEP, (x - TX0) / STEP], order=1), 1.2) > LIMIT
