@@ -1,0 +1,30 @@
+{
+ "id": "taramati-baradari",
+ "iouGate": false,
+ "osm": ["way/356488495"],
+ "parts": [ {"name": "restaurant", "by": "taramati-front", "osm": "way/356488495", "height": 5.5, "evidence": "estimated", "source": "Mapillary, 13 June 2020: arcade and parapet about 5.5 m over the drive"} ],
+ "facts": [
+  {"what": "Place and size of the terrace, 44.5 m square, turned 4.3 degrees", "value": 44.5, "unit": "m", "evidence": "measured", "source": "https://www.openstreetmap.org/way/356488341"},
+  {"what": "Pavilion, east to west and north to south", "value": [17.2, 15.2], "unit": "m", "evidence": "measured", "source": "four Mapillary photos of 13 June 2020 solved together with their cameras (CC BY-SA 4.0, looked at only); good to .5 m, its place on the terrace to 3 m"},
+  {"what": "Heights above the sea: top of the parapet, cornice, floor, terrace, foot of the lower arches", "value": [535.95, 534.75, 530.6, 529.4, 524.35], "unit": "m", "evidence": "measured", "source": "the same solution, and the near photos below for the 1.2 m of the stone base; good to .5 m for the pavilion, to 1 m for the terrace and the lower arches"},
+  {"what": "Pointed arches on every side seen (north, east, west): a wide one at each corner, a middling one between two narrow ones, each set back twice in a flat panel", "value": 5, "evidence": "counted", "source": "Wikimedia Commons, Taramati_Baradari_0001.jpg and 0002.jpg (18 June 2017), Taramathi_Baramathi.jpg (6 June 2020), looked at only"},
+  {"what": "Openings of the east and west side from the outside in: 2.3, 1.45, 2.0 m; their points 3 m over the floor", "value": [2.3, 1.45, 2.0], "unit": "m", "evidence": "measured", "source": "the street photos; Wikimedia Commons, Taramati_Baradari_0001.jpg and 0002.jpg (18 June 2017), Taramathi_Baramathi.jpg (6 June 2020), looked at only"},
+  {"what": "Doorways of the pavilion", "value": 12, "evidence": "counted", "source": "https://en.wikipedia.org/wiki/Taramati_Baradari"},
+  {"what": "Stone base of the pavilion with five steps before the middle of a side, white boxes with floodlights round it, pale pink plaster, some 22 pierced arches in the parapet of a side", "value": 5, "evidence": "counted", "source": "Wikimedia Commons, Taramati_Baradari_0001.jpg and 0002.jpg (18 June 2017), Taramathi_Baramathi.jpg (6 June 2020), looked at only"},
+  {"what": "Gallery in the northern side of the terrace, broad arches of about 3 m. It stood there in 1924 with some eight arches and was built anew in 2006", "value": 2006, "evidence": "counted", "source": "Wikimedia Commons, Taramati_Baradari_1924.jpg; https://dome.mit.edu/handle/1721.3/36816 (caption); width and number from the street photos, set back to the edge of the terrace"},
+  {"what": "Broad stairs of pink granite up to a pierced parapet, older steps on both sides", "value": 1, "evidence": "counted", "source": "Wikimedia Commons, Steps_2.jpg, looked at only"},
+  {"what": "Restaurant, 23.7 by 32.8 m", "value": [23.7, 32.8], "unit": "m", "evidence": "measured", "source": "https://www.openstreetmap.org/way/356488495"},
+  {"what": "White steel hoops before the restaurant: distance and height", "value": [4.0, 4.5], "unit": "m", "evidence": "measured", "source": "Mapillary, 13 June 2020, crossed from three photos"},
+  {"what": "Boards: TARAMATI CULTURAL CENTRE, KARIMNAGAR DAIRY, HARITHA RESTAURANT, RESTAURANT IS OPEN FOR PUBLIC, the list board of the tourism office", "value": 5, "evidence": "counted", "source": "Mapillary, 13 June 2020"},
+  {"what": "Long cream wall by the road with blind arches and a pierced parapet: height at its western end", "value": 5.6, "unit": "m", "evidence": "estimated", "source": "Mapillary, 13 June 2020; good to 1 m"},
+  {"what": "Open air theatre for 1,600, hall for 500, banquet hall for 250", "value": [1600, 500, 250], "evidence": "counted", "source": "https://en.wikipedia.org/wiki/Taramati_Baradari"}
+ ],
+ "unknown": [
+  "The south side of the pavilion and the inner hall: built like the other sides, with a square hall behind three arches a side",
+  "The north-eastern corner of the terrace: drawn 1.8 m lower, since the old photo and the street photos show no wall of full height there",
+  "The banquet hall, the open air theatre and the pool behind the hill: drawn as plain houses from the map",
+  "How deep the steps are and where exactly the stairs begin",
+  "Three sides of the restaurant",
+  "Painted since 2020: the photos of the front are of June 2020"
+ ]
+}

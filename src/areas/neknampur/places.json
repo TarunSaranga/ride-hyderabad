@@ -1,0 +1,5 @@
+[
+  {"id": "taramati-baradari", "name": "Taramati Baradari", "te": "తారామతి బారాదరి", "kind": "culture", "x": -415, "z": 6783, "r": 40, "src": "w356488341", "fact": "Twelve doorways let the wind blow through this pavilion. Legend says that the prince heard Taramati sing here as far away as the fort."},
+  {"id": "premamati-mosque", "name": "Premamati Mosque", "te": "ప్రేమామతి మసీదు", "kind": "culture", "x": -330, "z": 6470, "r": 40, "src": "w356512769", "fact": "Ten flat domes are hidden inside its roof. It was the small forerunner of the Makkah Masjid in the old city."},
+  {"id": "neknampur-lake", "name": "Neknampur Lake, Pedda Cheruvu", "te": "పెద్ద చెరువు", "kind": "lake", "x": -797, "z": 6100, "r": 40, "src": "w238310640", "fact": "Neknam Khan, a courtier, had this lake built. Since 2017 a floating island of plants has helped to clean its water."}
+]
