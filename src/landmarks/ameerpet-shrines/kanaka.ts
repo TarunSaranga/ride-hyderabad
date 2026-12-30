@@ -32,11 +32,11 @@ function temple(m: Mesher, fine: boolean) {
   })
 }
 /** An arched niche with painted columns, a dark ground and a goddess on a lion in simple shapes. Middle x, foot y, front z, half width, height. */
-function niche(m: Mesher, x: number, y: number, z: number, r: number, h: number, fine: boolean) {
-  const P = [0x6f9fae, 0xb0508c, 0xd07ba8], s = y + h - r, n = fine ? 12 : 6; m.look({ col: 0x4a1f24, rough: .9 }).box(x, y, z - .35, r * 1.7, h - r * .3, .1, 'nb')
+export function niche(m: Mesher, x: number, y: number, z: number, r: number, h: number, fine: boolean, P = [0x6f9fae, 0xb0508c, 0xd07ba8], ground = 0x4a1f24, rider = true) {
+  const s = y + h - r, n = fine ? 12 : 6; m.look({ col: ground, rough: .9 }).box(x, y, z - .35, r * 1.7, h - r * .3, .1, 'nb')
   for (const d of [-1, 1]) for (let i = 0; i < 4; i++) m.look({ col: P[i % 3], rough: .7 }).box(x + d * r * .92, y + i * (s - y) / 4, z - .15, r * .24, (s - y) / 4, .4, 'nb')
   for (let k = 0; k < 3; k++) { const a = r * (.8 + k * .11), b = r * (.91 + k * .11); m.look({ col: P[(k + 1) % 3], rough: .7 }); for (let i = 0; i < n; i++) { const t = Math.PI * i / n, u = Math.PI * (i + 1) / n, f = z + .02 + k * .02; m.quad([x + a * Math.cos(t), s + a * Math.sin(t), f], [x + b * Math.cos(t), s + b * Math.sin(t), f], [x + b * Math.cos(u), s + b * Math.sin(u), f], [x + a * Math.cos(u), s + a * Math.sin(u), f]) } }
-  if (!fine) return; const q = r / 1.75; m.look({ col: 0xcf9540, rough: .6 }); m.box(x, y + .75 * q, z - .12, 1.5 * q, .5 * q, .36 * q, ''); m.lathe(x - .95 * q, y + .95 * q, z - .1, [[.1, 0], [.3 * q, .15 * q], [.26 * q, .45 * q], [.05, .6 * q]], 8); for (const u of [-.6, -.35, .35, .6]) m.box(x + u * q, y + .1, z - .12, .14 * q, .7 * q, .16 * q, 'b')
+  if (!fine) return; const q = r / 1.75; if (rider) { m.look({ col: 0xcf9540, rough: .6 }); m.box(x, y + .75 * q, z - .12, 1.5 * q, .5 * q, .36 * q, ''); m.lathe(x - .95 * q, y + .95 * q, z - .1, [[.1, 0], [.3 * q, .15 * q], [.26 * q, .45 * q], [.05, .6 * q]], 8); for (const u of [-.6, -.35, .35, .6]) m.box(x + u * q, y + .1, z - .12, .14 * q, .7 * q, .16 * q, 'b') }
   m.look({ col: 0xb8447c, rough: .7 }); m.lathe(x, y + 1.2 * q, z - .1, [[.34 * q, 0], [.3 * q, .3 * q], [.2 * q, .7 * q], [.05, .9 * q]], 8); m.look({ col: 0xd8a37c, rough: .7 }).lathe(x, y + 2.05 * q, z - .1, [[.04, 0], [.15 * q, .12 * q], [.13 * q, .3 * q], [.03, .38 * q]], 8); m.look({ col: 0xd9b04a, rough: .4, metal: .5 }).lathe(x, y + 2.36 * q, z - .1, [[.16 * q, 0], [.12 * q, .16 * q], [.02, .36 * q]], 8)
 }
 export const kanaka: Landmark = { id: 'kanaka-durga-temple', name: 'Sri Kanaka Durga Temple, Ameerpet', at: AT, r: 18, reach: 200, far: inWorld(AT, m => temple(m, false)), near: inWorld(AT, m => temple(m, true)), solids: s => walls(s, shift([...HALL, HALL[0]], .4).slice(0, 5), DOWN, EAVE + 6) }
