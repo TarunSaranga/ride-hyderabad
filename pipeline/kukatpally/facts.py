@@ -92,3 +92,23 @@ def shape(E, pos, split, c):
     # Divided roads, read on street photos (+-.5 m): Vivekananda Nagar Road, blocks with a railing, 2019; Gajularamaram Road, a planter as high as a table, October 2025. guess: NTR Nagar Road like it, the road to Jagathgiri Gutta like the first
     return spread(E, pos, c, [dict(names=('Vivekananda Nagar Road',), w=7.2, lanes=2, median=.9), dict(names=('Gajularamaram Road',), w=7.4, lanes=2, median=2.), dict(names=('NTR Nagar Road',), w=7., lanes=2, median=1.5),
                               dict(names=('Kukatpally-Jagathgiri Gutta Road',), w=7.2, lanes=2, median=1.)])
+
+BUND, SHORE = 8.6, 129523142
+def hold(E, goal, wr, near):
+    """The bund of Yellamma Kunta falls to Gajularamaram Road. The common rule keeps 40 m of ground round a lake over its water; here the road runs 15 to 45 m from the shore and 1 to 1.5 m below the water, as the laser of December 2021 has it: bund 8.9, water 7.0,
+    road 6.0, ground beside the road 5.3 to 6.3. The bund is 9 m wide and falls by 1 in 2.2; from the lane to the petrol station the ground falls evenly to the road."""
+    import numpy as np, shapely
+    from shapely import LineString, Polygon
+    from geo import NX, NZ, STEP, TX0, TZ0, load_osm, way_xz
+    lake = next(Polygon(way_xz(w)) for w in load_osm('land') if w['id'] == SHORE); box = shapely.box(2560, -7215, 2800, -6870)
+    js, is_ = np.s_[max(0, int((-7215 - TZ0) / STEP)):int((-6870 - TZ0) / STEP)], np.s_[max(0, int((2560 - TX0) / STEP)):int((2800 - TX0) / STEP)]; X, Z = np.meshgrid(TX0 + np.arange(NX)[is_] * STEP, TZ0 + np.arange(NZ)[js] * STEP); P = shapely.points(X, Z)
+    def way(F):
+        """distance from the edge of the nearest of these roads, and its height there"""
+        d, y = np.full(X.shape, 1e9), np.zeros(X.shape)
+        for e in F:
+            l = LineString(e['p']); q = shapely.distance(P, l) - e['w'] / 2; s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(np.asarray(e['p']), axis=0).T))]); k = q < d; d[k] = q[k]; y[k] = np.interp(shapely.line_locate_point(l, P[k]), s, e['y'])
+        return d, y
+    near_ = [e for e in E if 'y' in e and not e['bridge'] and e['cls'] != 'foot' and len(e['p']) > 1 and LineString(e['p']).intersects(box)]; main = [e for e in near_ if e['name'] == 'Gajularamaram Road']; d, y = way(main); a, b = way([e for e in near_ if e['name'] != 'Gajularamaram Road'])
+    line = shapely.union_all([LineString(e['p']).buffer(e['w'] / 2 + 6) for e in E if e['name'] == 'Gajularamaram Road' and len(e['p']) > 1]).buffer(5).buffer(-10); side = next(g for g in shapely.get_parts(box.difference(line)) if g.intersects(lake)); wet = shapely.distance(P, lake)
+    k = shapely.contains_xy(side, X, Z) & (wet > 0) & (d < 46) & (near[js, is_] > 5.7); h = np.maximum.reduce([y + .1, BUND - np.maximum(wet - 9, 0) / 2.2, b - np.maximum(a - 2, 0) / 9])
+    G, W = goal[js, is_], wr[js, is_]; G[k], W[k] = h[k], 900.; print(f'    bund of Yellamma Kunta: {int(k.sum())} cells fall to the road')

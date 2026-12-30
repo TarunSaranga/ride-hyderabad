@@ -27,6 +27,8 @@
 - **House fronts and shop boards** read on photos by a small open picture model (`fronts.json`, `boards_read.json`) and by eye (`boards.json`).
 - **Two petrol stations** (`fuel-kukatpally`, `fuel-gajularamaram`), **30 towers of four power lines**, most of them over the middle of High Tension Road, and a substation (`kukatpally-power`).
 - **Dividers and widths** of the highway, Vivekananda Nagar Road, Gajularamaram Road, NTR Nagar Road and the road to Jagathgiri Gutta; Jagathgiri Gutta Road is a bazaar street 11.5 m wide without one.
+- **The divider of NH 65** (`divider.py`, `src/landmarks/kukatpally-dividers`): a low wall in dark and light grey stripes along both kerbs, a clipped hedge behind it, no trees, read on nine photos of June 2025. It runs from KPHB Colony's stairs to the border with Moosapet; further on the common shrubs stand there. Gajularamaram Road has the same wall in faded yellow and black, with hedges of golden duranta and red leaves (October 2025).
+- **The bund of Yellamma Kunta** (`hold()` in `facts.py`): water 7.0, crest 8.6, Gajularamaram Road 6.0, as the laser of December 2021 has them. The common rule for lake shores had kept a bank 3 m high up to the kerb.
 - **Edges of the streets** (`edges.json`): hardly any paved footpath; huts and carts denser than elsewhere on the bazaar streets.
 - **Telugu names** of 60 roads and 32 parts of town (`streets.json`).
 
