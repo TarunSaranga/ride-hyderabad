@@ -1,0 +1,93 @@
+{
+  "id": "chandanagar-rail",
+  "iouGate": false,
+  "osm": [
+    "node/2528182047"
+  ],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Two tracks through the section, 3,648 m each",
+      "value": "plan of the tracks",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/node/2528182047 and the railway=rail ways through it"
+    },
+    {
+      "what": "Height of the rails",
+      "value": "joined through 8 places where the laser met the stones; between them a line as even as a railway's, steepest 1.74 %. 4.9 to 13.9 m on the map's scale (560 m above the sea = 0); the laser itself is good to about 0.5 m",
+      "evidence": "measured",
+      "source": "NASA ICESat-2 ATL03, segments of 20 m on the stones, ground tracks between 2018 and 2026 (pipeline/chandanagar/ground_points.csv, note \"railway\")"
+    },
+    {
+      "what": "Two platforms",
+      "value": "outlines",
+      "evidence": "measured",
+      "source": "OpenStreetMap, railway=platform"
+    },
+    {
+      "what": "Floor of the platforms above the rails",
+      "value": 0.84,
+      "unit": "m",
+      "evidence": "guess",
+      "source": "height of a high platform of Indian Railways, 760 to 840 mm"
+    },
+    {
+      "what": "Foot bridge over the tracks at the station",
+      "value": "plan",
+      "evidence": "measured",
+      "source": "OpenStreetMap"
+    },
+    {
+      "what": "Roofs on the platforms: 42 m on the southern, 56 m on the northern one, near their western ends",
+      "value": "where the height map shows 4 to 5 m on the platforms, good to about 5 m",
+      "evidence": "estimated",
+      "source": "Google Open Buildings 2.5D Temporal, mid 2023"
+    },
+    {
+      "what": "Shape of the roofs",
+      "value": "grey sheet, two rows of posts, 3.9 m over the floor",
+      "evidence": "guess"
+    },
+    {
+      "what": "Covered path for feet and cycles below the railway west of the station",
+      "value": "place and width of 3 m",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/846896037 (covered=yes, layer below the railway)"
+    },
+    {
+      "what": "Its floor, 4.6 on the map's scale",
+      "value": "from 2.7 m of headroom below a deck of 0.9 m",
+      "evidence": "guess"
+    },
+    {
+      "what": "Lane that passes the bank at (-5053, -5547)",
+      "value": "OpenStreetMap has a tunnel; the laser saw the land beside the bank 3.5 m below the rails, so the lane runs level under a short bridge",
+      "evidence": "estimated",
+      "source": "https://www.openstreetmap.org/way/1040420624; NASA ICESat-2 ATL03, segments of 20 m on the stones, ground tracks between 2018 and 2026 (pipeline/chandanagar/ground_points.csv, note \"railway\")"
+    },
+    {
+      "what": "Electrified: masts and wires",
+      "value": "the line is; places of the masts, 58 m apart, and their shape follow Hafeezpet, 3 km east",
+      "evidence": "guess",
+      "source": "docs/research/landmarks/hafizpet-station.md"
+    },
+    {
+      "what": "Yellow boards with the name in Telugu, Hindi, English and Urdu",
+      "value": "the usual form of Indian Railways; this station's own boards were not seen",
+      "evidence": "guess"
+    },
+    {
+      "what": "Slope of the bank",
+      "value": "1 in 1.5",
+      "evidence": "guess"
+    }
+  ],
+  "unknown": [
+    "station building and ticket window",
+    "colour and form of the platform roofs",
+    "clear height of both passages",
+    "whether the lane is open to cars",
+    "benches, taps, stalls on the platforms",
+    "people who wait: how many and when"
+  ]
+}

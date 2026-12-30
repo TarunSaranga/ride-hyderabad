@@ -59,11 +59,22 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 | `places.json` | Names on the map screen (`pipeline/section/maps.py`) | `maps` |
 | `buildings.py`, `streets.py`, `maps.py` | A script of its own instead of the common one | |
 
+**Common scripts for the next steps** (first used for Chandanagar; all take `HYD_AREA=<id> HYD_WORLD=data/build/world`):
+
+| Script | What it does | Then |
+|---|---|---|
+| `pipeline/section/laser.py` (`fetch`, `make`) | Points of NASA's ICESat-2 laser: heights of the ground (`ground_points.csv`), of a dozen or more roofs (`laser.json`), and of the stones of a railway (note `railway`). Run it after `fetch`, before `bake` | `bake` |
+| `pipeline/section/trace.py` | Finds buildings that no map has; see below | `bake` from `buildings` |
+| `pipeline/section/rail.py` | The railway: plan from OpenStreetMap, height of the rails from the laser, roads that pass below, platforms. Writes `src/landmarks/<id>-rail/line.json`; `src/landmarks/rail.ts` draws it (`chandanagar-rail` shows how, with a station) | `publish` is not needed: it is a landmark |
+| `pipeline/section/metro.py` | The viaducts of the metro; `bake` runs it when `facts.py` names the stations. See [Metro lines](#metro-lines) | |
+
+Things that cost time in Chandanagar: a lane that the map calls a tunnel under a railway usually runs level through a high bank (`WAYS[...] = dict(tunnel=False, layer=0)`); mapped stairs of a foot bridge need `dict(bridge=True, layer=1, keep=True)` and a height for their foot in `pins`; outlines of Overture beside a highway can be the stairs of a foot bridge (`gone` in `readings.json`).
+
+A height in OpenStreetMap that cannot belong to its own number of storeys is left out when the height map knows the house: one mapper in Yousufguda had written 90 m at houses of five floors.
+
+The street photos of [KartaView](https://kartaview.org) (CC BY-SA 4.0, looked at only) cover most main roads and are the best source for floors, colours and signs. Its interface is `api.kartaview.org`, pictures come from `cdn.kartaview.org`.
+
 **Buildings that no map has.** Where much was built in the last years, OpenStreetMap and Overture are empty or still show the small houses of before (in Manikonda 0.5 km² of roofs were missing). After the bake has passed `tables`, `HYD_AREA=<id> HYD_WORLD=data/build/world data/.venv/bin/python pipeline/section/trace.py` finds them in the height map of 2023 and writes `traced.json`; bake again from `buildings`. The same command with `test` at its end traces houses that the map does have and tells how well that went. Place, size and height are good, corners are not. Outlines drawn by hand are left alone. Towers that the file gets wrong are drawn by hand in `readings.json` under `outlines`, and what is gone or drawn wrongly goes under `gone`. The script also takes viaducts, stations and roofs of landmarks for houses: look for traced outlines beside them and put these under `gone` too.
-
-**Measured roofs.** `HYD_AREA=<id> data/.venv/bin/python pipeline/section/laser.py fetch make` writes `laser.json`: roofs that NASA's ICESat-2 measured, from a handful to two dozen in a section (public domain). The server is slow, a quarter of an hour or more; `fetch` goes on where it stopped. Bake from `buildings` afterwards. A height in OpenStreetMap that cannot belong to its own number of storeys is left out when the height map knows the house: one mapper in Yousufguda had written 90 m at houses of five floors.
-
-The street photos of KartaView (CC BY-SA 4.0, looked at only) cover most main roads and are the best source for floors, colours and signs.
 
 Landmarks are models in `src/landmarks/<id>/` with a file of facts in `docs/research/landmarks/<id>.json`, as everywhere ([how](../src/landmarks/README.md)). The planting fills every green or empty patch with trees, also a stadium's field: rings in `data/dossier/clear/<id>.json` keep them out ([format](CONTRACTS.md)), then bake from `streets`. Places to visit, awards and jobs stand in `src/game/`.
 
