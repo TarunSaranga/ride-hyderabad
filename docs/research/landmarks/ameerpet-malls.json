@@ -1,0 +1,136 @@
+{
+ "id": "ameerpet-malls",
+ "note": "Model: src/landmarks/ameerpet-malls (galleria.ts, satyam.ts, central.ts, common parts in kit.ts). Heights are metres above the sea less 560 m unless a height above the street is named.",
+ "osm": [
+  "way/630918550",
+  "way/1349067159",
+  "way/250927610",
+  "way/356534682"
+ ],
+ "parts": [
+  {
+   "name": "Next Galleria Mall",
+   "osm": "way/630918550"
+  },
+  {
+   "name": "Asian Satyam Mall",
+   "osm": "way/1349067159"
+  },
+  {
+   "name": "G.S. Center Point, once Hyderabad Central",
+   "osm": "way/250927610"
+  },
+  {
+   "name": "The smaller house north of it (Home Town)",
+   "osm": "way/356534682"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Next Galleria: outline",
+   "value": "as mapped, but the upper floors stand 5 to 6 m further north than the mapped tip",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/630918550 ; Mapillary 1793092664912277 and 1330544378645033 (27 August 2025), both rays cross at (7095, 915), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Next Galleria: edge of the roof over the street",
+   "value": 23.4,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Mapillary 1669566463710181 and 1429383875029717 (27 August 2025), +-1 m, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Next Galleria: glass from 16.7 to 22.2 m, terrace at 13.6 m, boards of the shops at 8.7 to 10.7 m over the street",
+   "value": "",
+   "evidence": "measured",
+   "source": "Mapillary 1669566463710181, +-1 m, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Next Galleria: the glass ends 13 m before the southern end of the straight front in a slanting line, two light bands turn up beside it",
+   "value": "",
+   "evidence": "measured",
+   "source": "Mapillary 1669566463710181, 1429383875029717, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Next Galleria: names on the front",
+   "value": "Shoppers Stop, Pantaloons, Max, Trends, R&B, The Shoe Store; PVR, Taco Bell and Pizza Hut on the southern part",
+   "evidence": "counted",
+   "source": "Mapillary 595318947009919, 1602595197417082 (7 February 2026), 1669566463710181, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Next Galleria: blue name panel before the entrance at (7122, 926.7)",
+   "value": "",
+   "evidence": "measured",
+   "source": "Mapillary 1330544378645033, 1479527273394259 and 1070052605281380, three rays that meet within 1 m, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Asian Satyam Mall: outline",
+   "value": "70.8 by 42.8 m",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/1349067159"
+  },
+  {
+   "what": "Asian Satyam Mall: height over the street",
+   "value": 28.8,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 ATL03, 3 March 2024, 29 photons on the roof"
+  },
+  {
+   "what": "Asian Satyam Mall: west front",
+   "value": "shops up to 12.3 m, white bands at 12.3 and 16 m with a row of slanting struts between them, six film posters on the left, grey field with shop names, brick red round both",
+   "evidence": "measured",
+   "source": "Mapillary 612347864389738 (17 February 2024); the camera was moved to where both corners of the outline fit, and tilted by 6 degrees so that the roof meets the laser height, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Asian Satyam Mall: opened",
+   "value": "15 June 2023",
+   "evidence": "published",
+   "source": "https://www.businesstoday.in/trending/entertainment/story/allu-arjuns-cinema-hall-aaa-cinemas-inaugurated-in-a-grand-ceremony-prabhas-adipurush-first-film-to-be-screened-385683-2023-06-15"
+  },
+  {
+   "what": "Hyderabad Central: outline and bend of the front",
+   "value": "as mapped",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/250927610"
+  },
+  {
+   "what": "Hyderabad Central: heights over the ground",
+   "value": "26 to 32 m in the north, 34 to 41 m in the south",
+   "evidence": "measured",
+   "source": "Google Open Buildings 2.5D Temporal, 2023 (CC BY 4.0)"
+  },
+  {
+   "what": "Hyderabad Central: front of 2025",
+   "value": "three open floors of shops between white pillars, green glass above, a bay of white glass 11 m wide 21 m from the northern corner; signs Westside, Star, Zudio, Vijay Sales; medal with the words G.S. Center Point, Premji Estate",
+   "evidence": "counted",
+   "source": "Mapillary 4145510939063524, 591341944021099, 1534933034135264 (14 July 2025), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Smaller house north of it",
+   "value": "white frame, corner of green glass, pointed roof edge, signs Home Town; a glazed bridge with red edges joins both",
+   "evidence": "counted",
+   "source": "Mapillary 4145510939063524 (14 July 2025), 300195544980956 (7 January 2020), 314400323461255 (11 July 2020), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Next Galleria: opened",
+   "value": "2018",
+   "evidence": "published",
+   "source": "https://housing.com/news/next-galleria-mall-hyderabad"
+  },
+  {
+   "what": "Hyderabad Central: opened",
+   "value": "November 2004, cinema on the fifth floor",
+   "evidence": "published",
+   "source": "https://en.wikipedia.org/wiki/Hyderabad_Central"
+  }
+ ],
+ "guess": [
+  "Next Galleria: walls to the west, the halls on the roof (only their height is in the height map), windows of the ground floor",
+  "Asian Satyam Mall: south and east side, windows of the north side",
+  "Hyderabad Central: sides away from the street, halls on the roof, +-1.5 m for every height"
+ ],
+ "unknown": [
+  "How much of the signs changed after the photos"
+ ]
+}

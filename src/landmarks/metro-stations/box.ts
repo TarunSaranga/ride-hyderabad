@@ -3,7 +3,6 @@ import type { Solids } from '../../core/solids'
 import { boxSolid, type Flight } from './access'
 import { across, plate } from './boards'
 import { bx, face, LOOK, p3, q4, wa, wq, type P2 } from './shape'
-import { bed } from './far'
 import { arc } from './roof'
 import { course } from './rooms'
 import type { Hole, Spec } from './spec'
@@ -69,5 +68,5 @@ export const way = (top: number, k: 1 | -1, v0: number, v1: number, from: number
 /** Short floor from the wall of the box (at `v`) to the head of a stair, on a column, under a flat sheet. */
 export const head = (F: Flight, v: number, wall: Look): Draw => S => m => { const h = F.top ?? -7.3, t = F.way[0][0], d = Math.sign(F.way[1][0] - t), [a, b] = d > 0 ? [t - 3.4, t] : [t, t + 3.4]; m.look(wall); bx(m, F.k, a, b, v, F.v1, h - 0.45, h, 'i'); bx(m, F.k, a, b, F.v1 - 0.16, F.v1, h, h + 1.05, 'b'); const e = d > 0 ? a : b - 0.16; bx(m, F.k, e, e + 0.16, v, F.v1, h, h + 1.05, 'b'); m.look(F.sheet ?? LOOK.grey); bx(m, F.k, a - 0.3, b + 0.3, v, F.v1 + 0.3, h + 2.8, h + 2.9); m.look(LOOK.grey); const c = (a + b) / 2, w = F.v1 - 0.6; bx(m, F.k, c - 0.35, c + 0.35, w - 0.35, w + 0.35, S.f.low(c, F.k * w) - 0.5, h - 0.45, 'tb') }
 /** Roof halves from far off. */
-export const farRoofs = (S: Spec) => (m: Mesher) => { bed(S)(m); const s = S.f.L / 2 + 0.6, V = [2.1, 5, 8.2, 11.35]; for (const k of [1, -1]) for (const up of [1, -1]) { m.look(up > 0 ? LOOK.sheet : { ...LOOK.lining, glow: 0.22 }); const o = up > 0 ? 0 : 0.35; for (let j = 0; j < 3; j++) { const a = V[j], b = V[j + 1], P = p3(-s, a, arc(a, o)), Q = p3(s, a, arc(a, o)), T = p3(s, b, arc(b, o)), U = p3(-s, b, arc(b, o)); if (up > 0) q4(m, k, Q, P, U, T); else q4(m, k, P, Q, T, U) } } m.look(LOOK.steel); for (let s = -66; s <= 66; s += 12) for (const k of [1, -1]) bx(m, k, s - 0.19, s + 0.19, 9.5, 9.8, 0, 4.4, 'tb') }
+export const farRoofs = (S: Spec) => (m: Mesher) => { const s = S.f.L / 2 + 0.6, V = [2.1, 5, 8.2, 11.35]; for (const k of [1, -1]) for (const up of [1, -1]) { m.look(up > 0 ? LOOK.sheet : { ...LOOK.lining, glow: 0.22 }); const o = up > 0 ? 0 : 0.35; for (let j = 0; j < 3; j++) { const a = V[j], b = V[j + 1], P = p3(-s, a, arc(a, o)), Q = p3(s, a, arc(a, o)), T = p3(s, b, arc(b, o)), U = p3(-s, b, arc(b, o)); if (up > 0) q4(m, k, Q, P, U, T); else q4(m, k, P, Q, T, U) } } m.look(LOOK.steel); for (let s = -66; s <= 66; s += 12) for (const k of [1, -1]) bx(m, k, s - 0.19, s + 0.19, 9.5, 9.8, 0, 4.4, 'tb') }
 export type { P2 }

@@ -1,0 +1,72 @@
+{
+ "id": "ameerpet-shrines",
+ "note": "Gurudwara and Sri Kanaka Durga Temple of Ameerpet, both on the road below the Blue Line.",
+ "osm": [
+  "way/331357069",
+  "way/232038383"
+ ],
+ "parts": [
+  "ameerpet-gurudwara",
+  "kanaka-durga-temple"
+ ],
+ "facts": [
+  {
+   "what": "gurudwara: length of the west front",
+   "value": 47.2,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "OpenStreetMap way 331357069 (ODbL)"
+  },
+  {
+   "what": "gurudwara: height of the roof over the street",
+   "value": 11.6,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "open height map of 2023 (docs/research/areas/ameerpet.md)"
+  },
+  {
+   "what": "gurudwara: two arcades with lobed arches over a floor of shops, parapets with round medals, small domes on the corners",
+   "value": "yes",
+   "unit": "",
+   "evidence": "seen",
+   "source": "Mapillary 1637798393943141, 26861197293550744, 4472184526436269, 1040718788913355 (7 June 2026), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "gurudwara: names over the shops",
+   "value": "Marudhar Jewellers, Nakoda Metals, Signora, Steel Palace, Lamsa, Swadeshi, Sidhi Vinayaka",
+   "unit": "",
+   "evidence": "seen",
+   "source": "Mapillary 1637798393943141, 26861197293550744, 4472184526436269, 1040718788913355 (7 June 2026), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "temple: height of the tower over the road",
+   "value": 11.6,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "open height map of 2023 (docs/research/areas/ameerpet.md)"
+  },
+  {
+   "what": "temple: name board",
+   "value": "SRI KANAKA DURGADEVI ALAYAM",
+   "unit": "",
+   "evidence": "seen",
+   "source": "Mapillary 435751114266309 (18 July 2020), 278185820653315 (7 January 2020), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "temple: gilded tower of four floors, arched niche with the goddess on a lion, hall behind gilded grilles with a sloping sheet roof",
+   "value": "yes",
+   "unit": "",
+   "evidence": "seen",
+   "source": "Mapillary 435751114266309 (18 July 2020), 278185820653315 (7 January 2020), CC BY-SA 4.0, looked at only"
+  }
+ ],
+ "guess": [
+  "gurudwara: twelve arches on a floor, the south, north and east sides, the size of the middle dome",
+  "order and width of the shops",
+  "temple: the eastern half behind the tree, measures of the niche"
+ ],
+ "unknown": [
+  "year of building of both",
+  "the inside of both"
+ ]
+}

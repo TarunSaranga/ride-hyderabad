@@ -25,6 +25,9 @@ METRO = {'grade': .04, 'leave': ('Metro',), 'turn': (RED,), 'stations': [
 OVERHEAD = (635386185, 635386187, 635428051)      # outlines of stations over the road are no houses: the carriageways keep their width under them
 
 
+SLIP_Y = [(7747.3, 213.9, -32.6), (7773.1, 159.7, -31.2), (7800.0, 106.0, -30.6), (7825.0, 51.5, -30.3), (7848.8, -3.6, -30.3)]
+
+
 def survey():
     """NASA ICESat-2 on the viaducts and flyovers (pipeline/section/laser.py): x, z, height, weight. The highest strip on a viaduct is its parapet, .6 m over the slab (guess, as in the main area).
     Left out: -10.2 at (5753, 207), because Yousufguda's end of the line stands at 4.3 and no line falls by more than 4 in 100."""
@@ -34,7 +37,8 @@ def survey():
     return [('Hyderabad Metro', x, z, y, 2500.) for x, z, y in V] + [('Punjagutta Flyover', 7447., 1117., -27.8, 2500.), ('Punjagutta Flyover', 7436., 1083., -30.1, 2500.), *[('Punjagutta Flyover', *q, 900.) for q in ((7609., 1021., -26.4), (7540., 1041., -27.1), (7480., 1064., -27.6))], *[('Begumpet Railway Flyover', *q, 900.) for q in ((7730., 215.5, -28.2), (7763., 147.5, -29.3), (7797., 80.5, -29.9))],
         # The carriageway beside the station comes up out of the street under it (street photos of June and July 2020, +-1 m); places moved towards the station, so that only this one finds them
         *[('Begumpet Railway Flyover', *q, 900.) for q in ((7811., 122., -35.3), (7829.6, 81., -33.5), (7850.3, 35.5, -32.), (7868.9, -5.5, -31.))],
-        ('Begumpet Railway Flyover', 7910.2, -163., -30., 2500.), ('Begumpet Railway Flyover', 7906.3, -204.4, -31.07, 2500.)]
+        # The slip road is .3 to 1 m lower than the carriageway beside it (the same photos). guess: +-1 m
+        *[(SLIP, *q, 900.) for q in SLIP_Y], ('Begumpet Railway Flyover', 7910.2, -163., -30., 2500.), ('Begumpet Railway Flyover', 7906.3, -204.4, -31.07, 2500.)]
 
 
 # Streets under the viaducts: height of the slab by laser less its height over the street on the photos; at Madhura Nagar and Punjagutta the laser met the street itself
@@ -56,7 +60,63 @@ NAMES = {**_BANJARA, **_SIDD, **_CROSS, 'ameerpet road - panjagutta main road': 
          'shamkaran road': 'Shyam Karan Road', 'shamkaran extn': 'Shyam Karan Road', 'shyam karan road': 'Shyam Karan Road', 'sbi colony road': 'SBI Colony Road', 'saibaba temple road': 'Sai Baba Temple Road', 'royal pavilion apartments': '', 'yousufguda main road': 'Yousufguda Main Road',
          'yousufguda  main road': 'Yousufguda Main Road', 'balkampet road': 'Balkampet Road', 'parallel rail road': 'Parallel Rail Road'}
 
-STATION = {1480581787, 1480581788, 1349022851}      # foot bridges that belong to stations: src/landmarks/metro-stations draws them
+SLIP = 'Slip Road to Begumpet Flyover'
+
+
+# The road from the foot of Begumpet flyover to Balkampet stands on columns over the low ground beside the open drain: two halves with a footpath behind a black and white kerb, a railing of three concrete rails, lamps with two arms in a
+# narrow divider (drive of 22 March 2019, Mapillary 321024806089340, 467052941043585, 199305658685241 and others). It has no name on any map. Heights: the roofs of the houses beside it stand 1 to 3 m over the eye of the rider and are
+# 6 m high in the height map; at its western end the street is as high as the deck. guess: +-1 m
+CROSS = (7836., -375.)      # where its three arms meet
+RAISED = (354039094, 824181690, 824181694, 824181695, 366813658, 824181693)
+WAYS = {w: dict(lanes=2, w=9.2, fix=True, keep=True, bank=2.4) for w in RAISED}
+POTS = {'': (30., 1, (7735., -396.), (7863., -315.), (7890., -402.))}      # lamps only
+
+
+def raised(o): return not o['name'] and any(7630 < q[0] < 7945 and -442 < q[2] < -248 for q in o['pts'][1:-1]) and 9. < o['w'] < 10.
+
+
+def road_more(o):
+    if raised(o) and o['bridge']: o['w'] = 7.4      # what footpath and divider leave of the deck
+
+
+def pins(E, e, p):
+    """Heights of the raised road: (sample, share of the way to the next one, height, weight)."""
+    import numpy as np
+    if not set(RAISED) & set(e['ways']): return []
+    out = []; soft = lambda t: (t := min(max(t, 0.), 1.)) * t * (3 - 2 * t)
+    for k, (x, z) in enumerate(p):
+        d = float(np.hypot(x - CROSS[0], z - CROSS[1])); out.append((min(k, len(p) - 2), float(k == len(p) - 1), -34.7 + (.3 * d / 200 if x < CROSS[0] - 9 else -5.4 * soft((d - 14) / 112) if z > CROSS[1] + 9 else -4. * soft((d - 14) / 96)), 900.))
+    return out[2:-2] if len(out) > 8 else out
+
+
+def deck_more(o):
+    if raised(o): o.update(walk=[1.2, 0], median=1, paint=1, rail='beams-grey')
+    """Both flyovers have a kerb of yellow and black blocks, a plain parapet above it and a thick dark pipe on top (street photos of June 2020 and June 2025)."""
+    if o['name'] in ('Begumpet Railway Flyover', 'Punjagutta Flyover', SLIP): o['paint'] = 3
+
+
+STATION = {1480581787, 1480581788, 1349022851, *range(1545718014, 1545718022)}      # foot bridges and stairs that belong to stations: src/landmarks/metro-stations and ameerpet-rail draw them
+
+
+def _aside(E, c):
+    """Small roads whose mapped line runs through a column or a stair of a station, or through the wall of a ramp: moved by 2 to 5 m. guess: how the real ones pass."""
+    import numpy as np
+    import shapely
+    from shapely import LineString
+    from section.viaduct import soft
+    def frame(a, b): a, b = np.array(a), np.array(b); u = (b - a) / np.hypot(*(b - a)); return (a + b) / 2, u, np.array([-u[1], u[0]])
+    def move(cls, a, b, near, by, name=None):
+        """`near`: (s, v) that the line passes within 2 m of; `by(s, v)` gives the shift along the station and across it."""
+        m, u, w = frame(a, b); q = shapely.Point(m + near[0] * u + near[1] * w); n = 0
+        for e in E:
+            if e.get('given') or e['cls'] != cls or name is not None and e['name'] != name or LineString(e['p']).distance(q) > 2.: continue
+            p = shapely.get_coordinates(LineString(e['p']).segmentize(3.)); s, v = (p - m) @ u, (p - m) @ w; ds, dv = by(s, v); e['p'] = p + (ds * u.reshape(2, 1) + dv * w.reshape(2, 1)).T; n += 1
+        c(f'{cls} road moved at {q.x:.0f}, {q.y:.0f}:', n)
+    PUNJAGUTTA, BEGUMPET, AMEERPET = METRO['stations'][5][:2], METRO['stations'][2][:2], METRO['stations'][4][:2]
+    move('residential', *PUNJAGUTTA, (29., -13.), lambda s, v: (4.6 * soft((-7 - v) / 3) * soft((v + 29) / 9), 0 * v))      # between two columns, not through one
+    move('service', *BEGUMPET, (47., -4.9), lambda s, v: (0 * s, -4.1 * soft((s - 22) / 11) * soft((70 - s) / 11)))      # past the foot of the stair
+    move('residential', *AMEERPET, (-71., -15.2), lambda s, v: (0 * s, np.minimum(0, np.interp(s, (-84, -77, -60, -48), (0, -18.4, -18.2, -18)) - v) * soft((s + 84) / 7) * soft((-46 - s) / 8)))
+    move('primary', (6919.9, 1331.6), (6861.3, 1312.5), (0., 0.), lambda s, v: (0 * s, -2.8 * soft((s + 28) / 10) * soft((24 - s) / 14)), '')      # beside the wall of the flyover's ramp
 
 
 def shape(E, pos, split, c):
@@ -76,7 +136,7 @@ def shape(E, pos, split, c):
         L[name] = max(L.get(name, LineString(p)), LineString(p), key=lambda l: l.length)
     r, b = L[RED], L[BLUE]; at = lambda l, x, z: l.project(Point(x, z)); R = lambda x, z, *v: (at(r, x, z), *v)
     around(E, pos, c, r, [dict(names=('Punjagutta–Somajiguda Main Road', 'Punjagutta Junction', 'Ameerpet–Punjagutta Main Road', 'Sanjeeva Reddy Nagar Main Road', 'Mumbai Highway · NH 65'), on=(0, r.length), border=True, fix=True, aside=[
-        R(7545, 1550, -6.4, 6.4, 10., 3), R(7340, 1186, -6.8, 6.6, 10.6, 3), R(7285, 1107, -9., 6.6, 10.6, 3), R(7200, 984, -9., 6.8, 10.6, 3), R(7140, 902, -7.4, 7.4, 10.8, 3), R(6720, 512, -7., 7., 10.4, 3), R(6660, 441, -7.4, 7.4, 10.6, 3),
+        R(7545, 1550, -6.4, 6.4, 10., 3), R(7340, 1186, -6.8, 6.6, 10.6, 3), R(7285, 1107, -6.9, 6.7, 10.6, 3), R(7200, 984, -6.9, 6.8, 10.6, 3), R(7140, 902, -7.4, 7.4, 10.8, 3), R(6720, 512, -7., 7., 10.4, 3), R(6660, 441, -7.4, 7.4, 10.6, 3),
         R(6600, 354, -17.6, -1.8, 12., 4), R(6580, 322, -18.4, -2.6, 12.6, 4), R(6510, 200, -18.4, -2.6, 12.6, 4), R(6470, 131, -15.4, .8, 12., 4), R(6432, 60, -11., 6., 12., 4), R(6395, -27, -8.8, 8.8, 12.6, 4), R(6110, -624, -8.8, 8.8, 12.6, 4), R(6079, -687, -10.4, 9.6, 12.6, 4),
         R(6005, -802, -10.4, 9.6, 12.6, 4)])])
     around(E, pos, c, b, [
@@ -90,7 +150,10 @@ def shape(E, pos, split, c):
         if e.get('given') or not e['bridge'] or e['name'] != 'Begumpet Railway Flyover': continue
         p = shapely.get_coordinates(LineString(e['p']).segmentize(5.)); s = (p - m) @ u; t = soft((90 - np.abs(s)) / 40); v = (p - m) @ out
         if t.max() < .5: continue
-        slip = e['cls'] == 'link'; by = 2.3 if slip else 3.5 if v[t > .9].mean() < 18 else 3.; e['p'] = p + out * (by * t)[:, None]; n += 1
-        if slip: e.update(w=5.5, w0=5.5, lanes=2)
+        n += 1
+        if e['cls'] != 'link': e['p'] = p + out * ((3.5 if v[t > .9].mean() < 18 else 3.) * t)[:, None]; continue
+        # The slip road climbs in the gap between the two carriageways and lies on neither, nor on the street beside them. guess: +-1 m
+        t = soft((s + 265) / 40) * soft((94 - s) / 40); e['p'] = p + out * ((np.interp(s, (-205, -145, -90, -40, 40), (26., 24.9, 22.6, 22.4, 23.6)) - v) * t)[:, None]; e.update(w=5.5, w0=5.5, lanes=2, name=SLIP)
     c('carriageways of Begumpet flyover moved beside the station:', n)
+    _aside(E, c)
     return E

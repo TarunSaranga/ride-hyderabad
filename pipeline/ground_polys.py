@@ -28,7 +28,7 @@ def runs(k):
     k = np.concatenate([[0], np.asarray(k, int), [0]]); d = np.diff(k); return list(zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1) - 1))
 
 def deck_holes(decks):
-    """Adds `fill` to each deck and returns the ground to cut away."""
+    """Adds `fill` to each deck and returns the ground to cut away. A ramp is an earth bank up to 4.4 m over the ground, or up to the `bank` of its road (WAYS in facts.py), and stands on columns from there on."""
     H = []; ends = [(tuple(np.round(q['p'][k], 1)), id(q)) for q in decks if q['kind'] not in ('metro', 'foot') for k in (0, -1)]
     joined = lambda d, k: any(i != id(d) and np.hypot(d['p'][k][0] - q[0], d['p'][k][1] - q[1]) < 1 for q, i in ends)      # goes on as another deck
     for d in decks:
@@ -41,7 +41,7 @@ def deck_holes(decks):
         else:
             dy = d['y'] - d['gy']; blocked = np.zeros(len(p), bool)
             for k in d.get('cross', []): blocked[max(k - 1, 0):k + 2] = True
-            iv = [(s[a], s[b]) for a, b in runs((dy < 4.4) & ~blocked) if s[b] - s[a] > 6]
+            iv = [(s[a], s[b]) for a, b in runs((dy < ((d['e'] or {}).get('bank') or 4.4)) & ~blocked) if s[b] - s[a] > 6]
         for a, b in iv:
             if b - a < .5: continue
             d['fill'].append([round(float(a), 2), round(float(b), 2)]); flush = lambda k: abs(d['y'][k] - d['gy'][k]) < .12 and not joined(d, k)      # at its foot the ribbon overlaps the ground
