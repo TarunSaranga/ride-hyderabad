@@ -10,14 +10,14 @@
 | Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; 17 roofs by NASA's ICESat-2 laser; towers by their storeys |
 | Floors, colours, fronts, shop boards | Street photos on KartaView (CC BY-SA 4.0). Old Bombay Highway: drives 3302525 (November 2020), 4385241 (January 2022), 10119641 (October 2024), 10828969 (April 2025). Film Nagar Road: 1969633 (September 2019), 2378430 (June 2020). OU Colony: 11401545 (June 2025). Only facts were read; no picture is in the game |
 | Storeys of the towers | Published figures of the builders and of property sites, checked by counting on the photos (`pipeline/shaikpet/known.py` names each) |
-| Tombs and Great Mosque | The map, the open height map and published descriptions; each fact with its source in `docs/research/landmarks/` |
+| Tombs and Great Mosque | The map, the open height map and published descriptions; each fact with its source in `docs/research/landmarks/qutb-tombs.json` |
 
 **Traced buildings.** 1,115 outlines of `traced.json` stand in the height map of 2023 but on no map. Place, size and height are good to about 3 m, corners are not.
 
 **The height map is too high for towers here.** The correction from HITEC City makes 100 m of Aparna One's 22 to 36 storeys where the photos give less. In Chandanagar it was the other way round. Take storeys from a source.
 
 ## Set by hand
-- **110 buildings** with floors, use and colours (`readings.json`), **69 with a front of their own** (`towers.json`): Aparna One, Harsha Sky High, Sattva Magnus and its offices, Aditya Empress Towers, Aparna Aura, the shop fronts on both sides of Old Bombay Highway, the government's flats on Film Nagar Road in their painted strips.
+- **111 buildings** with floors, use and colours (`readings.json`), **69 with a front of their own** (`towers.json`): Aparna One, Harsha Sky High, Sattva Magnus and its offices, Aditya Empress Towers, Aparna Aura, the shop fronts on both sides of Old Bombay Highway, the government's flats on Film Nagar Road in their painted strips.
 - **73 shop boards** with their words as painted (`boards.json`), 100 more names from the maps at the place of the map. The other shop names are invented by the rule in CLAUDE.md.
 - **Three monuments** are models (`src/landmarks/qutb-tombs`): the tombs of Abdullah Qutb Shah and of Hayat Bakshi Begum, and the Great Mosque.
 - Telugu of the street signs and of the map screen (`streets.json`, `places.json`), written out from the English names.

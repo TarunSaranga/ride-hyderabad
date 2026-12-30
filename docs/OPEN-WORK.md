@@ -64,6 +64,8 @@ No deep knowledge of the code needed.
 - `tests/build-detail.test.ts`, "every 7th building of the real city": ordinary buildings average more than 900 triangles near by.
 - `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s": 484,000 triangles at 17.434825, 78.383517; the limit is 480,000. Which streets it rides changes with every section that is added. With Manikonda and Yousufguda one ride passes the tube bridge at 17.435307, 78.384669 and sees it turn from massing to detail at 148 m instead of 150.
 
+- Close to failing: the same file, "at every point of every street", has 500 triangles left (479,500 of 480,000 at 17.439999, 78.377419, between Mindspace's buildings). The massing of every landmark within 5 km counts there, so the next sections near HITEC City will need lighter massings or a lighter Mindspace (74,000 instead of the 45,000 that others may have).
+
 The automatic check leaves out these two by name (`.github/workflows/check.yml`). Whoever repairs one takes its name out there.
 
 ## Places

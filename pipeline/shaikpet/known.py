@@ -57,6 +57,7 @@ def slab(cx, cz, a, b, turn=4.5):
 for i, lv, p in (('s1451x3109', 26, None), ('v6fe6ce22ac', 26, None), ('aparna_nw', 30, slab(1453.5, 3159, 56, 22)), ('aparna_ne', 30, slab(1533.5, 3203, 55, 22)), ('aparna_sw', 36, slab(1449, 3204, 60, 23)), ('aparna_se', 36, slab(1501, 3251.5, 60, 24))):
     if p: OUT[i] = p
     put(i, lv, round(lv*3.1+3, 1), aparna(lv), ('10828969/306-324', 'aparnaconstructions.com/aparna-one', 'Open Buildings 2.5D 2023'), dict(floors='published', h='estimated', shape='measured', sides='counted'), use='apartments', style='apt_tower', **({'name': 'Aparna One'} if i == 'v6fe6ce22ac' else {}))
+B['w253509400'] = dict(lv=2, h=16)      # Hayat Bakshi's tomb up to the roof of its upper storey, without the dome (22 m in the raster): the game asks whether its model stands high enough to replace the block
 GONE += ['s1452x4528', 's1490x4555']      # the height map's shadow of the Great Mosque and of Hayat Bakshi's tomb, beside their outlines on the map: both are models (src/landmarks/qutb-tombs)
 GONE += ['vf73599c810', 'v3aeb2fc0d0', 'v6ace53780c', 'vfe915827ed', 'vbed4ff6be0', 'vec9fdb3f84', 'vf5d0acc2b2']
 # Its club on the main road (map: an outline without a name). street 10119641/0: grey level louvres round a glass front, the name on the grey corner.

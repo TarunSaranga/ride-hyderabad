@@ -1,5 +1,5 @@
 // The three great buildings of the Qutb Shahi tombs that stand in Shaikpet: the last king's tomb, his mother's tomb and her mosque.
-// Facts and what is guessed: docs/research/landmarks/tomb-abdullah-qutb-shah.json, tomb-hayat-bakshi.json, qutb-great-mosque.json
+// Facts and what is guessed: docs/research/landmarks/qutb-tombs.json
 import type { Landmark } from '..'
 import { mosque } from './mosque.ts'
 import { tomb } from './tomb.ts'

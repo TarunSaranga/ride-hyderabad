@@ -6,6 +6,7 @@
 "aparna_ne": {"lv": 30, "h": 96.0, "use": "apartments", "style": "apt_tower"},
 "aparna_sw": {"lv": 36, "h": 114.6, "use": "apartments", "style": "apt_tower"},
 "aparna_se": {"lv": 36, "h": 114.6, "use": "apartments", "style": "apt_tower"},
+"w253509400": {"lv": 2, "h": 16},
 "v820e890b33": {"lv": 5, "h": 21, "use": "office", "style": "it_acp_ribbon", "name": "Club Aparna One"},
 "w358105417": {"lv": 23, "h": 75, "use": "apartments", "style": "apt_tower", "name": "Harsha Sky High"},
 "v9a620f25a4": {"lv": 23, "h": 75, "use": "apartments", "style": "apt_tower"},

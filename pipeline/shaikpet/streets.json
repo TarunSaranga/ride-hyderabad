@@ -1,5 +1,5 @@
 {
- "_": "Telugu of the street signs: names of the roads as OpenStreetMap has them, written out by hand; the state's signs were not seen. guess: which part of town an unnamed lane belongs to.",
+ "_": "Telugu of the street signs: names of the roads as OpenStreetMap has them, written out by hand; the state's signs were not seen. guess: which part of town an unnamed lane belongs to. bare: the lawns round the royal tombs, which stand free in their garden. guess: how far the lawns reach.",
  "names": {
   "Shaikpet Flyover": [
    "షేక్‌పేట్ ఫ్లైఓవర్",
@@ -250,6 +250,48 @@
    "Tolichowki",
    2790,
    3850
+  ]
+ ],
+ "bare": [
+  [
+   [
+    1648,
+    4482
+   ],
+   [
+    1748,
+    4476
+   ],
+   [
+    1746,
+    4562
+   ],
+   [
+    1716,
+    4588
+   ],
+   [
+    1650,
+    4585
+   ]
+  ],
+  [
+   [
+    1434,
+    4524
+   ],
+   [
+    1522,
+    4527
+   ],
+   [
+    1520,
+    4604
+   ],
+   [
+    1434,
+    4598
+   ]
   ]
  ]
 }

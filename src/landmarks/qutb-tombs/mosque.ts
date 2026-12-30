@@ -1,7 +1,7 @@
 // The Great Mosque beside the tomb of Hayat Bakshi Begum: a prayer hall open to the east with five arches, a tall round tower at each end of the front, fifteen small domes on the roof.
 import type { Landmark, Part } from '..'
 import type { Solids } from '../../core/solids.ts'
-import { DARK, DEEP, LIME, TILE, WORN, arcade, bulb, finial, leaves, ledge, lime, smooth, turret } from './kit.ts'
+import { DARK, DEEP, LIME, TILE, WORN, arcade, bulb, coarse, finial, leaves, ledge, lime, turret } from './kit.ts'
 
 /** Middle of the hall, half its length along the front and half its depth; heading of the front. */
 const AT: [number, number] = [1451.7, 4546.6], L = 12.7, W = 8.7, TURN = 96, FLOOR = 1.0, ROOF = 9.2, YARD = 6.5
@@ -24,13 +24,13 @@ const crown: Part = m => {
     if (!t) { lime(m, TILE, 0.95); for (let i = 0; i < 30; i++) if ((i * 7919 + 5) % 89 < 34) m.box(-L + 1.2 + i * (2 * L - 2.4) / 29, ROOF + 0.3, z + 0.01, 0.3, 0.3, 0.05, 'bs') }
     lime(m, 0xcabfab, 0.75); leaves(m, half - 0.2, ROOF + 0.9, z + 0.2, 0.6, 0.75); m.pop() }
 }
-const cupolas = (n: number, fine: boolean): Part => m => { for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const x = -L + 1 + (i + 0.5) * (2 * L - 2) / 5, z = -W + 1 + (j + 0.5) * (2 * W - 2) / 3; lime(m, LIME, 0.85); m.lathe(x, ROOF, z, [[1.75, 0], [1.75, 0.5], [1.85, 0.55], [1.85, 0.7], [1.6, 0.75]], n); lime(m, 0xb3a895, 0.9); m.lathe(x, ROOF + 0.7, z, fine ? smooth(bulb(1.65), 2) : bulb(1.65), n); if (fine) finial(m, x, ROOF + 0.7 + 1.9, z, 0.55, 5) } }
+const cupolas = (n: number, fine: boolean): Part => m => { for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const x = -L + 1 + (i + 0.5) * (2 * L - 2) / 5, z = -W + 1 + (j + 0.5) * (2 * W - 2) / 3; lime(m, LIME, 0.85); m.lathe(x, ROOF, z, fine ? [[1.75, 0], [1.75, 0.5], [1.85, 0.55], [1.85, 0.7], [1.6, 0.75]] : [[1.75, 0], [1.75, 0.7]], n); lime(m, 0xb3a895, 0.9); m.lathe(x, ROOF + 0.7, z, fine ? bulb(1.65) : coarse(1.65).filter((_, i) => i !== 1 && i !== 4), n); if (fine) finial(m, x, ROOF + 0.7 + 1.9, z, 0.55, 5) } }
 /** Two towers at the ends of the front, twelve-sided, with two ring galleries. */
 const towers = (n: number, fine: boolean): Part => m => { for (const s of [-1, 1]) { lime(m, LIME, 0.8).box(s * (L - 0.1), FLOOR, -W + 0.1, 2.7, ROOF - FLOOR + 0.9, 2.7, 'b'); turret(m, s * (L - 0.1), ROOF + 0.9, -W + 0.1, 1.12, 9.6, [2.6, 7.4], n, fine, 0xb3a895) } }
 const PIECES = [hall, walls, crown, cupolas(16, true), towers(12, true)].map(inside)
 export const mosque: Landmark = {
   id: 'qutb-great-mosque', name: 'Great Mosque of the Qutb Shahi tombs', at: AT, r: 21, reach: 400,
-  far(m, c, y) { inside((m, c, y) => { lime(m, WORN, 0.9).box(0, -2.5, -YARD / 2, 2 * L + 1.2, 2.5 + FLOOR * 0.8, 2 * W + YARD, 'b'); arcade(m, -L, L, FLOOR, ROOF + 1.4, -W, 5, { w: 3.5, spring: 3.3, rise: 2.35, deep: 1 }, { seg: 4, back: DEEP }); lime(m, LIME, 0.8).box(0, FLOOR, 0.02, 2 * L, ROOF + 1.4 - FLOOR, 2 * W, 'bn'); cupolas(8, false)(m, c, y); towers(6, false)(m, c, y) })(m, c, y) },
+  far(m, c, y) { inside((m, c, y) => { lime(m, WORN, 0.9).box(0, -2.5, -YARD / 2, 2 * L + 1.2, 2.5 + FLOOR * 0.8, 2 * W + YARD, 'b'); arcade(m, -L, L, FLOOR, ROOF + 1.4, -W, 5, { w: 3.5, spring: 3.3, rise: 2.35, deep: 1 }, { seg: 4, back: DEEP, flat: true }); lime(m, LIME, 0.8).box(0, FLOOR, 0.02, 2 * L, ROOF + 1.4 - FLOOR, 2 * W, 'bn'); cupolas(6, false)(m, c, y); towers(6, false)(m, c, y) })(m, c, y) },
   near: PIECES[0], parts: PIECES.slice(1),
   solids(s: Solids, _, y) { const a = TURN * Math.PI / 180, c = Math.cos(a), d = Math.sin(a), p = ([[-L, -W - YARD], [L, -W - YARD], [L, W], [-L, W]] as const).map(([u, v]) => [AT[0] + u * c - v * d, AT[1] + u * d + v * c]); p.forEach((q, i) => { const r = p[(i + 1) % 4]; s.addWall(q[0], q[1], r[0], r[1], y - 2, y + (i ? ROOF : FLOOR)) }) },
 }
