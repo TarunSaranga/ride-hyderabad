@@ -1,0 +1,70 @@
+{
+ "id": "nalla-cheruvu",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "The lake was dug out again by HYDRAA and opened to the public",
+   "value": "9 March 2026",
+   "evidence": "published",
+   "source": "newsmeter.in 760359, 757537 and 764028; siasat.com 3432100 and 3261985"
+  },
+  {
+   "what": "Size of the restored lake",
+   "value": "28 to 30 acres (11 to 12 ha) with its banks; 4.9 ha of water and 2.6 ha of banks are drawn",
+   "evidence": "published",
+   "source": "the same"
+  },
+  {
+   "what": "Track for walking and cycling round the lake, islands, benches all round, fences along the water and round the whole, a small pond with a stage for Bathukamma, a park of two acres, play grounds, courts, guard rooms",
+   "value": "as the news lists them",
+   "evidence": "published",
+   "source": "the same"
+  },
+  {
+   "what": "Shape of the two pools and of the round island",
+   "value": "drawn by hand, +-5 m",
+   "evidence": "measured",
+   "source": "Copernicus Sentinel-2, 7 April 2026"
+  },
+  {
+   "what": "Bare earth road along the west side, green strip between it and the water",
+   "value": "drawn by hand, +-5 m",
+   "evidence": "measured",
+   "source": "Copernicus Sentinel-2, 7 April and 13 December 2026"
+  },
+  {
+   "what": "Place of the stage between the two pools",
+   "value": "a bright spot of about 15 m on both days",
+   "evidence": "estimated",
+   "source": "Copernicus Sentinel-2, 7 April and 13 December 2026"
+  },
+  {
+   "what": "Level of the water",
+   "value": "as the lowest ground of the radar map",
+   "evidence": "guess"
+  },
+  {
+   "what": "Course of the track 8 m from the water, 1.04 km long; the news says 1.5 km",
+   "value": "see pipeline/kukatpally/nalla.py",
+   "evidence": "guess"
+  },
+  {
+   "what": "Green welded mesh, 2.1 m round the whole and 1.25 m at the water, two gates with the name, form of the stage, garden lamps",
+   "value": "as in other new lake parks of the city",
+   "evidence": "guess"
+  },
+  {
+   "what": "Wall with chain-link beside the ditch of Yellamma Kunta",
+   "value": "0.95 m of painted wall, mesh up to 3.1 m on dark posts",
+   "evidence": "counted",
+   "source": "Mapillary 1898865624369038 and 1845336713059919, 11 October 2025, CC BY-SA 4.0, looked at only"
+  }
+ ],
+ "unknown": [
+  "play grounds, courts and guard rooms: where they stand",
+  "colour and height of the fences",
+  "the eight inlets"
+ ]
+}

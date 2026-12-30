@@ -4,14 +4,15 @@ import type { Ctx } from '../../core/types'
 import { type Draw, type G, type P, rnd } from './frame'
 /**
  * The empty plot where Orion (way/68879527) stood until 2025, on Inorbit Mall Road: sheet fences round red-brown earth, heaps of rubble, a cabin with a blue board on its roof and a small blue booth by the gate.
- * Corners of the fence solved from the picture of the owner taken from the S, within about 1.5 m; the N and E runs were then set 1 to 3 m into the plot, clear of the two lanes as the map has them.
+ * Corners of the fence solved from the picture of the owner taken from the S, within about 1.5 m; the N and E runs were then set 1 to 3 m into the plot, clear of the two lanes as the map has them,
+ * and in December 2026 the gate with the two ends beside it 4 m to the W: the E lane ran through the fence there.
  * guess: fence height 2.6 m, and what lies in the heaps.
  */
 export const LANE: readonly P[] = [[198.6, 434.6], [203.3, 426.4], [215.2, 402], [231, 381.6], [243.4, 371.3]]
 export const PALE: readonly P[] = [[253.6, 372.4], [271.2, 384.9], [289.4, 398]]
-export const GREEN: readonly P[] = [[290.2, 399.8], [272.4, 423.6], [241.8, 470.8]]
-export const ROAD: readonly P[] = [[236.4, 479.4], [222.6, 466.8], [208.8, 454.8]]
-export const GATE: readonly [P, P] = [[241.8, 470.8], [236.4, 479.4]], CABIN: P = [252, 493.8], BOOTH: P = [248.9, 496.3], H = 2.6
+export const GREEN: readonly P[] = [[290.2, 399.8], [272.4, 423.6], [237.7, 468.4]]
+export const ROAD: readonly P[] = [[231.4, 474.9], [222.6, 466.8], [208.8, 454.8]]
+export const GATE: readonly [P, P] = [[237.7, 468.4], [231.4, 474.9]], CABIN: P = [252, 493.8], BOOTH: P = [248.9, 496.3], H = 2.6
 /** Heaps: x, z, radius, height, 0 earth or 1 rubble. */
 const HEAPS: readonly (readonly [number, number, number, number, number])[] = [[226, 406, 6.5, 1.7, 0], [237, 398, 5, 1.3, 1], [252, 386, 4.5, 1.2, 1], [262, 394, 3.6, 0.9, 0], [219, 424, 5.4, 1.1, 0], [270, 402, 3.2, 1.1, 1], [246, 446, 3.4, 0.8, 1], [214, 440, 4, 0.9, 0], [257, 432, 2.8, 0.7, 1], [231, 452, 3, 0.6, 0]]
 const base = (ctx: Ctx): G => ctx.ground.base.bind(ctx.ground)
@@ -20,7 +21,7 @@ function fence(m: Mesher, near: boolean, g: G, path: readonly P[], col: number, 
     for (let k = 0; k < n; k++) { const a = q(k / n), b = q((k + 1) / n), ya = g(...a), yb = g(...b), u = k * L / n, t = H + (rnd(k * 3.7 + i * 9 + A[0]) - 0.5) * 0.14; m.look({ tex: near ? TEX.corrugated : 0, col: rnd(k * 5.1 + i + A[1]) > 0.86 ? 0x9aa3a2 : col, rough: 0.6, age: 0.6 }); m.quad([a[0], ya - 0.3, a[1]], [b[0], yb - 0.3, b[1]], [b[0], yb + t, b[1]], [a[0], ya + t, a[1]], u, 0, u + L / n, t).quad([b[0], yb - 0.3, b[1]], [a[0], ya - 0.3, a[1]], [a[0], ya + t, a[1]], [b[0], yb + t, b[1]], u, 0, u + L / n, t); if (near) { m.look({ col: post, rough: 0.6, metal: 0.3, age: 0.5 }).box(a[0], ya - 0.3, a[1], 0.1, H + 0.55, 0.1) } } }
 }
 /** Bare earth inside the fences, cut at the 4 m squares of the height grid, 2 cm over the ground (the baked surface there is still the paved compound of the old block). */
-export const AREA: readonly P[] = [[199.2, 435], [203.9, 426.7], [215.8, 402.4], [231.5, 382.1], [243.8, 371.8], [253.6, 372.8], [270.9, 385.3], [289, 398.4], [272, 423.4], [241.4, 470.4], [236.2, 478.6], [222.9, 466.4], [209.1, 454.4]]
+export const AREA: readonly P[] = [[199.2, 435], [203.9, 426.7], [215.8, 402.4], [231.5, 382.1], [243.8, 371.8], [253.6, 372.8], [270.9, 385.3], [289, 398.4], [272, 423.4], [237.3, 468], [231.2, 474.4], [222.9, 466.4], [209.1, 454.4]]
 function clip(q: P[], ax: 0 | 1, v: number, keep: 1 | -1): P[] { const o: P[] = []; for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length], da = (a[ax] - v) * keep, db = (b[ax] - v) * keep; if (da >= 0) o.push(a); if (da > 0 !== db > 0 && da !== db) { const t = da / (da - db); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]) } } return o }
 function earth(m: Mesher, g: G, x0: number, x1: number, z0: number, z1: number, lift: number) {
   for (let z = z0; z < z1; z += 4) for (let x = x0; x < x1; x += 4) { let q: P[] = [...AREA]; q = clip(clip(clip(clip(q, 0, x, 1), 0, x + 4, -1), 1, z, 1), 1, z + 4, -1); if (q.length < 3) continue; const id = q.map(p => m.v(p[0], g(p[0], p[1]) + lift, p[1], 0, 1, 0, p[0], p[1])); let a = 0; for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += q[j][0] * q[i][1] - q[i][0] * q[j][1]; for (let i = 1; i + 1 < id.length; i++) if (a < 0) m.tri(id[0], id[i], id[i + 1]); else m.tri(id[0], id[i + 1], id[i]) }

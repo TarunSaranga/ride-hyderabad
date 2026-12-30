@@ -27,6 +27,8 @@
     { "id": "tolichowki", "name": "Tolichowki and Film Nagar", "box": [2816, 2435, 5376, 4608], "fetch": [17.3952, 78.4083, 17.4172, 78.4348] },
     { "id": "neknampur", "name": "Neknampur, Ibrahim Bagh and Bairagiguda", "box": [-2230, 5120, 768, 7680], "fetch": [17.3674, 78.3608, 17.3929, 78.3915] },
     { "id": "balanagar", "name": "Balanagar and IDPL", "box": [5376, -6144, 8192, -3584], "fetch": [17.4692, 78.4324, 17.4947, 78.4614] },
-    { "id": "ameerpet", "name": "Ameerpet, Punjagutta and Somajiguda", "box": [5376, -768, 8192, 1536], "fetch": [17.4229, 78.4324, 17.4461, 78.4614] }
+    { "id": "ameerpet", "name": "Ameerpet, Punjagutta and Somajiguda", "box": [5376, -768, 8192, 1536], "fetch": [17.4229, 78.4324, 17.4461, 78.4614] },
+    { "id": "langar-houz", "name": "Langar Houz, Rethibowli and Attapur", "box": [3328, 4608, 5376, 8704], "fetch": [17.3582, 78.4131, 17.3975, 78.4348] },
+    { "id": "kukatpally", "name": "Kukatpally and Vivekananda Nagar", "box": [2048, -7680, 4608, -5300.076], "fetch": [17.4847, 78.4011, 17.5086, 78.4276] }
   ]
 }

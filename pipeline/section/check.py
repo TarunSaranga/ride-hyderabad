@@ -18,6 +18,17 @@ def rim(world, i, j, axis, at):
     import struct; b = seam.raw(f'{world}/ground/t_{i}_{j}.bin'); _, nv, _, y0, ys = struct.unpack('<4sIIff', b[:20]); v = np.frombuffer(b, seam._dt, nv, 20); X = m[0]; rise = np.array([next((r for q, r in seam.SURF.values() if q == s), 0) for s in range(256)])
     k = (np.abs(X[:, axis] - at) < 1e-6) & (np.hypot(v['nx'].astype(int), v['nz'].astype(int)) < 118) & ~np.isin(v['s'], [seam.SURF[n][0] for n in ('kerb', 'kerb_yb', 'kerb_bw', 'median', 'median_hard')]); o = np.argsort(X[k, 1 - axis]); return X[k, 1 - axis][o], (v['y'][k] * ys + y0 - rise[v['s'][k]])[o]      # every surface without its own thickness: one left out would be bridged by a straight line
 
+_R = {}
+def meet(i, j, X, H):
+    """Along the border with a tile that stays as it is our corners lie on that tile's edge: its own corners there may be 48 m apart, and up to 13 cm of air stood between the two (Tolichowki's south, x 4475). From ground_mesh.py."""
+    if 'on' not in _R: _R['on'] = shapely.union(seam.built().buffer(-1), seam.on_edge()); shapely.prepare(_R['on'])
+    for di, dj, axis, at in ((-1, 0, 0, i * TILE), (1, 0, 0, (i + 1) * TILE), (0, -1, 1, j * TILE), (0, 1, 1, (j + 1) * TILE)):
+        if TI0 <= i + di <= TI1 and TJ0 <= j + dj <= TJ1: continue
+        k = np.flatnonzero((np.abs(X[:, axis] - at) < 1e-6) & shapely.contains_xy(_R['on'], X[:, 0], X[:, 1])); b = rim(seam.PUB, i + di, j + dj, axis, at) if len(k) else None
+        if b is None or len(b[0]) < 2: continue
+        t = X[k, 1 - axis]; y = np.interp(t, *b); ok = (t > b[0][0]) & (t < b[0][-1]) & (np.abs(y - H[k]) < .3); H = H.copy(); H[k[ok]] = y[ok]
+    return H
+
 def main():
     R = js('roads'); N = np.array(R['nodes'], float); S = seam.sides(); mine = np.flatnonzero(N[:, 3].astype(int) & seam.EDGE); play = shapely.box(PX0, PZ0, PX1, PZ1); theirs = []
     for s in S: n = np.array(s('roads')['nodes'], float); theirs.append(n[n[:, 3].astype(int) & seam.EDGE > 0])

@@ -1,0 +1,39 @@
+{
+ "id": "pvnr-expressway",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Piers in this section, numbered 038 to 161 from north to south",
+   "value": 123,
+   "evidence": "counted",
+   "source": "positions from OpenStreetMap's deck, the height map of 2023 and Mapillary (CC BY-SA 4.0, looked at only) of June 2020; the way there: docs/research/areas/langar-houz.md"
+  },
+  {
+   "what": "Plate: white digits on blue, .54 by .29 m, .71 m left of the middle (further out beside a poster), on both faces of a pier",
+   "value": "as built",
+   "evidence": "estimated",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) June 2020, against the head of a pier, 4.9 m wide"
+  },
+  {
+   "what": "Boards for posters on the piers south of the Musi",
+   "value": [
+    1.84,
+    3.04
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Mapillary (CC BY-SA 4.0, looked at only) June 2020"
+  },
+  {
+   "what": "Which piers have a poster, and what is on it",
+   "value": "Plain colours and plain words, no real advertisement.",
+   "evidence": "guess",
+   "source": "the photos show most piers from one side only"
+  }
+ ],
+ "unknown": [
+  "posters today"
+ ]
+}

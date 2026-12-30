@@ -4,7 +4,7 @@ import { BUCKET, PATTERN, ROOMS } from '../core/mesh.ts'
 import type { Mesher } from '../core/mesh.ts'
 import { BASE, CLOSE, clad, FAR, metal, NEAR, solid, wall, type K, type Side, type Tier } from './facade.ts'
 import { block, face, jamb, ledge, post, rail } from './wall.ts'
-import { at, boxOf, inside, offset, ring, triangles, type P2, type Ring, type Run } from './poly.ts'
+import { at, coreOf, inside, offset, ring, triangles, type P2, type Ring, type Run } from './poly.ts'
 import { hex, pick, rnd, shade } from './recipe.ts'
 import { bays, frontsOn, lineWidth, named, shopfront, sign, type Bay } from './names.ts'
 export { sign }
@@ -46,8 +46,8 @@ function shops(k: K, R: Run, T: Tier, S: Side, real?: readonly Bay[]) {
 /** Open parking under a block of flats: columns, a dark slab above and the lift core. */
 function stilt(k: K, g: Ring, T: Tier, S: Side) {
   const m = k.m; if (k.lv === BASE) {
-    solid(k, 0x8d8a84, 0.9, 0, { age: 0.6 }); cap(m, g.p, T.y1 - 0.02, false); const c = boxOf(g.p), hw = c.hw * 0.42, hd = Math.min(c.hd * 0.4, 4), P = (u: number, v: number): P2 => [c.x + c.ux * u - c.uz * v, c.z + c.uz * u + c.ux * v]
-    clad(k, S.col, 'plaster', { tex: 0 }); m.prism([P(-hw, -hd), P(hw, -hd), P(hw, hd), P(-hw, hd)], T.y0 - 0.5, T.y1, false)
+    solid(k, 0x8d8a84, 0.9, 0, { age: 0.6 }); cap(m, g.p, T.y1 - 0.02, false); const core = coreOf(g.p, k.t.holes)
+    if (core) { clad(k, S.col, 'plaster', { tex: 0 }); m.prism(core, T.y0 - 0.5, T.y1, false) }
     for (const R of g.runs) { clad(k, S.trim, 'plaster', { tex: 0 }); const n = Math.max(1, Math.round(R.L / 4.2)); if (R.L > 1.5) for (let i = 0; i <= n; i++) post(m, R, Math.min(R.L - 0.2, Math.max(0.2, R.L * i / n)), 0.4, T.y0 - 1, T.y1, -0.55, 0, T.top); clad(k, S.col, S.mat, { tex: 0 }); rail(m, R, 0, R.L, T.y1 - 0.45, T.y1, -0.25, 0, false, false, true) }
   }
   if (k.lv === NEAR) { for (const R of g.runs) { const n = Math.max(1, Math.round(R.L / 4.2)); clad(k, S.trim, 'plaster', { tex: 0 }); if (R.L > 1.5) for (let i = 0; i <= n; i++) { const s = Math.min(R.L - 0.2, Math.max(0.2, R.L * i / n)); face(m, R, Math.max(0, s - 0.2), Math.min(R.L, s + 0.2), T.y0 - 1, T.y1, -0.55, 99, 0, 0, 1, 1, true) } } }

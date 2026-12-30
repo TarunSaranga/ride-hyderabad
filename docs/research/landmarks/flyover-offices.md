@@ -20,5 +20,6 @@ Flyover frames: KartaView, cameras solved. The camera of picture 08 is solved on
 Lamps and night, guards and hours, use of the shed, exact place of the red letters on Centific, ground floors behind the compound walls, rear of CtrlS, windows of the timber-clad office.
 
 ## Open
-- In picture 08 the roof sheet of CtrlS ends about 9 m further from Solitaire than the mapped end wall. The camera is extrapolated there, so the mapped end was kept.
+- In picture 08 the roof sheet of CtrlS ends about 9 m further from Solitaire than the mapped end wall. The camera is extrapolated there, so the mapped end was kept. The rest of picture 08, the height raster of 2023 and the street frames put the house at 81 to 115.2 m along the road; since 30 December 2026 it ends there, and its lower rear part at 112.6 m, so that the mapped lane round it is free. guess: the last 2.6 m of that step.
+- The guard's cabin at its gate stands in the line of the wall (Mapillary 983923342774783, 30 April 2023, CC BY-SA 4.0, looked at only), not in the drive.
 - Mullions, joints, fans and flutes come only in the close level (`only()` in frame.ts): the same pieces run a second time and draw nothing else.
