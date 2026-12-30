@@ -1,0 +1,66 @@
+[
+ {
+  "title": "Kokapet and Gandipet: streets, buildings, cycle track, lakes and names",
+  "author": "OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/kokapet and the area's tiles in public/world under ODbL 1.0."
+ },
+ {
+  "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+  "author": "Google Research",
+  "source": "https://sites.research.google/gr/open-buildings/temporal/",
+  "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Percentiles inside each outline; outlines of 552 buildings that no map has"
+ },
+ {
+  "title": "ICESat-2 ATL03 v7 Global Geolocated Photon Data over Kokapet",
+  "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+  "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+  "licence": "Public domain (NASA open data)",
+  "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+  "changes": "Heights of the ground, of the Outer Ring Road, of Kokapet Lake and Osman Sagar and of 50 roofs derived; photons themselves are not shipped"
+ },
+ {
+  "title": "Sentinel-2 L2A scene of 2026-12-13 over Kokapet",
+  "author": "Contains modified Copernicus Sentinel data 2026",
+  "source": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+  "licence": "Copernicus Sentinel data terms (free, attribution)",
+  "licenceUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+  "changes": "Looked at for the outlines of 60 new towers and the length of their shadows; says how green each spot is. No picture is shipped"
+ },
+ {
+  "title": "Street photos of Shankarpalli Road, 3 December 2026 (sequence btNREg8rCaLVJvyZ6epBwu)",
+  "author": "Mapillary contributors",
+  "source": "https://www.mapillary.com/app/?pKey=3058176874530675",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: entrance of Ocean Park, fronts, signs, kerbs, median, power line. No picture is shipped"
+ },
+ {
+  "title": "Photographs of SAS Crown, Prestige Beverly Hills, Ramky One Odyssey, ASBL Spire, GAR Infobahn, DSR Valar",
+  "author": "Sawarijoshi (Wikimedia Commons)",
+  "source": "https://commons.wikimedia.org/wiki/File:SAS_Crown_Tower_3_and_One_Golden_Mile.jpg",
+  "licence": "CC BY 4.0; SAS Crown 160525.jpg: CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Looked at for facts only: shape, floors, colours and signs. No picture is shipped"
+ },
+ {
+  "title": "Photographs of the Jewel of Nizam, Jayabheri The Peak, Poulomi Avante, Prestige Tranquil",
+  "author": "iMahesh (Wikimedia Commons)",
+  "source": "https://commons.wikimedia.org/wiki/File:Jewel_of_Nizam_restaurant_in_Gandipet.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: shape, floors, colours and signs. No picture is shipped"
+ },
+ {
+  "title": "Photographs of Kokapet Lake",
+  "author": "Kavali Chandrakanth KCK (Wikimedia Commons)",
+  "source": "https://commons.wikimedia.org/wiki/File:Kokapet_Lake_1_Gandipet_Rangareddy_Telangana.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: shape, floors, colours and signs. No picture is shipped"
+ }
+]

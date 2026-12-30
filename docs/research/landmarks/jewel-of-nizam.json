@@ -1,0 +1,68 @@
+{
+  "id": "jewel-of-nizam",
+  "osm": [
+    "way/356229451",
+    "way/965955932"
+  ],
+  "iouGate": 0.9,
+  "parts": [
+    {
+      "name": "Tower and restaurant",
+      "osm": "way/356229451",
+      "height": 36,
+      "evidence": {
+        "height": "measured"
+      },
+      "source": "OpenStreetMap: outline way/356229451, height=36 on way/965955932"
+    }
+  ],
+  "facts": [
+    {
+      "what": "Outline of the shaft",
+      "value": 8.3,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "OpenStreetMap, way/965955932"
+    },
+    {
+      "what": "Outline of the restaurant",
+      "value": 19.1,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "OpenStreetMap, way/356229451, Jewel of Nizam"
+    },
+    {
+      "what": "Height to the top of the upper roof",
+      "value": 36,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "OpenStreetMap, way/965955932, height=36"
+    },
+    {
+      "what": "\"100 ft above the ground level\"; in the model the eaves stand at 30.7 m",
+      "value": 30.5,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "https://lbb.in/hyderabad/jewel-of-nizamthe-minar-98b019/"
+    },
+    {
+      "what": "Opened in December 2014",
+      "value": 2014,
+      "evidence": "counted",
+      "source": "https://kirantesttest.blogspot.com/2014/12/hyderabad-gets-fifth-minar.html"
+    },
+    {
+      "what": "Cream square shaft with an upright strip of glass in the middle of each side, wide restaurant with a red-brown sill and windows that lean out, red sheet roof on four sides, a small second roof on top with a mast; heights of the parts scaled by the outlines",
+      "value": 4,
+      "unit": "sides",
+      "evidence": "estimated",
+      "source": "photograph of 17 August 2019, https://commons.wikimedia.org/wiki/File:Jewel_of_Nizam_restaurant_in_Gandipet.jpg, looked at only"
+    }
+  ],
+  "guess": [
+    "the two sides that the photograph does not show, made like the others",
+    "foot of the tower and its door",
+    "number of window panes (10 on a side)",
+    "depth of the glass strips"
+  ]
+}
