@@ -13,7 +13,7 @@ STEM = [(-2632, 1280, 16.6), (-2642, 1319, 15.7), (-2661, 1396, 14.2), (-2680, 1
         (-2868, 2250, 5.7), (-2887, 2328, 4.3), (-2905, 2406, 2.7), (-2923, 2484, .9), (-2935, 2563, -.6), (-2946, 2642, -1.9), (-2956, 2721, -3.5), (-2969, 2800, -5.2), (-2985, 2878, -6.8), (-3000, 2957, -8.2), (-3015, 3035, -9.6),
         (-3030, 3114, -10.3), (-3045, 3192, -10.4), (-3059, 3271, -9.7), (-3074, 3349, -9.1), (-3090, 3427, -8.4), (-3106, 3506, -7.8), (-3127, 3560, -7.7), (-3131, 3610, -8.0)]
 # Its branch to Patancheru through the Kokapet junction, where two lanes of the roundabout pass below. Laser at x -5932. guess: the crown of 1.5 m over what the radar map shows between the two openings
-WEST = [(-5975, 3232, -14.2), (-5932, 3255, -13.9), (-5882, 3273, -13.3), (-5836, 3295, -12.4), (-5790, 3316, -11.2), (-5744, 3338, -9.8), (-5700, 3360, -8.7), (-5661, 3379, -8.2), (-5608, 3406, -8.0), (-5556, 3434, -8.3), (-5519, 3454, -9.2),
+WEST = [(-5975, 3232, -14.2), (-5932, 3255, -13.9), (-5882, 3273, -13.3), (-5836, 3295, -12.4), (-5790, 3316, -11.2), (-5744, 3338, -9.7), (-5700, 3360, -8.5), (-5661, 3379, -7.9), (-5608, 3406, -7.7), (-5556, 3434, -8.0), (-5519, 3454, -9.2),
         (-5474, 3477, -10.2), (-5429, 3501, -10.6), (-5384, 3525, -10.4), (-5339, 3548, -9.9), (-5294, 3572, -9.5), (-5230, 3604, -9.3), (-5170, 3632, -9.2)]
 # The lane that climbs to it beside a wall of concrete blocks: 1.3 m below the road at z 1805, 2.8 m at 1829, 3.8 m at 1852 (Mapillary 1224990929379821, 2073958183411900, 1858131414757801; read by eye, good to half a metre)
 CLIMB = [(-2840, 2005, 2.8), (-2810, 1915, 4.8), (-2795, 1852, 6.6), (-2790, 1829, 7.6), (-2786, 1805, 8.9), (-2771, 1754, 10.3), (-2764, 1725, 10.6), (-2745, 1680, 10.9)]
@@ -22,9 +22,12 @@ BELOW_S = [(-2790, 2097, 1.4), (-2832, 2087, 1.2), (-2876, 2075, 1.7)]
 BELOW_N = [(-2785, 2109, 1.3), (-2832, 2098, 1.2), (-2879, 2086, 1.7)]
 UNDER_A = [(-5662, 3429, -15.3), (-5664, 3409, -15.4), (-5657, 3381, -15.4), (-5637, 3359, -15.2), (-5624, 3353, -14.9)]
 UNDER_B = [(-5548, 3405, -14.9), (-5551, 3425, -15.3), (-5560, 3444, -15.4), (-5574, 3457, -15.3), (-5592, 3466, -15.2)]
+# The track on the dam of Wipro Lake. The radar map blurs it with the low land behind it. guess: one metre above the water, which it holds back
+DAM = [(-4540, 1467, 12.0), (-4525, 1460, 12.0), (-4500, 1459, 12.0), (-4439, 1471, 12.0), (-4374, 1489, 12.0), (-4308, 1508, 12.0), (-4262, 1519, 12.0), (-4239, 1524, 12.0), (-4193, 1534, 12.1)]
 TRUNK = 'trunk'
 PROFILES = [(TRUNK, STEM, 40.), (TRUNK, WEST, 26.), ({433544168, 589252274, 117032491, 433544165}, CLIMB, 14.), ({433544166}, STEM, 40.),
-            ({157809622}, BELOW_S, 6.), ({163910840}, BELOW_N, 6.), ({431816062}, UNDER_A, 5.), ({431816062}, UNDER_B, 5.)]
+            ({157809622}, BELOW_S, 6.), ({163910840}, BELOW_N, 6.), ({431816062}, UNDER_A, 5.), ({431816062}, UNDER_B, 5.),
+            ({419675388, 1347947587, 1347947586, 1148807607, 1347947585}, DAM, 5.)]
 # Bridge, how long the walls are that hold its bank beside the opening (photographs: concrete blocks or panels up to the edge of the road, some 30 m, then a slope with bushes)
 WALL = 32.
 OPENINGS = {207842281, 207842292, 207842287, 207842295, 431816050, 431816051, 431816054, 431816057}
@@ -37,7 +40,8 @@ SPELL = {'Service Road': SERVICE, 'Narsing Nanakramkuda Service Road': HALF, 'Ro
          'Khajaguda Nanakramguda Road': 'Khajaguda - Nanakramguda Road', 'Golden Mile Extention Road': 'Golden Mile Road', 'ADP Blvd': 'ADP Boulevard', 'ADP BLVD': 'ADP Boulevard', 'Walkway, JOC': '', 'HMWSSB': '', 'Right 1': '', 'Right 3': '',
          **{v: '' for v in ('Residents Parking Entry', 'Visitor Parking Entry', 'Parking Entry', 'District 1 Entry', 'District 1 Exit', 'Sumadhura Acropolis Entry', 'Brigade Towers Driveway', 'Wipro SEZ Parking Route')}}
 WAYS = {      # streams pass below these in a pipe or box: the mapped "bridges" of 9 to 16 m are ordinary bank on top of it
-    **{w: dict(bridge=False, layer=0) for w in (1234675454, 1234675456, 1021657672)}}
+    **{w: dict(bridge=False, layer=0) for w in (1234675454, 1234675456, 1021657672)},
+    **{w: dict(emb=False) for w in (431816043, 529461439, 718323223)}}      # ramps of the Kokapet junction on ordinary slopes: as "embankments" they lost their own height and got the slope of the bank beside them
 LAKES = {'Wipro Lake': 10.95}      # laser: 11.06, 10.93 and 10.88 on three days of 2019 to 2021
 
 
