@@ -1,0 +1,88 @@
+{
+ "id": "gachibowli-indoor",
+ "osm": [
+  "way/211070668"
+ ],
+ "iouGate": false,
+ "parts": [
+  {
+   "name": "hall",
+   "osm": "way/211070668",
+   "height": 19.6,
+   "floors": 2,
+   "evidence": "estimated",
+   "source": "photo https://commons.wikimedia.org/wiki/File:Gachibowli_Indoor_Stadium_Hyderabad_Telangana_India_7.jpg; the open height map of 2023 has 23 to 26 m, but from the forecourt so high a roof would stand clear above its front edge, and it does not"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Camera of the photo",
+   "value": "93 m out from the middle of the hall towards the south-east, eye 1.6 m, 870 pixels of focal length at 1280 wide",
+   "evidence": "measured",
+   "source": "solved from the mapped pylons; heads of people give the horizon"
+  },
+  {
+   "what": "Outline",
+   "value": "eight sides of two walls each, eight pylons with an outer corner",
+   "evidence": "measured",
+   "source": "OpenStreetMap way/211070668"
+  },
+  {
+   "what": "Roof edge",
+   "value": "16.9 m over the corner of a side, 13.9 m beside the pylons",
+   "evidence": "estimated",
+   "source": "photo"
+  },
+  {
+   "what": "Pylons",
+   "value": 13.5,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "photo"
+  },
+  {
+   "what": "Fins before the glass",
+   "value": 12,
+   "evidence": "counted",
+   "source": "photo, one side"
+  },
+  {
+   "what": "Porch",
+   "value": "four leaning blades, parapet at 7.4 m, glass from 3.9 to 5.8 m",
+   "evidence": "estimated",
+   "source": "photo"
+  },
+  {
+   "what": "Lettering on the beam",
+   "value": "SPORTS AUTHORITY OF TELANGANA STATE",
+   "evidence": "estimated",
+   "source": "SPORTS A is read in the photo, the rest is behind a banner; the full name of the authority fits the length of the beam"
+  },
+  {
+   "what": "Foot bridges",
+   "value": "four, at the cardinal points, 12 m span, 4 m wide, 3 m up",
+   "evidence": "measured",
+   "source": "https://en.wikipedia.org/wiki/Gachibowli_Indoor_Stadium; their outer ends show in the open height map"
+  },
+  {
+   "what": "Colour of the roof",
+   "value": "0xa8a39b",
+   "evidence": "measured",
+   "source": "Sentinel-2 of 13 December 2026 (reflectance 0.31, 0.29, 0.26)"
+  }
+ ],
+ "viewpoints": [
+  {
+   "photo": "https://commons.wikimedia.org/wiki/File:Gachibowli_Indoor_Stadium_Hyderabad_Telangana_India_7.jpg",
+   "ll": "17.447563,78.345781,313.8",
+   "alt": 1.6,
+   "fov": 37.5
+  }
+ ],
+ "unknown": [
+  "guess: the other seven sides have the same glass, louvres and tall windows as the one in the photo",
+  "guess: rails and stairs of the foot bridges",
+  "guess: doors behind the bridges",
+  "The published radius of 60 m is that of the ring drive; the hall itself is 87 m across on the map"
+ ]
+}

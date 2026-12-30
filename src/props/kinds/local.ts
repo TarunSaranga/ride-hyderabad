@@ -74,7 +74,8 @@ export const local: Record<string, Shape> = {
 }
 const seg = (h: number): readonly (readonly number[])[] => [[-1.2, 0, 1.2, 0, h]]
 meta({
-  tea_kiosk: { solid: [[-2.7, 0.85, 2.7, 0.85, 2.3], [2.7, 0.85, 2.7, -1.55, 2.3], [2.7, -1.55, -2.7, -1.55, 2.3], [-2.7, -1.55, -2.7, 0.85, 2.3], [-3.0, 0.55, 0.24, 0.86]], hours: [6, 23.5], range: [40, 130, 420], lamp: { h: 2.4, p: 0.6, c: [1, 0.93, 0.8], at: [[-0.2, 1.4]] } }, bin_twin: { solid: [[-0.27, 0, 0.27, 0, 1.0]], range: [30, 130, 131] },
+  // its walls end at 1.7 m, not at the roof: the only one stands under the stairs of the tube bridge, whose landing is 1.8 m above the ground there, and its roof held a rider fast on them
+  tea_kiosk: { solid: [[-2.7, 0.85, 2.7, 0.85, 1.7], [2.7, 0.85, 2.7, -1.55, 1.7], [2.7, -1.55, -2.7, -1.55, 1.7], [-2.7, -1.55, -2.7, 0.85, 1.7], [-3.0, 0.55, 0.24, 0.86]], hours: [6, 23.5], range: [40, 130, 420], lamp: { h: 2.4, p: 0.6, c: [1, 0.93, 0.8], at: [[-0.2, 1.4]] } }, bin_twin: { solid: [[-0.27, 0, 0.27, 0, 1.0]], range: [30, 130, 131] },
   rail_arch: { solid: seg(1.0), range: [26, 80, 210], tints: [0xa58350, 0x1d1e20] },
   bus_shelter_long: { solid: [[-4.35, -0.9, 4.35, -0.9, 2.6]], range: [30, 110, 300], pics: ['ad0', 'ad1', 'ad2', 'ad3', 'ad4', 'ad6', 'ad8', 'ad9', 'ad10', 'ad11'], lamp: { h: 2.5, p: 0.5, c: [0.95, 0.98, 1], at: [[-2, 0], [2, 0]] } },
   wall_precast: { range: [60, 260, 261], tints: [0xb3afa6, 0xa39f97, 0xc2beb4] }, wall_paint: { flat: true, range: [120, 121, 122], pics: ['wallad0', 'wallad1', 'wallad2'] }, totem: { solid: [[-0.65, 0, 0.65, 0, 2.65]], range: [120, 121, 122] },

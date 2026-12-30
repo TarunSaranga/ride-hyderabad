@@ -597,7 +597,7 @@ def main():
             loop = HITEC and small and any(len(ground_inorbit.pins(E[i]['p'])) for i in L); touch = {n for i in L for n in (E[i]['a'], E[i]['b'])}; skip = {id(E[i]) for i in L} | {id(e) for e in E if e['a'] in touch or e['b'] in touch}
             for i in L:
                 e = E[i]; p = resample(e['p'], 2.0 if foot else 4.0); gy = g.at(p[:, 0], p[:, 1]); lv = max(e['layer'], 1); minor = kind == 'flyover' and not any(E[k]['name'] for k in L)
-                if tun: tgt, tw, gr, R = gy, np.full(len(p), 1.0), (.052 if 'Mindspace' in name else .062), 450.
+                if tun: tgt, tw, (gr, R) = gy, np.full(len(p), 1.0), e.get('dip', (.052 if 'Mindspace' in name else .062, 450.))      # `dip`: slope and radius of a small underpass (pipeline/section/roads.py)
                 elif foot: hall = next((STATION_BRIDGE[k] for k in e['ways'] if STATION_BRIDGE.get(k)), None); tgt, tw, gr, R = np.full(len(p), hall) if hall else gy + (6.5 if tube(p) else 6.0), np.full(len(p), 40.0 if hall else 1.0), (.62 if e['steps'] else .08), (.3 if e['steps'] else 20.)
                 elif small: tgt, tw, gr, R = gy, np.full(len(p), .3), .20 if loop else .10, 60. if loop else 120.        # guess: Inorbit's ramp has to lose 10 m in 55 m
                 elif minor: tgt, tw, gr, R = gy, np.full(len(p), .3), .07, 350.                # short unnamed bridge: no higher than it must be
@@ -608,7 +608,7 @@ def main():
                     elif 'Approach' in e['name']: tgt, tw = (np.interp(p[:, 0], (950, 1054, 1144), (22.3, 18.07, 14.88)) if p[:, 0].max() > 900 else np.interp(p[:, 0], (p[:, 0].min(), 538), (float(g.at(*p[p[:, 0].argmin()])), 21.32))), np.full(len(p), .5)
                 X = under.crossing(p, deck_width(e, kind), skip | {id(d['e']) for d in GIVEN if d['e'] and d['level'] > lv}, tuple(n in ny and n in grade_nodes for n in (e['a'], e['b'])))
                 lo, hi_ = [], []
-                if tun: hi_ = [(k, y - CLEAR - th) for k, y, f in X if f['cls'] != 'foot']
+                if tun: hi_ = [(k, y - e.get('head', CLEAR) - th) for k, y, f in X if f['cls'] != 'foot']
                 else: lo = [(k, y + (3.0 if f['cls'] == 'foot' else 2.9 if small else 3.6 if minor and f['cls'] in ('residential', 'service') else CLEAR) + (.5 if small else 1.1 if minor else th)) for k, y, f in X if f['cls'] != 'foot' or not (foot or small)]   # guess: low headroom under car ramps (2.9 m) and over colony lanes (3.6 m) + [(k, gy[k]) for k in range(len(p))]
                 st.append(dict(p=p, a=e['a'], b=e['b'], w=e['w'], target=tgt, tw=tw, grade=gr, R=R, lo=lo, hi=hi_, e=e, i=i, X=X, gy=gy, pins=(OWN.pins(E, e, p) if OWN else []) if e.get('stay') or foot else (OWN.pins(E, e, p) if OWN else []) + hug(under, p, deck_width(e, kind), {id(E[k]) for k in L}, tuple(n in ny and n in grade_nodes for n in (e['a'], e['b']))) if tun else (ground_inorbit.pins(p) if HITEC else OWN.pins(E, e, p) if OWN else []) + pin(SV, e['name'], p, deck_width(e, kind)) + hug(under, p, deck_width(e, kind), {id(E[k]) for k in L}, tuple(n in ny and n in grade_nodes for n in (e['a'], e['b'])))))
             for s in st:
