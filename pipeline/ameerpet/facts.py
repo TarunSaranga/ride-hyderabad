@@ -69,6 +69,7 @@ SLIP = 'Slip Road to Begumpet Flyover'
 CROSS = (7836., -375.)      # where its three arms meet
 RAISED = (354039094, 824181690, 824181694, 824181695, 366813658, 824181693)
 WAYS = {w: dict(lanes=2, w=9.2, fix=True, keep=True, bank=2.4) for w in RAISED}
+WAYS[29101571] = dict(bank=6.3)      # Punjagutta Flyover: in Begumpet its ribbed walls go on until the deck is 6 m up, 150 m from the foot (553402044314544, 2 June 2025)
 POTS = {'': (30., 1, (7735., -396.), (7863., -315.), (7890., -402.))}      # lamps only
 
 
@@ -135,6 +136,7 @@ def shape(E, pos, split, c):
     south-western one under the Blue Line, with a row of columns between them. OpenStreetMap's carriageways lie up to 9 m beside that. Widths from lanes counted on photos, +-.7 m."""
     import numpy as np
     import shapely
+    import shapely.ops
     from shapely import LineString, Point
     from section.metro import _stations, _straight, _tracks
     from section.viaduct import around, soft
@@ -155,6 +157,8 @@ def shape(E, pos, split, c):
         dict(names=('Yousufguda Main Road',), on=(at(b, 6070, 37), at(b, 6418, 121)), aside=5.4, w=7.4, lanes=2, fade=25.),
         dict(names=('Ameerpet Road',), on=(at(b, 6690, 427), at(b, 7655, 287)), aside=5.6, w=7.8, lanes=2, fade=30.),
         dict(names=('Sardar Patel Road',), on=(at(b, 7992, -436), at(b, 8250, -648)), aside=7.8, w=10.8, lanes=3, fade=30., border=True)])
+    # Both carriageways of Greenlands Road run along the ramp walls of Punjagutta Flyover, with three lanes each and no planted strip between (846956052886716 of July 2020, 688447590711505 of June 2025; +-.5 m)
+    ramp = LineString(next(e['p'] for e in E if not e.get('given') and 29101571 in e['ways'])); around(E, pos, c, ramp, [dict(names=('Greenlands Road',), on=(0, 190), fade=42., fix=True, aside=[(0, -10.2, 10.2, 10.8, 3), (190, -10.2, 10.2, 10.8, 3)])])
     # Beside Begumpet station the flyover's three carriageways lie up to 3.5 m further from the piers than on the map, and the slip road has two lanes (street photos of April 2019 to July 2020, +-1 m)
     m = np.array((7855.75, 38.)); u = np.array((59.5, -131.)) / np.hypot(59.5, 131.); out = np.array([u[1], -u[0]]); n = 0      # `out`: to the west, away from the station
     for e in E:
@@ -167,4 +171,8 @@ def shape(E, pos, split, c):
         t = soft((s + 265) / 40) * soft((94 - s) / 40); e['p'] = p + out * ((np.interp(s, (-205, -145, -90, -40, 40), (26., 24.9, 22.6, 22.4, 23.6)) - v) * t)[:, None]; e.update(w=5.5, w0=5.5, lanes=2, name=SLIP)
     c('carriageways of Begumpet flyover moved beside the station:', n)
     _aside(E, c)
+    for e in E:      # a blind lane that ends under the slope of the raised road stops in front of its wall
+        for k, i in (('a', 0), ('b', -1)):
+            if not e.get('given') and e['cls'] == 'residential' and np.hypot(e['p'][i][0] - 7846.3, e['p'][i][1] + 310.3) < 2:
+                l = LineString(e['p']); e['p'] = shapely.get_coordinates(shapely.ops.substring(l, *((5.2, l.length) if i == 0 else (0, l.length - 5.2)))); pos[e[k]] = e['p'][i].copy(); c('blind lane cut in front of the raised road')
     return E

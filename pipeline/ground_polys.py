@@ -41,7 +41,7 @@ def deck_holes(decks):
         else:
             dy = d['y'] - d['gy']; blocked = np.zeros(len(p), bool)
             for k in d.get('cross', []): blocked[max(k - 1, 0):k + 2] = True
-            iv = [(s[a], s[b]) for a, b in runs((dy < ((d['e'] or {}).get('bank') or 4.4)) & ~blocked) if s[b] - s[a] > 6]
+            most = (d['e'] or {}).get('bank') or 4.4; iv = [(s[a], s[b]) for a, b in runs((dy < most) & ~blocked) if s[b] - s[a] > 6 and dy[a:b + 1].min() < 4.4]      # a high bank goes on from a ramp; it does not begin where the ground under the bridge happens to rise
         for a, b in iv:
             if b - a < .5: continue
             d['fill'].append([round(float(a), 2), round(float(b), 2)]); flush = lambda k: abs(d['y'][k] - d['gy'][k]) < .12 and not joined(d, k)      # at its foot the ribbon overlaps the ground

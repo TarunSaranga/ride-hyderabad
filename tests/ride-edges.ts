@@ -2,6 +2,7 @@
 //   node tests/ride-edges.ts [cycle|scooter|bullet]    one JSON line: open edges longer than 1.5 m with more than 0.8 m to fall
 import { loadWorld } from './ride-world.ts'
 import { VEHICLES, type VehicleId } from '../src/bike/params.ts'
+import map from '../src/core/areas.json' with { type: 'json' }
 const P = VEHICLES[(process.argv[2] ?? 'cycle') as VehicleId], W = await loadWorld(), { ground: G, solids: S } = W, out: any[] = []; let metres = 0
 const seg = (px: number, pz: number, ax: number, az: number, bx: number, bz: number) => { const ex = bx - ax, ez = bz - az, L = ex * ex + ez * ez, t = L > 0 ? Math.max(0, Math.min(1, ((px - ax) * ex + (pz - az) * ez) / L)) : 0; return Math.hypot(px - ax - ex * t, pz - az - ez * t) }
 const stopped = (x: number, z: number, y: number) => { const q = S.query(x, z, 1), d = S.data; for (let k = 0; k < q.n; k++) { const o = q.idx[k] * 10; if (d[o + 7] < y + P.climb || d[o + 6] > y + P.height) continue; if (seg(x, z, d[o + 1], d[o + 2], d[o + 3], d[o + 4]) - d[o + 5] < P.rc) return true } return false }
@@ -25,6 +26,7 @@ const off = (x: number, z: number, p: number[][]) => { let d = 1e9; for (let j =
 W.decks.forEach((k: any, i: number) => {
   if (k.kind === 'metro' || k.kind === 'foot' || k.kind === 'cable') return; const n = k.pts.length
   for (const end of [0, 1]) { const a = end ? k.pts[n - 1] : k.pts[0], b = end ? k.pts[n - 2] : k.pts[1], l = Math.hypot(a[0] - b[0], a[2] - b[2]) || 1, dx = (a[0] - b[0]) / l, dz = (a[2] - b[2]) / l; let bad = 0, all = 0, top = 0, shut = 0, first: number[] | null = null
+    if (!map.areas.some(({ box: q }) => a[0] > q[0] && a[2] > q[1] && a[0] < q[2] && a[2] < q[3])) continue // past the border of what is built: no ground lies there, and a rider is stopped before it (src/bike/edge.ts); the section next door brings the rest
     if (W.decks.some((q: any, j: number) => j !== i && [q.pts[0], q.pts[q.pts.length - 1]].some((p: any) => Math.hypot(p[0] - a[0], p[2] - a[2]) < 1))) continue // goes on as another deck
     const all_ = roads(a).map((r: any) => ({ ...r, turn: along(r.pts, 1).slice(2) })).map((r: any) => ({ ...r, turn: r.turn[0] * dx + r.turn[1] * dz })), others = all_.filter((r: any) => r.turn > -0.9), on = others.filter((r: any) => r.turn > 0.5)
     const ways: (null | any)[] = on.length ? on : [null]
