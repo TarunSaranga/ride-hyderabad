@@ -1,0 +1,63 @@
+{
+ "id": "sita-ramalayam",
+ "iouGate": false,
+ "osm": [
+  "way/355914058"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Name",
+   "value": "Sri Sita Ramalayam",
+   "evidence": "published",
+   "source": "OpenStreetMap node at 17.4937, 78.4037"
+  },
+  {
+   "what": "Middle of the gate tower: a roof of its own in the height map",
+   "value": [
+    3229.5,
+    -5473
+   ],
+   "evidence": "measured",
+   "source": "Google Open Buildings 2.5D Temporal, 2023 (CC BY 4.0), +-2 m; direction of the door on three photos"
+  },
+  {
+   "what": "Gate tower: base of grey stone, storeys in white with gilded figures, doors of brown wood; width 10.6 m, base 6.4 m, doors 4.6 m high",
+   "value": 10.6,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Mapillary 3927535127500262, 951996973591414 and 1121827486633739, 3 June 2025, CC BY-SA 4.0, looked at only: angles from 30 m, +-10 %"
+  },
+  {
+   "what": "Yard wall of grey stone with a ledge of white tiles and a row of niches with gilded figures",
+   "value": 3.7,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same photos"
+  },
+  {
+   "what": "Shade of split bamboo on red posts before the gate, saffron pennants",
+   "value": "seen",
+   "evidence": "counted",
+   "source": "the same photos"
+  },
+  {
+   "what": "Height of the gate tower and its five storeys (the photos cut its top off)",
+   "value": 22,
+   "unit": "m",
+   "evidence": "guess"
+  },
+  {
+   "what": "Hall, sanctum tower, the wall beside the houses",
+   "value": "only the outline of the hall is on the map",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "the top of the tower",
+  "the yard"
+ ],
+ "left_out": [
+  "the round flag stand in red bars on the crossing before the temple: it would stand in the lanes of the ride"
+ ]
+}

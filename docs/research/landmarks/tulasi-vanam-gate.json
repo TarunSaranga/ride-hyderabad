@@ -1,0 +1,63 @@
+{
+ "id": "tulasi-vanam-gate",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Name in Telugu on the beam, small word before the large one",
+   "value": "భవ్యాస్ తులసీవనం",
+   "evidence": "counted",
+   "source": "Mapillary 843959908196819 and 1880564456203475, 11 October 2025, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Wall of dark slate with one upright slot and IN on it, grey beam that turns back beside the way out, guard room of green glass under a white slab, hipped sheet roof on white posts, white cabin with a blue foot, white barred leaf, red and white booms, white lamp pole with red bands",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "Mapillary 843959908196819 and 1880564456203475, 11 October 2025, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Slate wall along the road, beam from it to its corner, top of both, underside of the beam",
+   "value": [
+    6.6,
+    10,
+    8,
+    6.1
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "directions from both pictures, 6.4 m apart, and the height of the auto-rickshaw before the cabin; +-1.5 m along, +-0.6 m in height"
+  },
+  {
+   "what": "Place: over the way in that OpenStreetMap has between the two towers",
+   "value": [
+    2738,
+    -7021.6
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the pictures put the gate 3.5 m further south-east; it is moved to the mapped lane; +-4 m"
+  },
+  {
+   "what": "Way out south-east of the guard room, as OpenStreetMap's second lane",
+   "value": "free",
+   "evidence": "estimated",
+   "source": "kerbs in the first picture"
+  },
+  {
+   "what": "BHAVYA CONSTRUCTIONS under the house mark, dark on dark",
+   "value": "as drawn",
+   "evidence": "guess",
+   "source": "half readable in both pictures; the name on the beam fits it"
+  },
+  {
+   "what": "Guard room 4.5 m wide (looks 1 to 3 m wider), depth of all parts, length of the wall behind the way out, plants in the bed",
+   "value": "as drawn",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "what stands behind the slate wall",
+  "the back of the gate"
+ ]
+}

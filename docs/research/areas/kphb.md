@@ -8,7 +8,7 @@
 | Roads, outlines, metro tracks, parks, lakes, names | OpenStreetMap (ODbL), Overture Maps |
 | Ground | Copernicus GLO-30, fitted to Miyapur's and Khanamet's borders |
 | Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; roofs by NASA's ICESat-2 laser (`laser.json`) |
-| Height of the viaduct and of the flyover | The same laser: nine crossings, 2019 to 2024 (`survey()` in `facts.py`) |
+| Height of the viaduct and of the flyover | The same laser: nine crossings, 2019 to 2024 (`survey()` in `facts.py`). Since the section `kukatpally` closed the line the slab follows them; before, it stood 15 m over the street east of JNTU College, up to 8.5 m too high |
 | Stations, foot bridge, Lulu Mall, Manjeera's towers, fronts and colours | Street photos on Mapillary (2018 to 2026) and KartaView (24 October 2024, 28 August 2025), both CC BY-SA 4.0. Only facts were read; no picture is in the game |
 
 **Names of shops.** 675 shops carry a real name: the boards read here, OpenStreetMap, and Overture's open list of places (`pipeline/open_names.py`), which gives the right block and not always the right door. Trees stand where the canopy map of 1 m shows crowns, and of the 29 bus stops 17 come from TGSRTC's timetable alone.

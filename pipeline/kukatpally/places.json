@@ -1,0 +1,155 @@
+{
+ "_": "Names of the map screen. Places and names: OpenStreetMap (src), parts of town: middle of their addresses in Overture. Telugu: written from the English name; Tulasi Vanam as on its gate (Mapillary, looked at only).",
+ "places": [
+  {
+   "id": "nalla-cheruvu",
+   "name": "Nalla Cheruvu",
+   "te": "నల్ల చెరువు",
+   "kind": "lake",
+   "x": 3765,
+   "z": -5570,
+   "r": 170,
+   "src": "w129532522"
+  },
+  {
+   "id": "yellamma-kunta",
+   "name": "Yellamma Kunta",
+   "te": "ఎల్లమ్మ కుంట",
+   "kind": "lake",
+   "x": 2554,
+   "z": -7009,
+   "r": 110,
+   "src": "w129523142"
+  },
+  {
+   "id": "avani",
+   "name": "Bhavya's Avani",
+   "te": "భవ్యాస్ అవని",
+   "kind": "building",
+   "x": 3010,
+   "z": -7130,
+   "r": 130,
+   "src": "pipeline/kukatpally/towers.py"
+  },
+  {
+   "id": "tulasi-vanam",
+   "name": "Bhavya's Tulasi Vanam",
+   "te": "భవ్యాస్ తులసీవనం",
+   "kind": "building",
+   "x": 2864,
+   "z": -7031,
+   "r": 110,
+   "src": "w626199600"
+  },
+  {
+   "id": "south-india-kukatpally",
+   "name": "South India Shopping Mall",
+   "te": "సౌత్ ఇండియా షాపింగ్ మాల్",
+   "kind": "mall",
+   "x": 2296,
+   "z": -6089,
+   "r": 40,
+   "src": "w331629108"
+  },
+  {
+   "id": "cmr-kukatpally",
+   "name": "CMR Family Mall",
+   "te": "సీఎంఆర్ ఫ్యామిలీ మాల్",
+   "kind": "mall",
+   "x": 2481,
+   "z": -5990,
+   "r": 40,
+   "src": "n11773916555"
+  },
+  {
+   "id": "sita-ramalayam",
+   "name": "Sri Sita Ramalayam",
+   "te": "శ్రీ సీతా రామాలయం",
+   "kind": "temple",
+   "x": 3218,
+   "z": -5468,
+   "r": 45,
+   "src": "node of OpenStreetMap; Mapillary 3927535127500262"
+  },
+  {
+   "id": "jagathgirigutta-arch",
+   "name": "Jagathgiri Gutta Arch",
+   "te": "జగద్గిరిగుట్ట కమాన్",
+   "kind": "temple",
+   "x": 4585,
+   "z": -7135,
+   "r": 40,
+   "src": "Mapillary 1414463565556227"
+  },
+  {
+   "id": "ramdev-rao-hospital",
+   "name": "Ramdev Rao Hospital",
+   "te": "రామ్‌దేవ్ రావు హాస్పిటల్",
+   "kind": "hospital",
+   "x": 2523,
+   "z": -5793,
+   "r": 60,
+   "src": "w238860802"
+  },
+  {
+   "id": "patel-kunta-park",
+   "name": "Patel Kunta Park",
+   "te": "పటేల్ కుంట పార్క్",
+   "kind": "park",
+   "x": 2802,
+   "z": -6532,
+   "r": 70,
+   "src": "w343689996"
+  },
+  {
+   "id": "sapthagiri-park",
+   "name": "Sapthagiri Park",
+   "te": "సప్తగిరి పార్క్",
+   "kind": "park",
+   "x": 3538,
+   "z": -6448,
+   "r": 50,
+   "src": "w1544860869"
+  },
+  {
+   "id": "vivekananda-nagar",
+   "name": "Vivekananda Nagar",
+   "te": "వివేకానంద నగర్",
+   "kind": "suburb",
+   "x": 2924,
+   "z": -6194,
+   "r": 350,
+   "src": "Overture addresses"
+  },
+  {
+   "id": "allwyn-colony",
+   "name": "Allwyn Colony",
+   "te": "అల్విన్ కాలనీ",
+   "kind": "suburb",
+   "x": 3517,
+   "z": -7118,
+   "r": 350,
+   "src": "Overture addresses, n7244168656"
+  },
+  {
+   "id": "jagathgiri-gutta",
+   "name": "Jagathgiri Gutta",
+   "te": "జగద్గిరిగుట్ట",
+   "kind": "suburb",
+   "x": 4350,
+   "z": -7060,
+   "r": 300,
+   "src": "Overture addresses"
+  },
+  {
+   "id": "bhagyanagar-colony",
+   "name": "Bhagyanagar Colony",
+   "te": "భాగ్యనగర్ కాలనీ",
+   "kind": "suburb",
+   "x": 2150,
+   "z": -6280,
+   "r": 180,
+   "src": "Overture addresses"
+  }
+ ]
+}

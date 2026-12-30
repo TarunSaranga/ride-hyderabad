@@ -1,0 +1,13 @@
+{
+ "id": "kukatpally-piers",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  { "what": "A tall lit board on both faces of the piers that the traffic comes towards, a small blue number plate over it", "value": "seen", "evidence": "counted", "source": "photos of 2 and 3 June 2025 between x 2180 and 2790 (1338961727202696, 1971404477002216, 1918930611844530, 1380231169955177, 569664006181150), Mapillary, CC BY-SA 4.0, looked at only" },
+  { "what": "Numbers A 762 near (2245, -6065) and A 774 near (2545, -5890)", "value": "read", "evidence": "counted", "source": "1971404477002216 and 1338961727202696" },
+  { "what": "Size of a board", "value": [1.5, 3.3], "unit": "m", "evidence": "estimated", "source": "against the shaft of 2.5 m on 1338961727202696" },
+  { "what": "A board on every pier; the numbers between and beyond the two that were read", "value": "every pier", "evidence": "guess" }
+ ],
+ "unknown": [ "which boards stand empty" ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "kukatpally-dividers",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "A low wall along both kerbs of the divider, a clipped hedge behind it, no trees",
+   "value": "seen",
+   "evidence": "counted",
+   "source": "nine photos of 2 and 3 June 2025 between x 2180 and 2790 (569664006181150, 1380231169955177, 722897676856293, 1338961727202696, 1918930611844530 and others), Mapillary, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Height of the wall",
+   "value": 0.85,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "against the riders beside it on 722897676856293 and 569664006181150, +-0.15 m"
+  },
+  {
+   "what": "Stripes of dark and light grey",
+   "value": 1.05,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "569664006181150 and 1380231169955177, against the kerb stones in front of the wall"
+  },
+  {
+   "what": "The wall runs on to Kukatpally station with the same height and colours",
+   "value": "as between x 2180 and 2790",
+   "evidence": "guess"
+  },
+  {
+   "what": "The same wall along the dividers of Gajularamaram Road, in faded yellow and black, with hedges of golden duranta and red copperleaf",
+   "value": "seen",
+   "evidence": "counted",
+   "source": "six photos of 11 October 2025 (1307025853844397, 1466263168002239, 1040211488132018, 1140017684898254, 1940705829888980, 663311403185490), Mapillary, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "That this wall runs through every piece of divider north of the petrol station and south-west of z -6760; between z -7250 and -7185 loose concrete barriers stand there on the photos",
+   "value": "as at the six photos",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "whether every gap for turning is where the map has it",
+  "the advertisement boards on the pillars"
+ ]
+}
