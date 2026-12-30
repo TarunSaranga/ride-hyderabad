@@ -34,6 +34,7 @@ The Outer Ring Road from Narsingi to the Financial District with the circle at K
 - What stands beside the main roads: 89 huts and carts and 9 km of sheet iron and block walls before empty plots, by shares in `edges.json`; none was counted here.
 - The hedge in the divider of Shankarpalli Road goes on beyond the drive of December 2026, and the 19 pylons north of the road stand evenly between those on the photographs.
 - Three long white roofs by the southern border near (-4480, 6040) are flats of about 18 m: their shadows say so, no map or photograph does.
+- Roofs, pumps and price boards of the two petrol stations, `src/landmarks/petrol-stations/stations.ts`.
 - Colours of the houses in the village; shop names but for those that open lists of places give; the Telugu spelling of names, which were written by sound.
 
 ## Known faults
