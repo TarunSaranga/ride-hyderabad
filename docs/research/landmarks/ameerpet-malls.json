@@ -1,6 +1,6 @@
 {
  "id": "ameerpet-malls",
- "note": "Model: src/landmarks/ameerpet-malls (galleria.ts, satyam.ts, central.ts, platinum.ts, tycoon.ts, brothers.ts, begumpet.ts, snehalata.ts, common parts in kit.ts). Heights are metres above the sea less 560 m unless a height above the street is named.",
+ "note": "Model: src/landmarks/ameerpet-malls (galleria.ts, satyam.ts, central.ts, platinum.ts, tycoon.ts, brothers.ts, klm.ts, begumpet.ts, snehalata.ts, common parts in kit.ts). Heights are metres above the sea less 560 m unless a height above the street is named.",
  "osm": [
   "way/630918550",
   "way/1349067159",
@@ -12,7 +12,8 @@
   "way/733460027",
   "way/357464053",
   "way/357464248",
-  "way/356480509"
+  "way/356480509",
+  "way/233497237"
  ],
  "parts": [
   {
@@ -58,6 +59,10 @@
   {
    "name": "Snehalata",
    "osm": "way/356480509"
+  },
+  {
+   "name": "KLM fashion mall",
+   "osm": "way/233497237"
   }
  ],
  "facts": [
@@ -275,6 +280,19 @@
    "value": "Ishan ENT Centre, Vivekananda Hospital, SEW Infrastructure, Oriental Insurance, a car showroom",
    "evidence": "measured",
    "source": "Mapillary 971742301539026, 1333606627739039, 594914883103195 (June 2025), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "KLM fashion mall: dark panels with the name and posters on the left, doorway of two storeys in a frame of bright stripes, folded front of dark slats over a glazed shop floor on the right",
+   "value": "+-15 %",
+   "evidence": "measured",
+   "source": "Mapillary 1281321326744414, 1450299469731574 (14 July 2025), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "KLM fashion mall: height",
+   "value": 19.5,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Open Buildings 2.5D Temporal, 2023"
   }
  ],
  "guess": [
@@ -285,7 +303,8 @@
   "Value Zone / Platinum Cinemas: three sides, roof; the name on the upper wall stands there in Telugu",
   "R.S. Brothers: height of the steps, lower right part of the front, storey on the roof, other sides",
   "Begumpet houses: ground floors behind the parapet of the flyover, sides away from it, roofs, what the posters show",
-  "Snehalata: southern side beyond its first 8 m, north and west, roof, what stands under the canopy"
+  "Snehalata: southern side beyond its first 8 m, north and west, roof, what stands under the canopy",
+  "KLM fashion mall: storeys above the photos, sides, back, roof"
  ],
  "unknown": [
   "How much of the signs changed after the photos"

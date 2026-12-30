@@ -2,6 +2,7 @@
 import type { Landmark } from '../index.ts'
 import { begumpet } from './begumpet.ts'
 import { brothers } from './brothers.ts'
+import { klm } from './klm.ts'
 import { snehalata } from './snehalata.ts'
 import { central } from './central.ts'
 import { galleria } from './galleria.ts'
@@ -9,5 +10,5 @@ import { platinum } from './platinum.ts'
 import { satyam } from './satyam.ts'
 import { tycoon } from './tycoon.ts'
 
-export const each: Landmark[] = [galleria, satyam, central, platinum, tycoon, brothers, ...begumpet, snehalata]
+export const each: Landmark[] = [galleria, satyam, central, platinum, tycoon, brothers, klm, ...begumpet, snehalata]
 export default galleria
