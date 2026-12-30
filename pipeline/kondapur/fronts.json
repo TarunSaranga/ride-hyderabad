@@ -1,0 +1,875 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). wall: colour in the reader's words, col and look the nearest paint of the building kit; seen: month of the newest photo; cuts: photos that showed the house. What a person read (readings.json) wins. struck: houses that a person took out, because their photos show something else; add ids by hand, they stay.",
+"struck": [
+"v38785b5cbf",
+"w356026672",
+"w356027076",
+"w359694950",
+"v014e358477",
+"v0df6c00a66"
+],
+"buildings": {
+"sn1980x3956": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 0
+},
+"sn2016x4024": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "yellow",
+"seen": "2019-12",
+"cuts": 1,
+"col": 2
+},
+"sn2018x4040": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "yellow",
+"seen": "2019-12",
+"cuts": 1,
+"col": 2
+},
+"sn2036x4075": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "beige",
+"seen": "2019-12",
+"cuts": 1,
+"col": 0
+},
+"sn2042x4088": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2019-12",
+"cuts": 1,
+"col": 0
+},
+"sn2045x4099": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2019-12",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"sn2049x4107": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "off-white",
+"seen": "2019-12",
+"cuts": 1,
+"col": 3
+},
+"sn2056x4131": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "beige",
+"seen": "2019-12",
+"cuts": 1,
+"col": 0
+},
+"sn2266x4563": {
+"use": "shop",
+"style": "mixed_shop",
+"seen": "2020-06",
+"cuts": 1
+},
+"sn2267x4551": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2020-06",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"sn2271x4565": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2020-06",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"sn2281x4576": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "blue",
+"seen": "2020-06",
+"cuts": 1,
+"col": 6,
+"look": "shop_paint"
+},
+"sn2281x4587": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "yellow",
+"seen": "2020-06",
+"cuts": 1,
+"col": 2
+},
+"sn2294x4613": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2020-06",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"sn2294x4624": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "light blue",
+"seen": "2020-06",
+"cuts": 1,
+"col": 7
+},
+"sn2302x4641": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2020-06",
+"cuts": 1,
+"col": 0
+},
+"sn2304x4646": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2020-06",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"sn2310x4702": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2020-06",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"sn2314x4725": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "red",
+"seen": "2020-06",
+"cuts": 1,
+"col": 4,
+"look": "shop_paint"
+},
+"sn2316x4745": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2020-06",
+"cuts": 1,
+"col": 0
+},
+"sn2351x4639": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2019-12",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"sn2354x4656": {
+"use": "shop",
+"style": "mixed_shop",
+"seen": "2019-12",
+"cuts": 1
+},
+"ss1657x2675": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2025-06",
+"cuts": 1,
+"col": 4
+},
+"ss1699x3313": {
+"use": "office",
+"style": "office_small",
+"wall": "beige",
+"seen": "2020-06",
+"cuts": 1,
+"col": 5
+},
+"ss1709x2636": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"ss1838x3451": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "light blue",
+"seen": "2025-03",
+"cuts": 1,
+"col": 2
+},
+"ss1850x3474": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "gray",
+"seen": "2025-03",
+"cuts": 1,
+"col": 2
+},
+"ss1923x3631": {
+"use": "office",
+"style": "office_small",
+"wall": "dark grey",
+"seen": "2025-03",
+"cuts": 1,
+"col": 3
+},
+"v0ec7ac00be": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 0
+},
+"v0fbd2863fe": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 4
+},
+"v2161abd8c0": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "brown",
+"seen": "2025-03",
+"cuts": 1,
+"col": 4
+},
+"v220cea52e7": {
+"use": "office",
+"style": "office_small",
+"wall": "gray",
+"seen": "2025-03",
+"cuts": 1,
+"col": 3
+},
+"v32a96158a8": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 0
+},
+"v51f88a548d": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2025-10",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"v5539a4636e": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"v8af9a1e18f": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "yellow",
+"seen": "2025-03",
+"cuts": 1,
+"col": 2
+},
+"v9f1b458299": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"va3aa7b37d6": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2019-12",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"vc3361e3c3c": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 4
+},
+"vc8b7924f59": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "green",
+"seen": "2025-03",
+"cuts": 1,
+"col": 5
+},
+"vcd82ee9d52": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2019-12",
+"cuts": 1,
+"col": 4
+},
+"vd8f8b3face": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2025-10",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"ve8b2ec0627": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "blue",
+"seen": "2020-06",
+"cuts": 1,
+"col": 6,
+"look": "shop_paint"
+},
+"ve8b7784488": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 0
+},
+"ve8e5cf9d27": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "yellow",
+"seen": "2020-06",
+"cuts": 1,
+"col": 2
+},
+"w1150750011": {
+"use": "office",
+"style": "office_small",
+"wall": "brown",
+"seen": "2025-03",
+"cuts": 1,
+"col": 5
+},
+"w339715518": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2025-10",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w339715519": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2025-03",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"w339715574": {
+"use": "office",
+"style": "office_small",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 5
+},
+"w339715585": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "yellow",
+"seen": "2025-03",
+"cuts": 1,
+"col": 2
+},
+"w339717774": {
+"use": "office",
+"style": "office_small",
+"wall": "brown",
+"seen": "2025-03",
+"cuts": 1,
+"col": 5
+},
+"w339719376": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-10",
+"cuts": 1,
+"col": 0
+},
+"w339719381": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "green",
+"seen": "2019-09",
+"cuts": 1,
+"col": 5
+},
+"w339719382": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2019-09",
+"cuts": 1,
+"col": 0
+},
+"w339719385": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-10",
+"cuts": 1,
+"col": 0
+},
+"w355911515": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 4
+},
+"w356025971": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "pink",
+"seen": "2020-07",
+"cuts": 1,
+"col": 6
+},
+"w356026045": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w356026159": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 4
+},
+"w356026207": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "blue and white",
+"seen": "2025-10",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w356026210": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2025-03",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"w356026486": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2020-06",
+"cuts": 1,
+"col": 4
+},
+"w356026556": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2025-03",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"w356026686": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2020-06",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w356026689": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 0
+},
+"w356026700": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 0
+},
+"w356026784": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 6
+},
+"w356026888": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "pink",
+"seen": "2025-03",
+"cuts": 1,
+"col": 6
+},
+"w356026999": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 0
+},
+"w356027082": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-10",
+"cuts": 1,
+"col": 0
+},
+"w356027093": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray concrete",
+"seen": "2025-03",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"w356027094": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "light gray",
+"seen": "2020-06",
+"cuts": 1,
+"col": 2
+},
+"w356027100": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "red",
+"seen": "2019-12",
+"cuts": 1,
+"col": 4,
+"look": "shop_paint"
+},
+"w356027112": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 0
+},
+"w356027113": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2025-03",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"w356252743": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "orange",
+"seen": "2026-04",
+"cuts": 1,
+"col": 7,
+"look": "shop_paint"
+},
+"w356510662": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 4
+},
+"w356510737": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2025-10",
+"cuts": 1,
+"col": 4
+},
+"w357959341": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 0
+},
+"w357959363": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "white",
+"seen": "2020-01",
+"cuts": 1,
+"col": 6
+},
+"w359694949": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2019-12",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w359738841": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2019-12",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w360232510": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "black",
+"seen": "2025-10",
+"cuts": 1,
+"col": 0,
+"look": "shop_paint"
+},
+"w361361602": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "red",
+"seen": "2025-10",
+"cuts": 1,
+"col": 4,
+"look": "shop_paint"
+},
+"w361548618": {
+"use": "office",
+"style": "office_small",
+"wall": "gray",
+"seen": "2019-12",
+"cuts": 1,
+"col": 3
+},
+"w416872915": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2025-10",
+"cuts": 1,
+"col": 0
+},
+"w416873348": {
+"use": "shop",
+"style": "mixed_shop",
+"seen": "2020-06",
+"cuts": 1
+},
+"w416873371": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "white",
+"seen": "2020-06",
+"cuts": 1,
+"col": 6
+},
+"w416873407": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "brown",
+"seen": "2020-06",
+"cuts": 1,
+"col": 4
+},
+"w416873439": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "light green",
+"seen": "2020-06",
+"cuts": 1,
+"col": 5
+},
+"w416873526": {
+"use": "office",
+"style": "office_small",
+"wall": "beige",
+"seen": "2020-06",
+"cuts": 1,
+"col": 5
+},
+"w416873634": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2020-06",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"w416874597": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w416874599": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 4
+},
+"w416874615": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "gray",
+"seen": "2025-03",
+"cuts": 1,
+"col": 2
+},
+"w416874667": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "white",
+"seen": "2025-03",
+"cuts": 1,
+"col": 6
+},
+"w416874704": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "beige",
+"seen": "2025-03",
+"cuts": 1,
+"col": 0
+},
+"w416892511": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "pink",
+"seen": "2026-04",
+"cuts": 1,
+"col": 6
+},
+"w416892581": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2026-04",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"w416955078": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "pink",
+"seen": "2020-06",
+"cuts": 1,
+"col": 6
+},
+"w416960947": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "off-white",
+"seen": "2020-06",
+"cuts": 1,
+"col": 3
+},
+"w416982865": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2020-06",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+},
+"w416982872": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "beige",
+"seen": "2020-06",
+"cuts": 1,
+"col": 0
+},
+"w416982883": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "white",
+"seen": "2020-06",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+}
+}
+}

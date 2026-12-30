@@ -1,0 +1,334 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). by: who else has these words: text, a second reader on the same picture; twice, a photo of another day; list, the open list of places. Boards read by a person (boards.json) win.",
+"boards": [
+{
+"id": "sn2294x4613",
+"x": -2293.57,
+"z": -4611.52,
+"name": "Lasani Constructions & Real Estate",
+"trade": "estate",
+"floor": 0,
+"wide": 7.9,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "sn2314x4725",
+"x": -2318.78,
+"z": -4726.95,
+"name": "Azhar Enterprises",
+"trade": "gifts",
+"floor": 1,
+"wide": 5.7,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "sn2314x4725",
+"x": -2318.77,
+"z": -4726.81,
+"name": "Born Hungry Food Court",
+"trade": "tiffin",
+"floor": 0,
+"wide": 2.7,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "sn2316x4745",
+"x": -2321.47,
+"z": -4746.96,
+"name": "Mobile Shop Repairing Center",
+"trade": "mobile",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v220cea52e7",
+"x": -2197.83,
+"z": -3489.5,
+"name": "Elite Dental",
+"trade": "dental",
+"floor": 2,
+"wide": 9,
+"seen": "2025-03",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v220cea52e7",
+"x": -2194.27,
+"z": -3489.41,
+"name": "Naturals Salon & Spa",
+"trade": "spa",
+"floor": 1,
+"wide": 4.3,
+"seen": "2025-03",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v220cea52e7",
+"x": -2194.75,
+"z": -3489.42,
+"name": "Vijaya Diagnostic Centre",
+"trade": "lab",
+"floor": 0,
+"wide": 9,
+"seen": "2025-03",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v32a96158a8",
+"x": -2013.49,
+"z": -3896.0,
+"name": "Neumex Tyres",
+"trade": "tyres",
+"floor": 0,
+"wide": 2.0,
+"seen": "2025-03",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "vc3361e3c3c",
+"x": -2223.19,
+"z": -3491.35,
+"name": "RDC Ramesh Dental Care",
+"trade": "dental",
+"floor": 2,
+"wide": 8.1,
+"seen": "2025-03",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "ve8e5cf9d27",
+"x": -2073.25,
+"z": -4066.35,
+"name": "New Bhatia Wheels",
+"trade": "garage",
+"floor": 0,
+"seen": "2020-06",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w339715518",
+"x": -1741.07,
+"z": -2543.11,
+"name": "Sri Lalitha Tiffins & Fast Food",
+"trade": "tiffin",
+"floor": 0,
+"wide": 2.3,
+"seen": "2025-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w339717774",
+"x": -1712.82,
+"z": -2621.06,
+"name": "Akashavani",
+"trade": "restaurant",
+"floor": 0,
+"wide": 5.2,
+"seen": "2025-03",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w339719385",
+"x": -1708.99,
+"z": -2711.06,
+"name": "Authorised Samsung Service Center",
+"trade": "electronics",
+"floor": 0,
+"wide": 2.9,
+"seen": "2025-10",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356026159",
+"x": -1858.06,
+"z": -3488.88,
+"name": "Leads Fitness",
+"trade": "gym",
+"floor": 5,
+"wide": 9,
+"seen": "2025-03",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356026207",
+"x": -1838.27,
+"z": -3458.68,
+"name": "Kritunga Restaurant",
+"trade": "restaurant",
+"floor": 1,
+"wide": 1.9,
+"seen": "2025-10",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356026556",
+"x": -2002.76,
+"z": -3880.82,
+"name": "Maha-2 Men's Hostel",
+"trade": "hostel",
+"floor": 1,
+"wide": 2.0,
+"seen": "2025-03",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356026556",
+"x": -2002.84,
+"z": -3881.98,
+"name": "Sai Gokul Mens Hostel",
+"trade": "hostel",
+"floor": 1,
+"wide": 1.6,
+"seen": "2025-03",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356026672",
+"x": -1821.96,
+"z": -3426.35,
+"name": "Shop Shifted To",
+"trade": "gifts",
+"floor": 0,
+"wide": 4.0,
+"seen": "2025-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356026999",
+"x": -1959.24,
+"z": -3732.8,
+"name": "Bridgestone Select",
+"trade": "tyres",
+"floor": 0,
+"wide": 4.1,
+"seen": "2025-03",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356027113",
+"x": -1910.36,
+"z": -3626.09,
+"name": "Dream Vibes Tours",
+"trade": "travel",
+"floor": 1,
+"wide": 1.6,
+"seen": "2025-03",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356510737",
+"x": -1782.37,
+"z": -2459.87,
+"name": "Al Sultan Restaurant",
+"trade": "biryani",
+"floor": 0,
+"wide": 2.6,
+"seen": "2025-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w359738841",
+"x": -2412.56,
+"z": -5190.11,
+"name": "New Tasty King Bakers",
+"trade": "bakery",
+"floor": 0,
+"wide": 3.6,
+"seen": "2019-12",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w416955078",
+"x": -2292.64,
+"z": -4599.07,
+"name": "Sai Motors",
+"trade": "garage",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+}
+]
+}
