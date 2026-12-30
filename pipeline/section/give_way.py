@@ -4,7 +4,7 @@ to the edge of the road, by the same rule as the section's own houses.   HYD_ARE
 Metro stations that a neighbour took for houses (stations.py) go as well.
 
 `make.py publish` runs it. It may run again at any time; what is cut already stays as it is. The sections that were merged before this step existed (pull request 34) had not cut their neighbours' houses:
-it was run for all of them on 30 December 2026."""
+it was run for all of them on 30 December 2026. After a change the baked light and the block files are made anew, as `publish` does (tools/bake-lightmap.mjs, `join.py finish`)."""
 import json, os, sys
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -13,6 +13,7 @@ import shapely
 from shapely import LineString, Polygon, box
 import buildings_lib as lib
 import geo
+import outlines
 from deck_cross import SECTION, meets, says
 from section.stations import station
 
@@ -104,6 +105,7 @@ def main():
                 was = json.loads(t.read_text()); now = [q for b in was if b['id'] in new for q in (new[b['id']], *(new[i] for i in more.get(b['id'], [])))]
                 if now != was: t.write_text('[' + ',\n'.join(json.dumps(b, separators=(',', ':'), ensure_ascii=False) for b in now) + ']')
         if cut or gone: f.write_text(json.dumps(out, separators=(',', ':'), ensure_ascii=False)); print(f"{a['id']}: {cut} houses cut back from the lanes, {gone} left out")
+        if (cut or gone) and a['id'] != 'hitec': outlines.write(f.parent.parent)       # the map screen; HITEC City's shows the outlines of OpenStreetMap
     print('done')
 
 

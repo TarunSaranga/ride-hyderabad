@@ -52,3 +52,4 @@ Storeys: Vega 3.97 (parking 2.9), Atria 3.95, Capella 3.6, NCC House 3.87, Sumuk
 - NW walls of Vega (S side in a mirror) and Capella, core of Capella, N side and W end of NCC House, W foot of Atria.
 - Colour of stair tower and lobby of Vega after the repainting, place of the tower +-2 m, VEGA still on the front, CAPELLA and ATRIA boards.
 - The whole facade of Sumukhi Orbit, its stilt floor and shop fronts. Fence height 2.6 m and what lies in the heaps.
+- The green fence of the empty Orion plot and its gate stand 4 m further west than first drawn, beside the mapped lane and not across it (30 December 2026).
