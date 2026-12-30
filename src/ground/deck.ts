@@ -168,7 +168,7 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
       const row: Row = { x: p[k][0], y: p[k][1], z: p[k][2], s: cum[k], dx, dz, hl, hr, el: hw, er: hw, jl: false, jr: false, bl: true, br: true, g: height(p[k][0], p[k][2]) }
       for (const side of [-1, 1]) { const h = side < 0 ? hl : hr, ex = row.x - dz * side * h, ez = row.z + dx * side * h, o = beside(ex, row.y, ez, id); if (!o || o.end || o.d > o.w / 2 - 0.02) continue
         const c = beside(row.x, row.y, row.z, id, 2), dot = o.dx * dx + o.dz * dz
-        if (dot < -0.9 && c) { const share = Math.min(h, Math.max(1.5, c.d * d.w / (d.w + c.w) - 0.02)); if (side < 0) { row.hl = row.el = share; row.jl = true } else { row.hr = row.er = share; row.jr = true } } // two directions side by side: each keeps its half, a barrier between
+        if (dot < -0.9 && c) { const [far, w] = c.i === o.i || !d.full ? [c.d, c.w] : [h + o.d, o.w] /* at a joint the nearest deck is the next part of this one, not the other direction */, share = Math.min(h, Math.max(1.5, far * d.w / (d.w + w) - 0.02)); if (side < 0) { row.hl = row.el = share; row.jl = true } else { row.hr = row.er = share; row.jr = true } } // two directions side by side: each keeps its half, a barrier between
         else if (o.d < o.w / 2 - 0.25) { if (side < 0) row.bl = false; else row.br = false } }
       return row
     })
@@ -218,7 +218,7 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
     let cx = 0, cz = 0; for (const p of P) { cx += p[0] / n; cz += p[1] / n } const B = pick(base, cx, cz), show = (d as any).draw !== false && (o as any).draw !== false
     if (show) { const v = P.map(p => B.road(p[0], landingY(l, p[0], p[1]) + 0.002, p[1], [0, 1, 0], surf, surf, 255, 150, 0.5, 8, surf > 21 ? [p[0] / 64 % 1, p[1] / 64 % 1, 0, 0] : undefined)); for (let k = 1; k + 1 < n; k++) B.index.push(v[0], v[k + 1], v[k]) }
     for (let k = 0; k < n; k++) { const p = P[k], q = P[(k + 1) % n], mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2; if (l.ends.some(e => Math.abs((mx - e[0]) * e[3] + (mz - e[2]) * e[4]) < 0.03)) continue // along a deck end: open
-      const y = landingY(l, mx, mz), L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 0.03) continue; const nx = (q[1] - p[1]) / L, nz = -(q[0] - p[0]) / L; if (beside(mx + nx * 0.3, y, mz + nz * 0.3, l.a, 0.8)?.i !== undefined && inDeck(mx + nx * 0.3, y, mz + nz * 0.3)) continue
+      const y = landingY(l, mx, mz), L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 0.03) continue; const nx = (q[1] - p[1]) / L, nz = -(q[0] - p[0]) / L; if ((d.full || o.full || beside(mx + nx * 0.3, y, mz + nz * 0.3, l.a, 0.8)?.i !== undefined) && inDeck(mx + nx * 0.3, y, mz + nz * 0.3)) continue
       if (show) { B.quad([q[0], y - th, q[1]], [p[0], y - th, p[1]], [p[0], y, p[1]], [q[0], y, q[1]], ST.CONCRETE, 225, 0, 0, L, th) }
       if (y - height(mx + nx * 0.4, mz + nz * 0.4) > 0.5) bar(d.kind === 'foot' ? d : o, p[0] - nx * 0.05, p[1] - nz * 0.05, q[0] - nx * 0.05, q[1] - nz * 0.05, y, show) } }
   // ---- barriers across the part of a deck end that nothing continues: a wide deck running into a narrow one, a stub in the air

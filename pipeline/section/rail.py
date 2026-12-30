@@ -157,8 +157,8 @@ def draw(name, facts):
             print(f"  {e['cls']} {e['name']} at {p.x:.0f}, {p.y:.0f}: {h:.1f} m below the rails", '' if h > BRIDGE else '(too little to pass below)')
             if h <= BRIDGE: continue
             gaps.append(dict(x=round(p.x, 1), z=round(p.y, 1), w=round(e['w'], 1), dir=[round(float(v), 3) for v in d], floor=round(height(p)-h, 2)))
-            # Below a yard the bank is so wide that the road may bend under it: how far its edges reach along the main track, before and behind the crossing, over the whole width of the bank.
-            bank = shapely.union_all([t.buffer(9) for t in T]).intersection(p.buffer(45)); on_ = [o for o in roads if o['name'] == e['name'] and o['cls'] == e['cls'] and not o['bridge'] and {o['a'], o['b']} & {e['a'], e['b']}]
+            # Below a yard the bank is so wide that the road may bend under it: how far its edges reach along the main track, before and behind the crossing, over the width of the stones; beside them the slope ends at the road (`lanes`).
+            bank = shapely.union_all([t.buffer(3.4) for t in T]).intersection(p.buffer(45)); on_ = [o for o in roads if not o['bridge'] and {o['a'], o['b']} & {e['a'], e['b']}]      # a road may change its name or class right beside the bridge
             lane = shapely.union_all([LineString([(v[0], v[2]) for v in o['pts']]).buffer(o['w']/2, cap_style='flat') for o in on_ if o is e or abs(np.dot(d, (lambda v: (v[-1]-v[0])/max(np.hypot(*(v[-1]-v[0])), .1))(np.array(o['pts'])[:, [0, 2]]))) > .7]).intersection(bank); lane = max(shapely.get_parts(lane), key=lambda q: q.area)
             u = [main.project(Point(c)) for c in lane.exterior.coords]; m = main.project(p); r = [round(m-min(u)+.4, 1), round(max(u)-m+.4, 1)]
             if max(r) > e['w']/2+1.2: gaps[-1]['reach'] = r; print('    its edges reach', *r, 'm along the line')

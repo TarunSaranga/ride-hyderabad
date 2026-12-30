@@ -9,7 +9,7 @@
 | Ground | Copernicus GLO-30, taken down by what NASA's ICESat-2 laser found in lanes and yards (`low_points.csv`, `ground_points.csv`) |
 | Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0); 1,449 roofs that no map has were drawn after it (`traced.json`): place, size and height are good to a few metres, corners are not |
 | Heights of rails, flyovers and viaduct | The same laser on the stones of the track, on both flyovers and on the station's roof (`RAIL`, `survey()`, `METRO` in `facts.py`); clouds of points made from photos between its passes, +-0.6 m |
-| Fronts, boards, dividers, kerbs, footpaths, huts | Open street photos on Mapillary, December 2018 to November 2026, and KartaView (11 June 2022), all CC BY-SA 4.0. Only facts were read; no picture is in the game |
+| Fronts, boards, dividers, kerbs, footpaths, huts | Open street photos on Mapillary, December 2018 to November 2026, and KartaView (11 June 2022), all CC BY-SA 4.0. Only facts were read; no picture is in the game. A front reader (`pipeline/section/fronts.py`) looked at 150 of 325 straightened pictures: colours of 117 houses (`fronts.json`) and, checked by eye, 55 shop boards (`boards_read.json`, `boards.json`). The 175 pictures left are the ones with most of the house hidden |
 | Colours of factory roofs, the new hospital | Satellite picture of 13 December 2026 (Copernicus Sentinel-2) |
 
 The height map of 2023 lies 1 m too far west and 2 m too far north here; the scripts move it before they read it.
@@ -29,6 +29,7 @@ The height map of 2023 lies 1 m too far west and 2 m too far north here; the scr
 - TIMS: porches, gate, all sides but the north-eastern corner.
 - Ground below the railway's bridges, +-1 m: height of the rails less girder and the free height that photos show.
 - Telugu names follow the sound of the English ones; nobody who reads Telugu has checked them.
+- The place of a board along its front is measured from the picture, +-1 m; a board between the ground floor and the first floor may hang one storey off.
 - A front photographed years ago looks today as it did then; shops change.
 
 ## Still missing or out of date

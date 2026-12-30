@@ -78,10 +78,13 @@ def deck_more(o):
     pale grey concrete throughout (KartaView 5333721, 11 June 2022)."""
     if o['name'] == FLY and 6.2 < o['w'] < 8: o.update(walk=[1.1, 0], median=1, paint=1, rail='beams')
     if o['name'] == BJR: o.update(median=1)
-    if o['name'] == FLY:      # the crossing at its head, up on columns, where the arms to Sanath Nagar leave it
-        p = o['pts'][0]
-        if abs(p[0] - 7070.1) + abs(p[2] + 1914.2) < 1 and o['w'] > 7: o['full'] = True
-        if abs(p[0] - 7128.4) + abs(p[2] + 1909.1) < 1: o['corner'] = [6., 6., 0., 0.]
+    if o['name'] == FLY:      # the crossing at its head, up on columns, where the arms to Sanath Nagar leave it: no footpath and no divider inside it or on the arms
+        near = lambda i, x, z: abs(o['pts'][i][0] - x) + abs(o['pts'][i][2] - z) < 1; fork, up, down = (7070.1, -1914.2), (7128.4, -1909.1), (7118., -1894.1)
+        if near(0, *fork) and not near(-1, *up): o['full'] = True
+        if near(0, *up): o.update(corner=[4.5, 0., 0., 0.], full=True)
+        if near(-1, *down): o.update(corner=[0., 0., 4.5, 0.], full=True)
+        if near(0, *down) and near(-1, *up): o.update(walk=[0, 0], full=True)
+        if near(0, *fork) and near(-1, *up) or near(-1, *fork): o['walk'] = [0, 0]; [o.pop(k, None) for k in ('median', 'paint')]
 
 
 # Foot bridges and stairs that belong to stations: src/landmarks/metro-stations (ESI Hospital, Erragadda) and sanathnagar-rail draw them
@@ -114,6 +117,15 @@ def _lanes(E, pos, c):
             if not np.abs(by).max() > .05: continue
             by = gaussian_filter1d(by, 1.5, axis=0, mode='nearest'); e['p'] = p + by; most = max(most, np.hypot(*by.T).max()); e.update(w=w, w0=w, fix=True, **({'lanes': 1} if ref == FLY else {}))
             for k, i in (('a', 0), ('b', -1)): moved.setdefault(e[k], []).append(e['p'][i])
+    _follow(E, pos, moved)
+    c(f'lanes beside the two flyovers moved by up to {most:.1f} m')
+
+
+def _follow(E, pos, moved):
+    """Crossings go where the moved lanes put them, and the other roads there follow over their last 18 m."""
+    import numpy as np, shapely
+    from shapely import LineString
+    from geo import cum
     for k, v in moved.items(): pos[k] = np.mean(v, 0)
     for e in E:
         if e.get('given'): continue
@@ -122,7 +134,25 @@ def _lanes(E, pos, c):
             p = np.array(e['p'], float); to = pos[e[k]] - p[i]
             if np.hypot(*to) < .01: continue
             p = shapely.get_coordinates(LineString(p).segmentize(3.)); s = cum(p); s = s if i == 0 else s[-1] - s; t = np.clip(1 - s / min(18., max(s.max(), .1)), 0, 1); e['p'] = p + (t * t * (3 - 2 * t))[:, None] * to; e['p'][i] = pos[e[k]]
-    c(f'lanes beside the two flyovers moved by up to {most:.1f} m')
+
+
+def _bank(E, pos, c, box=(7225, -1450, 7290, -1286), off=7.2):
+    """The lane at the foot of the railway's bank by Nature Cure Hospital is mapped up to 2.7 m from the middle of a track, which is on the stones. It goes to the nearest place beside the bank."""
+    import geo, numpy as np, shapely
+    from scipy.ndimage import gaussian_filter1d
+    from shapely import LineString, Point
+    from section import rail
+    T = shapely.union_all(rail.tracks(rail.region(geo.own('facts')))); moved, most = {}, 0.; B = shapely.box(*box)
+    for e in E:
+        l = LineString(e['p'])
+        if e.get('given') or e['bridge'] or not l.intersects(B) or l.crosses(T) or l.intersection(T.buffer(off)).length < 12: continue
+        p = shapely.get_coordinates(l.segmentize(3.)); by = np.zeros_like(p)
+        for i, q in enumerate(p):
+            d = T.distance(Point(q))
+            if d < off and B.contains(Point(q)): n = q - np.array(shapely.shortest_line(T, Point(q)).coords[0]); by[i] = n / max(np.hypot(*n), .1) * (off - d)
+        by = gaussian_filter1d(by, 1., axis=0, mode='nearest'); e['p'] = p + by; most = max(most, np.hypot(*by.T).max())
+        for k, i in (('a', 0), ('b', -1)): moved.setdefault(e[k], []).append(e['p'][i])
+    _follow(E, pos, moved); c(f'lane beside the railway moved by up to {most:.1f} m')
 
 
 def shape(E, pos, split, c):
@@ -139,6 +169,7 @@ def shape(E, pos, split, c):
         if e['name'] == 'Old Airport Road': e.update(w=10.4, w0=10.4, lanes=2)      # two lanes between parked lorries (Mapillary, 7 February 2021)
     spread(E, pos, c, [dict(r, fix=True) for r in DUAL])
     _lanes(E, pos, c)
+    _bank(E, pos, c)
     end = next(k for k, v in pos.items() if np.hypot(v[0] - 7136.5, v[1] + 2001.4) < .8); pos[end] = np.array([7141.4, -2002.4])      # the lane to Fateh Nagar station ends before the stairs, not in them
     for e in E:
         q = np.array(e['p'], float)
@@ -146,7 +177,7 @@ def shape(E, pos, split, c):
             if e[k] == end: q[i] = pos[end]; e['p'] = q if len(q) < 3 or np.hypot(*(q[i] - q[1 if i == 0 else -2])) > .4 else np.delete(q, 1 if i == 0 else -2, 0)
     for e in E:      # the two arms at the head of Fatehnagar Flyover part sooner than on the map, or the barrier between them would stand in both lanes
         for way, side in ((1484719866, -1), (1485359679, 1)):
-            if way in e['ways'] and e['bridge']: q = shapely.get_coordinates(LineString(e['p']).segmentize(2.)); u = np.hypot(q[:, 0] - 7070.1, q[:, 1] + 1914.2); q[:, 1] += side * 1.5 * np.clip(u / 6, 0, 1) * np.clip((34 - u) / 18, 0, 1); e['p'] = q
+            if way in e['ways'] and e['bridge']: q = shapely.get_coordinates(LineString(e['p']).segmentize(2.)); u = np.hypot(q[:, 0] - 7070.1, q[:, 1] + 1914.2); q[:, 1] += side * 2.4 * np.clip(u / 6, 0, 1) * np.clip((34 - u) / 18, 0, 1); e['p'] = q; e.update(w=6., w0=6., fix=True)
     p = max((p for _, p in _tracks()), key=len); a, b, *_ = METRO['stations'][0]; line = LineString(_straight(p, a, b)); at = lambda x, z: line.project(Point(x, z))
     esi = (line.project(Point(a)) + line.project(Point(b))) / 2
     # Beside ESI Hospital station the stairs leave 11.6 m a side. Elsewhere four marked lanes a side and a strip for parked vehicles, up to the low wall round the piers (street photos of 2018 to 2025); the south-western side is a little nearer to the piers. +-1 m
