@@ -81,8 +81,8 @@ def named_places():
     return keep, why
 
 
-def near_places(named=()):
-    """[(x, z, trade, kind, confidence)] from OSM nodes and Overture, without names. Places that show their real name come from named_places()."""
+def near_places(named=(), skip=()):
+    """[(x, z, trade, kind, confidence)] from OSM nodes and Overture, without names. Places that show their real name come from named_places() and open_names.py. `skip`: points of Overture that say nothing."""
     out, done = [], {p['id'] for p in named}
     nt = shapely.STRtree(shapely.points([(p['x'], p['z']) for p in named])) if named else None
     for e in geo.load_osm('nodes'):
@@ -98,6 +98,7 @@ def near_places(named=()):
             p = json.loads(l)
             if (p.get('confidence') or 0) < .45 or p.get('operating_status') not in (None, 'open'): continue
             lon, lat = p['geom']['coordinates'][:2]
+            if (round(lon, 5), round(lat, 5)) in skip: continue
             x, z = geo.ll2xz(lat, lon)
             c = p.get('basic_category') or ''
             kind = {'hotel': 'hotel', 'hospital': 'hospital', 'hindu_place_of_worship': 'worship:hindu', 'muslim_place_of_worship': 'worship:muslim', 'christian_place_of_worship': 'worship:christian',
@@ -593,6 +594,9 @@ def attach_names(bs, tree, names, why):
     for i, p in enumerate(names):
         if p.get('bid') in index:                             # a board seen from the street says itself which house it hangs on, and that this wall is seen from the street
             got[i] = j = index[p['bid']]; seen_wall(bs[j], p)
+        if p.get('open'):                                     # good to 30 m only (open_names.py): of the houses round the point, one on a larger road is likelier to have a shop
+            q = shapely.Point(p['x'], p['z']); near = tree.query(q, predicate='dwithin', distance=25)
+            if len(near): got[i] = min((int(j) for j in near), key=lambda j: (bs[j]['poly'].distance(q) + {'main': 0, 'mid': 4, 'lane': 10}.get(bs[j]['front'], 25), j))
         if i not in got: why[p['id']] = 'no building within 14 m'; continue
         b = bs[got[i]]; c = b['ring']; best = None
         for k, L, cls, d in b['edges']:
@@ -624,9 +628,10 @@ def shops(bs, rows, S, why):
         named, boards = [], []
         for p, q, at in b['named']:
             up = [v for v in re.findall(r'-?\d+', p['level'] or '')]
+            if p.get('open') and up and int(up[0]) >= (o.get('lv') or 1): up = []      # an address of another house
             if p.get('wide') and up and int(up[0]) > 0 and at:  # seen from the street: a large board of its own upstairs
                 o.setdefault('boards', []).append({'side': at[0], 'at': round(at[2] / at[1], 3), 'trade': p['trade'], **label(p), 'up': int(up[0]), 'w': round(p['wide'], 1)}); why[p['id']] = 'large board upstairs'; n['upstairs'] += 1; continue
-            if q > DEEP or (up and '0' not in up) or (p['trade'] in trades.UPSTAIRS and up != ['0']): boards.append((q, p))
+            if q > DEEP and not p.get('open') or (up and '0' not in up) or (p['trade'] in trades.UPSTAIRS and up != ['0']): boards.append((q, p))
             else: named.append((q, p, at))
         real = [p for p in b['pl'] if p[2] not in trades.STREET] + [p for p in b['pl'] if p[2] in trades.STREET]
         fill = o['style'] in ('mixed_shop', 'office_small') and b['front'] in ('main', 'mid') or o['style'] == 'mixed_shop'
@@ -653,7 +658,7 @@ def shops(bs, rows, S, why):
                 free[k][q:q + 1] = [(lo, a), (e, hi)]
                 spans.append((k, a / L, e / L, tr, p)); return True
             return False
-        for q, p, (k, L, at) in sorted(named, key=lambda v: (v[0], v[1]['id'])):      # real names first, each on the wall nearest to its node, nowhere else
+        for q, p, (k, L, at) in sorted(named, key=lambda v: (bool(v[1].get('open')), v[0], str(v[1]['id']))):      # real names first, each on the wall nearest to its node, nowhere else; those of the open list where there is room left
             if place(k, L, at, p.get('wide') or UNIT.get(p['trade'], 4.2), p['trade'], p): n['real name'] += 1; why[p['id']] = 'front'
             else: boards.append((q, p))
         cap = max(12, len(spans) + 4)
@@ -687,7 +692,7 @@ def shops(bs, rows, S, why):
             n['buildings'] += 1
         if boards:                                            # one tenant board, on the main street wall; where the entrance is, nobody mapped (guess)
             k, L = E[0][0], E[0][1]; gap = max(free[k], key=lambda g: g[1] - g[0], default=(0, L)); at = round((gap[0] + gap[1]) / 2 / L, 3)
-            for i, (q, p) in enumerate(sorted(boards, key=lambda v: (v[0], v[1]['id']))):
+            for i, (q, p) in enumerate(sorted(boards, key=lambda v: (bool(v[1].get('open')), v[0], str(v[1]['id'])))):
                 why[p['id']] = 'board' if i < 8 else 'more than 8 names on one tenant board'
                 if i < 8: o.setdefault('boards', []).append({'side': k, 'at': at, 'trade': p['trade'], **label(p)}); n['board'] += 1
     log('shops', dict(n))

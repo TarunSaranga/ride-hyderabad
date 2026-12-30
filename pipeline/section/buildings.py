@@ -21,6 +21,7 @@ from shapely import LineString, Polygon, box
 import bake_buildings as city
 import buildings_lib as lib
 import geo
+import open_names
 from miyapur import boards, names
 from miyapur.heights import Heights as Measured
 
@@ -192,8 +193,9 @@ def main():
     tree = shapely.STRtree([b['poly'] for b in bs])
     shops, why = city.named_places()
     shops = boards.add(shops, why)
+    shops += open_names.places(shops, why)
     city.fronts(bs, tree, roads)
-    city.attach(bs, tree, city.near_places(shops))
+    city.attach(bs, tree, city.near_places(shops, open_names.crowds()))
     city.attach_names(bs, tree, shops, why)
     names.attach(bs, tree, why)
     rows = [make(b, styles, sizes, g, shares) for b in bs]

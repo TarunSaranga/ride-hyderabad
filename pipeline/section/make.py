@@ -19,7 +19,7 @@ def run(area, jobs, aside=False):
     if bad: sys.exit(f"see {', '.join(f'{D}/{n}.txt' for n in bad)}")
 
 def fetch(a):
-    osm = ['node', 'tools/fetch-osm.mjs', f'--area={a}']; run(a, {'osm': [*osm, 'roads', 'buildings', 'land', 'lines', 'nodes', 'routes'], 'overture': [PY, 'tools/fetch-overture.py', 'building', f'--area={a}'], 'places': [PY, 'tools/fetch-overture.py', 'place', f'--area={a}'],
+    osm = ['node', 'tools/fetch-osm.mjs', f'--area={a}']; run(a, {'osm': [*osm, 'roads', 'buildings', 'land', 'lines', 'nodes', 'routes'], 'overture': [PY, 'tools/fetch-overture.py', 'building', f'--area={a}'], 'places': [PY, 'tools/fetch-overture.py', 'place', f'--area={a}'], 'quarters': [PY, 'tools/fetch-overture.py', 'division', f'--area={a}'],
          'dem': [PY, 'pipeline/terrain_fetch.py'], 'satellite': [PY, 'pipeline/terrain_sat.py']})
     run(a, {'heights': [PY, 'pipeline/buildings_fetch_heights.py']})
 
