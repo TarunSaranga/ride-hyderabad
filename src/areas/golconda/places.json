@@ -6,5 +6,6 @@
   {"id": "hammam", "name": "Mortuary bath of the kings", "te": "", "kind": "culture", "x": 1262, "z": 4735, "r": 25, "src": "w356421058", "fact": "Opposite the tomb of Muhammad Quli stands the bath of the dead, built by Sultan Quli, the first of the line."},
   {"id": "badi-baoli", "name": "Badi Baoli", "te": "బడీ బావోలి", "kind": "culture", "x": 1395, "z": 4752, "r": 25, "src": "w933350846", "fact": "The western side of this stepwell fell in after heavy monsoons. Its repair was finished in 2016."},
   {"id": "great-mosque", "name": "Great Mosque of the royal tombs", "te": "", "kind": "culture", "x": 1465, "z": 4551, "r": 30, "src": "w1284192624", "fact": "Fifteen small domes stand on its roof, between two minarets, beside the tomb of Hayat Bakshi Begum."},
-  {"id": "deccan-park", "name": "Deccan Park", "te": "దక్కన్ పార్క్", "kind": "park", "x": 1840, "z": 4656, "r": 60, "src": "w545603455", "fact": "Work on this park began in 1984. It opened in 2017."}
+  {"id": "deccan-park", "name": "Deccan Park", "te": "దక్కన్ పార్క్", "kind": "park", "x": 1840, "z": 4656, "r": 60, "src": "w545603455", "fact": "Work on this park began in 1984. It opened in 2017."},
+  {"id": "bapu-ghat", "name": "Bapu Ghat", "te": "బాపూ ఘాట్", "kind": "culture", "x": 3242, "z": 7203, "r": 40, "src": "w780761850", "fact": "Part of Mahatma Gandhi's ashes went into the water here in February 1948, where the Musi and the Esi meet."}
 ]

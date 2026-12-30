@@ -1,0 +1,101 @@
+{
+ "id": "bapu-ghat",
+ "osm": [
+  "way/780761850"
+ ],
+ "iouGate": false,
+ "note": "The mapped outline is that of the grounds, 1 ha of garden with the memorial in its north-west corner. The model fills a fifth of it.",
+ "parts": [
+  {
+   "name": "Grounds",
+   "osm": "way/780761850",
+   "outline": false
+  }
+ ],
+ "facts": [
+  {
+   "what": "Grounds and name",
+   "value": "97 m along the road and 80 m deep; the railing stands on their north side.",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/780761850"
+  },
+  {
+   "what": "What it remembers",
+   "value": "Part of Mahatma Gandhi's ashes was given to the river where Musi and Esi meet, in February 1948.",
+   "evidence": "measured",
+   "source": "https://deccanchronicle.com/southern-states/telangana/musi-river-and-mahatma-hyderabads-historic-link-to-gandhi-1907597"
+  },
+  {
+   "what": "What stands there",
+   "value": "A memorial building, a prayer hall, a museum, a statue of Gandhi in meditation, a wall of 76 feet with more than 400 pictures.",
+   "evidence": "measured",
+   "source": "https://www.thenewsminute.com/telangana/hyderabads-bapu-ghat-remains-deserted-memorial-134417"
+  },
+  {
+   "what": "West wing: two floors, five windows of 2.2 by 1.6 m with lattices every 3.2 m and a dark slit behind them, parapet 6.7 m above the ground",
+   "value": 19.4,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Mapillary, street photos of 5 June to 11 July 2020 (CC BY-SA 4.0, looked at only): 18 frames of four drives going east solved together, 2.6 pixels left over. Their own positions lie 17 m too far east, which the height map shows"
+  },
+  {
+   "what": "Dome: white, with two rows of rose-coloured bows, top 11.5 m above the ground, 18 m across",
+   "value": 11.5,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Mapillary, street photos of 5 June to 11 July 2020 (CC BY-SA 4.0, looked at only), +-1 m"
+  },
+  {
+   "what": "Four arches of grey concrete on the diagonals, joined by a slab over the dome that short posts carry",
+   "value": 12.8,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Mapillary, street photos of 5 June to 11 July 2020 (CC BY-SA 4.0, looked at only): outer legs seen from the west and from the north fit feet 12.6 m from the axis"
+  },
+  {
+   "what": "Hall: a band of mauve tiles round the roof, lattice windows in pairs below it, a terrace behind a cream wall with grass slopes before it",
+   "value": "North side",
+   "evidence": "measured",
+   "source": "Mapillary, street photos of 5 June to 11 July 2020 (CC BY-SA 4.0, looked at only): three drives going west, +-1 m"
+  },
+  {
+   "what": "Sunk entrance: a brown shutter of 4.7 m, a glazed door of 4.1 m, white walls on both sides that run down to the court",
+   "value": 10.4,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Mapillary, street photos of 5 June to 11 July 2020 (CC BY-SA 4.0, looked at only)"
+  },
+  {
+   "what": "Railing: plinth of pink plaster, dark iron bars with gilded tips, posts every 2.9 m",
+   "value": 2.6,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Mapillary, street photos of 5 June to 11 July 2020 (CC BY-SA 4.0, looked at only)"
+  },
+  {
+   "what": "Place and length of the building, dome over its middle",
+   "value": "42 by 34 m round (3230, 7235)",
+   "evidence": "estimated",
+   "source": "Google Open Buildings 2.5D Temporal, 2023 (CC BY 4.0), +-2 m"
+  },
+  {
+   "what": "Turn of the plan against north",
+   "value": 5,
+   "unit": "degrees",
+   "evidence": "estimated",
+   "source": "the photos allow 0 to 10, the height map says 5, machine-drawn outlines say 10"
+  },
+  {
+   "what": "South side; foot of the covered stair in the east; roof; places of the four garden lamps",
+   "value": "Plain",
+   "evidence": "guess",
+   "source": "no open photo"
+  }
+ ],
+ "unknown": [
+  "statue of Gandhi in meditation and the wall of pictures: their places are on no open map",
+  "south and east side",
+  "what the renovation of 2026 changed",
+  "the restored stepwell"
+ ]
+}
