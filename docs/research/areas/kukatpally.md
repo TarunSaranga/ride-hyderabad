@@ -45,5 +45,5 @@
 ## Still missing or out of date
 - The open drain (nala) from Allwyn Colony past Nalla Cheruvu: the common steps cannot cut a channel, so its bridges lie flat on the ground.
 - A second petrol station of Bharat Petroleum at (3246, -6763): on the map, but neither on photos of 2019 nor in the height map.
-- The temple with a tin roof over the street in Allwyn Colony (3405, -7025), the statue of Ambedkar at (2180, -7270).
+- The statue of Ambedkar at (2180, -7270): no open photo shows it.
 - The flag stand in the middle of the crossing before Sri Sita Ramalayam: it would stand in the lanes of the ride.
