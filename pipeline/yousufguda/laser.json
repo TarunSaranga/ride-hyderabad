@@ -1,0 +1,7 @@
+{"_": {"about": "Roof heights above the ground beside them, from NASA ICESat-2 ATL03 v7 (public domain). Made by pipeline/section/laser.py. raster_fix: the correction of the Open Buildings height map found in HITEC City, checked here.", "raster_fix": [0.66, 0.84, -0.129, 1.773]},
+"w356244550": {"h": 14.2, "sd": 1.7, "date": "2020-02-07", "photons": 11, "passes": 1},
+"w356262469": {"h": 12.7, "sd": 1.7, "date": "2024-01-30", "photons": 12, "passes": 1},
+"w356265643": {"h": 7.0, "sd": 2.4, "date": "2023-03-02", "photons": 16, "passes": 1},
+"w356458718": {"h": 9.4, "sd": 0.9, "date": "2020-03-10", "photons": 15, "passes": 2},
+"w356522109": {"h": 5.1, "sd": 1.7, "date": "2021-11-04", "photons": 12, "passes": 1}
+}

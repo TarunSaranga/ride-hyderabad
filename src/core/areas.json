@@ -8,6 +8,7 @@
     { "id": "manikonda", "name": "Manikonda and Puppalaguda", "box": [-2230, 2435, 768, 5120], "fetch": [17.3906, 78.3608, 17.4172, 78.3915] },
     { "id": "gachibowli", "name": "Gachibowli", "box": [-5888, -2435, -2230, 1280], "fetch": [17.4253, 78.3263, 17.4612, 78.3632] },
     { "id": "chandanagar", "name": "Chandanagar and Madinaguda", "box": [-5888, -7680, -3958.452, -5300.076], "fetch": [17.4847, 78.3263, 17.5086, 78.347] },
+    { "id": "yousufguda", "name": "Yousufguda and Krishna Nagar", "box": [2230, -512, 5376, 512], "fetch": [17.4322, 78.4028, 17.4438, 78.4348] },
     { "id": "khanamet", "name": "Khanamet, Izzat Nagar and KPHB 9th Phase", "box": [-1282, -5300.076, 2048, -2435], "fetch": [17.4588, 78.3697, 17.4871, 78.4035] }
   ]
 }

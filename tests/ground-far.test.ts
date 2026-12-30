@@ -20,11 +20,11 @@ test('two areas say the same height along the border they share, and behind it t
   const at = ({ meta: m, h }: (typeof heights)[number], x: number, z: number) => { const u = (x - m.x0) / m.step, v = (z - m.z0) / m.step, i = Math.floor(u), j = Math.floor(v), a = u - i, c = v - j; if (i < 0 || j < 0 || i + 1 >= m.nx || j + 1 >= m.nz) return NaN
     const k = j * m.nx + i; return ((h[k] * (1 - a) + h[k + 1] * a) * (1 - c) + (h[k + m.nx] * (1 - a) + h[k + m.nx + 1] * a) * c) / 100 }
   const bad: string[] = []; let shared = 0
-  for (const [k, p] of heights.entries()) for (const [n, q] of heights.entries()) if (n > k) for (const [low, high] of [[p, q], [q, p]]) {
-    if (Math.abs(low.box[1] - high.box[3]) > 0.01) continue // the borders run east and west so far: `low` lies south of it
-    const z = low.box[1], x0 = Math.max(low.box[0], high.box[0]), x1 = Math.min(low.box[2], high.box[2]); let most = 0, where = 0
-    for (let x = x0 + 4; x < x1 - 4; x += 4) for (const d of [0, low === p ? 4 : -4]) { const e = Math.abs(at(low, x, z + d) - at(high, x, z + d)); if (e > most) { most = e; where = x } } shared++
-    if (most > 0.02) bad.push(`${areas[k].id} and ${areas[n].id}: ${most.toFixed(2)} m apart at ${where.toFixed(0)}, ${z.toFixed(0)}`) }
+  for (const [k, p] of heights.entries()) for (const [n, q] of heights.entries()) if (n > k) for (const [low, high] of [[p, q], [q, p]]) for (const a of [1, 0]) { // a 1: the border runs east and west, `low` lies south of it; 0: north and south, `low` lies east of it
+    const o = 1 - a, line = low.box[a], s0 = Math.max(low.box[o], high.box[o]), s1 = Math.min(low.box[o + 2], high.box[o + 2]); if (Math.abs(line - high.box[a + 2]) > 0.01 || s1 - s0 < 8) continue
+    let most = 0, where = 0
+    for (let s = s0 + 4; s < s1 - 4; s += 4) for (const d of [0, low === p ? 4 : -4]) { const e = a ? Math.abs(at(low, s, line + d) - at(high, s, line + d)) : Math.abs(at(low, line + d, s) - at(high, line + d, s)); if (e > most) { most = e; where = s } } shared++
+    if (most > 0.02) bad.push(`${areas[k].id} and ${areas[n].id}: ${most.toFixed(2)} m apart at ${(a ? [where, line] : [line, where]).map(v => v.toFixed(0)).join(', ')}`) }
   assert.ok(shared >= areas.length - 1, `${shared} borders found`); assert.deepEqual(bad, [])
 })
 test('the country reaches as far as the camera sees, past every border', () => { for (const { box: b } of AREAS) assert.ok(b[0] - RING.x0 >= REACH && b[1] - RING.z0 >= REACH && RING.x1 - b[2] >= REACH && RING.z1 - b[3] >= REACH); for (const v of Object.values(RING)) assert.ok(Number.isInteger(v / TILE)) })
@@ -33,7 +33,7 @@ test('the ground of the country fits the frame, leaves the tiles out and meets t
   const c = country((x, z) => { const y = own(x, z); return y === y ? y : TILES.some(t => x >= t.i * TILE && x <= (t.i + 1) * TILE && z >= t.j * TILE && z <= (t.j + 1) * TILE) ? 0 : NaN }, far); let worst = 0
   for (let k = 0; k < c.index.length; k += 3) { const [a, b, d] = [0, 1, 2].map(q => c.index[k + q] * 3), x = (c.pos[a] + c.pos[b] + c.pos[d]) / 3, z = (c.pos[a + 2] + c.pos[b + 2] + c.pos[d + 2]) / 3; if (hasTile(Math.floor(x / TILE), Math.floor(z / TILE))) assert.fail(`country inside the map at ${x}, ${z}`); assert.ok(away(x, z) < REACH + 600) }
   // Along HITEC City's outer border the country's own lattice says what the area says.
-  const W = (RING.x1 - RING.x0) / RS + 1; for (let z = -2560; z <= 2560; z += RS) for (const x of [2304]) worst = Math.max(worst, Math.abs(own(x, z) - far[(z - RING.z0) / RS * W + (x - RING.x0) / RS] / 100)); assert.ok(worst < 0.02, `${worst} m`)
+  const W = (RING.x1 - RING.x0) / RS + 1; for (let z = -2560; z <= 2560; z += RS) for (const x of [2304]) if (![-1, 1].some(d => hasTile(Math.floor(x / TILE), Math.floor((z + d) / TILE)))) /* not where the next area begins */ worst = Math.max(worst, Math.abs(own(x, z) - far[(z - RING.z0) / RS * W + (x - RING.x0) / RS] / 100)); assert.ok(worst < 0.02, `${worst} m`)
 })
 test('between the areas the ground goes on without a step', () => {
   const { meta: m, h } = joinHeights(heights, around()), at = (x: number, z: number) => h[Math.round((z - m.z0) / m.step) * m.nx + Math.round((x - m.x0) / m.step)] / 100, off: number[] = []

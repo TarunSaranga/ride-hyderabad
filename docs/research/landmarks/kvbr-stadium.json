@@ -1,0 +1,27 @@
+{
+  "id": "kvbr-stadium",
+  "solidAbove": 8.9,
+  "solidAboveWhy": "Low parts up to 8.8 m high stand on three sides of the hall. Two of them are not in OpenStreetMap; the measurement plane passes above them.",
+  "osm": ["way/417154055"],
+  "parts": [
+    { "name": "Hall", "osm": "way/417154055", "height": 21, "heightWhy": "The roof is folded, 13 to 25 m. The tool compares the level that a fifth of the roof lies above; in the height map, 3 m inside the outline, that is 21.0 m. The highest edge, 25 m, is a fact below.", "evidence": "measured", "source": "Open Buildings 2.5D Temporal, mid 2023" }
+  ],
+  "facts": [
+    { "what": "Outline 87.1 m by 60.4 m, long side at 158 degrees", "value": "way/417154055", "evidence": "measured", "source": "https://www.openstreetmap.org/way/417154055" },
+    { "what": "Camera of the street photo: place, direction and field of view from the numbered piers C1533, C1532 and C1531 of the metro, 14.9 m apart", "value": "30.4 m before pier C1533, 3.6 m left of the line, field of view 51 degrees", "evidence": "measured", "source": "KartaView 2080250, picture 231, 11 February 2020 (CC BY-SA 4.0)" },
+    { "what": "Highest edge of the roof on the road side, 21.4 m from the north end", "value": 25, "unit": "m", "evidence": "measured", "source": "KartaView 2080250, picture 231; the height map says 24 m at the same place" },
+    { "what": "Fold of the roof edge, 9 m from the north end", "value": 19.8, "unit": "m", "evidence": "measured", "source": "KartaView 2080250, picture 231; the height map says 20 m" },
+    { "what": "Point of the roof that sticks out at the north-east corner, about 8 m beyond the wall", "value": 13.1, "unit": "m", "evidence": "estimated", "source": "KartaView 2080250, picture 231" },
+    { "what": "Roof over the rest of the hall: 16 to 18 m along the west side, a ridge of 22 to 24 m across the building, 16 to 20 m at the south end", "value": "eighteen heights", "evidence": "measured", "source": "Open Buildings 2.5D Temporal, mid 2023; the map lies about 5 m too far north here and was moved" },
+    { "what": "Road side: dark grey upright folds about 1 m apart that lean outwards, a white beam running down from the fold, north of it a white wall with four dark windows and paintings, a white band along the edge of the roof", "value": "seen", "evidence": "counted", "source": "KartaView 2080250, picture 231" },
+    { "what": "Low white front with a dark red board over the way in, 14 m long, 6.7 to 7.4 m above the ground", "value": 14, "unit": "m", "evidence": "estimated", "source": "KartaView 2080250, picture 231" },
+    { "what": "Low parts on the west side, 5 to 11 m high", "value": 3, "evidence": "estimated", "source": "Open Buildings 2.5D Temporal, mid 2023" }
+  ],
+  "guess": [
+    "colour and covering of the roof, and of the north, west and south walls, which no open photo shows",
+    "words on the board: the photo shows one line of pale capitals, too small to read; the building's name is written there",
+    "doors and windows of the low front, hidden behind a hedge",
+    "the paintings are only two patches of colour"
+  ],
+  "unknown": ["the south half of the road side", "gates of the grounds", "lamps"]
+}

@@ -62,6 +62,10 @@ def pins(E, e, p):
             for i in q: a = min(i, len(p) - 2); s = sc[i] if e['a'] == n else sc[-1] - sc[i]; out.append((a, float(i - a), float(d['y'][k] + g * s), 8000.))
     return out
 
+def metro(g, under, given, c):
+    from . import metro as line
+    return line.build(g, under, given, c)
+
 def survey(): return FACTS.survey() if hasattr(FACTS, 'survey') else []
 
 def below(under, g):
