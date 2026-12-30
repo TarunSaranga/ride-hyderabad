@@ -222,7 +222,7 @@ def main():
         e = E[i]
         if e['cls'] not in FW or ln[i].length < 4 or e['rab']: continue
         for side in ((-1,) if e['oneway'] else (-1, 1)):
-            n = max(1, round(ln[i].length / 38)); keep = rng.random(n) > MISS[e['cls']]; wide_ = np.full(n, FW[e['cls']])
+            n = max(1, round(ln[i].length / 38)); keep = rng.random(n) > (EDGE.bare(e, MISS) if EDGE else MISS[e['cls']]); wide_ = np.full(n, FW[e['cls']])
             for q in range(n):
                 s = ln[i].length * (q + .5) / n; a, b = np.array(ln[i].interpolate(max(s - .5, 0)).coords[0]), np.array(ln[i].interpolate(s + .5).coords[0]); u = (b - a) / max(np.hypot(*(b - a)), 1e-6); m = Point((a + b) / 2 - side * (e['w'] / 2 + 1) * np.array([u[1], -u[0]]))
                 w = 2.0 if ground_inorbit.FRONT_WAY in e['ways'] else next((w for g, w in KNOWN if g.contains(m)), None)
