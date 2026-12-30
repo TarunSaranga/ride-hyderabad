@@ -53,6 +53,17 @@ export class Plate {
         if (k) { const p = o + k * 2 - 2, A = R[k - 1][i], B = R[k - 1][j], C = q[j], n = [(B[1] - A[1]) * (C[2] - A[2]) - (B[2] - A[2]) * (C[1] - A[1]), (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])], front = n[0] * nx + n[1] * nz > 0; if (front) this.index.push(p, p + 1, p + 3, p, p + 3, p + 2); else this.index.push(p, p + 3, p + 1, p, p + 2, p + 3) } }) } }
     const flare = [0, 0.3, 0.52, 0.7, 0.86, 1].map(f => ring(top - lip - H + H * f, f ** 2.3)), dark = (y: number) => Math.round(235 - 90 * Math.max(0, 1 - (top - y) / 3.5)); wrap(LO === lo && HI === hi ? [ring(y0, 0), ring(top, 0)] : [ring(y0, 0), ...flare], dark); if (LO !== lo || HI !== hi) wrap([ring(top - lip, 1), ring(top, 1)], dark)
   }
+  /** Pier of a box girder with four rounded edges: SHAFT wide below, and in the upper part sweeping out to both sides to the width of the girder's bottom. Each face is smooth from foot to head. */
+  flare(x: number, z: number, dx: number, dz: number, y0: number, top: number) {
+    const w = 1.15, W = 2.45, t = 0.85, bev = 0.3, H = Math.min(3.9, (top - y0) * 0.6), F = this.coarse ? [0, 0.6, 1] : [0, 0.2, 0.4, 0.56, 0.7, 0.82, 0.92, 1]
+    const ring = (y: number, f: number): V[] => { const h = w + (W - w) * f; return ([[t - bev, -h], [t, bev - h], [t, h - bev], [t - bev, h], [bev - t, h], [-t, h - bev], [-t, bev - h], [bev - t, -h]] as const).map(([a, c]): V => [x + dx * a - dz * c, y, z + dz * a + dx * c]) }
+    const R = [ring(y0, 0), ...F.map(f => ring(top - H + H * f, 1 - Math.sqrt(1 - 0.985 * f * f) + (f > 0.99 ? 0.123 : 0)))]
+    for (let i = 0; i < 8; i++) { const j = (i + 1) % 8, o = this.nv
+      R.forEach((q, k) => { const A = R[Math.max(0, k - 1)], C = R[Math.min(R.length - 1, k + 1)], e = [q[j][0] - q[i][0], q[j][2] - q[i][2]], v = [(C[i][0] + C[j][0] - A[i][0] - A[j][0]) / 2, C[i][1] - A[i][1], (C[i][2] + C[j][2] - A[i][2] - A[j][2]) / 2]; let nx = e[1] * v[1], ny = e[0] * v[2] - e[1] * v[0], nz = -e[0] * v[1]; const L = Math.hypot(nx, ny, nz) || 1
+        const sg = nx * ((q[i][0] + q[j][0]) / 2 - x) + nz * ((q[i][2] + q[j][2]) / 2 - z) < 0 ? -1 : 1; nx *= sg / L; ny *= sg / L; nz *= sg / L; const ao = Math.round(240 - 90 * Math.max(0, 1 - (top - q[i][1]) / 4))
+        for (const p of [q[i], q[j]]) { this.pos.push(p[0], p[1], p[2]); this.nrm.push(Math.round(nx * 127), Math.round(ny * 127), Math.round(nz * 127), 0); this.a.push(ST.CONCRETE, ao, 60, ST.CONCRETE); this.b.push(0, 0, 0, 0); this.c.push(u16((20 + (p[0] - x) * (nx * nx > nz * nz ? 0 : 1) + (p[2] - z) * (nx * nx > nz * nz ? 1 : 0)) / 64), u16((p[1] - y0) / 64), 65535, 0); this.nv++ }
+        if (k) { const b = o + k * 2 - 2, P = R[k - 1][i], Q = R[k - 1][j], S = q[j], n = [(Q[1] - P[1]) * (S[2] - P[2]) - (Q[2] - P[2]) * (S[1] - P[1]), (Q[0] - P[0]) * (S[1] - P[1]) - (Q[1] - P[1]) * (S[0] - P[0])]; if (n[0] * nx + n[1] * nz > 0) this.index.push(b, b + 1, b + 3, b, b + 3, b + 2); else this.index.push(b, b + 3, b + 1, b, b + 2, b + 3) } }) }
+  }
   empty() { this.pos.length = this.nrm.length = this.a.length = this.b.length = this.c.length = this.index.length = this.nv = 0 }
   mesh(): GroundMesh { return { nv: this.nv, pos: new Float32Array(this.pos), nrm: new Int8Array(this.nrm), a: new Uint8Array(this.a), b: new Uint16Array(this.b), c: new Uint16Array(this.c), index: new Uint32Array(this.index) } }
 }
@@ -63,6 +74,9 @@ const seg = (p: V[], s: number, cum: number[]) => { let k = 1; while (k < cum.le
 const STOP = { rails: 3.5, piers: [0.9, 18.3, 40.2, 71.1] }, DEAD = [-1837, -6477]
 /** Half a median between two halves of a flyover: how far it reaches over the deck, and its height. Pictures of October 2026, +-0.1 m. */
 const MEDIAN = { w: 0.7, h: 0.3 }
+/** Underside of a girder that two halves share, from the wing to the middle: [1 counted from the outer edge, 0 from the middle; metres in; height]. The P. V. Narasimha Rao Expressway as Mapillary's 3D points of its
+ *  underside have it (12 drives of June and July 2020, +-0.3 m): 17 m wide, the bottom 3 m under the road. guess: how thin the wing is. FRAME: side of the square columns of its frames; SPAN_BOX: metres from pier to pier. */
+const SPINE: [number, number, number][] = [[1, 0, -0.42], [1, 2.2, -0.95], [0, 2.7, -2.75], [0, 2.4, -2.95], [0, 0, -2.95]], FRAME = 2.1, SPAN_BOX = 36
 const inside = (r: [number, number][] | undefined, s: number, pad = 0) => !!r && r.some(q => s > q[0] - pad && s < q[1] + pad)
 /** Keeps only the points a straight line would miss by more than `tol`, and never more than `gap` metres apart. */
 export function simplify(p: V[], tol = 0.02, gap = 24): number[] {
@@ -156,6 +170,8 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
     return { d, id, rows, len }
   })
   const at = (r: Run, s: number): Row => { const R = r.rows; let k = 1; while (k < R.length - 1 && R[k].s < s) k++; const a = R[k - 1], b = R[k], f = Math.max(0, Math.min(1, (s - a.s) / (b.s - a.s || 1))), m = (u: number, v: number) => u + (v - u) * f, dx = m(a.dx, b.dx), dz = m(a.dz, b.dz), l = Math.hypot(dx, dz) || 1; const x = m(a.x, b.x), z = m(a.z, b.z); return { x, y: m(a.y, b.y), z, s, dx: dx / l, dz: dz / l, hl: m(a.hl, b.hl), hr: m(a.hr, b.hr), el: m(a.el, b.el), er: m(a.er, b.er), jl: a.jl, jr: a.jr, bl: a.bl, br: a.br, g: height(x, z) } }
+  /** Metres from the axis of a half to the middle of the box girder: half its width and half the slit to its twin. */
+  const middle = (r: Run, q: Row) => { const t = r.d.spine!, h = t < 0 ? q.hl : q.hr, o = beside(q.x - q.dz * t * h, q.y, q.z + q.dx * t * h, r.id, 2.5); return o && o.d < o.w / 2 + 3 ? h + (o.d - o.w / 2) / 2 : h }
   /** Next bend of a deck after s: what lies on it is cut there, or a straight piece would sink into the arch. */
   const bend = (r: Run, s: number) => r.rows.find(q => q.s > s + 0.05)?.s ?? 1e9
   const off = (r: Row, side: number, y: number): V => [r.x - r.dz * side, y, r.z + r.dx * side]
@@ -218,9 +234,9 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
       for (let k = 0; k + 1 < n; k++) for (const side of [-1, 1]) { for (const [a, b] of stretches(r, rows[k], rows[k + 1], side)) { const p0 = off(a, side * ((side < 0 ? a.hl : a.hr) - 0.05), 0), p1 = off(b, side * ((side < 0 ? b.hl : b.hr) - 0.05), 0); walls.push(p0[0], p0[2], p1[0], p1[2], Math.min(a.y, b.y) - 0.3, Math.max(a.y, b.y) + 1.15) } } continue }
     const bare = d.kind === 'cable' /* its module (src/landmarks/cable-bridge) has rails and walls of its own */, own = d.kind === 'cable' ? zone(r) : null, metro = d.kind === 'metro', red = metro && d.name === 'Miyapur Red Line' && Math.hypot(rows[0].x - DEAD[0], rows[0].z - DEAD[1]) < 40 /* the piece that begins there, not one further on */, foot = d.kind === 'foot', below = d.kind === 'underpass' || (d.level ?? 1) < 0, surf = d.surf ?? SURF.asphalt, th = d.thick || 1.6
     const wl0 = d.walk?.[0] ?? 0, wr = d.walk?.[1] ?? 0, curb0 = wl0 > 0.4 && d.kind === 'flyover' ? 0.22 : 0 /* a footway behind a painted kerb, inside the barrier */, stripes = foot || metro ? 0 : 1 // yellow and black chevrons on every flyover since 2022 (docs/research/street/street-kit.md)
-    const black = /cable-bridge-approach/.test(d.id) /* kv_3322917_140, _176: a thick black pipe */, gold = /mindspace-junction-flyover/.test(d.id) ? 1 : 0 /* yellow-brown, docs/research/corridor-knowledge.md and landmarks/mindspace-junction.md */, pipe = black || gold ? ST.PIPE : ST.STEEL, thick = black ? 0.05 : 0.03
+    const black = /cable-bridge-approach/.test(d.id) /* kv_3322917_140, _176: a thick black pipe */, gold = /mindspace-junction-flyover/.test(d.id) ? 1 : d.pipe ? 0.6 : 0 /* yellow-brown, docs/research/corridor-knowledge.md and landmarks/mindspace-junction.md */, pipe = black || gold ? ST.PIPE : ST.STEEL, thick = black ? 0.05 : d.pipe ? 0.055 : 0.03 // red: the thick pipe on the P. V. Narasimha Rao Expressway (KartaView 1970277401, 1970279449)
     const beams = d.rail === 'beams' // the railing of the Moosapet flyover, on the outer side: red posts and three white rails (Mapillary 4605276722822816, 2921990671408138)
-    const cls = stripes ? (d as { paint?: number }).paint ?? 0 : 0, hue = stripes ? [1, 0, 0.5][cls] ?? 1 : 0, band = stripes && (!cls || gold) && !/cable-bridge-approach/.test(d.id) ? ST.CHEVRON : ST.STRIPES // plain blocks on the approaches of the cable bridge (kv_3277305_92, kv_3322917_148); class 1 black, 2 green, both with white: slanted on the Mindspace flyover (survey of 2026, corridor-knowledge.md), plain blocks elsewhere, as on the barrier in front of Sattva Knowledge City
+    const cls = stripes ? (d as { paint?: number }).paint ?? 0 : 0, hue = stripes ? [1, 0, 0.5][cls] ?? 1 : 0, band = stripes && (!cls || gold === 1) && !/cable-bridge-approach/.test(d.id) ? ST.CHEVRON : ST.STRIPES // plain blocks on the approaches of the cable bridge (kv_3277305_92, kv_3322917_148); class 1 black, 2 green, both with white: slanted on the Mindspace flyover (survey of 2026, corridor-knowledge.md), plain blocks elsewhere, as on the barrier in front of Sattva Knowledge City
     const changes = surfs(d).map(q => q[0]).filter(s => s > 0.05 && s < r.len - 0.05), opens = [...(d.open ?? []).flat(), ...d.kerb ?? []].filter(s => s > 0.05 && s < r.len - 0.05), stops0 = metro ? halts(r) : []; if (stops0.length || changes.length || opens.length) { const cutAt = (s: number) => { const i = rows.findIndex(q => q.s >= s); if (i > 0 && Math.abs(rows[i].s - s) > 0.05 && Math.abs(rows[i - 1].s - s) > 0.05) { rows.splice(i, 0, at(r, s)); n = rows.length } }; for (const [s, e] of stops0) { cutAt(s); cutAt(e) } changes.forEach(cutAt); opens.forEach(cutAt); if (red) cutAt(STOP.rails) }
     for (let k = 0; k + 1 < n; k++) {
       const a = rows[k], b = rows[k + 1], L = b.s - a.s; if (L < 0.02) continue; const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2, B = pick(base, mx, mz), F = pick(fine, mx, mz), u = a.s % WRAP, sm = (a.s + b.s) / 2, cable = !!own && sm > own[0] && sm < own[1], solid = inside(d.fill, sm), cover = inside(d.cover, sm), ao = cover ? 95 : 255; B.young = F.young = d.kind === 'cable' || black ? 1 : 0
@@ -300,6 +316,10 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
           const h = a.hr; g(h, -0.5, h * 0.52, -0.75, ST.SOFFIT, 120); g(h * 0.52, -0.75, h * 0.36, -th, ST.CONCRETE, 150); g(h * 0.36, -th, 0, -th, ST.SOFFIT, 110)
           // Track without ballast: each rail on its own low concrete plinth. guess: the plinth's size; the form is that of Indian metro viaducts.
           if (!red || sm > STOP.rails) for (const c of [-1.9, 1.9]) for (const x of [-0.75, 0.75]) { const w = c + x; for (const [h, y0, y1, id, P] of [[0.33, 0, 0.17, ST.TRACK, B], [0.036, 0.19, 0.34, ST.STEEL, F]] as const) { P.facing(off(a, w - h, a.y + y1), off(b, w - h, b.y + y1), off(b, w + h, b.y + y1), off(a, w + h, a.y + y1), [0, 1, 0], id, 240, u); for (const s of [-1, 1]) P.facing(off(a, w + s * h, a.y + y0), off(b, w + s * h, b.y + y0), off(b, w + s * h, b.y + y1), off(a, w + s * h, a.y + y1), [-a.dz * s, 0, a.dx * s], id, 200, u) } }
+        } else if (d.spine) { // half of one wide box: a flat bottom, a long leaning web and a thin wing out to the barrier
+          const t = d.spine, mid = (q: Row) => middle(r, q), out = (q: Row) => t > 0 ? q.el : q.er, A = mid(a), C = mid(b), wa = A + out(a), wb = C + out(b)
+          for (let k = 0; k + 1 < SPINE.length; k++) { const [f0, i0, y0] = SPINE[k], [f1, i1, y1] = SPINE[k + 1], at0 = (q: Row, m: number, w: number, f: number, i: number, y: number) => off(q, t * (m - (f ? w - i : i)), q.y + y)
+            B.facing(at0(a, A, wa, f0, i0, y0), at0(b, C, wb, f0, i0, y0), at0(b, C, wb, f1, i1, y1), at0(a, A, wa, f1, i1, y1), k > 1 ? [0, -1, 0] : [-a.dz * -t, -0.6, a.dx * -t], k > 1 ? ST.SOFFIT : ST.CONCRETE, k > 1 ? 112 : k ? 150 : 175, u) }
         } else { const v = foot ? 0.3 : 0.42; B.quad(off(b, b.er, b.y - v), off(a, a.er, a.y - v), off(a, -a.el, a.y - v), off(b, -b.el, b.y - v), ST.SOFFIT, 95, u + L, 0, -L, a.el + a.er)
           for (const side of [-1, 1]) if (side < 0 ? a.jl || b.jl : a.jr || b.jr) { const e = (r: Row) => side < 0 ? r.el : r.er, q = [off(a, side * (e(a) - 0.05), a.y - v + 0.03), off(a, side * (e(a) + 0.35), a.y - v + 0.03), off(b, side * (e(b) + 0.35), b.y - v + 0.03), off(b, side * (e(b) - 0.05), b.y - v + 0.03)] as V[]; if (side > 0) B.quad(q[3], q[2], q[1], q[0], ST.SOFFIT, 95, u, 0, 0.4, L); else B.quad(q[0], q[1], q[2], q[3], ST.SOFFIT, 95, u, 0, 0.4, L) } // closes the slit between twin decks
         } // the slab looks down: seen from below, and it is what throws its shadow
@@ -319,7 +339,9 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
       B.facing(P(-h, 0, 0.2), P(h, 0, 0.2), P(h, 1.05, 0.2), P(-h, 1.05, 0.2), back, ST.CONCRETE, 200); B.facing(P(-h, 1.05), P(h, 1.05), P(h, 1.05, 0.2), P(-h, 1.05, 0.2), [0, 1, 0], ST.BAND, 255) }
     // ---- ends of boxed parts: the portal face and a parapet over it
     if (below) for (const c of d.cover ?? []) for (const [s, f] of [[c[0], -1], [c[1], 1]] as const) { if (s < 0.6 || s > r.len - 0.6) continue; const q = at(r, s), y0 = Math.max(q.g - 0.9, q.y + 3), y1 = q.g + 0.9, B = pick(base, q.x, q.z), p0 = off(q, -q.hl - 0.3, y0), p1 = off(q, q.hr + 0.3, y0), p2 = off(q, q.hr + 0.3, y1), p3 = off(q, -q.hl - 0.3, y1), w = q.hl + q.hr + 0.6; if (f > 0) B.quad(p1, p0, p3, p2, ST.CHEVRON, 235, 0, 0, w, y1 - y0, 60, 1); else B.quad(p0, p1, p2, p3, ST.CHEVRON, 235, 0, 0, w, y1 - y0, 60, 1); walls.push(p0[0], p0[2], p1[0], p1[2], y0, y1) }
-    if (metro || foot || !below) {
+    if (d.spine && !below) for (const p of d.piers ?? []) stand(r, p)
+    if (d.spine && !below) { let last = -1e9; for (let s = (d.piers?.[0]?.[0] ?? SPAN_BOX / 2) % SPAN_BOX; s < r.len - 1; s += SPAN_BOX) if (s > 1 && s - last > 20) { last = s; joint(at(r, s), skin(d, s)) } }
+    if ((metro || foot || !below) && !d.spine) {
       // ---- piers, caps, girders. Spans near `span`; a pier moves along if it would stand in a road.
       const span = metro ? 31 : foot ? 16 : 30, free: [number, number][] = []; let s0 = 0; for (const f of [...(d.fill ?? [])].sort((x, y) => x[0] - y[0])) { if (f[0] > s0 + 4) free.push([s0, f[0]]); s0 = Math.max(s0, f[1]) } if (s0 < r.len - 4) free.push([s0, r.len])
       if (own) for (let k = free.length - 1; k >= 0; k--) { const [f0, f1] = free[k]; if (own[1] <= f0 || own[0] >= f1) continue; free.splice(k, 1); if (own[0] > f0 + 4) free.push([f0, own[0]]); if (own[1] < f1 - 4) free.push([own[1], f1]) }
@@ -373,6 +395,15 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
       }
       if (own) for (let s = Math.ceil(own[0] / 40) * 40; s < own[1]; s += 40) joint(at(r, s), skin(d, s))
     }
+    /** A pier of a box girder: a shaft with rounded edges that widens in one sweep to both sides, or a frame over a road where the girder leaves the divider. Photos: Mapillary 4443432622342102 (pier 82), 817455989187170, 483945999477284 (118). */
+    function stand(r: Run, [s, , l, k]: [number, string, number?, number?]) {
+      const q = at(r, s), m = middle(r, q) * d.spine!, c = off(q, m, 0), y = q.y + SPINE[SPINE.length - 1][2], g = height(c[0], c[2]), B = pick(base, c[0], c[2]); pierAt.push([c[0], q.y, c[2]])
+      if (l !== undefined && k !== undefined) { // two square columns and a beam as deep as they are wide
+        const P = (o: number) => off(q, m + o, 0), beam = P((l + k) / 2), deep = 1.7; B.box(beam[0], y - deep, beam[2], -q.dz, q.dx, k - l + FRAME, FRAME, deep, ST.CONCRETE, 205, 140); portals++
+        for (const o of [l, k]) { const p = P(o), h = height(p[0], p[2]); B.box(p[0], h - 0.6, p[2], q.dx, q.dz, FRAME, FRAME, y - deep - h + 0.6, ST.CONCRETE, 190, 235, 60, false); posts.push(p[0], p[2], FRAME * 0.56, h - 0.5, y) }
+        return }
+      if (y - g < 1) return; B.flare(c[0], c[2], q.dx, q.dz, g - 0.6, y); posts.push(c[0], c[2], 1.3, g - 0.5, y)
+    }
     function joint(q: Row, surf: number) { const F = pick(fine, q.x, q.z), w = q.hl + q.hr - 0.84, o = F.nv, c = (q.hr - q.hl) / 2; for (const [i, l] of [[0, -0.28], [1, 0.28]]) for (const v of [0, 1]) { const e = off(q, c + (v - 0.5) * w, q.y + 0.004), x = e[0] + q.dx * l, z = e[2] + q.dz * l; F.road(x, e[1], z, [0, 1, 0], OV.JOINT, surf, 255, 0, v, w, [v, i, w / 32, 0.56 / 16]) } F.index.push(o, o + 1, o + 3, o, o + 3, o + 2) }
     // ---- near detail: rail posts, drain spouts, lamp blocks
     if (!below && !metro) for (let s = 1; s < r.len; s += foot ? 1.6 : 2.4) { if (bare) break; const q = at(r, s), F = pick(fine, q.x, q.z); F.gold = gold; for (const side of [-1, 1]) { if (side === d.median || side < 0 && inside(d.open, s) || !need(r, q, side)) continue; if (d.rail === 'beams' && side < 0) { const p = off(q, -(q.hl - 0.12), q.y + 0.1); F.gold = 0.6; F.box(p[0], p[1], p[2], q.dx, q.dz, 0.24, 0.2, 1.08, ST.PIPE, 235, 255, 60, false); F.gold = gold; continue } const h = side < 0 ? q.hl : q.hr, p = off(q, side * (h - (foot ? 0.05 : 0.1)), q.y + (foot ? 0 : 0.86)); F.box(p[0], p[1], p[2], q.dx, q.dz, 0.05, 0.05, foot ? 1.12 : 0.2, foot ? ST.STEEL : pipe, 255, 255, 60, false) } }
@@ -391,7 +422,7 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
       const own = (d as DeckLine).road, c = (q: Row) => aside(own!.pts, q.x, q.z, q.dx, q.dz), half = own ? Math.min(own.w, d.w - 1.3) / 2 : 0; if (own) { line(0.3, r.len - 0.3, q => c(q) - half, 0.12, OV.WHITE); line(0.3, r.len - 0.3, q => c(q) + half, 0.12, OV.WHITE); const n = lanesOf(half * 2); for (let k = 1; k < n; k++) lane(q => c(q) - half + half * 2 * k / n) }
       // On the cable bridge the kerbs belong to its module: 1.35 m from the axis at the median, 2.15 m from the outer edge at the footpath (its frame.ts).
       const el = curb0 ? wl0 : !bare ? wl0 + 0.42 : wl0 ? 2.15 : 1.35, er = d.median === 1 ? MEDIAN.w : !bare ? wr + 0.42 : wr ? 2.15 : 1.35
-      if (!own) { line(0.3, r.len - 0.3, q => -q.hl + el + 0.22, 0.12, OV.WHITE); line(0.3, r.len - 0.3, q => q.hr - er - 0.22, 0.12, OV.WHITE); const n2 = lanesOf(d.w - el - er)
+      if (!own) { for (const x of [(q: Row) => -q.hl + el + 0.22, (q: Row) => q.hr - er - 0.22]) line(0.3, r.len - 0.3, x, 0.12, d.lines ? OV.YELLOW : OV.WHITE); const n2 = lanesOf(d.w - el - er)
       for (let k = 1; k < n2; k++) lane(q => -q.hl + el + (q.hl + q.hr - el - er) * k / n2) }
     }
   }
