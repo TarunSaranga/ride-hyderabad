@@ -97,43 +97,47 @@ def answers():
     return out
 
 
-def judge(L, own):
-    """What the cuts of one house say together. `own`: storeys by the height map, which are never more than one off where a person counted: a reading further away has another house in view."""
-    ok = [(p, a) for p, a in L if a['seen'] >= 40 and KIND.get(a.get('kind')) and a.get('hidden_by') != 'blur' or a.get('kind') in KIND and KIND[a['kind']] and a['seen'] >= 60]
+def judge(L):
+    """What the cuts of one house say together: kind of front, colour of the wall. Storeys stay with the height map: in Yousufguda the reader counted as a person did in 4 of 14 houses
+    (hedges and cars hide the ground floor), the height map in 15 of 21 and never more than one off."""
+    ok = [(p, a, a['seen'] / 100 * (1 - p.get('green', 0)) * (1 - p.get('hidden', 0) / 2)) for p, a in L if a['seen'] >= 30 and KIND.get(a.get('kind')) and a.get('hidden_by') != 'blur']
     if not ok: return None
-    n = [int(a['storeys']) for p, a in ok if isinstance(a.get('storeys'), (int, float)) and a['seen'] >= 60 and p.get('hidden', 0) < .25]; n = [k for k in n if own is None or abs(k - own) <= 1]
-    r = {}; k = collections.Counter(n).most_common(1)
-    if k: r['lv'] = k[0][0]
-    v = collections.Counter(); w = collections.Counter()
-    for p, a in ok: q = a['seen'] / 100 * (1 - p.get('green', 0)); v[a['kind']] += q; w.update({a['wall'].lower(): q} if a.get('wall') else {})
-    r['use'], r['style'] = KIND[v.most_common(1)[0][0]]
+    v, w = collections.Counter(), collections.Counter()
+    for p, a, q in ok:
+        v[a['kind']] += q
+        if a.get('wall') and shade(a['wall']): w[a['wall'].lower()] += q * min(1, p.get('lit', 100) / 90)      # colours of dusk count less
+    r = dict(zip(('use', 'style'), KIND[v.most_common(1)[0][0]]))
     if w: r['wall'] = w.most_common(1)[0][0]
-    r['seen'] = max(p['date'] for p, a in ok)[:7]; r['cuts'] = len(ok); return r
+    r['seen'] = max(p['date'] for p, a, q in ok)[:7]; r['cuts'] = len(ok); return r
 
 
 def own_storeys():
-    """Storeys of the bake without any reading from the street, if it was kept (section/buildings.py writes it)."""
+    """Storeys of the bake without any reading from the street, if it was kept (photos/storeys.json: {id: storeys}, for the check only)."""
     f = f'{ROOT}/data/raw/{AREA}/photos/storeys.json'; return json.load(open(f)) if os.path.exists(f) else {}
 
 
 def make(*_):
-    own, out = own_storeys(), {}
+    out = {}
     for i, L in answers().items():
-        r = judge(L, own.get(i))
+        r = judge(L)
         if not r: continue
         c = paint(r['style'], r.get('wall')); r.update({'col': c[1]} if c else {}, **({'look': c[0]} if c and c[0] else {})); out[i] = r
-    note = "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). lv: storeys, taken only within one of the height map's; wall: colour in the reader's words, col and look the nearest paint of the building kit; seen: month of the newest photo; cuts: photos that showed the house. What a person read (readings.json) wins."
-    json.dump({'_': note, 'buildings': out}, open(f'{ROOT}/pipeline/{AREA}/fronts.json', 'w'), ensure_ascii=False, indent=0); print(len(out), 'houses read;', sum('lv' in r for r in out.values()), 'with storeys,', sum('col' in r for r in out.values()), 'with a colour;', dict(collections.Counter(r['style'] for r in out.values())))
+    note = "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). wall: colour in the reader's words, col and look the nearest paint of the building kit; seen: month of the newest photo; cuts: photos that showed the house. What a person read (readings.json) wins."
+    json.dump({'_': note, 'buildings': out}, open(f'{ROOT}/pipeline/{AREA}/fronts.json', 'w'), ensure_ascii=False, indent=0); print(len(out), 'houses read;', sum('col' in r for r in out.values()), 'with a colour;', dict(collections.Counter(r['style'] for r in out.values())))
 
 
 def check(*_):
-    R = json.load(open(f'{ROOT}/pipeline/{AREA}/readings.json'))['buildings']; own = own_storeys(); c = collections.Counter(); m = collections.Counter(); st = collections.Counter()
+    R = json.load(open(f'{ROOT}/pipeline/{AREA}/readings.json'))['buildings']; own = own_storeys(); m, c, st, col = (collections.Counter() for _ in range(4)); S = json.load(open(f'{ROOT}/src/build/styles.json'))
+    looks = open(f'{ROOT}/src/build/looks.ts').read(); wall = lambda r: re.findall(r"\['(#[0-9a-f]{6})'", looks.split(r['look'] + ':')[1].split('},\n')[0])[r['col']] if r.get('look') else S[r['style']]['palettes'][r['col']]['wall']
     for i, L in answers().items():
         if i not in R: continue
-        a, b = R[i], judge(L, own.get(i)) or {}; raw = [q.get('storeys') for _, q in L]; print(i, 'person:', a.get('lv'), a.get('style'), a.get('col'), a.get('look', ''), '| map:', own.get(i), '| read:', raw, b.get('lv'), b.get('style'), b.get('wall'), [(q['seen'], q.get('kind')) for _, q in L])
-        if a.get('lv') and own.get(i): m[own[i] - a['lv']] += 1; c[(b.get('lv') or own[i]) - a['lv']] += 1
+        a, b = R[i], judge(L) or {}; q = [a_.get('storeys') for _, a_ in L]; far = None
+        if 'col' in a and b.get('wall'): u, v = lab(wall(a)), lab(shade(b['wall'])); far = round(((u[1] - v[1]) ** 2 + (u[2] - v[2]) ** 2) ** .5); col[far < 20] += 1
+        print(i, '| person', a.get('lv'), a.get('style'), wall(a) if 'col' in a else '', '| height map', own.get(i), '| photos', q, b.get('style'), b.get('wall'), far)
+        if a.get('lv') and own.get(i): m[own[i] - a['lv']] += 1
+        if a.get('lv') and L[0][1].get('storeys'): c[int(L[0][1]['storeys']) - a['lv']] += 1
         if b.get('style'): st[b['style'] == a.get('style')] += 1
-    print('storeys, map alone less person:', sorted(m.items())); print('storeys, map and photos less person:', sorted(c.items())); print('kind of front as the person saw it:', dict(st))
+    print('storeys by the height map less those counted by a person:', sorted(m.items())); print('storeys by the reader less the person\'s:', sorted(c.items())); print('same kind of front:', dict(st)); print('hue within 20 of the person\'s:', dict(col))
 
 
 if __name__ == '__main__': {'read': read, 'make': make, 'check': check}[sys.argv[2]](*sys.argv[3:])

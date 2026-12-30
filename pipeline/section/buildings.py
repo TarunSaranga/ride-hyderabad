@@ -4,7 +4,7 @@ heights from the open height map of mid 2023.
     HYD_AREA=<id> python pipeline/section/buildings.py      -> buildings/all.json and towers.json of the area
 
 What is known of single buildings goes into files in pipeline/<area>/, all optional: readings.json {'buildings': {id: what was seen}, 'outlines': {id: corners set by hand},
-'gone': [ids]}, traced.json (buildings on no map, see trace.py), boards.json (shop boards read from the street, see miyapur/boards.py), laser.json (roofs measured by laser), towers.json {id: recipe}."""
+'gone': [ids]}, traced.json (buildings on no map, see trace.py), fronts.json (what fronts.py read from street photos: kind of front and paint), boards.json (shop boards read from the street, see miyapur/boards.py), laser.json (roofs measured by laser), towers.json {id: recipe}."""
 from collections import Counter
 import json
 import os
@@ -41,6 +41,7 @@ def read(name):
 SEEN = read('readings.json')
 for _i, _r in read('towers.json').items():      # a tower's recipe says how high it is and how many storeys it has
     if 'h' in _r and 'floors' in _r: SEEN.setdefault('buildings', {})[_i] = {'lv': _r['floors'], 'h': _r['h'], **{k: _r[k] for k in ('name',) if k in _r}, **SEEN.get('buildings', {}).get(_i, {})}
+PHOTO = read('fronts.json').get('buildings', {})
 TRACED = {i: p for i, p in read('traced.json').items() if i != '_'}      # buildings that no map has, from the height map (trace.py)
 
 
@@ -125,7 +126,32 @@ def footprints(water):
     return out
 
 
-def choose(b, rng, h):
+class Character:
+    """What the houses round about are like, where their fronts were read from photos: a house that no photo shows takes after them. guess: the photos see 5 to 10 % of the houses, those on
+    larger streets first, so the common shares count as much as `HALF` read houses next door; what stands `FAR` metres away counts little."""
+    HALF, FAR = 4., 180.
+
+    def __init__(s, bs):
+        at = {b['id'].split('.part')[0]: b['poly'].centroid for b in bs}; s.of = {}
+        for i, r in {**PHOTO, **{k: v for k, v in SEEN.get('buildings', {}).items() if 'style' in v}}.items():
+            if i in at and r.get('style'): s.of.setdefault(r['style'], []).append((at[i].x, at[i].y, None if r.get('look') else r.get('col')))
+        s.n = sum(map(len, s.of.values()))
+
+    def near(s, style, x, z): return [(np.exp(-((x-u)**2+(z-v)**2)/s.FAR**2), c) for u, v, c in s.of.get(style, ())]
+
+    def paint(s, style, shares, x, z):
+        """Shares of the paints of a style, bent towards those seen near this place."""
+        w = np.array(shares, float); w *= s.HALF/w.sum()
+        for q, c in s.near(style, x, z):
+            if c is not None and c < len(w): w[c] += q
+        return w
+
+    def shops(s, x, z, common=.71):
+        """How likely a house on a larger street has shops at its foot."""
+        a = {k: sum(q for q, _ in s.near(k, x, z)) for k in ('mixed_shop', 'apt_balcony', 'house', 'villa')}; return (common*s.HALF+a['mixed_shop'])/(s.HALF+sum(a.values()))
+
+
+def choose(b, rng, h, round_about=None):
     """guess: use and style of a building that nobody has read or tagged, from its plot, its front and its height."""
     area, t, kind = b['poly'].area, b['tags'], b.get('kind')
     use, style = city.of_tags(t, area)
@@ -140,14 +166,14 @@ def choose(b, rng, h):
     if use == 'office' or area > 650 and b['front'] == 'main' and use != 'apartments' and h < 45: return 'office', 'office_small' if h < 22 else rng.choice(['it_acp_ribbon', 'it_beige', 'it_glass_blue'])
     if use == 'apartments' and h > 24: return 'apartments', 'apt_tower'
     if h > 25 and use != 'office': return 'apartments', 'apt_tower'      # nobody builds a shop house of eight storeys; its ground floor still takes the shops
-    if use == 'shop' or b['named'] or b['pl'] or b['front'] in ('main', 'mid') and rng.random() < .71: return 'shop', 'mixed_shop'
+    if use == 'shop' or b['named'] or b['pl'] or b['front'] in ('main', 'mid') and rng.random() < (round_about.shops(*b['poly'].centroid.coords[0]) if round_about else .71): return 'shop', 'mixed_shop'
     if h > 25 or area > 750 and h > 17: return 'apartments', 'apt_tower'
     if h > 10 or use == 'apartments' or area > 200: return 'apartments', 'apt_balcony'
     if b['front'] == 'lane' and area > 68 and rng.random() < .065: return 'shop', 'mixed_shop'
     return 'house', 'villa' if area > 118 and rng.random() < .25 else 'house'
 
 
-def make(b, styles, sizes, g, shares):
+def make(b, styles, sizes, g, shares, round_about):
     seed = zlib.crc32(b['id'].encode()) & 65535
     rng = random.Random(seed)
     city.base(b, g)
@@ -159,7 +185,9 @@ def make(b, styles, sizes, g, shares):
         use = city.of_tags(b['tags'], b['poly'].area)[0] or ('shed' if b['poly'].area < 36 else 'house' if b['poly'].area < 150 else 'apartments')
         said, how = 1 if b['gone'] else city.guess_levels(b, use, rng), 'guess'
         h = 3.1*said+1
-    use, style = choose(b, rng, 3.3*lv+1 if lv else h)
+    use, style = choose(b, rng, 3.3*lv+1 if lv else h, round_about)
+    p = PHOTO.get(b['id'].split('.part')[0], {})
+    if p.get('style') and not r.get('style') and fits(style, p['style'], b, h): use, style = p['use'], p['style']
     use, style = r.get('use', use), r.get('style', style)
     s = styles[style]
     if lv:
@@ -180,12 +208,24 @@ def make(b, styles, sizes, g, shares):
     o = city.emit(b, styles, style, use, seed, rng, h, lv or 1, src)
     if r.get('look'): o['look'] = r['look']
     if 'col' in r: o['col'] = r['col']
+    elif style == p.get('style') and 'col' in p:
+        o['col'] = p['col']
+        if p.get('look'): o['look'] = p['look']
     elif style in shares:       # the colours that ordinary buildings have here, counted from the street
-        u, w = zlib.crc32(('wall '+b['id']).encode())/2**32*sum(shares[style]), shares[style]
+        w = round_about.paint(style, shares[style], *b['poly'].centroid.coords[0]); u = zlib.crc32(('wall '+b['id']).encode())/2**32*sum(w)
         for i, v in enumerate(w):
             u -= v
             if u < 0: o['col'] = i; break
     return o
+
+
+def fits(own, seen, b, h):
+    """Whether the kind of front read from a photo may replace the rule's. Shops that were seen are there; a front without shops says less, because hedges and cars hide the ground floor."""
+    plain = ('mixed_shop', 'apt_balcony', 'house', 'villa', 'office_small')
+    if own not in plain or own == seen: return own == seen
+    if seen == 'mixed_shop': return h < 26
+    if seen in ('house', 'villa'): return h < 13 and own != 'mixed_shop'
+    return own != 'mixed_shop' if seen == 'apt_balcony' else b['poly'].area > 120
 
 
 MODELS = city.landmark_ids()      # {building: the landmark that draws it}
@@ -208,7 +248,9 @@ def main():
     city.attach(bs, tree, city.near_places(shops, open_names.crowds()))
     city.attach_names(bs, tree, shops, why)
     names.attach(bs, tree, why)
-    rows = [make(b, styles, sizes, g, shares) for b in bs]
+    round_about = Character(bs)
+    city.log(len(PHOTO), 'fronts read from photos,', round_about.n, 'houses give the others their character')
+    rows = [make(b, styles, sizes, g, shares, round_about) for b in bs]
     names.write(bs, rows)
     city.shops(bs, rows, styles, why)
     out = Path(geo.WORLD)
