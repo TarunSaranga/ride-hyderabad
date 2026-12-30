@@ -20,8 +20,8 @@ export const RIM = 14
 
 /** `rim`: belongs to another block and is here only so that walls know what they look at. */
 export type FileRec = BuildingRec & { rim?: 1 }
-/** What must be known of the whole map, wherever the rider is: which blocks there are, and the buildings with a name, a shop or a landmark, because the lettering is one texture for all. */
-export interface Index { blocks: [i: number, j: number, n: number][]; special: BuildingRec[]; /** one building for each look, in the order of the full list: for the table of looks (core/citymap.ts) */ looks: BuildingRec[] }
+/** What must be known of the whole map, wherever the rider is: which blocks there are, and the buildings that a landmark may take over. */
+export interface Index { blocks: [i: number, j: number, n: number][]; /** outlines of the buildings with a landmark */ special: BuildingRec[]; /** one building for each look, in the order of the full list: for the table of looks (core/citymap.ts) */ looks: BuildingRec[] }
 export interface BlockInfo { i: number; j: number; n: number; /** the files it is made of, one for each area that has buildings there */ files: string[] }
 export const INDEX = 'world/buildings/index.json'
 export const blockFile = (i: number, j: number, area: string) => inArea(`world/buildings/b_${blockKey(i, j)}.json`, area)

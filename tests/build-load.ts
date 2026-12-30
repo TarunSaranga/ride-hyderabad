@@ -2,7 +2,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { RoadGraph } from '../src/core/roads.ts'
 import { City } from '../src/build/plan.ts'
-import { lettering } from '../src/build/names.ts'
+import { invented, realNames } from '../src/build/names.ts'
+import { PLATE, PLATES } from '../src/build/signs.ts'
 import type { Env } from '../src/build/detail.ts'
 const W = new URL('../public/world/', import.meta.url).pathname
 export const hasWorld = existsSync(W + 'buildings') && existsSync(W + 'roads.json')
@@ -11,5 +12,6 @@ function groundFile() { const m = JSON.parse(readFileSync(W + 'height.json', 'ut
 export function loadCity() {
   const city = new City(); city.ground = groundFile(); city.roads = new RoadGraph(); city.roads.load(JSON.parse(readFileSync(W + 'roads.json', 'utf8')))
   for (const f of readdirSync(W + 'buildings').sort()) if (/^t_.*\.json$/.test(f)) city.add(JSON.parse(readFileSync(W + 'buildings/' + f, 'utf8')))
-  const env: Env = { ground: city.ground!, names: lettering(city.recs) }; return { city, env }
+  // All names of the area at once, more than there is room for in the game: here the plates may be shared.
+  const l = realNames(city.recs), env: Env = { ground: city.ground!, names: { ...l, ...invented(city.recs), plates: Array.from({ length: Math.ceil(l.real.length / PLATE) }, (_, i) => i % PLATES) } }; return { city, env }
 }

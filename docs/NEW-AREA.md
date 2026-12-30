@@ -22,7 +22,7 @@ Write the id of your section ([list](SECTIONS.md)) for `<id>`.
 | Step | Command | Time | What it does |
 |---|---|---|---|
 | Start | `data/.venv/bin/python pipeline/section/join.py start <id>` | 1 s | Copies the section from `pipeline/sections.json` into `src/core/areas.json`. What the neighbours had drawn inside your section goes, because you build it properly: ends of flyovers, and the roads and houses of Miyapur, which goes on for up to 300 m past its border |
-| Fetch | `data/.venv/bin/python pipeline/section/make.py <id> fetch` | 1 min | OpenStreetMap, Overture, heights of ground and buildings, satellite picture, into `data/raw/<id>` (not in git) |
+| Fetch | `data/.venv/bin/python pipeline/section/make.py <id> fetch` | 1 min | OpenStreetMap, Overture (outlines, places, names of quarters), heights of ground, buildings and trees, bus stops of TGSRTC, satellite picture, into `data/raw/<id>` (not in git) |
 | Bake | `data/.venv/bin/python pipeline/section/make.py <id> bake` | 3 min | Everything of the section, aside in `data/build/world`; ends with the checks at the border |
 | Publish | `data/.venv/bin/python pipeline/section/make.py <id> publish` | 4 min | Copies it into `public/world`, then makes what depends on the whole map (below) |
 | Look | `npm run dev`, then `http://127.0.0.1:5199/?ll=<lat>,<lon>,<heading>` | | `&view=free` flies, `&gl=1` runs without WebGPU |
@@ -67,6 +67,7 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 |---|---|---|
 | `pipeline/section/laser.py` (`fetch`, `make`) | Points of NASA's ICESat-2 laser: heights of the ground (`ground_points.csv`), of a dozen or more roofs (`laser.json`), and of the stones of a railway (note `railway`). Run it after `fetch`, before `bake` | `bake` |
 | `pipeline/section/trace.py` | Finds buildings that no map has; see below | `bake` from `buildings` |
+| `pipeline/section/photos.py` | Finds the house fronts of the section on open street photos (Mapillary), cuts them out, straightened and to scale, to read floors, colours and shop boards from. It corrects the places of the photos first (up to 11 m off) and says for every cut how sure they are: use those with `fit` from .04 on. Needs a Mapillary key; about four minutes. The pictures stay outside the repository | nothing |
 | `pipeline/section/rail.py` | The railway: plan from OpenStreetMap, height of the rails from the laser, roads that pass below, platforms. Writes `src/landmarks/<id>-rail/line.json`; `src/landmarks/rail.ts` draws it (`chandanagar-rail` shows how, with a station) | `publish` is not needed: it is a landmark |
 | `pipeline/section/metro.py` | The viaducts of the metro; `bake` runs it when `facts.py` names the stations. See [Metro lines](#metro-lines) | |
 

@@ -20,7 +20,7 @@ def middle():
 
 class Khanamet(Town):
     def __init__(self, *a):
-        super().__init__(*a); self.clear += [rail.pad(-6, 84, 6, 54), rail.pad(-133, 402, -6, 7), rail.pad(-133, 402, -28, -16), rail.pad(68, 140, 0, 15), rail.pad(14, 140, -35, -24), rail.pad(48, 84, -46, -24), Point(-667, -3546).buffer(17)]      # HITEC City station, the island of HITEX's tusks
+        super().__init__(*a); own = [rail.pad(-6, 84, 6, 54), rail.pad(-133, 402, -6, 7), rail.pad(-133, 402, -28, -16), rail.pad(68, 140, 0, 15), rail.pad(14, 140, -35, -24), rail.pad(48, 84, -46, -24), Point(-667, -3546).buffer(17)]; self.clear += own; self.bare += own      # HITEC City station, the island of HITEX's tusks
 
     def write_props(self):
         line, floor = middle(); pots = lamps = 0; rng = np.random.default_rng(3650)
