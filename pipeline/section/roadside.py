@@ -107,7 +107,7 @@ def seen(t):
 
 def walls(t):
     """Before empty plots along the main roads."""
-    keep = _own(t, 'walls'); green = _green(); put = {}; n = 0; t.empty = {}; near = shapely.STRtree(t.known)
+    keep = _own(t, 'walls'); green = shapely.STRtree([*_green().geometries, *getattr(t, 'fences', [])]); put = {}; n = 0; t.empty = {}; near = shapely.STRtree(t.known)
     for k, (name, line, hw, sides) in enumerate(_roads(t)):
         for side in sides:
             at = np.arange(3, line.length - 3, 4.); ok = [_empty(t, green, line, hw, side, s) for s in at]; t.empty[k, side] = dict(zip(at.tolist(), ok)); i = 0

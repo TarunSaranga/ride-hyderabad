@@ -4,7 +4,7 @@
 
 Works on public/world and needs of the raw data only the open map (node tools/fetch-osm.mjs --area=<id> land lines roads). What stands there, landmarks too, is asked from the game's own code
 (solids.ts). The new things go where nothing stands; bushes and weeds in their place are taken out, trees are not. A section that has them is left alone, so it can be run twice.
-A later bake of the section puts them down by the same rules (streets.py), not at exactly the same places. Only Miyapur's own street script does not know them: there run this after a bake."""
+A later bake of the section puts them down by the same rules (streets.py), not at exactly the same places. Only the street scripts of Miyapur and HITEC City (scatter_props.py) do not know them: there run this after a bake."""
 import gzip, json, math, os, struct, subprocess, sys, zlib
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -35,14 +35,22 @@ def unpack(b):
     return out
 
 
+def lopped(b, keep):
+    """What stands behind the list of plants. HITEC City names there the trees that are lopped over a lane, by their number in the list (scatter_plants.py): they get their new numbers."""
+    at = b.rfind(b'LOP1')
+    if at < 0: return b
+    m = struct.unpack_from('<I', b, at + 4)[0]; low, high, turn, how = (np.frombuffer(b, np.uint8, m, at + 8 + k * m) for k in range(4)); no = np.cumsum(low + high.astype(int) * 256); s = keep[no]; d = np.diff((np.cumsum(keep) - 1)[no[s]], prepend=0); assert (d < 65536).all()
+    return b[:at] + b'LOP1' + struct.pack('<I', len(d)) + b''.join(v.astype(np.uint8).tobytes() for v in (d & 255, d >> 8, turn[s], how[s])) + b[at + 8 + 4 * m:]
+
+
 def plants(b):
     """plants_all.bin (scatter_pack.plants): places, heights and kinds, and a function that writes the list without some of them."""
     n = struct.unpack_from('<I', b, 4)[0]; x0, z0, w, h = struct.unpack_from('<4f', b, 8); nx, nz = round(w / 32), round(h / 32); o = 24 + 2 * nx * nz; cell = np.repeat(np.arange(nx * nz), np.frombuffer(b, '<u2', nx * nz, 24)); P = [np.frombuffer(b, np.uint8, n, o + k * n).astype(int) for k in range(7)]
-    assert b'LOP1' not in b[o + 7 * n:], 'numbers of plants are used behind the list'; q = P[2] | P[3] << 8; y = np.cumsum(np.where(q & 1, -(q + 1 >> 1), q >> 1)); tall = np.zeros(256)
+    q = P[2] | P[3] << 8; y = np.cumsum(np.where(q & 1, -(q + 1 >> 1), q >> 1)); tall = np.zeros(256)
     for i, m in town.PLANTS.values(): tall[i] = m
     def without(gone):
         keep = ~gone; e = np.diff(y[keep], prepend=0); e = np.where(e < 0, -2 * e - 1, 2 * e); assert e.max() < 65536; R = [p[keep] for p in P]; R[2], R[3] = e & 255, e >> 8
-        return b[:4] + struct.pack('<I', int(keep.sum())) + b[8:24] + np.bincount(cell[keep], minlength=nx * nz).astype('<u2').tobytes() + b''.join(v.astype(np.uint8).tobytes() for v in R) + b[o + 7 * n:]
+        return b[:4] + struct.pack('<I', int(keep.sum())) + b[8:24] + np.bincount(cell[keep], minlength=nx * nz).astype('<u2').tobytes() + b''.join(v.astype(np.uint8).tobytes() for v in R) + lopped(b[o + 7 * n:], keep)
     return x0 + (cell % nx) * 32 + (P[0] + .5) / 8, z0 + (cell // nx) * 32 + (P[1] + .5) / 8, tall[P[4]] * (P[6] & 127) / 25, without
 
 
@@ -61,11 +69,13 @@ def main():
         if not what.startswith(('plant', 'prop')): S.append((LineString([(x, z), (u, v)]) if (x, z) != (u, v) else Point(x, z)).buffer(r + .1, quad_segs=2))
         for s in np.linspace(0, 1, max(1, int(math.hypot(u - x, v - z))) + 1): t.reserve(x + (u - x) * s, z + (v - z) * s, r + .1)
     t.houses = shapely.STRtree([*t.houses.geometries, *S]); px, pz, high, without = plants((OUT / 'plants_all.bin').read_bytes())
-    for x, z, h in zip(px, pz, high):
-        if h > 2.6: t.reserve(x, z, .35)
+    listed = [(q['x'], q['z']) for g in Path(geo.ROOT, 'data/dossier/clear').glob('*.json') for q in json.loads(g.read_text()).get('trees', [])]; own = np.zeros(len(px), bool); own[shapely.STRtree(shapely.points(px, pz)).query(shapely.points(listed), predicate='dwithin', distance=.8)[1]] = True
+    for x, z, h, k in zip(px, pz, high, own):
+        if h > 2.6 or k: t.reserve(x, z, 1.5 if k else .35)      # what a landmark planted stays, however low
+    walls = {town.PROPS[k] for k in ('wall_it', 'wall_site', 'wall_precast', 'wall_paint', 'wall_pier')}; t.fences = [Point(r[1], r[3]).buffer(1.5, quad_segs=2) for _, _, L in old for r in L if r[0] in walls]      # a plot with a wall needs no other
     print(geo.AREA, len(solid), 'solids,', sum(len(L) for _, _, L in old), 'things,', len(px), 'plants', flush=True)
     roadside.seen(t); roadside.walls(t); roadside.huts(t)
-    new = [(i, j, r) for (i, j), L in t.items.items() for r in L]; wide = {town.PROPS[k]: 2.5 for k in ('wall_sheet', 'wall_plot', 'sheet_board')}; stall = {town.PROPS[k] for *_, k in t.stalls}; low = np.flatnonzero(high <= 2.6); tree = shapely.STRtree(shapely.points(px[low], pz[low])); gone = np.zeros(len(px), bool)
+    new = [(i, j, r) for (i, j), L in t.items.items() for r in L]; wide = {town.PROPS[k]: 2.5 for k in ('wall_sheet', 'wall_plot', 'sheet_board')}; stall = {town.PROPS[k] for *_, k in t.stalls}; low = np.flatnonzero((high <= 2.6) & ~own); tree = shapely.STRtree(shapely.points(px[low], pz[low])); gone = np.zeros(len(px), bool)
     for _, _, r in new:      # what grows where a wall or a hut stands now
         a = math.radians(r[4]); w = wide.get(r[0]); s = r[7] if len(r) > 7 and r[7] else 1.; g = LineString([(r[1] - w * s * math.cos(a), r[3] - w * s * math.sin(a)), (r[1] + w * s * math.cos(a), r[3] + w * s * math.sin(a))]).buffer(.7) if w else Point(r[1], r[3]).buffer(1.9 if r[0] in stall else .9); gone[low[tree.query(g, predicate='contains')]] = True
     tiles = {(i, j): L for i, j, L in old}
