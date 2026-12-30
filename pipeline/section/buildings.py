@@ -220,7 +220,7 @@ def make(b, styles, sizes, g, shares, round_about):
         h, lv = sizes.snap(h, lv, src if style not in ('canopy', 'tin_shed') else 'tag', style, s)
         if HIGH.get(b['id'], 0) >= (lv or 99): lv = HIGH[b['id']]+1; h = max(h, city.height_of(lv, s)); src = 'dossier'
     if r.get('h'): h, src = r['h'], 'dossier'
-    b['dos'] = {k: r[k] for k in ('name', 'lm') if r.get(k)}
+    b['dos'] = {k: r[k] for k in ('name', 'lm') if r.get(k) or k == 'name' and k in r}      # an empty name takes a wrong one of the open data away
     if b['id'] in MODELS: b['dos'].setdefault('lm', MODELS[b['id']])         # docs/research/landmarks/<id>.json says that a model draws it
     o = city.emit(b, styles, style, use, seed, rng, h, lv or 1, src)
     if r.get('look'): o['look'] = r['look']

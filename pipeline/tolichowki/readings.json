@@ -1,6 +1,7 @@
 {
 "_": "gone: outlines of the police command centre, the Jagannath Temple and a small roof in its yard, which are models of their own (src/landmarks); a mapped outline over the temple's yard. outlines: the curved main house of the Film Nagar Cultural Center, by hand from the open height map of 2023 (+-2 m), without its north end, which belongs to the model of the temple. | buildings: kind of front, colour (nearest of the kit's) and storeys, read by eye on fronts cut out of Mapillary's street photos (CC BY-SA 4.0, looked at only) by pipeline/section/photos.py, mostly of June and July 2020, some of December 2019, 2024 and 2025; storeys only where all of them were in the picture.",
 "buildings": {
+  "s4569x2501": {"use": "apartments", "style": "apt_balcony"},
 "s-fncc": {
 "lv": 5,
 "h": 17.5,
