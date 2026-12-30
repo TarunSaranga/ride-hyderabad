@@ -28,9 +28,8 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
-      # Two tests are known to fail (docs/OPEN-WORK.md). They are left out by name, so that a new failure is seen at once.
+      # One test is known to fail (docs/OPEN-WORK.md). It is left out by name, so that a new failure is seen at once.
       - run: >-
           node --test --test-shard=${{ matrix.part }}/3 --test-concurrency=3
           --test-skip-pattern="every 7th building of the real city"
-          --test-skip-pattern="riding at 14 and 25 m/s"
           "tests/**/*.test.ts"

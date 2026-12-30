@@ -62,9 +62,10 @@ No deep knowledge of the code needed.
 ## Tests that fail
 
 - `tests/build-detail.test.ts`, "every 7th building of the real city": ordinary buildings average more than 900 triangles near by.
-- `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s": 484,000 triangles at 17.434825, 78.383517; the limit is 480,000. Which streets it rides changes with every section that is added. With Manikonda and Yousufguda one ride passes the tube bridge at 17.435307, 78.384669 and sees it turn from massing to detail at 148 m instead of 150.
 
-The automatic check leaves out these two by name (`.github/workflows/check.yml`). Whoever repairs one takes its name out there.
+The automatic check leaves it out by name (`.github/workflows/check.yml`). Whoever repairs it takes its name out there.
+
+**Close to its limit:** `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s", passes again since 30 December 2026 with 478,810 of 480,000 triangles at the crossing by the tube bridge (17.435066, 78.383368). Every section within 5 km adds the far models of its landmarks there, so keep those small. Which streets the test rides also changes with every section. For more room, the places around that crossing have to become lighter: Mindspace has 58,000 triangles in detail, the guide allows 45,000.
 
 ## Places
 
