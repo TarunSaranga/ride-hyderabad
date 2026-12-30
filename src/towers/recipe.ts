@@ -1,4 +1,5 @@
 // What a tower is made of. The base is docs/TOWERS.md; fields marked (+) are additions that any recipe may leave out.
+import { mosaic, type Relief } from '../core/relief.ts'
 import { hash2 } from '../core/rng.ts'
 import type { P2 } from './poly.ts'
 import type { DomeR } from './dome.ts'
@@ -65,6 +66,8 @@ export interface Site { ring: P2[]; gates: number[][] }
 export interface Front { p: P2; w: number; n: string; te?: string }
 /** A name on the tenants' board: name, Telugu name. */
 export type Tenant = readonly [string, string?]
+/** The ground round the towers, their plots and their gates, for the worker that builds them. */
+export const footing = (g: Relief, l: readonly Tower[]) => mosaic(g, l.map(t => { const p = [...t.p, ...(t.site?.ring ?? []), ...(t.site?.gates ?? [])], X = p.map(q => q[0]), Z = p.map(q => q[1]); return [Math.min(...X), Math.min(...Z), Math.max(...X), Math.max(...Z)] }), 40)
 export interface Tower { id: string; fronts?: Front[]; tenants?: Tenant[]; p: P2[]; holes?: P2[][]; y: number; dy?: number; h: number; lv: number; use: string; seed: number; name?: string; r: Recipe; site?: Site }
 export const hex = (s: string | undefined, d: number) => { if (!s) return d; const v = parseInt(s.replace('#', ''), 16); return Number.isFinite(v) ? v : d }
 /** Even random number 0..1 for a purpose; the same on every level of detail. */
