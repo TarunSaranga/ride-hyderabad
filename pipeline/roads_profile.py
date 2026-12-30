@@ -635,6 +635,7 @@ def main():
         if trial == 0: E = split_trenches(E, nodes, cutS, cutY); c('trenches cut out of', len(cutS), 'edges')
     add_stairs(E, nodes, decks, g, c)
     if HITEC: station_stairs(decks, g, c); metro(g, under, decks, c); meet_bridge(decks, c)
+    elif hasattr(OWN, 'metro'): decks += OWN.metro(g, under, GIVEN, c)
     pair_feet(h, decks, c); trim_under(h, decks, c); flat_ends(h, decks, E, c); trim_under(h, decks, c); fit_feet(h, decks, E, c); below_joints(h, decks, c); h = OWN.force(h) if OWN else h; hi = np.rint(h * 100).clip(-32000, 32000).astype(np.int16); g2 = Grid(hi / 100.0)
     for e in E:
         if not is_deck(e) and 'y' in e: e['y'] = g2.at(e['p'][:, 0], e['p'][:, 1])

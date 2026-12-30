@@ -52,6 +52,12 @@ class Heights(Measured):
         s.fix = lambda v: a[0]+a[1]*v+a[2]*max(v-30, 0)+a[3]*max(v-68, 0)
         s.out = Counter()
 
+    def top(s, b):
+        """Some mappers wrote 20 m for one storey or 90 m for four. Where height and storeys contradict each other, the height map decides."""
+        t = b['tags']; m, lv = lib.num(t.get('height')), city.tag_levels(t)
+        if m and lv and b['r'] and not .45 < m/(3.1*lv+1) < 2.2: b = dict(b, tags={k: v for k, v in t.items() if k not in ('height', 'building:levels')})
+        return super().top(b)
+
     def stands(s, b):
         ok = super().stands(b)
         return ok or b['id'] in SEEN.get('buildings', {})
@@ -169,6 +175,7 @@ def make(b, styles, sizes, g, shares):
         h, lv = sizes.snap(h, lv, src if style not in ('canopy', 'tin_shed') else 'tag', style, s)
     if r.get('h'): h, src = r['h'], 'dossier'
     b['dos'] = {k: r[k] for k in ('name', 'lm') if r.get(k)}
+    if b['id'] in MODELS: b['dos'].setdefault('lm', MODELS[b['id']])         # docs/research/landmarks/<id>.json says that a model draws it
     o = city.emit(b, styles, style, use, seed, rng, h, lv or 1, src)
     if r.get('look'): o['look'] = r['look']
     if 'col' in r: o['col'] = r['col']
@@ -178,6 +185,9 @@ def make(b, styles, sizes, g, shares):
             u -= v
             if u < 0: o['col'] = i; break
     return o
+
+
+MODELS = city.landmark_ids()      # {building: the landmark that draws it}
 
 
 def main():
