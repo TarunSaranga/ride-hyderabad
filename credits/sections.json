@@ -1,0 +1,26 @@
+[
+ {
+  "title": "Street photos of Hyderabad on Mapillary, 2014 to 2026",
+  "author": "Mapillary contributors",
+  "source": "https://www.mapillary.com/app/?lat=17.45&lng=78.40&z=13",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: colour and kind of house fronts, words on shop boards (pipeline/section/photos.py and fronts.py). No picture is shipped"
+ },
+ {
+  "title": "TGSRTC timetable (GTFS) of 1 February 2026: places and names of bus stops",
+  "author": "Telangana State Road Transport Corporation, Open Data Telangana; kept by the Mobility Database (mdb-3361)",
+  "source": "https://data.telangana.gov.in/",
+  "licence": "Open Data Telangana; attribution asked for: \"Contains data provided by TGSRTC\"",
+  "licenceUrl": "https://data.telangana.gov.in/",
+  "changes": "Contains data provided by TGSRTC. Stops joined with those of OpenStreetMap and moved to the nearest free kerb (tools/fetch-tgsrtc.py)"
+ },
+ {
+  "title": "High Resolution Canopy Height Maps (CHM) v2, 1 m, over the sections of the map",
+  "author": "World Resources Institute and Meta; source imagery © 2016 Maxar",
+  "source": "https://registry.opendata.aws/dataforgood-fb-forests",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Places and heights of trees read from it, kept only where a satellite picture of 2026 still shows green; the map itself is not shipped (pipeline/town.py)"
+ }
+]
