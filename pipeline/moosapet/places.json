@@ -1,0 +1,185 @@
+{
+ "_": "Names of the map screen. Places and names: OpenStreetMap (src). Telugu: the metro stations as on their boards, the others written from the English name.",
+ "places": [
+  {
+   "id": "metro-kukatpally",
+   "name": "Kukatpally metro",
+   "te": "కూకట్‌పల్లి మెట్రో",
+   "kind": "metro",
+   "x": 3040,
+   "z": -5214,
+   "r": 60,
+   "src": "w635386175"
+  },
+  {
+   "id": "metro-balanagar",
+   "name": "Balanagar metro",
+   "te": "బాలానగర్ మెట్రో",
+   "kind": "metro",
+   "x": 4141,
+   "z": -4297,
+   "r": 60,
+   "src": "w635386176"
+  },
+  {
+   "id": "metro-moosapet",
+   "name": "Moosapet metro",
+   "te": "మూసాపేట్ మెట్రో",
+   "kind": "metro",
+   "x": 4564,
+   "z": -3770,
+   "r": 60,
+   "src": "w635386177"
+  },
+  {
+   "id": "metro-bharat",
+   "name": "Bharat Nagar metro",
+   "te": "భరత్ నగర్ మెట్రో",
+   "kind": "metro",
+   "x": 4998,
+   "z": -2878,
+   "r": 60,
+   "src": "w635386179"
+  },
+  {
+   "id": "bharat-station",
+   "name": "Bharat Nagar Railway Station",
+   "te": "భరత్ నగర్ రైల్వే స్టేషన్",
+   "kind": "metro",
+   "x": 5009.4,
+   "z": -2722.8,
+   "r": 90,
+   "src": "n1437209842"
+  },
+  {
+   "id": "idl-lake",
+   "name": "IDL Lake",
+   "te": "ఐడీఎల్ చెరువు",
+   "kind": "lake",
+   "x": 3000,
+   "z": -4600,
+   "r": 150,
+   "src": "w29251874"
+  },
+  {
+   "id": "kamuni-cheruvu",
+   "name": "Kamuni Cheruvu",
+   "te": "కాముని చెరువు",
+   "kind": "lake",
+   "x": 2249,
+   "z": -2876,
+   "r": 90,
+   "src": "w113164532"
+  },
+  {
+   "id": "maisamma-cheruvu",
+   "name": "Chinna Maisamma Cheruvu",
+   "te": "చిన్న మైసమ్మ చెరువు",
+   "kind": "lake",
+   "x": 3430,
+   "z": -2869,
+   "r": 90,
+   "src": "w476912808"
+  },
+  {
+   "id": "lake-shore-mall",
+   "name": "Lakeshore Mall",
+   "te": "లేక్‌షోర్ మాల్",
+   "kind": "mall",
+   "x": 4235,
+   "z": -4340,
+   "r": 70,
+   "src": "w1212172827"
+  },
+  {
+   "id": "ashoka-one",
+   "name": "Ashoka One Mall",
+   "te": "అశోకా వన్ మాల్",
+   "kind": "mall",
+   "x": 3652,
+   "z": -4580,
+   "r": 60,
+   "src": "n11770993377"
+  },
+  {
+   "id": "y-junction",
+   "name": "Moosapet Y Junction",
+   "te": "మూసాపేట్ వై జంక్షన్",
+   "kind": "junction",
+   "x": 4316,
+   "z": -4159,
+   "r": 60,
+   "src": "n3217059161"
+  },
+  {
+   "id": "bus-depot",
+   "name": "Kukatpally Bus Depot",
+   "te": "కూకట్‌పల్లి బస్ డిపో",
+   "kind": "bus",
+   "x": 4566,
+   "z": -3918,
+   "r": 70,
+   "src": "w1497283183"
+  },
+  {
+   "id": "rainbow-vistas",
+   "name": "Rainbow Vistas",
+   "te": "రెయిన్‌బో విస్టాస్",
+   "kind": "homes",
+   "x": 2650,
+   "z": -3262,
+   "r": 120,
+   "src": "w626188259"
+  },
+  {
+   "id": "sri-ramulu",
+   "name": "Sri Ramulu Theatre",
+   "te": "శ్రీ రాములు థియేటర్",
+   "kind": "culture",
+   "x": 4926,
+   "z": -3297,
+   "r": 40,
+   "src": "n354534763"
+  },
+  {
+   "id": "lakshmikala",
+   "name": "Lakshmikala Theatre",
+   "te": "లక్ష్మీకళ థియేటర్",
+   "kind": "culture",
+   "x": 4808,
+   "z": -3262,
+   "r": 40,
+   "src": "n1905171010"
+  },
+  {
+   "id": "zphs-kukatpally",
+   "name": "ZPHS Kukatpally",
+   "te": "జెడ్‌పీహెచ్‌ఎస్ కూకట్‌పల్లి",
+   "kind": "school",
+   "x": 3213,
+   "z": -5108,
+   "r": 60,
+   "src": "w129532501"
+  },
+  {
+   "id": "nknr",
+   "name": "NKNR Function Hall",
+   "te": "ఎన్‌కేఎన్‌ఆర్ ఫంక్షన్ హాల్",
+   "kind": "culture",
+   "x": 3875,
+   "z": -4309,
+   "r": 60,
+   "src": "w129532498"
+  },
+  {
+   "id": "euroschool",
+   "name": "EuroSchool",
+   "te": "యూరోస్కూల్",
+   "kind": "school",
+   "x": 4166,
+   "z": -4597,
+   "r": 50,
+   "src": "w356270302"
+  }
+ ]
+}

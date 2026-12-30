@@ -81,6 +81,9 @@ def heights():
     for s in sides():      # of two that know a point the later one counts, as in the game (src/core/join.ts)
         g = s.grid(); nz, nx = g.h.shape; i = np.rint((X - g.x0) / STEP).astype(int); j = np.rint((Z - g.z0) / STEP).astype(int); ii, jj = (i >= 0) & (i < nx), (j >= 0) & (j < nz)
         h[np.ix_(jj, ii)] = g.h[np.ix_(j[jj], i[ii])]
+    for s in sides():      # inside a box its owner counts: a later one's lattice may reach a border it has no part in, with ground that was never fitted there (Borabanda's along Khanamet's edge at x 2048)
+        g = s.grid(); nz, nx = g.h.shape; x0, z0, x1, z1 = s.box; a, b = np.flatnonzero((X > x0 - 1e-6) & (X < x1 + 1e-6)), np.flatnonzero((Z > z0 - 1e-6) & (Z < z1 + 1e-6)); i = np.rint((X[a] - g.x0) / STEP).astype(int); j = np.rint((Z[b] - g.z0) / STEP).astype(int); a, i, b, j = a[(i >= 0) & (i < nx)], i[(i >= 0) & (i < nx)], b[(j >= 0) & (j < nz)], j[(j >= 0) & (j < nz)]
+        if len(a) and len(b): h[np.ix_(b, a)] = g.h[np.ix_(j, i)]
     for s in sides():
         x0, z0, x1, z1 = s.box; own |= ((Z > z0 - STEP + 1e-6) & (Z < z1 + STEP - 1e-6))[:, None] & ((X > x0 - STEP + 1e-6) & (X < x1 + STEP - 1e-6))[None]
     return h, own & ~np.isnan(h)

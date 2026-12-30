@@ -70,6 +70,19 @@ def tidy(p, tol=SIMPLIFY):
     return q if q is not None and q.area >= MIN_AREA and width(q) >= MIN_WIDTH else None
 
 
+def blunt(p):
+    """Drops thorns from an outline: corners where it turns back on itself by all but 12 degrees, as they remain where a road or a neighbour was cut off a house. The game's own cleaning takes them away too, and then the view from afar and the house differ."""
+    if p is None: return None
+    c = np.asarray(p.exterior.coords)[:-1]
+    while len(c) > 3:
+        a, b = c - np.roll(c, 1, 0), np.roll(c, -1, 0) - c; l = np.maximum(np.hypot(*a.T) * np.hypot(*b.T), 1e-9)
+        s = np.where((a * b).sum(1) < 0, np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]) / l, 9); k = int(np.argmin(s))
+        if s[k] > .2: break
+        c = np.delete(c, k, 0)
+    q = Polygon(c, [r.coords for r in p.interiors])
+    return q if q.is_valid and q.area > .9 * p.area else p
+
+
 def rings_of(members):
     """Joins the way pieces of a relation into closed rings."""
     segs = [np.array([((p['lon'] - geo.LON0) * geo.MX, -(p['lat'] - geo.LAT0) * geo.MZ) for p in m['geometry'] if p]) for m in members if m.get('geometry')]
