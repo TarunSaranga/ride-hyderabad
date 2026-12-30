@@ -67,6 +67,7 @@ class Town:
         self.low = [i for i, u in enumerate(self.up) if not u]
         self.lanes = STRtree([self.lines[i].buffer(self.edges[i]['w'] / 2, quad_segs=4) for i in self.low if self.edges[i]['cls'] != 'foot'])
         self.houses = STRtree([Polygon(b['p']) for b in json.loads(Path(WORLD, 'buildings/all.json').read_text())])
+        self.homes = self.houses      # roadside_add.py puts walls among the houses
         decks = json.loads(Path(WORLD, 'decks.json').read_text())
         self.decks = shapely.union_all([LineString([(p[0], p[2]) for p in d['pts']]).buffer(d['w'] / 2 + .6, cap_style='flat') for d in decks]) if decks else Polygon(); shapely.prepare(self.decks)
         self.taken = defaultdict(list); self.items = defaultdict(list); self.count = Counter(); self.missed = Counter()
@@ -275,7 +276,7 @@ class Town:
             if self.edges[i]['cls'] != 'foot': d.line([((q[0] - TX0) * 2, (q[1] - TZ0) * 2) for q in self.lines[i].coords], fill=1, width=int(round(self.edges[i]['w'] * 2 + 4.6)), joint='curve')
         room &= ~np.asarray(im); u, v = np.meshgrid(TX0 + (np.arange(W) + .5) / 2, TZ0 + (np.arange(H) + .5) / 2); room &= ~shapely.contains_xy(self.others, u, v); d, (b, a) = nd.distance_transform_edt(~room, return_indices=True); n, m = ((z - TZ0) * 2).astype(int), ((x - TX0) * 2).astype(int); d = d[n, m] / 2
         X = np.where(d > 0, TX0 + (a[n, m] + .5) / 2, x); Z = np.where(d > 0, TZ0 + (b[n, m] + .5) / 2, z)
-        size = shapely.area(self.houses.geometries); HT = cKDTree(shapely.get_coordinates(shapely.centroid(self.houses.geometries))); wet = shapely.union_all([w['poly'] for w in self.level['water']]) if self.level['water'] else Polygon(); shapely.prepare(wet)
+        size = shapely.area(self.homes.geometries); HT = cKDTree(shapely.get_coordinates(shapely.centroid(self.homes.geometries))); wet = shapely.union_all([w['poly'] for w in self.level['water']]) if self.level['water'] else Polygon(); shapely.prepare(wet)
         tally, no = Counter(), Counter(); shade = np.zeros((H, W), bool); yy, xx = np.mgrid[-14:15, -14:15]      # shade: what the crowns of the models cover, in the same cells
         def put(u, v, h, thin):
             sf = self.surface(u, v); q = self.beside(u, v, 14.); name = ''
