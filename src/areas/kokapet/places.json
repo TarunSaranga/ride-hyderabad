@@ -1,0 +1,7 @@
+[
+  {"id": "jewel-of-nizam", "name": "Jewel of Nizam (The Minar), Gandipet", "te": "జ్యువెల్ ఆఫ్ నిజాం", "kind": "food", "x": -7094, "z": 5462, "r": 30, "src": "w356229451", "fact": "This restaurant sits on top of a tower, 100 feet above the ground. It opened in December 2014 as the city’s fifth minar."},
+  {"id": "cbit", "name": "Chaitanya Bharathi Institute of Technology", "te": "చైతన్య భారతి ఇన్‌స్టిట్యూట్ ఆఫ్ టెక్నాలజీ", "kind": "school", "x": -6669, "z": 4893, "r": 40, "src": "w107275230 w107277811", "fact": "Founded in 1979, CBIT was one of the first private engineering colleges in India."},
+  {"id": "osman-sagar", "name": "Osman Sagar (Gandipet Lake)", "te": "ఉస్మాన్ సాగర్ (గండిపేట చెరువు)", "kind": "lake", "x": -7075, "z": 5900, "r": 60, "src": "w645200625", "fact": "The Musi was dammed here in 1920 to give Hyderabad drinking water and to protect it after the great flood of 1908."},
+  {"id": "neopolis", "name": "Neopolis, Kokapet", "te": "నియోపోలిస్, కోకాపేట", "kind": "landmark", "x": -4992, "z": 4039, "r": 60, "src": "w1233761429", "fact": "In an auction in August 2023 a plot in this new quarter sold for Rs 100.75 crore an acre."},
+  {"id": "sas-crown", "name": "SAS Crown, Kokapet", "te": "ఎస్‌ఏఎస్ క్రౌన్, కోకాపేట", "kind": "landmark", "x": -4631, "z": 4031, "r": 60, "src": "Sentinel-2", "fact": "The highest of these towers is 235 m tall. When it reached its full height in October 2024 it was the tallest building in South India."}
+]

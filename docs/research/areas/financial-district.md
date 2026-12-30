@@ -36,7 +36,6 @@ The office quarter with WaveRock, Amazon, ICICI Bank, Wipro and its lake, the Co
 - The track on the dam of Wipro Lake lies 1 m above the water: no laser track crosses the dam, and the radar map blurs it with the low land behind it.
 
 ## Known faults
-- The Ring Road and the cycle track end at the border to Kokapet, which is not built yet.
 - Ranganadhaswamy Temple stands as an ordinary temple: no free photograph of its gateway was found. Photographs by somebody who lives nearby would help.
 - Capital 45, under construction beside Myscape Isle of Sky, and the foot bridge at Phoenix Business Hub are missing: their places are not known well enough.
 - The height map is of mid 2023. Houses built since then are missing, but for the high-rises.

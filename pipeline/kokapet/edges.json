@@ -1,0 +1,8 @@
+{
+ "_": ["Read by eye on 99 photographs of Mapillary along 2.2 km of Shankarpalli Road, 3 December 2026 (CC BY-SA 4.0, looked at only): no footpath, bare earth 2 to 6 m wide behind the line, then walls of blocks or sheet iron, trees, a few shops and car parks.",
+       "guess: the shares; that few huts stand before offices and gated flats; that a hedge stands behind the kerb all along the Ring Road, as next door."],
+ "green": ["Outer Ring Road", "ORR Service Road"],
+ "share": {"secondary": 0.45, "tertiary": 0.25},
+ "trade": {"primary": 0.35, "secondary": 0.2, "tertiary": 0.45},
+ "empty": {"sheet": 0.5, "plot": 0.3}
+}

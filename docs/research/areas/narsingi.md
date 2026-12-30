@@ -36,7 +36,7 @@ The Outer Ring Road with its ramps and service roads from the Financial District
 - Colours of houses in the villages, the shop names but for 82 that open lists of places give, and the Telugu spelling of names, which were written by sound.
 
 ## Known faults
-- One road has no partner behind the border, at (-2230, 5122): Neknampur is not built yet. The same goes for the borders to Kokapet and the Financial District, where the Ring Road simply ends.
+- One road has no partner behind the border, at (-2230, 5122): Neknampur is not built yet.
 - 24 m² of paving are steeper than 1 in 3, at eight small places, the largest between the walls of the Ring Road at (-3226, 4110).
 - A step of 1 cm at the end of the cycle track's bridge over the Musi, at (-3399, 6071).
 - The rock cut beside the service road near (-3560, 6924) is plain ground, and the shrine on top of it is missing.
