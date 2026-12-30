@@ -120,7 +120,8 @@ def main():
                 if x.length < 1.0: continue
                 D = shapely.distance(P, x); q = np.flatnonzero(D < E[i]['w'] / 2 + 2); h = d['y'][q] - d['gy'][q]; X |= set(q[h > (2.0 if E[i]['cls'] == 'foot' else 2.5)].tolist())
             d['cross'] = sorted(X)
-    hole = deck_holes(decks); c('holes for ramps and trenches', round(hole.area), 'm2')
+    hole = deck_holes(decks); hole = add(hole, U([Polygon(p) for p in getattr(area_own('facts'), 'PITS', ())])) if not HITEC and getattr(area_own('facts'), 'PITS', ()) else hole      # PITS in a section's facts.py: rings where a landmark brings the ground, such as a stepwell
+    c('holes for ramps and trenches', round(hole.area), 'm2')
 
     # asphalt
     OWN = None if HITEC else area_own('local'); EDGE = getattr(OWN, 'edges', None)      # edges.py: what street photos show of the roads and their edges, in the sections that came later
