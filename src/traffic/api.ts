@@ -9,13 +9,14 @@ import { STATIONS } from './places.ts'
 let S: TrafficSim | null = null; const memo = new Map<number, number>()
 type Paint = (id: number, out: number[]) => boolean
 let paint: Paint | null = null
+/** Roads of another area have come: posts there may have an approach now. */ export const newRoads = () => memo.clear()
 export const bind = (s: TrafficSim | null, p: Paint | null = null) => { S = s; paint = p; memo.clear() }
 /** Colour of the body of the vehicle with this number in ctx.movers, red, green and blue in linear light, 0 to 1. False if it is not one of ours or has gone. */
 export const paintOf = (id: number, out: number[]): boolean => !!paint && paint(id, out)
 /** Drivers who pass this post have no stop line: they never wait, so it blinks amber. */ const FREE = -2
 /** The controlled approach a post at `node` for traffic on `edge` belongs to, FREE, or -1 where there is no crossing with lights. */
 function approach(s: TrafficSim, node: number, edge: number): number {
-  const key = node * 16384 + edge; let l = memo.get(key); if (l !== undefined) return l; l = -1; const n = s.net, sig = s.sig, e = n.g.edges[edge]
+  const key = node * 4194304 + edge; let l = memo.get(key); if (l !== undefined) return l; l = -1; const n = s.net, sig = s.sig, e = n.g.edges[edge]
   if (e) {
     const lit = (h: number) => { const k = n.linkOf[h]; return k >= 0 && sig.ofLink[k] >= 0 ? k : -1 }, way = e.b === node ? 0 : 1, leaves = !!way && e.oneway /* only people ask about such an arm */; l = lit(edge * 2 + way); if (l < 0) l = lit(edge * 2 + 1 - way)
     // The post stands some way before or behind the crossing: the crossing near by, and the arm that comes the same way.

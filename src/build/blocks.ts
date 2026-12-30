@@ -3,6 +3,7 @@
 // The files are written by pack.mjs. Pure code: page, workers, bake and tests.
 import { AREAS } from '../core/geo.ts'
 import { inArea, type Get } from '../core/join.ts'
+import type { RoadGraph } from '../core/roads.ts'
 import { cut, type Source } from '../core/relief.ts'
 import { TARGETS } from '../bike/params.ts'
 import type { BuildingRec } from './styles.ts'
@@ -15,6 +16,8 @@ export const blockKey = (i: number, j: number) => `${i}_${j}`
 export const boxOf = (i: number, j: number) => ({ x0: BX + i * BLOCK, z0: BZ + j * BLOCK, x1: BX + (i + 1) * BLOCK, z1: BZ + (j + 1) * BLOCK })
 /** The ground a worker needs for a whole block: houses belong to the block their middle is in, so the largest reach over its edge, and those of the rim stand beyond it. */
 export const groundOf = (g: Source, i: number, j: number) => { const q = boxOf(i, j); return cut(g, q.x0, q.z0, q.x1, q.z1, 200) }
+/** And the roads: houses ask for the nearest within 34 m of their walls. */
+export const roadsOf = (r: RoadGraph, i: number, j: number) => { const q = boxOf(i, j); return r.piece(q.x0 - 260, q.z0 - 260, q.x1 + 260, q.z1 + 260) }
 /** So far round a block its file also holds the buildings of the neighbours (`rim`), metres: a wall looks 9 m out for what stands before it, a fence as far and 1.6 m to the side. */
 export const RIM = 14
 

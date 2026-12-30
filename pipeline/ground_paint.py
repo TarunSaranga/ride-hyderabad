@@ -182,6 +182,8 @@ def main():
     ed = np.array(S.e); mid = shapely.centroid(G); keep = np.ones(len(G), bool); a, b = pt.query(mid, predicate='intersects'); o = own[b]; self_ = np.where(ed[a] >= 10 ** 6, ed[a] - 10 ** 6, ed[a]); other = (o != self_) & (ed[a] >= 0); isedge = ed[a] >= 10 ** 6; keep[a[other & (big[b] | isedge)]] = False
     ht = STRtree(hole) if hole else None
     if ht is not None: keep[ht.query(G, predicate='intersects')[0]] = False
+    EDGE = getattr(area_own('local'), 'edges', None)
+    if EDGE: plain = shapely.union_all([shapely.LineString(e['p']).buffer(e['w'] / 2 + .5) for e in E if EDGE.old(e)]); shapely.prepare(plain); keep &= ~shapely.contains(plain, mid)      # street photos show no lines there
     c(len(G), 'strokes,', int(keep.sum()), 'kept')
 
     # speed breakers

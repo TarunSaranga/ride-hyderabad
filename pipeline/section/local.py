@@ -3,7 +3,7 @@ A section that knows more of its ground writes pipeline/<area>/local.py, beginni
 from geo import *
 import shapely
 from shapely import Point, STRtree
-from . import seam
+from . import edges, seam
 
 def kerb_zones():
     """Paint of the kerbs by place: {'white': black and white, 'green': green and white, 'plain': no paint}; everywhere else yellow and black."""
@@ -21,8 +21,8 @@ def surfaces(E, ln, R):
     return [], []
 
 def footpaths():
-    """[(polygon, width)] where a footpath was seen without a break; width 0: seen that there is none."""
-    return []
+    """[(polygon, width)] where a footpath was seen without a break; width 0: seen that there is none. From edges.json, see edges.py."""
+    return edges.footpaths()
 
 def theirs():
     """Polygons of the neighbours inside their borders, and the area they fill."""

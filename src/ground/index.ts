@@ -7,7 +7,7 @@ import { bedOf, gapOf, rankOf, tileBed, type Rank } from './decks'
 import { squareOf, withRoads } from './deck'
 import { TEX_SETS, TexArrays } from '../core/texindex'
 import { Spray } from './spray'
-import { toneOf } from './tones'
+import { tileRoads, underDecks } from './roads'
 interface Slot { i: number; j: number; key: string; want: number; have: number; mesh: Mesh | null; tris: number; done: (() => void)[] }
 const slots = new Map<string, Slot>(), queue: any[] = []
 let mats: GroundMats, worker: Worker, far: FarGround, synth = false, lastUpdate = -1e9, src: DataTexture | null = null, loadMs = 0, buildMs = 0, built = 0, applyMs = 0, applyMax = 0, missing = 0, tex: TexArrays | null = null, full = false, sorted = false, spray: Spray | null = null, noise: Uint8Array | null = null
@@ -63,6 +63,8 @@ const over = (i: number, j: number, tries = 4): Promise<void> | null => { const 
 /** The ground shader wets and greens the shore of one lake: the one nearest to the rider. Box and level of each. */
 let shores: number[][] = [], shore = -1
 function shoreAt(x: number, z: number) { let best = -1, near = 1e9; for (let i = 0; i < shores.length; i++) { const s = shores[i], d = Math.hypot(Math.max(s[0] - x, 0, x - s[2]), Math.max(s[1] - z, 0, z - s[3])) + (i === shore ? -20 : 0); if (d < near) { near = d; best = i } } if (best < 0 || best === shore) return; shore = best; const s = shores[best]; mats.u.lake.value.set(s[0], s[1], s[2], s[3]); mats.u.lakeY.value = s[4] }
+/** `gx=aerial`: a trial that shades the roads (tones.ts). */
+const aerial = (ctx: Ctx) => (ctx.params.get('gx') ?? '').split('-').includes('aerial')
 const sys: System = {
   name: 'ground', first: true,
   async init(ctx) {
@@ -71,7 +73,7 @@ const sys: System = {
     // Two hidden triangles laid out like a tile. The tiles come last of all, and these are among the largest shaders: with them they can be made meanwhile (Engine.begin).
     for (const near of [true, false]) { const m = make({ pos: new Float32Array(9), nrm: new Int8Array(12), a: new Uint8Array(12), b: new Uint16Array(12), c: new Uint16Array(12), index: new Uint16Array([0, 1, 2]), sphere: [0, -1e4, 0, 1] } as unknown as Packed, 'ground warm-up', near); m.visible = false; ctx.scene.add(m) }
     far = new FarGround(ctx, mats); worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'ground' })
-    const g = ctx.ground, base = new URL(ctx.assets.url(''), location.href).href, edges = ctx.roads.edges
+    const g = ctx.ground, base = new URL(ctx.assets.url(''), location.href).href
     worker.onmessage = ev => {
       const m = ev.data
       if (m.t === 'noise') { noise = m.data; mats.setNoise(m.data) } else if (m.t === 'squares') {
@@ -84,9 +86,8 @@ const sys: System = {
     }
     worker.onerror = e => { console.error('[ground worker]', e.message); for (const f of waiting) f(); waiting.length = 0; for (const s of slots.values()) settle(s) }
     ctx.assets.json('world/water.json').then((b: { y: number; rings: [number, number][][] }[]) => { shores = b.flatMap(q => { const a = q.rings[0]; if (!a) return []; const x = a.map(p => p[0]), z = a.map(p => p[1]); return [[Math.min(...x) - 15, Math.min(...z) - 15, Math.max(...x) + 15, Math.max(...z) + 15, q.y]] }); shoreAt(ctx.player.x, ctx.player.z) }).catch(() => {}) // without the file the shores are dry ground
-    const flatEdges = edges.map(e => ({ pts: e.pts, w: e.w, cls: e.cls, surf: e.surf ?? 1, oneway: e.oneway, flat: !e.bridge && !e.tunnel && !(e.layer > 0), a: e.a, b: e.b, tone: toneOf(e) }))
     const ready = new Promise<void>(r => waiting.push(r))
-    worker.postMessage({ t: 'init', base, synth, fit: ctx.params.has('fit') /* near ground follows the grid that feet stand on: a trial until it was seen and timed */, light: (ctx.params.get('gx') ?? '').split('-').includes('aerial'), bed: g.nx && !synth ? bedOf(g, g.decks) : null, edges: flatEdges, decks: synth ? [] : withRoads(g.decks, edges), under: flatEdges.filter(e => e.flat && e.cls !== 'foot') })
+    worker.postMessage({ t: 'init', base, synth, fit: ctx.params.has('fit') /* near ground follows the grid that feet stand on: a trial until it was seen and timed */, light: aerial(ctx), bed: g.nx && !synth ? bedOf(g, g.decks) : null, decks: synth ? [] : withRoads(g.decks, ctx.roads.edges), under: synth ? [] : underDecks(ctx.roads, g.decks) })
     g.given.push(box => { if (!synth) worker.postMessage({ t: 'bed', bed: bedOf(g, g.decks, box) }) })
     // Texture arrays: core/mats.ts loads them. The road wants its first part (asphalt, pavers, kerbs) in the first picture; the rest may come later (standin.ts).
     const M = ctx.mats as any; mats.full(false)
@@ -99,7 +100,7 @@ const sys: System = {
     if (lod !== 0) ctx.ground.surf.delete(t.key)
     if (lod < 0 || lod === 2) { if (s.mesh || s.have !== lod) drop(s, ctx); s.have = lod; settle(s); return }
     if (s.have === lod) return
-    worker.postMessage({ t: 'tile', i: t.i, j: t.j, lod, h: lod === 0 && ctx.ground.nx ? tileBed(ctx.ground, t.i, t.j) : null }); const mine = new Promise<void>(r => s.done.push(r)); if (lod > 0 || !squares.size) return mine
+    worker.postMessage({ t: 'tile', i: t.i, j: t.j, lod, h: lod === 0 && ctx.ground.nx ? tileBed(ctx.ground, t.i, t.j) : null, roads: lod === 0 || aerial(ctx) ? tileRoads(ctx.roads, t.i, t.j) : [] }); const mine = new Promise<void>(r => s.done.push(r)); if (lod > 0 || !squares.size) return mine
     if (ctx.player.x !== from.x || ctx.player.z !== from.z) { from.x = ctx.player.x; from.z = ctx.player.z; span(ctx) } const deck = over(t.i, t.j); return deck ? Promise.all([mine, deck]).then(() => {}) : mine
   },
   update(dt, ctx) {

@@ -10,7 +10,7 @@ import { patch } from '../core/patch.ts'
 import { hidden, type Walls } from '../core/hidden.ts'
 import { hideStats, hideStep, hiding, mirror, veil } from '../core/veil.ts'
 import type { Landmark } from '../landmarks/index.ts'
-import { blockAt, blockKey, gapTo, boxOf, groundOf, levelOf, readIndex, topSpeed, type BlockInfo, type Rider } from './blocks.ts'
+import { blockAt, blockKey, gapTo, boxOf, groundOf, roadsOf, levelOf, readIndex, topSpeed, type BlockInfo, type Rider } from './blocks.ts'
 import { askLandmarks } from './claims.ts'
 import { known } from '../towers/claims.ts'
 import { CellFade, makeMaterials, type BuildMats } from './facade.ts'
@@ -97,16 +97,17 @@ function pumpAsks() { for (let w = 0; w < S.busy.length; w++) { if (S.busy[w] > 
 function roam(ctx: Ctx) {
   const p = ctx.player, me: Rider = { x: p.x, z: p.z, vx: p.vx, vz: p.vz, top: Math.max(topSpeed(p.vehicle, p.mode), Math.hypot(p.vx, p.vz)) }, { level, p: q } = ctx.quality; S.roamed.x = p.x; S.roamed.z = p.z
   for (const z of S.zones.values()) { z.d = gapTo(z, me); z.want = levelOf(z.d, me, level, q.near, z.whole || z.coming.length ? 2 : z.light ? 1 : 0); if (z.want < 2 && z.job !== 2 && z.light) unload(ctx, z); if (!z.want) { if (z.job !== 2) unload(ctx, z); if (z.light) { dropBlock(ctx, z.light); z.light = null } if (!z.job) told(z) } }
-  pumpZones(ctx.ground)
+  pumpZones(ctx)
 }
 const told = (z: Zone) => { for (const f of z.wait.splice(0)) f() }
 /** Hands out blocks, the nearest first, one at a time to each worker, so that detail near the rider has its turn; after a jump four, because nothing is to be seen before they are there. */
 const exact = (g: Ctx['ground'], z: Zone) => { const q = boxOf(z.i, z.j); return !g.nx || g.knows(q.x0, q.z0, q.x1, q.z1) } // else it waits for the exact ground
-function pumpZones(g: Ctx['ground']) {
+function pumpZones(ctx: Ctx) {
+  const g = ctx.ground
   const now = performance.now(), todo: Zone[] = []; for (const z of S.zones.values()) if (!z.job && z.rest <= now && (z.want === 2 ? z.slot < 0 && exact(g, z) : z.want === 1 && !z.light)) todo.push(z); todo.sort((a, b) => a.d - b.d)
   for (const z of todo) {
     let w = -1; for (let i = 0; i < S.workers.length; i++) if (S.jobs[i] < (S.rush ? 4 : 1) && (w < 0 || S.jobs[i] < S.jobs[w] || S.jobs[i] === S.jobs[w] && held(i) < held(w))) w = i; if (w < 0) return
-    const m: Fetch = { t: z.want === 2 ? 'whole' : 'far', block: z.key, files: z.files, slot: -1 }; if (z.want === 2) { const s = S.slots.indexOf(null); if (s < 0) continue; S.slots[s] = z; z.slot = m.slot = s; z.w = w; m.h = g.nx ? groundOf(g, z.i, z.j) : null } z.job = z.want as 1 | 2; S.jobs[w]++; S.workers[w].postMessage(m)
+    const m: Fetch = { t: z.want === 2 ? 'whole' : 'far', block: z.key, files: z.files, slot: -1 }; if (z.want === 2) { const s = S.slots.indexOf(null); if (s < 0) continue; S.slots[s] = z; z.slot = m.slot = s; z.w = w; m.h = g.nx ? groundOf(g, z.i, z.j) : null; m.roads = roadsOf(ctx.roads, z.i, z.j) } z.job = z.want as 1 | 2; S.jobs[w]++; S.workers[w].postMessage(m, [m.h?.h.buffer, m.roads?.at.buffer].filter(b => b) as ArrayBuffer[])
   }
 }
 const held = (w: number) => { let n = 0; for (const z of S.slots) if (z?.w === w) n += z.n; return n }
@@ -213,14 +214,14 @@ const sys: System = {
     const g = ctx.ground
     const far = (l: Landmark) => { const [x, z] = l.at, y = g.base(x, z), m = new Mesher(); l.far(m, ctx, y); return { built: m.out(), x, y, z } }
     const town = await ctx.assets.town(); for (const b of town.blocks) { const key = blockKey(b.i, b.j); S.zones.set(key, { ...b, key, d: 1e9, want: 0, job: 0, rest: 0, light: null, whole: null, coming: [], w: -1, slot: -1, bytes: 0, left: 0, wait: [] }) }
-    const n = ctx.quality.lean || ctx.quality.device ? 1 /* each holds the roads (core/rescue.ts) */ : clamp(Math.floor((navigator.hardwareConcurrency || 4) / 3), 2, 3)
+    const n = ctx.quality.lean || ctx.quality.device ? 1 /* each holds the houses round the rider (core/rescue.ts) */ : clamp(Math.floor((navigator.hardwareConcurrency || 4) / 3), 2, 3)
     const ready = Promise.all(Array.from({ length: n }, (_, index) => new Promise<void>((ok, no) => {
       const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'buildings' }); S.workers.push(w); S.busy.push(0); S.jobs.push(0); w.onerror = e => no(new Error('building worker: ' + e.message))
       const done = (key: string) => { S.jobs[index]--; const z = S.zones.get(key)!; z.job = 0; return z }
       w.onmessage = (e: MessageEvent<Ready | Letters | Ink | Whole | Far | Lost | Made | { t: 'failed'; error: string }>) => {
         const m = e.data; if (m.t === 'ready') ok(); else if (m.t === 'letters') setLetters(ctx, m); else if (m.t === 'ink') setInk(ctx, m); else if (m.t === 'failed') no(new Error(m.error))
         else if (m.t === 'made') { if (m.kind !== 'solids') S.busy[index]--; const f = S.pend.get(m.id); S.pend.delete(m.id); f?.(m); pumpAsks() }
-        else { const z = done(m.block); if (m.t === 'lost') lose(ctx, z, m); else { S.blockMs = Math.max(S.blockMs, m.ms); if (m.t === 'whole') takeWhole(ctx, z, m); else takeLight(ctx, z, m) } pumpZones(ctx.ground); pumpAsks() }
+        else { const z = done(m.block); if (m.t === 'lost') lose(ctx, z, m); else { S.blockMs = Math.max(S.blockMs, m.ms); if (m.t === 'whole') takeWhole(ctx, z, m); else takeLight(ctx, z, m) } pumpZones(ctx); pumpAsks() }
       }
       const m: Init = { t: 'init', base, special: town.special, scale: ctx.quality.level > 1 ? 1 : 0.5, letters: !index }; w.postMessage(m)
     })))

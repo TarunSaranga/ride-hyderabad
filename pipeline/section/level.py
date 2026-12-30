@@ -16,7 +16,11 @@ def water(W):
     on = [dict(name=o['name'], y=o['y'], raw=o['y'], bank=o['y'], poly=g, bed=g, given=True) for g, o in theirs if not R.is_empty and g.difference(R.buffer(.01)).intersection(own_).area > 60]
     for w in on: print(f"    {w['name']} goes on from next door, level {w['y']}")
     for w in W:
-        if any(w['bed'].intersection(o['poly']).area > .3 * w['bed'].area for o in on): continue
+        o = next((o for o in on if w['bed'].intersection(o['poly']).area > .3 * w['bed'].area), None)
+        if o:      # the neighbour's tables may stop before the shore does: what is left is ours
+            q = w['poly'].difference(o['poly'].buffer(.01).union(R)).buffer(-3).buffer(3).intersection(w['poly'].difference(o['poly']))
+            if q.area > 60: out.append(dict(w, poly=q, y=o['y'])); print(f"    {w['name']}: {q.area:.0f} m2 beyond what is drawn next door")
+            continue
         if R.is_empty or not w['poly'].intersects(R): out.append(w); continue
         q = w['poly'].difference(R.buffer(.01)); hit = sorted(((g.intersection(w['bed'].buffer(2)).area, o['y']) for g, o in theirs if g.intersects(w['bed'].buffer(2))), reverse=True); w = dict(w, y=hit[0][1] if hit else w['y'])
         if q.area > 60: out.append(dict(w, poly=q)); print(f"    {w['name']} goes on beyond the border, level {w['y']}")
