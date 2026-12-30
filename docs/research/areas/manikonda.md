@@ -21,6 +21,9 @@ _The edges of the same streets: left with paved footpaths, hedges and lane lines
 | Tarmac | as light as the earth beside it: in the middle 1.1 times, half of 178 strips here and in Yousufguda between 0.8 and 1.5. The lanes of the game had 0.6 and have 0.83 now | the same strips, middle of the road against its edge |
 | Shop boards | 0.8 to 2.0 m high, half of them above 1.3 m | measured on photos that are to scale (`photos.py cut`) |
 | Electric posts | on both sides of the main road, most with several thick bundles of cable, coils hanging on them | the street photos. guess: 25 m apart on one side, 40 m on the other |
+| Names of shops | 356 shops on 300 houses and 63 large boards upstairs: those read by eye (`boards.json`), the others from Overture Maps, places (30 December 2026) | names of Overture lie 10 to 18 m off (measured in Yousufguda): the street is right, the door not always |
+| Trees | 21,278 of the 58,730 plants | Canopy Height Maps v2 of WRI and Meta, 1 m (CC BY 4.0, © 2016 Maxar), kept where the satellite picture still shows green |
+| Bus stops | 17: 2 on OpenStreetMap, 15 only in the timetable | timetable of TGSRTC of February 2026: contains data provided by TGSRTC |
 | Lanco Hills, 14 towers | twelve of 36 floors and 119 m, one of 27, one of 24 | published, outlines from OpenStreetMap; storeys and fronts from two photos (`towers.py` names them) |
 | Sutherland tower | 25 storeys, 88 m, three open parking decks at its foot | counted in a photo |
 | The Vue Residences | third tower 85.3 m | laser, 30 April 2026 |
