@@ -8,7 +8,7 @@ The office quarter with WaveRock, Amazon, ICICI Bank, Wipro and its lake, the Co
 |---|---|
 | Roads, outlines, names, cycle track | OpenStreetMap (ODbL), Overture Maps |
 | Ground | Copernicus GLO-30, fitted to the four neighbours' borders; 1,739 points of NASA's ICESat-2 laser on open ground and on roads, 18 days from 2018 to 2026 |
-| Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; 20 roofs by the laser; 133 buildings set by hand |
+| Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; 20 roofs by the laser; 134 buildings set by hand |
 | Buildings on no map | 392 outlines traced from the height map (`traced.json`); 22 drawn by hand on Sentinel-2 pictures of 13 December 2026 (`towers.py`) |
 | Fronts, signs, kerbs, medians | Mapillary (2018 to 2026) and KartaView (drives 10835785 and 11401049 of 2025), CC BY-SA 4.0; photographs on Wikimedia Commons, named one by one in `pipeline/financial-district/towers.py` and `docs/research/landmarks/waverock.json`. Looked at only: no picture is in the repository |
 | Trees | crowns of Meta and WRI's canopy height map at 1 m, where the satellite picture of 2026 still shows green |
@@ -18,7 +18,7 @@ The office quarter with WaveRock, Amazon, ICICI Bank, Wipro and its lake, the Co
 ## What was measured, counted, estimated
 | What | Value | How known |
 |---|---|---|
-| Buildings | 2,420 | 2,120 heights from the height map, 20 from the laser, 133 set by hand, 8 from OpenStreetMap, 139 guessed |
+| Buildings | 2,420 | 2,120 heights from the height map, 20 from the laser, 134 set by hand, 8 from OpenStreetMap, 138 guessed |
 | Outer Ring Road, its ramps and service roads, 26 bridge decks | levels along each of them in `facts.py` | laser where a track crosses; between them the Copernicus ground and the clearance under each bridge |
 | Wipro Lake | 10.95 m above the map's zero (570.95 m above the sea) | laser, four days from 2019 to 2026: 10.86 to 11.06 m |
 | WaveRock | `docs/research/landmarks/waverock.json` | heights: height map and laser; fronts: photographs. The waves of the architects' drawings were not built |
@@ -29,6 +29,7 @@ The office quarter with WaveRock, Amazon, ICICI Bank, Wipro and its lake, the Co
 - Fronts of the high-rises that no photograph shows (`"sides": "guess"` in `towers.json`), and the plan of the outlines drawn by hand.
 - Which floor the shells of Western Marina, Western Springs and the new Google building have reached: from the length of their shadows on 13 December 2026.
 - What stands on large company grounds without a name or a photo is an office or a plant room, not a block of flats (`grounds` in `pipeline/section/buildings.py`).
+- What stands beside the main roads: 136 huts and carts (few before offices) and 8.6 km of sheet iron and block walls before empty plots, by shares in `edges.json`; none was counted here.
 - Share of the office roads that have a footpath (`edges.json`); pink pavers and black fences are on the photographs, nobody counted along how much of the roads.
 - Colours of the houses in the village; shop names but for those that open lists of places give; the Telugu spelling of names, which were written by sound.
 - The path of the golf course under the Ring Road at z 1745: that it is one.
