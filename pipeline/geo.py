@@ -51,6 +51,11 @@ def heading(dx, dz): return math.degrees(math.atan2(dx, -dz)) % 360
 def load_osm(name):
     with open(f'{RAW}/osm_{name}.json') as f: return json.load(f)['elements']
 
+def bus_stops():
+    """[(x, z, name)]: OpenStreetMap's and, where tools/fetch-tgsrtc.py ran for the area, those of the timetable too."""
+    if os.path.exists(f'{RAW}/bus_stops.json'): return [(*map(float, ll2xz(s['lat'], s['lon'])), s['name']) for s in json.load(open(f'{RAW}/bus_stops.json'))]
+    return [(*map(float, ll2xz(n['lat'], n['lon'])), n['tags'].get('name', '')) for n in load_osm('nodes') if n.get('tags', {}).get('highway') == 'bus_stop']
+
 def way_xz(e): return np.array([((p['lon'] - LON0) * MX, -(p['lat'] - LAT0) * MZ) for p in e['geometry']])
 
 class Grid:

@@ -6,10 +6,11 @@ import { between, eave, plinthPanel, roofs, shopsOf, special, type Shop } from '
 import { acUnit, at01, balcony, board, frame, hex, lettered, pipes, pt, shade, taste, windowAt, type Taste } from './kit.ts'
 import { parapet, roofKit } from './roofs.ts'
 import { shop, tone } from './shops.ts'
-import { inventedOf, realOf, type Lettering } from './names.ts'
+import { HOUSES, inventedOf, realOf, type Lettering } from './names.ts'
 import { BOARD, smallUv } from './signs.ts'
 import { LV, MODE, type Skin } from './skin.ts'
 import { doorBay, drawFence, drawFlight, fence, flight } from './street.ts'
+/** `names`: those of the square that the building is in. */
 export interface Env { ground(x: number, z: number): number; names: Lettering }
 
 export function detail(city: City, pl: Plan, k: Skin, m: Mesher, lod: 1 | 2, env: Env) {
@@ -18,7 +19,7 @@ export function detail(city: City, pl: Plan, k: Skin, m: Mesher, lod: 1 | 2, env
   if (lod === 2) { if (!open) roofs(k, pl); special(k, pl); parapet(m, pl, t) }
   if (open) return
   pl.walls.forEach((w, wi) => wall(pl, w, wi, t, k, m, lod, env)); roofKit(k, m, pl, t, lod)
-  const f = fence(city, pl); if (f) { const w = f.w; drawFence(k, m, pl, t, f, lod, realOf(env.names, pl.rec.name), (s, z) => env.ground(w.ax + w.dx * s + w.nx * z, w.az + w.dz * s + w.nz * z) - pl.yb) }
+  const f = fence(city, pl); if (f) { const w = f.w; drawFence(k, m, pl, t, f, lod, realOf(env.names, pl.rec.name), env.names.houses, (s, z) => env.ground(w.ax + w.dx * s + w.nx * z, w.az + w.dz * s + w.nz * z) - pl.yb) }
 }
 /** Corners of plastered houses are no knife edges: a rounded bead a few centimetres wide, worn pale, never quite even, chipped where people and carts pass. */
 function corners(m: Mesher, pl: Plan, t: Taste) {
@@ -130,7 +131,7 @@ function plinth(pl: Plan, w: Wall, t: Taste, k: Skin, m: Mesher, lod: number, gy
   if (lod < 2) return; let told = false
   for (let i = 0; i < n; i++) { const c = plinthBay(w, i), s = (i + 0.5) * bw, W = bw - 0.7, H = Math.min(2.1, w.drop - 0.95), g = gy(s, 0.2)
     if (c === 1) { m.look({ col: t.metal, rough: 0.5, metal: 0.4 }); for (let y = -0.62; y > Math.max(-0.5 - H, g + 0.05); y -= 0.16) m.box(s, y, 0.02, W, 0.03, 0.02, 'n'); for (const u of [-0.5, 0, 0.5]) m.box(s + u * (W - 0.05), Math.max(-0.5 - H, g), 0.035, 0.05, Math.min(H, -0.5 - g), 0.03, 'ntb') }
-    else if (c === 0 && !told && g < -1.5 && at01(cellHash(w.seed, i, 203), 0) < 0.4) { told = true; const y = Math.max(g + 1.1, -1.15), q = cellHash(w.seed, i, 204); board(k, pl, w, s - 0.75, s + 0.75, y, y + 0.375, 0.012, 0.012, smallUv(48 + q % 32), q & 64 ? [0xe9e4d4, 0xa3231c] : [0xd9b52a, 0x1b1c1e], 0) } }
+    else if (c === 0 && !told && g < -1.5 && at01(cellHash(w.seed, i, 203), 0) < 0.4) { told = true; const y = Math.max(g + 1.1, -1.15), q = cellHash(w.seed, i, 204); board(k, pl, w, s - 0.75, s + 0.75, y, y + 0.375, 0.012, 0.012, smallUv(HOUSES + q % 32), q & 64 ? [0xe9e4d4, 0xa3231c] : [0xd9b52a, 0x1b1c1e], 0) } }
 }
 function mainDoor(m: Mesher, t: Taste, s: number, W: number, H: number, h: number, gy: (s: number, z: number) => number, road: number) {
   const top = Math.min(2.15, H - 0.5), wood = at01(h, 0) < 0.65 ? 0x5b3720 : 0x70747a, a = s - W / 2, b = s + W / 2, d = 0.18; m.look({ col: shade(t.wall, 0.88), rough: 0.9 }); m.quad([a, 0, 0], [a, 0, -d], [a, top, -d], [a, top, 0]).quad([b, 0, -d], [b, 0, 0], [b, top, 0], [b, top, -d]).quad([a, top, -d], [b, top, -d], [b, top, 0], [a, top, 0])

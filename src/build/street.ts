@@ -2,6 +2,7 @@
 import type { Mesher } from '../core/mesh.ts'
 import { cellHash, FRONT, PAT, type City, type Plan, type Wall } from './plan.ts'
 import { at01, board, frame, lettered, shade, taste, type Taste } from './kit.ts'
+import { HOUSES } from './names.ts'
 import { smallUv, type Face } from './signs.ts'
 import type { Skin } from './skin.ts'
 export interface Fence { w: Wall; /** metres out from the wall */ d: number; s0: number; s1: number; /** gate from and to, along s */ g0: number; g1: number; h: number; style: number; left: boolean; right: boolean; open: boolean }
@@ -46,7 +47,7 @@ export const runs = (f: Fence): [number, number, number, number][] => { const o:
 export function fenceSolids(pl: Plan, f: Fence, out: number[]) { const w = f.w, P = (s: number, z: number) => [w.ax + w.dx * s + w.nx * z, w.az + w.dz * s + w.nz * z], add = (a: number, b: number, c: number, d: number) => { const p = P(a, b), q = P(c, d); out.push(0, p[0], p[1], q[0], q[1], pl.foot, pl.yb + f.h + 0.2) }; for (const r of runs(f)) add(...r); if (!f.open) add(f.g0, f.d, f.g1, f.d) }
 
 /** Call inside the wall's frame. gy gives the ground at (s, z) relative to the ground floor. */
-export function drawFence(k: Skin, m: Mesher, pl: Plan, t: Taste, f: Fence, lod: number, name: Face | null, gy: (s: number, z: number) => number) {
+export function drawFence(k: Skin, m: Mesher, pl: Plan, t: Taste, f: Fence, lod: number, name: Face | null, houses: readonly number[], gy: (s: number, z: number) => number) {
   const w = f.w, q = cellHash(pl.seed, 6, 403), T = 0.16, col = f.style === 3 && pl.st.id !== 'villa' ? 0x8f8a80 : at01(q, 0) < 0.45 ? t.wall : at01(q, 0) < 0.7 ? 0xd9d3c2 : t.trim, cap = at01(q, 1) < 0.5 ? t.trim : shade(col, 0.8), old = { rough: 0.9, age: 0.85 } as any; frame(m, pl, w)
   for (const [a, z0, b, z1] of runs(f)) {
     const along = z0 === z1, L = along ? b - a : z1 - z0, n = Math.max(1, Math.round(L / 3)), at = (i: number): [number, number] => along ? [a + (b - a) * i / n, z0] : [a, z0 + (z1 - z0) * i / n]
@@ -68,7 +69,7 @@ export function drawFence(k: Skin, m: Mesher, pl: Plan, t: Taste, f: Fence, lod:
     else if (lod === 2) { for (const fz of [0, 0.36, 0.97]) m.box(x, y0 + H * fz, 0, W, 0.05, 0.05, ''); for (let i = 0, n = Math.round(W / 0.12); i <= n; i++) m.box(x - W / 2 + W * i / n, y0, 0, 0.02, H + 0.08, 0.02, 'b'); m.box(x, y0, 0, W, H * 0.36, 0.012, 'tb') } m.pop()
   }
   if (name) { const x = f.g1 + 0.2, y = ph - 0.62; m.look({ col: 0x1a1b1d, rough: 0.15 }).box(x, y, f.d + 0.2, 0.74, 0.21, 0.03, 'n'); lettered(k, pl, w, x - 0.35, x + 0.35, y + 0.015, y + 0.195, f.d + 0.217, f.d + 0.217, name, at01(q, 6) < 0.6 ? [0x17181a, 0xe2c26a] : [0xe9e5da, 0x22252a], 0.1) }
-  else if (lod === 2 && at01(q, 5) < 0.75) { const x = f.g1 + 0.2, y = ph - 0.62; m.look({ col: 0x1a1b1d, rough: 0.15 }).box(x, y, f.d + 0.2, 0.34, 0.24, 0.03, 'n'); board(k, pl, w, x - 0.16, x + 0.16, y + 0.01, y + 0.23, f.d + 0.217, f.d + 0.217, smallUv((q >>> 13) % 48), at01(q, 6) < 0.6 ? [0x17181a, 0xe2c26a] : [0xe9e5da, 0x22252a], 0.1) }
-  if (lod === 2 && at01(q, 7) < 0.5 && !f.open && sheet) { const x = f.g0 + 0.7, y = y1 - 0.55; board(k, pl, w, x, x + 0.5, y, y + 0.3, f.d + 0.05, f.d + 0.05, smallUv(48 + (q >>> 9) % 32), [0xf4f2ec, 0xb3161c], 0) }
+  else if (lod === 2 && at01(q, 5) < 0.75) { const x = f.g1 + 0.2, y = ph - 0.62; m.look({ col: 0x1a1b1d, rough: 0.15 }).box(x, y, f.d + 0.2, 0.34, 0.24, 0.03, 'n'); board(k, pl, w, x - 0.16, x + 0.16, y + 0.01, y + 0.23, f.d + 0.217, f.d + 0.217, smallUv(houses[(q >>> 13) % houses.length]), at01(q, 6) < 0.6 ? [0x17181a, 0xe2c26a] : [0xe9e5da, 0x22252a], 0.1) }
+  if (lod === 2 && at01(q, 7) < 0.5 && !f.open && sheet) { const x = f.g0 + 0.7, y = y1 - 0.55; board(k, pl, w, x, x + 0.5, y, y + 0.3, f.d + 0.05, f.d + 0.05, smallUv(HOUSES + (q >>> 9) % 32), [0xf4f2ec, 0xb3161c], 0) }
   m.pop()
 }
