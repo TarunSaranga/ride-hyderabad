@@ -56,7 +56,8 @@ def power(t):
 
 
 def along(t):
-    """Trees seen all along a road (its name, or OpenStreetMap's number for one without a name), one row on each side of it or in its divider."""
+    """Trees seen all along a road (its name, or OpenStreetMap's number for one without a name), one row on each side of it or in its divider. A row has a gap where a landmark keeps the ground free (data/dossier/clear, "plants")."""
+    free = shapely.union_all([Polygon(r).buffer(0) for r in kept('plants')]); shapely.prepare(free)
     for kind, road, off, step, size, *where in KNOWN.get('along', []):
         n, done, low = 0, [], kind in ('hedge', 'ixora', 'duranta')      # clipped hedges stand in line and turn with the road
         way = shapely.union_all([LineString(e['p']) for e in load('graph')['edges'] if road in e['ways']]).buffer(.5) if isinstance(road, int) else None
@@ -66,7 +67,7 @@ def along(t):
             for d in np.arange(t.rng.uniform(2, step), line.length - 3, step):
                 for side in ((-1,) if off < 0 else (1,) if e['oneway'] else (1, -1)):
                     x, z, h = sample(line, d + (0 if low else t.rng.uniform(-1, 1)), side * (e['w'] / 2 + abs(off)))
-                    if where and not (where[0][0] < x < where[0][2] and where[0][1] < z < where[0][3]) or off < 0 and t.surface(x, z) not in MEDIAN or any((x - u) ** 2 + (z - v) ** 2 < (.8 * step) ** 2 for u, v in done[-400:]): continue
+                    if where and not (where[0][0] < x < where[0][2] and where[0][1] < z < where[0][3]) or off < 0 and t.surface(x, z) not in MEDIAN or any((x - u) ** 2 + (z - v) ** 2 < (.8 * step) ** 2 for u, v in done[-400:]) or shapely.contains_xy(free, x, z): continue
                     if t.plant(kind, x, z, size * (t.rng.uniform(.95, 1.05) if low else t.rng.uniform(.85, 1.15)), h if low else None, hand=True): n += 1; done.append((x, z))
         print(n, kind, 'along', road, flush=True)
 
