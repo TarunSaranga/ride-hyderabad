@@ -35,7 +35,7 @@ def fetch():
     ctx = ssl.create_default_context(cafile=certifi.where())
     def get(u):
         for t in range(4):
-            try: return urllib.request.urlopen(u, context=ctx, timeout=100).read()
+            try: return urllib.request.urlopen(u, context=ctx, timeout=240).read()
             except Exception as e: err = e
         raise err
     os.makedirs(D, exist_ok=True)
@@ -44,7 +44,10 @@ def fetch():
         rgt = int(e['producer_granule_id'][21:25]); jobs += [(p, e['time_start'][:10], rgt) for p in ('atl03', 'atl08', 'atl13')]
     def one(j):
         p, d, r = j; f = f'{D}/{p}_{d}_{r}.csv'
-        if not os.path.exists(f): open(f, 'wb').write(get(f'{API}{p}?date={d}&{BOX}&trackId={r}&client=portal&outputFormat=csv'))
+        if not os.path.exists(f):
+            try: b = get(f'{API}{p}?date={d}&{BOX}&trackId={r}&client=portal&outputFormat=csv')
+            except Exception as e: return f, f'not there yet, run fetch again: {e}'      # the service is slow with big passes; the others need not wait for it
+            open(f, 'wb').write(b)
         return f, os.path.getsize(f)
     with ThreadPoolExecutor(4) as ex:
         for x in ex.map(one, jobs): print(*x, flush=True)
