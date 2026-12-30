@@ -4,6 +4,7 @@
 import { Box3, BufferAttribute, BufferGeometry, Color, CubeCamera, CubeRenderTarget, CubeTexture, DataArrayTexture, DataTexture, DataUtils, DoubleSide, HalfFloatType, InterleavedBuffer, InterleavedBufferAttribute, LightingModel, LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, LinearSRGBColorSpace, Mesh, NearestFilter, NodeMaterial, NoColorSpace, RedFormat, RendererUtils, RepeatWrapping, RGBAFormat, Scene, Sphere, SphereGeometry, SRGBColorSpace, BackSide, UnsignedByteType, Vector2, Vector3, Vector4, type Texture } from 'three/webgpu'
 import * as TSL from 'three/tsl'
 import { lampLight } from '../props/lightgrid'
+import { dither } from './dither.ts'
 import { crown, crownAt, Crowns, type Trees } from './crowns'
 import type { Env } from './env'
 import type { Built } from './mesh'
@@ -312,8 +313,8 @@ export class Mats {
     const c = fract(q).sub(0.5), ww = max(w.x, w.y), hole = mix(sat(sqrt(dot(c, c)).sub(sqrt(fill.oneMinus().div(PI))).div(max(ww, 0.01)).add(0.5)), fill, smoothstep(0.4, 1.2, ww))
     return select(k.lessThan(0.5), u, select(k.lessThan(1.5), v, select(k.lessThan(2.5), both(u, v), select(k.lessThan(3.5), both(a, b), select(k.lessThan(4.5), both(u, v).mul(0.8).add(0.2), hole)))))
   }
-  /** A steady fine dither, one value per pixel. */
-  dither(): N { return fract(float(52.9829189).mul(fract(dot((screenCoordinate as N).xy, vec2(0.06711056, 0.00583715))))) }
+  /** A fine dither, one value per pixel. */
+  dither(): N { return dither() }
 
   // ---- glass -------------------------------------------------------------------------------------------------------------
   glassSurf(far: boolean, mapped = false): Surf {

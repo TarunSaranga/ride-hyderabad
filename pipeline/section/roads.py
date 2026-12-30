@@ -1,6 +1,7 @@
 """Roads of a new section in plan: they begin where the neighbours' roads end. Called by roads_graph.py.
 
-What a section knows of its own roads goes into pipeline/<area>/facts.py: WAYS {OpenStreetMap way: {lanes, w, fix, name, bridge, emb, tunnel, layer, surf}},
+What a section knows of its own roads goes into pipeline/<area>/facts.py: WAYS {OpenStreetMap way: {lanes, w, fix, name, bridge, emb, tunnel, layer, surf,
+grade (steepest slope allowed, where a lane climbs a real hillside)}},
 SIGNALS [((x, z), radius, source)], and shape(E, pos, split, c) for anything else. All of it is optional."""
 from geo import *
 import shapely

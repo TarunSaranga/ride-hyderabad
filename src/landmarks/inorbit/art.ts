@@ -1,7 +1,8 @@
 // Pictures that cannot be built from boxes: poster campaigns, Telugu lettering, the LED wall. One canvas, one mesh, one draw call.
 // Campaigns are invented and show goods, or people from behind; the panels hang where the real ones hang. Shops that OpenStreetMap has in this mall keep their names.
 import { early } from '../../core/early'
-import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, SRGBColorSpace } from 'three/webgpu'
+import { shining } from '../../core/fleeting'
+import { BufferAttribute, BufferGeometry, CanvasTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, SRGBColorSpace } from 'three/webgpu'
 import { attribute, cameraPosition, dot, exp, floor, length as len, max, mix, positionGeometry, step, texture, uv, vec2, vec3 } from 'three/tsl'
 import { Mesher } from '../../core/mesh'
 import type { Ctx } from '../../core/types'
@@ -101,7 +102,7 @@ function lampLights(ctx: Ctx, L: Lv) {
   for (const [x, y, z] of lamps(L.S)) for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { pos.push(SE[0] + dx * x + nx * (z + 0.18) - AT[0], y - L.y0, SE[1] + dz * x + nz * (z + 0.18) - AT[1]); uvs.push(u, v) }
   const q = new BufferGeometry(); q.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3)); q.setAttribute('uv', new BufferAttribute(new Float32Array(uvs), 2)); q.computeBoundingSphere(); q.boundingSphere!.radius += 3
   if (glare) return lampMesh(q, glare)
-  const m = glare = new MeshBasicNodeMaterial(); m.name = 'inorbit lamps'; m.transparent = true; m.depthWrite = false; m.fog = false; m.blending = AdditiveBlending
+  const m = glare = new MeshBasicNodeMaterial(); m.name = 'inorbit lamps'; m.fog = false; shining(m)
   const p: any = positionGeometry, c: any = (uv() as any).mul(2).sub(1), away: any = len((cameraPosition as any).sub(p.add(vec3(AT[0], L.y0, AT[1])))), size: any = max(0.16, away.mul(0.0007))
   m.positionNode = p.add(vec3(dx, 0, dz).mul(c.x.mul(size))).add(vec3(0, 1, 0).mul(c.y.mul(size))); m.colorNode = vec3(1, 0.7, 0.36).mul(exp((dot as any)(c, c).mul(-4.5))).mul((ctx.env.u.night as any).mul(5)) as any
   return lampMesh(q, m)

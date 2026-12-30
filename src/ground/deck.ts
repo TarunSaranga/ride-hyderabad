@@ -13,10 +13,10 @@ const u16 = (v: number) => v <= 0 ? 0 : v >= 1 ? 65535 : Math.round(v * 65535)
 export const CHUNK = 512, WRAP = 48 // metres after which the along coordinate starts again: a multiple of the 1.5 m stripe period
 /** Collects flat-shaded quads in the layout of the ground material. */
 export class Plate {
-  pos: number[] = []; nrm: number[] = []; a: number[] = []; b: number[] = []; c: number[] = []; index: number[] = []; nv = 0; /** 1: pipe rails (ST.PIPE) in yellow paint instead of black */ gold = 0; /** 1: tarmac of the cable bridge, new and dark */ young = 0
+  pos: number[] = []; nrm: number[] = []; a: number[] = []; b: number[] = []; c: number[] = []; index: number[] = []; nv = 0; /** 1: pipe rails (ST.PIPE) in yellow paint instead of black */ gold = 0; /** 1: tarmac of the cable bridge, new and dark */ young = 0; /** for far away: nothing narrower than 0.4 m, and columns with five sides */ coarse = false
   /** Corners run counter-clockwise seen from the front. uv in metres at a, and along ab (du) and ad (dv). */
   quad(p: V, q: V, r: V, s: V, id: number, ao: number, u0 = 0, v0 = 0, du?: number, dv?: number, wear = 60, extra = 0, ao2 = ao) {
-    const e = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], f = [s[0] - p[0], s[1] - p[1], s[2] - p[2]]; let nx = e[1] * f[2] - e[2] * f[1], ny = e[2] * f[0] - e[0] * f[2], nz = e[0] * f[1] - e[1] * f[0]; const l = Math.hypot(nx, ny, nz); if (l < 1e-7) return; nx /= l; ny /= l; nz /= l
+    const e = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], f = [s[0] - p[0], s[1] - p[1], s[2] - p[2]]; let nx = e[1] * f[2] - e[2] * f[1], ny = e[2] * f[0] - e[0] * f[2], nz = e[0] * f[1] - e[1] * f[0]; const l = Math.hypot(nx, ny, nz); if (l < 1e-7 || this.coarse && l / Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(f[0], f[1], f[2])) < 0.4) return; nx /= l; ny /= l; nz /= l
     du ??= Math.hypot(e[0], e[1], e[2]); dv ??= Math.hypot(f[0], f[1], f[2]); const o = this.nv
     const put = (w: V, u: number, v: number, occ: number) => { this.pos.push(w[0], w[1], w[2]); this.nrm.push(Math.round(nx * 127), Math.round(ny * 127), Math.round(nz * 127), 0); this.a.push(id, occ, wear, id); this.b.push(0, 0, 0, 0); this.c.push(u16(u / 64), u16(v / 64), u16(extra), id === ST.PIPE && this.gold ? 65535 : 0) }
     put(p, u0, v0, ao); put(q, u0 + du, v0, ao); put(r, u0 + du, v0 + dv, ao2); put(s, u0, v0 + dv, ao2); this.nv += 4; this.index.push(o, o + 1, o + 2, o, o + 2, o + 3)
@@ -38,6 +38,7 @@ export class Plate {
   }
   /** Round column. */
   column(x: number, y0: number, z: number, y1: number, r0: number, r1: number, id: number, sides = 14, aoLow = 215, aoTop = 130, wear = 60) {
+    if (this.coarse) sides = 5
     for (let k = 0; k < sides; k++) { const a = k / sides * Math.PI * 2, b = (k + 1) / sides * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), c2 = Math.cos(b), s2 = Math.sin(b), arc = 2 * Math.PI * r0 / sides, o = this.nv
       const put = (X: number, Y: number, Z: number, nx: number, nz: number, u: number, v: number, ao: number) => { this.pos.push(X, Y, Z); this.nrm.push(Math.round(nx * 127), 0, Math.round(nz * 127), 0); this.a.push(id, ao, wear, id); this.b.push(0, 0, 0, 0); this.c.push(u16(u / 64), u16(v / 64), 65535, 0); this.nv++ }
       put(x + c * r0, y0, z + s * r0, c, s, k * arc, 0, aoLow); put(x + c2 * r0, y0, z + s2 * r0, c2, s2, (k + 1) * arc, 0, aoLow); put(x + c2 * r1, y1, z + s2 * r1, c2, s2, (k + 1) * arc, y1 - y0, aoTop); put(x + c * r1, y1, z + s * r1, c, s, k * arc, y1 - y0, aoTop); this.index.push(o, o + 2, o + 1, o, o + 3, o + 2) }
@@ -52,6 +53,7 @@ export class Plate {
         if (k) { const p = o + k * 2 - 2, A = R[k - 1][i], B = R[k - 1][j], C = q[j], n = [(B[1] - A[1]) * (C[2] - A[2]) - (B[2] - A[2]) * (C[1] - A[1]), (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])], front = n[0] * nx + n[1] * nz > 0; if (front) this.index.push(p, p + 1, p + 3, p, p + 3, p + 2); else this.index.push(p, p + 3, p + 1, p, p + 2, p + 3) } }) } }
     const flare = [0, 0.3, 0.52, 0.7, 0.86, 1].map(f => ring(top - lip - H + H * f, f ** 2.3)), dark = (y: number) => Math.round(235 - 90 * Math.max(0, 1 - (top - y) / 3.5)); wrap(LO === lo && HI === hi ? [ring(y0, 0), ring(top, 0)] : [ring(y0, 0), ...flare], dark); if (LO !== lo || HI !== hi) wrap([ring(top - lip, 1), ring(top, 1)], dark)
   }
+  empty() { this.pos.length = this.nrm.length = this.a.length = this.b.length = this.c.length = this.index.length = this.nv = 0 }
   mesh(): GroundMesh { return { nv: this.nv, pos: new Float32Array(this.pos), nrm: new Int8Array(this.nrm), a: new Uint8Array(this.a), b: new Uint16Array(this.b), c: new Uint16Array(this.c), index: new Uint32Array(this.index) } }
 }
 interface Row { x: number; y: number; z: number; s: number; /** unit direction */ dx: number; dz: number; /** half widths to the left and right */ hl: number; hr: number; /** the same for the floor, which stays wide where the barrier draws in towards a narrower part */ el: number; er: number; /** another deck lies against this side */ jl: boolean; jr: boolean; /** barrier left / right */ bl: boolean; br: boolean; g: number }
@@ -86,11 +88,34 @@ export const withRoads = (decks: Deck[], edges: { pts: [number, number, number][
 /** Metres from a point to a line, positive when the line lies to the right of the direction given. */
 function aside(p: V[], x: number, z: number, dx: number, dz: number) { let b = 1e9, s = 0; const l = Math.hypot(dx, dz) || 1; for (let k = 0; k + 1 < p.length; k++) { const ex = p[k + 1][0] - p[k][0], ez = p[k + 1][2] - p[k][2], t = Math.max(0, Math.min(1, ((x - p[k][0]) * ex + (z - p[k][2]) * ez) / (ex * ex + ez * ez || 1e-6))), qx = p[k][0] + ex * t - x, qz = p[k][2] + ez * t - z, d = Math.hypot(qx, qz); if (d < b) { b = d; s = (qz * dx - qx * dz) / l } } return s }
 export const inSpan = (x: number, z: number) => { const a = x - SPAN.x, b = z - SPAN.z; return Math.abs(a * SPAN.dx + b * SPAN.dz) < SPAN.half && Math.abs(a * SPAN.dz - b * SPAN.dx) < SPAN.side }
-export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z: number) => number) {
+/** The square of CHUNK metres that holds a point. */
+export const squareOf = (x: number, z: number) => `${Math.floor(x / CHUNK)}_${Math.floor(z / CHUNK)}`
+/** Of the walls (6 numbers each) and posts (5) of `buildDecks` those that stand in one square. */
+export function solidsIn(key: string, walls: Float32Array, posts: Float32Array) {
+  const w: number[] = [], p: number[] = []; for (let o = 0; o < walls.length; o += 6) if (squareOf((walls[o] + walls[o + 2]) / 2, (walls[o + 1] + walls[o + 3]) / 2) === key) w.push(...walls.subarray(o, o + 6)); for (let o = 0; o < posts.length; o += 5) if (squareOf(posts[o], posts[o + 1]) === key) p.push(...posts.subarray(o, o + 5))
+  return { walls: new Float32Array(w), posts: new Float32Array(p) }
+}
+const cellOf = (x: number, z: number) => (Math.floor(x / 16) + 4096) * 8192 + Math.floor(z / 16) + 4096, grids = new WeakMap<Under[], Map<number, [number, number][]>>()
+/** The roads by cells of 16 m; made once for a list. */
+function roadsIn(under: Under[]) {
+  const had = grids.get(under); if (had) return had; const roadGrid = new Map<number, [number, number][]>(); under.forEach((e, i) => { for (let k = 0; k + 1 < e.pts.length; k++) { const a = e.pts[k], b = e.pts[k + 1]; for (let x = Math.min(a[0], b[0]) - 12; x <= Math.max(a[0], b[0]) + 27; x += 16) for (let z = Math.min(a[2], b[2]) - 12; z <= Math.max(a[2], b[2]) + 27; z += 16) { const q = cellOf(x, z), l = roadGrid.get(q); if (l) l.push([i, k]); else roadGrid.set(q, [[i, k]]) } } })
+  grids.set(under, roadGrid); return roadGrid
+}
+/** The squares of CHUNK metres that hold a part of these decks, each with the decks that matter there: what stands up to NEAR metres beside a square decides on barriers and piers in it. */
+const NEAR = 40
+export function deckSquares(decks: Deck[]): Map<string, number[]> {
+  const at = new Map<string, Set<number>>(), own = new Set<string>()
+  decks.forEach((d, i) => { for (let k = 0; k + 1 < d.pts.length; k++) { const a = d.pts[k], b = d.pts[k + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 8)), r = d.w / 2 + 3
+    for (let q = 0; q <= n; q++) { const x = a[0] + (b[0] - a[0]) * q / n, z = a[2] + (b[2] - a[2]) * q / n; for (const [m, mine] of [[r, true], [r + NEAR, false]] as const) for (let u = Math.floor((x - m) / CHUNK); u <= Math.floor((x + m) / CHUNK); u++) for (let v = Math.floor((z - m) / CHUNK); v <= Math.floor((z + m) / CHUNK); v++) { const key = `${u}_${v}`; if (mine) own.add(key); const l = at.get(key); if (l) l.add(i); else at.set(key, new Set([i])) } } } })
+  return new Map([...own].map(k => [k, [...at.get(k)!].sort((a, b) => a - b)]))
+}
+/** `coarse`: the form for far away. `only`: some squares of `deckSquares`. Then `decks` are those that matter there and `ids` their numbers in the full list, and all that lies in other squares is left out. */
+export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z: number) => number, only?: { keys: ReadonlySet<string>; ids: readonly number[] }, coarse = false) {
   const t0 = performance.now(), base = new Map<string, Plate>(), fine = new Map<string, Plate>(), walls: number[] = [], posts: number[] = [], lamps: number[] = []
-  const pick = (m: Map<string, Plate>, x: number, z: number) => { const k = `${Math.floor(x / CHUNK)}_${Math.floor(z / CHUNK)}`; let p = m.get(k); if (!p) m.set(k, p = new Plate()); return p }
+  const away = new Plate()
+  const pick = (m: Map<string, Plate>, x: number, z: number) => { const k = squareOf(x, z); if (only && !only.keys.has(k)) { if (away.nv > 20000) away.empty(); return away } let p = m.get(k); if (!p) { m.set(k, p = new Plate()); p.coarse = coarse } return p }
   // ---- where other decks and roads run, for merging lanes and for standing piers clear of traffic
-  const near = new Map<number, [number, number][]>(), key = (x: number, z: number) => (Math.floor(x / 16) + 4096) * 8192 + Math.floor(z / 16) + 4096
+  const near = new Map<number, [number, number][]>(), key = cellOf
   decks.forEach((d, i) => { for (let k = 0; k + 1 < d.pts.length; k++) { const a = d.pts[k], b = d.pts[k + 1], r = d.w / 2 + 2; for (let x = Math.min(a[0], b[0]) - r; x <= Math.max(a[0], b[0]) + r + 15.9; x += 16) for (let z = Math.min(a[2], b[2]) - r; z <= Math.max(a[2], b[2]) + r + 15.9; z += 16) { const q = key(x, z), l = near.get(q); if (l) l.push([i, k]); else near.set(q, [[i, k]]) } } })
   /** The closest other deck at a point and about the same height. */
   const beside = (x: number, y: number, z: number, not: number, tol = 1.3) => {
@@ -102,7 +127,7 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
   /** Is there a deck exactly here, as the wheels see it? */
   const cuts = decks.map(d => { const p = d.pts, dir = p.slice(0, -1).map((a, k) => { const x = p[k + 1][0] - a[0], z = p[k + 1][2] - a[2], l = Math.hypot(x, z) || 1; return [x / l, z / l] }); return (k: number, q: number) => { const u = dir[k], v = dir[q]; if (!v) return u; const x = u[0] + v[0], z = u[1] + v[1], c = x * u[0] + z * u[1]; return c < 0.2 ? u : [x / c, z / c] } })
   const inDeck = (x: number, y: number, z: number, not = -1) => { for (const [i, k] of near.get(key(x, z)) ?? []) { if (i === not) continue; const p = decks[i].pts, a = p[k], b = p[k + 1], ex = b[0] - a[0], ez = b[2] - a[2], L2 = ex * ex + ez * ez || 1e-6, t = ((x - a[0]) * ex + (z - a[2]) * ez) / L2, m = cuts[i](k, k - 1), n = cuts[i](k, k + 1); if ((x - a[0]) * m[0] + (z - a[2]) * m[1] < -0.03 || (b[0] - x) * n[0] + (b[2] - z) * n[1] < -0.03 /* parts of a deck meet on the line that halves the bend, as in core/ground.ts */ || Math.abs(a[1] + (b[1] - a[1]) * t - y) > 0.8) continue; if (Math.hypot(x - a[0] - ex * t, z - a[2] - ez * t) <= decks[i].w / 2) return true } return false }
-  const roadGrid = new Map<number, [number, number][]>(); under.forEach((e, i) => { for (let k = 0; k + 1 < e.pts.length; k++) { const a = e.pts[k], b = e.pts[k + 1]; for (let x = Math.min(a[0], b[0]) - 12; x <= Math.max(a[0], b[0]) + 27; x += 16) for (let z = Math.min(a[2], b[2]) - 12; z <= Math.max(a[2], b[2]) + 27; z += 16) { const q = key(x, z), l = roadGrid.get(q); if (l) l.push([i, k]); else roadGrid.set(q, [[i, k]]) } } })
+  const roadGrid = roadsIn(under)
   /** Room round a pier of radius r under a deck at height y: metres to the closest carriageway, on the ground or on a lower deck. */
   const clear = (x: number, z: number, r: number, y: number, not: number) => { let m = 1e9; for (const [i, k] of near.get(key(x, z)) ?? []) { if (i === not) continue; const p = decks[i].pts, a = p[k], b = p[k + 1], ex = b[0] - a[0], ez = b[2] - a[2], t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[2]) * ez) / (ex * ex + ez * ez || 1e-6))); if (a[1] + (b[1] - a[1]) * t < y - 3) m = Math.min(m, Math.hypot(x - a[0] - ex * t, z - a[2] - ez * t) - decks[i].w / 2 - r) }
     for (const [i, k] of roadGrid.get(key(x, z)) ?? []) { const a = under[i].pts[k], b = under[i].pts[k + 1], ex = b[0] - a[0], ez = b[2] - a[2], t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[2]) * ez) / (ex * ex + ez * ez || 1e-6))); m = Math.min(m, Math.hypot(x - a[0] - ex * t, z - a[2] - ez * t) - under[i].w / 2 - r) } return m }
@@ -344,7 +369,7 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
     function joint(q: Row, surf: number) { const F = pick(fine, q.x, q.z), w = q.hl + q.hr - 0.84, o = F.nv, c = (q.hr - q.hl) / 2; for (const [i, l] of [[0, -0.28], [1, 0.28]]) for (const v of [0, 1]) { const e = off(q, c + (v - 0.5) * w, q.y + 0.004), x = e[0] + q.dx * l, z = e[2] + q.dz * l; F.road(x, e[1], z, [0, 1, 0], OV.JOINT, surf, 255, 0, v, w, [v, i, w / 32, 0.56 / 16]) } F.index.push(o, o + 1, o + 3, o, o + 3, o + 2) }
     // ---- near detail: rail posts, drain spouts, lamp blocks
     if (!below && !metro) for (let s = 1; s < r.len; s += foot ? 1.6 : 2.4) { if (bare) break; const q = at(r, s), F = pick(fine, q.x, q.z); F.gold = gold; for (const side of [-1, 1]) { if (side === d.median || side < 0 && inside(d.open, s) || !need(r, q, side)) continue; const h = side < 0 ? q.hl : q.hr, p = off(q, side * (h - (foot ? 0.05 : 0.1)), q.y + (foot ? 0 : 0.86)); F.box(p[0], p[1], p[2], q.dx, q.dz, 0.05, 0.05, foot ? 1.12 : 0.2, foot ? ST.STEEL : pipe, 255, 255, 60, false) } }
-    if (!below && !metro && !foot) for (let s = 12; s < r.len - 6; s += 28) { if (own && s > own[0] && s < own[1]) continue; const q = at(r, s), F = pick(fine, q.x, q.z), side = d.median ? -d.median : r.id % 2 ? 1 : -1, h = side < 0 ? q.hl : q.hr, open = need(r, q, side) && !d.median /* its lamps stand on the median */; if (open) { const p = off(q, side * (h + 0.17), q.y - 0.42); F.box(p[0], p[1], p[2], q.dx, q.dz, 0.7, 0.36, 1.28, ST.CONCRETE, 245) } if (q.y - q.g > 3) for (const sd of [-1, 1]) { const p = off(q, sd * ((sd < 0 ? q.hl : q.hr) + 0.05), q.y - 1.1); F.box(p[0], p[1], p[2], q.dx, q.dz, 0.11, 0.11, 0.7, ST.STEEL, 200, 200, 60, false) } }
+    if (!below && !metro && !foot) for (let s = 12; s < r.len - 6; s += 28) { if (own && s > own[0] && s < own[1]) continue; const q = at(r, s), F = pick(fine, q.x, q.z), side = d.median ? -d.median : (only ? only.ids[r.id] : r.id) % 2 ? 1 : -1, h = side < 0 ? q.hl : q.hr, open = need(r, q, side) && !d.median /* its lamps stand on the median */; if (open) { const p = off(q, side * (h + 0.17), q.y - 0.42); F.box(p[0], p[1], p[2], q.dx, q.dz, 0.7, 0.36, 1.28, ST.CONCRETE, 245) } if (q.y - q.g > 3) for (const sd of [-1, 1]) { const p = off(q, sd * ((sd < 0 ? q.hl : q.hr) + 0.05), q.y - 1.1); F.box(p[0], p[1], p[2], q.dx, q.dz, 0.11, 0.11, 0.7, ST.STEEL, 200, 200, 60, false) } }
     // ---- concrete slabs: long sawn joints (kv_3322917_140, _147; guess: 1.2 m apart), and at the cut to the asphalt a drain across the north-eastern half (kv_3322917_148, kv_3277305_124)
     if (changes.length && !metro && !foot) {
       const saw = (s0: number, s1: number, x: (q: Row) => number) => { for (let s = s0; s < s1 - 0.05;) { const e = Math.min(s1, s + 24, bend(r, s)), a = at(r, s), F = pick(fine, a.x, a.z), o = F.nv; [a, at(r, e)].forEach((q, i) => { for (const v of [0, 1]) { const p = off(q, x(q) + (v - 0.5) * 0.1, q.y + 0.0035); F.road(p[0], p[1], p[2], [0, 1, 0], OV.JOINT, SURF.concrete, 255, 70, 0.5, 8, [i, v, (e - s) / 32, 0.1 / 16]) } }); F.index.push(o, o + 1, o + 3, o, o + 3, o + 2); s = e } }
@@ -363,6 +388,6 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
       for (let k = 1; k < n2; k++) lane(q => -q.hl + el + (q.hl + q.hr - el - er) * k / n2) }
     }
   }
-  const chunks: { mesh: GroundMesh; cable: boolean }[] = []; for (const [m, small] of [[base, false], [fine, true]] as const) for (const p of m.values()) if (p.nv) { const g = p.mesh(); for (let k = 3; k < g.b.length; k += 4) g.b[k] = g.b[k] ? 65535 : 49151 /* over 0.5 tells the shader that this hangs over the ground, over 0.9 that the tarmac is new */; chunks.push({ mesh: g, cable: small }) }
+  const chunks: { mesh: GroundMesh; cable: boolean; key: string }[] = []; for (const [m, small] of [[base, false], [fine, true]] as const) for (const [key, p] of m) if (p.nv) { const g = p.mesh(); for (let k = 3; k < g.b.length; k += 4) g.b[k] = g.b[k] ? 65535 : 49151 /* over 0.5 tells the shader that this hangs over the ground, over 0.9 that the tarmac is new */; chunks.push({ mesh: g, cable: small, key }) }
   return { chunks, walls: new Float32Array(walls), posts: new Float32Array(posts), lamps: new Float32Array(lamps), ms: performance.now() - t0, piers: pierAt.length, portals, noses: noseN, tips: [...noses.values()].flat() }
 }
