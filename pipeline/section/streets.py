@@ -87,9 +87,10 @@ def floating(t):
 
 def pots(t):
     """Clay pots with shrubs and lamps with two arms on the median between the two halves of a flyover: POTS = {name of the road: (metres from one to the next, every how many-th is a lamp)} in facts.py. The median itself
-    comes from `median=1` in deck_more."""
-    for name, (step, lamp) in getattr(own('facts'), 'POTS', {}).items():
-        a, b = ([(p[0], p[2], p[1]) for p in d['pts']] for d in json.loads(Path(WORLD, 'decks.json').read_text()) if d['name'] == name); la, lb = LineString([p[:2] for p in a]), LineString([p[:2] for p in b]); n = [0, 0]
+    comes from `median=1` in deck_more. A flyover of more than two pieces gives its middle itself, as a third thing: a function without arguments -> [[x, z, height of the deck], ...]"""
+    for name, (step, lamp, *own_middle) in getattr(own('facts'), 'POTS', {}).items():
+        if own_middle: a = b = own_middle[0](); la = lb = LineString([p[:2] for p in a]); n = [0, 0]
+        else: a, b = ([(p[0], p[2], p[1]) for p in d['pts']] for d in json.loads(Path(WORLD, 'decks.json').read_text()) if d['name'] == name); la, lb = LineString([p[:2] for p in a]), LineString([p[:2] for p in b]); n = [0, 0]
         s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(np.array(a)[:, :2], axis=0).T))]); mid = LineString([((q := la.interpolate(v)).x / 2 + (r := lb.interpolate(lb.project(q))).x / 2, q.y / 2 + r.y / 2) for v in np.arange(1, la.length, 3.)])
         for k, v in enumerate(np.arange(2., mid.length - 1, step)):
             x, z, h = sample(mid, v); y = float(np.interp(la.project(Point(x, z)), s, [p[2] for p in a])) + .3; n[k % lamp == lamp // 2] += 1

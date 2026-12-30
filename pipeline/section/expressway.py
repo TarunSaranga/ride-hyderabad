@@ -79,6 +79,10 @@ def frame(s):
 def _curve(P): t = along([p[:2] for p in P]); return PchipInterpolator(t, [p[2] for p in P], extrapolate=False)
 def deck(s): f = _A.setdefault('deck', _curve(DECK)); return f(s)
 
+def middle():
+    """The median where it lies inside this section: [[x, z, height of the deck]], for POTS."""
+    l = axis(); s = np.arange(0, l.length, 4.); p = shapely.get_coordinates(shapely.line_interpolate_point(l, s)); y = deck(s); k = np.isfinite(y) & (p[:, 0] > PX0) & (p[:, 0] < PX1) & (p[:, 1] > PZ0) & (p[:, 1] < PZ1); return [[*map(float, q), float(v)] for q, v in zip(p[k], y[k])]
+
 def lay(E, pos, pick, side, table, c, what, most=9.):
     """Roads beside the axis get the distance from it that was seen. `side`: 1 = west of it, -1 = east; `table`: [(z of a point of the axis, metres from it, share 0 to 1)], in between evenly. Crossings and side roads follow."""
     l = axis(); zs = shapely.get_coordinates(shapely.line_interpolate_point(l, np.arange(0, l.length, 2.)))[:, 1]; at = [float(np.abs(zs - z).argmin() * 2.) for z, *_ in table]; moved, mine = {}, []

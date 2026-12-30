@@ -88,3 +88,5 @@ def deck_more(o):
     X.deck_more(o)
     if o['name'] == LHF: o['pipe'] = 'red'
     if o['name'] == IRR: o.update(walk=[1.5, 0], rail='beams', paint=1)
+
+POTS = {X.NAME: (7.2, 5, X.middle)}      # shrubs in clay pots on the median, every 7.2 m, and a lamp with two arms every 36 m (KartaView 9024217, June 2024, +-1 m)
