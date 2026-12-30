@@ -48,7 +48,7 @@ Today there are 28 jobs, 4 time trials, 12 hidden things and 27 awards. Each is 
 No deep knowledge of the code needed.
 
 - **Read the Telugu, Hindi and Dakhni lines.** No native speaker has read them. They are in `src/game/`, `src/people/quarrel.ts`, `src/ui/moments.ts` and, on boards and signs, `src/props/art.ts`; background in `docs/research/street/chatter.md`.
-- **Report wrong names, colours and shop fronts** on streets you know. Most colours of ordinary houses, the adverts, and shop names that nobody has mapped are invented.
+- **Report wrong names, colours and shop fronts** on streets you know. Most colours of ordinary houses, the adverts, and shop names that nobody has mapped are invented. In the sections, many names come from open lists and may stand a door or two off, or be out of date.
 - **Mark the speed breakers.** None is mapped here, so all of them are guessed. Adding them to OpenStreetMap helps everybody.
 - **Try it on your phone or computer** and report the device, the browser and what happened. No real iPhone or gamepad has been tried by the developers.
 - **Try it on Linux or Windows** and correct the README where it is wrong.

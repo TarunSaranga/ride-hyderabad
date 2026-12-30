@@ -21,7 +21,7 @@ def run(area, jobs, aside=False):
 def fetch(a):
     osm = ['node', 'tools/fetch-osm.mjs', f'--area={a}']; run(a, {'osm': [*osm, 'roads', 'buildings', 'land', 'lines', 'nodes', 'routes'], 'overture': [PY, 'tools/fetch-overture.py', 'building', f'--area={a}'], 'places': [PY, 'tools/fetch-overture.py', 'place', f'--area={a}'], 'quarters': [PY, 'tools/fetch-overture.py', 'division', f'--area={a}'],
          'dem': [PY, 'pipeline/terrain_fetch.py'], 'satellite': [PY, 'pipeline/terrain_sat.py']})
-    run(a, {'heights': [PY, 'pipeline/buildings_fetch_heights.py']})
+    run(a, {'heights': [PY, 'pipeline/buildings_fetch_heights.py'], 'crowns': [PY, 'tools/assets-veg-chm.py', 'v2'], 'buses': [PY, 'tools/fetch-tgsrtc.py', f'--area={a}']})
 
 STEPS = {k: [PY, f'pipeline/{f}'] for k, f in dict(dem='terrain_dem.py', graph='roads_graph.py', level='roads_profile.py', polys='ground_polys.py', paint='ground_paint.py', mesh='ground_mesh.py', tables='bake_ground.py', buildings='buildings.py', streets='streets.py', maps='maps.py', check='section/check.py').items()}
 STEPS['tables'].append('tables')

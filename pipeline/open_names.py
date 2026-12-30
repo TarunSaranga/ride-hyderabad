@@ -106,6 +106,11 @@ def level(address):
     return m[1] if m else next((v for r, v in FLOOR if r.search(address)), None)
 
 
+def one(a, b):
+    """Zero 40, Zero40 Brewing"""
+    a, b = sorted((fold(a).replace(' ', ''), fold(b).replace(' ', '')), key=len); return len(a) > 4 and b.startswith(a)
+
+
 def alike(a, b): return a == b or any(a in s and b in s for s in SAME)
 
 
@@ -141,7 +146,7 @@ def places(named=(), why=None):
         t = trade(p, n)
         if not t: why[i] = 'open list: not a shop'; continue
         w = trades.words(n)
-        twin = next((q for q in [*named, *out] if math.hypot(x-q['x'], z-q['z']) < (200 if w == q['w'] else 90) and (w <= q['w'] or q['w'] <= w) and alike(t, q['trade'])), None)      # these points are off by up to 60 m
+        twin = next((q for q in [*named, *out] if math.hypot(x-q['x'], z-q['z']) < (200 if w == q['w'] else 90) and (w <= q['w'] or q['w'] <= w or one(n, q['name'])) and alike(t, q['trade'])), None)      # these points are off by up to 60 m
         if twin: why[i] = f"open list: there already ({twin['name']})"; continue
         l = level(a); out.append(dict(id=i, x=x, z=z, trade=t, name=n, te=None, level=l, w=w, open=True, **({'wide': 3.2} if l and l != '0' else {})))      # guess: a business upstairs hangs out a board of this width
     return out
