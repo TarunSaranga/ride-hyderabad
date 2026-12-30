@@ -17,6 +17,7 @@ import golconda from '../areas/golconda/places.json' with { type: 'json' }
 import bachupally from '../areas/bachupally/places.json' with { type: 'json' }
 import moosapet from '../areas/moosapet/places.json' with { type: 'json' }
 import lingampally from '../areas/lingampally/places.json' with { type: 'json' }
+import tolichowki from '../areas/tolichowki/places.json' with { type: 'json' }
 
 export type PlaceKind = 'landmark' | 'junction' | 'lake' | 'station' | 'chai' | 'culture' | 'learning' | 'health' | 'park' | 'food'
 export interface Place {
@@ -105,7 +106,7 @@ const ROWS: Row[] = [
 const types: Record<string,PlaceKind> = { school:'learning', metro:'station', junction:'junction', lake:'lake', park:'park', temple:'culture', food:'food', culture:'culture', bus:'landmark', health:'health' }
 export const PLACES: readonly Place[] = [
   ...ROWS.map(([id, name, te, kind, lat, lon, osm, fact, deck]) => ({ id, name, te, kind, lat, lon, osm, fact, deck: !!deck, x: toX(lon), z: toZ(lat) })),
-  ...[...colony, ...yousufguda, ...narsingi, ...masjidBanda, ...shaikpet, ...borabanda, ...kphb, ...nallagandla, ...financial, ...jubileeHills, ...golconda, ...bachupally, ...moosapet, ...kokapet, ...lingampally].map(({id,name,te,src,x,z,kind,fact}) => ({ id,name,te,x,z,fact,osm:src,lat:toLat(z),lon:toLon(x),kind:types[kind] ?? 'landmark',deck:false })),
+  ...[...colony, ...yousufguda, ...narsingi, ...masjidBanda, ...shaikpet, ...borabanda, ...kphb, ...nallagandla, ...financial, ...jubileeHills, ...golconda, ...bachupally, ...moosapet, ...kokapet, ...lingampally, ...tolichowki].map(({id,name,te,src,x,z,kind,fact}) => ({ id,name,te,x,z,fact,osm:src,lat:toLat(z),lon:toLon(x),kind:types[kind] ?? 'landmark',deck:false })),
 ]
 const byId = new Map(PLACES.map(p => [p.id, p]))
 export const place = (id: string) => { const p = byId.get(id); if (!p) throw new Error('no place ' + id); return p }

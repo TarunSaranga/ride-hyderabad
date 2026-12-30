@@ -1,0 +1,14 @@
+{
+ "id": "lotus-pond",
+ "iouGate": false,
+ "note": "Model: src/landmarks/lotus-pond. Leaves and flowers only; the water is the map's.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  { "what": "Outline of the water, 1.95 ha", "value": 1.95, "unit": "ha", "evidence": "measured", "source": "OpenStreetMap (ODbL), way/361685060" },
+  { "what": "Large and small lotuses cover much of the pond; herons, waterhens and moorhens on the leaves; small bridges, benches, a gazebo; the walk goes up and down with the ground", "value": "", "evidence": "published", "source": "https://inditales.com/lotus-pond-mla-colony-hyderabad/" },
+  { "what": "A path of over 1.2 km beside the pond; more than 20 kinds of birds; ten acres with the park", "value": 1.2, "unit": "km", "evidence": "published", "source": "https://telanganatoday.com/hyderabads-lotus-pond-to-sport-a-new-look (27 March 2021)" }
+ ],
+ "guess": ["place and size of the beds", "every leaf and flower", "course of the walk: 5.5 m from the shore, 0.6 km, with two ways in from the lanes"],
+ "unknown": ["places of the bridges and the gazebo: left out"]
+}
