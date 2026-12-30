@@ -1,0 +1,513 @@
+{
+"_": "Read by eye, or put right by eye, on Mapillary's street photos (CC BY-SA 4.0, looked at only); `photo` is the number of the photo. struck: what fronts.py misread, or a word on a board that is no name.",
+"struck": {
+"s5536x-1795": [
+"Apollo Tyres"
+],
+"v275d6b1873": [
+"AGA Commercial Kitchen Equipments"
+],
+"s7067x-2601": [
+"Steel & Metal"
+],
+"v84269123d2": [
+"Dental Hospital Lakshmi's Icon"
+],
+"v851279a9af": [
+"Ak Oil & Led Store"
+],
+"w356160058": [
+"TMT Steel"
+],
+"w357098334": [
+"Saroji Footwear"
+],
+"w357142344": [
+"Akshatra Dental Clinic"
+],
+"w357347765": [
+"Mailsa Steels"
+],
+"w357347945": [
+"Tea & Snacks",
+"Durga Furnitures",
+"Trani Tea Full"
+],
+"w357348074": [
+"Gold Loan"
+],
+"w357348112": [
+"Alloy steel traders"
+],
+"w357457343": [
+"Virat Printer"
+],
+"w1113294003": [
+"KCP Cement"
+],
+"w356199484": [
+"Batteries & Invertors"
+],
+"w356199797": [
+"Krishna Steel"
+]
+},
+"boards": [
+{
+"id": "w357098424",
+"x": 6841.43,
+"z": -1024.16,
+"name": "Sri Manikanta Curries",
+"kind": "amenity=fast_food",
+"floor": 1,
+"wide": 6.8,
+"seen": "2020-02",
+"photo": "469238027699010",
+"sure": "yes"
+},
+{
+"id": "w357098424",
+"x": 6835.92,
+"z": -1021.44,
+"name": "Jai Matha Bhavani Tent House",
+"kind": "shop=party",
+"floor": 1,
+"wide": 2,
+"seen": "2020-02",
+"photo": "469238027699010",
+"sure": "yes"
+},
+{
+"id": "v023f5f2bac",
+"x": 5470.91,
+"z": -1816.26,
+"name": "Adishwar",
+"kind": "shop=electronics",
+"floor": 1,
+"wide": 5.1,
+"seen": "2018-08",
+"photo": "576373787081337",
+"sure": "yes"
+},
+{
+"id": "v023f5f2bac",
+"x": 5470.32,
+"z": -1817.55,
+"name": "Surabhi Banquet Halls",
+"kind": "amenity=events_venue",
+"floor": 0,
+"wide": 9,
+"seen": "2018-08",
+"photo": "576373787081337",
+"sure": "yes"
+},
+{
+"id": "w357347945",
+"x": 7803.62,
+"z": -2829.07,
+"name": "Times City Tea & Snacks",
+"kind": "amenity=cafe",
+"floor": 0,
+"wide": 5.9,
+"seen": "2018-12",
+"photo": "933340624126549",
+"sure": "yes"
+},
+{
+"id": "w357347945",
+"x": 7799.56,
+"z": -2829.03,
+"name": "Jay Durga Furnitures",
+"kind": "shop=furniture",
+"floor": 0,
+"wide": 3.2,
+"seen": "2018-12",
+"photo": "933340624126549",
+"sure": "yes"
+},
+{
+"id": "w357098334",
+"x": 6992.24,
+"z": -804.2,
+"name": "Model Footwear",
+"kind": "shop=shoes",
+"floor": 0,
+"wide": 3.0,
+"seen": "2020-02",
+"photo": "757573618273243",
+"sure": "yes"
+},
+{
+"id": "w357098334",
+"x": 6992.89,
+"z": -807.58,
+"name": "Enfield House",
+"kind": "shop=motorcycle_repair",
+"floor": 0,
+"wide": 3.8,
+"seen": "2020-02",
+"photo": "757573618273243",
+"sure": "yes"
+},
+{
+"id": "w357347765",
+"x": 8050.14,
+"z": -2838.93,
+"name": "Mahsa Steels",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 3.5,
+"seen": "2018-12",
+"photo": "831780974433058",
+"sure": "yes"
+},
+{
+"id": "w357457273",
+"x": 7139.64,
+"z": -2273.37,
+"name": "Jai Bhavani Steel Fabrication",
+"kind": "craft=metal_construction",
+"floor": 0,
+"wide": 2.4,
+"seen": "2021-02",
+"photo": "160797782632313",
+"sure": "yes"
+},
+{
+"id": "w357457464",
+"x": 7058.7,
+"z": -2627.47,
+"name": "Reckon Metal Industries",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 5.5,
+"seen": "2021-02",
+"photo": "1235821743520180",
+"sure": "yes"
+},
+{
+"id": "w356295546",
+"x": 5939.76,
+"z": -2044.83,
+"name": "Neelima Hospital",
+"kind": "amenity=hospital",
+"floor": 2,
+"wide": 6.5,
+"seen": "2016-09",
+"photo": "370789774243951",
+"sure": "yes"
+},
+{
+"id": "w356464861",
+"x": 6036.2,
+"z": -814.45,
+"name": "S.S Bakery",
+"kind": "shop=bakery",
+"floor": 0,
+"wide": 2,
+"seen": "2020-02",
+"photo": "153214653437170",
+"sure": "yes"
+},
+{
+"id": "s6320x-1348",
+"x": 6316.25,
+"z": -1355.14,
+"name": "Om Sai Tours & Travels",
+"kind": "shop=travel_agency",
+"floor": 0,
+"wide": 3.3,
+"seen": "2020-02",
+"photo": "2866848473578054",
+"sure": "yes"
+},
+{
+"id": "v451b31ce23",
+"x": 7055.88,
+"z": -2385.31,
+"name": "Kanodia Udyog",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 3.3,
+"seen": "2021-02",
+"photo": "1688186781391774",
+"sure": "yes"
+},
+{
+"id": "v4ed60e2d50",
+"x": 7139.89,
+"z": -1595.13,
+"name": "Ganesh Rolling Shutters",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 3.3,
+"seen": "2021-02",
+"photo": "989614751854450",
+"sure": "yes"
+},
+{
+"id": "vb105d3a223",
+"x": 7047.1,
+"z": -2554.09,
+"name": "Pioneer Chemical Industries",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 3.8,
+"seen": "2021-02",
+"photo": "640734263552450",
+"sure": "yes"
+},
+{
+"id": "vbcb28af86f",
+"x": 7138.4,
+"z": -1573.03,
+"name": "Sai Ram Engineering Works",
+"kind": "shop=car_repair",
+"floor": 0,
+"wide": 3.6,
+"seen": "2021-02",
+"photo": "308250741008791",
+"sure": "yes"
+},
+{
+"id": "w357098427",
+"x": 6887.32,
+"z": -1039.96,
+"name": "Anupama Ladies Hostel",
+"kind": "tourism=hostel",
+"floor": 1,
+"wide": 2,
+"seen": "2020-02",
+"photo": "592724421632076",
+"sure": "yes"
+},
+{
+"id": "w356199543",
+"x": 7053.06,
+"z": -2503.36,
+"name": "JK Chemicals",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 2.2,
+"seen": "2021-02",
+"photo": "522424488884640",
+"sure": "yes"
+},
+{
+"id": "vf2b09f16f9",
+"x": 6765.26,
+"z": -2001.44,
+"name": "Sri Balaji Dharam Way Bridge",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 6.0,
+"seen": "2019-02",
+"photo": "2899941110289550",
+"sure": "yes"
+},
+{
+"id": "w357142289",
+"x": 7161.37,
+"z": -1675.41,
+"name": "Yellamma Weigh Bridge",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 2.6,
+"seen": "2021-02",
+"photo": "326635335533761",
+"sure": "yes"
+},
+{
+"id": "w357348098",
+"x": 7627.27,
+"z": -2812.6,
+"name": "Durgavani Confectionery",
+"kind": "shop=confectionery",
+"floor": 0,
+"wide": 2,
+"seen": "2018-12",
+"photo": "932334267554184",
+"sure": "yes"
+},
+{
+"id": "v474a09f17d",
+"x": 7039.6,
+"z": -2622.77,
+"name": "GD Scales",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 3.1,
+"seen": "2021-02",
+"photo": "1512812009053326",
+"sure": "yes"
+},
+{
+"id": "w357142400",
+"x": 7095.35,
+"z": -1166.19,
+"name": "Nakshathra Multi Speciality Dental Clinic",
+"kind": "amenity=dentist",
+"floor": 1,
+"wide": 3.6,
+"seen": "2025-04",
+"photo": "3846771155638075",
+"sure": "yes"
+},
+{
+"id": "w357142344",
+"x": 7093.0,
+"z": -1159.5,
+"name": "Akshathra Dental Clinic",
+"kind": "amenity=dentist",
+"floor": 1,
+"wide": 3.4,
+"seen": "2025-04",
+"photo": "1097778792388417",
+"sure": "yes"
+},
+{
+"id": "w357098437",
+"x": 7011.01,
+"z": -978.34,
+"name": "Suguna Chicken",
+"kind": "shop=butcher",
+"floor": 0,
+"wide": 2,
+"seen": "2020-02",
+"photo": "483911342930582",
+"sure": "yes"
+},
+{
+"id": "w357347888",
+"x": 7788.68,
+"z": -2828.0,
+"name": "Refrigeration Engg Works",
+"kind": "shop=electrical",
+"floor": 1,
+"wide": 4.2,
+"seen": "2018-12",
+"photo": "1880902008757145",
+"sure": "yes"
+},
+{
+"id": "w356160058",
+"x": 6392.68,
+"z": -3305.94,
+"name": "MAK TMT Steel",
+"kind": "shop=hardware",
+"floor": 2,
+"wide": 3.6,
+"seen": "2021-02",
+"photo": "175906897877536",
+"sure": "yes"
+},
+{
+"id": "s7067x-2601",
+"x": 7069.67,
+"z": -2594.02,
+"name": "United Steel & Metal",
+"kind": "shop=hardware",
+"floor": 1,
+"wide": 4.5,
+"seen": "2021-02",
+"photo": "342797217566146",
+"sure": "yes"
+},
+{
+"id": "w356199797",
+"x": 7043.53,
+"z": -2578.73,
+"name": "Nemi Industrial Corporation",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 8.8,
+"seen": "2021-02",
+"photo": "276316320906642",
+"sure": "yes"
+},
+{
+"id": "w357457343",
+"x": 7074.29,
+"z": -2533.11,
+"name": "Virat Printers",
+"kind": "shop=copyshop",
+"floor": 0,
+"wide": 3.6,
+"seen": "2021-02",
+"photo": "253186589898281",
+"sure": "yes"
+},
+{
+"id": "v84269123d2",
+"x": 6749.12,
+"z": -1998.46,
+"name": "Dental Hospital",
+"kind": "amenity=dentist",
+"floor": 0,
+"wide": 3.6,
+"seen": "2019-02",
+"photo": "322194016066741",
+"sure": "yes"
+},
+{
+"id": "w357459206",
+"x": 7126.12,
+"z": -2313.49,
+"name": "Vishnu Steels",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 2,
+"seen": "2021-02",
+"photo": "188861853161832",
+"sure": "yes"
+},
+{
+"id": "v851279a9af",
+"x": 5733.54,
+"z": -1390.73,
+"name": "A K Oil & LED Store",
+"kind": "shop=electrical",
+"floor": 0,
+"wide": 5.9,
+"seen": "2025-07",
+"photo": "1058358415964049",
+"sure": "yes"
+},
+{
+"id": "w1113282353",
+"x": 6804.36,
+"z": -1015.69,
+"name": "Ladies Hostel",
+"kind": "tourism=hostel",
+"floor": 0,
+"wide": 3.2,
+"seen": "2020-02",
+"photo": "159300922868244",
+"sure": "yes"
+},
+{
+"id": "w356199484",
+"x": 7042.22,
+"z": -2599.7,
+"name": "GD Scales",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 2,
+"seen": "2021-02",
+"photo": "999006663971355",
+"sure": "yes"
+},
+{
+"id": "w356295933",
+"x": 5988.58,
+"z": -892.31,
+"name": "Sutraa",
+"kind": "shop=clothes",
+"floor": 0,
+"wide": 4.2,
+"seen": "2020-02",
+"photo": "983364409097463",
+"sure": "yes"
+}
+]
+}

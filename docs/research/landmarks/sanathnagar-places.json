@@ -1,0 +1,96 @@
+{
+ "id": "sanathnagar-places",
+ "iouGate": false,
+ "osm": [
+  "way/849250093",
+  "way/769183631"
+ ],
+ "parts": [],
+ "note": "Model: src/landmarks/sanathnagar-places (gokul-theatre, st-theresas-gate, dmart-sanathnagar, tims-sanathnagar, tims-gate).",
+ "facts": [
+  {
+   "what": "Gokul Theatre, Erragadda: outline",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/849250093",
+   "by": "gokul-theatre"
+  },
+  {
+   "what": "Gokul Theatre: height of the hall",
+   "value": 11.4,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Open Buildings 2.5D Temporal, 2023, and Mapillary 127967922686433 (15 February 2019), CC BY-SA 4.0, looked at only",
+   "by": "gokul-theatre"
+  },
+  {
+   "what": "Gokul Theatre: curved grey eaves, pink band with the name, fence and gate towards NH 65",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "Mapillary 127967922686433",
+   "by": "gokul-theatre"
+  },
+  {
+   "what": "St. Theresa's Hospital: gate, hill of rubble with the Crucifixion, church behind it",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "Mapillary 1881466512584127 (14 July 2025), CC BY-SA 4.0, looked at only",
+   "by": "st-theresas-gate"
+  },
+  {
+   "what": "D Mart: outline",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/769183631",
+   "by": "dmart-sanathnagar"
+  },
+  {
+   "what": "D Mart: height",
+   "value": 22.5,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Open Buildings 2.5D Temporal, 2023; floors counted on Mapillary 882897475889359, 524201005405828 and 1207162336364769 (2019), CC BY-SA 4.0, looked at only",
+   "by": "dmart-sanathnagar"
+  },
+  {
+   "what": "TIMS: beds",
+   "value": 1082,
+   "evidence": "published",
+   "source": "https://www.gktoday.in/revanth-reddy-inaugurates-sanathnagar-tims-hospital/",
+   "by": "tims-sanathnagar"
+  },
+  {
+   "what": "TIMS: main block round four courts, 99 by 206 m, two lower houses, drives, lawns",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "satellite picture of 13 December 2026 (Copernicus Sentinel-2, 10 m), +-4 m",
+   "by": "tims-sanathnagar"
+  },
+  {
+   "what": "TIMS: height",
+   "value": 21.6,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "shadow on that picture, about 21 m; five storeys fit the published floor area of some 11.7 lakh square feet",
+   "by": "tims-sanathnagar"
+  },
+  {
+   "what": "TIMS: pale stone, small windows in pairs, bands and cornice at the north-eastern corner",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "Mapillary 1316113493517491, 2066187977518702, 1281914036285507 (27 August 2025), CC BY-SA 4.0, looked at only",
+   "by": "tims-sanathnagar"
+  },
+  {
+   "what": "TIMS: porches, middle of the east front, gate, storeys of the two lower houses",
+   "value": "plain",
+   "evidence": "guess",
+   "by": "tims-sanathnagar"
+  }
+ ],
+ "unknown": [
+  "TIMS from any other side than the north-east",
+  "the church of St. Theresa's behind its front",
+  "the backs of Gokul Theatre and D Mart"
+ ]
+}

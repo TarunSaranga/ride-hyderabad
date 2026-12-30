@@ -1,0 +1,247 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). by: who else has these words: text, a second reader on the same picture; twice, a photo of another day; list, the open list of places. Boards read by a person (boards.json) win.",
+"boards": [
+{
+"id": "v1803ae0ab7",
+"x": 6759.58,
+"z": -1992.39,
+"name": "Pinnacle Blooms Network",
+"trade": "clinic",
+"floor": 1,
+"wide": 4.0,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v1803ae0ab7",
+"x": 6760.1,
+"z": -1992.35,
+"name": "ICICI Bank",
+"trade": "bank",
+"floor": 0,
+"wide": 6.5,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v1803ae0ab7",
+"x": 6756.92,
+"z": -1992.59,
+"name": "24 Hour Atm",
+"trade": "atm",
+"floor": 0,
+"wide": 1.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v3466fcf538",
+"x": 7102.75,
+"z": -2303.3,
+"name": "Simplex Alloy Steel",
+"trade": "hardware",
+"floor": 0,
+"seen": "2021-02",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v3557403625",
+"x": 7015.12,
+"z": -1000.01,
+"name": "Lucky Digitals Flex Printing",
+"trade": "print",
+"floor": 0,
+"wide": 2.0,
+"seen": "2025-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v6500978f6b",
+"x": 8042.88,
+"z": -1034.02,
+"name": "Sangam Provisional Stores",
+"trade": "kirana",
+"floor": 0,
+"wide": 2.0,
+"seen": "2020-01",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v90454b35e8",
+"x": 6783.01,
+"z": -1989.55,
+"name": "Tata Motors Cars Service Centre",
+"trade": "garage",
+"floor": 2,
+"wide": 8.5,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v99dad197e4",
+"x": 6733.94,
+"z": -1999.22,
+"name": "SBI",
+"trade": "bank",
+"floor": 0,
+"wide": 1.6,
+"seen": "2019-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vb8d5c0abb0",
+"x": 6483.77,
+"z": -1365.39,
+"name": "Mona Automobiles",
+"trade": "garage",
+"floor": 0,
+"wide": 5.1,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vf2b09f16f9",
+"x": 6757.63,
+"z": -2001.82,
+"name": "ICICI Bank",
+"trade": "bank",
+"floor": 1,
+"wide": 8.5,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "vf83bfef48b",
+"x": 7078.18,
+"z": -1213.58,
+"name": "Jairaj Steel Distributors",
+"trade": "hardware",
+"floor": 0,
+"wide": 6.9,
+"seen": "2021-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356199484",
+"x": 7037.31,
+"z": -2599.7,
+"name": "Amaron",
+"trade": "electronics",
+"floor": 0,
+"wide": 2.9,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356199609",
+"x": 7055.05,
+"z": -2441.45,
+"name": "Sati Steel Railing and Furniture",
+"trade": "furniture",
+"floor": 0,
+"seen": "2021-02",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356295775",
+"x": 6420.9,
+"z": -1367.29,
+"name": "Axis Bank",
+"trade": "bank",
+"floor": 0,
+"wide": 2.0,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357458785",
+"x": 7074.8,
+"z": -2467.4,
+"name": "Super Bright Steels",
+"trade": "hardware",
+"floor": 0,
+"wide": 4.9,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357459000",
+"x": 7064.04,
+"z": -2615.61,
+"name": "Grand Steel",
+"trade": "hardware",
+"floor": 0,
+"wide": 4.8,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357459206",
+"x": 7117.18,
+"z": -2309.36,
+"name": "Simplex Alloy Steel",
+"trade": "hardware",
+"floor": 0,
+"wide": 2.7,
+"seen": "2021-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+}
+]
+}

@@ -1,0 +1,175 @@
+{
+ "_": "Names of the map screen. Places and names: OpenStreetMap (src). Telugu: OpenStreetMap; the others written from the English name.",
+ "places": [
+  {
+   "id": "metro-esi",
+   "name": "ESI Hospital metro",
+   "te": "ఈఎస్ఐ హాస్పిటల్ మెట్రో",
+   "kind": "metro",
+   "x": 5881,
+   "z": -1035,
+   "r": 60,
+   "src": "n11738179195"
+  },
+  {
+   "id": "sanat-nagar-station",
+   "name": "Sanat Nagar Railway Station",
+   "te": "సనత్ నగర్ రైల్వే స్టేషన్",
+   "kind": "metro",
+   "x": 5703,
+   "z": -2682,
+   "r": 70,
+   "src": "n5186129525"
+  },
+  {
+   "id": "fateh-nagar-station",
+   "name": "Fateh Nagar Railway Station",
+   "te": "ఫతేనగర్ రైల్వే స్టేషన్",
+   "kind": "metro",
+   "x": 7108,
+   "z": -2014,
+   "r": 60,
+   "src": "n2528193014"
+  },
+  {
+   "id": "nature-cure-station",
+   "name": "Nature Cure Hospital Railway Station",
+   "te": "ప్రకృతి చికిత్సాలయ రైల్వే స్టేషన్",
+   "kind": "metro",
+   "x": 7344,
+   "z": -847,
+   "r": 60,
+   "src": "n343319245"
+  },
+  {
+   "id": "balkampet-yellamma",
+   "name": "Balkampet Yellamma Temple",
+   "te": "బల్కంపేట ఎల్లమ్మ దేవాలయం",
+   "kind": "temple",
+   "x": 7018,
+   "z": -1061,
+   "r": 50,
+   "src": "n344619886"
+  },
+  {
+   "id": "esi-hospital",
+   "name": "ESI Hospital",
+   "te": "ఈఎస్ఐ ఆస్పత్రి",
+   "kind": "health",
+   "x": 6000,
+   "z": -1060,
+   "r": 120,
+   "src": "w630961248"
+  },
+  {
+   "id": "tims-sanathnagar",
+   "name": "TIMS Hospital",
+   "te": "టిమ్స్ హాస్పిటల్",
+   "kind": "health",
+   "x": 5741,
+   "z": -850,
+   "r": 110,
+   "src": "satellite picture of 13 December 2026"
+  },
+  {
+   "id": "mental-health",
+   "name": "Institute of Mental Health",
+   "te": "మానసిక ఆరోగ్య సంస్థ",
+   "kind": "health",
+   "x": 5625,
+   "z": -1357,
+   "r": 50,
+   "src": "w357069873"
+  },
+  {
+   "id": "gokul-theatre",
+   "name": "Gokul Theatre",
+   "te": "గోకుల్ థియేటర్",
+   "kind": "landmark",
+   "x": 5478,
+   "z": -1731,
+   "r": 40,
+   "src": "w849250093"
+  },
+  {
+   "id": "vimal-theatre",
+   "name": "Vimal Theatre",
+   "te": "విమల్ థియేటర్",
+   "kind": "landmark",
+   "x": 7252,
+   "z": -2847,
+   "r": 40,
+   "src": "n1242158851"
+  },
+  {
+   "id": "sky-mall",
+   "name": "SKY Mall",
+   "te": "స్కై మాల్",
+   "kind": "landmark",
+   "x": 5820,
+   "z": -2067,
+   "r": 50,
+   "src": "w1544750041"
+  },
+  {
+   "id": "dmart-sanathnagar",
+   "name": "D Mart",
+   "te": "డీ మార్ట్",
+   "kind": "landmark",
+   "x": 6555,
+   "z": -2054,
+   "r": 30,
+   "src": "w769183631"
+  },
+  {
+   "id": "sanathnagar-depot",
+   "name": "Sanath Nagar Bus Depot",
+   "te": "సనత్ నగర్ బస్ డిపో",
+   "kind": "bus",
+   "x": 6890,
+   "z": -1879,
+   "r": 60,
+   "src": "n3272863814"
+  },
+  {
+   "id": "kln-yadav-park",
+   "name": "Kanjerla Laxmi Narayan Yadav Park",
+   "te": "కంజర్ల లక్ష్మీ నారాయణ యాదవ్ పార్క్",
+   "kind": "park",
+   "x": 6174,
+   "z": -1286,
+   "r": 90,
+   "src": "n4107092489"
+  },
+  {
+   "id": "bhagath-singh-park",
+   "name": "Bhagath Singh Park",
+   "te": "భగత్ సింగ్ పార్క్",
+   "kind": "park",
+   "x": 6788,
+   "z": -1850,
+   "r": 40,
+   "src": "l281543181"
+  },
+  {
+   "id": "bjr-flyover",
+   "name": "Babu Jagjivan Ram Flyover",
+   "te": "బాబూ జగ్జీవన్ రామ్ ఫ్లైఓవర్",
+   "kind": "landmark",
+   "x": 6849,
+   "z": -3125,
+   "r": 80,
+   "src": "w865840660"
+  },
+  {
+   "id": "balanagar-crossing",
+   "name": "Balanagar Crossroads",
+   "te": "బాలానగర్ చౌరస్తా",
+   "kind": "junction",
+   "x": 6680,
+   "z": -3215,
+   "r": 60,
+   "src": "w28669539"
+  }
+ ]
+}

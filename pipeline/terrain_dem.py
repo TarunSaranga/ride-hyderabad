@@ -65,6 +65,18 @@ def raw_dem():
     py = ((1 - np.log(np.tan(np.radians(lat)) + 1 / np.cos(np.radians(lat))) / np.pi) / 2 * n - int(d['y0'])) * 256 - .5
     return X, Z, map_coordinates(z, [py, px], order=1) - Y0_ASL, 'terrarium z14'
 
+def to_borders(bare, c, reach=130.):
+    """Next door the ground is built. Where its heights differ from ours at the border, ours pass over to them within `reach` metres, or a step runs along the border: laser points took Ameerpet's ground down by up to 4.7 m,
+    and Sanathnagar's began above it. The middle one of 44 m counts, so that a bank or a cutting beside the border is not carried on."""
+    from scipy.ndimage import distance_transform_edt, median_filter
+    from section import seam
+    try: h, theirs = seam.heights()
+    except (OSError, KeyError): return bare      # the first areas have no neighbours' tables
+    if not theirs.any(): return bare
+    off = np.where(theirs, h - bare, 0); d, (j, i) = distance_transform_edt(~theirs, return_indices=True); off = off[j, i]; off = np.where(d * STEP < reach + 60, median_filter(off, 11), 0); t = np.clip(1 - d * STEP / reach, 0, 1); t = t * t * (3 - 2 * t)
+    line = (d > 0) & (d < 1.5); c(f'ground at the borders led over to the neighbours\' within {reach:.0f} m: it lay {np.percentile(-off[line], 2):.1f} to {np.percentile(-off[line], 98):.1f} m above theirs'); return bare + off * t * ~theirs
+
+
 def main():
     c = Clock(); X, Z, z, src = raw_dem(); nz, nx = z.shape
     T = lambda p: [((a - TX0 + M) / S * 4 + 2, (b - TZ0 + M) / S * 4 + 2) for a, b in p]
@@ -110,6 +122,7 @@ def main():
     c(f'laser correction from {len(PT)} points: before {q(res)}; after {q(r2_)}')
     F = own('facts')
     if hasattr(F, 'hill'): bare = F.hill(gx, gz, bare, rawg.at(gx, gz))      # a section's own shape of the land, such as a steep hill that the sheet cuts off (pipeline/golconda/hill.py)
+    bare = to_borders(bare, c)
     from shapely import contains_xy
     for name, g in W:
         if name in getattr(F, 'POOLED', ()): continue      # a river that falls within the section: water() below gives its pools (pipeline/tappachabutra/facts.py)

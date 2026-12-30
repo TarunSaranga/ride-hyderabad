@@ -15,7 +15,7 @@
 **Buildings on no map.** `pipeline/section/trace.py` drew 1,597 roofs that stand in the height map of 2023 but on no map (`traced.json`). Place, size and height are good to a few metres, corners are not.
 
 ## The Red Line is whole
-- The last 1.2 km between KPHB Colony and Kukatpally are here, so one line runs from Miyapur to Erragadda: 9.7 km, eight stations, trains on it. The exception for KPHB Colony's eastern stairs in `tests/landmark-walls.test.ts` is gone, because the ground under them is here.
+- The last 1.2 km between KPHB Colony and Kukatpally are here, so one line runs from Miyapur to Erragadda: 9.7 km, eight stations, trains on it (13.9 km to Punjagutta since `sanathnagar` is built). The exception for KPHB Colony's eastern stairs in `tests/landmark-walls.test.ts` is gone, because the ground under them is here.
 - **The viaduct was too high.** `pipeline/section/metro.py` left a section's laser readings unused when the line had none of HITEC City's, and set the slab 15 m over the street everywhere. `pipeline/section/metro_heights.py` works out the heights of a finished line again over all its sections: 14 readings between JNTU College and Balanagar are met to 0.3 m. The slab came down by up to 8.5 m, in KPHB Colony and Moosapet too; near Bagh Ameer it runs 7 to 8 m over the highway, as on the street photos.
 
 ## Set by hand

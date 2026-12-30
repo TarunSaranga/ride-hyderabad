@@ -1,0 +1,8438 @@
+{
+ "_": [
+  "gone: the houses, sheds and roofs of Sanat Nagar, Fateh Nagar and Nature Cure Hospital railway stations, which src/landmarks/sanathnagar-rail draws.",
+  "gone, those that begin with s: what trace.py took for houses on the viaduct, the flyovers, the railway and its platforms, and at ESI Hospital station.",
+  "w357098461 and w357098339: halls of Balkampet Yellamma Temple, drawn by src/landmarks/balkampet-temple.",
+  "w356160196, w356017886, v01509d6167, vc7a8d78d4c: canopies of petrol stations (src/landmarks/petrol-stations).",
+  "w417282157, w417241622: stood where the blocks of TIMS are now. s5702x-1474: the hill and church of St. Theresa's, w849250093 Gokul Theatre, w769183631 D Mart: src/landmarks/sanathnagar-places."
+ ],
+ "buildings": {
+  "s5380x-3120": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 16.1
+  },
+  "s6401x-3493": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6674x-2088": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6005x-2442": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6039x-3210": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s6144x-3575": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s5936x-2451": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6064x-2442": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "s6316x-2972": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s6035x-2437": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s5751x-3333": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "s6726x-2106": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "s5982x-2448": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s5661x-2994": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s6651x-2301": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s6594x-2463": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "s6888x-2431": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "s6439x-2819": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "s5955x-2866": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "s6341x-3408": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6855x-2173": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6548x-3098": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "s7538x-2975": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "s6733x-2136": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "s6321x-3437": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s7173x-2856": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "s6015x-2904": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "s6617x-2303": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "s6984x-2273": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s5926x-2396": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s6739x-2930": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "s6117x-3234": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s6837x-2242": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6686x-2281": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "s6349x-2847": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "s6241x-2296": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "s5489x-3444": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "s6549x-2318": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6492x-2200": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s6218x-3302": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6905x-2351": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6235x-3082": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s5738x-3363": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6130x-3539": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6213x-2823": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6430x-2288": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "s6313x-3552": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s5865x-2445": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6360x-3458": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6372x-3009": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6408x-3022": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s5735x-3383": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s5795x-3436": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s5935x-2906": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6200x-2954": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6377x-2859": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6201x-3573": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s7755x-2907": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6244x-3541": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6326x-2936": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6649x-2454": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6495x-3454": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s7611x-2794": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6217x-2964": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6570x-3358": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6833x-2319": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s5785x-3187": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6785x-2249": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s5692x-3018": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6545x-2260": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s7562x-2993": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6303x-2345": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6422x-3554": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s6278x-2141": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s6526x-2712": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6075x-2223": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s5778x-3442": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "s6568x-3030": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6389x-3016": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s7640x-2913": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s5509x-3437": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s5499x-3143": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6408x-3046": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s5484x-3235": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s5726x-3370": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s7613x-2723": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6572x-3010": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6257x-3564": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s5808x-3324": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s5531x-3089": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s5987x-2867": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "s6379x-2970": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s5865x-2512": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6038x-2728": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s6221x-2300": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6992x-2292": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6392x-3447": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s5508x-3179": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6632x-2291": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6212x-2937": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s5979x-2925": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6376x-2423": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6769x-2169": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s6174x-3169": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6115x-3543": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6595x-3476": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s5768x-3084": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "s6359x-3021": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s5825x-3434": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6524x-3423": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s5973x-2721": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6490x-3478": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "s6149x-3228": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6691x-2997": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s5578x-3000": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s5890x-3449": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "s6465x-2192": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s5979x-3433": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "s6896x-3346": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s7060x-2864": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6347x-2298": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s6214x-2152": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6277x-3148": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6623x-2388": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6655x-2417": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6334x-3391": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6279x-3053": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6347x-3427": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s5455x-3325": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s7572x-2855": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s5499x-3215": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6119x-3138": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s7566x-3012": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6049x-3029": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6361x-2868": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6162x-2841": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6223x-2878": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6176x-2892": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6600x-3319": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "s6025x-2739": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s7590x-2988": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "s6797x-2246": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6353x-3518": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s5599x-3453": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s7527x-2737": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6533x-2781": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6890x-2369": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6449x-2235": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s5457x-3359": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s7676x-2751": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6371x-3563": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s5772x-3162": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6911x-3317": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s7597x-2850": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6176x-3328": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6056x-2328": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s7692x-2767": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s7621x-3002": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6747x-2754": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6136x-2947": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6055x-3323": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6199x-3060": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6562x-2726": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6146x-3339": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s5790x-3382": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s7431x-2984": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6292x-3013": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s5902x-2214": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6117x-2262": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s6014x-3278": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6642x-2083": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6431x-2728": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s7653x-2999": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6281x-3439": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6047x-2843": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s7591x-2887": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s5910x-2936": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6322x-2077": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6838x-3040": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s5849x-3361": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s5615x-3095": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s5779x-2980": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s5731x-3170": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6532x-2904": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6267x-3417": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6720x-2025": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s5483x-3497": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6239x-2148": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s5838x-3336": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6092x-3235": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s5712x-2391": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6146x-2968": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6360x-2308": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6950x-3034": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6395x-2984": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6626x-2813": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s7607x-2874": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s5667x-3051": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s7719x-2979": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s6600x-2146": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6836x-2207": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "s5725x-3217": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6175x-2935": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6394x-3086": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6179x-2718": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s5841x-2138": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s6694x-3030": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s5910x-3127": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6404x-2437": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6784x-2213": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "s6135x-3361": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s7497x-3026": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s7596x-2725": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s7525x-3015": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "s5886x-2490": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s7047x-2180": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s7698x-2883": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s7697x-2960": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s5718x-3222": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s5973x-2347": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "s6401x-2377": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6666x-2261": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s5715x-2426": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6732x-2261": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6155x-2259": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s6162x-3303": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6570x-2760": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6410x-2499": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s5909x-3104": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s6157x-3251": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6229x-2358": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s5400x-3510": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s5610x-3156": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s7618x-2849": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "s7649x-2719": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s5709x-2348": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s7451x-2797": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s7477x-3027": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6487x-2070": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "s5592x-3133": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s5606x-3270": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6345x-2254": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6837x-2388": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s5546x-3382": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s5890x-2441": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6621x-3541": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s6487x-2162": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s6256x-3093": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s5779x-3055": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "s7034x-2180": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s5383x-2558": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "s6334x-2130": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w357348335": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.2
+  },
+  "r5314565": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w769183631": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w90559562": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w357648128": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356296038": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 13.7
+  },
+  "w356296066": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 10.6
+  },
+  "w356296090": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 10.6
+  },
+  "w356171089": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 11.2
+  },
+  "w357649992": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 13.2
+  },
+  "w417260520": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356295333": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 10.8
+  },
+  "r5317382": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356171160": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 14.4
+  },
+  "w356295892": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 10.1
+  },
+  "w356171106": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 11.6
+  },
+  "w356160243": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 15.7
+  },
+  "w357347659": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.6
+  },
+  "w356171093": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 13.2
+  },
+  "w356180746": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 11.4
+  },
+  "w356295987": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356171151": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 13.3
+  },
+  "w356199584": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.1
+  },
+  "w356171131": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.4
+  },
+  "w356171074": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 13.1
+  },
+  "w356295582": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w1590727458": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356180557": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 11.4
+  },
+  "r5317293": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 16.4
+  },
+  "w356171130": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357649152": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 11.9
+  },
+  "w356180798": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.8
+  },
+  "w357649578": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 6.0
+  },
+  "w1590726241": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 11.5
+  },
+  "w356199621": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356171158": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 10.4
+  },
+  "w356200218": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356295838": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 10.1
+  },
+  "w356199428": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199512": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199730": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356171068": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.9
+  },
+  "w357098243": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w900624633": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356171049": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.7
+  },
+  "w357650026": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357457281": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356160129": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 12.9
+  },
+  "w356199670": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161301": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199558": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.6
+  },
+  "w356161298": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.9
+  },
+  "w356236329": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 10.5
+  },
+  "w356161300": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.6
+  },
+  "w357348388": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 11.9
+  },
+  "w356295327": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356199440": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 10.3
+  },
+  "w356200075": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356171126": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 11.0
+  },
+  "w1122036539": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 16.4
+  },
+  "w1590726950": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.6
+  },
+  "w356200246": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356165594": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357650107": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356200032": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357648112": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356295446": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356200105": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199432": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357648769": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.8
+  },
+  "w356180530": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357648711": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357648714": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.6
+  },
+  "w356199991": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357142455": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356180929": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356295743": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356017382": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356296070": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356018077": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w1590727461": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "r5327715": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w361505780": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160225": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180560": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356199700": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357648117": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160210": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356199580": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161343": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160168": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w1507121668": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 10.3
+  },
+  "w356199423": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356295659": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356161334": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.5
+  },
+  "w356160222": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356236337": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356296097": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 10.0
+  },
+  "w356160121": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 6.0
+  },
+  "w357649587": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w357348230": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356160174": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356161324": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356199832": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w911607898": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357650113": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 6.0
+  },
+  "w356200093": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199513": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160156": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348365": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "r5317292": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356199909": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160240": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356180618": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160074": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356180748": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356236355": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356200063": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199502": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357648106": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356180692": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227394": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356180808": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w357348301": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w357348340": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017332": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356160327": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017988": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180946": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356017562": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356199517": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w361505872": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357650120": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357649024": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w357649008": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "r5317384": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356161310": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180700": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356017910": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357649224": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356200132": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348066": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161320": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160079": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160214": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356171165": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356228314": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160108": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356171035": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w357348325": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017484": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161309": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356161344": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356296067": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.4
+  },
+  "r5314564": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161347": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w1590727457": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 6.0
+  },
+  "w356160083": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180628": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160050": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357671141": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160109": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w1590726242": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356200209": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w1591359703": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 6.0
+  },
+  "w356160233": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357649099": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356160166": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356227717": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356199426": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.5
+  },
+  "w356180654": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356180784": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356295886": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356228344": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160087": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199576": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356228203": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356160208": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199941": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180768": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199602": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017681": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356228376": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356200204": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357649321": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356227679": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356017782": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356199883": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356165743": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356017353": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227367": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180568": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356018145": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357648168": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199749": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w360822187": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356199653": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161349": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227439": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w1591376583": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356180610": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356180934": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356228014": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160130": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180893": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356165564": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w1590721442": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356161348": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356228044": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356160175": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161323": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199571": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357348129": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356227519": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356228287": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357671105": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w360822134": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w357347859": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160058": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505861": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356199963": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348303": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356200041": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505851": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w357347694": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160037": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348012": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w357348300": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w1591376579": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 6.0
+  },
+  "w356160170": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227470": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160091": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357649855": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017160": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356217492": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160140": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356161339": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356017176": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w357648909": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160111": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356160071": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227538": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160158": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160237": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w357649221": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356200224": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505850": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357142539": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180778": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357648607": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356017908": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180782": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160126": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356161330": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227521": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160176": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356160182": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160107": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w357348072": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w357347755": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w361505830": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199871": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017900": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356017904": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356180736": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357142091": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357648267": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356165713": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.5
+  },
+  "w356199494": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357142045": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "r5314567": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 6.0
+  },
+  "w356017328": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356180575": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356228010": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w1591376582": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356228149": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180532": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356180742": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180664": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356017252": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356199936": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180914": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505778": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356228001": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160188": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227426": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356160238": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505820": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356228048": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w357648423": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160242": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356227496": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357347937": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356180523": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199577": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.5
+  },
+  "w356180740": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160068": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505821": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w361505865": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356200072": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160072": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227581": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160073": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357671154": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161318": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w361505781": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w1136402098": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357142474": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.4
+  },
+  "w356295379": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356180524": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w1590721786": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505765": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180593": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w1591383417": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227824": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160213": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356160318": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357671132": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348160": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356161307": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227809": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356227321": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 6.0
+  },
+  "w361505833": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w1590726243": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 6.0
+  },
+  "w356160216": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356180792": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356180659": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w357347882": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227689": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356160183": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w357348098": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w357348101": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356227432": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356180527": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356180547": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199455": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356017457": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356018007": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505883": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356200069": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357648611": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357347773": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w360673899": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356160177": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356160207": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w361505799": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356171028": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.0
+  },
+  "w356180678": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356228420": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199486": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160045": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357648737": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356160241": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.4
+  },
+  "w356171155": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 6.0
+  },
+  "w356180617": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160211": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199611": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017489": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357648854": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356180646": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180548": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356171077": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356160134": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227262": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.5
+  },
+  "w356227550": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w1590726452": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w360822100": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161346": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356227469": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227296": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161345": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w357649353": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356199459": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356200212": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227459": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.5
+  },
+  "w356227927": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505757": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180590": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356228396": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160135": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017943": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w361505813": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356180816": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505840": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356018107": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505823": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161303": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160234": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199814": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.2
+  },
+  "w357347864": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356160192": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356227879": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w360673897": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017939": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160324": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357671176": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w1591376581": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357648805": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356180552": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160100": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347689": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160124": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356200122": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180546": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357348126": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356017141": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199708": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356228293": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160145": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.4
+  },
+  "w357649815": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357348152": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160043": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160133": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w357348134": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356017799": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356018109": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356160235": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w1591383416": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160223": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505842": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348308": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356017374": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356161311": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160197": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356160228": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356200252": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505789": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180576": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.5
+  },
+  "w356161315": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356199712": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356199478": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160110": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w1136402079": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357142538": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356199434": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357347948": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357649714": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356228357": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w361505829": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180780": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160245": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356160081": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w361505817": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357649247": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356171100": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356227781": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356180796": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.4
+  },
+  "w356161308": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w357347766": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356160063": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w357671104": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356161328": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356180626": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357347758": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357649987": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356227603": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w361505773": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356160077": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357348043": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w357348093": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356160221": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356199574": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180866": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w360673898": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w357648343": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356160159": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356227704": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w1590725242": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356199752": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356018091": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w361505785": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356160113": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356160199": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356160212": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357347967": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356199597": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356180635": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356165546": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w357648230": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356180553": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356165611": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356227681": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356228198": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w361505772": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356017804": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356018013": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356017339": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356160131": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160105": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356199953": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356227872": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180689": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505845": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356017844": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356160320": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227731": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356199746": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w361505760": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160051": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357347909": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356161304": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356227613": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356160165": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w357348209": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356180555": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w1590726454": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356160059": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348249": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357348351": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356018072": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356017399": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356017990": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356227699": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357649476": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356180803": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356161322": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356199529": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356160122": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357650069": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180600": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356160181": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356199548": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356228228": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356017273": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356228153": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356171065": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199614": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357671128": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356180772": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356160185": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356160119": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227490": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356295963": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161331": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357348020": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w1505838572": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356200003": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356228166": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356018049": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 4.2
+  },
+  "w356017194": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357347928": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w360822238": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227953": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356509349": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356227625": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w1590725241": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356228270": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356199540": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w357347891": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w361505870": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505828": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356017222": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w1505838571": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356180582": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356018097": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356199673": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w357348042": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w357348023": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356199721": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356180817": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356160143": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w1590726455": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356199758": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356180543": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160194": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160164": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356200149": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356017674": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227460": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w357348196": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356199572": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356227832": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357649679": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356200017": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227353": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356227326": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356199500": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356199593": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357142504": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w361505795": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199591": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356165525": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w361505825": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161305": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356180607": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w357348259": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357348214": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356295978": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357671158": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348174": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356160148": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356017724": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 4.0
+  },
+  "w356227819": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356017955": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357649324": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357648433": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356160154": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357671169": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356227753": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356199504": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227702": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w1590725240": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356236316": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w361505878": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356199868": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356161316": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356017929": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356199845": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w357648123": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356160092": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w1591366089": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356228129": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356161321": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356180615": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w1590721443": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348063": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357650049": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357348017": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356017613": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w361505786": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356180710": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356227828": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356160163": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357671119": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356295601": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357649997": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199723": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160104": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w360853123": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356236323": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w356227484": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160146": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356017309": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161306": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356161317": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160085": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348334": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356199972": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357348238": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356018093": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356161335": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357648907": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356199516": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347975": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199525": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356017773": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356017689": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w1590721441": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356180760": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356180925": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w355998057": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356160047": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356161340": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w360673900": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356180660": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357347691": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357348218": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w361505803": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356227379": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w361505792": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356017440": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w357348223": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356199927": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357648829": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161329": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356160123": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347815": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357347858": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356236331": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356160112": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "w356180912": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w361505871": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w360853138": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017840": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356160136": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356017605": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356227555": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356199799": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357348071": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356161338": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 4.5
+  },
+  "w357649201": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199506": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.1
+  },
+  "w356199441": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356017983": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356180668": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356161314": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160078": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.7
+  },
+  "w357649174": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w355998217": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348162": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356160089": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356161333": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357649633": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356199666": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356199470": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180641": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357348010": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356227499": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356199520": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356228282": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356236356": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357347916": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357348289": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356160172": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347762": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357347750": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356160093": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160229": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357649923": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356199449": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357348253": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356017495": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356017500": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357648214": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356161327": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w355997831": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357347863": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356017997": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356017914": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357671124": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357347774": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356017717": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356180644": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356018042": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w357347993": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347963": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w360822242": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356018002": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356161312": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356199734": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w357671913": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356236349": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356295527": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w357348244": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356161326": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356160042": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199639": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347851": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357348254": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "w355998082": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180650": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347896": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356199491": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357649525": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w355998125": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w357348136": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356180619": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.1
+  },
+  "w356160062": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.2
+  },
+  "w357348088": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356180905": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.1
+  },
+  "w356199981": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356199586": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w1591376580": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356200144": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w355998169": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357347700": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357348229": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w357648515": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356228095": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356199842": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348004": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356199770": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356017947": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347890": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356199945": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356509350": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w357347736": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357348133": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.8
+  },
+  "w356180776": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.1
+  },
+  "w356180535": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w1590726951": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356161325": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 4.1
+  },
+  "w356199567": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347832": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356236308": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.2
+  },
+  "w357348075": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w361505762": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w357650099": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356161337": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199474": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347677": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w357348258": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356160162": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.2
+  },
+  "w357648196": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w355998100": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356160057": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356017709": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356180685": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w1590726453": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356227429": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356199806": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356236344": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357348250": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w356227692": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.1
+  },
+  "w356180526": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w357348002": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356199531": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w360857587": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "w357648734": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w357348153": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w356160132": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.1
+  },
+  "w1136402081": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160142": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.1
+  },
+  "w360857556": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "w356199488": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348192": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357347803": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347914": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357347821": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356236309": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w356199684": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356160209": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 4.3
+  },
+  "w357348186": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357348027": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357649292": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w355998089": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w360857559": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356180592": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w357671152": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356199920": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.6
+  },
+  "w356199742": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357347901": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w357347922": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356180824": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357347780": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.8
+  },
+  "w356017728": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w357348264": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357347990": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356199623": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w357347824": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356199651": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356199444": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w360853146": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w360857545": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356160149": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "w355998188": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356160075": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w355997874": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w357348018": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w360673892": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199728": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356199465": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356236303": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356199451": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w357347737": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w355998230": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v43bbe4e49d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 12.4
+  },
+  "vfcdc4120c7": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 11.1
+  },
+  "v09d270daa7": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 10.6
+  },
+  "v41794d66a0": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ve3d39c69c5": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 12.1
+  },
+  "v9507c59900": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 13.7
+  },
+  "vaa0c167089": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 10.4
+  },
+  "vdd02c927ea": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v2541bae073": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vbe3c65dbc9": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vfbb43db8e2": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 9.3
+  },
+  "vc1af70900b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v00f1757d48": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 10.2
+  },
+  "vfb1fb97594": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 11.0
+  },
+  "vdbbeb66d77": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 15.5
+  },
+  "vb9c9e4cd2b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 12.8
+  },
+  "v90454b35e8": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v043ced2ecf": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v5d475b06a3": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "v2480ac9216": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "vd9ccd6ab4d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v4032dc6680": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd774c7e9f5": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v350d73fdd8": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "ve67dc518e4": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "vb6058db364": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "v7aca77656c": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "v5e3e74d4b6": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "v68560ca6c8": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "vf142301575": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v1a60bd37e6": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "ve856d56075": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vafe9f9189c": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "vd6fd309845": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v3bd1fb706b": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "v244f9a0266": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "vaa3853b53b": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "v3e7d3bd44c": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "vade48d36f0": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "v1f688a53e0": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ve54386d669": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "v592dda2d41": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "v424124add6": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "va31eeb75bb": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "vad33a5c871": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "v273ffb8a2a": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v7721d2cfcb": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v92f442676e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vde50d0f011": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "v3b39d51eca": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v6f1f04a414": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "v6c164ffcb4": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "vf31a56ce08": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v6edff2b10d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v3880adbe42": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "v9f3f5a5e61": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "v4dada86146": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vd6f62b9744": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vcba5ba4aa2": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v533e8aa1a8": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v2c2b6f5fa8": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v108a7b0cbe": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v949a8f9746": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "v51e9941e2d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd6944d1533": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "vaeaf7a88c6": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "vb10af2eb7f": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v828a1e612f": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vdef01a6fe8": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v958a4bab4e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vb8dae67b56": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v75ceaf5f75": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v9a187d7d6c": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "v849b250976": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ve07096befd": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "v16477dcd58": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vbb81e105bc": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "va6df4680d6": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vf0af6f433a": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "vb5cc4d5e88": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "ve5f94b1c84": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v80b6fc3b36": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "vd6f04442ae": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vdb1b70f194": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v8b40269328": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v5652107f92": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vafdfd27ea0": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "h": 9.5
+  },
+  "va784280961": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v032d73fc43": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "v1579bb01c4": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v4900a3cf8c": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vf80130ac0f": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v853b6ead8e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "ve781aa0182": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v3883e13c82": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v810473ba82": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v776ad6edf4": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v84269123d2": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "v4c51b7825f": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "v895e41f3d4": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v4c2e8beda8": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ve80cf03443": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v6749ef8a4b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v3255645d6d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vb2e3eb47b7": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v2936bd0b65": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v3251061620": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v9c229cb1d0": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vba01a12b90": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v055e57b511": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v3ff7012269": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v41bd8568db": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v6c51a39bdb": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v1ae6a6d867": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v1fe42dcfb1": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v3312b2ff36": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vabaaf2f05e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v33a3f0c610": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v8e07bfda20": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v07ce753041": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v921febbde8": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vcd547dc76c": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vfc830ae680": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v44909bca3b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ve186e07ea7": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v767cb4a2a9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v81422c56d5": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vc0ebe01a0d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v9ea8a368db": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v12df18c352": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vdb820326ae": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v088970eaed": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v84864a2ab2": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "vec8ea4b2c5": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v1dc08f2921": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v4c00621c7a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vb758224a00": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v77b5164929": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "va038e97d47": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v29e0f00c69": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v8c35de161b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v2beb7b3b84": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v027ca3c996": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v99dad197e4": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v32c4ed5331": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v0641e31de6": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "vf20de624ea": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vf59d34ad95": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v19adf295d3": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v34164273bc": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "vcf0a2d57ee": {
+   "use": "office",
+   "style": "office_small",
+   "col": 0
+  },
+  "vc3017d9f2b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v93622288f2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v5d79c809ef": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v0493af5d4b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "ve28719c16e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v7b8a07d2e8": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "va84209b248": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "vc725d2ce15": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "vd666500b16": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ve6b790773e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vf51d8b3e19": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "vb938ad4560": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ved7d961632": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "ve56b66952c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v6306990fa5": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "vd80c258843": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vd1c3bb9a53": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v9af3c2b392": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "vaf11d8f31c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v3c3bf4e757": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "v622a8c4314": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v2010279ca3": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd488a5a46c": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "v619680e055": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v15a51bb7fb": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "va15955be9d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vc85156f0e2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v624bf8718d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vfc3967d2ea": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "vd9ff0ad003": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "v256f512413": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v0d0ff58f94": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vfd6d5155a1": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vddb1f20c9d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v69cc91a9d6": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vcb59ed6915": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v40a30365dd": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vb800dab8b1": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vaa3140c1be": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v72cc2d9569": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "vc631ced729": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v5ddf90847d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v9d15a04c2f": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v7ef0fff67c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v7242c84a42": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v18aa55aab9": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v527c32ff04": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v4d03669f4d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ved3996f178": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "ve004de4492": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vf1acbaa3e3": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v5a79cec209": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "ve53a58ffd4": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v600d8e7df6": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v64f098159c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v68df418d0f": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v8b0dcc43e1": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v78171f7b58": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vee8bd3e1f1": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v7447cd5b80": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "va743d5a1b9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "vc497116437": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v965db620a3": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v05d27119e2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v5e56bfb25f": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "ve24070106c": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v95a7f8ff49": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v475410d02e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vb5c47822d0": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vc69c30ecaf": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v05741e350a": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vad7df40234": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "ve3644c01a5": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v97c4adc33e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v293d9022e0": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vb8ec46de4f": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v2789c509e5": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v51f65cd87f": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v6fa0b1b653": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vf2f8757c68": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v203c36286d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v5005e9187b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v8d6796d9bd": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v1d840b8bd5": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v782a3f0bbc": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v083b544964": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v1e168edc15": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vaa13dab1bc": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v2d685f774e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "vb9fb26e079": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v87ea7de981": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v761d28f0ad": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "v9e321cea34": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "vf7b610a274": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "va9dec17b80": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vf290a0ccea": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vf2b09f16f9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v75efa36134": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vca944fe213": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vb4f6a54697": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v0358a18799": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v1eb1c12e31": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vbaa44cf3bc": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v97931d1128": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "vcae71c4ec7": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v36a679eb8e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "vde37bada78": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v21dd02f809": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v584a842c09": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v49939b0b5f": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vff69ce62b0": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ve04fb6d2d6": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "ve4f281cf45": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "v26a1633079": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vd29806b596": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v7854594ace": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v9706b0b9a4": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vdb4300c79d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v563fd3104c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v8970eb231a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v976c05be26": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "vdc8be137f0": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v7ac987e68b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v69c5afce7a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "va4a6216c73": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "va65b0cc180": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v85f0ac0a87": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v0e4578407d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v42444323bd": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vf72c8dc7ae": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "ve60358b22d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "ve51550ee04": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v749007305a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v9b03325795": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v90aeeb1cd3": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "ve2afedf845": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v4c169c5594": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "ve7ddadeaa1": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v209a4bc2f1": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v9558e8eb88": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vdefa4e4fab": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v3782e38c4d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v6f34862185": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v4e749bf2c5": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v9bffdf2f0c": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v06f30c2964": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vf145e74539": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v5022f3faaa": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "vb7cf133e4f": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v517420cee2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v298f612ef2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v43f89b4666": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vdf3a8cd790": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v01897e5c67": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vb4dd817021": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "va3d3bec47d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vccb8f3e157": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v7868f3e589": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v5c2c9f822e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v06909d9d9b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "vc073942e74": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v857ee8d8f2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "ve4968106de": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v9a8825787f": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v58545a0443": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v102b8323fd": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd8bcc3acf9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v6d8f634b80": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v5592b1d30c": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vb416bef281": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v3fdf58dac7": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v669e4d2cab": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v4db06b8a83": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v80d2974534": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v8b1a8585a8": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v5bfa675730": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "vfd2a8126af": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v1bd4c44b35": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd59dc62279": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v1b1c1ae3f3": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vb33abfa23d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vb11b8965f1": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v2363c649fc": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "vd93a7931d3": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v977a6e4085": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v3494621390": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v2d966bfe23": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v17e715a43b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v211a29ace4": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v44d69986ea": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v3672623105": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v4ab58c109d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v0a5ee0877f": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v95f13bee04": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ve9e2c2bfcd": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "h": 4.1
+  },
+  "v22a147bd63": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v98dc276c94": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd8134e5679": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v7f2fe29d05": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vd695f65186": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v014e66339e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v545815f17b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v55726a98e9": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vc48619f99b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v93f3472e29": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v9e4f5e9644": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3
+  },
+  "vc280feabce": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v612c36284d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v79407f2f38": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vc607856641": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v64745eb01c": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vf4a5f61526": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v4ce27edb02": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v0b0c0534d4": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v6776a669dd": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v191fe5500e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v8935f1be61": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v5b0661d174": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vdde447b8c8": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "ve83ee6b82c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v0fd2cc302a": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v951b04ade0": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v6a4f4150e8": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v21c9934ced": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v37ce9828d0": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v892d2bda04": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v525358148a": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v49637b26a8": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v9a6b76abd7": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "ve3d98ef14d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v90960133f1": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "v811288d72d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vade2beb09b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v504d2181e0": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v51d1995fd3": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v35905811cf": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v6c306a3a20": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v48084c4f21": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v532cb2fc28": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "veb1f576967": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v29fa87017d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v0a266f7e61": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vbfb15c9329": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "vc031b51db7": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd80716619b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vc3b044d69f": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v6d04efc8be": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v83c2ee7735": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd7c7b05801": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v696b8f481b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v9ad4173d4b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vfba5b52e7a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "va3cc2b9743": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v9dc0def6a5": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v0ba4a02ed7": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vbb10efce96": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v9aba5e7faa": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "vc53dadc564": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v7d6685c4a9": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v89c649bcec": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "ve65d95b963": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vc558b38506": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v625efd54d7": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd771860338": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v942db2d06f": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v0f6ce56e72": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "va4c4762122": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v6a352d6ec6": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v8fa8fad369": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "veb17fc842e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v5de23d2c6a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vcca66bbcec": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vb742cb45dc": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd4abf8e441": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v4718002014": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v751835c26c": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vdec06bc6c2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v67306bf689": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "va2d9cad2b4": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v5ebe0eec78": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v548f27db71": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v70e691d82b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v091f24ccff": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vce28867f02": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v897aee9e43": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "va335b120f8": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v754974a622": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vc7049bae01": {
+   "use": "office",
+   "style": "office_small",
+   "col": 2
+  },
+  "vef2423a259": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v00cf2eebf7": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vcf681bd5d5": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "va6f425129d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd2cc512337": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v5d00989fe2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vff699268c9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "vc948836812": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v97f8a4967c": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v7c819da8e9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vb76355d12a": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v18ffbce8c6": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v8277ff9f11": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vdfa92de670": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "vb45534de18": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v7b121309a5": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vfc6d6291c8": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v66e29ff7e5": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v94fcfe2a07": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v796ff4933e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v7437f914f5": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v4beaec9802": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v5e93c2859b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "ve9fe911a82": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v6c715b0b09": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vc8b5259225": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v819c854132": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v1fa7e158cc": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v6431734c73": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v87fd231130": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vb5468ae3b5": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "vae3ec3750c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v81258e6209": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v39e17eb43e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v0dde0b965b": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v8b203f0660": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "ve6a0d8d69c": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vd7171004dc": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v2475f26b7c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v6383ea93c6": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v334437f055": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v04dee7c047": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v30f3f94ddf": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v97c1c05c9d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v52563fbe03": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v7178a588d2": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "vfe909191a4": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "ve0c15bee3a": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "va146e25fea": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v960f065d5b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v31b6271120": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v7c3572cdd3": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v2e09aceb08": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v922635f408": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v69f1105fb8": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0
+  },
+  "v5060bce3f7": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v73c23321ae": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v73f2512027": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v34a91ec471": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v2a3fbc4f75": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "v70ffe3efd0": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v06794e0cd6": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v32af55dc7b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vc80b2d5da8": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vfd8f0f513c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vd78cbd2a04": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vb38e8ac826": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vf0f370c52d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v3d2e3de56e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vab249e2c79": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "vdb7875b3ec": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "vd677c8c530": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1
+  },
+  "v801373467e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v012d70f748": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "vd42573bed9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v2ded4b51f9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "ve70ceea5cb": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "ve335dffad3": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v04a66bb9e3": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "vee632fc7d4": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v8f4961d812": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v98fbf07c52": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v64afdb109e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v3d2226f408": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v92c1a8a1bc": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v858fe26b54": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "va7e8c17a99": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vd3eb088e90": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vd5f47e1d42": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "v280ae0d06e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "v4b3f8553f0": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "vbca05f5704": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v5e9bf675a2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v97dc4698c4": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vb9608d57f1": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v6fe7b21b5f": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v463bc36fc8": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "vcea2e80556": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v6abbbd58af": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vd0e1da62ba": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vffd839b3e4": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v45c1cce18d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v94144570f6": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "vf58653e326": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vbb39bef80c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "va0c01d1bfb": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "v12dffb0818": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "veac2caa97b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w625034818": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "name": "Lodha Casa Paradiso",
+   "lv": 7
+  },
+  "w625037947": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "name": "Lodha Casa Paradiso",
+   "lv": 7
+  },
+  "w625037948": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "name": "Lodha Casa Paradiso",
+   "lv": 7
+  },
+  "w625037949": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "name": "Lodha Casa Paradiso",
+   "lv": 7
+  },
+  "v4c761a90b0": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 10,
+   "h": 31.4,
+   "name": ""
+  },
+  "w630958745": {
+   "use": "hospital",
+   "style": "hospital"
+  },
+  "w630958746": {
+   "use": "hospital",
+   "style": "hospital"
+  },
+  "w630958747": {
+   "use": "hospital",
+   "style": "hospital"
+  },
+  "w630958751": {
+   "use": "hospital",
+   "style": "hospital"
+  },
+  "w356160086": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "h": 7.0,
+   "col": 1
+  },
+  "w357458947": {
+   "use": "shed",
+   "style": "tin_shed",
+   "h": 5.0,
+   "col": 1
+  },
+  "w356295924": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "lv": 3,
+   "h": 14.5
+  }
+ },
+ "gone": [
+  "vc81d7f247d",
+  "vd8525cef71",
+  "v7fb6c40aa4",
+  "v427b0ebfcd",
+  "vdccf580f56",
+  "v8f5ab4bf7a",
+  "v77d76c193b",
+  "v738a1fb571",
+  "vf8d89f6576",
+  "w387559529",
+  "va3bd214123",
+  "w387559528",
+  "v6a629b6526",
+  "s5691x-2643",
+  "s5951x-2667",
+  "s7126x-1965",
+  "s7136x-2009",
+  "s7138x-1982",
+  "s7348x-854",
+  "s7364x-859",
+  "w357098461",
+  "w357098339",
+  "w356160196",
+  "w356017886",
+  "v01509d6167",
+  "vc7a8d78d4c",
+  "w417282157",
+  "w417241622",
+  "s5702x-1474",
+  "w849250093",
+  "w769183631",
+  "s7018x-1044",
+  "veb7f4ce560",
+  "v51fe37346d",
+  "v2ccf1c9eaa",
+  "v08a0fcb289",
+  "v88ec0ee643", "v890f2b9e58"
+ ]
+}

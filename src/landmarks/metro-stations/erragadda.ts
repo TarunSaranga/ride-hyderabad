@@ -51,7 +51,7 @@ const poster = (S: Spec) => (m: Mesher) => { for (const d of [-1, 1] as const) a
 const plates = (S: Spec) => (m: Mesher) => pierAt(S).forEach((s, i) => { for (const k of [1, -1]) onSide(m, k, s, 1.0, 0, () => plate(m, 0, -12.6, 0.01, `A ${949 + i}`)) })
 const GEN = [56.6, 62.6] as const, BEDS = [0, 1, 2, 3, 4, 5, 6, 7]
 /** Railing between road and footpath, on the kerb, open where people come down: s from and to, and how far from the middle. */
-const FENCE: [k: 1 | -1, from: number, to: number, v0: number, v1: number][] = [[1, -70, -57, 14, 14.1], [1, -45, -40, 14.2, 14.2], [1, -28, -5, 14.3, 15.1], [1, 12, 25.6, 15.6, 16], [1, 42, 66, 16.5, 17.3], [-1, -58, -38, 14.4, 14.5], [-1, -28, 0, 14.6, 15], [-1, 10, 33, 15.1, 15.3], [-1, 42, 67, 15.3, 15.4]]
+const FENCE: [k: 1 | -1, from: number, to: number, v0: number, v1: number][] = [[1, -70, -57, 14, 14.1], [1, -45, -40, 14.2, 14.2], [1, -28, -5, 14.3, 15.1], [1, 12, 25.6, 15.6, 16], [1, 42, 66, 16.5, 17.3], [-1, -58, -38, 14.4, 14.5], [-1, -28, -12.8, 14.6, 14.8], [-1, -6, 0, 14.9, 15], [-1, 10, 33, 15.1, 15.3], [-1, 42, 67, 15.3, 15.4]]
 const fences = (S: Spec) => (m: Mesher) => { for (const [k, a, b, v, w] of FENCE) { const n = Math.round((b - a) / 6), P = Array.from({ length: n + 1 }, (_, i) => { const s = a + (b - a) * i / n, q = k * (v + (w - v) * i / n); return [s, q, S.f.low(s, q)] as const }); railing(m, P, 1.1, 2) } }
 export const erragadda: Station = {
   site: SITES.erragadda, ways, drains: [[-52, 50], [-52, 50]],

@@ -1,0 +1,59 @@
+{
+ "id": "balkampet-temple",
+ "iouGate": false,
+ "osm": [
+  "node/344619886",
+  "way/357098461",
+  "way/357098339"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Ground plans of the long hall and of the prayer hall",
+   "value": "outlines",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/357098461 and 357098339"
+  },
+  {
+   "what": "Hall along BK Guda Road, peach, with two ledges of painted figures: height",
+   "value": 9.2,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Mapillary 136011695236306, 1123944271417684, 1056822398179865, 309139354127669, 939321676843832 (9 and 11 February 2020, 7 February 2021), CC BY-SA 4.0, looked at only; storeys, doors and people as the scale; +-0.7 m"
+  },
+  {
+   "what": "Prayer hall with a small tower over it, height of its wall",
+   "value": 5.2,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Mapillary 136011695236306, 1123944271417684, 1056822398179865, 309139354127669, 939321676843832 (9 and 11 February 2020, 7 February 2021), CC BY-SA 4.0, looked at only; +-0.6 m"
+  },
+  {
+   "what": "Large seated figure on a turquoise block at the corner of Balkampet Road",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "Mapillary 136011695236306, 1123944271417684, 1056822398179865, 309139354127669, 939321676843832 (9 and 11 February 2020, 7 February 2021), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Roofs of dark sheet iron and stalls with garlands along Balkampet Road",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "Mapillary 136011695236306, 1123944271417684, 1056822398179865, 309139354127669, 939321676843832 (9 and 11 February 2020, 7 February 2021), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "The goddess stands in a well below the hall, partly under water",
+   "value": "not modelled",
+   "evidence": "published",
+   "source": "https://en.wikipedia.org/wiki/Balkampet_Yellamma_Temple"
+  },
+  {
+   "what": "Which figure of the ledges stands where, and their colours",
+   "value": "invented; no faces",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "the well and everything inside",
+  "the sides away from both roads"
+ ]
+}

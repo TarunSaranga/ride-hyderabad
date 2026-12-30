@@ -1,0 +1,48 @@
+{
+ "id": "sanathnagar-branch",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Two tracks from the junction to Ferozguda",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "railway=rail of OpenStreetMap"
+  },
+  {
+   "what": "Height of the rails",
+   "value": "-19.2 to -19.95 m, falling to -17.3 at the eastern border; the bank stands 6 to 7 m over the land",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 ATL03: the long bridge in 2021, the stones in 2019, 2022 and 2025"
+  },
+  {
+   "what": "Long bridge over Fatehnagar's road and the drain",
+   "value": 160,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "bridge=yes of OpenStreetMap; the laser follows its deck"
+  },
+  {
+   "what": "Bridges over streets",
+   "value": 5,
+   "evidence": "counted",
+   "source": "OpenStreetMap, where the line crosses a road"
+  },
+  {
+   "what": "Headroom over Shivalayam Road",
+   "value": 3.5,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "street photos on Mapillary, CC BY-SA 4.0, looked at only: cars as the scale"
+  },
+  {
+   "what": "Last 400 m before the border and the bridge over Balanagar Main Road: height",
+   "value": "as high as the height gauges there allow",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "make of the girders and the piers"
+ ]
+}

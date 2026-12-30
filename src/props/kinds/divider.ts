@@ -41,7 +41,13 @@ const mural = (k: Kit, lv: number) => {
 }
 /** Bare grey concrete as high as a table, with a flat top: the north of Pragathi Nagar Road (Mapillary 947826101543678 and 1478650990331307, 12 April 2026). */
 const high = (k: Kit, lv: number) => { k.c(0x8e8980, 0.93, 0, lv ? {} : { tex: G.worn }).box(0, -0.25, 0, 2 * L, 1.02, 0.18, 'btew'); k.c(0xa8a297, 0.92, 0, lv ? {} : { tex: G.concrete }).box(0, 0.77, -0.04, 2 * L, 0.08, 0.3, 'bew'); if (!lv) { k.c(0x5d5952, 1); for (const x of [-1.2, 1.2]) k.box(x, 0, 0.086, 0.02, 0.77, 0.012, 'bt') } earth(k, 0.74, 2.1) }
+/** Squared stone in lime mortar, a coping and a foot course painted yellow and black: Balkampet Road (Mapillary 525765501803339, 934630994058556 of February 2021). */
+const masonry = (k: Kit, lv: number) => {
+  k.c(0x9a8f86, 0.95, 0, lv ? {} : { tex: G.granite }).box(0, -0.25, 0, 2 * L, 1.17, 0.2, 'btew')
+  if (!lv) for (let r = 0; r < 3; r++) { const y = 0.15 + r * 0.26, z = 0.104, j = 0.012; k.c(0xb9b0a4, 1).quad([-L, y, z], [L, y, z], [L, y + j, z], [-L, y + j, z]); for (let i = 0; i < 12; i++) { const x = -L + 0.1 + (r % 2) * 0.2 + i * 0.4 + ((i * 7 + r * 5) % 4) * 0.02; k.quad([x, y, z], [x + j, y, z], [x + j, y + 0.26, z], [x, y + 0.26, z]) } }
+  for (let i = 0; i < 12; i++) { const c = i % 2 ? 0x26272a : 0xe0a520, x = -L + 0.2 + i * 0.4; k.c(c, 0.8, 0, lv ? {} : { tex: G.worn }).box(x, 0.92, 0.01, 0.4, 0.12, 0.26, 'bew'); if (!lv) k.c(c, 0.85, 0, { tex: G.worn }).box(x, -0.05, 0.02, 0.4, 0.2, 0.22, 'bewn') } earth(k, 0.92, 1.1)
+}
 const two = (f: (k: Kit, lv: number) => void): Shape => ({ near: k => f(k, 0), mid: k => f(k, 1) })
-export const divider: Record<string, Shape> = { planter_yb: two(striped), planter_black: two(black), planter_grey: two(low), planter_bars: two(bars), planter_stone: two(stone), planter_mural: two(mural), planter_high: two(high) }
+export const divider: Record<string, Shape> = { planter_yb: two(striped), planter_black: two(black), planter_grey: two(low), planter_bars: two(bars), planter_stone: two(stone), planter_mural: two(mural), planter_high: two(high), planter_stone_yb: two(masonry) }
 const wall = (h: number) => ({ solid: [[-L, 0, L, 0, h]], range: [38, 420, 421] as const, slope: 2 * L })
-meta({ planter_yb: wall(0.86), planter_black: wall(0.9), planter_bars: wall(0.75), planter_stone: { ...wall(0.79), solid: [[-L, -0.38, L, -0.38, 0.79]] }, planter_grey: { ...wall(0.5), tints: [0xb0aba0, 0xa7a297, 0xb8b2a5] }, planter_mural: wall(1.95), planter_high: wall(0.85) })
+meta({ planter_yb: wall(0.86), planter_black: wall(0.9), planter_bars: wall(0.75), planter_stone: { ...wall(0.79), solid: [[-L, -0.38, L, -0.38, 0.79]] }, planter_grey: { ...wall(0.5), tints: [0xb0aba0, 0xa7a297, 0xb8b2a5] }, planter_mural: wall(1.95), planter_high: wall(0.85), planter_stone_yb: wall(1.04) })

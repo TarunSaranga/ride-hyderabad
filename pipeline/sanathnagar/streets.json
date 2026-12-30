@@ -1,0 +1,350 @@
+{
+ "_": "Telugu written by sound from the English names, as in the neighbouring sections; ESI Hospital as on the station's boards. Needs a look by somebody who reads Telugu. places: the name on a sign in a street that has none on the map: parts of town after stations, wards and colonies on OpenStreetMap; x, z are rough middles (guess). pylons: five narrow lattice towers of about 20 m, blue, east of the road that passes Nature Cure station, seen on Mapillary 298706815201809, 906483323479570, 479626453366225, 1375366719531150 and 763325644376859 (22 March 2019, CC BY-SA 4.0, looked at only); their places come from the angles of these photos, +-10 m along the road; the game's pylon is grey.",
+ "names": {
+  "Balanagar Main Road": [
+   "బాలానగర్ ప్రధాన రహదారి",
+   "Balanagar Main Road"
+  ],
+  "Babu Jagjivan Ram Flyover": [
+   "బాబూ జగ్జీవన్ రామ్ ఫ్లైఓవర్",
+   "Babu Jagjivan Ram Flyover"
+  ],
+  "Sanath Nagar Main Road": [
+   "సనత్ నగర్ ప్రధాన రహదారి",
+   "Sanath Nagar Main Road"
+  ],
+  "Fatehnagar Flyover": [
+   "ఫతేనగర్ ఫ్లైఓవర్",
+   "Fatehnagar Flyover"
+  ],
+  "Bharat Nagar Colony Road": [
+   "భరత్ నగర్ కాలనీ రోడ్డు",
+   "Bharat Nagar Colony Road"
+  ],
+  "Fatehnagar–Balanagar Road": [
+   "ఫతేనగర్ – బాలానగర్ రోడ్డు",
+   "Fatehnagar–Balanagar Road"
+  ],
+  "Balanagar Cross Road": [
+   "బాలానగర్ క్రాస్ రోడ్డు",
+   "Balanagar Cross Road"
+  ],
+  "Shivalayam Road": [
+   "శివాలయం రోడ్డు",
+   "Shivalayam Road"
+  ],
+  "Old Airport Road": [
+   "ఓల్డ్ ఎయిర్‌పోర్ట్ రోడ్డు",
+   "Old Airport Road"
+  ],
+  "Gowtham Nagar Main Road": [
+   "గౌతమ్ నగర్ ప్రధాన రహదారి",
+   "Gowtham Nagar Main Road"
+  ],
+  "SRT Colony Road": [
+   "ఎస్‌ఆర్‌టీ కాలనీ రోడ్డు",
+   "SRT Colony Road"
+  ],
+  "Emmanuel Church Road": [
+   "ఇమ్మానుయేల్ చర్చి రోడ్డు",
+   "Emmanuel Church Road"
+  ],
+  "SVCIE Phase 3 Road": [
+   "ఎస్‌వీసీఐఈ ఫేజ్ 3 రోడ్డు",
+   "SVCIE Phase 3 Road"
+  ],
+  "Allaudin Koti Road": [
+   "అల్లావుద్దీన్ కోఠి రోడ్డు",
+   "Allaudin Koti Road"
+  ],
+  "Neena High School Road": [
+   "నీనా హై స్కూల్ రోడ్డు",
+   "Neena High School Road"
+  ],
+  "Vinayaka Ground Road": [
+   "వినాయక గ్రౌండ్ రోడ్డు",
+   "Vinayaka Ground Road"
+  ],
+  "Prashant Nagar Colony Road": [
+   "ప్రశాంత్ నగర్ కాలనీ రోడ్డు",
+   "Prashant Nagar Colony Road"
+  ],
+  "Main Street": [
+   "మెయిన్ స్ట్రీట్",
+   "Main Street"
+  ],
+  "BHEL R & D Road": [
+   "బీహెచ్‌ఈఎల్ ఆర్ అండ్ డీ రోడ్డు",
+   "BHEL R & D Road"
+  ],
+  "Gurumurthy Lane Street No. 3": [
+   "గురుమూర్తి లేన్ స్ట్రీట్ నెం. 3",
+   "Gurumurthy Lane Street No. 3"
+  ],
+  "Rythu Bazaar Road": [
+   "రైతు బజార్ రోడ్డు",
+   "Rythu Bazaar Road"
+  ],
+  "BK Guda Internal Road": [
+   "బీకే గూడ అంతర్గత రోడ్డు",
+   "BK Guda Internal Road"
+  ],
+  "SR Nagar Internal Road": [
+   "ఎస్‌ఆర్ నగర్ అంతర్గత రోడ్డు",
+   "SR Nagar Internal Road"
+  ],
+  "Masjid-e-Jafariya Road": [
+   "మస్జిద్-ఎ-జాఫరియా రోడ్డు",
+   "Masjid-e-Jafariya Road"
+  ],
+  "Agromech Road": [
+   "ఆగ్రోమెక్ రోడ్డు",
+   "Agromech Road"
+  ],
+  "Nature Cure Hospital Station Road": [
+   "నేచర్ క్యూర్ హాస్పిటల్ స్టేషన్ రోడ్డు",
+   "Nature Cure Hospital Station Road"
+  ],
+  "Dr. Feroz Lane": [
+   "డాక్టర్ ఫిరోజ్ లేన్",
+   "Dr. Feroz Lane"
+  ],
+  "Street No. 1A": [
+   "స్ట్రీట్ నెం. 1ఏ",
+   "Street No. 1A"
+  ],
+  "Ashok Colony Road": [
+   "అశోక్ కాలనీ రోడ్డు",
+   "Ashok Colony Road"
+  ],
+  "Cross Road 5": [
+   "క్రాస్ రోడ్డు 5",
+   "Cross Road 5"
+  ],
+  "Balaiah Nagar Street 1": [
+   "బాలయ్య నగర్ వీధి 1",
+   "Balaiah Nagar Street 1"
+  ],
+  "14th Road": [
+   "14వ రోడ్డు",
+   "14th Road"
+  ],
+  "BK Guda Road": [
+   "బీకే గూడ రోడ్డు",
+   "BK Guda Road"
+  ],
+  "Balanagar Road": [
+   "బాలానగర్ రోడ్డు",
+   "Balanagar Road"
+  ],
+  "Balkampet Road": [
+   "బల్కంపేట రోడ్డు",
+   "Balkampet Road"
+  ],
+  "Cross Road 1": [
+   "క్రాస్ రోడ్డు 1",
+   "Cross Road 1"
+  ],
+  "Cross Road 2": [
+   "క్రాస్ రోడ్డు 2",
+   "Cross Road 2"
+  ],
+  "Cross Road 3": [
+   "క్రాస్ రోడ్డు 3",
+   "Cross Road 3"
+  ],
+  "Cross Road 4": [
+   "క్రాస్ రోడ్డు 4",
+   "Cross Road 4"
+  ],
+  "Cross Road 6": [
+   "క్రాస్ రోడ్ 6",
+   "Cross Road 6"
+  ],
+  "Government School Road": [
+   "ప్రభుత్వ పాఠశాల రోడ్డు",
+   "Government School Road"
+  ],
+  "Jeedimetla Main Road": [
+   "జీడిమెట్ల మెయిన్ రోడ్డు",
+   "Jeedimetla Main Road"
+  ],
+  "Mumbai Highway": [
+   "ముంబై రహదారి",
+   "Mumbai Highway · NH 65"
+  ],
+  "Nature Cure Hospital Road": [
+   "నేచర్ క్యూర్ హాస్పిటల్ రోడ్డు",
+   "Nature Cure Hospital Road"
+  ],
+  "Pipeline Road": [
+   "పైప్‌లైన్ రోడ్డు",
+   "Pipeline Road"
+  ],
+  "Raju Colony Road": [
+   "రాజు కాలనీ రోడ్డు",
+   "Raju Colony Road"
+  ],
+  "Road No. 1": [
+   "రోడ్ నం. 1",
+   "Road No. 1"
+  ],
+  "Road No. 2": [
+   "రోడ్ నం. 2",
+   "Road No. 2"
+  ],
+  "Road No. 7": [
+   "రోడ్ నం. 7",
+   "Road No. 7"
+  ],
+  "Sai Baba Temple Road": [
+   "సాయిబాబా గుడి రోడ్డు",
+   "Sai Baba Temple Road"
+  ],
+  "Vikaspuri Colony Road": [
+   "వికాస్‌పురి కాలనీ రోడ్డు",
+   "Vikaspuri Colony Road"
+  ],
+  "Vinayak Nagar Road": [
+   "వినాయక్ నగర్ రోడ్డు",
+   "Vinayak Nagar Road"
+  ]
+ },
+ "places": [
+  [
+   "ఎర్రగడ్డ",
+   "Erragadda",
+   5650,
+   -1900
+  ],
+  [
+   "ఎర్రగడ్డ",
+   "Erragadda",
+   5480,
+   -1600
+  ],
+  [
+   "ఈఎస్ఐ హాస్పిటల్",
+   "ESI Hospital",
+   6050,
+   -1100
+  ],
+  [
+   "బీకే గూడ",
+   "BK Guda",
+   6650,
+   -1300
+  ],
+  [
+   "సంజీవ రెడ్డి నగర్",
+   "Sanjeeva Reddy Nagar",
+   6300,
+   -900
+  ],
+  [
+   "సనత్ నగర్",
+   "Sanath Nagar",
+   6450,
+   -1750
+  ],
+  [
+   "సనత్ నగర్",
+   "Sanath Nagar",
+   6900,
+   -1650
+  ],
+  [
+   "సనత్ నగర్ పారిశ్రామిక వాడ",
+   "Sanath Nagar Industrial Estate",
+   6400,
+   -2250
+  ],
+  [
+   "ఫతేనగర్",
+   "Fateh Nagar",
+   7400,
+   -2300
+  ],
+  [
+   "ఫతేనగర్",
+   "Fateh Nagar",
+   7250,
+   -2600
+  ],
+  [
+   "బల్కంపేట",
+   "Balkampet",
+   7000,
+   -1150
+  ],
+  [
+   "బాలానగర్",
+   "Balanagar",
+   6700,
+   -3000
+  ],
+  [
+   "బాలానగర్",
+   "Balanagar",
+   7050,
+   -3100
+  ],
+  [
+   "ప్రశాంత్ నగర్",
+   "Prashant Nagar",
+   5700,
+   -3250
+  ],
+  [
+   "ఫిరోజ్‌గూడ",
+   "Ferozguda",
+   7900,
+   -3200
+  ],
+  [
+   "బోయిన్‌పల్లి",
+   "Bowenpally",
+   8100,
+   -2500
+  ],
+  [
+   "బేగంపేట్",
+   "Begumpet",
+   7950,
+   -1000
+  ],
+  [
+   "ఫతేనగర్",
+   "Fateh Nagar",
+   7300,
+   -1900
+  ]
+ ],
+ "pylons": [
+  {
+   "p": [
+    [
+     7423.7,
+     -792.8
+    ],
+    [
+     7404.2,
+     -840.2
+    ],
+    [
+     7379.3,
+     -902.4
+    ],
+    [
+     7359.2,
+     -953.1
+    ],
+    [
+     7341.5,
+     -1017.6
+    ]
+   ],
+   "k": 0.82
+  }
+ ]
+}

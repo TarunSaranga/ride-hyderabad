@@ -21,7 +21,9 @@ def solid2(g):                          # only the areas: overlays can leave str
     if g.is_empty or g.geom_type in ('Polygon', 'MultiPolygon'): return g
     f = flat(g); return shapely.MultiPolygon(f) if f else Polygon()
 def cut(a, b): return solid2(shapely.difference(solid2(a), solid2(b), grid_size=Q))
-def cap(a, b): return solid2(shapely.intersection(solid2(a), solid2(b), grid_size=Q))
+def cap(a, b):
+    try: return solid2(shapely.intersection(solid2(a), solid2(b), grid_size=Q))
+    except shapely.errors.GEOSException: return solid2(shapely.intersection(solid2(shapely.make_valid(a)), solid2(shapely.make_valid(b)), grid_size=Q))    # opened() can leave an outline that touches itself
 def add(a, b): return solid2(shapely.union(solid2(a), solid2(b), grid_size=Q))
 def opened(g, r): return g.buffer(-r, join_style='mitre').buffer(r, join_style='mitre', mitre_limit=2)
 def runs(k):

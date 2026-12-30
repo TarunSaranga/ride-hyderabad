@@ -2,7 +2,7 @@
 import type { Lamp } from '../props/lightgrid.ts'
 import type { Mark } from '../people/marks.ts'
 type Rows = readonly (readonly number[])[]
-export interface Roof { k: number; from: number; long: number; w: number; /** a blue roof that rises to both sides from one row of posts, so many metres behind the edge (Lingampally) */ wings?: number }
+export interface Roof { k: number; from: number; long: number; w: number; /** colour of its sheet, grey if left out */ col?: number; /** a blue roof that rises to both sides from one row of posts, so many metres behind the edge (Lingampally) */ wings?: number }
 export interface Spot { k: number; s: number }
 export interface Floor { x: number; z: number; y: number; /** the way back from the tracks */ dx: number; dz: number; /** turn of a model that looks along the tracks */ turn: number }
 /** Foot bridge between the two platforms: its landings, the height of its floor, width, and how far its stairs reach along the platforms; `dir` 1 leads them east. */

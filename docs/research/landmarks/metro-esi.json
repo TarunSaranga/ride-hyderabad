@@ -1,0 +1,46 @@
+{
+ "id": "metro-esi",
+ "iouGate": false,
+ "osm": [
+  "way/635386183"
+ ],
+ "parts": [],
+ "note": "Model: src/landmarks/metro-stations/esi.ts with red.ts and rooms.ts. The stairs stand 1.5 m further from the road than on the map, so that they clear the carriageway (guess).",
+ "facts": [
+  {
+   "what": "Middle line of the box: (5848.5, -1098.1) to (5913.1, -972.6), 141 m",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/635386183"
+  },
+  {
+   "what": "Slab under the rails, height above the sea less 560 m",
+   "value": -0.15,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "crown of the roof at 8.65 to 8.76 m by NASA ICESat-2 (3 December 2023), 8.8 m over the slab as at S.R. Nagar"
+  },
+  {
+   "what": "Piers A996 to A1005",
+   "value": 10,
+   "evidence": "counted",
+   "source": "street photos on Mapillary, CC BY-SA 4.0, looked at only: drives KNEp2Aq5RLajiw24QUwQtg, u3IXA6VDFQHhOY2xE8Jwbf (July 2025), M6hVajC8 (August 2025)"
+  },
+  {
+   "what": "Frames of two floors on each side at both ends, feet of their stairs and lifts",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/1480581770 to 1480581784"
+  },
+  {
+   "what": "Name boards in Telugu, Hindi, English and Urdu",
+   "value": "ESI HOSPITAL METRO STATION",
+   "evidence": "counted",
+   "source": "the same photos"
+  }
+ ],
+ "unknown": [
+  "which stairs have an escalator beside those marked on the map",
+  "inside of the walkways"
+ ]
+}

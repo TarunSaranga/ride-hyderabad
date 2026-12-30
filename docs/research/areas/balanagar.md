@@ -23,16 +23,8 @@
 - **Fronts at the IDPL crossing and in Chintal** (`seen.py`): Bhagyaradhi with its blue glass, Bajaj Electronics, Sri Chaitanya's college, Haritha Hospital, the row of narrow shop houses; **39 shop boards**. All other shop names are those of the open list of places.
 - **Telugu names** of roads and 25 parts of town (`streets.json`).
 
-## No road leads here yet
-Balanagar Road crosses the south-western corner for 340 m and leaves the map again; the crossroads where it meets the main road lies 330 m south of the border, in the section `sanathnagar`. Until that one is built, one can look at Balanagar, or start there with `?ll=17.4872,78.4500,190`, but not ride to it from the rest of the city, as it was with the western half of Ameenpur. The five **places to visit** therefore wait in `src/areas/balanagar/places.json`. When `sanathnagar` is in, give the file its line in `src/game/places.ts`, the names theirs in `live/look.js`, and these facts theirs in [places.md](../places.md):
-
-| Place | OSM | Fact | Source | Quote |
-|---|---|---|---|---|
-| Indian Drugs and Pharmaceuticals (IDPL) | w176772112 | This public works for bulk drugs dates from 1967. Work stopped in 2003, and trees have closed over its concrete halls. | [NewsMeter](https://newsmeter.in/regional/telangana/telangana-orders-vigilance-inquiry-into-idpl-land-dispute-in-balanagar-amid-encroachment-reports-759898) | “IDPL, a Central Public Sector Undertaking, was established in Balanagar in 1967 for the manufacture of bulk drugs.” It says that work there ended in 2003. |
-| A2A Central | n8389405333 | A supermarket fills the lower floors, and Miraj Cinemas has its screens in the same house. | [District](https://www.district.in/movies/miraj-cinemas-a2a-central-mall-balanagar-in-hyderabad-CD9338) | “Miraj Cinemas : A2A Central Mall, Balanagar” |
-| Sai Baba Temple | w356236357 | It stands a few steps from the foot bridge with lifts at the IDPL crossing. | [OpenStreetMap](https://www.openstreetmap.org/way/356236357) | name=Sai Baba Temple |
-| Asian Sha Shahensha | n6822126629 | A film theatre on the main road of Chintal, run by Asian Cinemas. | [Locate Cinemas](https://locatecinemas.com/cinemas/india/trimulgherry/asian-sha-shahensha-chintal-6e0798cb/) | “Asian Sha Shahensha, Chintal”; the page names asiancinemas.in as its site |
-| Gandhi statue | n7465741955 | A statue of Gandhi stands where the lanes meet, with a small memorial beside it. | [OpenStreetMap](https://www.openstreetmap.org/node/7465741955) | name=Gandhi statue, tourism=artwork |
+## The way in
+Balanagar Road crosses the south-western corner for 340 m and leaves the map again; the crossroads where it meets the main road lies 330 m south of the border, in the section `sanathnagar`. Since that one is built one rides here from Erragadda, over the crossroads or on Babu Jagjivan Ram Flyover, and the five **places to visit** in `src/areas/balanagar/places.json` are in the game. Their facts and sources are in [places.md](../places.md).
 
 ## Guesses
 - Heights of six of the seven tanks and all their colours; no open photo shows them.

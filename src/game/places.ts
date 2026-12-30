@@ -21,6 +21,8 @@ import tolichowki from '../areas/tolichowki/places.json' with { type: 'json' }
 import neknampur from '../areas/neknampur/places.json' with { type: 'json' }
 import kukatpally from '../areas/kukatpally/places.json' with { type: 'json' }
 import ameerpet from '../areas/ameerpet/places.json' with { type: 'json' }
+import balanagar from '../areas/balanagar/places.json' with { type: 'json' }
+import sanathnagar from '../areas/sanathnagar/places.json' with { type: 'json' }
 import langarHouz from '../areas/langar-houz/places.json' with { type: 'json' }
 import tappachabutra from '../areas/tappachabutra/places.json' with { type: 'json' }
 import nizampet from '../areas/nizampet/places.json' with { type: 'json' }
@@ -112,7 +114,7 @@ const ROWS: Row[] = [
 const types: Record<string,PlaceKind> = { school:'learning', metro:'station', junction:'junction', lake:'lake', park:'park', temple:'culture', food:'food', culture:'culture', bus:'landmark', health:'health' }
 export const PLACES: readonly Place[] = [
   ...ROWS.map(([id, name, te, kind, lat, lon, osm, fact, deck]) => ({ id, name, te, kind, lat, lon, osm, fact, deck: !!deck, x: toX(lon), z: toZ(lat) })),
-  ...[...colony, ...yousufguda, ...narsingi, ...masjidBanda, ...shaikpet, ...borabanda, ...kphb, ...nallagandla, ...financial, ...jubileeHills, ...golconda, ...bachupally, ...moosapet, ...kokapet, ...lingampally, ...tolichowki, ...neknampur, ...kukatpally, ...ameerpet, ...langarHouz, ...tappachabutra, ...nizampet].map(({id,name,te,src,x,z,kind,fact}) => ({ id,name,te,x,z,fact,osm:src,lat:toLat(z),lon:toLon(x),kind:types[kind] ?? 'landmark',deck:false })),
+  ...[...colony, ...yousufguda, ...narsingi, ...masjidBanda, ...shaikpet, ...borabanda, ...kphb, ...nallagandla, ...financial, ...jubileeHills, ...golconda, ...bachupally, ...moosapet, ...kokapet, ...lingampally, ...tolichowki, ...neknampur, ...kukatpally, ...ameerpet, ...langarHouz, ...tappachabutra, ...nizampet, ...balanagar, ...sanathnagar].map(({id,name,te,src,x,z,kind,fact}) => ({ id,name,te,x,z,fact,osm:src,lat:toLat(z),lon:toLon(x),kind:types[kind] ?? 'landmark',deck:false })),
 ]
 const byId = new Map(PLACES.map(p => [p.id, p]))
 export const place = (id: string) => { const p = byId.get(id); if (!p) throw new Error('no place ' + id); return p }

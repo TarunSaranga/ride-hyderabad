@@ -2,7 +2,7 @@
 
     PLANTERS = {'Narsapur Road': dict(kind='planter_yb', bushes=[('oleander', 1.3, 1.5), ...], step=1.5, lamp=28), ...}
 
-`kind`: planter_yb (bare concrete, coping in yellow and black), planter_black (black with yellow bars), planter_grey (low, not painted); for the wide strip in which a viaduct's piers stand planter_bars (slanting bars
+`kind`: planter_yb (bare concrete, coping in yellow and black), planter_black (black with yellow bars), planter_grey (low, not painted), planter_stone_yb (squared stone under a coping in yellow and black); for the wide strip in which a viaduct's piers stand planter_bars (slanting bars
 of yellow and black) and planter_stone (courses of grey stone behind the road's own kerb), with `wide=8`: walls up to that width, and `rows=[.8, 1.9, 3.]`: bushes in rows so many metres behind each wall, none at a
 pier. A list of such entries gives parts of a road (`where`) different walls. src/props/kinds/divider.ts has the shapes. `bushes`: (plant, smallest and largest
 size), one of them every `step` metres; `hedge=size` puts a clipped hedge into the middle instead. `lamp`: metres from one lamp with two arms to the next, 0 for none; the road then gets no lamps at its outer kerb.
@@ -17,7 +17,7 @@ import shapely
 from geo import ROOT, heading, own
 from town import MEDIAN, PLANTS, sample, sid
 
-PANEL, WIDE, STEP, TOP = 4.8, (1.7, 4.4), .6, {'planter_yb': .6, 'planter_black': .66, 'planter_grey': .32, 'planter_bars': .62, 'planter_stone': .62, 'planter_mural': .68, 'planter_high': .72}      # length of a piece; metres across; metres between two looks at the divider; height of the earth over the road
+PANEL, WIDE, STEP, TOP = 4.8, (1.7, 4.4), .6, {'planter_yb': .6, 'planter_black': .66, 'planter_grey': .32, 'planter_bars': .62, 'planter_stone': .62, 'planter_mural': .68, 'planter_high': .72, 'planter_stone_yb': .88}      # length of a piece; metres across; metres between two looks at the divider; height of the earth over the road
 STRIP = MEDIAN | sid('kerb', 'kerb_yb', 'kerb_bw')
 
 
