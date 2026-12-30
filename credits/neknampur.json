@@ -1,0 +1,58 @@
+[
+ {
+  "title": "Neknampur, Ibrahim Bagh and Bairagiguda: streets, buildings, terraces of the two monuments, water and names",
+  "author": "OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/neknampur and the area's tiles in public/world under ODbL 1.0."
+ },
+ {
+  "title": "Overture Maps buildings 2026-12-16.0: Google Open Buildings v3 outlines",
+  "author": "Google, via Overture Maps Foundation",
+  "source": "https://docs.overturemaps.org/attribution/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Outlines round Neknampur that OpenStreetMap does not have."
+ },
+ {
+  "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+  "author": "Google Research",
+  "source": "https://sites.research.google/gr/open-buildings/temporal/",
+  "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Percentiles inside each outline; outlines of roofs that no map has; heights of the water towers"
+ },
+ {
+  "title": "ICESat-2 ATL03 v7 Global Geolocated Photon Data over Neknampur",
+  "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+  "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+  "licence": "Public domain (NASA open data)",
+  "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+  "changes": "Levels of Neknampur Lake and the Musi, the deck of the bridge at Bairagiguda, heights of roofs derived; passes thinned to ground points (pipeline/neknampur/ground_points.csv)"
+ },
+ {
+  "title": "Copernicus Sentinel-2 L2A, scenes of 2026 over Neknampur",
+  "author": "European Union, Copernicus; contains modified Copernicus Sentinel data 2026",
+  "source": "https://dataspace.copernicus.eu/",
+  "licence": "Copernicus Sentinel data terms (free, full and open)",
+  "licenceUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+  "changes": "Water, greenery and new building sites. No picture is shipped"
+ },
+ {
+  "title": "Photos of Premamati Mosque and Taramati Baradari, 2020 to 2026",
+  "author": "Contributors to Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/Category:Premamati_Mosque",
+  "licence": "CC BY-SA and others, by photo",
+  "licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+  "changes": "Looked at for facts only: measures of the mosque, the stairs of the pavilion. No picture is shipped. The names of the photos stand in docs/research/landmarks/premamati-mosque.json and taramati-baradari.json"
+ },
+ {
+  "title": "Street photos of Gandipet Road and Bairagiguda, 2020",
+  "author": "Mapillary contributors",
+  "source": "https://www.mapillary.com/",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: measures of Taramati Baradari, walls and fences, kerbs, house fronts, shop boards, petrol stations. No picture is shipped"
+ }
+]
