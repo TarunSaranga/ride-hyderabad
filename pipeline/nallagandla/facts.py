@@ -12,6 +12,8 @@ DUAL = [
     dict(names=('100 Feet Road',), w=7.2, lanes=2, median=2.4),                                        # guess: two lanes a side and a planted divider
     dict(names=('Nallagandla-Tellapur Road', 'Tellapur Road'), w=7.2, lanes=2, median=2.0),            # guess
 ]
+# The lake has been drained and dug out since August 2026 (telanganatribune.com, 15 August 2026; newsmeter.in, 7 June 2026) and lies dry on the satellite scene of December. It is shown as it was on 7 April 2026, with water in the northern half and marsh round it.
+WATER_DAY = {'Nallagandla Chervu': '2026-04-07'}
 # One road under several spellings in the map
 SPELL = {'HCU main road (University of Hyderabad)': 'HCU Main Road', 'HCU Main Road (University of Hyderabad)': 'HCU Main Road', 'HCU main road': 'HCU Main Road', 'tellapur road': 'Tellapur Road', 'Cyberzon Entry road': 'CyberZon Entry Road',
          'Cyberzon Entry Road': 'CyberZon Entry Road', 'CIS road': 'CIS Road'}
