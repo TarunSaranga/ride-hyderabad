@@ -163,8 +163,10 @@ def outline_score(a):
 
 def cloud_score(a):
     """The same against the points of drives that are placed already: x, z and height above the camera."""
-    pts, ref = a; lo, hi = pts.min(0) - REACH - 3, pts.max(0) + REACH + 3; ref = ref[((ref > lo) & (ref < hi)).all(1)]
-    if len(pts) < 300 or len(ref) < 300: return np.zeros(len(MOVE))
+    pts, ref = a
+    if len(pts) < 300: return np.zeros(len(MOVE))
+    lo, hi = pts.min(0) - REACH - 3, pts.max(0) + REACH + 3; ref = ref[((ref > lo) & (ref < hi)).all(1)]
+    if len(ref) < 300: return np.zeros(len(MOVE))
     s = np.array([CELL, CELL, 1]); G = np.zeros(np.ceil((hi - lo) / s).astype(int) + 1, np.float32); np.add.at(G, tuple(((ref - lo) / s).astype(int).T), 1)
     G = np.minimum(nd.gaussian_filter(np.minimum(G, 3) / 3, (.9, .9, .6)) / .12, 1); p = np.unique(((pts - lo) / s).astype(int), axis=0); best = np.zeros(len(MOVE))
     for h in (-1, 0, 1):

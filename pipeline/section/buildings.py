@@ -4,7 +4,7 @@ heights from the open height map of mid 2023.
     HYD_AREA=<id> python pipeline/section/buildings.py      -> buildings/all.json and towers.json of the area
 
 What is known of single buildings goes into files in pipeline/<area>/, all optional: readings.json {'buildings': {id: what was seen}, 'outlines': {id: corners set by hand},
-'gone': [ids]}, traced.json (buildings on no map, see trace.py), fronts.json (what fronts.py read from street photos: kind of front and paint), boards.json (shop boards read from the street, see miyapur/boards.py), laser.json (roofs measured by laser), towers.json {id: recipe}."""
+'gone': [ids]}, traced.json (buildings on no map, see trace.py), fronts.json (what fronts.py read from street photos: kind of front and paint), boards.json (shop boards read from the street, see miyapur/boards.py), boards_read.json (the same, read by fronts.py), laser.json (roofs measured by laser), towers.json {id: recipe}."""
 from collections import Counter
 import json
 import os
@@ -42,6 +42,8 @@ SEEN = read('readings.json')
 for _i, _r in read('towers.json').items():      # a tower's recipe says how high it is and how many storeys it has
     if 'h' in _r and 'floors' in _r: SEEN.setdefault('buildings', {})[_i] = {'lv': _r['floors'], 'h': _r['h'], **{k: _r[k] for k in ('name',) if k in _r}, **SEEN.get('buildings', {}).get(_i, {})}
 PHOTO = read('fronts.json').get('buildings', {})
+HIGH = {}      # {house: the floor of its highest board on a photo}: it has at least this floor, whatever the height map says (it tends to be low)
+for q in read('boards_read.json').get('boards', []): HIGH[q['id']] = max(HIGH.get(q['id'], 0), q['floor'])
 TRACED = {i: p for i, p in read('traced.json').items() if i != '_'}      # buildings that no map has, from the height map (trace.py)
 
 
@@ -202,6 +204,7 @@ def make(b, styles, sizes, g, shares, round_about):
         elif style in ('temple', 'mosque'): h, lv = min(h if src != 'guess' else 6.4, 16), None
         else: h = max(s['groundH']+s['parapet'], h)
         h, lv = sizes.snap(h, lv, src if style not in ('canopy', 'tin_shed') else 'tag', style, s)
+        if HIGH.get(b['id'], 0) >= (lv or 99): lv = HIGH[b['id']]+1; h = max(h, city.height_of(lv, s)); src = 'dossier'
     if r.get('h'): h, src = r['h'], 'dossier'
     b['dos'] = {k: r[k] for k in ('name', 'lm') if r.get(k)}
     if b['id'] in MODELS: b['dos'].setdefault('lm', MODELS[b['id']])         # docs/research/landmarks/<id>.json says that a model draws it
@@ -225,7 +228,7 @@ def fits(own, seen, b, h):
     if own not in plain or own == seen: return own == seen
     if seen == 'mixed_shop': return h < 26
     if seen in ('house', 'villa'): return h < 13 and own != 'mixed_shop'
-    return own != 'mixed_shop' if seen == 'apt_balcony' else b['poly'].area > 120
+    return own != 'mixed_shop' if seen == 'apt_balcony' else b['poly'].area > 60
 
 
 MODELS = city.landmark_ids()      # {building: the landmark that draws it}
@@ -242,7 +245,7 @@ def main():
     city.log(len(bs), 'stand; left out', dict(sizes.out))
     tree = shapely.STRtree([b['poly'] for b in bs])
     shops, why = city.named_places()
-    shops = boards.add(shops, why)
+    shops = boards.add(boards.add(shops, why, HERE/'boards_read.json', 'r'), why)      # what a person read stands before what fronts.py read
     shops += open_names.places(shops, why)
     city.fronts(bs, tree, roads)
     city.attach(bs, tree, city.near_places(shops, open_names.crowds()))
