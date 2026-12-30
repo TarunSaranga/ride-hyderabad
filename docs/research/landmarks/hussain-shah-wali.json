@@ -1,0 +1,19 @@
+{
+ "id": "hussain-shah-wali",
+ "iouGate": false,
+ "osm": ["node/4472294393"],
+ "parts": [],
+ "facts": [
+  { "what": "Name and use", "value": "Dargah Hussain Shah Wali, tomb of a saint, at 17.4111, 78.3896", "evidence": "measured", "source": "https://www.openstreetmap.org/node/4472294393" },
+  { "what": "Built by", "value": "Abdullah Qutb Shah, for the saint Hussain Shah Wali, who died in 1620", "evidence": "measured", "source": "https://en.wikipedia.org/wiki/Hussain_Shah_Wali" },
+  { "what": "Place and size", "value": "No map outlines the tomb. The open height map of mid 2023 shows a block of about 12.5 by 13 m round x 708.8, z 2967.5, good to about 2 m", "evidence": "estimated", "source": "Open Buildings Temporal 2.5D (2023), https://sites.research.google/gr/open-buildings/temporal/" },
+  { "what": "Height of the crown of the dome", "value": 17.5, "unit": "m", "evidence": "estimated", "source": "the same height map: 16 to 19 m over the middle 8 m" },
+  { "what": "Corner minarets", "value": "Four, three of them seen: square foot, round shaft, a ring of small petals, a white bulb and a gilt tip. Their distances give a square of 12.75 m where the dome is 12.8 m wide", "evidence": "estimated", "source": "https://commons.wikimedia.org/wiki/File:Hazrat_Syed_Hussain_Shah_Wali_dargah,_Shaikpet_(August_2019).jpg" },
+  { "what": "Dome", "value": "White, smooth, a little wider above its foot, 1.0 times as wide as the block; stepped cap 2.4 m in radius; gilt finial about 2.5 m high", "evidence": "estimated", "source": "the same photo" },
+  { "what": "Petals round the foot of the dome", "value": 48, "evidence": "counted", "source": "the same photo: 7.5 degrees from one to the next in the middle of the visible half" },
+  { "what": "Parapet", "value": "About 1.2 m high, slim baluster shapes with gaps between them, a cornice below", "evidence": "counted", "source": "the same photo" },
+  { "what": "Direction", "value": "Square to the compass, like the houses round it", "evidence": "guess" },
+  { "what": "Walls below the parapet", "value": "Plain white, 6 m high", "evidence": "guess" }
+ ],
+ "unknown": ["Walls, doors and arches below the parapet; trees hide them in the only free photo", "The halls and the graveyard round the tomb", "Direction of the building to the degree"]
+}
