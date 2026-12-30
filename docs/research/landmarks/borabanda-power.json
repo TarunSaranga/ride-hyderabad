@@ -1,0 +1,49 @@
+{
+ "id": "borabanda-power",
+ "iouGate": false,
+ "osm": [
+  "way/243355835"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "29 towers of four lines of 132 kV in the section, two circuits each",
+   "value": 29,
+   "evidence": "measured",
+   "source": "OpenStreetMap ways 243008596, 243355862, 243355867, 747855233 and their power=tower nodes"
+  },
+  {
+   "what": "Form of a tower: bright steel lattice, three pairs of arms, strings of insulators that lie in the wires' direction at bends",
+   "value": 3,
+   "evidence": "counted",
+   "source": "Mapillary 961990721285320, 946962346135665, 1980299565468364, 538773310460893, 9 December 2019, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Height",
+   "value": 28,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "two pictures from 49 and 55 m away (29 and 27 m), field of view taken as 69 degrees"
+  },
+  {
+   "what": "Outlines of Erragadda Sub Station (220 kV) and of the small one at Rajeev Nagar",
+   "value": 2,
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/243355835 and 385117717"
+  },
+  {
+   "what": "Gantries, switches, transformers, gravel and wall inside the outlines",
+   "value": "the usual make-up of such yards",
+   "evidence": "guess"
+  },
+  {
+   "what": "How far the wires hang through",
+   "value": "7 m in a stretch of 250 m",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "buildings inside the yards",
+  "height of the single towers"
+ ]
+}

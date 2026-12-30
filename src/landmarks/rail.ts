@@ -51,16 +51,17 @@ export function railway(line: Line, id: string, name: string, o: { length?: numb
   const shape = (ctx: Ctx, s: number) => { const c = across(s), y = c.p.y - TOP - .012, side = (e: number, d: number): V3 => { const top = y - .12; for (let r = .2; r < 9; r += .4) { const p = c.at(e + d * r, 0), g = ctx.ground.base(p[0], p[2]); if (top - r / SLOPE <= g + .02) return [p[0], Math.min(top, g) - .12, p[2]] } const p = c.at(e + d * 9, 0); return [p[0], Math.min(top - 6, ctx.ground.base(p[0], p[2])) - .1, p[2]] }
     return [side(c.lo - BED, -1), c.at(c.lo - BED, y - .12), c.at(c.lo - BED + 1, y), c.at(c.hi + BED - 1, y), c.at(c.hi + BED, y - .12), side(c.hi + BED, 1)] }
   const ends = (a: number, b: number, step: number) => { const n = Math.max(1, Math.round((b - a) / step)); return Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n) }
-  function bank(m: Mesher, ctx: Ctx, a: number, b: number, step: number) {
+  function bank(m: Mesher, ctx: Ctx, a: number, b: number, step: number, far = false) {
     for (const [u, v] of solid(a, b)) { const S = ends(u, v, step), R = S.map(s => shape(ctx, s))
+      if (far) { for (let i = 1; i < R.length; i++) for (const [j, k] of [[0, 1], [1, 4], [4, 5]]) { const p = R[i - 1], q = R[i]; m.look(k - j > 1 ? stones : earth); m.quad(p[j], p[k], q[k], q[j], 0, S[i - 1], Math.hypot(p[k][0] - p[j][0], p[k][2] - p[j][2]), S[i]) } continue }
       for (let i = 1; i < R.length; i++) for (let j = 0; j < 5; j++) { const p = R[i - 1], q = R[i], w = Math.hypot(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1], p[j + 1][2] - p[j][2]); if (j === 0 || j === 4) { m.look(earth); m.quad(p[j], p[j + 1], q[j + 1], q[j], 0, S[i - 1], w, S[i]) } else { m.look(stones); const k = 6 /* stones of 4 to 6 cm: a sixth of the size of the wall texture */; m.quad(p[j], p[j + 1], q[j + 1], q[j], 0, S[i - 1] * k, w * k, S[i] * k) } }
       // Where a road passes below, the bank ends in a wall of concrete.
       for (const [e, r, d] of [[u, R[0], -1], [v, R[R.length - 1], 1]] as const) { const c = cuts.find(c => Math.abs((d < 0 ? c.b : c.a) - e) < .01); if (!c) continue; m.look(grey); const f = Math.min(c.floor, r[0][1], r[5][1]) - .8, foot = r.map(p => [p[0], f, p[2]] as V3); for (let j = 0; j < 5; j++) if (d < 0) m.quad(foot[j], foot[j + 1], r[j + 1], r[j]); else m.quad(foot[j + 1], foot[j], r[j], r[j + 1]) } }
   }
-  function decks(m: Mesher, a: number, b: number) {
+  function decks(m: Mesher, a: number, b: number, far = false) {
     for (const c of cuts) { if (c.s < a || c.s >= b) continue; const A = across(c.a - .3), B = across(c.b + .3), t = (k: typeof A, v: number, h: number) => k.at(v, k.p.y - TOP - .02 - h), lo = Math.min(A.lo, B.lo) - BED - .2, hi = Math.max(A.hi, B.hi) + BED + .2, d = .8
       m.look(grey); m.quad(t(A, hi, 0), t(B, hi, 0), t(B, lo, 0), t(A, lo, 0)); m.quad(t(A, lo, d), t(B, lo, d), t(B, hi, d), t(A, hi, d)); m.quad(t(A, hi, d), t(B, hi, d), t(B, hi, -.35), t(A, hi, -.35)); m.quad(t(B, lo, d), t(A, lo, d), t(A, lo, -.35), t(B, lo, -.35)); m.quad(t(B, hi - .2, 0), t(A, hi - .2, 0), t(A, hi - .2, -.35), t(B, hi - .2, -.35)); m.quad(t(A, lo + .2, 0), t(B, lo + .2, 0), t(B, lo + .2, -.35), t(A, lo + .2, -.35))
-      for (const v of [lo + .2, hi]) m.quad(t(A, v, -.35), t(B, v, -.35), t(B, v - .2, -.35), t(A, v - .2, -.35))
+      if (far) continue; for (const v of [lo + .2, hi]) m.quad(t(A, v, -.35), t(B, v, -.35), t(B, v - .2, -.35), t(A, v - .2, -.35))
       m.look(steel); for (const v of [lo + .1, hi - .1]) for (const h of [.85, 1.35]) m.bar(t(A, v, -h), t(B, v, -h), .03, .03, 5); for (const v of [lo + .1, hi - .1]) for (const k of [A, B]) m.bar(t(k, v, -.3), t(k, v, -1.37), .035, .035, 5) }
   }
   const part = (t: { q: Q }, a: number, b: number) => { const p = on(M, a), q = on(M, b), u = beside(t.q, p.x, p.z), v = beside(t.q, q.x, q.z); return Math.abs(u.v) > 60 && Math.abs(v.v) > 60 ? [] : piece(t.q, u.s, v.s) }
@@ -85,13 +86,13 @@ export function railway(line: Line, id: string, name: string, o: { length?: numb
       let last = P(0); for (let k = 1; k <= n; k++) { const p = P(k); m.bar(last[0], p[0], .012, .012, 3); m.bar(last[1], p[1], .012, .012, 3); if (k < n) m.bar(p[0], p[1], .007, .007, 3); last = p } }
   }
   function far(m: Mesher, ctx: Ctx, a: number, b: number) {
-    bank(m, ctx, a, b, 40); decks(m, a, b); for (const t of T) { const p = part(t, a, b).filter((_, i, q) => i % 4 === 0 || i === q.length - 1).map((s): V3 => [s.x, s.y + .01, s.z]); if (p.length < 2) continue; m.look({ col: 0x8d8a85, metal: .5, rough: .4, age: .3 }); for (const d of [-HALF, HALF]) m.sweep(p, [[d - .04, 0], [d + .04, 0]], false) }
-    m.look(steel); for (const s of STAND) if (s >= a && s < b) for (const { v, c } of posts(s)) { const [x, , z] = c.at(v, 0); m.box(x, c.p.y - .4, z, .2, 7.9, .3) }
+    bank(m, ctx, a, b, 80, true); decks(m, a, b, true) // no rails: from 300 m on one is a quarter of a pixel wide
+    m.look(steel); for (const s of STAND) if (s >= a && s < b) for (const { v, c } of posts(s)) { const [x, , z] = c.at(v, 0); m.bar([x, c.p.y - .4, z], [x, c.p.y + 7.5, z], .15, .15, 3) }
   }
   function solids(s: Solids, ctx: Ctx, a: number, b: number) {
     for (const [u, v] of solid(a, b)) { const S = ends(u, v, 10), R = S.map(k => shape(ctx, k)); /* the last ones at the edge of the map stand beyond it */ for (let i = 1; i < R.length; i++) for (const [f, e] of [[0, 1], [5, 4]]) { const w = (r: V3[]) => { const k = Math.min(1, .45 / Math.max(.45, r[e][1] - r[f][1])); return [r[f][0] + (r[e][0] - r[f][0]) * k, r[f][2] + (r[e][2] - r[f][2]) * k] as const }, p = w(R[i - 1]), q = w(R[i]); if (inside(...p) && inside(...q)) s.addWall(...p, ...q, Math.min(R[i - 1][f][1], R[i][f][1]) - 1, Math.max(R[i - 1][e][1], R[i][e][1]) + .3) }
       for (const [e, r] of [[u, R[0]], [v, R[R.length - 1]]] as const) if (cuts.some(c => Math.abs(c.a - e) < .01 || Math.abs(c.b - e) < .01)) s.addWall(r[0][0], r[0][2], r[5][0], r[5][2], Math.min(r[0][1], r[5][1]) - 4, r[2][1]) }
-    for (const k of STAND) if (k >= a && k < b) for (const { v, c } of posts(k)) { const [x, , z] = c.at(v, 0); s.addCircle(x, z, .4, c.p.y - 3, c.p.y + 7) }
+    for (const k of STAND) if (k >= a && k < b) for (const { v, c } of posts(k)) { const [x, , z] = c.at(v, 0); if (inside(x, z)) s.addCircle(x, z, .4, c.p.y - 3, c.p.y + 7) }
   }
   const n = Math.ceil(END / (o.length ?? 330)), each: Landmark[] = Array.from({ length: n }, (_, i) => {
     const a = END * i / n, b = END * (i + 1) / n, p = on(M, (a + b) / 2), at: [number, number] = [Math.round(p.x), Math.round(p.z)]

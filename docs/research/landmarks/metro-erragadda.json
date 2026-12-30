@@ -1,0 +1,71 @@
+{
+ "id": "metro-erragadda",
+ "note": "Model: src/landmarks/metro-stations/erragadda.ts. Kept apart from metro-stations.json, whose stations set the levels of HITEC City's part of the Blue Line.",
+ "osm": [
+  "way/635386181"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Middle line of the box: (5336.25, -2193.05) to (5391.75, -2062.40), 141.9 m long",
+   "value": 141.9,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/635386181"
+  },
+  {
+   "what": "Two foot bridges across the highway, four stairs, two escalators, two lifts and where they stand",
+   "value": 8,
+   "evidence": "measured",
+   "source": "OpenStreetMap ways 1480572423 to 1480572438 and the two lifts beside them, +-1.5 m"
+  },
+  {
+   "what": "Frames of concrete round the bridges with a roof slab over the way, columns at the kerb",
+   "value": 4,
+   "evidence": "counted",
+   "source": "Mapillary GZUyDJ8sSbG6xIOR_r2mzw (30 August 2018), 3ds3VV3CRmKGBcmGYf-SQA (30 August 2018), 0ccpgwsvfy4ymqwrylahp0 (11 February 2020), u3IXA6VDFQHhOY2xE8Jwbf (14 July 2025), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Roofs of the stairs: grey sheet in half rounds, one arch for each flight on the north-east stair",
+   "value": 4,
+   "evidence": "counted",
+   "source": "Mapillary GZUyDJ8sSbG6xIOR_r2mzw (30 August 2018), 3ds3VV3CRmKGBcmGYf-SQA (30 August 2018), 0ccpgwsvfy4ymqwrylahp0 (11 February 2020), u3IXA6VDFQHhOY2xE8Jwbf (14 July 2025), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Numbers on the piers: A 950 and A 951 from north to south, on the sides that the traffic passes",
+   "value": 2,
+   "evidence": "measured",
+   "source": "Mapillary 3969405086505270, 11 February 2020"
+  },
+  {
+   "what": "Name on the end walls in Telugu, Hindi, English and Urdu, badge above it, a tall board under the girder",
+   "value": 4,
+   "evidence": "counted",
+   "source": "Mapillary GZUyDJ8sSbG6xIOR_r2mzw (30 August 2018), 3ds3VV3CRmKGBcmGYf-SQA (30 August 2018), 0ccpgwsvfy4ymqwrylahp0 (11 February 2020), u3IXA6VDFQHhOY2xE8Jwbf (14 July 2025), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "White drum of a telephone mast on the north-west bridge",
+   "value": 1,
+   "evidence": "counted",
+   "source": "Mapillary GZUyDJ8sSbG6xIOR_r2mzw (30 August 2018), 3ds3VV3CRmKGBcmGYf-SQA (30 August 2018), 0ccpgwsvfy4ymqwrylahp0 (11 February 2020), u3IXA6VDFQHhOY2xE8Jwbf (14 July 2025), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Rails above the street",
+   "value": "15 m",
+   "evidence": "guess",
+   "source": "as at the stations of the Blue Line"
+  }
+ ],
+ "guess": [
+  "how deep the beams are and how high the roof slab lies",
+  "the stairs' distance from the road +-1.5 m",
+  "right halves of the end walls",
+  "number of landings",
+  "which pier is A 949: from the angle to A 950 in one picture, +-1",
+  "number of trains"
+ ],
+ "unknown": [
+  "shops and advertising in the station today",
+  "lights at night"
+ ]
+}
