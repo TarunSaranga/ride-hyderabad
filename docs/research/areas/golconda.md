@@ -27,6 +27,7 @@ No photo is in the game.
 - **Outer wall** (`golconda-wall`): 11.6 km from bastion to bastion with Fateh, Mecca, Banjara and Moti Darwaza, Petla Burj and Naya Qila. Where the map draws wall and road into each other (both are good to about 2 m) the wall stands aside: at 14 corners, by up to 2.8 m (`pipeline/golconda/wall.py`).
 - **Tombs** (`golconda-tombs`): twelve tombs with their own measures, 27 small ones and mosques, the hammam, Badi Baoli cut into the ground, the tomb without a roof.
 - **Deccan Park** (`deccan-park`): the wall and green fence with bougainvillea along the road, two gates, the arch with the park's name, the grassy mount. The conference hall, the pools and the toy train of 1997 to 2017 are gone on the height map of 2023, and so they are here.
+- **Bapu Ghat** (`bapu-ghat`, added on 2026-12-30 with Langar Houz): the Gandhi memorial at the east border. White dome under four concrete arches, terrace with grass slopes, sunk entrance, west wing with latticed windows, railing along the road. Measured from 30 street photos of June and July 2020: 18 frames of four drives were solved together, with 2.6 pixels left over. Three outlines that machines had drawn there are gone (`ids.ts`, `readings.json`).
 - **Lawns of the citadel** before and behind the Balahisar gate, before the armoury and in the court of the Taramati Mosque, with clipped cones, hedges and walks of concrete blocks, as on photos of 2012 to 2023 (`local.py`, `streets.json`).
 - **Trees of the parks**: in the tomb park, the courts of the citadel and Deccan Park only those trees stand that the height map shows (`"lawns"` in `streets.json`).
 - **Park ways** are paved with stone and carry no cars (`src/traffic/shut.ts`).
@@ -54,6 +55,9 @@ Deccan Park:
 - The mount is a round hill, 15 m above the dry basin. The papers give 50 feet, the height map shows only where it stands.
 - That the ground before the park is paved.
 
+Bapu Ghat:
+- The south side, the foot of the covered stair in the east and the places of the garden lamps. The turn of the plan is right to about 4 degrees.
+
 Everywhere else:
 - The bridge over the Musi at Langar Houz: one laser point lies on its deck. It is level from its middle on and falls to Chevella Road.
 - The edges of the citadel's lawns and every single hedge and bush there.
@@ -66,6 +70,7 @@ Everywhere else:
 - The **moat** before the outer wall, guns on the bastions, guard rooms and stairs inside them.
 - The insides of the tombs, pipes and basins of the water works, walls and stairs on the overgrown south slope.
 - The inner gate and the court behind Fateh Darwaza.
+- Bapu Ghat's statue of Gandhi in meditation, its wall of pictures and the stepwell: no open map or photo shows where they stand.
 - Which building is the camel stable, Bhagmati's palace or Dad Mahal: the boards on the spot use other names than the map.
 - Shop boards as painted: names come from open data, the rest are invented by the rule in CLAUDE.md. Photos of the lanes from 2023 or later are missing on Mapillary and KartaView.
 - Blue tarpaulins and fruit carts on the south side of Chevella Road (x 2940 to 3040), the planters in its divider, seen in 2020.

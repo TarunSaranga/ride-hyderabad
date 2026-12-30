@@ -15,8 +15,9 @@ STONES = ['v0802957dcd', 'v8772ed8d28', 'v05c9f332b0', 'v601193e9f2', 'vdc323d32
 WALLED = ['v9bed4c8859', 'v9edcf6ce2b', 'v8ae0040245']
 # ruins and courts whose models have walls but no roof: the game would leave the plain house standing in them (src/build/claims.ts asks for 60 % of the plan)
 PUMP = ['s2983x7155']      # src/landmarks/petrol-stations draws it
+GHAT = ['s3230x7238', 'vf48af55368', 'vec15c80b01']      # src/landmarks/bapu-ghat draws it
 RUINS = [f'w{i}' for i in (499710476, 357622437, 500257374, 357623164, 499710478, 357622653, 357623043, 357622526, 500257370, 766063236, 357623013, 933350843)]
 no = unary_union([l.buffer(7) for l in W] + [CITADEL] + clear); T = {k: Polygon(v) for k, v in json.load(open('pipeline/golconda/traced.json')).items() if k != '_'}
 gone = sorted(k for k, p in T.items() if p.buffer(0).intersection(no).area > .15 * p.area)
 f = 'pipeline/golconda/readings.json'; d = json.load(open(f)) if os.path.exists(f) else {'_': 'gone: outlines traced from the height map that are walls, bastions, tombs or palaces (pipeline/golconda/gone.py); the models in src/landmarks/golconda-* draw them.'}
-d['gone'] = gone + PARK + STONES + WALLED + RUINS + PUMP; json.dump(d, open(f, 'w'), indent=1); print(len(gone), 'of', len(T), 'are no houses')
+d['gone'] = gone + PARK + STONES + WALLED + RUINS + PUMP + GHAT; json.dump(d, open(f, 'w'), indent=1); print(len(gone), 'of', len(T), 'are no houses')
