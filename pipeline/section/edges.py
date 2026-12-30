@@ -12,6 +12,7 @@ edges.json, all optional, is used by the ground (ground_polys.py, ground_paint.p
   "old"    [name of a road]           main roads with light, worn, patched tarmac and no lines on it
   "green"  [name of a road]           main roads with grass or a hedge right behind the kerb, such as an expressway and its service roads: no bare earth, no posts with cables
   "share"  {class of road: share}     how much of the other roads' edges have a footpath (default: SHARE)
+  "roads"  {name of a road: share}    the same for one main road, where photos along it were counted but do not tell every piece
   "earth"  metres                     how far the bare earth reaches where there is no footpath (default: EARTH)
 
 guess: roads without a photo are like those with one. The camera is 1.25 m above the road (the four longest drives in Manikonda fit best with 1.2 to 1.5 m)."""
@@ -43,6 +44,11 @@ def footpaths():
 def missing(rule):
     """The share of each class of road that has no footpath, where nobody has looked."""
     return {**rule, **{k: 1 - v for k, v in {**SHARE, **KNOWN.get('share', {})}.items()}}
+
+
+def bare(e, rule):
+    """The share of this road's edges without a footpath; rule: by class of road, from missing()."""
+    s = KNOWN.get('roads', {}).get(e['name']); return rule[e['cls']] if s is None else 1 - s
 
 
 def old(e):

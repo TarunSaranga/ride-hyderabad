@@ -1,0 +1,231 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). by: who else has these words: text, a second reader on the same picture; twice, a photo of another day; list, the open list of places. Boards read by a person (boards.json) win.",
+"boards": [
+{
+"id": "s-2419x-208",
+"x": -2413.78,
+"z": -211.35,
+"name": "SBI Life Insurance Co",
+"trade": "bank",
+"floor": 2,
+"wide": 2.4,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s-2730x-1197",
+"x": -2733.84,
+"z": -1195.73,
+"name": "Tea Time",
+"trade": "tea",
+"floor": 0,
+"wide": 2.0,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "s-2829x-1205",
+"x": -2828.5,
+"z": -1197.5,
+"name": "Marsala Food Company",
+"trade": "restaurant",
+"floor": 0,
+"seen": "2020-02",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v21fe78851a",
+"x": -2715.62,
+"z": -1195.66,
+"name": "Bandi Chai",
+"trade": "tea",
+"floor": 1,
+"wide": 1.6,
+"seen": "2025-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356021388",
+"x": -2770.45,
+"z": -1367.63,
+"name": "Bombay Juice Express",
+"trade": "juice",
+"floor": 1,
+"wide": 8.1,
+"seen": "2026-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356021470",
+"x": -2703.01,
+"z": -1250.35,
+"name": "Sri Lakshmi Juice Point",
+"trade": "juice",
+"floor": 0,
+"wide": 4.3,
+"seen": "2026-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356021504",
+"x": -2715.89,
+"z": -1288.82,
+"name": "Men's PG Monthly Basis",
+"trade": "hostel",
+"floor": 0,
+"wide": 5.5,
+"seen": "2026-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356021527",
+"x": -2855.73,
+"z": -1196.3,
+"name": "Manea The Salon",
+"trade": "salon",
+"floor": 2,
+"wide": 6.0,
+"seen": "2025-04",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356021530",
+"x": -2756.0,
+"z": -1222.0,
+"name": "Chai Kaburlu",
+"trade": "tea",
+"floor": 0,
+"wide": 2.4,
+"seen": "2026-11",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356454436",
+"x": -2447.11,
+"z": -371.82,
+"name": "SBI",
+"trade": "bank",
+"floor": 1,
+"wide": 1.6,
+"seen": "2020-03",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w411918594",
+"x": -2572.15,
+"z": -377.1,
+"name": "Karme Salon",
+"trade": "salon",
+"floor": 0,
+"seen": "2025-08",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w416982272",
+"x": -2947.99,
+"z": -1197.7,
+"name": "The Juice Cafe & Mocktails",
+"trade": "cafe",
+"floor": 0,
+"wide": 5.0,
+"seen": "2025-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w416982272",
+"x": -2951.14,
+"z": -1199.01,
+"name": "Momos Delight",
+"trade": "biryani",
+"floor": 0,
+"wide": 1.9,
+"seen": "2025-04",
+"by": [
+"text",
+"twice",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w626343236",
+"x": -2533.0,
+"z": -729.47,
+"name": "Women's Hostel",
+"trade": "hostel",
+"floor": 1,
+"wide": 4.1,
+"seen": "2025-08",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w626343236",
+"x": -2537.24,
+"z": -719.48,
+"name": "PG For Women",
+"trade": "hostel",
+"floor": 0,
+"wide": 3.1,
+"seen": "2025-08",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w793166317",
+"x": -3067.56,
+"z": -2471.08,
+"name": "Parag Mobile",
+"trade": "mobile",
+"floor": 0,
+"wide": 2.3,
+"seen": "2024-10",
+"by": [
+"text"
+],
+"sure": "yes"
+}
+]
+}

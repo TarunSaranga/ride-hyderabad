@@ -108,8 +108,8 @@ def level(address):
 
 
 def one(a, b):
-    """Zero 40, Zero40 Brewing"""
-    a, b = sorted((fold(a).replace(' ', ''), fold(b).replace(' ', '')), key=len); return len(a) > 4 and b.startswith(a)
+    """Zero 40, Zero40 Brewing; Chef's Bakers, Chef Bakers"""
+    a, b = sorted((''.join(w.rstrip('s') for w in fold(n).split()) for n in (a, b)), key=len); return len(a) > 4 and b.startswith(a)
 
 
 def alike(a, b): return a == b or any(a in s and b in s for s in SAME)

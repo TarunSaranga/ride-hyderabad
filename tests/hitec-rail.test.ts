@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { loadWorld } from './ride-world.ts'
 import type { Ctx } from '../src/core/types.ts'
-const { ground } = await loadWorld(), ctx = { ground, params: new URLSearchParams() } as unknown as Ctx
+const { ground } = await loadWorld({ solids: false }), ctx = { ground, params: new URLSearchParams() } as unknown as Ctx
 const { Mesher } = await import('../src/core/mesh.ts'), { each } = await import('../src/landmarks/hitec-rail/index.ts'), site = await import('../src/landmarks/hitec-rail/site.ts'), track = await import('../src/landmarks/hitec-rail/track.ts')
 const build = (l: (typeof each)[number], parts: readonly unknown[]) => {
   const m = new Mesher(), y = ground.base(...l.at); for (const p of parts) if (p) (p as (m: InstanceType<typeof Mesher>, c: Ctx, y: number) => void)(m, ctx, y)
