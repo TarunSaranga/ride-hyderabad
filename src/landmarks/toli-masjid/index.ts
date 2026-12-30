@@ -22,7 +22,7 @@ const inside = (f: Part): Part => (m, c, y) => { m.push().turn(TURN); f(m, c, y)
 /** The recesses in the terrace for the steps: middle along the edge, half their width, how far in. */
 const STEPS = { e: [0, 2.0, 2.7], n: [-2.6, 1.7, 2.4], s: [-12.4, 1.7, 2.4] } as const
 const terrace: Part = m => {
-  const [ec, ew, ed] = STEPS.e, [nc, nw, nd] = STEPS.n, [sc, sw, sd] = STEPS.s, slab = (x0: number, x1: number, z0: number, z1: number) => { const x = (x0 + x1) / 2, z = (z0 + z1) / 2; m.look({ tex: TEX.stone_rubble, col: 0xa79e8e, rough: 0.95, bump: 0.6, age: 0.6 }).box(x, -2.5, z, x1 - x0, 2.42 + YARD, z1 - z0, 'bt'); m.look({ tex: TEX.granite_clad, col: 0xaaa294, rough: 0.8, age: 0.6 }).box(x, YARD - 0.08, z, x1 - x0, 0.08, z1 - z0, 'b') }
+  const [ec, ew, ed] = STEPS.e, [nc, nw, nd] = STEPS.n, [sc, sw, sd] = STEPS.s, slab = (x0: number, x1: number, z0: number, z1: number) => { const x = (x0 + x1) / 2, z = (z0 + z1) / 2; m.look({ tex: TEX.stone_rubble, col: 0xa79e8e, rough: 0.95, bump: 0.6, age: 0.6 }).box(x, -2.5, z, x1 - x0, 2.42 + YARD, z1 - z0, 'bt'); m.look({ tex: TEX.footpath_tile, col: 0x8d8679, rough: 0.9, age: 0.7 }).box(x, YARD - 0.08, z, x1 - x0, 0.08, z1 - z0, 'b') }
   slab(N, ec - ew, E, E + ed); slab(ec + ew, S, E, E + ed); slab(N, S, E + ed, Math.min(nc - nw, sc - sw)); slab(N, S - sd, sc - sw, sc + sw); slab(N, S, sc + sw, nc - nw); slab(N + nd, S, nc - nw, nc + nw); slab(N, S, nc + nw, B)
   const n = 6, h = YARD / n; stone(m, 0xa39b8d, 0.8)
   for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, up = h * (i + 1); m.box(ec, -1, E + ed * t, 2 * ew, 1 + up - 0.001 * i, ed / n + 0.01, 'bs').box(N + nd * t, -1, nc, nd / n + 0.01, 1 + up, 2 * nw, 'b').box(S - sd * t, -1, sc, sd / n + 0.01, 1 + up, 2 * sw, 'b') }
