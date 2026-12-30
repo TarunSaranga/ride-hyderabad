@@ -20,7 +20,7 @@ function floor(m: Mesher, ctx: Ctx, A: P, B: P, z0: number, z1: number, lift: nu
 }
 export function yards(m: Mesher, ctx: Ctx) {
   // west side: grey and red pavers before Pakwan Grand and the bank, worn concrete before Shah Ghouse
-  m.look({ tex: TEX.paver_zigzag, col: 0xb7aca4, rough: 0.9, age: 0.6 }); floor(m, ctx, PAK[0], PAK[1], 0.42, 8.4, 0.075); floor(m, ctx, ICICI[0], ICICI[1], 0.42, 7.4, 0.075); m.look({ tex: TEX.concrete_road, col: 0xb1aca2, rough: 0.9, age: 0.8 }); floor(m, ctx, SHAH[0], SHAH[1], 0.42, 6.4, 0.075)
+  m.look({ tex: TEX.paver_zigzag, col: 0xb7aca4, rough: 0.9, age: 0.6 }); floor(m, ctx, PAK[0], PAK[1], 0.42, 7.4, 0.075); floor(m, ctx, ICICI[0], ICICI[1], 0.42, 7.4, 0.075); m.look({ tex: TEX.concrete_road, col: 0xb1aca2, rough: 0.9, age: 0.8 }); floor(m, ctx, SHAH[0], SHAH[1], 0.42, 6.4, 0.075)
   // east side: every shop has laid its own piece
   const T = [[TEX.concrete, 0xaaa59b], [TEX.footpath_tile, 0xa79f93], [TEX.paver_zigzag, 0xa1938a], [TEX.concrete_road, 0xa8a297]] as const
   HOUSES.forEach((h, i) => { if (h.kind === 4) return; const f = floorOf(ctx, h, i + 1), t = T[(i * 7 + 1) % 4]; m.look({ tex: t[0], col: t[1], rough: 0.92, age: 0.8 }); floor(m, ctx, f.A, f.B, h.kind === 5 ? 0.02 : 0.42, h.kind === 5 ? 3 : 4.6 + (i % 3) * 0.5, 0.075) })
@@ -34,7 +34,7 @@ function plotOf(h: typeof HOUSES[number]) { return plot(h.a, h.b, h.deep) }
 /** Between Chetak's house and the low showroom north of it, and between that and TVS: closed towards the waste ground. */
 export const WALLS: readonly (readonly [P, P])[] = [[along(HOUSES[6].a, HOUSES[6].b, dist(HOUSES[6].a, HOUSES[6].b) + 0.3), along(HOUSES[7].a, HOUSES[7].b, -0.3)], [along(PAK[0], PAK[3], 0, -0.4), along(PAK[0], PAK[3], 10, -0.4)]]
 /** Lamps on the forecourts, and one before the tea stall. */
-export const POLES: readonly P[] = [along(PAK[0], PAK[1], 11.6, 7.2), along(ICICI[0], ICICI[1], 14, 6.6), along(SHAH[0], SHAH[1], 14, 5.8), along(SHAH[0], SHAH[1], 42, 5.8), along(R[3][2], R[3][3], 6, 4.4), along(R[8][2], R[8][3], 8, 4.4), along(R[17][2], R[17][3], 9, 4.2)]
+export const POLES: readonly P[] = [along(PAK[0], PAK[1], 11.6, 6.6), along(ICICI[0], ICICI[1], 14, 6.6), along(SHAH[0], SHAH[1], 14, 5.8), along(SHAH[0], SHAH[1], 42, 5.8), along(R[3][2], R[3][3], 6, 4.4), along(R[8][2], R[8][3], 8, 4.4), along(R[17][2], R[17][3], 9, 4.2)]
 export function lamps(m: Mesher, ctx: Ctx) {
   for (const p of POLES) { const g = ground(ctx, p); m.look({ tex: TEX.concrete, col: 0x9b968c, rough: 0.9 }).box(p[0], g - 0.2, p[1], 0.4, 0.45, 0.4, 'b'); m.look({ tex: TEX.galvanised, col: 0x596064, rough: 0.5, metal: 0.5, age: 0.4 }); m.bar([p[0], g + 0.2, p[1]], [p[0], g + 4.7, p[1]], 0.055, 0.04, 6); for (const s of [-1, 1]) { m.bar([p[0], g + 4.6, p[1]], [p[0] + s * 0.75, g + 4.85, p[1]], 0.025, 0.025, 4); m.look({ col: 0xdfe3e2, rough: 0.4, glow: 1 }).box(p[0] + s * 0.9, g + 4.8, p[1], 0.5, 0.07, 0.2, ''); m.look({ tex: TEX.galvanised, col: 0x596064, rough: 0.5, metal: 0.5, age: 0.4 }) } }
 }

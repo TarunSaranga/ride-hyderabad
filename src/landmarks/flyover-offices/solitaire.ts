@@ -71,7 +71,7 @@ export const solPergola = (m: Mesher) => row(m, () => {
  * CtrlS, "Pioneer Towers" on the map: dark end wall with level ribbons; the road front leans out and is a patchwork of glass strips. It stands 7 m further along the road than the mapped outline:
  * the aerial picture 08 (camera solved on 11 corners up to 700 m apart) gives 81.7 to 116 m, the height raster of 2023 the same, and the street frames fit it too. Behind the tall front block lies a lower roof.
  */
-const cx0 = 82, cx1 = 117.3, cb = -51.2, /** rear of the tall block */ cm = -25.2, cg = 30.1, cf = 31.12, ct = 66.6, FOOT = 1, LEAN = 3.3 // z of the front at the ground and at the top, measured in three frames
+const cx0 = 81, cx1 = 115.2, /** the lower rear part ends sooner: the lane that runs round the house needs the room */ cr = 112.6, cb = -49.4, /** rear of the tall block */ cm = -25.2, cg = 30.1, cf = 31.12, ct = 66.6, FOOT = 1, LEAN = 3.3 // z of the front at the ground and at the top, measured in three frames
 /** Storeys of the end walls, the parapet and the sheet of the lower rear part. */
 const F2 = 3.32, r0 = 65 - F2 * 9, LOW = 7, rt = r0 - 1.55 + F2 * LOW + 0.4, rl = rt - 0.9, GREYP = paint(TEX.acp, 0x565b5f, { metal: 0.25, rough: 0.5 })
 const zf = (y: number) => FOOT + (LEAN - FOOT) * (y - cg) / (ct - cg)
@@ -96,10 +96,10 @@ export const ctrlSides = (m: Mesher) => row(m, () => {
     // the wedge between the plumb line and the leaning front
     GREYP(m); const s = wedge ? L : 0, d = wedge ? 1 : -1, p = [m.v(s, cg, 0, 0, 0, 1, 0, 0), m.v(s + d * (LEAN - FOOT), ct, 0, 0, 0, 1, 2, 30), m.v(s, ct, 0, 0, 0, 1, 0, 30)]; wedge ? m.tri(p[0], p[1], p[2]) : m.tri(p[0], p[2], p[1])
   })
-  side([cx0, cm], [cx0, FOOT], 1, 10, ct); side([cx1, FOOT], [cx1, cm], 0, 10, ct); side([cx0, cb], [cx0, cm], 2, LOW, rt); side([cx1, cm], [cx1, cb], 2, LOW, rt)
-  on(m, [cx1, cb], [cx0, cb], L => { holes(m, paint(TEX.plaster, 0xb9b8b2, { age: 0.5 }), (j, i) => pane('grey', 780 + j + i, 0.3, office), 0, L, cg - 0.6, rt, span(4, L - 4, 6).map(x => [x - 0.8, x + 0.8] as const), rows(36, F2, LOW - 1, 1.4), 0.2, (i, j) => (i * 5 + j * 3) % 4 === 0) })
+  side([cx0, cm], [cx0, FOOT], 1, 10, ct); side([cx1, FOOT], [cx1, cm], 0, 10, ct); side([cx0, cb], [cx0, cm], 2, LOW, rt); side([cr, cm], [cr, cb], 2, LOW, rt)
+  on(m, [cr, cb], [cx0, cb], L => { holes(m, paint(TEX.plaster, 0xb9b8b2, { age: 0.5 }), (j, i) => pane('grey', 780 + j + i, 0.3, office), 0, L, cg - 0.6, rt, span(4, L - 4, 6).map(x => [x - 0.8, x + 0.8] as const), rows(36, F2, LOW - 1, 1.4), 0.2, (i, j) => (i * 5 + j * 3) % 4 === 0) })
   // rear of the tall block over the lower roof: dark sheet with single light strips, each storey shifted against the one below
-  on(m, [cx1, cm], [cx0, cm], L => { paint(TEX.acp, 0x3c464b, { rough: 0.5, metal: 0.25, age: 0.35 })(m); face(m, 0, L, rl, ct - 0.75); if (!full) return; for (let k = 0; k < 3; k++) for (let i = 0; i < 4; i++) { const x = 1.6 + i * 8.6 + (k * 3.7) % 6; if (x + 4 > L) continue; pane('grey', 790 + k * 4 + i, 0.5, office)(m); block(m, x, x + 4, rl + 1.9 + k * F2, rl + 2.5 + k * F2, 0, 0.05, 'n') } })
+  on(m, [cx1, cm], [cx0, cm], L => { paint(TEX.acp, 0x3c464b, { rough: 0.5, metal: 0.25, age: 0.35 })(m); face(m, 0, L, rl, ct - 0.75); face(m, 0, cx1 - cr, cg - 0.6, rl); if (!full) return; for (let k = 0; k < 3; k++) for (let i = 0; i < 4; i++) { const x = 1.6 + i * 8.6 + (k * 3.7) % 6; if (x + 4 > L) continue; pane('grey', 790 + k * 4 + i, 0.5, office)(m); block(m, x, x + 4, rl + 1.9 + k * F2, rl + 2.5 + k * F2, 0, 0.05, 'n') } })
 })
 export const ctrlRoof = (m: Mesher) => row(m, () => {
   const old = paint(TEX.concrete, 0xa39f94, { age: 0.75 }), blue = paint(TEX.acp, 0x2f4f86, { rough: 0.5, age: 0.4 }), edge = paint(TEX.acp, 0x5a6164, { metal: 0.3, rough: 0.5 }), zs = -7.8, y1 = 69.8, ys = ct - 0.75, zr = -10.6, xr = cx1 - 3.1, slabY = ct - 0.2
@@ -114,7 +114,7 @@ export const ctrlRoof = (m: Mesher) => row(m, () => {
   old(m); block(m, A + 0.25, xr, ys, slabY, cm + 0.3, zr, 'b'); edge(m); block(m, cx1 - 0.3, cx1, ys, ct + 0.55, cm, zs, 'b'); block(m, cx0, cx0 + 0.27, ys, ct + 0.2, cm, zs, 'b'); block(m, cx0 + 0.27, cx1 - 0.3, ys, ct + 0.35, cm, cm + 0.3, 'bew')
   if (full) {
     plain(0x4b545c, 0.6, 0.3)(m); for (const x of span(cx0 + 0.8, cx1 - 0.8, 18)) block(m, x - 0.1, x + 0.1, ys, y1 - 0.1, zs - 0.16, zs, 'bs'); paint(TEX.plaster, 0xd3d6d8, { age: 0.4 })(m); for (const x of span(cx0 + 1.6, cx1 - 1.6, 21)) block(m, x - 0.36, x + 0.36, ys, ys + 0.3, zs - 1, zs - 0.4); for (let i = 0; i < 6; i++) block(m, xr + 0.5, xr + 1.1, ys, ys + 0.3, zr - 1.6 - i * 2.2, zr - 1 - i * 2.2)
-    old(m); block(m, 107, 111, slabY, slabY + 0.75, -13.4, -12); paint(TEX.sheet, 0xa9bcc4, { rough: 0.5, age: 0.4 })(m); block(m, 106.4, 109, slabY + 0.2, slabY + 1.7, -20, -18.2, ''); DARK(m); block(m, 109.7, 110.6, slabY, slabY + 1.2, -19.6, -18.7); paint(TEX.plaster, 0xbcb8ad, { age: 0.6 })(m); for (const [x, z] of [[112.4, -15], [112.9, -22.4], [105.6, -16.2], [110, -23.4]]) block(m, x - 0.35, x + 0.35, slabY, slabY + 0.5, z - 0.35, z + 0.35)
+    old(m); block(m, 107, 111, slabY, slabY + 0.75, -13.4, -12); paint(TEX.sheet, 0xa9bcc4, { rough: 0.5, age: 0.4 })(m); block(m, 106.4, 109, slabY + 0.2, slabY + 1.7, -20, -18.2, ''); DARK(m); block(m, 109.7, 110.6, slabY, slabY + 1.2, -19.6, -18.7); paint(TEX.plaster, 0xbcb8ad, { age: 0.6 })(m); for (const [x, z] of [[111.5, -15], [111.6, -22.4], [105.6, -16.2], [110, -23.4]]) block(m, x - 0.35, x + 0.35, slabY, slabY + 0.5, z - 0.35, z + 0.35)
   }
   // two big pale green coolers, one fan each, with orange-brown pipes on both sides
   const c = slabY + 3.5; for (const z of [-15.8, -22.4]) {
@@ -125,6 +125,6 @@ export const ctrlRoof = (m: Mesher) => row(m, () => {
   // the Solitaire end, half hidden in the picture: pump sets between the pipes. guess: their number
   if (full) plain(0x3f7f6c, 0.5)(m); if (full) for (const z of [-14, -18, -22]) block(m, 86, 88.4, slabY, slabY + 1.3, z - 0.6, z + 0.6)
   // the lower rear roof under dark ribbed sheet, with a coping
-  paint(TEX.sheet, 0x55595a, { rough: 0.65, metal: 0.2, age: 0.6 })(m); m.quad([cx0 + 0.25, rl, cm], [cx1 - 0.25, rl, cm], [cx1 - 0.25, rl, cb + 0.25], [cx0 + 0.25, rl, cb + 0.25]); edge(m)
-  block(m, cx0, cx0 + 0.25, rl - 0.1, rt, cb, cm, 'bw'); block(m, cx1 - 0.25, cx1, rl - 0.1, rt, cb, cm, 'be'); block(m, cx0 + 0.25, cx1 - 0.25, rl - 0.1, rt, cb, cb + 0.25, 'bnew'); if (full) { paint(TEX.zinc, 0x9da19f, { age: 0.5 })(m); for (const z of span(cm - 2, cb + 2, 14)) block(m, cx0 + 0.6, cx1 - 0.6, rl, rl + 0.16, z - 0.09, z + 0.09, 'bew') }
+  paint(TEX.sheet, 0x55595a, { rough: 0.65, metal: 0.2, age: 0.6 })(m); m.quad([cx0 + 0.25, rl, cm], [cr - 0.25, rl, cm], [cr - 0.25, rl, cb + 0.25], [cx0 + 0.25, rl, cb + 0.25]); edge(m)
+  block(m, cx0, cx0 + 0.25, rl - 0.1, rt, cb, cm, 'bw'); block(m, cr - 0.25, cr, rl - 0.1, rt, cb, cm, 'be'); block(m, cx0 + 0.25, cr - 0.25, rl - 0.1, rt, cb, cb + 0.25, 'bnew'); if (full) { paint(TEX.zinc, 0x9da19f, { age: 0.5 })(m); for (const z of span(cm - 2, cb + 2, 14)) block(m, cx0 + 0.6, cr - 0.6, rl, rl + 0.16, z - 0.09, z + 0.09, 'bew') }
 })

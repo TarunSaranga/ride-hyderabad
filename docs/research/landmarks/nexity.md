@@ -31,4 +31,4 @@ Between Knowledge City Road and Kandukuri Road. Code: `src/landmarks/nexity/`. N
 End of the grey field on the rear walls of towers 10 and 30, the three lower ledges round tower 20's north corner, shrubs in the beds, depth of the ramps (our ground has no hole: a dark face closes them), length of the garden wall, number of tents, kinds and heights of trees except the foxtail palms, which storeys are lit.
 
 ## Known faults
-Our ground slopes up to 5 m under each tower, the real forecourts are level: shopfronts step with the ground. The north corner of Palladium touches the edge of the service lane by about 1 m.
+Our ground slopes up to 5 m under each tower, the real forecourts are level: shopfronts step with the ground. The drive beside Palladium led into the house, which stands 15 m further east than on the map; since 30 December 2026 it leads to the forecourt before the entrance (`pipeline/hitec_lanes.py`).
