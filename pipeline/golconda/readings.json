@@ -1,0 +1,16 @@
+{
+ "_": "gone: outlines traced from the height map that are walls, bastions, tombs or palaces (pipeline/golconda/gone.py); the models in src/landmarks/golconda-* draw them.",
+ "gone": [
+  "s1402x4644",
+  "s1543x4662",
+  "s1612x6499",
+  "s1717x6102",
+  "s1750x6055",
+  "s1786x6001",
+  "s2086x5969",
+  "s2109x5936",
+  "s2129x6188",
+  "s2135x6130",
+  "s2436x6823"
+ ]
+}

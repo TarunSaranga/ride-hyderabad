@@ -1,0 +1,185 @@
+{
+ "_": "Telugu of the street signs, written by ear or as te.wikipedia.org has it for Golconda, Qutb Shahi tombs, Langar Houz and Chevella; the state's signs were not seen. bare: lawns of the citadel, the forecourt before the gate and the ground of the tomb park right round the tombs, which photos show open.",
+ "names": {
+  "Chavella road": [
+   "చేవెళ్ల రోడ్డు",
+   "Chevella Road"
+  ],
+  "Qutub shahi tomb rd": [
+   "కుతుబ్ షాహీ సమాధుల రోడ్డు",
+   "Qutb Shahi Tombs Road"
+  ],
+  "Gandhamguda road": [
+   "గంధంగూడ రోడ్డు",
+   "Gandhamguda Road"
+  ],
+  "Hydershakote village road": [
+   "హైదర్‌షాకోట్ రోడ్డు",
+   "Hydershakote Road"
+  ],
+  "akbar road": [
+   "అక్బర్ రోడ్డు",
+   "Akbar Road"
+  ],
+  "Masjid Ibrahim Zameer": [
+   "మస్జిద్ ఇబ్రహీం జమీర్",
+   "Masjid Ibrahim Zameer"
+  ],
+  "Al-Kareem": [
+   "అల్ కరీం",
+   "Al-Kareem"
+  ]
+ },
+ "places": [
+  [
+   "గోల్కొండ కోట",
+   "Golconda Fort",
+   2150,
+   5960
+  ],
+  [
+   "కుతుబ్ షాహీ సమాధులు",
+   "Qutb Shahi Tombs",
+   1380,
+   4830
+  ],
+  [
+   "గోల్కొండ",
+   "Golconda",
+   2450,
+   5750
+  ],
+  [
+   "నయా ఖిల్లా",
+   "Naya Qila",
+   3000,
+   5350
+  ],
+  [
+   "ఫతే దర్వాజా",
+   "Fateh Darwaza",
+   3150,
+   6500
+  ],
+  [
+   "బంజారా దర్వాజా",
+   "Banjara Darwaza",
+   1830,
+   5130
+  ],
+  [
+   "మక్కా దర్వాజా",
+   "Mecca Darwaza",
+   1640,
+   6500
+  ],
+  [
+   "మోతీ దర్వాజా",
+   "Moti Darwaza",
+   3050,
+   5840
+  ],
+  [
+   "దక్కన్ పార్క్",
+   "Deccan Park",
+   1650,
+   4780
+  ],
+  [
+   "లంగర్ హౌజ్",
+   "Langar Houz",
+   3250,
+   7150
+  ],
+  [
+   "హైదర్‌షాకోట్",
+   "Hydershakote",
+   900,
+   7500
+  ],
+  [
+   "రిసాలా బజార్",
+   "Risala Bazaar",
+   2650,
+   6250
+  ]
+ ],
+ "bare": [
+  [
+   [
+    2124,
+    5934
+   ],
+   [
+    2152,
+    5950
+   ],
+   [
+    2146,
+    5985
+   ],
+   [
+    2112,
+    5975
+   ],
+   [
+    2124,
+    5962
+   ]
+  ],
+  [
+   [
+    1988,
+    6030
+   ],
+   [
+    2076,
+    6014
+   ],
+   [
+    2072,
+    6100
+   ],
+   [
+    1992,
+    6086
+   ]
+  ],
+  [
+   [
+    1950,
+    6186
+   ],
+   [
+    2002,
+    6194
+   ],
+   [
+    1996,
+    6216
+   ],
+   [
+    1948,
+    6212
+   ]
+  ],
+  [
+   [
+    2034,
+    5958
+   ],
+   [
+    2078,
+    5964
+   ],
+   [
+    2076,
+    5976
+   ],
+   [
+    2032,
+    5971
+   ]
+  ]
+ ]
+}
