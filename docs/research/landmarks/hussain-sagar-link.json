@@ -1,0 +1,24 @@
+{
+ "id": "hussain-sagar-link",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Third track from the junction north of Sanjeevaiah Park",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "railway=rail ways of OpenStreetMap"
+  },
+  {
+   "what": "Height",
+   "value": "joined to the two lines at its ends",
+   "evidence": "estimated",
+   "source": "NASA ICESat-2 ATL03, photons on the stones and rails (pipeline/hussain-sagar/ground_points.csv; facts.py, RAILS)"
+  }
+ ],
+ "guess": [
+  "switches at both ends are not drawn"
+ ],
+ "unknown": []
+}

@@ -7,9 +7,13 @@ near the ground of the map. guess: rails .3 m above the stones that the laser sa
 Where the radar's ground is too coarse for that, a section gives the height of its rails itself: RAIL = [((x, z), y), ...] in pipeline/<id>/facts.py, from west to east. An even curve joins these places,
 and the ground is cut down to the bed of the track (`bed`, called by level.py). RAIL_WEST = x lets the line begin before the section's border, where a neighbour's tracks stop;
 RAIL_ZONE = [(x0, z0, x1, z1), ...] takes the tracks of those boxes and no others, where a neighbour has drawn some of ours already. The main line is the track that begins nearest to RAIL's first place.
-RAIL_YARD = m: sidings leave the height of the main line and lie .8 m over the ground of the map from that many metres beside it on, as in a goods yard at the foot of the line's bank."""
+RAIL_YARD = m: sidings leave the height of the main line and lie .8 m over the ground of the map from that many metres beside it on, as in a goods yard at the foot of the line's bank.
+
+Where several lines run through a section (Hussain Sagar has a junction), facts.py holds RAILS = [dict(name='<folder in src/landmarks>', RAIL=[...], take=f, gaps=[...]), ...] instead: every line gets a file of its own.
+`take(tracks)` picks the line's tracks out of all tracks of the section, the main one first, and may shorten them; `gaps`: bridges over what no road passes, such as a stream, [((x, z), width, direction (x, z), floor)]."""
 import csv, json, os, sys
 from pathlib import Path
+from types import SimpleNamespace
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 import shapely
@@ -54,19 +58,39 @@ def first(T, facts):
     p = Point(facts.RAIL[0][0]) if hasattr(facts, 'RAIL') and hasattr(facts, 'RAIL_ZONE') else None; m = min(T, key=lambda t: t.distance(p)) if p else T[0]; return [m, *(t for t in T if t is not m)]
 
 
+def lines(facts):
+    """One entry for each line of the section: the facts themselves where there is only one."""
+    return [SimpleNamespace(**{'gaps': [], **r}) for r in facts.RAILS] if hasattr(facts, 'RAILS') else [facts]
+
+
+def mine(facts):
+    """The tracks of a line, the main one first."""
+    if hasattr(facts, 'take'):
+        if 'all' not in _R: _R['all'] = tracks(box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1).buffer(-.5))
+        return facts.take(_R['all'])
+    return first(tracks(region(facts)), facts)
+
+
 class Rails:
     """The main track of a section that knows how high its rails lie (RAIL in facts.py)."""
     def __init__(s, facts):
         from scipy.interpolate import PchipInterpolator
-        s.line = first(tracks(region(facts)), facts)[0]; u = [s.line.project(Point(p)) for p, _ in facts.RAIL]; f = PchipInterpolator(u, [y for _, y in facts.RAIL], extrapolate=False)
+        s.facts = facts; s.line = mine(facts)[0]; u = [s.line.project(Point(p)) for p, _ in facts.RAIL]; f = PchipInterpolator(u, [y for _, y in facts.RAIL], extrapolate=False)
         s.at = lambda v: f(np.clip(v, u[0], u[-1]))
     def height(s, x, z): return s.at(shapely.line_locate_point(s.line, shapely.points(x, z)))
+
+
+class Several:
+    """The Rails of a section with more than one line: every place takes its height from the line next to it."""
+    def __init__(s, all): s.all = all
+    def height(s, x, z):
+        P = shapely.points(x, z); d = np.stack([shapely.distance(r.line, P) for r in s.all]); return np.take_along_axis(np.stack([r.height(x, z) for r in s.all]), d.argmin(0)[None], 0)[0]
 
 
 _R = {}
 def given():
     """The Rails of this section, or None."""
-    if 'r' not in _R: facts = geo.own('facts'); _R['r'] = Rails(facts) if hasattr(facts, 'RAIL') else None
+    if 'r' not in _R: facts = geo.own('facts'); _R['r'] = Several([Rails(f) for f in lines(facts)]) if hasattr(facts, 'RAILS') else Rails(facts) if hasattr(facts, 'RAIL') else None
     return _R['r']
 
 
@@ -79,16 +103,19 @@ def region(facts):
 def bed(E, goal, wr, near):
     """Ground that would cover the track is cut down to its bed, .8 m below the rails; outside it a bank rises 1 in 2. Lower ground stays: the model draws the bank under the rails."""
     R = given()
-    if not R: return
-    X, Z = np.meshgrid(geo.TX0+np.arange(geo.NX)*geo.STEP, geo.TZ0+np.arange(geo.NZ)*geo.STEP); P = shapely.points(X, Z); d = np.full(X.shape, 1e9); near_line = shapely.dwithin(R.line, P, 40); facts = geo.own('facts'); T = shapely.union_all([t for t in first(tracks(region(facts)), facts) if not hasattr(facts, 'RAIL_YARD') or t is R.line or R.line.hausdorff_distance(t) < 40 or max(R.line.distance(Point(q)) for q in t.coords) < 14])
+    for r in R.all if isinstance(R, Several) else [R] if R else []: _bed(r, goal, wr, near)
+
+
+def _bed(R, goal, wr, near):
+    X, Z = np.meshgrid(geo.TX0+np.arange(geo.NX)*geo.STEP, geo.TZ0+np.arange(geo.NZ)*geo.STEP); P = shapely.points(X, Z); d = np.full(X.shape, 1e9); near_line = shapely.dwithin(R.line, P, 40); facts = R.facts; T = shapely.union_all([t for t in mine(facts) if not hasattr(facts, 'RAIL_YARD') or t is R.line or R.line.hausdorff_distance(t) < 40 or max(R.line.distance(Point(q)) for q in t.coords) < 14])
     d[near_line] = shapely.distance(T, P[near_line]); k = (d < 30) & (near > 1.5) & (wr < 1e6); y = np.zeros(X.shape); y[k] = R.height(X[k], Z[k])-.8+np.maximum(d[k]-5, 0)*.5
     bare = geo.Grid(geo.load('dem')['bare']).at(X, Z); m = k & (bare > y) & (np.where(d < 9, 2e4, 900) > wr); goal[m], wr[m] = y[m], np.where(d[m] < 9, 2e4, 900)
 
 
-def doors():
+def doors(own_name=None):
     """Where the tracks of the sections next door end, with the height of their rails there: ours go on from it. Hafeezpet's file has no heights; its model takes the mean ground of 30 m and .55 m for the stones."""
     from section import seam
-    out = [(Point(p[:2]), p[2]) for f in sorted(Path(geo.ROOT, 'src/landmarks').glob('*/line.json')) if f.parent.name != f'{geo.AREA}-rail' for t in json.loads(f.read_text())['tracks'] for p in (t['p'][0], t['p'][-1])]
+    out = [(Point(p[:2]), p[2]) for f in sorted(Path(geo.ROOT, 'src/landmarks').glob('*/line.json')) if f.parent.name != (own_name or f'{geo.AREA}-rail') for t in json.loads(f.read_text())['tracks'] for p in (t['p'][0], t['p'][-1])]
     h, own_, *_ = seam.heights(); g = geo.Grid(np.where(own_, h, 0)); there = geo.Grid(own_.astype(float))
     for t in json.loads(Path(geo.ROOT, 'src/landmarks/hafeezpet-rail/tracks.json').read_text()):
         l = LineString(t['p'])
@@ -100,8 +127,14 @@ def doors():
 
 
 def main():
+    facts = geo.own('facts')
+    if not hasattr(facts, 'RAILS'): return line(facts, None)
+    for r in given().all: print(r.facts.name); line(r.facts, r)
+
+
+def line(facts, R):
     zone = next(box(*a['box']) if 'box' in a else None for a in geo.AREAS['areas'] if a['id'] == geo.AREA) or box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1)
-    facts = geo.own('facts'); zone = region(facts) if hasattr(facts, 'RAIL_ZONE') else zone; R = given(); T = first(tracks(region(facts)), facts) if R else tracks(zone.buffer(-.5)); level = geo.load('level'); g = geo.Grid(level['h']/100)
+    zone = region(facts) if hasattr(facts, 'RAIL_ZONE') else zone; R = R or given(); T = mine(facts) if R else tracks(zone.buffer(-.5)); level = geo.load('level'); g = geo.Grid(level['h']/100)
     if not T: return print('no railway here')
     f = Path(geo.ROOT, 'pipeline', geo.AREA, 'ground_points.csv'); P = []
     if f.exists():
@@ -114,7 +147,7 @@ def main():
         if every.distance(Point(x, z)) < 4.6: k = (day, round(main.project(Point(x, z))/40)); seen[k] = max(seen.get(k, (-1e9,)), (y, main.project(Point(x, z)), sd))
     n = len(s); D = np.diff(np.eye(n), 2, axis=0); A, b = [D*60, np.eye(n)*.05], [np.zeros(n-2), .05*(land+.8)]      # even slope first; the ground only where the laser saw nothing
     for y, u, sd in seen.values(): w = np.zeros(n); i = min(int(u//STEP), n-2); t = (u-s[i])/max(s[i+1]-s[i], .1); w[i], w[i+1] = 1-t, t; A.append(w[None]/sd); b.append(np.array([(y+STONES)/sd]))
-    for q, h in doors():      # next door the rails lie already
+    for q, h in doors(getattr(facts, 'name', None)):      # next door the rails lie already
         if main.distance(q) > 3 or not (main.project(q) < 5 or main.project(q) > main.length-5): continue
         w = np.zeros(n); w[0 if main.project(q) < 5 else -1] = 60; A.append(w[None]); b.append(np.array([60*h])); print(f'  goes on from next door at {q.x:.0f}, {q.y:.0f}: rails {h:.2f}')
     y = np.linalg.lstsq(np.vstack(A), np.concatenate(b), rcond=None)[0]
@@ -138,8 +171,9 @@ def main():
             lane = shapely.union_all([LineString([(v[0], v[2]) for v in o['pts']]).buffer(o['w']/2, cap_style='flat') for o in on_ if o is e or abs(np.dot(d, (lambda v: (v[-1]-v[0])/max(np.hypot(*(v[-1]-v[0])), .1))(np.array(o['pts'])[:, [0, 2]]))) > .7]).intersection(bank); lane = max(shapely.get_parts(lane), key=lambda q: q.area)
             u = [main.project(Point(c)) for c in lane.exterior.coords]; m = main.project(p); r = [round(m-min(u)+.4, 1), round(max(u)-m+.4, 1)]
             if max(r) > e['w']/2+1.2: gaps[-1]['reach'] = r; print('    its edges reach', *r, 'm along the line')
+    for (x, z), w, d, floor in getattr(facts, 'gaps', []): gaps.append(dict(x=x, z=z, w=w, dir=[round(v/float(np.hypot(*d)), 3) for v in d], floor=floor))
     plats = [Polygon(geo.way_xz(w)) for name in ('roads', 'land') for w in geo.load_osm(name) if w['tags'].get('railway') == 'platform' and len(w.get('geometry') or []) > 3]
-    plats = [p for i, p in enumerate(plats) if zone.contains(p.centroid) and not any(p.equals_exact(o, .1) for o in plats[:i])]
+    plats = [p for i, p in enumerate(plats) if zone.contains(p.centroid) and not any(p.equals_exact(o, .1) for o in plats[:i]) and (not hasattr(facts, 'take') or main.distance(p) < 12)]
     here = box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1).buffer(-.1); plats = [max(getattr(p.intersection(here), 'geoms', [p.intersection(here)]), key=lambda q: q.area) for p in plats]      # the tracks end at the border, so the platform does too: a slanting end of it stood a metre outside
     def strip(p):
         """A platform as pairs of points across the line, its edge at the tracks and its back, with the height of its floor: .76 m above the rails, as high platforms in India."""
@@ -148,7 +182,7 @@ def main():
             u = min(max(u, at[0]+.4), at[-1]-.4); a, c = main.interpolate(u-1), main.interpolate(u+1); d = np.array([c.x-a.x, c.y-a.y])/2; m = np.array([main.interpolate(u).x, main.interpolate(u).y]); r = np.array([-d[1], d[0]])
             hit = LineString([m-40*r, m+40*r]).intersection(p)
             if hit.is_empty: continue
-            v = sorted(((q-m)@r for q in shapely.get_coordinates(hit)), key=abs); side = np.sign(v[-1]); edge = max((float((np.array([t.interpolate(t.project(Point(m+r*side*2))).x, t.interpolate(t.project(Point(m+r*side*2))).y])-m)@r*side) for t in T if t.distance(Point(m)) < 9), default=0)
+            v = sorted(((q-m)@r for q in shapely.get_coordinates(hit)), key=abs); side = np.sign(v[-1]); edge = max((float((np.array([t.interpolate(t.project(Point(m+r*side*2))).x, t.interpolate(t.project(Point(m+r*side*2))).y])-m)@r*side) for t in T if t.distance(Point(m)) < getattr(facts, 'reach', 9)), default=0)      # `reach`: tracks further apart than 9 m (Khairatabad)
             rows.append([round(float(k), 2) for k in (*(m+r*side*(edge+1.68)), *(m+r*v[-1]), height(Point(m))+.76)])
         return rows
     def sides(p):
@@ -179,7 +213,7 @@ def main():
         return np.c_[q, h]
     out = dict(tracks=[dict(id=chr(97+i) if i < 26 else 'z'+chr(71+i), p=[[round(float(v), 2) for v in p] for p in heights(t)]) for i, t in enumerate(T)], gaps=gaps, over=over,
                platforms=[q for p in plats for q in halves(p)] if len(T) > 4 and not yard else [strip(p) for p in plats], laser=len(seen))
-    f = Path(geo.ROOT, 'src/landmarks', f'{geo.AREA}-rail', 'line.json'); f.parent.mkdir(exist_ok=True)
+    f = Path(geo.ROOT, 'src/landmarks', getattr(facts, 'name', None) or f'{geo.AREA}-rail', 'line.json'); f.parent.mkdir(exist_ok=True)
     f.write_text('{\n'+',\n'.join(f'"{k}": '+('[\n'+',\n'.join(json.dumps(q, separators=(',', ':')) for q in v)+'\n]' if isinstance(v, list) and v else json.dumps(v)) for k, v in out.items())+'\n}\n'); print(f, len(gaps), 'bridges,', len(plats), 'platforms')
 
 

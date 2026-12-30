@@ -1,0 +1,80 @@
+{
+ "_": [
+  "Read by eye on 37 forward and sideways views of 15 roads (Mapillary, CC BY-SA 4.0, looked at only; April 2019 to April 2026, most of October 2025) and on the photos named in pipeline/hussain-sagar/bund.py and marg.py.",
+  "Necklace Road: tiled walk behind a yellow and black kerb, hedges and palms, no hut on 5 of 5 views. NTR Marg: paved walk on the lake's side, clipped cones and rain trees on the other. Raj Bhavan Road, Himayat Nagar Main Road, Secretariat Road: paved at 7 of 8. Telephone Bhavan Road 2 of 3. Lakdi-ka-pul Road and Indira Park Road: a kerb and now and then a narrow walk.",
+  "Lower Tank Bund Road and Minister Road: parked vehicles and earth against long walls. Mint Road: huts under blue and yellow sheets on bare earth on the west side at 2 of 3, a planted strip on the other. Khairatabad Market Road: shops, scooters and carts from the edge of the tarmac on at 3 of 3.",
+  "guess: the numbers that follow from this, and that roads without a photo are like those with one."
+ ],
+ "share": {
+  "trunk": 0.65,
+  "primary": 0.45,
+  "secondary": 0.45,
+  "tertiary": 0.12
+ },
+ "roads": {
+  "Necklace Road": 0.9,
+  "NTR Marg": 0.9,
+  "Raj Bhavan Road": 0.8,
+  "Himayat Nagar Main Road": 0.85,
+  "Secretariat Road": 0.8,
+  "Telephone Bhavan Road": 0.65,
+  "Lakdi-ka-pul Road": 0.5,
+  "Indira Park Road": 0.5,
+  "Lower Tank Bund Road": 0.3,
+  "Minister Road": 0.15,
+  "Mint Road": 0.12,
+  "Khairatabad Market Road": 0.05
+ },
+ "green": [
+  "Necklace Road",
+  "NTR Marg",
+  "Raj Bhavan Road"
+ ],
+ "old": [
+  "Khairatabad Market Road"
+ ],
+ "trade": {
+  "trunk": 0.3,
+  "primary": 0.7,
+  "secondary": 0.25,
+  "tertiary": 2.6
+ },
+ "empty": {
+  "sheet": 0.12,
+  "plot": 0.4
+ },
+ "clean": [
+  [
+   [
+    9399,
+    3268
+   ],
+   [
+    9394,
+    2990
+   ],
+   [
+    9354,
+    2762
+   ],
+   [
+    9324,
+    2676
+   ]
+  ],
+  [
+   [
+    8838,
+    2557
+   ],
+   [
+    8903,
+    2590
+   ],
+   [
+    9007,
+    2613
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "birla-mandir",
+ "iouGate": false,
+ "osm": [
+  "way/105726070"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Outline of the terraces",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/105726070"
+  },
+  {
+   "what": "Opened 1976, 2,000 t of white marble from Makrana, on a hill of 85 m",
+   "value": "facts",
+   "evidence": "estimated",
+   "source": "https://en.wikipedia.org/wiki/Birla_Mandir,_Hyderabad"
+  },
+  {
+   "what": "Brass flagstaff",
+   "value": 12.8,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "42 ft, the same page"
+  },
+  {
+   "what": "Curved tower in the west, two halls with stepped roofs, gate tower in the east",
+   "value": "order",
+   "evidence": "measured",
+   "source": "two photos from afar on Wikimedia Commons, CC BY-SA, looked at only"
+  },
+  {
+   "what": "Heights: terrace 14 m over the foot, towers 22 to 29 m over the terrace's ground",
+   "value": "heights",
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Google Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), +-3 m and the shares on the photos, +-3 m"
+  }
+ ],
+ "guess": [
+  "storeys below the terrace, arcade, stairs",
+  "shrines in the yard",
+  "all ornament: the temple forbids cameras, so no photo from inside its walls was used"
+ ],
+ "unknown": [
+  "colours of the light at night"
+ ]
+}

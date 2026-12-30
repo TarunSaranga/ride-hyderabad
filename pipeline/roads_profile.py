@@ -512,7 +512,7 @@ def below_joints(h, decks, c):
 
 def hug(under, p, w, own, grounded):
     """Where a ramp comes down, roads beside it often share its asphalt: until they part, the ramp keeps to their height."""
-    out = []; P = shapely.points(p); sc = cum(p); items = [t for t in under.items if t[5] == 0 and t[4]['cls'] != 'foot' and id(t[4]) not in own]; tr = STRtree([t[0] for t in items]); near = [items[k] for k in tr.query(LineString(p).buffer(w / 2 + .5))]
+    out = []; P = shapely.points(p); sc = cum(p); items = [t for t in under.items if t[5] == 0 and t[4]['cls'] not in ('foot', 'rail') and id(t[4]) not in own]; tr = STRtree([t[0] for t in items]); near = [items[k] for k in tr.query(LineString(p).buffer(w / 2 + .5))]
     if not near: return out
     D = np.array([shapely.distance(P, t[0]) for t in near])
     for q in (0, 1):

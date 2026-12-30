@@ -340,6 +340,7 @@ export const VEHICLES: Marks = {
     { x: 6578.9, z: 316.2, h: 151, n: 5, note: 'Ameerpet: autos at the north-east kerb by the stair' },
     { x: 7221.4, z: 1036.2, h: 326, n: 5, note: 'Punjagutta: autos at the south-west kerb by the stair' },
     { x: 7267.0, z: 1065.9, h: 146, n: 5, note: 'Punjagutta: autos at the north-east kerb by the stair' },
+    { x: 8243.6, z: 2985.6, h: 171, n: 5, note: 'Khairatabad: autos at the west kerb by the stair' },
   ],
   twoWheelers: [
     { x: -585.7, z: -360.1, h: 37, n: 14, note: 'Raidurg: row before the kiosks under the SE stair, aerial picture of 2026' },

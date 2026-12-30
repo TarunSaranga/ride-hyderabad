@@ -1,0 +1,40 @@
+{
+ "id": "prasads-imax",
+ "iouGate": false,
+ "osm": [
+  "way/357057597"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Outline",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/357057597"
+  },
+  {
+   "what": "Heights: lower house 18 m, hall 40 m in the east falling to 23 m in the west",
+   "value": "heights",
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Google Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), +-3 m"
+  },
+  {
+   "what": "North front: letters PRASADS in blue with Telugu and Hindi below, edge of the roof in a curve, round windows along an arc",
+   "value": "shape",
+   "evidence": "measured",
+   "source": "one photo on Wikimedia Commons (Prasada Imax, Hyderabad), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Opened 25 July 2003 with an IMAX screen, since 2014 a cinema of its own make",
+   "value": "date",
+   "evidence": "estimated",
+   "source": "https://en.wikipedia.org/wiki/Prasads_Multiplex"
+  }
+ ],
+ "guess": [
+  "the other three sides",
+  "glass of the entrance and its canopy"
+ ],
+ "unknown": []
+}

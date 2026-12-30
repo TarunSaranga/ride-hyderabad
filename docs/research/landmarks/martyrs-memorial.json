@@ -1,0 +1,59 @@
+{
+ "id": "martyrs-memorial",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Whole height",
+   "value": 45,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "https://newsmeter.in/hyderabad/amara-deepam-here-are-details-about-45-meter-tall-telangana-martyrs-memorial-713969"
+  },
+  {
+   "what": "Flame",
+   "value": 26,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same article"
+  },
+  {
+   "what": "Shell of polished steel 26 m high on one side, 18 m on the other",
+   "value": [
+    26,
+    18
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same article"
+  },
+  {
+   "what": "Opened",
+   "value": "22 June 2023",
+   "evidence": "estimated",
+   "source": "https://en.wikipedia.org/wiki/Telangana_Martyrs_Memorial"
+  },
+  {
+   "what": "Shell 54 x 35 m, two wings of 17 x 28 m",
+   "value": "plan",
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Google Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), +-3 m"
+  },
+  {
+   "what": "Flame in the west, golden figure on a black lotus in the forecourt",
+   "value": "places",
+   "evidence": "measured",
+   "source": "two photos on Wikimedia Commons (from the air on 14 April 2023, from Birla Mandir), looked at only"
+  }
+ ],
+ "guess": [
+  "glass between the edges of the shell",
+  "fronts of the two wings",
+  "height of the golden figure"
+ ],
+ "unknown": [
+  "museum and hall inside"
+ ]
+}

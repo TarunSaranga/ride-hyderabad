@@ -1,0 +1,47 @@
+{
+ "id": "ntr-marg",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Foot bridge",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/209064443"
+  },
+  {
+   "what": "Red steel lattice, legs at the kerbs and in the divider, one stair at each end, down to the east on the land's side and to the west on the lake's",
+   "value": "shape",
+   "evidence": "measured",
+   "source": "street photos on Mapillary, CC BY-SA 4.0, looked at only: https://www.mapillary.com/app/?pKey=1872523790341174, https://www.mapillary.com/app/?pKey=1583807012643167 and ten more of 13 October 2025"
+  },
+  {
+   "what": "Floor 6.1 m over the road, sides 2.5 m high",
+   "value": "heights",
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same photos, against cars and riders, +-.4 m"
+  },
+  {
+   "what": "Olive concrete barrier with painted leaves and white strokes from the round place to the Secretariat's gate",
+   "value": "lines",
+   "evidence": "measured",
+   "source": "the same drive, twelve views"
+  },
+  {
+   "what": "Black railing over the water, black lamps with two lanterns, palms in low planters of granite, clipped cones along the kerb",
+   "value": "shapes",
+   "evidence": "measured",
+   "source": "the same drive"
+  }
+ ],
+ "guess": [
+  "lamps every 34 m, palms every 23 m: phase unknown",
+  "order and form of the painted leaves",
+  "height of the lamps, 8.6 m, by eye"
+ ],
+ "unknown": [
+  "what the bridge's banners say"
+ ]
+}
