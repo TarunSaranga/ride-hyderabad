@@ -131,12 +131,13 @@ def main():
         g = w.get('geometry') or []
         if w['type'] == 'way' and len(g) > 3 and w.get('tags', {}).get('amenity') in ('school', 'college', 'place_of_worship', 'hospital', 'grave_yard'): p = Polygon(way_xz(w)).buffer(0); p.is_empty or t.clear.append(p)
     t.clear += [yard()[2], front()['all']]      # tracks, platforms, the station's houses and their forecourt
+    t.bare += t.clear[-2:]      # there not even the trees of the height map stand
     main_road(t); flyover_foot(t); flyover_top(t); forecourt(t); roadside.seen(t); t.transit(); t.streets(name_of(t)); roadside.walls(t); roadside.huts(t); t.write_props(); c('furniture')
     for k, x, z, s in TREES: t.plant(k, x, z, s, hand=True) or print('   no room for the', k, x, z)
     for k, a, b, step, s in ROWS:
         l = LineString([a, b])
         for d in np.arange(1, l.length, step): x, z, _ = sample(l, d, t.rng.uniform(-.8, .8)); t.plant(k, x, z, s * t.rng.uniform(.85, 1.15), hand=True)
-    t.curbs(); t.shores(); t.wild(20261213); t.write_plants(); c('plants')
+    t.crowns(); t.curbs(); t.shores(); t.wild(20261213); t.write_plants(); c('plants')
 
 
 if __name__ == '__main__': main()

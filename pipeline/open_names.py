@@ -19,15 +19,15 @@ SURE = .7
 FAR = 2500          # metres: an address in a quarter that lies further off than this belongs to another place
 # Words in a name say more about the trade than the category does ("Spectacular Furniture Studio" is listed as a cocktail bar). The last word that fits decides: a "Juice Lite Salon" is a salon.
 SAYS = [(re.compile(rf'\b(?:{w})\b', re.I), t) for w, t in (
-    ('atm', 'atm'), ('bank', 'bank'), ('finance|finserv|muthoot|manappuram', 'bank'), ('batter(?:y|ies)|electronics?|electricals?|digital', 'electronics'), ('cement|hardwares?|plywoods?|steels?|sanitary(?: ?ware)?|electrical works', 'hardware'), ('paints?', 'paint'), ('tiles|marbles?|granites?', 'tiles'),
-    ('kirana|general stores?|provisions?|rice|super ?bazaar|dairy|traders', 'kirana'), ('super ?markets?|hyper ?market|mart', 'supermarket'), ('furnitures?|mattress(?:es)?|sleepwell|sofas?', 'furniture'), ('interiors?|decors?|curtains|modulars?', 'interior'),
+    ('atm', 'atm'), ('bank', 'bank'), ('blood ?bank', 'lab'), ('co-? ?working(?: (?:labs|space))?', 'office'), ('finance|finserv|muthoot|manappuram', 'bank'), ('batter(?:y|ies)|electronics?|electricals?|digital', 'electronics'), ('cement|hardwares?|plywoods?|steels?|sanitary(?: ?ware)?|electrical works', 'hardware'), ('paints?', 'paint'), ('tiles|marbles?|granites?', 'tiles'),
+    ('kirana|general stores?|provisions?|rice|super ?bazaar|dairy|traders', 'kirana'), ('super ?markets?|hyper ?market|mart', 'supermarket'), ('furnitures?|mattress(?:es)?|sleepwell|sofas?', 'furniture'), ('interiors?|decors?|curtains|modulars?|furnishings?', 'interior'),
     ('salon|saloon|parlou?r|barbers?|unisex|hair ?dressers?|makeovers?|(?:make-? ?up|hair|beauty|nails?|lash)(?: (?:studio|bar|art|spa|lounge))?', 'salon'), ('spa|wellness', 'spa'), ('gym|fitness|yoga|cross ?fit', 'gym'), ('tyres?|tires?', 'tyres'), ('jewell?(?:er)?s?|jewell?ery|diamonds?|gold|pearls|watch(?:es)?', 'jewellery'), ('sarees?|silks|pattu', 'saree'),
     ('tailors?|boutique|blouse|stitching', 'tailor'), ('fashions?|garments?|mens ?wear|textiles?|dresses|collections?|clothing|readymades?', 'clothes'), ('shoes?|footwear|chappal', 'shoes'), ('mobiles?|cell ?point|cellular|vodafone|airtel|jio', 'mobile'), ('computers?|laptops?|systems', 'computer'),
     ('medicals?(?:(?: and| &)? general(?: stores?)?)?|pharmacy|medplus|medicos|chemists?|drugs?', 'pharmacy'), ('dental|dentist|orthodontic', 'dental'), ('diagnostics?|labs?|scans?|pathology', 'lab'), ('optic(?:al|als|ians?)|eye ?wear|lenskart', 'optician'), ('clinics?|polyclinic|physiotherapy', 'clinic'),
     ('tiffins?|udupi|idly|dosa', 'tiffin'), ('biryani|bawarchi|mandi|kitchen|restaurant|dhaba|family restaurant', 'biryani'), ('cafe|café|coffee', 'cafe'), ('chai|tea', 'tea'), ('bakery|bakers|cakes?', 'bakery'), ('sweets?|mithai', 'sweets'), ('juices?|shakes?', 'juice'), ('ice ?creams?|gelato', 'icecream'), ('bar|pub|brewery|brewing', 'bar'), ('wines?|liquors?', 'wine'),
     ('chicken|mutton|fish|meat', 'meat'), ('fruits?|vegetables', 'fruit'), ('xerox|printers?|printing|flex', 'print'), ('photos?(?:graphy)?(?: studio)?|digital studio|studio', 'photo'), ('books?|stationery|stationers|stationary', 'books'), ('gifts?|novelt(?:y|ies)|toys', 'gifts'), ('dry ?clean(?:ers|ing)?|laundry|tumbledry', 'laundry'),
     ('automobiles?|motors|detailing(?: studio)?|bike (?:servic(?:e|ing)|point)|garage|car care|servic(?:e|ing) (?:centre|center|point)', 'garage'), ('hostel|pg', 'hostel'), ('travels?|tours', 'travel'), ('couriers?|cargo|logistics', 'courier'), ('real ?estates?|realty|propert(?:y|ies)|infra|developers|constructions?', 'estate'),
-    ('tuitions?|tutorials?|coaching|academy|institute|classes|training', 'tutor'), ('play ?school|preschool|kids', 'preschool'), ('pets?|aquariums?', 'pets'), ('flowers?|florists?', 'florist'), ('sports', 'sports'))]
+    ('tuitions?|tutorials?|coaching|academy|institute|classes|training', 'tutor'), ('play ?school|preschool|kids|(?<!driving )schools?', 'preschool'), ('pets?|aquariums?', 'pets'), ('flowers?|florists?', 'florist'), ('sports', 'sports'))]
 PHONE = re.compile(r'\b(?:vivo|iqoo|oppo|realme|oneplus|samsung|redmi|xiaomi|nokia|motorola|mobiles?)\b', re.I)
 SAME = [{'atm', 'bank'}, trades.FOOD, {'clinic', 'dental', 'pharmacy', 'lab', 'optician'}, {'clothes', 'saree', 'tailor'}, {'kirana', 'supermarket', 'dairy', 'fruit'}, {'garage', 'bikes', 'cars', 'tyres'}, {'electronics', 'mobile', 'computer'}]
 SEARCH = re.compile(r'^best\b|^top \d|\bnear me\b|\bservices? in\b|\b(?:dealers?|training|removal|installation|repair|consultants?|suppliers?|manufacturers?|agency|company|test|check-?up) in\b|insurance agent|\bagent ?:|\bfor (?:sale|rent)\b|home cleaning|packers|movers|escort|astrolog|call (?:us|now)|www\.|https?:|\.com\b|@|\boffice of\b|offsite|web ?services|app development|surgeon|metro station|tuition classes|\w near \w', re.I)
@@ -35,7 +35,7 @@ DOCTOR = re.compile(r'^\W*(?:dr|prof|adv|ca)\b\.?', re.I)
 PRACTICE = re.compile(r'clinic|hospital|dental|centre|center|care|nursing|diagnostic|lab|pharmacy|studio|institute|associates|sons?\b|chamber', re.I)
 FIRM = re.compile(r'[\s,]*(?:\(?\b(?:pvt|private|p)\b\.?\)?\s*)?\b(?:ltd|limited|llp)\b\.?.*$', re.I)
 COMMON = set('sk shaik shaikh sheikh khaja mohammed mohammad mohd md syed abdul ahmed khan begum fatima ali hussain imran irfan sai krishna kumar reddy rao raju ramesh suresh mahesh naresh rajesh ganesh venkat venkata srinivas srinivasa ravi anil sunil vijay ajay sanjay santosh prasad lakshmi laxmi rani devi kiran swathi priya anjali kavitha sunitha harish praveen naveen pavan rahul rohit sharma varma verma gupta singh naidu chowdary goud yadav naik teja charan bhanu chandra sekhar shekhar murthy babu anand arjun satish mahmood saleem nagaraju'.split())       # guess: first and family names usual here
-PLACES = {'hyderabad', 'secunderabad', 'telangana', 'india', 'hyd', 'ts'}
+PLACES = {'hyderabad', 'secunderabad', 'telangana', 'india', 'hyd', 'ts', 'kompally'}
 FLOOR = [(re.compile(r'\b(?:ground|gr) ?(?:floor|flr)\b|\bshop no\b', re.I), '0'), (re.compile(r'\bfirst floor\b|\b1 ?st (?:floor|flr)\b', re.I), '1'), (re.compile(r'\bsecond floor\b|\b2 ?nd (?:floor|flr)\b', re.I), '2'), (re.compile(r'\bthird floor\b|\b3 ?rd (?:floor|flr)\b', re.I), '3')]
 UPPER = re.compile(r'\b(\d{1,2}) ?th (?:floor|flr)\b', re.I)
 
@@ -89,6 +89,7 @@ def board(name, known):
     f = fold(n).split()
     if len(f) > 3 and max(Counter(f).values()) > 1: return None, 'words for a search engine'
     if re.search(r'\d{6,}', n): return None, 'a number'
+    if re.search(r'\b(?:flyover|underpass|bus (?:stop|stand))$', n, re.I): return None, 'a place, not a shop'
     if DOCTOR.match(n) and not PRACTICE.search(n) or len(f) > 1 and set(f) <= COMMON: return None, 'only a person named'
     return n, None
 
@@ -99,6 +100,7 @@ def trade(p, name):
     said = [(m.end(), m.end()-m.start(), t, m[0].lower()) for r, t in SAYS for m in r.finditer(name)]      # of two that end together the longer one: a nail bar is no bar
     said = [q for q in said if q[3] not in ('studio', 'labs') or len(said) == 1 and not listed]             # a studio may be anything, and labs often write software
     if not said: return None if vague else listed
+    if max(said)[3] in ('school', 'schools') and not listed: return None                                   # a whole school is no shop
     said = max(said)[2]
     if said == 'garage' and PHONE.search(name): said = 'mobile'                                            # a service centre for telephones
     return listed if listed and not vague and alike(said, listed) and said not in ('tailor', 'atm', 'cafe') else said

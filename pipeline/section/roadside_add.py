@@ -54,26 +54,38 @@ def plants(b):
     return x0 + (cell % nx) * 32 + (P[0] + .5) / 8, z0 + (cell // nx) * 32 + (P[1] + .5) / 8, tall[P[4]] * (P[6] & 127) / 25, without
 
 
-def main():
-    level = ground(); load = geo.load; geo.load = lambda name: level if name == 'level' else load(name); f = OUT / 'props.bin'; raw = f.read_bytes(); old = unpack(gzip.decompress(raw) if raw[:2] == b'\x1f\x8b' else raw); ids = {town.PROPS[k] for k in NEW}
-    n = sum(r[0] in ids for _, _, L in old for r in L)
-    if n: print(geo.AREA, 'has them already:', n); return
-    assert scatter_pack.props(old) == (gzip.decompress(raw) if raw[:2] == b'\x1f\x8b' else raw), 'props.bin does not come out as it went in'
-    t = town.Town(zlib.crc32(geo.AREA.encode()) % 10 ** 6); grounds(t); t.clear += [Polygon(r).buffer(0) for r in kept('plants') + kept('paved') + kept('props')]
+def inflated(b): return gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b
+
+
+def finished(old, trees=True):
+    """The section as it stands in the game: a Town in which the place of every thing (`old`, from unpack) and of everything solid is taken. Without `trees` their trunks are free: crowns_add.py plants anew.
+    With it how many solids there are and which plants a landmark counts on, as a function of places."""
+    level = ground(); water = json.loads(Path(geo.WORLD, 'water.json').read_text()) if Path(geo.WORLD, 'water.json').exists() else []; level['water'] = [dict(poly=Polygon(w['rings'][0], w['rings'][1:]).buffer(0)) for w in water if w.get('rings')]
+    load = geo.load; geo.load = lambda name: level if name == 'level' else load(name)
+    t = town.Town(zlib.crc32(geo.AREA.encode()) % 10 ** 6); yards = grounds(t); t.clear += [Polygon(r).buffer(0) for r in kept('plants') + kept('paved') + kept('props')]; t.bare += t.clear[yards:]
     flat = {town.PROPS[k] for k in town.FLAT} | {town.PROPS['wire']}
     for _, _, L in old:
         for r in L:
             if r[0] not in flat: t.reserve(r[1], r[3], GAP)
     solid = json.loads(subprocess.check_output(['node', str(Path(__file__).with_name('solids.ts')), *map(str, (geo.TX0, geo.TZ0, geo.TX1, geo.TZ1))])); S = []
     for x, z, u, v, r, what in solid:      # walls and posts of the finished game, the trunks of its trees too
+        if what.startswith('plant') and not trees: continue
         if not what.startswith(('plant', 'prop')): S.append((LineString([(x, z), (u, v)]) if (x, z) != (u, v) else Point(x, z)).buffer(r + .1, quad_segs=2))
         for s in np.linspace(0, 1, max(1, int(math.hypot(u - x, v - z))) + 1): t.reserve(x + (u - x) * s, z + (v - z) * s, r + .1)
-    t.houses = shapely.STRtree([*t.houses.geometries, *S]); px, pz, high, without = plants((OUT / 'plants_all.bin').read_bytes())
-    listed = [(q['x'], q['z']) for g in Path(geo.ROOT, 'data/dossier/clear').glob('*.json') for q in json.loads(g.read_text()).get('trees', [])]; own = np.zeros(len(px), bool); own[shapely.STRtree(shapely.points(px, pz)).query(shapely.points(listed), predicate='dwithin', distance=.8)[1]] = True
+    t.houses = shapely.STRtree([*t.houses.geometries, *S]); listed = [(q['x'], q['z']) for g in Path(geo.ROOT, 'data/dossier/clear').glob('*.json') for q in json.loads(g.read_text()).get('trees', [])]
+    def own(x, z): k = np.zeros(len(x), bool); k[shapely.STRtree(shapely.points(x, z)).query(shapely.points(listed), predicate='dwithin', distance=.8)[1]] = True; return k
+    return t, len(solid), own
+
+
+def main():
+    f = OUT / 'props.bin'; raw = f.read_bytes(); old = unpack(inflated(raw)); ids = {town.PROPS[k] for k in NEW}; n = sum(r[0] in ids for _, _, L in old for r in L)
+    if n: print(geo.AREA, 'has them already:', n); return
+    assert scatter_pack.props(old) == inflated(raw), 'props.bin does not come out as it went in'
+    t, solid, own = finished(old); px, pz, high, without = plants((OUT / 'plants_all.bin').read_bytes()); own = own(px, pz)
     for x, z, h, k in zip(px, pz, high, own):
         if h > 2.6 or k: t.reserve(x, z, 1.5 if k else .35)      # what a landmark planted stays, however low
     walls = {town.PROPS[k] for k in ('wall_it', 'wall_site', 'wall_precast', 'wall_paint', 'wall_pier')}; t.fences = [Point(r[1], r[3]).buffer(1.5, quad_segs=2) for _, _, L in old for r in L if r[0] in walls]      # a plot with a wall needs no other
-    print(geo.AREA, len(solid), 'solids,', sum(len(L) for _, _, L in old), 'things,', len(px), 'plants', flush=True)
+    print(geo.AREA, solid, 'solids,', sum(len(L) for _, _, L in old), 'things,', len(px), 'plants', flush=True)
     roadside.seen(t); roadside.walls(t); roadside.huts(t)
     new = [(i, j, r) for (i, j), L in t.items.items() for r in L]; wide = {town.PROPS[k]: 2.5 for k in ('wall_sheet', 'wall_plot', 'sheet_board')}; stall = {town.PROPS[k] for *_, k in t.stalls}; low = np.flatnonzero((high <= 2.6) & ~own); tree = shapely.STRtree(shapely.points(px[low], pz[low])); gone = np.zeros(len(px), bool)
     for _, _, r in new:      # what grows where a wall or a hut stands now

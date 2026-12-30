@@ -1,5 +1,8 @@
 {
 "_": "Read on pictures taken from the street, 2026 (some older, see `seen`). x, z: the point on the wall behind the board, in metres of the game.",
+"_struck": "struck and right: boards that fronts.py misread, compared with the street photos. struck: taken out; right: as they stand.",
+"struck": {"sn2271x4565": ["Ramdas Footwear"], "v014e358477": ["Enterprises Digitals"], "v0fbd2863fe": ["Jolie Ter Studio"], "w355911515": ["Skin Hair L"], "w356026672": ["Nizan Steels"], "w356252743": ["Printing Boards"], "w360232510": ["Royal Mobile World Sales and Services"]},
+"right": {"sn2294x4613": {"Asani Constructions & real estate": "Lasani Constructions & Real Estate"}, "vc3361e3c3c": {"Dental Care": "RDC Ramesh Dental Care"}, "w416872915": {"Total RMS Motors": "Total RNS Motors"}, "w416955078": {"Sal Motors": "Sai Motors"}},
 "boards": [
 {
 "x": -1807.7,

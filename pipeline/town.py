@@ -67,6 +67,7 @@ class Town:
         self.low = [i for i, u in enumerate(self.up) if not u]
         self.lanes = STRtree([self.lines[i].buffer(self.edges[i]['w'] / 2, quad_segs=4) for i in self.low if self.edges[i]['cls'] != 'foot'])
         self.houses = STRtree([Polygon(b['p']) for b in json.loads(Path(WORLD, 'buildings/all.json').read_text())])
+        self.homes = self.houses      # roadside_add.py puts walls among the houses
         decks = json.loads(Path(WORLD, 'decks.json').read_text())
         self.decks = shapely.union_all([LineString([(p[0], p[2]) for p in d['pts']]).buffer(d['w'] / 2 + .6, cap_style='flat') for d in decks]) if decks else Polygon(); shapely.prepare(self.decks)
         self.taken = defaultdict(list); self.items = defaultdict(list); self.count = Counter(); self.missed = Counter()
@@ -254,7 +255,8 @@ class Town:
 
     def crowns(self):
         """Trees where the 1 m height map of crowns shows them (Meta and WRI, tools/assets-veg-chm.py; made from pictures of 2016), if the satellite
-        still saw green there in December 2026. Place and height are measured. The kind is drawn by lot from the shares of docs/research/street/plants.md."""
+        still saw green there in December 2026. Place and height are measured. The kind is drawn by lot from the shares of docs/research/street/plants.md.
+        Woods that have grown since 2016 come from the satellite alone (grown())"""
         f = Path(RAW, 'chm/chm_v2.npz')
         if not f.exists(): print('  no height map of crowns: trees are placed by rule'); return
         self.see(); c = np.load(f); ch, cx, cz = c['h'], c['x'], c['z']; sm = nd.gaussian_filter(ch, .8); J, I = np.nonzero((sm == nd.maximum_filter(sm, 3)) & (ch > 2.2)); o = np.argsort(-sm[J, I], kind='stable'); J, I = J[o], I[o]
@@ -275,9 +277,9 @@ class Town:
             if self.edges[i]['cls'] != 'foot': d.line([((q[0] - TX0) * 2, (q[1] - TZ0) * 2) for q in self.lines[i].coords], fill=1, width=int(round(self.edges[i]['w'] * 2 + 4.6)), joint='curve')
         room &= ~np.asarray(im); u, v = np.meshgrid(TX0 + (np.arange(W) + .5) / 2, TZ0 + (np.arange(H) + .5) / 2); room &= ~shapely.contains_xy(self.others, u, v); d, (b, a) = nd.distance_transform_edt(~room, return_indices=True); n, m = ((z - TZ0) * 2).astype(int), ((x - TX0) * 2).astype(int); d = d[n, m] / 2
         X = np.where(d > 0, TX0 + (a[n, m] + .5) / 2, x); Z = np.where(d > 0, TZ0 + (b[n, m] + .5) / 2, z)
-        size = shapely.area(self.houses.geometries); HT = cKDTree(shapely.get_coordinates(shapely.centroid(self.houses.geometries))); wet = shapely.union_all([w['poly'] for w in self.level['water']]) if self.level['water'] else Polygon(); shapely.prepare(wet)
+        size = shapely.area(self.homes.geometries); HT = cKDTree(shapely.get_coordinates(shapely.centroid(self.homes.geometries))); wet = shapely.union_all([w['poly'] for w in self.level['water']]) if self.level['water'] else Polygon(); shapely.prepare(wet)
         tally, no = Counter(), Counter(); shade = np.zeros((H, W), bool); yy, xx = np.mgrid[-14:15, -14:15]      # shade: what the crowns of the models cover, in the same cells
-        def put(u, v, h, thin):
+        def put(u, v, h, thin, wide=1.):
             sf = self.surface(u, v); q = self.beside(u, v, 14.); name = ''
             if sf in MEDIAN: place = species.MEDIAN
             elif q: place = species.STREET; name = q[1]['name'] or ''
@@ -289,7 +291,7 @@ class Town:
             # streets are planted in stretches of one kind
             kind = species.pick(t, species.hsh(len(name) * 3.7 + sum(map(ord, name)), int(v // 240) + int(u // 240)) if place in (species.MEDIAN, species.STREET) and self.rng.random() < .7 else self.rng.random())
             if not self.plant(kind, u, v, (h + .6) / PLANTS[kind][1] * self.rng.uniform(.93, 1.08), real=True): no['in the way'] += 1; return
-            r = min(7., WIDE[kind] * h) * 2; n, m = int((v - TZ0) * 2), int((u - TX0) * 2); a0, a1, b0, b1 = max(n - 14, 0), min(n + 15, H), max(m - 14, 0), min(m + 15, W)
+            r = min(7., WIDE[kind] * h * wide) * 2; n, m = int((v - TZ0) * 2), int((u - TX0) * 2); a0, a1, b0, b1 = max(n - 14, 0), min(n + 15, H), max(m - 14, 0), min(m + 15, W)
             shade[a0:a1, b0:b1] |= (xx ** 2 + yy ** 2 <= r * r)[a0 - n + 14:a1 - n + 14, b0 - m + 14:b1 - m + 14]; tally[place] += 1
         for k in range(len(x)):      # one tree under every top, the highest first
             if not alive[k]: no['no green in 2026'] += 1; continue
@@ -301,8 +303,27 @@ class Town:
         n, m = np.nonzero(room & (H2 > 3.6) & (self.green.at(u, v) > .2)); lot = np.random.default_rng(20261230).permutation(len(n))
         for q in lot:
             if not shade[n[q], m[q]]: put(float(u[0, m[q]]), float(v[n[q], 0]), min(float(H2[n[q], m[q]]), 12. if len(high.query(Point(u[0, m[q]], v[n[q], 0]), predicate='dwithin', distance=40)) else 99.), 1.)
+        was = sum(tally.values()); n, m = np.nonzero(room & ~shade & self.grown(u, v, wet)); lot = np.random.default_rng(20160407).permutation(len(n))
+        for q in lot:      # guess: thickets of ten years, 4 to 7.5 m high as on the street photos of Kondapur; one tree stands for a clump, or there would be 500 on a hectare
+            if not shade[n[q], m[q]]: put(float(u[0, m[q]]), float(v[n[q], 0]), 4. + 3.5 * self.rng.random(), 1., 1.5)
+        print(f'  grown since the map was made: {sum(tally.values()) - was} trees')
         want = (H2 > 3) & ~roof & (self.green.at(u, v) > .13); print(f'  tops {tops}, filled in {sum(tally.values()) - tops}; the map shows crowns over {want.mean():.0%} of the section, trees shade {(want & shade).sum() / max(want.sum(), 1):.0%} of that')
         self.mapped = True; names = ('median', 'main street', 'campus', 'lake', 'gardens', 'lanes', 'wild'); print('  trees from the height map:', sum(tally.values()), {names[a]: n for a, n in sorted(tally.items())}, 'left out:', dict(no), flush=True)
+
+    def grown(self, u, v, wet):
+        """Where a wood has come up since the height map's pictures of 2016: green in December and at the end of the dry season too (April), in patches wider than 12 m. Watered lawns are as green
+        and lakes are full of weeds, so parks, gardens, pitches, golf courses, office grounds and water are left out. Looked at in Kondapur (thickets beside the road, Mapillary 2024)."""
+        f, no = Path(RAW, 'sat/s2_2026-04-07.npz'), np.zeros(u.shape, bool)
+        if not f.exists(): return no
+        a = np.load(f); red, ir = a['B04'].astype(float), a['B08'].astype(float); x, z = u[4::8, 4::8], v[4::8, 4::8]; m = (self.green.at(x, z) > .5) & (geo.Grid((ir - red) / np.maximum(ir + red, 1)).at(x, z) > .5); L = []
+        for e in json.loads(Path(RAW, 'osm_land.json').read_text())['elements'] if Path(RAW, 'osm_land.json').exists() else ():
+            t = e.get('tags') or {}; lawn = t.get('leisure') in ('pitch', 'golf_course', 'garden', 'park', 'stadium', 'playground', 'sports_centre') and t.get('landuse') != 'forest' or t.get('landuse') in ('grass', 'commercial', 'retail', 'cemetery', 'farmland', 'allotments', 'plant_nursery') or t.get('natural') in ('water', 'wetland')
+            for g in ([e['geometry']] if e.get('geometry') else [q['geometry'] for q in e.get('members', ()) if q.get('geometry') and q.get('role') != 'inner']) if lawn else ():
+                if len(g) > 3: L.append(Polygon([geo.ll2xz(q['lat'], q['lon']) for q in g]).buffer(0))
+        if L: m &= ~shapely.contains_xy(shapely.union_all(L), x, z)
+        if not wet.is_empty: m &= ~shapely.contains_xy(wet.buffer(8), x, z)
+        lab, n = nd.label(nd.binary_opening(m, np.ones((3, 3)))); m = np.concatenate([[False], nd.sum(np.ones(lab.shape), lab, range(1, n + 1)) * 16 >= 500])[lab] if n else np.zeros(m.shape, bool)      # guess: 500 m2 and more
+        big = np.repeat(np.repeat(m, 8, 0), 8, 1); no[:big.shape[0], :big.shape[1]] = big[:no.shape[0], :no.shape[1]]; return no
 
     def curbs(self, median=('oleander', 'tecoma', 'duranta', 'bougpink'), low='ixora'):
         rng = self.rng

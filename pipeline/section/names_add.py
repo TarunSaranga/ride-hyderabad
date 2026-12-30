@@ -3,7 +3,7 @@
     HYD_AREA=<id> python pipeline/section/names_add.py [--dry]      then: python pipeline/section/join.py finish <id>
 
 For HITEC City, Kondapur and Miyapur, whose houses come from scripts of their own. What fronts.py read is taken first: fronts.json changes the kind of front and its paint where nobody has read the house by
-eye (data/dossier/buildings.json, readings.json), boards_read.json hangs a board on the wall where it was seen. Needs from data/raw the open map's nodes and the open place list (tools/fetch-osm.mjs nodes, tools/fetch-overture.py place division).
+eye (data/dossier/buildings.json, readings.json, Miyapur's seen.json and street.json), boards_read.json hangs a board on the wall where it was seen. Needs from data/raw the open map's nodes and the open place list (tools/fetch-osm.mjs nodes, tools/fetch-overture.py place division).
 A name goes to the best of the houses within REACH of its point: near, on a larger road, with an invented shop of the same trade if there is one. There it takes that shop's place, or a free
 piece of wall; a business upstairs hangs out a board on its storey or stands on the board beside the entrance. Names that a house has already stay where they are, and a business that is in the
 game already does not come a second time, so the step can be run twice. guess: which door; the points are good to a block (see open_names.py)."""
@@ -118,7 +118,7 @@ def board(b, o, p, up):
 def photos(bs, rows):
     """Kind of front, paint and boards as street photos show them, by the rules of section/buildings.py."""
     H = Path(geo.ROOT, 'pipeline', geo.AREA); read = lambda f: json.loads(f.read_text()) if f.exists() else {}; F = read(H / 'fronts.json').get('buildings', {}); did = Counter()
-    hand = set(read(Path(geo.ROOT, 'data/dossier/buildings.json'))) | set(read(H / 'readings.json').get('buildings', {})); S = read(Path(geo.ROOT, 'src/build/styles.json'))
+    hand = set(read(Path(geo.ROOT, 'data/dossier/buildings.json'))) | set(read(H / 'readings.json').get('buildings', {})) | {q['id'] for f in ('seen.json', 'street.json') for q in read(H / f).get('buildings', [])}; S = read(Path(geo.ROOT, 'src/build/styles.json'))
     for b, o in zip(bs, rows):
         p = F.get(o['id'].split('.part')[0])
         if not p or 'lm' in o or o['id'] in hand: continue
