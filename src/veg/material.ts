@@ -1,8 +1,10 @@
 // Shading of plants: one light model for leaves and bark, one for far pictures, one for grass. All vertices come from a texture,
 // so near trees, middle trees, far trees, shrubs and hedges of every species are one draw.
 import { CompressedArrayTexture, DataArrayTexture, DataTexture, DoubleSide, LightingModel, LinearFilter, LinearMipmapLinearFilter, MeshBasicNodeMaterial, MeshStandardNodeMaterial, NearestFilter, NoColorSpace, RGBAFormat, RGBAIntegerFormat, RGBA_ASTC_4x4_Format, RGBA_BPTC_Format, SRGBColorSpace, UnsignedByteType, UnsignedIntType, FloatType, type Texture } from 'three/webgpu'
-import { BRDF_Lambert, Discard, Fn, If, abs, attribute, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, clamp, cos, dFdx, dFdy, diffuseColor, dot, float, floor, fract, fwidth, int, ivec2, length, log2, max, min, mix, normalView, normalize, positionViewDirection, positionWorld, pow, screenCoordinate, select, sin, smoothstep, step, sqrt, texture, textureLoad, transformNormalToView, uint, uniform, varying, vec2, vec3, vec4 } from 'three/tsl'
+import { BRDF_Lambert, Discard, Fn, If, abs, attribute, bool, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, clamp, cos, dFdx, dFdy, diffuseColor, dot, float, floor, fract, fwidth, int, ivec2, length, log2, max, min, mix, normalView, normalize, positionViewDirection, positionWorld, pow, select, sin, smoothstep, step, sqrt, texture, textureLoad, transformNormalToView, uint, uniform, varying, vec2, vec3, vec4 } from 'three/tsl'
 import type { Env } from '../core/env'
+import { dither } from '../core/dither'
+import { swaying } from '../core/fleeting'
 import { lampLight } from '../props/lightgrid'
 import { BOX, LIFT } from './expand'
 import type { VegData } from './load.worker'
@@ -37,10 +39,10 @@ const flecks = () => {
 /** A pile of pictures: plain ones get their smaller sizes from the graphics chip, packed ones bring them along. */
 const array = (d: Uint8Array, kind: Kind, w: number, h: number, n: number, srgb: boolean, repeat = false) => { const t = (kind ? new CompressedArrayTexture(levels(w, h).map(l => ({ data: d.subarray(l.at * n, (l.at + l.bytes) * n), width: l.w, height: l.h })) as any, w, h, n, kind === 'astc' ? RGBA_ASTC_4x4_Format : RGBA_BPTC_Format, UnsignedByteType) : new DataArrayTexture(d as any, w, h, n)) as DataArrayTexture; if (!kind) { t.format = RGBAFormat; t.type = UnsignedByteType } t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; t.magFilter = LinearFilter; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = !kind; t.anisotropy = srgb ? 4 : 1; if (repeat) t.wrapS = t.wrapT = 1000 as any; t.needsUpdate = true; return t as unknown as Texture }
 /** Noise that hides the hand-over between two levels of detail; both use the same pattern, one the rest of the other. */
-const ign = () => fract(fract(dot((floor as N)(screenCoordinate.xy), vec2(0.06711056, 0.00583715))).mul(52.9829189)) as N
+const ign = dither as () => N
 const rnd = (v: N) => fract(sin(v.mul(91.345)).mul(4375.85)) as N
 export interface VegMats { leaves: PlantMaterial; leavesShadow: MeshBasicNodeMaterial; far: PlantMaterial; farShadow: MeshBasicNodeMaterial; grass: PlantMaterial; plantTex: DataTexture; /** what a phone sends up at once (core/early.ts) */ early?: Texture[]; u: { push: N; near: N; fade: N; lampOn: N }; dispose(): void }
-export function vegMaterials(d: VegData, env: Env, plantData: Float32Array, plantW: number, msaa: boolean, keep = false, trial: ReadonlySet<string> = new Set()): VegMats {
+export function vegMaterials(d: VegData, env: Env, plantData: Float32Array, plantW: number, msaa: boolean, keep = false, trial: ReadonlySet<string> = new Set(), up = false): VegMats {
   const e = env.u as N, M = d.meta; LeafLight.sky = e.skyColor; const h = d.half, col = array(d.col, d.kind, M.size / h, M.size / h, M.layers.length, true, true), dat = array(d.dat, d.kind, M.size / 2 / h, M.size / 2 / h, M.layers.length, false, true), ic = array(d.impCol, d.impKind, M.imp.w / h, M.imp.h / h, M.imp.n, true), id = array(d.impDat, d.impKind, M.imp.w / 2 / h, M.imp.h / 2 / h, M.imp.n, false)
   const vt = new DataTexture(d.verts as any, d.texW, d.texH, RGBAIntegerFormat, UnsignedIntType); vt.minFilter = vt.magFilter = NearestFilter; vt.generateMipmaps = false; vt.needsUpdate = true
   const pt = new DataTexture(plantData as any, plantW, plantData.length / 4 / plantW, RGBAFormat, FloatType); pt.minFilter = pt.magFilter = NearestFilter; pt.generateMipmaps = false; pt.needsUpdate = true
@@ -107,6 +109,7 @@ export function vegMaterials(d: VegData, env: Env, plantData: Float32Array, plan
   const rough = D.xy.mul(2).sub(1) as N; leaves.normalNode = normalize(transformNormalToView(vn.xyz).add(vec3(rough.mul(0.6), 0))) as N
   leaves.emissiveNode = hue.mul(varying(lampAt(g.world, g.h).mul(dull(isLayer(g.layer, bisLeaf, bisLeaf))), 'vgL')).mul(v2.w.mul(0.7).add(0.3)); leaves.roughness = 1; leaves.metalness = 0
   leaves.model = () => new LeafLight(v2.w.mul(D.z.mul(0.6).add(0.4)), times(D.w.mul(v3.y.oneMinus()), vp && v3.z), v3.y.oneMinus().mul((e.wet as N).mul(0.35).add(0.05)), mix(v2.w.mul(v2.w).mul(0.8).add(0.2), v2.w.mul(0.55).add(0.45), v3.y), v3.y.oneMinus())
+  if (up) leaves.outputNode = swaying(v3.y.lessThan(0.5))
   const gs = pull(), leavesShadow = new MeshBasicNodeMaterial(); leavesShadow.name = 'plants-shadow'; leavesShadow.side = DoubleSide; leavesShadow.positionNode = gs.world; const sv = varying(vec4(gs.uv, gs.layer, gs.bark), 'vgS') as N; leavesShadow.maskNode = (texture(col, sv.xy) as N).depth(int(sv.z.add(0.5))).a.add(sv.w).greaterThan(0.4) as N
   // ---- far pictures ----
   const AZ = 8, picture = (dirTo: N, shadow: boolean) => {
@@ -142,6 +145,7 @@ export function vegMaterials(d: VegData, env: Env, plantData: Float32Array, plan
   const y1 = varying(vec4(gc.x, gc.y.oneMinus(), floor(gB.x), fract(gB.x)), 'vtA') as N, y2 = varying(vec4(turn(vec3(gp.x, paint ? 1.5 : 0.55 /* tufts took a third to a half of the light of the ground they stand on, and stood out as dark stars */, gp.z).normalize(), gA.w), mix(float(0.45), float(1), tip)), 'vtB') as N, gi = int(y1.z.add(0.5)) as N, gs1 = (texture(col, y1.xy) as N).depth(gi).toVar('grS') as N, gd1 = (texture(dat, y1.xy) as N).depth(gi).toVar('grD') as N
   grass.name = 'grass'; grass.side = DoubleSide; grass.alphaToCoverage = msaa; grass.positionNode = gw; const gRgb = times(gs1.rgb.mul(tintOf(y1.w, y1.w, float(0))), paint && varying(tone(floor(gB.x), float(1)).c, 'vtP'))
   grass.colorNode = Fn(() => { const a = cut(gs1.a, y1.xy, M.size).toVar(); Discard(a.lessThan(0.06)); return vec4(wetDark(gRgb), a) })(); grass.normalNode = transformNormalToView(normalize(y2.xyz)) as N; grass.roughness = 1; grass.metalness = 0; grass.emissiveNode = gRgb.mul(varying(lampAt(gA.xyz, float(0)), 'vtL')).mul(y2.w); grass.model = () => new LeafLight(y2.w, gd1.w, (e.wet as N).mul(0.25), y2.w)
+  if (up) grass.outputNode = swaying(bool(true))
   return { leaves, leavesShadow, far, farShadow, grass, plantTex: pt, early: [col, dat, ic, id, vt, pt], u, dispose() { for (const t of [col, dat, ic, id, vt, pt, fleck]) t.dispose() } }
 }
 /** Texels of the plant table before the boxes of the models: two per plant, padded. Set by the system before the shaders are built. */

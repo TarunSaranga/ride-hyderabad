@@ -15,7 +15,7 @@ Changed only by the lead. If something here blocks you, say so in your report.
 Every file is little-endian and gzip-friendly. JSON is for small tables. `manifest.json` lists every file with its size and hash.
 
 ### `height.bin` + `height.json`
-Ground height grid, 4 m spacing, `Int16`, centimetres, row-major with z outer. The json has `{x0, z0, nx, nz, step}`.
+Ground height grid, 4 m spacing, `Int16`, centimetres, row-major with z outer. The json has `{x0, z0, nx, nz, step}`. The table is held once, by `ctx.ground`. A worker is sent the piece its job needs (`cut` and `mosaic` in `src/core/relief.ts`), never the whole table.
 Terrain is already flattened under roads, plots and the lake. This is the ground, not bridge decks.
 
 ### `roads.json`: the road graph (traffic, minimap, names, tests)
@@ -99,6 +99,8 @@ One default export per system, registered in `src/core/registry.ts` (the lead ad
 - three.js r188 `WebGPURenderer` with TSL node materials. Must also run on the WebGL2 fallback: no storage textures or compute
   without a fallback path, and never a raw WGSL or GLSL string.
 - Reverse depth is on. Camera near 0.1, far 6000. Output is AgX tone mapped sRGB.
+- On computers the scene is drawn with fewer pixels than the canvas and one sample each, the camera shifted by part of a pixel in every picture, and `core/upscale.ts` puts the last pictures together (`Quality.up`). So: take sizes from the scene pass's texture, not from the canvas; keep no copy of the camera's projection from while it draws;
+  use `dither()` from `core/dither.ts` for anything that fades by leaving out pixels; and enter whatever moves by itself in `ctx.movers`, or it leaves a trail. What is in one place only for a picture or two (drops, sparks) takes `fleeting()` from `core/fleeting.ts`, or it is not seen; what adds light takes `shining()`. The alpha of the scene's picture is theirs and the contact shading's: 1 in general, below it a mark, above it the share of light from around. `dFdx`, `dFdy`, `fwidth` and the mip level already count in pixels of the finished picture. The order of the passes stands at `Engine.build`.
 - Merge or instance everything. No system adds more than its budget of draw calls. Static meshes: `matrixAutoUpdate = false`.
 - Geometry work over 2 ms goes to a worker. Uploads are spread out: at most 2 MB a frame while riding.
 - No allocations in `fixed` or `update`. Reuse vectors.
@@ -137,7 +139,7 @@ Smoothness is judged by finished pictures at a 120 Hz pace (`npm run perf`: p50,
 
 ## Debug surface (`window.__hyd`, always present)
 `ready: Promise`, `stats()`, `teleport({lat,lon,heading})`, `drive({throttle,brake,steer})`, `step(seconds)`, `freeze(bool)`, `set({hour,wet,quality})`.
-URL: `?ll=lat,lon,heading&hour=17.5&wet=0&view=ride|chase|free&alt=2&pitch=-5&ui=0&q=2&freeze=1&seed=1`. `blur=0` switches motion blur off, `blur=1` on at any quality.
+URL: `?ll=lat,lon,heading&hour=17.5&wet=0&view=ride|chase|free&alt=2&pitch=-5&ui=0&q=2&freeze=1&seed=1`. `blur=0` switches motion blur off, `blur=1` on at any quality. `up=0` draws every pixel of the canvas with four samples as before, `up=1` upscales on any device, `up=0.5` with another share of the pixels each way.
 
 ## Lamps of landmarks: `src/landmarks/<id>/lamps.ts`
 Lights the ground, people, plants and cars beside a landmark at night. `export function lamps(g: Ground): Lamp[]`, type from `src/props/lightgrid`. Found by file name, asked once at the first dusk; a failing file loses only its own lamps.

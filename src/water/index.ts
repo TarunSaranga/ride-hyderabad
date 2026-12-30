@@ -2,6 +2,7 @@
 import { BufferAttribute, BufferGeometry, Box3, DataTexture, Frustum, LinearFilter, LinearMipmapLinearFilter, Matrix4, Mesh, MeshStandardNodeMaterial, NoColorSpace, RedFormat, RepeatWrapping, RGBAFormat, Sphere, UnsignedByteType, Vector3, Vector4 } from 'three/webgpu'
 import { isolate, Fn, If, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, max, mix, normalize, positionGeometry, property, sin, smoothstep, sqrt, texture, transformNormalToView, uniform, uniformArray, varying, vec2, vec3, vec4, specularColor, specularColorBlended, specularF90 } from 'three/tsl'
 import type { Ctx, System } from '../core/types'
+import { wavy } from '../core/fleeting'
 import { ripples } from '../sky/wet'
 import { mirror as mirrored } from '../core/veil.ts'
 import { Mirror } from './mirror'
@@ -64,7 +65,7 @@ const sys: System = {
     const m = material(ctx, d)
     for (const s of sheets) {
       const geo = new BufferGeometry(); geo.setAttribute('position', new BufferAttribute(s.pos, 3)); const nr = new Int8Array(s.pos.length / 3 * 4); for (let i = 1; i < nr.length; i += 4) nr[i] = 127; geo.setAttribute('normal', new BufferAttribute(nr, 4, true)); geo.setIndex(new BufferAttribute(s.index, 1)); geo.boundingBox = new Box3(new Vector3(s.box[0], s.y - 1, s.box[1]), new Vector3(s.box[2], s.y + 1, s.box[3])); geo.boundingSphere = geo.boundingBox.getBoundingSphere(new Sphere())
-      const o = new Mesh(geo, m); o.name = 'lake ' + s.name; o.matrixAutoUpdate = false; o.receiveShadow = true; o.renderOrder = 5; (o as any).occlusionTest = true; const k = meshes.length; seen.push(-99); o.onBeforeRender = (r: any) => { if (r.isOccluded?.(o) !== true) seen[k] = ctx.frame }; ctx.scene.add(o); meshes.push(o)
+      const o = new Mesh(geo, m); o.name = 'lake ' + s.name; o.matrixAutoUpdate = false; o.receiveShadow = true; o.renderOrder = 5; (o as any).occlusionTest = true; const k = meshes.length; seen.push(-99); o.onBeforeRender = (r: any) => { if (r.isOccluded?.(o) !== true) seen[k] = ctx.frame }; if (ctx.quality.up) wavy(o); ctx.scene.add(o); meshes.push(o)
     }
     ctx.env.before.push(() => reflectNow(ctx)); ctx.bus.on('splash', e => { if (Math.abs(e.y - level) < 2.5) ring(ctx, e.x, e.z, e.force) })
   },

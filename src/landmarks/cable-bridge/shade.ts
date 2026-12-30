@@ -1,5 +1,6 @@
-import { AddEquation, AdditiveBlending, CustomBlending, DoubleSide, MeshBasicNodeMaterial, MeshStandardNodeMaterial, OneMinusSrcAlphaFactor, SrcAlphaFactor, Vector4 } from 'three/webgpu'
+import { AddEquation, CustomBlending, DoubleSide, MeshBasicNodeMaterial, MeshStandardNodeMaterial, OneFactor, OneMinusSrcAlphaFactor, SrcAlphaFactor, Vector4 } from 'three/webgpu'
 import { Fn, abs, atan, attribute, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, clamp, color, cos, cross, diffuseColor, dot, exp, float, floor, fract, fwidth, isolate, length, max as max0, min, mix, normalWorld, normalize, positionGeometry, positionLocal, positionWorld, sin, smoothstep, sqrt, step, uniform, uv, varying, vec2, vec3, vec4, viewportSize } from 'three/tsl'
+import { shining } from '../../core/fleeting'
 import type { Ctx } from '../../core/types'
 import { S0, CODE, COLLAR, LENS, PY, type Frame } from './frame'
 // Paint, LED screens, LED lines and floodlight of the bridge. Colours of the light shows are read from the night photos; their order and timing
@@ -110,7 +111,7 @@ export function structure(ctx: Ctx, f: Frame, L: Lights) {
   })()
   return m
 }
-const blend = (m: MeshStandardNodeMaterial) => { m.transparent = false; m.blending = CustomBlending; m.blendEquation = AddEquation; m.blendSrc = SrcAlphaFactor; m.blendDst = OneMinusSrcAlphaFactor; m.side = DoubleSide; return m } // in the opaque list on purpose: the lake's mirror draws only that list
+const blend = (m: MeshStandardNodeMaterial) => { m.transparent = false; m.blending = CustomBlending; m.blendEquation = AddEquation; m.blendSrc = SrcAlphaFactor; m.blendDst = OneMinusSrcAlphaFactor; m.blendSrcAlpha = OneFactor; m.side = DoubleSide; return m } // in the opaque list on purpose: the lake's mirror draws only that list
 /** Stays: flat ribbons that turn to the eye and are shaded as round pipes. Each is one pixel wider than it is and fades out over that rim by the exact share it covers, so it stays a steady line a kilometre away. */
 export function stay(ctx: Ctx, L: Lights, origin: [number, number, number]) {
   const m = blend(new MeshStandardNodeMaterial()); m.name = 'cable-bridge stays'; m.alphaTest = 0.01; const P: N = positionGeometry; const dir: N = attribute<'vec3'>('cdir', 'vec3'), q: N = attribute<'vec4'>('cprm', 'vec4'), w: N = attribute<'vec4'>('cpos', 'vec4'), o = vec3(...origin)
@@ -153,7 +154,7 @@ export function railCard(ctx: Ctx, f: Frame, L: Lights, origin: [number, number,
 }
 /** Colour of the wave on the paving beside it, added on top of the footway and only drawn at night: long_exposure_of_cable_bridge_on_durgam_cheruvu.jpg. uv: metres along, metres in from the rail. */
 export function floorGlow(ctx: Ctx, L: Lights) {
-  const m = new MeshBasicNodeMaterial(); m.name = 'cable-bridge floor glow'; m.transparent = true; m.blending = AdditiveBlending; m.depthWrite = false; m.fog = false; m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = -2; m.side = DoubleSide
+  const m = new MeshBasicNodeMaterial(); m.name = 'cable-bridge floor glow'; shining(m); m.fog = false; m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = -2; m.side = DoubleSide
   const q: N = uv(), d: N = q.y, low = cos(q.x.sub(S0).mul(Math.PI * 2 / LENS)).mul(-0.3).add(0.7) // the wave comes down to a hand above the paving in the middle of every lens
   m.colorNode = L.rail(q.x).mul(float(0.09).div(d.mul(d).mul(3).add(0.35)).mul(smoothstep(1.6, 0.9, d))).mul(low).mul(L.night).mul(smoothstep(110, 50, length((positionWorld as N).sub(cameraPosition)))) as N
   return m

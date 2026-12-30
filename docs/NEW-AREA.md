@@ -51,9 +51,10 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 
 | File | For | Bake from |
 |---|---|---|
-| `facts.py` | Lanes, widths, names, layers and bridges of roads; signals; levels that were measured (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
+| `facts.py` | Lanes, widths, names, layers and bridges of roads; lanes that are steeper than usual; signals; levels that were measured (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
 | `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places | `polys` |
 | `readings.json`, `boards.json`, `laser.json`, `towers.json` | Floors, colours and shops of single buildings; shop boards; measured roofs; the shape of towers (`pipeline/section/buildings.py`) | `buildings` |
+| `traced.json` | Outlines of buildings that no map has, traced from the height map; see below | `buildings` |
 | `streets.json` | Street signs in Telugu, trees and things seen on the spot (`pipeline/section/streets.py`) | `streets` |
 | `places.json` | Names on the map screen (`pipeline/section/maps.py`) | `maps` |
 | `buildings.py`, `streets.py`, `maps.py` | A script of its own instead of the common one | |
@@ -63,10 +64,12 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 | Script | What it does | Then |
 |---|---|---|
 | `pipeline/section/laser.py` (`fetch`, `make`) | Points of NASA's ICESat-2 laser: heights of the ground (`ground_points.csv`), of roofs (`laser.json`), and of the stones of a railway (note `railway`) | `bake` |
-| `pipeline/section/buildings.py` | Traces buildings that no map has from the height map of 2023 the first time it runs, and keeps them in `outlines.json` | Look at the outlines on the satellite picture; take out what is no building |
+| `pipeline/section/trace.py` | Finds buildings that no map has; see below | `bake` from `buildings` |
 | `pipeline/section/rail.py` | The railway: plan from OpenStreetMap, height of the rails from the laser, roads that pass below, platforms. Writes `src/landmarks/<id>-rail/line.json`; `src/landmarks/rail.ts` draws it (`chandanagar-rail` shows how, with a station) | `publish` is not needed: it is a landmark |
 
 Things that cost time in Chandanagar: a lane that the map calls a tunnel under a railway usually runs level through a high bank (`WAYS[...] = dict(tunnel=False, layer=0)`); mapped stairs of a foot bridge need `dict(bridge=True, layer=1, keep=True)` and a height for their foot in `pins`; outlines of Overture beside a highway can be the stairs of a foot bridge (`gone` in `readings.json`). Openly licensed street photos: [KartaView](https://kartaview.org) (CC BY-SA 4.0; its interface is `api.kartaview.org`, pictures come from `cdn.kartaview.org`).
+
+**Buildings that no map has.** Where much was built in the last years, OpenStreetMap and Overture are empty or still show the small houses of before (in Manikonda 0.5 km² of roofs were missing). After the bake has passed `tables`, `HYD_AREA=<id> HYD_WORLD=data/build/world data/.venv/bin/python pipeline/section/trace.py` finds them in the height map of 2023 and writes `traced.json`; bake again from `buildings`. The same command with `test` at its end traces houses that the map does have and tells how well that went. Place, size and height are good, corners are not. Towers that the file gets wrong are drawn by hand in `readings.json` under `outlines`, and what is gone or drawn wrongly goes under `gone`.
 
 Landmarks are models in `src/landmarks/<id>/` with a file of facts in `docs/research/landmarks/<id>.json`, as everywhere ([how](../src/landmarks/README.md)). Places to visit, awards and jobs stand in `src/game/`.
 
@@ -104,6 +107,6 @@ One pull request at a time can be merged this way; the next one runs the three c
 
 ## What limits the map as a whole
 
-- **Loaded at the start for the whole map**, however far away: `roads.json`, heights, the list of plants, the meshes of flyovers, the far models of towers. Each section adds to everybody's wait. Ordinary buildings, ground and light load round the rider only. [Open work](OPEN-WORK.md) has the state of this.
+- **Loaded at the start for the whole map**, however far away: `roads.json`, heights, the far models of towers. Each section adds to everybody's wait. Ordinary buildings, flyovers, plants, ground and light load round the rider only. [Open work](OPEN-WORK.md) has the state of this.
 - **Number of files.** A section adds 250 to 700 files, by its size. The free plan of Cloudflare Pages takes 20,000 files a site, the paid ones 100,000 ([limits](https://developers.cloudflare.com/pages/platform/limits/)). Counted over the list of sections, the free plan is full in about round 9; before that, tiles have to be put together in packs.
 - **Size of the repository.** Tiles of new sections are stored compressed.

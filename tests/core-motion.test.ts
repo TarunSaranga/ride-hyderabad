@@ -26,9 +26,9 @@ test('a car beside the rider at his speed does not blur, a parked one is no box'
   const { M } = ride(14, 3, { cars: (m, t) => { m.add(3, 0, -14 * t - 4, 0, 2, 0.9, 1.5, 0, -14, MOVER.VEHICLE, 1200, 7); m.add(-3, 0, -30, 0, 2, 0.9, 1.5, 0, 0, MOVER.VEHICLE, 1200, 8) } })
   assert.equal(M.n, 1); const B = M.boxes, P = new Vector3(B[0], 1, B[2]), was = P.clone().sub(new Vector3(B[8], B[9], B[10])); near(before(M, was).distanceTo(P), 0)
 })
-test('no more boxes than there is room for, the nearest first', () => { const { M } = ride(10, 3, { cars: (m, t) => { for (let i = 0; i < 30; i++) m.add(3, 0, -10 * t - 60 + i * 2, 0, 2, 0.9, 1.5, 0, -9, MOVER.VEHICLE, 1200, i) } }); assert.equal(M.n, BOXES); assert.ok(M.boxes[2] > M.boxes[(BOXES - 1) * 12 + 2]) })
+test('no more boxes than there is room for, the nearest first', () => { const { M } = ride(10, 3, { cars: (m, t) => { for (let i = 0; i < BOXES + 20; i++) m.add(3, 0, -10 * t - 60 + i * 0.25, 0, 2, 0.9, 1.5, 0, -9, MOVER.VEHICLE, 1200, i) } }); assert.equal(M.n, BOXES); assert.ok(M.boxes[2] > M.boxes[(BOXES - 1) * 12 + 2]) })
 test('no blur in the first picture, when time stands still, or at a cut', () => {
-  assert.equal(ride(15, 1).M.on, false); const a = ride(15); a.M.update(a.cam, a.p, a.movers, 1 + 2 * DT, FLAT); assert.equal(a.M.on, false, 'paused')
+  assert.equal(ride(15, 1).M.on, false); assert.equal(ride(15, 1).M.cut, true); const a = ride(15); assert.equal(a.M.cut, false); a.M.update(a.cam, a.p, a.movers, 1 + 2 * DT, FLAT); assert.equal(a.M.on, false, 'paused'); assert.equal(a.M.cut, false, 'the last picture still holds')
   assert.equal(ride(15, 5, { late: (c, i) => { if (i === 4) c.position.y += 3 } }).M.on, false, 'another view'); assert.equal(ride(15, 5, { late: (c, i) => { if (i === 4) c.rotation.y = Math.PI } }).M.on, false, 'looking back')
   assert.equal(ride(15, 9, { late: (c, i) => { if (i >= 4) c.position.y += 3 } }).M.on, true, 'and it comes back')
 })

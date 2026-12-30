@@ -23,7 +23,7 @@ export class Assets {
   /** Tables that lie in one piece per area come as one (join.ts). */
   json<T = any>(p: string): Promise<T> { return JOINED.has(p) ? this.once('J' + p, () => joined(p, this.piece)) : this.once('j' + p, async () => { const b = await (await this.get(p)).arrayBuffer(); this.bytes += b.byteLength; return openJson<T>(b) }) }
   /** Raw bytes, unpacked if they came packed (pack.ts). Not cached: the caller owns the buffer. */
-  async bin(p: string): Promise<ArrayBuffer> { if (JOINED.has(p)) return joined(p, this.piece); const r = await this.get(p); const b = await r.arrayBuffer(); this.bytes += b.byteLength; return open(b) }
+  async bin(p: string, /** the first area's own file, not that of all areas joined */ own = false): Promise<ArrayBuffer> { if (!own && JOINED.has(p)) return joined(p, this.piece); const r = await this.get(p); const b = await r.arrayBuffer(); this.bytes += b.byteLength; return open(b) }
   /** One file by its real path, for join.ts. */
   private piece = <T = any>(p: string, kind: 'json' | 'bin'): Promise<T> => this.get(p).then(r => r.arrayBuffer()).then((b): Promise<any> => { this.bytes += b.byteLength; return kind === 'json' ? openJson<T>(b) : open(b) })
   heights() { return heights(this.piece) }

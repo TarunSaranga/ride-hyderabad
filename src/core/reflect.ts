@@ -3,11 +3,12 @@
 // where the houses stand, nothing is redrawn while riding, and the picture never jumps. docs/research/materials.md
 import { Box3, ClampToEdgeWrapping, DataArrayTexture, DataTexture, LinearFilter, NearestFilter, NoColorSpace, RedFormat, RepeatWrapping, RGBAFormat, UnsignedByteType, Vector3, Vector4, type Mesh, type Texture } from 'three/webgpu'
 import * as TSL from 'three/tsl'
-import { BLOCK, COARSE, DIST, HIGH, LOOKS, MAP, ROOFS, slotOf, STACK, STEP, WINDOW, windowAt } from './citymap'
+import { BLOCK, COARSE, DIST, HIGH, LOOKS, MAP, BESIDE, ROOFS, slotOf, STACK, STEP, WINDOW, windowAt } from './citymap'
 import type { Answer, Ask, City } from './citymap.worker'
 import { MOVER } from './movers'
 import { SOLIDS } from './texindex.ts'
 import type { Built } from './mesh.ts'
+import { cut, mosaic, type Relief } from './relief.ts'
 import type { Ctx } from './types'
 type N = any
 const { abs, Break, clamp, dot, exp, exp2, log2, float, floor, fract, If, int, ivec2, length, Loop, max, min, mix, normalize, select, smoothstep, step, texture, uniform, uniformArray, renderGroup, vec2, vec3, vec4 } = TSL as N
@@ -47,21 +48,21 @@ export class CityMirror {
   constructor(u: Light) { this.u = u }
 
   /** real colour of a vehicle by its number in the list of movers; fetched with the map, so nothing here depends on the traffic being there */ private paintOf: ((id: number, out: number[]) => boolean) | null = null; private paint = [0, 0, 0]
-  private kept: { m: Mesh; b: Built; glass: boolean }[] = []
+  private ground!: Relief; private kept: { m: Mesh; b: Built; glass: boolean }[] = []
   /** Far twin of a landmark, for the map: kept here, as the drawing side lets go of its numbers once they are on the graphics card. */
   keep(m: Mesh, b: Built, glass: boolean) { if (!this.asked) this.kept.push({ m, b, glass }) }
   /** Starts the worker that bakes; the first ride does not wait for it. */
   load(ctx: Ctx) {
-    if (this.asked) return; this.asked = true; import('../traffic/api').then(a => { this.paintOf = a.paintOf }).catch(() => {}); const g = ctx.ground, t0 = performance.now(), w = this.worker = new Worker(new URL('./citymap.worker.ts', import.meta.url), { type: 'module', name: 'citymap' })
+    if (this.asked) return; this.asked = true; this.ground = ctx.ground; import('../traffic/api').then(a => { this.paintOf = a.paintOf }).catch(() => {}); const g = ctx.ground, t0 = performance.now(), w = this.worker = new Worker(new URL('./citymap.worker.ts', import.meta.url), { type: 'module', name: 'citymap' })
     const stop = (why: string) => { w.terminate(); this.worker = null; console.error('[glass] map:', why) }; w.onerror = e => stop(e.message)
     w.onmessage = (e: MessageEvent<Answer>) => { const m = e.data; if (m.t === 'error') stop(m.error); else if (m.t === 'looks') { this.table = m.looks; Object.assign(this.times, m.ms, { worker: performance.now() - t0 }) } else { this.come.push(m); this.times.block = Math.max(this.times.block ?? 0, m.ms) } }
-    w.postMessage({ t: 'city', base: new URL(ctx.assets.url(''), location.href).href, g: { x0: g.x0, z0: g.z0, nx: g.nx, nz: g.nz, step: g.step, h: g.h }, natural: SOLIDS.map(s => s.mean), models: this.kept.map(({ m, b, glass }) => ({ id: m.name.replace(/:far.*/, ''), at: m.matrixWorld.elements.slice(12, 15) as unknown as [number, number, number], glass, pos: b.pos, att: b.att, index: b.index })) } satisfies City); this.kept = []
+    w.postMessage({ t: 'city', base: new URL(ctx.assets.url(''), location.href).href, g: g.nx ? mosaic(g, this.kept.map(({ m, b }) => { const at = m.matrixWorld.elements; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < b.nv * 3; i += 3) { const x = b.pos[i], z = b.pos[i + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z } return [x0 + at[12], z0 + at[14], x1 + at[12], z1 + at[14]] }), BESIDE) : null, natural: SOLIDS.map(s => s.mean), models: this.kept.map(({ m, b, glass }) => ({ id: m.name.replace(/:far.*/, ''), at: m.matrixWorld.elements.slice(12, 15) as unknown as [number, number, number], glass, pos: b.pos, att: b.att, index: b.index })) } satisfies City); this.kept = []
   }
   /** Asks for the blocks round the point that are not there yet, the nearest first, three at a time. */
   private want(x: number, z: number) {
     if (!this.worker || !this.ready) return; const w = this.win = windowAt(x, z, this.win); if (this.due.size >= 3) return; const list: [number, number, number][] = []
     for (let j = w.j; j < w.j + WINDOW; j++) for (let i = w.i; i < w.i + WINDOW; i++) if (this.have[slotOf(i, j)] !== i + '_' + j && !this.due.has(i + '_' + j)) list.push([Math.hypot((i + 0.5) * BLOCK - x, (j + 0.5) * BLOCK - z), i, j])
-    list.sort((a, b) => a[0] - b[0]); for (const [, i, j] of list.slice(0, 3 - this.due.size)) { this.due.add(i + '_' + j); this.worker.postMessage({ t: 'ask', i, j } satisfies Ask) }
+    list.sort((a, b) => a[0] - b[0]); for (const [, i, j] of list.slice(0, 3 - this.due.size)) { this.due.add(i + '_' + j); this.worker.postMessage({ t: 'ask', i, j, g: cut(this.ground, i * BLOCK, j * BLOCK, (i + 1) * BLOCK, (j + 1) * BLOCK) } satisfies Ask) }
   }
   /** One block goes to the graphics card: 0.4 MB. */
   private lay(R: N) {
