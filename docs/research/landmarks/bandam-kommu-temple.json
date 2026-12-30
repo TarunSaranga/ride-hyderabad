@@ -4,7 +4,14 @@
   "osm": [
     "way/355694791"
   ],
-  "parts": [],
+  "parts": [
+    {
+      "name": "Pillared hall",
+      "osm": "way/355694791",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/355694791"
+    }
+  ],
   "facts": [
     {
       "what": "Outline of the pillared hall and the room under the tower",

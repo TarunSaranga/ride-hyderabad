@@ -15,6 +15,7 @@ from ameenpur import facts
 
 HILLS = [[(-5760, -8990), (-5740, -8925), (-5650, -8912), (-5580, -8915), (-5520, -8940), (-5470, -8990), (-5490, -9050), (-5560, -9075), (-5690, -9050), (-5745, -9040)], [(-5900, -8960), (-5790, -8965), (-5735, -8915), (-5712, -8880), (-5740, -8820), (-5860, -8810), (-5920, -8880)]]
 EDGE = [(-5790, -9066), (-5740, -9070), (-5690, -9098), (-5600, -9128), (-5520, -9095), (-5470, -9040)]      # the shore below the northern hill
+WALL = [[-5164.2, -8712.9], [-5161.8, -8715.1], [-5139.8, -8691.1], [-5142.2, -8688.9]]      # the wall at the end of HMT Swarnapuri: src/landmarks/ameenpur-lake/index.ts
 MOST, GAP = 120, 2.      # metres from the edge of the road to the fence
 
 
@@ -41,9 +42,9 @@ def main():
         f'export const DAM: readonly (readonly [number, number])[] = {num(facts.DAM)}\nexport const HALF = {facts.WIDE:g}\nexport type Rock = readonly [x: number, z: number, rx: number, ry: number, rz: number, seed: number]\n'
         f'export const FENCE: readonly (readonly [number, number])[] = {num(np.round(fence.coords, 1).tolist())}\nexport const ROCKS: readonly Rock[] = [\n' + ''.join('[' + ','.join(f'{v:.{k}f}' for v, k in zip(r, (1, 1, 2, 2, 2, 1))) + '],\n' for r in out) + ']\n')
     ring = lambda g: [[round(x, 1), round(z, 1)] for x, z in g.exterior.coords[:-1]]
-    Path(geo.ROOT, 'data/dossier/clear/ameenpur-lake.json').write_text(json.dumps({'id': 'ameenpur-lake', 'why': 'crest and stone face of the dam, rocks, fence', 'source': 'pipeline/ameenpur/rocks.py',
-        'plants': [ring(LineString(facts.DAM).buffer(facts.WIDE + .8).simplify(.3))],
-        'props': [ring(LineString(facts.DAM).buffer(facts.WIDE + .8).simplify(.3)), ring(fence.buffer(.8).simplify(.2))] + [ring(Point(r[0], r[1]).buffer(r[2] + .3, quad_segs=2)) for r in out if r[2] > .9]}, indent=1) + '\n')
+    Path(geo.ROOT, 'data/dossier/clear/ameenpur-lake.json').write_text(json.dumps({'id': 'ameenpur-lake', 'why': 'crest and stone face of the dam, rocks, fence, wall', 'source': 'pipeline/ameenpur/rocks.py',
+        'plants': [WALL, ring(LineString(facts.DAM).buffer(facts.WIDE + .8).simplify(.3))],
+        'props': [ring(LineString(facts.DAM).buffer(facts.WIDE + .8).simplify(.3)), ring(fence.buffer(.8).simplify(.2)), WALL] + [ring(Point(r[0], r[1]).buffer(r[2] + .3, quad_segs=2)) for r in out if r[2] > .9]}, indent=1) + '\n')
     print(len(out), 'rocks;', round(LineString(facts.DAM).length), 'm of dam;', round(fence.length), 'm of fence, road', w, 'm wide')
 
 

@@ -1,8 +1,26 @@
 {
  "id": "ameenpur-lake",
- "why": "crest and stone face of the dam, rocks, fence",
+ "why": "crest and stone face of the dam, rocks, fence, wall",
  "source": "pipeline/ameenpur/rocks.py",
  "plants": [
+  [
+   [
+    -5164.2,
+    -8712.9
+   ],
+   [
+    -5161.8,
+    -8715.1
+   ],
+   [
+    -5139.8,
+    -8691.1
+   ],
+   [
+    -5142.2,
+    -8688.9
+   ]
+  ],
   [
    [
     -6170.2,
@@ -277,6 +295,24 @@
    [
     -6882.3,
     -8167.3
+   ]
+  ],
+  [
+   [
+    -5164.2,
+    -8712.9
+   ],
+   [
+    -5161.8,
+    -8715.1
+   ],
+   [
+    -5139.8,
+    -8691.1
+   ],
+   [
+    -5142.2,
+    -8688.9
    ]
   ],
   [

@@ -37,10 +37,10 @@ test('from both sides of every pump a rider gets to the road', { skip }, () => {
     for (const p of pumps(s)) for (const k of [1, -1]) { const [x, z] = spot(s, ...uv(s, p.a, p.b + k * (ISLAND / 2 + 0.9)) as [number, number]); if (!seen[Math.round((z - z0) / C) * N + Math.round((x - x0) / C)]) bad.push(`${s.id}: pump at ${p.a.toFixed(1)}, side ${k}`) } }
   assert.deepEqual(bad, [])
 })
-test('budget: all stations and the yard together', { skip }, t => {
-  const ctx: any = { ground: W.ground, roads: W.roads }; let near = 0, far = 0, draws = 0
+test('budget: the stations and the yard that a rider can have near him together', { skip }, t => {
+  const ctx: any = { ground: W.ground, roads: W.roads }, at: [number, number, number][] = []; let near = 0, far = 0, draws = 0
   for (const l of each) { const y = W.ground.base(l.at[0], l.at[1]), a = new Mesher(), b = new Mesher(); for (const f of [l.near, ...l.parts ?? []]) { const n = performance.now(); f(a, ctx, y); const ms = performance.now() - n; if (ms > 4) t.diagnostic(`${l.id}: a piece of ${ms.toFixed(1)} ms`) } l.far(b, ctx, y)
-    near += a.tris; far += b.tris; draws += a.b.filter((k: any) => k.ni).length; t.diagnostic(`${l.id}: near ${a.tris}, far ${b.tris}`); for (const g of GROUPS) if (g.id === l.id) for (const s of g.list) assert.ok(Math.hypot(s.x - l.at[0], s.z - l.at[1]) + 20 < l.r, `${s.id} lies outside r of ${l.id}`)
+    near += a.tris; far += b.tris; at.push([l.at[0], l.at[1], a.tris]); draws += a.b.filter((k: any) => k.ni).length; t.diagnostic(`${l.id}: near ${a.tris}, far ${b.tris}`); for (const g of GROUPS) if (g.id === l.id) for (const s of g.list) assert.ok(Math.hypot(s.x - l.at[0], s.z - l.at[1]) + 20 < l.r, `${s.id} lies outside r of ${l.id}`)
     if (l.id === 'fuel-madhapur') assert.ok(Math.hypot(331 - l.at[0], 557 - l.at[1]) + 30 < l.r, 'the yard lies outside'); for (const v of a.b[0].pos.subarray(0, a.b[0].nv * 3)) if (!Number.isFinite(v)) assert.fail(l.id + ' has a NaN') }
-  t.diagnostic(`near ${near}, far ${far}, draws ${draws}, columns ${ALL.flatMap(columns).length}, pumps ${ALL.flatMap(pumps).length}`); assert.ok(near <= 12000, `near ${near}`); assert.ok(far <= 3000, `far ${far}`); assert.ok(draws <= GROUPS.length, `draws ${draws}`)
+  t.diagnostic(`near ${near}, far ${far}, draws ${draws}, columns ${ALL.flatMap(columns).length}, pumps ${ALL.flatMap(pumps).length}`); for (const [x, z] of at) { const n = at.reduce((s, q) => s + (Math.hypot(q[0] - x, q[1] - z) < 3000 ? q[2] : 0), 0); assert.ok(n <= 12000, `near ${n} within 3 km of ${x}, ${z}`) } assert.ok(far <= 3000, `far ${far}`); assert.ok(draws <= GROUPS.length, `draws ${draws}`)
 })

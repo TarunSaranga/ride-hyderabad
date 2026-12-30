@@ -54,11 +54,23 @@
       "what": "Where the fence ends in the north",
       "value": "near 17.5144 N",
       "evidence": "guess"
+    },
+    {
+      "what": "Wall between HMT Swarnapuri's main road and the road to Ameenpur Lake",
+      "value": "\"New concrete wall has come up after HMT Nagar, blocking access to the road to Ameenpur lake\"",
+      "evidence": "counted",
+      "source": "https://www.openstreetmap.org/changeset/116893597 (a mapper's visit, 2 February 2022)"
+    },
+    {
+      "what": "Where exactly the wall stands, 32 m long, 2.1 m high, its posts",
+      "value": "across the gap of 23 m between the two mapped roads",
+      "evidence": "guess"
     }
   ],
   "unknown": [
     "photographs of the dam and of the shore under a free licence",
     "whether the fence still stands since the road was divided",
-    "how the filled ground at the north-western shore looks today"
+    "how the filled ground at the north-western shore looks today",
+    "whether the wall still stands"
   ]
 }

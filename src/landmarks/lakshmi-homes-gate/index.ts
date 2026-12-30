@@ -31,7 +31,7 @@ function dress(m: Mesher) {
     for (const y of [0.75, 2]) { const p: [number, number][] = [[0, y], [x0, y + 0.6], [0, y + 1.2], [-x0, y + 0.6]]; p.forEach((q, i) => { const r = p[(i + 1) % 4]; m.bar([s * POST + q[0], q[1], f * z], [s * POST + r[0], r[1], f * z], 0.03, 0.03, 4) }) }
     const arc = Array.from({ length: 7 }, (_, i) => { const t = Math.PI * i / 6; return [0.19 * Math.cos(t), 3.55 + 0.17 * Math.sin(t)] }); for (let i = 0; i < 6; i++) m.bar([s * POST + arc[i][0], arc[i][1], f * z], [s * POST + arc[i + 1][0], arc[i + 1][1], f * z], 0.025, 0.025, 4)
   }
-  m.look(paint(0x23282a)); words(m, 'LAKSHMI HOMES BLOCK-B', 0, UNDER + 0.27, D / 2 + 0.1, 0.42, { mid: true, d: 0.05 })
+  m.look(paint(0x23282a)); words(m, 'LAKSHMI HOMES BLOCK-B', 0, UNDER + 0.27, D / 2 + 0.1, 0.37, { mid: true, d: 0.05 })
   m.push().move(-POST + W / 2 + 0.05, 0, -0.25).turn(-72); m.look({ col: 0x26282b, rough: 0.5, metal: 0.4 }); for (const [x, y, w, h] of [[1.2, 0.12, 2.4, 0.06], [1.2, 1.05, 2.4, 0.06], [1.2, 2, 2.4, 0.06], [0.03, 0.05, 0.06, 2.1], [2.4, 0.05, 0.06, 2.1]]) m.box(x, y, 0, w, h, 0.05, '')
   m.look({ tex: PATTERN.bars, pitch: 0.12, fill: 0.16, col: 0x26282b, rough: 0.5 }, BUCKET.CUT); m.quad([0, 0.12, 0], [2.4, 0.12, 0], [2.4, 2.25, 0], [0, 2.25, 0]); m.pop()
 }

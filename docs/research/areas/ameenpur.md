@@ -10,7 +10,7 @@ The section touches the built city only in the south-east (Chandanagar, from x -
 ## Lakes
 | What | Known | Source |
 |---|---|---|
-| Ameenpur Lake | Built under Ibrahim Qutb Shah (1550 to 1580); India's first Biodiversity Heritage Site in a city, November 2016 | <https://en.wikipedia.org/wiki/Ameenpur_Lake> |
+| Ameenpur Lake | Made by Abdul Qadir Ameen Khan of Patancheru to water his gardens, under Ibrahim Qutb Shah (1550 to 1580) by one source, "more than 300 years ago" by the other; India's first lake named a Biodiversity Heritage Site, November 2016 | <https://thefederal.com/category/features/ameenpur-hyderabad-biodiversity-lake-telangana-heritage-site-birds-flamingos-211357>, <https://en.wikipedia.org/wiki/Ameenpur_Lake> |
 | Its level | 562.1 m above sea (2.1 in the game). The open radar map saw it nearly dry, five metres lower; the laser saw it 1 to 3 m lower in 2018 to 2020 and full since | NASA ICESat-2, 30 January 2024 to 28 August 2026 |
 | Its dam | Crest at 566 m, the fields behind it at 557 m, below the water | ICESat-2, 11 May 2020; line from Copernicus Sentinel-2, 13 December 2026 |
 | Boulders and small hills round it | "All around lie boulders and small hills" | <https://thefederal.com/category/features/ameenpur-hyderabad-biodiversity-lake-telangana-heritage-site-birds-flamingos-211357> |
@@ -22,8 +22,8 @@ The shore is that of the satellite picture (91 hectares of water in December 202
 - HMT Swarnapuri's avenue has two lanes each way, 5.8 to 6.5 m of tar each, and a planted divider with yellow and black kerbs (Mapillary, September 2020). Its name comes from the addresses of shops on it; OpenStreetMap has none.
 - Ameenpur Road was one carriageway of 8 m on the pictures of February 2020. OpenStreetMap shows it divided since. guess: its new width.
 - Several lanes carry the name of a house or a person in OpenStreetMap. They have no name here.
-- Of 140 km of roads 61 % hang together. The other colonies are joined only through Beeramguda and Lingampally, which are not built yet: until then one reaches them by the map's jump, not by riding.
-- OpenStreetMap way 348676048 ends 23 m short of the avenue in HMT Swarnapuri. It is left open.
+- HMT Swarnapuri and the road to the lake do not meet. A mapper wrote after a visit in February 2022: "New concrete wall has come up after HMT Nagar, blocking access to the road to Ameenpur lake" (<https://www.openstreetmap.org/changeset/116893597>). The wall stands in the game. guess: its exact place and height.
+- So the section falls into two halves: 53 km of road in the east, joined to Chandanagar by 13 roads, and 85 km in the west with Ameenpur Road and the dam, which hang on Lingampally and Beeramguda. Until those are built one reaches the west by the map's jump, not by riding.
 
 ## Houses
 - `trace.py` found 952 houses that no map has in the height map of 2023.
