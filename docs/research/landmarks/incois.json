@@ -1,0 +1,27 @@
+{
+ "id": "incois",
+ "osm": [],
+ "iouGate": false,
+ "parts": [],
+ "facts": [
+  {
+   "what": "Fields of solar panels on the round main building and two houses beside it",
+   "value": 15,
+   "evidence": "measured",
+   "source": "OpenStreetMap, ways with generator:source=solar, 355982722 to 1014462597"
+  },
+  {
+   "what": "Main building: round, 92 m across",
+   "value": "92 m",
+   "evidence": "measured",
+   "source": "OpenStreetMap way 355982591, INCOIS MAIN BUILDING"
+  }
+ ],
+ "guess": [
+  "rows 2.4 m apart, tilted by 17 degrees to the south",
+  "height of the roof, from the height map of 2023"
+ ],
+ "unknown": [
+  "no open photograph shows the campus"
+ ]
+}

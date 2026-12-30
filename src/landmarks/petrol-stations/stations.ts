@@ -103,6 +103,11 @@ export const GROUPS: readonly { id: string; name: string; at: P; r: number; list
     { id: 'n2817379324', brand: 'HP', x: 5967.5, z: 6279, f: 32, L: 12, W: 18, rows: 2, isl: 9, pumps: 1, slab: [9, 14, 12], board: [5977.4, 6269.7], air: [5968.5, 6291], src: 'node 2817379324 and its lane loop; roof of 14 by 27 m in the height map of 2023; guess: canopy, board, pumps' }] },
   { id: 'fuel-kishan-bagh', name: 'Supergas station on Hyderguda Road', at: [5771.8, 8438.5], r: 24, list: [
     { id: 'vcade6fa067', brand: 'SUPERGAS', x: 5771.8, z: 8438.5, f: 206, L: 9, W: 8, rows: 1, isl: 6, pumps: 1, slab: [10, 9, 6], board: [5763.2, 8444.2], air: [5777.5, 8433], src: 'canopy and tall green board on KartaView drive 2378430, photos 610 to 613 (12 June 2020), place from their rays, +-3 m; outline cade6fa0' }] },
+  { id: 'fuel-nizampet-east', name: 'Petrol stations on Nizampet Road', at: [-284, -8809], r: 85, list: [
+    { id: 's-340x-8820', brand: 'HP', x: -340.6, z: -8820.3, f: 12.6, L: 11.4, W: 19.7, rows: 1, segs: 2, isl: 7, pumps: 1, slab: [7, 20, 14], board: [-339.5, -8836.5], air: [-345.6, -8808.6], src: 'way 355676697 and its lane loop; canopy in the height map of 2023 (7.7 m); guess: board, pumps' },
+    { id: 's-227x-8799', brand: 'ESSAR', x: -227.7, z: -8798.4, f: 215.6, L: 18.9, W: 13.3, rows: 2, isl: 8, pumps: 1, slab: [12, 16, 10], board: [-238.2, -8782.6], air: [-241, -8793], src: 'way 357300789 and its lane loop; canopy in the height map of 2023 (6.7 m); guess: board, pumps' }] },
+  { id: 'fuel-pragathi-nagar', name: 'Bharat Petroleum station, Pragathi Nagar Road', at: [1420, -7705], r: 34, list: [
+    { id: 'w845901081', brand: 'BP', x: 1420, z: -7705, f: 275, L: 10.6, W: 20.5, rows: 1, segs: 2, isl: 7, pumps: 1, slab: [6, 19, 13], board: [1405.2, -7704.2], air: [1430.8, -7704], src: 'way 845901081 and its lane loop; canopy in the height map of 2023 (6 m, 22 by 11 m); guess: board, pumps' }] },
 ]
 export const ALL: readonly Station[] = GROUPS.flatMap(g => g.list)
 /** Full name for the front of the canopy (the short one is the key, as the map and addresses in it write it), main band, second band, letters. */

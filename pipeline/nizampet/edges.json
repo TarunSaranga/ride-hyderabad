@@ -1,0 +1,32 @@
+{
+ "_": [
+  "Street photos of Mapillary (CC BY-SA 4.0, looked at only): Pragathi Nagar Road has no footpath anywhere, but bare earth with parked two-wheelers from the lanes to the steps of the shops (12 April 2026); Yellammabanda Road has footpaths of red and white slabs behind a yellow and black kerb on both sides (7 February 2021). The lanes of KTR Colony, of Shivalayam Road and by the lake have none.",
+  "trade: on the photos of Pragathi Nagar Road 1 to 3 huts, carts or umbrellas to the 100 m, most at the crossings; on Yellammabanda Road carts and huts stand in rows.",
+  "guess: Nizampet Road, seen by night only (KartaView, February 2020), and roads without a photo are like these.",
+  "walls: chain-link fences and corrugated sheets along Pragathi Nagar Road beside the lake; the fence is a model of its own (src/landmarks/pragathi-nagar)."
+ ],
+ "share": {
+  "primary": 0.05,
+  "secondary": 0.0,
+  "tertiary": 0.05
+ },
+ "roads": {
+  "Yellammabanda Road": 0.9,
+  "Pragathi Nagar Road": 0.0
+ },
+ "old": [
+  "Pragathi Nagar Road",
+  "KNR Green Valley Road",
+  "Yellammabanda Road"
+ ],
+ "trade": {
+  "primary": 1.2,
+  "secondary": 1.7,
+  "tertiary": 1.0,
+  "Yellammabanda Road": 4.5
+ },
+ "empty": {
+  "sheet": 0.3,
+  "plot": 0.4
+ }
+}

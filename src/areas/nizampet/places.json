@@ -1,0 +1,5 @@
+[
+  {"id": "incois", "name": "INCOIS", "te": "ఇన్‌కాయిస్", "kind": "school", "x": 1797, "z": -9801, "r": 60, "src": "w847128665", "fact": "The first early warning system for tsunamis in the Indian Ocean was set up at this ocean research centre on 15 October 2007."},
+  {"id": "amber-cheruvu", "name": "Amber Cheruvu", "te": "అంబర్ చెరువు", "kind": "lake", "x": 1466.9, "z": -7947.7, "r": 60, "src": "r10190937", "fact": "The road runs right through this lake. Once it had 162 acres, today 121. In November 2026 work began to clean it and lay a walking track."},
+  {"id": "pragathi-nagar", "name": "Pragathi Nagar", "te": "ప్రగతి నగర్", "kind": "park", "x": 1419, "z": -9173.5, "r": 60, "src": "n8212081016", "fact": "Every family that moved into this colony had to plant at least two trees. Today about 15,000 grown trees stand here."}
+]
