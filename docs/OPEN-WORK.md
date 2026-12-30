@@ -74,12 +74,14 @@ The automatic check leaves it out by name (`.github/workflows/check.yml`). Whoev
 - HSBC, Meenakshi Tech Park and Carelon are simple shapes. The long house of MG Residency is missing.
 - Inorbit: the pit of the pond is not built. Aparna lacks its white window bands.
 - The mouth of Dallas Centre Road falls 12 %. The depth of its cutting is calculated, not measured.
-- Something solid still stands in a lane at Bhooja, the corner of the IKEA hall, Orion, Avance, the corner of the T-Hub site, Pakwan Grand on CR Rao Road, and the west gate of Cyber Gateway.
+- Something solid still stands in a lane at Bhooja, the corner of the IKEA hall, Orion, Avance, the corner of the T-Hub site, and the west gate of Cyber Gateway.
 - Roads that something solid closes (`node tests/ride-scan.ts bullet`), each looked at in the game on 30 December 2026:
   - **Shut on purpose.** Gates 12 and 9 of Knowledge City lead into the basement (17.433113, 78.379483 and 17.432446, 78.380404). The two north-east gates of Knowledge Park (17.430941, 78.380182 and 17.431050, 78.380124) are private gates in OpenStreetMap as well, but no gate is drawn there: the rider stops at nothing one can see. A photo of them is missing.
   - **The map is older than the building.** At Hafeezpet station a lane of 33 m runs into the hall of 2026 (17.482904, 78.362491).
   - **A house over the lane.** In Miyapur the last 6 m of a private lane lie under an ordinary building (17.501028, 78.365690).
-- The same scan finds nine places where one has to leave the road to get past something. Nobody has looked at them yet: Vega (17.433797, 78.385298 and 17.433690, 78.385203), CR Rao (17.426097, 78.376969), the offices at the flyover (17.436409, 78.382486 and 17.436025, 78.382159), Mindspace (17.441046, 78.377729), the tech park (17.435851, 78.382382), Nexity (17.432045, 78.382103) and tower w1413617252 (17.460028, 78.370964).
+- No road is narrowed any more so far that one has to ride beside it (`round` in the same scan). `tests/ride-scan.test.ts` keeps it that way and names the place when a new one comes up. How the nine places of December were put right stands in the dossiers of Vega, CR Rao, the offices at the flyover, Mindspace, Nexity and the tech park, and in `pipeline/hitec_lanes.py`.
+- The service lane before the tech park ends 3 m before the pier of gate 1, as on the street photos. Its real way in lies just behind that pier (17.4358, 78.3825); it needs a dropped kerb, so a new bake of that ground.
+- The flyover at Malaysian Township is 7.8 m wide on Khanamet's side and 9.7 m on KPHB's. `HYD_AREA=kphb … give_way.py` gives both the same width; after that Khanamet's ground has to be baked from `polys`, or kerbs stand in the lane.
 - More notes for some places: `docs/handover/`.
 
 ## Behaviour

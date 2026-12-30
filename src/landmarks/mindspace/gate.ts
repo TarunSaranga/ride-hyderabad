@@ -27,9 +27,10 @@ export const gate: Draw = (m, ctx, near) => {
 }
 /** Glass cabin in front of the middle pier, planted island before it, polished rings (seen in 2021; guess: still there). */
 const MIDZ = (GATE.feet[1][0] + GATE.feet[1][1]) / 2
-/** Planted island: half an ellipse before the cabin, 6 m across and 6.2 m long, clear of both lanes by 0.4 m. */
-export const BED: readonly P[] = [...Array.from({ length: 13 }, (_, i): P => { const a = i / 12 * Math.PI; return [GATE.x0 - 2.4 - 3.8 * Math.sin(a), MIDZ + 3 * Math.cos(a)] }), [GATE.x0 - 0.3, MIDZ - 3], [GATE.x0 - 0.3, MIDZ + 3]]
-const inside = (x: number, z: number, e: number) => x < GATE.x0 - 0.3 - e && Math.abs(z - MIDZ) < 3 - e && (x > GATE.x0 - 2.4 || ((x - GATE.x0 + 2.4) / (3.8 - e)) ** 2 + ((z - MIDZ) / (3 - e)) ** 2 < 1)
+/** Planted island: half an ellipse before the cabin, 6 m across, clear of both lanes by 0.4 m. On the photo it is about 6 m long; here 2.6 m, for the opening of the median that the map has right before the gate would be closed by it. */
+const STEM = 0.8, NOSE = 1.8
+export const BED: readonly P[] = [...Array.from({ length: 13 }, (_, i): P => { const a = i / 12 * Math.PI; return [GATE.x0 - STEM - NOSE * Math.sin(a), MIDZ + 3 * Math.cos(a)] }), [GATE.x0 - 0.3, MIDZ - 3], [GATE.x0 - 0.3, MIDZ + 3]]
+const inside = (x: number, z: number, e: number) => x < GATE.x0 - 0.3 - e && Math.abs(z - MIDZ) < 3 - e && (x > GATE.x0 - STEM || ((x - GATE.x0 + STEM) / (NOSE - e)) ** 2 + ((z - MIDZ) / (3 - e)) ** 2 < 1)
 const foot = (g: (x: number, z: number) => number) => Math.min(...BED.map(p => g(p[0], p[1])))
 /** Cabin on a granite step level with the rim, its fascia in sheets over a bright lip, kerb of polished granite, low carpet of leaves, and three polished rings. Heights and widths from the camera solved on
  *  mindspace_hyderabad.jpg (-573.1, -341.9, eye 33.7; points fall within 0.2 m): floor at 32.04, glass to 34.13, lip 34.29, top 34.73, fascia 4.05 m wide; rings 0.89, 0.73 and 0.51 m in radius, the two
@@ -42,13 +43,13 @@ export const forecourt: Draw = (m, ctx, near) => {
   const stone = { tex: TEX.granite_clad, col: 0x5a4e50, rough: 0.35, age: 0.2 }, x1 = GATE.x0 - 0.3, x2 = GATE.x0 + IN + 0.1; m.look({ ...stone, col: 0x8d857c }).box((x1 + x2) / 2, lo - 0.6, z, x2 - x1, 1.1, 6, 'bw'); for (let k = 0; k < 2; k++) m.box(x1 + 1.1, lo - 0.6, z - 3.15 - 0.3 * k, 2.2, 0.93 - 0.17 * k, 0.3, 'bs')
   const rim = growBy(BED, () => 0.05), soil = growBy(BED, () => 0.16); m.look({ ...stone, col: 0x4d4144, rough: 0.25 }).prism(BED, lo - 0.6, lo + 0.5, false).cap(BED, lo + 0.5); m.look({ col: 0x9a918a, rough: 0.4 }); // photo: only the worn edge of the rim is pale
   for (let i = 0; i < 12; i++) { const a = BED[i], b = BED[i + 1], c = rim[i + 1], d = rim[i]; m.quad([a[0], lo + 0.503, a[1]], [d[0], lo + 0.503, d[1]], [c[0], lo + 0.503, c[1]], [b[0], lo + 0.503, b[1]]) } m.look({ tex: TEX.lawn, col: 0x24351d, rough: 1 }).cap(soil, lo + 0.504)
-  m.look({ col: 0xdedcd8, rough: 0.09, metal: 1, age: 0 }); for (const [y, dz, R, a0, a1, w, turn] of [[1.31, -0.05, 0.89, 63, 331, 0.34, 44], [1.18, -0.02, 0.73, 63, 300, 0.32, 44], [1.1, 0.05, 0.51, -160, 95, 0.27, -36]] as const) { m.push().move(GATE.x0 - 3, lo + y, z + dz).turn(turn); band(m, 0, 0, 0, R, a0, a1, 0.06, w); m.pop() }
+  m.look({ col: 0xdedcd8, rough: 0.09, metal: 1, age: 0 }); for (const [y, dz, R, a0, a1, w, turn] of [[1.31, -0.05, 0.89, 63, 331, 0.34, 44], [1.18, -0.02, 0.73, 63, 300, 0.32, 44], [1.1, 0.05, 0.51, -160, 95, 0.27, -36]] as const) { m.push().move(GATE.x0 - 1.4, lo + y, z + dz).turn(turn); band(m, 0, 0, 0, R, a0, a1, 0.06, w); m.pop() }
 }
 /** Poinsettias, dark red and close together right up to the granite (mindspace_hyderabad.jpg, 2021; guess: still planted). near(): one whorl of pointed leaves each, folded along the rib; close up a second, brighter whorl, a yellow middle, green leaves under it and half as many heads again. */
 const heads = (from: number, to: number, fine: boolean): Draw => (m, ctx, near) => {
   if (!near) return; const lo = foot(G(ctx)), RED = [0xb01420, 0x9a101b, 0xbf1d28, 0x8a0e18]
   for (let i = from; i < to; i++) {
-    const extra = i % 3 === 2; if (extra && !fine) continue; const A = i * 2.399963, R = 0.135 * Math.sqrt(i), px = GATE.x0 - 3.2 + R * Math.cos(A) + rnd(i * 1.37) * 0.1, pz = MIDZ + R * Math.sin(A) + rnd(i * 2.91) * 0.1; if (!inside(px, pz, 0.07)) continue; const q = 0.125 + rnd(i * 4.7) * 0.05, y = lo + 0.61 + rnd(i * 3.3) * 0.1, t = rnd(i) * 6, tx = (rnd(i * 6.1) - 0.5) * 0.5, tz = (rnd(i * 7.9) - 0.5) * 0.5
+    const extra = i % 3 === 2; if (extra && !fine) continue; const A = i * 2.399963, R = 0.135 * Math.sqrt(i), px = GATE.x0 - 1.3 + R * Math.cos(A) + rnd(i * 1.37) * 0.1, pz = MIDZ + R * Math.sin(A) + rnd(i * 2.91) * 0.1; if (!inside(px, pz, 0.07)) continue; const q = 0.125 + rnd(i * 4.7) * 0.05, y = lo + 0.61 + rnd(i * 3.3) * 0.1, t = rnd(i) * 6, tx = (rnd(i * 6.1) - 0.5) * 0.5, tz = (rnd(i * 7.9) - 0.5) * 0.5
     // The whole head leans a little its own way (tx, tz); each leaf is a pointed blade whose edges stand higher than its rib.
     const whorl = (n: number, r: number, h: number, sag: number, turn: number, col: number, wide: number) => { for (let k = 0; k < n; k++) { const a = t + turn + (k + 0.25 * rnd(i + k * 3.1)) * 2 * Math.PI / n, c = Math.cos(a), s = Math.sin(a), l = r * (0.8 + 0.35 * rnd(i * 2.2 + k)), V = (u: number, o: number, up: number, cl: number) => { const x = (c * u - s * o) * l, w = (s * u + c * o) * l; m.look({ col: cl, rough: 0.75, age: 0 }); return m.v(px + x, y + h + up + x * tx + w * tz, pz + w, c * u * 0.5 + s * o * 1.3 - tx, 0.9, s * u * 0.5 - c * o * 1.3 - tz, 0, 0) }, O = V(0, 0, 0, dim(col, 0.6)), P = V(0.42, -wide, 0.016, col), Q = V(0.42, wide, 0.016, dim(col, 0.92)), E = V(1, 0, -sag, dim(col, 1.08)); m.tri(O, E, P).tri(O, Q, E) } }
     if (!fine || extra) whorl(6, q, 0, 0.012, 0, RED[i & 3], 0.27); if (!fine) continue
