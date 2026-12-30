@@ -69,8 +69,10 @@ export const porch = (far: boolean): Part => (m, c, y) => facing(m, HEAD(1), () 
 })
 /** Foot bridge over the ring drive on the four sides that face north, east, south and west: 12 m long, 4 m wide, 3 m up (published). guess: rails, and the stairs at the outer end, which the height map shows only as a lump. */
 export const BRIDGES = [0, 2, 4, 6] as const, SPAN = [50.5, 64.5, 71] as const
-export const bridge = (k: number, far: boolean): Part => (m, c, y) => facing(m, HEAD(k), () => { const H = HEAD(k), g = ground(c, y, H, 0, SPAN[2]) - 0.3, up = 3.15, [, b, e] = SPAN; m.look({ tex: TEX.concrete, col: 0xb9b2a6, rough: 0.9, age: 0.55 })
+/** Floor of a bridge over the forecourt: 3 m over the drive, which climbs round the hall. In the north it lies 1.2 m higher than in the south-east. */
+export const UP = (c: Ctx, y: number, k: number) => 3.15 + Math.max(0, ground(c, y, HEAD(k), 0, (SPAN[0] + SPAN[1]) / 2))
+export const bridge = (k: number, far: boolean): Part => (m, c, y) => facing(m, HEAD(k), () => { const H = HEAD(k), g = ground(c, y, H, 0, SPAN[2]) - 0.3, up = UP(c, y, k), [, b, e] = SPAN; m.look({ tex: TEX.concrete, col: 0xb9b2a6, rough: 0.9, age: 0.55 })
   m.box(0, up - 0.45, (44.6 + b) / 2, 4, 0.45, b - 44.6, ''); for (const z of [SPAN[0], b - 0.4]) { const f = ground(c, y, H, 0, z) - 0.6; m.box(0, f, z, 3.4, up - 0.45 - f, 0.6, 'tb') }
   const n = far ? 1 : 14, d = (e - b) / n, r = (up - g) / n; for (let i = 0; i < n; i++) { const t = up - r * i; if (far) { m.quad([-2, g, e], [2, g, e], [2, up, b], [-2, up, b]); break } m.box(0, g - 0.4, b + d * (i + 0.5), 4, t - g + 0.4 - r * 0, d, 'bn') }
   m.look({ ...STONE }); for (const s of [-1, 1]) { m.box(2.08 * s, up - 0.45, (44.6 + b) / 2, 0.16, 1.5, b - 44.6, 'b'); const A: V3 = [2 * s, g - 0.4, b], B: V3 = [2 * s, g - 0.4, e], C: V3 = [2 * s, g + 1, e], D: V3 = [2 * s, up + 1.05, b], o = 0.16 * s, sh = (p: V3): V3 => [p[0] + o, p[1], p[2]]; if (s > 0) { m.quad(sh(B), sh(A), sh(D), sh(C)).quad(A, B, C, D).quad(C, sh(C), sh(D), D).quad(B, sh(B), sh(C), C) } else { m.quad(sh(A), sh(B), sh(C), sh(D)).quad(B, A, D, C).quad(sh(C), C, D, sh(D)).quad(sh(B), B, C, sh(C)) } }
-  m.look({ col: 0x1d2326, rough: 0.5 }).quad([-1.6, up, 44.62], [1.6, up, 44.62], [1.6, 5.6, 44.62], [-1.6, 5.6, 44.62]) })
+  m.look({ col: 0x1d2326, rough: 0.5 }).quad([-1.6, up, 44.62], [1.6, up, 44.62], [1.6, up + 2.45, 44.62], [-1.6, up + 2.45, 44.62]) })
