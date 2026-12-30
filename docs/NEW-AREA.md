@@ -73,6 +73,12 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 | `pipeline/section/rail.py` | The railway: plan from OpenStreetMap, height of the rails from the laser, roads that pass below, platforms. Writes `src/landmarks/<id>-rail/line.json`; `src/landmarks/rail.ts` draws it (`chandanagar-rail` shows how, with a station) | `publish` is not needed: it is a landmark |
 | `pipeline/section/metro.py` | The viaducts of the metro; `bake` runs it when `facts.py` names the stations. See [Metro lines](#metro-lines) | |
 
+**Divided roads that the map draws too close together:** OpenStreetMap often has the two sides of a divided road 6 to 9 m apart, and the common step then makes them narrower. `spread()` in `pipeline/section/dual.py`, called from `shape()` in `facts.py`, moves the sides apart to the width of a side and of the divider that you read from street photos (`pipeline/masjid-banda/facts.py` shows how).
+
+**In `streets.json`:** `along` plants a row on each side of a named road, or in its divider (kind, road, distance from the kerb, step, size); `pylons` is a list of overhead power lines that the map lacks. Lines that it has (`power=line`) get their lattice towers and wires without a word.
+
+**A neighbour's ground made without laser can be metres off** (Gachibowli's is about 5 m too high along Old Bombay Road). Next to it your own laser points would make a ramp out of the difference: `NO_LASER = [(x, z, radius)]` in `facts.py` leaves them out there.
+
 Things that cost time in Narsingi: a river that the map has as a line only gets its water from `water()` in `facts.py` (one entry for each level pool, `firm=True` where it is only a few cells wide, so that the banks do not fill its bed). A road that passes under an embankment on a short bridge leaves cliffs beside the bridge: lengthen the opening there with the bridge's own class and give it walls (`emb`). Medians narrower than 1.6 m are paved unless `planted()` in `local.py` names the place. Rows of clipped hedge go into `"rows"` of `streets.json`; `pipeline/narsingi/track.py` lays them along a kerb.
 
 Things that cost time in Chandanagar: a lane that the map calls a tunnel under a railway usually runs level through a high bank (`WAYS[...] = dict(tunnel=False, layer=0)`); mapped stairs of a foot bridge need `dict(bridge=True, layer=1, keep=True)` and a height for their foot in `pins`; outlines of Overture beside a highway can be the stairs of a foot bridge (`gone` in `readings.json`).
