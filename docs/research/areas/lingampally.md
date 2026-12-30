@@ -1,6 +1,6 @@
 # Lingampally and BHEL Township
 
-11.0 km² in the west of the city: x -8960 to -5888, z -7680 to -4096. Lingampalli railway station, the Mumbai Highway (NH 65) with the BHEL Flyover, the township of Bharat Heavy Electricals behind its gate, Old Bombay Road, Nallagandla Road with its flyover, Candeur Crescent. Made by the common steps ([NEW-AREA.md](../../NEW-AREA.md)) and the files in `pipeline/lingampally/`. With it Nallagandla's own streets and the western half of Ameenpur can be reached by road.
+11.0 km² in the west of the city: x -8960 to -5888, z -7680 to -4096. Lingampalli railway station, the Mumbai Highway (NH 65) with the BHEL Flyover, the township of Bharat Heavy Electricals behind its gate, Old Bombay Road, Nallagandla Road with its flyover, Candeur Crescent. Made by the common steps ([NEW-AREA.md](../../NEW-AREA.md)) and the files in `pipeline/lingampally/`. With it Nallagandla's own streets (111 km) and the western half of Ameenpur (81 km) can be reached by road: from the station to Aparna Neo Mall in 3.0 km, from the township's gate to the dam in Ameenpur in 3.7 km (the game's own way finder, both ways).
 
 ## Where things come from
 | What | Source |
