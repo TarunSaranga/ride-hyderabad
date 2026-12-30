@@ -1,0 +1,5 @@
+[
+  {"id": "healthway", "name": "Healthway solar cycle track", "te": "హెల్త్‌వే సోలార్ సైకిల్ ట్రాక్", "kind": "culture", "x": -3264, "z": 4772, "r": 60, "src": "w1474129569", "fact": "This track runs 23 km beside the Outer Ring Road, most of it under a roof with 16,000 solar panels. It opened on 1 October 2023."},
+  {"id": "kakatiya-arch", "name": "Kakatiya Kala Thoranam, Narsingi", "te": "కాకతీయ కళా తోరణం", "kind": "culture", "x": -3316, "z": 5676, "r": 20, "src": "n10722816683", "fact": "This arch copies the gateways of Warangal fort. The old gateway is the main symbol in the emblem of Telangana."},
+  {"id": "musi-manchirevula", "name": "Musi River, Manchirevula", "te": "మూసీ నది", "kind": "lake", "x": -3402, "z": 5965, "r": 60, "src": "w27935408", "fact": "The Musi begins in the Ananthagiri Hills near Vikarabad and flows on through Hyderabad to the Krishna."}
+]

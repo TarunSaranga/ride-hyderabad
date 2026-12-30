@@ -4,6 +4,7 @@
 import { toX, toZ, toLat, toLon } from '../core/geo.ts'
 import colony from '../areas/miyapur/places.json' with { type: 'json' }
 import yousufguda from '../areas/yousufguda/places.json' with { type: 'json' }
+import narsingi from '../areas/narsingi/places.json' with { type: 'json' }
 import masjidBanda from '../areas/masjid-banda/places.json' with { type: 'json' }
 
 export type PlaceKind = 'landmark' | 'junction' | 'lake' | 'station' | 'chai' | 'culture' | 'learning' | 'health' | 'park' | 'food'
@@ -93,7 +94,7 @@ const ROWS: Row[] = [
 const types: Record<string,PlaceKind> = { school:'learning', metro:'station', junction:'junction', lake:'lake', park:'park', temple:'culture', food:'food', culture:'culture', bus:'landmark' }
 export const PLACES: readonly Place[] = [
   ...ROWS.map(([id, name, te, kind, lat, lon, osm, fact, deck]) => ({ id, name, te, kind, lat, lon, osm, fact, deck: !!deck, x: toX(lon), z: toZ(lat) })),
-  ...[...colony, ...yousufguda, ...masjidBanda].map(({id,name,te,src,x,z,kind,fact}) => ({ id,name,te,x,z,fact,osm:src,lat:toLat(z),lon:toLon(x),kind:types[kind] ?? 'landmark',deck:false })),
+  ...[...colony, ...yousufguda, ...narsingi, ...masjidBanda].map(({id,name,te,src,x,z,kind,fact}) => ({ id,name,te,x,z,fact,osm:src,lat:toLat(z),lon:toLon(x),kind:types[kind] ?? 'landmark',deck:false })),
 ]
 const byId = new Map(PLACES.map(p => [p.id, p]))
 export const place = (id: string) => { const p = byId.get(id); if (!p) throw new Error('no place ' + id); return p }

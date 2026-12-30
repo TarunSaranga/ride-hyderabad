@@ -10,6 +10,7 @@
 | Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; 38 roofs by the laser |
 | Widths of roads, kerbs, floors, colours, trees, power towers | About 2,000 street photos: Mapillary (August 2018, February 2020, October 2024, March to June 2025) and KartaView (December 2019, October 2024, June 2025), both CC BY-SA 4.0. Only facts were read; no picture is in the game |
 | Shop names, trees, bus stops | Overture's list of places; the 1 m map of crowns by Meta and WRI (24,969 trees that the satellite still saw green in December 2026); TGSRTC's timetable (11 stops) |
+| Edges of the streets | 24 street photos on Mapillary along Old Bombay Road and Masjid Banda Road (`edges.json`): bare earth, hardly any footpath; Masjid Banda Road without painted lines |
 | Towers younger than the maps | Sentinel-2 scenes of 7 April and 13 December 2026; [skyscraperpage.com](https://skyscraperpage.com/b192457); pages of brokers, named in `known.py` |
 
 ## Set by hand
