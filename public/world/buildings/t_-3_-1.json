@@ -1,1 +1,1 @@
-[{"id":"w68883426","p":[[-517.7,-154.4],[-504.4,-169.4],[-534.3,-195.4],[-546.9,-180]],"y":34.19,"dy":0.9,"h":15.5,"lv":4,"use":"office","style":"office_small","seed":42513,"col":3,"name":"SoftSol","src":"raster","shop":[{"side":0,"from":0.753,"to":0.98,"trade":"spa"}]}]
+[{"id":"w68883426","p":[[-517.7,-154.4],[-504.4,-169.4],[-534.3,-195.4],[-546.9,-180]],"y":34.19,"dy":0.9,"h":15.5,"lv":4,"use":"office","style":"office_small","seed":42513,"col":3,"name":"SoftSol","src":"raster","shop":[{"side":0,"from":0.753,"to":0.98,"trade":"spa","name":"Atwork Corp"}]}]

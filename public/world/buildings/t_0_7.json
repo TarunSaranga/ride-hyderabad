@@ -9,7 +9,7 @@
 {"id":"v8992518380","p":[[52.7,1981.1],[54.8,1982.4],[58.2,1977],[56.1,1975.7]],"y":-12.63,"h":3.6,"lv":1,"use":"shed","style":"tin_shed","seed":25036,"col":3,"src":"raster"},
 {"id":"v9c23dffefe","p":[[177.4,1974.9],[169.8,1982],[174.4,1986.8],[181.9,1979.8]],"y":-13.27,"h":3.5,"lv":1,"use":"house","style":"house","seed":57667,"col":6,"src":"raster"},
 {"id":"v9cb3a6f28b","p":[[43.5,1896.6],[48.4,1890.3],[40.7,1884.3],[35.8,1890.6]],"y":-13.13,"h":4.8,"lv":1,"use":"house","style":"house","seed":37297,"col":0,"src":"raster"},
-{"id":"vbff4a8172f","p":[[79.2,2059.9],[87.8,2026.5],[54.8,2018],[46.2,2051.4]],"y":-13.02,"dy":0.8,"h":11.2,"lv":3,"use":"apartments","style":"apt_balcony","seed":65079,"col":0,"src":"raster","shop":[{"side":3,"from":0.276,"to":0.468,"trade":"garage"},{"side":3,"from":0.54,"to":0.988,"trade":"cars"}]},
+{"id":"vbff4a8172f","p":[[79.2,2059.9],[87.8,2026.5],[54.8,2018],[46.2,2051.4]],"y":-13.02,"dy":0.8,"h":11.2,"lv":3,"use":"apartments","style":"apt_balcony","seed":65079,"col":0,"src":"raster","shop":[{"side":3,"from":0.276,"to":0.468,"trade":"garage"},{"side":3,"from":0.54,"to":0.988,"trade":"cars","name":"PPS Motors Volkswagen Service Center"}]},
 {"id":"vc4525cf8b0","p":[[48.4,1890.3],[52.7,1884.8],[45,1878.8],[40.7,1884.3]],"y":-13.17,"h":4.0,"lv":1,"use":"house","style":"house","seed":20590,"col":4,"src":"raster"},
 {"id":"vd150d0d11c","p":[[137.6,2021.2],[138.9,2017.8],[134.9,2016.2],[133.5,2019.6]],"y":-12.4,"h":3.1,"lv":1,"use":"shed","style":"brick_bare","seed":36069,"col":1,"src":"raster"},
 {"id":"vf25477ea8b","p":[[175.8,2005.5],[180.9,1997.2],[173.9,1992.8],[168.7,2001.1]],"y":-13.26,"h":4.9,"lv":1,"use":"house","style":"house","seed":8269,"col":7,"src":"raster"},

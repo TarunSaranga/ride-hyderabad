@@ -103,6 +103,7 @@ def photos(bs, rows):
     for b, o in zip(bs, rows):
         p = F.get(o['id'].split('.part')[0])
         if not p or 'lm' in o or o['id'] in hand: continue
+        if o['h'] < 7 and p.get('style') in ('apt_balcony', 'office_small'): did['the photo shows a higher house behind'] += 1; continue
         if p.get('style') and p['style'] != o['style'] and (fits(o['style'], p['style'], b, o['h']) or o['style'] == 'brick_bare' and o['lv'] < 7):      # a house that stood unplastered when it was baked and has its paint by now
             did[f"{o['style']} is {p['style']}"] += 1; o['use'], o['style'] = p['use'], p['style']; o.pop('look', None); o['col'] = o['seed'] % len(S[o['style']]['palettes'])
         if p.get('style') == o['style'] and 'col' in p: o['col'] = p['col']; o.pop('look', None); p.get('look') and o.update(look=p['look']); did['paint'] += 1

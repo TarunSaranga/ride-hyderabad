@@ -1,0 +1,49 @@
+{
+ "_": "Boards that fronts.py misread, compared with the street photos (Mapillary, CC BY-SA 4.0, looked at only). struck: taken out; right: as they stand.",
+ "struck": {
+  "w417154967": [
+   "& General Care"
+  ],
+  "w356160753": [
+   "Sri Sa Men's Hostel"
+  ],
+  "w749821243": [
+   "Amer Tours"
+  ]
+ },
+ "right": {
+  "w356229049": {
+   "Dental Hos": "Dental Hospital"
+  },
+  "w356286007": {
+   "Thakur Ii Jewellers": "Thakur Ji Jewellers"
+  },
+  "w749354261": {
+   "India's Largest Dental Chain": "Clove Dental"
+  },
+  "w356224356": {
+   "Shmi Traders": "Lakshmi Traders"
+  },
+  "w568474058": {
+   "Sri Ivasa Steel Traders": "Srinivasa Steel Traders"
+  },
+  "w122091141": {
+   "Mahav Motors": "Mahavir Motors"
+  },
+  "v1acd4e4424": {
+   "S Datta Medicals+": "Sri Datta Medicals"
+  },
+  "w342261630": {
+   "Skin, Hair, Cosmetology": "Svaasth Skin & Hair Clinic"
+  },
+  "w356555184": {
+   "Masqati Dairy Products: Aliwahko": "Masqati Dairy Milk"
+  },
+  "w749805079": {
+   "Premgi Internet Xerox": "Premg Internet Xerox"
+  },
+  "w642208339": {
+   "Institute For Ias Coaching": "Institute for IAS Coaching"
+  }
+ }
+}

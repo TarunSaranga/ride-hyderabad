@@ -26,8 +26,9 @@ SAYS = [(re.compile(rf'\b(?:{w})\b', re.I), t) for w, t in (
     ('medicals?(?:(?: and| &)? general(?: stores?)?)?|pharmacy|medplus|medicos|chemists?|drugs?', 'pharmacy'), ('dental|dentist|orthodontic', 'dental'), ('diagnostics?|labs?|scans?|pathology', 'lab'), ('optic(?:al|als|ians?)|eye ?wear|lenskart', 'optician'), ('clinics?|polyclinic|physiotherapy', 'clinic'),
     ('tiffins?|udupi|idly|dosa', 'tiffin'), ('biryani|bawarchi|mandi|kitchen|restaurant|dhaba|family restaurant', 'biryani'), ('cafe|café|coffee', 'cafe'), ('chai|tea', 'tea'), ('bakery|bakers|cakes?', 'bakery'), ('sweets?|mithai', 'sweets'), ('juices?|shakes?', 'juice'), ('ice ?creams?|gelato', 'icecream'), ('bar|pub|brewery|brewing', 'bar'), ('wines?|liquors?', 'wine'),
     ('chicken|mutton|fish|meat', 'meat'), ('fruits?|vegetables', 'fruit'), ('xerox|printers?|printing|flex', 'print'), ('photos?(?:graphy)?(?: studio)?|digital studio|studio', 'photo'), ('books?|stationery|stationers|stationary', 'books'), ('gifts?|novelt(?:y|ies)|toys', 'gifts'), ('dry ?clean(?:ers|ing)?|laundry|tumbledry', 'laundry'),
-    ('automobiles?|motors|bike (?:servic(?:e|ing)|point)|garage|car care|servic(?:e|ing) (?:centre|center|point)', 'garage'), ('hostel|pg', 'hostel'), ('travels?|tours', 'travel'), ('couriers?|cargo|logistics', 'courier'), ('real ?estates?|realty|propert(?:y|ies)|infra|developers|constructions?', 'estate'),
+    ('automobiles?|motors|detailing(?: studio)?|bike (?:servic(?:e|ing)|point)|garage|car care|servic(?:e|ing) (?:centre|center|point)', 'garage'), ('hostel|pg', 'hostel'), ('travels?|tours', 'travel'), ('couriers?|cargo|logistics', 'courier'), ('real ?estates?|realty|propert(?:y|ies)|infra|developers|constructions?', 'estate'),
     ('tuitions?|tutorials?|coaching|academy|institute|classes|training', 'tutor'), ('play ?school|preschool|kids', 'preschool'), ('pets?|aquariums?', 'pets'), ('flowers?|florists?', 'florist'), ('sports', 'sports'))]
+PHONE = re.compile(r'\b(?:vivo|iqoo|oppo|realme|oneplus|samsung|redmi|xiaomi|nokia|motorola|mobiles?)\b', re.I)
 SAME = [{'atm', 'bank'}, trades.FOOD, {'clinic', 'dental', 'pharmacy', 'lab', 'optician'}, {'clothes', 'saree', 'tailor'}, {'kirana', 'supermarket', 'dairy', 'fruit'}, {'garage', 'bikes', 'cars', 'tyres'}, {'electronics', 'mobile', 'computer'}]
 SEARCH = re.compile(r'^best\b|^top \d|\bnear me\b|\bservices? in\b|\b(?:dealers?|training|removal|installation|repair|consultants?|suppliers?|manufacturers?|agency|company|test|check-?up) in\b|insurance agent|\bagent ?:|\bfor (?:sale|rent)\b|home cleaning|packers|movers|escort|astrolog|call (?:us|now)|www\.|https?:|\.com\b|@|\boffice of\b|offsite|web ?services|app development|surgeon|metro station|tuition classes|\w near \w', re.I)
 DOCTOR = re.compile(r'^\W*(?:dr|prof|adv|ca)\b\.?', re.I)
@@ -96,9 +97,10 @@ def trade(p, name):
     listed, vague = trades.of_overture(p), (p.get('taxonomy') or {}).get('primary') in ('shopping', 'lodging')       # a shop of some kind: nobody knows which
     if p.get('basic_category') in trades.WHOLE: return None
     said = [(m.end(), m.end()-m.start(), t, m[0].lower()) for r, t in SAYS for m in r.finditer(name)]      # of two that end together the longer one: a nail bar is no bar
-    said = [q for q in said if q[3] != 'studio' or len(said) == 1 and not listed]                          # a studio may be anything
+    said = [q for q in said if q[3] not in ('studio', 'labs') or len(said) == 1 and not listed]             # a studio may be anything, and labs often write software
     if not said: return None if vague else listed
     said = max(said)[2]
+    if said == 'garage' and PHONE.search(name): said = 'mobile'                                            # a service centre for telephones
     return listed if listed and not vague and alike(said, listed) and said not in ('tailor', 'atm', 'cafe') else said
 
 
