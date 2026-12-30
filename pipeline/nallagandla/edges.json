@@ -1,0 +1,11 @@
+{
+ "_": [
+  "Read by eye on the street photos of Mapillary (CC BY-SA 4.0, looked at only) along Nallagandla Road: 439 of August 2018, 227 of March 2026. No kerb and no footpath at the outer edges: bare earth with parked cars and two-wheelers up to the shops, bundles of cable on posts and lattice towers in it. The divider has a kerb. New dark tarmac with painted lines since the widening.",
+  "guess: 100 Feet Road is like the common shares say.",
+  "guess: huts and carts are few beside villas, walled estates and new blocks (`trade`), and empty plots stand open more often than in Manikonda (`empty`). HCU Main Road runs through the University's scrub: no walls, no huts, no cables on posts (`green`)."
+ ],
+ "share": {"secondary": 0.04, "primary": 0.03},
+ "green": ["HCU Main Road"],
+ "trade": {"secondary": 0.6, "tertiary": 0.4, "primary": 0.3},
+ "empty": {"sheet": 0.3, "plot": 0.35}
+}

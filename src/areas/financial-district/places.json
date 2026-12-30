@@ -1,0 +1,7 @@
+[
+  {"id": "waverock", "name": "WaveRock", "te": "వేవ్‌రాక్", "kind": "it", "x": -3800, "z": 2150, "r": 150, "src": "w139444440", "fact": "The office park was designed by Pei Cobb Freed & Partners and finished in three phases, in 2010, 2014 and 2017."},
+  {"id": "amazon-hyderabad", "name": "Amazon Hyderabad Campus", "te": "అమెజాన్ హైదరాబాద్ క్యాంపస్", "kind": "it", "x":-3950,"z":1935, "r": 120, "src": "w782009439", "fact": "It opened in August 2019 as Amazon’s largest campus to date, with room for 15,000 people."},
+  {"id": "ranganadha-temple", "name": "Ranganadhaswamy Temple, Nanakramguda", "te": "రంగనాథస్వామి దేవాలయం", "kind": "temple", "x": -4224, "z": 1649, "r": 60, "src": "n2212440901", "fact": "The temple is about 400 years old. Seth Shivalal Pitti bought it from a Nawab in 1861, and his family still looks after it."},
+  {"id": "wipro-lake", "name": "Wipro Lake (Medi Kunta)", "te": "మేడి కుంట", "kind": "lake", "x":-4420,"z":1392, "r": 80, "src": "w117035111", "fact": "This is Medi Kunta, the lake of Nanakramguda. People call it Wipro Lake after the firm next door."},
+  {"id": "continental-hospitals", "name": "Continental Hospitals", "te": "కాంటినెంటల్ హాస్పిటల్స్", "kind": "hospital", "x": -4629, "z": 2265, "r": 60, "src": "w625488923", "fact": "Dr Guru N. Reddy founded this hospital in 2013."}
+]
