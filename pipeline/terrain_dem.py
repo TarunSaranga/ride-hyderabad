@@ -97,7 +97,7 @@ def main():
     bare = map_coordinates(h, [(gz - TZ0 + M) / S, (gx - TX0 + M) / S], order=3)
     rawg = Grid(z, TX0 - M, TZ0 - M, S)
     import terrain_laser as TL
-    PT = TL.points(); sheet = bare.astype(np.float32); res = PT[:, 2] - Grid(bare).at(PT[:, 0], PT[:, 1]); ok, more = TL.sure(PT, res); print('    laser on main roads far from the radar ground, now used:', int(more.sum()), [(round(a), round(b), round(v, 1)) for (a, b, *_), v in zip(PT[more], res[more])]); PT, res = PT[ok], res[ok]; bare = bare + TL.correction(PT, res, gx, gz); r2_ = PT[:, 2] - Grid(bare).at(PT[:, 0], PT[:, 1]); q = lambda v: f'middle half {np.percentile(v, 25):.2f} .. {np.percentile(v, 75):.2f}, median {np.median(v):.2f}, mean abs {np.abs(v).mean():.2f}'
+    PT = TL.points(); sheet = bare.astype(np.float32); res = PT[:, 2] - Grid(bare).at(PT[:, 0], PT[:, 1]); ok, more = TL.sure(PT, res); print('    laser on main roads far from the radar ground, now used:', int(more.sum()), [(round(a), round(b), round(v, 1)) for (a, b, *_), v in zip(PT[more], res[more])]); PT, res = PT[ok], res[ok]; bare = bare + TL.correction(PT, res, gx, gz); r2_ = PT[:, 2] - Grid(bare).at(PT[:, 0], PT[:, 1]); q = lambda v: 'no points here' if not len(v) else f'middle half {np.percentile(v, 25):.2f} .. {np.percentile(v, 75):.2f}, median {np.median(v):.2f}, mean abs {np.abs(v).mean():.2f}'
     c(f'laser correction from {len(PT)} points: before {q(res)}; after {q(r2_)}')
     from shapely import contains_xy
     for name, g in W:
