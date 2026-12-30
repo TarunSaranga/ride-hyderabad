@@ -21,11 +21,11 @@ FAR = 2500          # metres: an address in a quarter that lies further off than
 SAYS = [(re.compile(rf'\b(?:{w})\b', re.I), t) for w, t in (
     ('atm', 'atm'), ('bank', 'bank'), ('finance|finserv|muthoot|manappuram', 'bank'), ('batter(?:y|ies)|electronics?|electricals?|digital', 'electronics'), ('cement|hardwares?|plywoods?|steels?|sanitary(?: ?ware)?|electrical works', 'hardware'), ('paints?', 'paint'), ('tiles|marbles?|granites?', 'tiles'),
     ('kirana|general stores?|provisions?|rice|super ?bazaar|dairy|traders', 'kirana'), ('super ?markets?|hyper ?market|mart', 'supermarket'), ('furnitures?|mattress(?:es)?|sleepwell|sofas?', 'furniture'), ('interiors?|decors?|curtains|modulars?', 'interior'),
-    ('salon|saloon|parlou?r|barbers?|unisex|hair ?dressers?|makeovers?', 'salon'), ('spa|wellness', 'spa'), ('gym|fitness|yoga|cross ?fit', 'gym'), ('tyres?|tires?', 'tyres'), ('jewell?(?:er)?s?|jewell?ery|diamonds?|gold|pearls|watch(?:es)?', 'jewellery'), ('sarees?|silks|pattu', 'saree'),
+    ('salon|saloon|parlou?r|barbers?|unisex|hair ?dressers?|makeovers?|(?:make-? ?up|hair|beauty|nails?|lash)(?: (?:studio|bar|art|spa|lounge))?', 'salon'), ('spa|wellness', 'spa'), ('gym|fitness|yoga|cross ?fit', 'gym'), ('tyres?|tires?', 'tyres'), ('jewell?(?:er)?s?|jewell?ery|diamonds?|gold|pearls|watch(?:es)?', 'jewellery'), ('sarees?|silks|pattu', 'saree'),
     ('tailors?|boutique|blouse|stitching', 'tailor'), ('fashions?|garments?|mens ?wear|textiles?|dresses|collections?|clothing|readymades?', 'clothes'), ('shoes?|footwear|chappal', 'shoes'), ('mobiles?|cell ?point|cellular|vodafone|airtel|jio', 'mobile'), ('computers?|laptops?|systems', 'computer'),
     ('medicals?|pharmacy|medplus|medicos|chemists?|drugs?', 'pharmacy'), ('dental|dentist|orthodontic', 'dental'), ('diagnostics?|labs?|scans?|pathology', 'lab'), ('optic(?:al|als|ians?)|eye ?wear|lenskart', 'optician'), ('clinics?|polyclinic|physiotherapy', 'clinic'),
     ('tiffins?|udupi|idly|dosa', 'tiffin'), ('biryani|bawarchi|mandi|kitchen|restaurant|dhaba|family restaurant', 'biryani'), ('cafe|café|coffee', 'cafe'), ('chai|tea', 'tea'), ('bakery|bakers|cakes?', 'bakery'), ('sweets?|mithai', 'sweets'), ('juices?|shakes?', 'juice'), ('ice ?creams?|gelato', 'icecream'), ('bar|pub|brewery|brewing', 'bar'), ('wines?|liquors?', 'wine'),
-    ('chicken|mutton|fish|meat', 'meat'), ('fruits?|vegetables', 'fruit'), ('xerox|printers?|printing|flex', 'print'), ('photo|studio', 'photo'), ('books?|stationery|stationers|stationary', 'books'), ('gifts?|novelt(?:y|ies)|toys', 'gifts'), ('dry ?clean(?:ers|ing)?|laundry|tumbledry', 'laundry'),
+    ('chicken|mutton|fish|meat', 'meat'), ('fruits?|vegetables', 'fruit'), ('xerox|printers?|printing|flex', 'print'), ('photos?(?:graphy)?(?: studio)?|digital studio|studio', 'photo'), ('books?|stationery|stationers|stationary', 'books'), ('gifts?|novelt(?:y|ies)|toys', 'gifts'), ('dry ?clean(?:ers|ing)?|laundry|tumbledry', 'laundry'),
     ('automobiles?|motors|bike (?:servic(?:e|ing)|point)|garage|car care|servic(?:e|ing) (?:centre|center|point)', 'garage'), ('hostel|pg', 'hostel'), ('travels?|tours', 'travel'), ('couriers?|cargo|logistics', 'courier'), ('real ?estates?|realty|propert(?:y|ies)|infra|developers|constructions?', 'estate'),
     ('tuitions?|tutorials?|coaching|academy|institute|classes|training', 'tutor'), ('play ?school|preschool|kids', 'preschool'), ('pets?|aquariums?', 'pets'), ('flowers?|florists?', 'florist'), ('sports', 'sports'))]
 SAME = [{'atm', 'bank'}, trades.FOOD, {'clinic', 'dental', 'pharmacy', 'lab', 'optician'}, {'clothes', 'saree', 'tailor'}, {'kirana', 'supermarket', 'dairy', 'fruit'}, {'garage', 'bikes', 'cars', 'tyres'}, {'electronics', 'mobile', 'computer'}]
@@ -95,9 +95,10 @@ def board(name, known):
 def trade(p, name):
     listed, vague = trades.of_overture(p), (p.get('taxonomy') or {}).get('primary') in ('shopping', 'lodging')       # a shop of some kind: nobody knows which
     if p.get('basic_category') in trades.WHOLE: return None
-    said = [(m.start(), t) for r, t in SAYS for m in r.finditer(name)]
+    said = [(m.end(), m.end()-m.start(), t, m[0].lower()) for r, t in SAYS for m in r.finditer(name)]      # of two that end together the longer one: a nail bar is no bar
+    said = [q for q in said if q[3] != 'studio' or len(said) == 1 and not listed]                          # a studio may be anything
     if not said: return None if vague else listed
-    said = max(said)[1]
+    said = max(said)[2]
     return listed if listed and not vague and alike(said, listed) and said not in ('tailor', 'atm', 'cafe') else said
 
 
