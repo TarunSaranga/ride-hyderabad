@@ -86,8 +86,8 @@ function link(m: Mesher, L: { p: P[]; h: number }, y: number, near: boolean, k: 
   const top = y + L.h; for (const i of [0, 2]) { const e = edge(L.p, i, y); glassWall(m, e, 0, e.l, 0, y - 2, top, k * 7 + i, near) } m.look(slab); m.cap(L.p, top, true); m.look(leaf)
   for (const i of [0, 2]) { const e = edge(L.p, i, y), n = near ? 7 : 1; for (let q = 0; q < n; q++) { const c = at(e, e.l * (q + .5) / n, -1.6, top); if (near) m.lathe(c[0], c[1], c[2], [[.12, 0], [.1, .9], [1.1, 1.3], [.9, 2.3], [0, 2.9 + (q * 7 % 5) * .2]], 6); else m.box(...c, 2, 2, 2) } }
 }
-/** The wall of rubble with the name at the north gate, a lawn in front. */
-const GATE: P[] = [[-3741.5, 2008.6], [-3722.8, 2024.4]]
+/** The wall of rubble with the name at the north gate, a lawn in front. Its place is good to 3 m (dossier); Paayilis Road comes in round its eastern end, so it stops before the lane. */
+const GATE: P[] = [[-3739.4, 2010.4], [-3729.4, 2018.8]]
 function gate(m: Mesher, ctx: Ctx) {
   const [a, b] = GATE, l = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], back: P = [-u[1] * .5, u[0] * .5], p: P[] = [b, a, [a[0] + back[0], a[1] + back[1]], [b[0] + back[0], b[1] + back[1]]], y = low(ctx, p)
   m.look(rubble); m.prism(p, y - 1, y + 2.5); const e = edge(p, 0, y); text(m, e, 'WAVEROCK', l * .42, y + 1.05, .95, 0xb9bbb8, .12)
