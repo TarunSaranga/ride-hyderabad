@@ -1,0 +1,35 @@
+[
+ {
+  "id": "nehru-zoo",
+  "name": "Nehru Zoological Park",
+  "te": "నెహ్రూ జంతు ప్రదర్శనశాల",
+  "kind": "landmark",
+  "x": 7318,
+  "z": 9639,
+  "r": 45,
+  "src": "w27937605",
+  "fact": "The plate on the gate names General S. M. Srinagesh, governor of Andhra Pradesh, who opened it. The public has come since 6 October 1963."
+ },
+ {
+  "id": "mir-alam-tank",
+  "name": "Mir Alam Tank",
+  "te": "మీర్ ఆలం ట్యాంక్",
+  "kind": "landmark",
+  "x": 6441,
+  "z": 10854,
+  "r": 60,
+  "src": "r39024",
+  "fact": "A row of 21 half-round arches of stone has held the water since 1806. Mir Alam, prime minister of Hyderabad, had it built in about two years."
+ },
+ {
+  "id": "fish-building",
+  "name": "The Fish Building (NFDB)",
+  "te": "చేప ఆకారపు భవనం",
+  "kind": "landmark",
+  "x": 3996,
+  "z": 10640,
+  "r": 45,
+  "src": "w358108314",
+  "fact": "The National Fisheries Development Board works inside a fish of four storeys, clad in stainless steel. It opened in April 2012 beside the expressway."
+ }
+]

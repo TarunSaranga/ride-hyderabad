@@ -25,7 +25,7 @@ def water(W):
         q = w['poly'].difference(R.buffer(.01)); hit = sorted(((g.intersection(w['bed'].buffer(2)).area, o['y']) for g, o in theirs if g.intersects(w['bed'].buffer(2))), reverse=True); w = dict(w, y=hit[0][1] if hit else w['y'])
         if q.area > 60: out.append(dict(w, poly=q)); print(f"    {w['name']} goes on beyond the border, level {w['y']}")
     if hasattr(FACTS, 'MATS'):      # floating plants, {name of the lake: polygon}: no open water there, but green ground a hand's breadth over it (hold() below, land() of the section's local.py)
-        out = [{**w, 'poly': w['poly'].difference(FACTS.MATS[w['name']])} if w['name'] in FACTS.MATS else w for w in out]; _H['mats'] = [(FACTS.MATS[w['name']].intersection(w['bed']), w['y'] + .08) for w in out if w['name'] in FACTS.MATS]
+        out = [{**w, 'poly': w['poly'].difference(FACTS.MATS[w['name']])} if w['name'] in FACTS.MATS else w for w in out]; _H['mats'] = [(FACTS.MATS[w['name']].intersection(w['bed']), w['y'] + .08) for w in W if w['name'] in FACTS.MATS and not w.get('given')]; out = [w for w in out if w['poly'].area > 60]
     return on + out
 
 def known(E):

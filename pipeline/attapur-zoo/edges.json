@@ -1,0 +1,138 @@
+{
+ "_": [
+  "Read by eye on 24 views of the Inner Ring Road and the expressway's streets (Mapillary, 13 June 2020 and 27 January 2025), 24 of Zoo Park Road (Mapillary, 10 January 2016 and 13 August 2017) and 40 of Hyderguda Road, Zoo Park Main Road, Zoo Park Road and M.H. Zama Road (KartaView 2378430, 12 June 2020, 2063622 of 2019, 2093202 and 2093206 of 2020); looked at only.",
+  "Inner Ring Road: kerb in black and yellow, behind it earth with weeds or tiles before the shops, a footpath on about a third. Rajendranagar Road: footpath and trees on both sides. Zoo Park Road, Hyderguda Road, Zoo Park Main Road, M.H. Zama Road, Mahmood Nagar Road: no footpath, 3 to 8 m of bare earth with autos, lorries, carts and huts.",
+  "trade: about 3 huts, carts and stalls to the 100 m on Hyderguda and Zoo Park Main Road, 2 on Zoo Park Road's east side, 1 on the Inner Ring Road.",
+  "clean: the zoo's side of Zoo Park Road and the gate.",
+  "walls: grey block walls between the track round the tank and the houses, on 240 photos of 30 April 2023 (Mapillary, looked at only): 4 stretches of which both ends are +-15 m."
+ ],
+ "share": {
+  "trunk": 0,
+  "primary": 0.3,
+  "secondary": 0.06,
+  "tertiary": 0.04
+ },
+ "roads": {
+  "Zoo Park Road": 0,
+  "Zoo Park Main Road": 0,
+  "Hyderguda Road": 0,
+  "M.H. Zama Road": 0,
+  "Mahmood Nagar Road": 0,
+  "Inner Ring Road": 0.33,
+  "Rajendranagar Road": 0.8
+ },
+ "trade": {
+  "trunk": 2.0,
+  "primary": 1.1,
+  "secondary": 2.8,
+  "tertiary": 3.0
+ },
+ "empty": {
+  "sheet": 0.35,
+  "plot": 0.45
+ },
+ "old": [
+  "Hyderguda Road",
+  "Zoo Park Main Road",
+  "Mahmood Nagar Road"
+ ],
+ "earth": 3.4,
+ "clean": [
+  [
+   [
+    7225,
+    10110
+   ],
+   [
+    7290,
+    9880
+   ],
+   [
+    7330,
+    9700
+   ],
+   [
+    7372,
+    9560
+   ],
+   [
+    7440,
+    9340
+   ],
+   [
+    7530,
+    9180
+   ]
+  ],
+  [
+   [
+    7270,
+    9650
+   ],
+   [
+    7330,
+    9660
+   ]
+  ],
+  [
+   [
+    3330,
+    10650
+   ],
+   [
+    3440,
+    10336
+   ],
+   [
+    3500,
+    10150
+   ]
+  ]
+ ],
+ "walls": [
+  [
+   "plot",
+   [
+    5290,
+    10448
+   ],
+   [
+    5335,
+    10403
+   ]
+  ],
+  [
+   "plot",
+   [
+    5470,
+    10408
+   ],
+   [
+    5560,
+    10406
+   ]
+  ],
+  [
+   "plot",
+   [
+    6063,
+    10440
+   ],
+   [
+    6043,
+    10570
+   ]
+  ],
+  [
+   "plot",
+   [
+    6284,
+    10858
+   ],
+   [
+    6299,
+    10896
+   ]
+  ]
+ ]
+}
