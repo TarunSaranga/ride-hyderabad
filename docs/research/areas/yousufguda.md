@@ -8,6 +8,9 @@
 | Roads, outlines, metro tracks, parks, names | OpenStreetMap (ODbL), Overture Maps |
 | Ground | Copernicus GLO-30, fitted to HITEC City's border |
 | Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; five roofs by NASA's ICESat-2 laser |
+| Names of shops | Overture Maps, places (CDLA Permissive 2.0, Apache 2.0, CC0), 30 December 2026 |
+| Trees | Canopy Height Maps v2 of WRI and Meta, 1 m (CC BY 4.0, © 2016 Maxar), kept where the satellite picture still shows green |
+| Bus stops | OpenStreetMap, and the timetable of TGSRTC of February 2026: contains data provided by TGSRTC |
 | Floors, colours, shop boards, station, stadium, temple | Street photos on KartaView (CC BY-SA 4.0): drives 2080250 and 2080478 of 11 February 2020, 2078402 and 2078398 of 7 February 2020, 5988313 of 28 August 2022. Only facts were read; no picture is in the game |
 
 The laser crosses five roofs well enough to use: 14.2, 12.7, 9.4 and 5.1 m on houses in the section, 7.0 m on one just north of it. On the four the raw height map lies 1.6 to 4.7 m lower, as it does in HITEC City, where the correction comes from. Four small roofs are too few to make a correction of their own.
@@ -16,12 +19,14 @@ The laser crosses five roofs well enough to use: 14.2, 12.7, 9.4 and 5.1 m on ho
 
 ## Set by hand
 - **34 buildings** with floors, use and the nearest wall of the building kit (`readings.json`), most of them on Yousufguda Main Road and near the station, only where the height map of 2023 still shows the same house.
-- **20 shop boards** with their words as painted (`boards.json`). All other shop names are invented by the rule in CLAUDE.md.
+- **20 shop boards** with their words as painted (`boards.json`). All other names are real where Overture knows a shop at the house (191 names on 134 houses with those of the boards), and else invented by the rule in CLAUDE.md.
 - **Yousufguda Main Road** lies on both sides of the viaduct. OpenStreetMap has its carriageways 5 to 9 m too far east (`shape()` in `facts.py`).
 - **Two houses of "90 m"** and several of "20 m" with one floor are wrong heights on OpenStreetMap; the height map has 14 to 17 m.
 - **Stadium, temple and station** are models: `kvbr-stadium`, `pochamma-temple` and `metro-yusufguda` in `docs/research/landmarks/`.
 
 ## Guesses
+- **Which house a name belongs to.** Names of Overture lie 10 to 18 m off, measured against boards read on photos. The street and the block are right, the door is not always.
+- **Kind of tree.** The map knows place and height; the kind follows the shares of each sort of street. Inside a closed crown the number of trunks is estimated from the width a tree of that height has.
 - Height of the viaduct: 13.5 to 15.2 m over the street, as at the other stations of the line.
 - The east stairs of the station (+-5 m) and its north-east end wall.
 - Roof colour and three sides of the stadium; the words on its board follow the building's name, the photo is too coarse to read them.
