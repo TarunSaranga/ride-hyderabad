@@ -1,6 +1,7 @@
 // Which solids stand on the carriageway? Every wall and post of the map against every road that is not a footway.
 //   node tests/ride-solids.ts [least metres into the road, 0.25] [file]     one JSON line with counts; the file gets every one of them
 import { writeFileSync } from 'node:fs'
+import { AREAS } from '../src/core/geo.ts'
 import { loadWorld, tags, TAG0, where } from './ride-world.ts'
 const least = +(process.argv[2] ?? 0.25), W = await loadWorld(), { roads: R, solids: S } = W, d = S.data, n = d.length / 10, seen = new Map<string, any>(), p: any = {}
 for (const e of R.edges) { if (e.cls === 'foot' || e.len < 4) continue
@@ -12,4 +13,6 @@ for (const e of R.edges) { if (e.cls === 'foot' || e.len < 4) continue
       const tag = tags[d[o + 8] - TAG0] ?? '?', key = `${tag} ${e.id} ${d[o] === 1 ? q.idx[k] : ''}`, was = seen.get(key); if (was && was.into >= into) { continue } seen.set(key, { by: tag, into: +into.toFixed(2), centre: +Math.max(0, Math.abs(side) - r).toFixed(2), w: e.w, e: e.id, road: e.name ?? '', cls: e.cls, x: +(x + side * nx).toFixed(1), y: +y.toFixed(1), z: +(z + side * nz).toFixed(1), at: where(x + side * nx, z + side * nz, h) }) } } }
 const all = [...seen.values()].sort((a, b) => a.by < b.by ? -1 : 1), by: Record<string, Record<string, number>> = {}; for (const q of all) { const k = q.by.replace(/ .*(?=)/, (m: string) => /^(prop|plant|landmark)/.test(q.by) ? m : ''); (by[k] ??= {})[q.cls] = ((by[k] ??= {})[q.cls] ?? 0) + 1 }
 if (process.argv[3]) writeFileSync(process.argv[3], '[\n' + all.map(q => JSON.stringify(q)).join(',\n') + '\n]\n'); void n
-console.log(JSON.stringify({ least, all: all.length, by }))
+// by section of the map (areas.json): size, how many, and those that reach farthest into a road
+const areas = AREAS.map(({ id, box: b }) => { const own = all.filter(q => q.x >= b[0] && q.x < b[2] && q.z >= b[1] && q.z < b[3]); return { id, km2: +((b[2] - b[0]) * (b[3] - b[1]) / 1e6).toFixed(1), n: own.length, worst: own.sort((p, q) => q.into - p.into).slice(0, 12).map(q => `${q.by}, ${q.into} m into ${q.road || q.cls} at ${q.at}`) } })
+console.log(JSON.stringify({ least, all: all.length, by, areas }))
