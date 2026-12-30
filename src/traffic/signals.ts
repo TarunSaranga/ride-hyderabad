@@ -14,8 +14,11 @@ export interface Controller {
 export class Signals {
   net: Net; list: Controller[] = []; /** controller of a link or -1 */ ofLink: Int32Array; /** phase of a link */ phaseOf: Int16Array; time = 0; hour = 12
   constructor(net: Net) {
-    this.net = net; this.ofLink = new Int32Array(net.nLinks).fill(-1); this.phaseOf = new Int16Array(net.nLinks).fill(-1)
-    for (const j of net.junctions) this.make(j)
+    this.net = net; this.ofLink = new Int32Array(0); this.phaseOf = new Int16Array(0); this.grown(0)
+  }
+  /** Roads of another area have come: signals for the junctions from this number on. */
+  grown(from: number) {
+    const { net } = this, a = new Int32Array(net.nLinks).fill(-1), b = new Int16Array(net.nLinks).fill(-1); a.set(this.ofLink); b.set(this.phaseOf); this.ofLink = a; this.phaseOf = b; for (let k = from; k < net.junctions.length; k++) this.make(net.junctions[k])
   }
   private make(j: Junction) {
     const n = this.net, real = j.ins.filter(l => !(n.flag[l] & 1) && n.rank[l] >= 2); let ls = real.filter(l => n.marked[l])
