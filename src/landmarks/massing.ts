@@ -19,14 +19,14 @@ export function join(list: { b: Pick<Built, 'pos' | 'att' | 'index'>; at: readon
 const at = new Vector3()
 export class Massings {
   /** the joined meshes, one for each material */ readonly meshes: Mesh[] = []
-  /** the index with every place in its present form, also those that stand in detail */ private whole: (Uint32Array | null)[] = [null, null, null]; private step = new Map<Group, number>(); private eyes: { sieve: Sieve; list: Stand[] }[] = []; private simplifier: typeof MeshoptSimplifier | null; private index: (BufferAttribute | null)[] = [null, null, null]; private shares = new Map<Group, Share[]>()
+  /** the index with every place in its present form, also those that stand in detail */ private whole: (Uint32Array | null)[] = [null, null, null]; /** corners of each joined mesh for forms made later: the engine empties the arrays of a mesh once it was drawn (Engine.shed) */ private corners: { pos: Float32Array; att: Int8Array }[] = []; private step = new Map<Group, number>(); private eyes: { sieve: Sieve; list: Stand[] }[] = []; private simplifier: typeof MeshoptSimplifier | null; private index: (BufferAttribute | null)[] = [null, null, null]; private shares = new Map<Group, Share[]>()
   /** Takes the groups whose meshes have the shared far materials out of the scene; one with a material of its own (the painted cable bridge) is left in it. `show` works for both. */
   constructor(ctx: Ctx, groups: Group[], simplifier: typeof MeshoptSimplifier | null = null) {
     this.simplifier = simplifier
     const M = ctx.mats, shared: unknown[] = [M.solidFar, M.glassFar, M.cut], lists: { g: Group; b: { pos: Float32Array; att: Int8Array; index: Uint16Array | Uint32Array }; at: number[] }[][] = [[], [], []]
     for (const g of groups) { const l = g.children as Mesh[]; if (!l.length || !l.every(k => k.material === shared[k.userData.bucket])) continue
       this.shares.set(g, []); for (const k of l) { const G = k.geometry; lists[k.userData.bucket].push({ g, b: { pos: G.attributes.position.array as Float32Array, att: (G.attributes.normal as InterleavedBufferAttribute).data.array as Int8Array, index: G.index!.array as Uint16Array }, at: k.matrixWorld.elements.slice(12, 15) }) } }
-    const all = lists.map(l => join(l as Parameters<typeof join>[0]))
+    const all = lists.map(l => join(l as Parameters<typeof join>[0])); if (simplifier) this.corners = all.map(b => ({ pos: b.pos as Float32Array, att: b.att as Int8Array }))
     for (const k of M.meshes(all, 'landmarks far', true)) { const b = k.userData.bucket as number, a = new BufferAttribute(all[b].index, 1); a.needsUpdate = true; k.geometry.setIndex(a); this.index[b] = a; this.whole[b] = all[b].index.slice() as Uint32Array // no longer version 0: the engine keeps its copy in memory (Engine.lean). Not DynamicDrawUsage: three.js would send all of it again in every pass
       k.layers.enable(LAYER.SHADOW_FAR); k.updateMatrixWorld(true); ctx.scene.add(k); this.meshes.push(k); lists[b].forEach((s, i) => this.shares.get(s.g)!.push({ bucket: b, from: all[b].from[i], n: s.b.index.length, all: s.b.index.length, forms: [], no: -1 })) }
     for (const g of groups) { g.visible = true; if (this.shares.has(g)) { ctx.scene.remove(g); for (const k of g.children as Mesh[]) k.geometry.dispose() } }
@@ -43,9 +43,9 @@ export class Massings {
   /** Triangles of one form of a place (thin.ts); it is made when it is first asked for, in a fraction of a millisecond. */
   form(g: Group, step: number): number { let n = 0; for (const s of this.shares.get(g) ?? []) n += this.made(s, step).length / 3; return n }
   private made(s: Share, step: number): Uint32Array {
-    const had = s.forms[step]; if (had) return had; const G = this.meshes.find(m => m.userData.bucket === s.bucket)!.geometry, W = this.whole[s.bucket]!; const first = s.forms[0] ??= W.slice(s.from, s.from + s.all); if (!step || !this.simplifier || !first.length) return s.forms[step] = first
+    const had = s.forms[step]; if (had) return had; const C = this.corners[s.bucket], W = this.whole[s.bucket]!; const first = s.forms[0] ??= W.slice(s.from, s.from + s.all); if (!step || !this.simplifier || !first.length) return s.forms[step] = first
     let a = Infinity, b = 0; for (const v of first) { if (v < a) a = v; if (v > b) b = v } // its corners lie together
-    const pos = (G.attributes.position.array as Float32Array).slice(a * 3, b * 3 + 3), att = ((G.attributes.normal as InterleavedBufferAttribute).data.array as Int8Array).slice(a * 16, b * 16 + 16); const o = pos.slice(0, 3); for (let k = 0; k < pos.length; k++) pos[k] -= o[k % 3] // small numbers are finer
+    const pos = C.pos.slice(a * 3, b * 3 + 3), att = C.att.slice(a * 16, b * 16 + 16); const o = pos.slice(0, 3); for (let k = 0; k < pos.length; k++) pos[k] -= o[k % 3] // small numbers are finer
     return s.forms[step] = thinner(this.simplifier, pos, att, first.map(v => v - a), step).map(v => v + a)
   }
   /** Shows a place or folds it away, in this form. */

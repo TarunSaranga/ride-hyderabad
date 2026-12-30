@@ -27,4 +27,6 @@ test('a far place shows fewer triangles in the same place, for the eye and for s
   far.show(groups[1], true, 2); hideStep({ camera: cam } as any); assert.equal(seen(own), all - one[1].length + few); if (eye.length) assert.equal(seen(eye), seen(own))
   far.show(groups[1], false); hideStep({ camera: cam } as any); assert.equal(seen(own), all - one[1].length); if (eye.length) assert.equal(seen(eye), seen(own))
   far.show(groups[1], true, 1); far.show(groups[1], true, 0); hideStep({ camera: cam } as any); assert.deepEqual(tris(own), first); if (eye.length) assert.equal(seen(eye), all)
+  // The engine empties the arrays of a mesh once it was drawn: a form that is first asked for after that comes out the same.
+  for (const m of own) { const G = m.geometry as any; G.attributes.position.array = new Float32Array(0); G.attributes.normal.data.array = new Int8Array(0) } assert.equal(far.form(groups[2], 2), few)
 })
