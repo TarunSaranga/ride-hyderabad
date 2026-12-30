@@ -81,10 +81,10 @@ let made: { decks: unknown; nets: Partial<Record<string, Net>> } | null = null
 /** The three lines with an overhead line of their own, found once from the decks. */
 export function nets(ctx: Pick<Ctx, 'ground'>): Partial<Record<string, Net>> {
   const decks = ctx.ground.decks; if (made?.decks === decks) return made.nets; const out: Partial<Record<string, Net>> = {}, mid = (q: { a: number[]; b: number[] }) => [(q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2] as const, over = (q: { a: number[]; b: number[] }) => track(decks, ...mid(q), BLUE), blue = over(SITES.raidurg), east = over(SITES.yusufguda), red = decks.find(d => d.name === MAIN), lead = decks.find(d => d.name === LEAD); made = { decks, nets: out }
-  const halts = (d: unknown) => Object.values(SITES).filter(q => over(q) === d).map(q => [...q.a, ...q.b])
+  const halts = (d: unknown, line = BLUE) => Object.values(SITES).filter(q => track(decks, ...mid(q), line) === d).map(q => [...q.a, ...q.b])
   if (blue) { const w = new Way(blue.pts, blue.w); out[BLUE] = net(w, ends(w, halts(blue)), []) }
   if (east && east !== blue) { const w = new Way(east.pts, east.w); out[BLUE_EAST] = net(w, ends(w, halts(east)), null) }
-  if (red) { const w = new Way(red.pts, red.w), E = ends(w, [PLATFORM]); if (!lead) { out[MAIN] = net(w, E, [15, 45, 78]); return out }
+  if (red) { const w = new Way(red.pts, red.w), E = ends(w, [PLATFORM, ...halts(red, MAIN)]); if (!lead) { out[MAIN] = net(w, E, [15, 45, 78]); return out }
     // Beside the turnout the northern masts stand on the parapet of the lead, until the lead is so far away that it has masts of its own on both sides.
     const line = [...fork(red, lead).route, ...lead.pts.slice(1)].map(p => w.find(p[0], p[2])).filter((p, i, l) => !i || p[0] > l[i - 1][0]), t0 = w.find(TURN, red.pts[0][2])[0], sep = (s: number) => { if (s < t0 || s > line[line.length - 1][0]) return s < t0 ? 0 : 99; let i = 1; while (i < line.length - 1 && line[i][0] < s) i++; const a = line[i - 1], b = line[i]; return -(a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (s - a[0]) / (b[0] - a[0] || 1)))) }
     const H: Hold[][] = [[], []]; out[MAIN] = net(w, E, [15, 45, 78], sep, H)

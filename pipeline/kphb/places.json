@@ -1,0 +1,344 @@
+{
+ "places": [
+  {
+   "id": "jntu-metro",
+   "name": "JNTU College metro station",
+   "te": "జేఎన్‌టీయూ కాలేజ్ మెట్రో",
+   "kind": "metro",
+   "x": 626.5,
+   "z": -6711.9,
+   "r": 70,
+   "src": "w635386173"
+  },
+  {
+   "id": "kphb-metro",
+   "name": "KPHB Colony metro station",
+   "te": "కేపీహెచ్‌బీ కాలనీ మెట్రో",
+   "kind": "metro",
+   "x": 1993.7,
+   "z": -6173.1,
+   "r": 70,
+   "src": "w635386174"
+  },
+  {
+   "id": "jntu",
+   "name": "JNTU Hyderabad",
+   "te": "జేఎన్‌టీయూ హైదరాబాద్",
+   "kind": "culture",
+   "x": 960,
+   "z": -6330,
+   "r": 260,
+   "src": "w493740300"
+  },
+  {
+   "id": "lulu-mall",
+   "name": "Lulu Mall",
+   "te": "లులు మాల్",
+   "kind": "mall",
+   "x": 1069,
+   "z": -5760,
+   "r": 55,
+   "src": "w880054935"
+  },
+  {
+   "id": "manjeera-trinity",
+   "name": "Manjeera Trinity Corporate",
+   "te": "మంజీర ట్రినిటీ కార్పొరేట్",
+   "kind": "office",
+   "x": 1043,
+   "z": -5672,
+   "r": 50,
+   "src": "w880054934"
+  },
+  {
+   "id": "jntu-flyover",
+   "name": "JNTU–Malaysian Township Flyover",
+   "te": "జేఎన్‌టీయూ ఫ్లైఓవర్",
+   "kind": "bridge",
+   "x": 975,
+   "z": -5700,
+   "r": 60,
+   "src": "w688086618"
+  },
+  {
+   "id": "nizampet-xroads",
+   "name": "Nizampet X Roads",
+   "te": "నిజాంపేట్ క్రాస్ రోడ్స్",
+   "kind": "junction",
+   "x": 720,
+   "z": -6698,
+   "r": 40,
+   "src": "crossing on the map"
+  },
+  {
+   "id": "jntu-xroads",
+   "name": "JNTU X Roads",
+   "te": "జేఎన్‌టీయూ క్రాస్ రోడ్స్",
+   "kind": "junction",
+   "x": 1263,
+   "z": -6466,
+   "r": 40,
+   "src": "crossing on the map"
+  },
+  {
+   "id": "gpr-multiplex",
+   "name": "Asian GPR Multiplex",
+   "te": "ఏషియన్ జీపీఆర్ మల్టీప్లెక్స్",
+   "kind": "culture",
+   "x": 810,
+   "z": -6777,
+   "r": 40,
+   "src": "w265212777"
+  },
+  {
+   "id": "arjun-theatre",
+   "name": "Arjun Theatre",
+   "te": "అర్జున్ థియేటర్",
+   "kind": "culture",
+   "x": 1485,
+   "z": -6515,
+   "r": 30,
+   "src": "w355678189"
+  },
+  {
+   "id": "viswanath-theatre",
+   "name": "Vishwanath Theatre",
+   "te": "విశ్వనాథ్ థియేటర్",
+   "kind": "culture",
+   "x": 1436,
+   "z": -6504,
+   "r": 30,
+   "src": "w851481714"
+  },
+  {
+   "id": "bramaramba",
+   "name": "Bramarambha and Mallikarjuna theatres",
+   "te": "భ్రమరాంబ, మల్లికార్జున థియేటర్లు",
+   "kind": "culture",
+   "x": 378,
+   "z": -6879,
+   "r": 40,
+   "src": "r3566783"
+  },
+  {
+   "id": "rythu-bazar",
+   "name": "Rythu Bazar",
+   "te": "రైతు బజార్",
+   "kind": "mall",
+   "x": 1170,
+   "z": -6048,
+   "r": 45,
+   "src": "w129530913"
+  },
+  {
+   "id": "hydernagar-cheruvu",
+   "name": "Hydernagar Cheruvu",
+   "te": "హైదర్‌నగర్ చెరువు",
+   "kind": "lake",
+   "x": -68,
+   "z": -7184,
+   "r": 110,
+   "src": "w152973712"
+  },
+  {
+   "id": "yellama-kunta",
+   "name": "Yellamma Kunta",
+   "te": "ఎల్లమ్మ కుంట",
+   "kind": "lake",
+   "x": 1827,
+   "z": -6987,
+   "r": 60,
+   "src": "w129523141"
+  },
+  {
+   "id": "kindi-kunta",
+   "name": "Kindi Kunta",
+   "te": "కిందికుంట చెరువు",
+   "kind": "lake",
+   "x": 861,
+   "z": -7441,
+   "r": 60,
+   "src": "w1420118048"
+  },
+  {
+   "id": "lotus-kphb",
+   "name": "Lotus Hospitals",
+   "te": "లోటస్ హాస్పిటల్స్",
+   "kind": "hospital",
+   "x": 1075,
+   "z": -5868,
+   "r": 30,
+   "src": "w251804751"
+  },
+  {
+   "id": "oxygen-hospitals",
+   "name": "Oxygen Hospitals",
+   "te": "ఆక్సిజన్ హాస్పిటల్స్",
+   "kind": "hospital",
+   "x": -119,
+   "z": -5873,
+   "r": 30,
+   "src": "w341163951"
+  },
+  {
+   "id": "jal-vayu-park",
+   "name": "Jal Vayu Vihar Park",
+   "te": "జల వాయు విహార్ పార్కు",
+   "kind": "park",
+   "x": 1571,
+   "z": -6836,
+   "r": 40,
+   "src": "w854214833"
+  },
+  {
+   "id": "pvnr-park",
+   "name": "P. V. Narasimha Rao Park",
+   "te": "పీవీ నరసింహారావు పార్కు",
+   "kind": "park",
+   "x": 758,
+   "z": -5634,
+   "r": 35,
+   "src": "w340891351"
+  },
+  {
+   "id": "venkateswara-spn",
+   "name": "Sri Venkateswara Swamy Temple",
+   "te": "శ్రీ వేంకటేశ్వర స్వామి దేవాలయం",
+   "kind": "temple",
+   "x": 485,
+   "z": -6311,
+   "r": 30,
+   "src": "w1484488458"
+  },
+  {
+   "id": "neelakanteswara",
+   "name": "Sri Neelakanteswara Swamy and Hanuman Temple",
+   "te": "శ్రీ నీలకంఠేశ్వర స్వామి, హనుమాన్ దేవాలయం",
+   "kind": "temple",
+   "x": 1652,
+   "z": -5603,
+   "r": 30,
+   "src": "w339727339"
+  },
+  {
+   "id": "durgamma",
+   "name": "Durgamma Temple",
+   "te": "దుర్గమ్మ దేవాలయం",
+   "kind": "temple",
+   "x": 1213,
+   "z": -6442,
+   "r": 25,
+   "src": "n11736376196"
+  }
+ ],
+ "areas": [
+  {
+   "name": "KPHB Colony",
+   "te": "కేపీహెచ్‌బీ కాలనీ",
+   "x": 1600,
+   "z": -5900
+  },
+  {
+   "name": "Hydernagar",
+   "te": "హైదర్‌నగర్",
+   "x": 250,
+   "z": -6950
+  },
+  {
+   "name": "Vasanth Nagar",
+   "te": "వసంత్ నగర్",
+   "x": 150,
+   "z": -5950
+  },
+  {
+   "name": "Sardar Patel Nagar",
+   "te": "సర్దార్ పటేల్ నగర్",
+   "x": 650,
+   "z": -6500
+  },
+  {
+   "name": "Shamshiguda",
+   "te": "శంషీగూడ",
+   "x": 1500,
+   "z": -7250
+  },
+  {
+   "name": "Nizampet",
+   "te": "నిజాంపేట్",
+   "x": 600,
+   "z": -7550
+  },
+  {
+   "name": "JNTU",
+   "te": "జేఎన్‌టీయూ",
+   "x": 900,
+   "z": -6250
+  }
+ ],
+ "streets": {
+  "Mumbai Highway · NH 65": "ముంబై రహదారి",
+  "High Tension Line Road": "హై టెన్షన్ లైన్ రోడ్డు",
+  "Vasanth Nagar Main Road": "వసంత్ నగర్ ప్రధాన రహదారి",
+  "JNTU Road": "జేఎన్‌టీయూ రోడ్డు",
+  "Bhagyanagar Hills Road": "భాగ్యనగర్ హిల్స్ రోడ్డు",
+  "Nizampet Road": "నిజాంపేట్ రోడ్డు",
+  "KPHB Road No. 1": "కేపీహెచ్‌బీ రోడ్ నం. 1",
+  "KPHB 9th Phase Road": "కేపీహెచ్‌బీ 9వ ఫేజ్ రోడ్డు",
+  "KPHB 6th Phase Road": "కేపీహెచ్‌బీ 6వ ఫేజ్ రోడ్డు",
+  "Pragathi Nagar Road": "ప్రగతి నగర్ రోడ్డు",
+  "JNTU Malaysian Twp Flyover": "జేఎన్‌టీయూ – మలేషియన్ టౌన్‌షిప్ ఫ్లైఓవర్",
+  "Jal Vayu Vihar Road": "జల వాయు విహార్ రోడ్డు",
+  "Road No. 3": "రోడ్ నం. 3",
+  "Medak Road": "మెదక్ రోడ్డు",
+  "Road No. 2": "రోడ్ నం. 2",
+  "Sardar Patel Nagar Road": "సర్దార్ పటేల్ నగర్ రోడ్డు",
+  "Rythubazar Road": "రైతు బజార్ రోడ్డు",
+  "HMT Hills Road": "హెచ్‌ఎంటీ హిల్స్ రోడ్డు",
+  "eSeva Lane": "ఈ-సేవ లేన్",
+  "Street No. 3": "వీధి నం. 3",
+  "Remedy Hospital Lane": "రెమెడీ హాస్పిటల్ లేన్",
+  "Road No. 4": "రోడ్ నం. 4",
+  "CBCID Colony Main Road": "సీబీసీఐడీ కాలనీ ప్రధాన రహదారి",
+  "Street No. 4": "వీధి నం. 4",
+  "HMT Sathavahana Nagar Access Road": "హెచ్‌ఎంటీ శాతవాహన నగర్ రోడ్డు",
+  "Street No. 5": "వీధి నం. 5",
+  "13th Phase Road": "13వ ఫేజ్ రోడ్డు",
+  "Street No. 2": "వీధి నం. 2",
+  "Road No. 7": "రోడ్ నం. 7",
+  "Street No. 10": "వీధి నం. 10",
+  "Street No. 8": "వీధి నం. 8",
+  "PVR Sri Sai Hills Main Street": "పీవీఆర్ శ్రీ సాయి హిల్స్ మెయిన్ స్ట్రీట్",
+  "Ramya Ground Road": "రమ్య గ్రౌండ్ రోడ్డు",
+  "Street No. 6": "వీధి నం. 6",
+  "Street No. 11": "వీధి నం. 11",
+  "Sion Fellowship Church Lane": "సియోన్ ఫెలోషిప్ చర్చి లేన్",
+  "Manjeera Hostel Road": "మంజీర హాస్టల్ రోడ్డు",
+  "Aakruthi Enclave Road": "ఆకృతి ఎన్‌క్లేవ్ రోడ్డు",
+  "Road No. 14": "రోడ్ నం. 14",
+  "BSNL Office Road": "బీఎస్‌ఎన్‌ఎల్ ఆఫీస్ రోడ్డు",
+  "12th Road": "12వ రోడ్డు",
+  "Meridian School Road": "మెరిడియన్ స్కూల్ రోడ్డు",
+  "Road No. 1B": "రోడ్ నం. 1బి",
+  "Vertex Lake View Road": "వర్టెక్స్ లేక్ వ్యూ రోడ్డు",
+  "Prime Heights Road": "ప్రైమ్ హైట్స్ రోడ్డు",
+  "Road No. 2B": "రోడ్ నం. 2బి",
+  "Vasanth Nagar Road No. 21": "వసంత్ నగర్ రోడ్ నం. 21",
+  "Road No. 18": "రోడ్ నం. 18",
+  "HMT Road": "హెచ్‌ఎంటీ రోడ్డు",
+  "Bhagyanagar Colony Extension Road": "భాగ్యనగర్ కాలనీ ఎక్స్‌టెన్షన్ రోడ్డు",
+  "Lane No. 6": "లేన్ నం. 6",
+  "Icon Hospital Road": "ఐకాన్ హాస్పిటల్ రోడ్డు",
+  "KPHB Main Road": "కేపీహెచ్‌బీ ప్రధాన రహదారి",
+  "Lane No. 4": "లేన్ నం. 4",
+  "Street No. 14": "వీధి నం. 14",
+  "Usha Mullapudi Road": "ఉషా ముళ్ళపూడి రోడ్డు",
+  "Kalyan Road": "కల్యాణ్ రోడ్డు",
+  "Nandamuri Nagar": "నందమూరి నగర్",
+  "Cross Street 4": "క్రాస్ స్ట్రీట్ 4",
+  "West Mont Street": "వెస్ట్ మాంట్ స్ట్రీట్",
+  "Green Field Street": "గ్రీన్ ఫీల్డ్ స్ట్రీట్",
+  "Sunrise Valley Street": "సన్‌రైజ్ వ్యాలీ స్ట్రీట్",
+  "Park Street": "పార్క్ స్ట్రీట్",
+  "Road No. 25": "రోడ్ నం. 25"
+ }
+}

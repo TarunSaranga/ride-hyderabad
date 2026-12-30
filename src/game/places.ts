@@ -86,6 +86,11 @@ const ROWS: Row[] = [
   ['gachibowli-stadium', 'GMC Balayogi Athletic Stadium', 'జిఎంసి బాలయోగి స్టేడియం', 'landmark', 17.4467823, 78.3432580, 'w116087827 n1310057222', 'It bears the name of G. M. C. Balayogi, a Speaker of the Lok Sabha who died in an air crash. The Afro-Asian Games of 2003 were held here.'],
   ['gopichand', 'Pullela Gopichand Badminton Academy', 'పుల్లెల గోపీచంద్ బ్యాడ్మింటన్ అకాడమీ', 'landmark', 17.4392934, 78.3487272, 'w187918702 n1985562009', 'Pullela Gopichand, who won the All England Open in 2001, founded this academy. Saina Nehwal and P. V. Sindhu trained here.'],
   ['iiit', 'IIIT Hyderabad', 'ఐఐఐటీ హైదరాబాద్', 'learning', 17.4447574, 78.3511577, 'w31355320 n349003506', 'Founded in 1998, it was the first IIIT in India run by the state and private partners together.'],
+  // KPHB Colony
+  ['jntu-metro', 'JNTU College metro station', 'జేఎన్‌టీయూ కాలేజ్ మెట్రో', 'station', 17.4986490, 78.3888986, 'w635386173', 'This station on the Red Line opened on 29 November 2017.'],
+  ['kphb-metro', 'KPHB Colony metro station', 'కేపీహెచ్‌బీ కాలనీ మెట్రో', 'station', 17.4937804, 78.4017709, 'w635386174', 'This station on the Red Line opened on 29 November 2017.'],
+  ['jntu', 'JNTU Hyderabad', 'జేఎన్‌టీయూ హైదరాబాద్', 'learning', 17.4966031, 78.3934411, 'w493740300 n5742765297', 'It began in 1965 as Nagarjuna Sagar Engineering College and became a university on 2 October 1972.'],
+  ['lulu-mall', 'Lulu Mall', 'లులు మాల్', 'landmark', 17.4897762, 78.3926035, 'w880054935 n3899238750', 'Lulu opened here in September 2023, after two years of rebuilding the former Manjeera Mall.'],
 ]
 const types: Record<string,PlaceKind> = { school:'learning', metro:'station', junction:'junction', lake:'lake', park:'park', temple:'culture', food:'food', culture:'culture', bus:'landmark' }
 export const PLACES: readonly Place[] = [
