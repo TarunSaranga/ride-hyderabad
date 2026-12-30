@@ -68,8 +68,16 @@ export class TrafficSim {
     this.keen = f(); this.pref = f(); this.mode = new Uint8Array(cap); this.kept = new Uint8Array(cap); this.why = new Uint8Array(cap); this.whoBy = new Int16Array(cap); this.until = f(); this.stopS = f(); this.stopSeg = new Int32Array(cap); this.still = f(); this.wait = f(); this.held = f(); this.age = f(); this.blockT = f(); this.jamT = f(); this.back = f(); this.foe = new Int16Array(cap).fill(-1); this.foeT = f(); this.nudge = f(); this.wants = f(); this.adj = new Int16Array(cap * ADJ).fill(-1)
     this.tk = new Int32Array(cap); this.tail = new Int32Array(cap).fill(-1); this.hornT = f(); this.hornIn = f(); this.ind = new Int8Array(cap); this.load = new Uint8Array(cap); this.far = new Uint8Array(cap); this.born = f(); this.tried = new Int32Array(cap)
     this.rx = f(); this.rz = f(); this.pitch = f(); this.bank = f(); this.x = f(M); this.y = f(M); this.z = f(M); this.hx = f(M); this.hz = f(M); this.hl = f(M); this.hw = f(M); this.vx = f(M); this.vz = f(M)
-    this.goT = f(); this.backAt = f(); this.snug = new Uint8Array(cap); this.standOf = new Int16Array(cap).fill(-1); this.spot = new Int8Array(cap); this.lure = new Uint8Array(net.nLinks); this.busTo = f(net.nLinks).fill(BIG); this.ahead = new Uint8Array(cap); this.saw = new Uint8Array(cap); this.slip = new Int8Array(cap); this.fare = new Uint8Array(cap).fill(255); this.aid = new Uint8Array(cap); this.door = f(net.nLinks); this.inside = new Uint8Array(net.nLinks); this.nxt = new Int16Array(M); this.inCell = new Int16Array(M); this.jHead = new Int16Array(net.junctions.length).fill(-1); this.jNext = new Int16Array(cap * 2); this.starve = new Int16Array(net.junctions.length).fill(-1); this.exArea = f(net.nLinks); this.exTouched = new Int32Array(cap * 2); this.stamp = new Int32Array(net.nLinks); this.kerb = f(net.nLinks); this.area = new Uint8Array(net.nLinks); for (let l = 0; l < net.nLinks; l++) if (net.rank[l] <= 2) this.area[l] = AREA.SIDE; this.tag = new Uint8Array(cap)
+    this.goT = f(); this.backAt = f(); this.snug = new Uint8Array(cap); this.standOf = new Int16Array(cap).fill(-1); this.spot = new Int8Array(cap); this.lure = new Uint8Array(net.nLinks); this.busTo = f(net.nLinks).fill(BIG); this.ahead = new Uint8Array(cap); this.saw = new Uint8Array(cap); this.slip = new Int8Array(cap); this.fare = new Uint8Array(cap).fill(255); this.aid = new Uint8Array(cap); this.door = f(net.nLinks); this.inside = new Uint8Array(net.nLinks); this.nxt = new Int16Array(M); this.inCell = new Int16Array(M); this.jHead = new Int16Array(net.junctions.length).fill(-1); this.jNext = new Int16Array(cap * 2); this.starve = new Int16Array(net.junctions.length).fill(-1); this.exArea = f(net.nLinks); this.exTouched = new Int32Array(cap * 2); this.stamp = new Int32Array(net.nLinks); this.kerb = f(net.nLinks); this.area = new Uint8Array(net.nLinks); this.newer(0); this.tag = new Uint8Array(cap)
     this.seen = (x, _y, z) => { const dx = x - this.me.x, dz = z - this.me.z, L = Math.hypot(dx, dz); return L < 270 && (dx * this.me.hx + dz * this.me.hz) > L * 0.62 }
+  }
+
+  /** Links from this number on are new: roads of another area have come (Net.add). */
+  private newer(from: number) { const { net } = this; for (let l = from; l < net.nLinks; l++) if (!net.con[l] && net.rank[l] <= 2) this.area[l] = AREA.SIDE }
+  /** Room for the links and junctions that have come. */
+  grown(from: number) {
+    const L = this.net.nLinks, J = this.net.junctions.length, more = <T extends Float32Array | Int32Array | Int16Array | Uint8Array>(a: T, n: number, v = 0): T => { const b = new (a.constructor as any)(n) as T; if (v) b.fill(v, a.length); b.set(a as any); return b }
+    this.lure = more(this.lure, L); this.busTo = more(this.busTo, L, BIG); this.door = more(this.door, L); this.inside = more(this.inside, L); this.exArea = more(this.exArea, L); this.stamp = more(this.stamp, L); this.kerb = more(this.kerb, L); this.area = more(this.area, L); this.jHead = more(this.jHead, J, -1); this.starve = more(this.starve, J, -1); this.newer(from)
   }
 
   // ---- one step -----------------------------------------------------------------------------------------------------------------
@@ -183,24 +191,29 @@ export class TrafficSim {
 
   /** guess: this much more of the cars are cabs where a place for cabs is near */ private cabby = 0
   /** Metres to the next bus stop along the road, by link: city buses keep to roads that have stops. */ private busTo: Float32Array
-  busRoads() {
-    const { net } = this, d = this.busTo.fill(BIG), into = new Map<number, number[]>(); for (let l = 0; l < net.nLinks; l++) if (!net.con[l] && !(net.flag[l] & 1) && net.jn[l] >= 0) { const q = into.get(net.jn[l]); if (q) q.push(l); else into.set(net.jn[l], [l]) }
+  busRoads() { for (const _ of this.busWork()); }
+  /** The same in pieces; what was known stays until it is finished. */
+  *busWork(): Generator<void> {
+    const { net } = this, d = new Float32Array(net.nLinks).fill(BIG), into = new Map<number, number[]>(); for (let l = 0; l < net.nLinks; l++) { if (l % 4096 === 0) yield; if (!net.con[l] && !(net.flag[l] & 1) && net.jn[l] >= 0) { const q = into.get(net.jn[l]); if (q) q.push(l); else into.set(net.jn[l], [l]) } }
     const todo: number[] = []; for (const l of this.stops.keys()) { d[l] = 0; todo.push(l) }
-    while (todo.length) { let b = 0; for (let k = 1; k < todo.length; k++) if (d[todo[k]] < d[todo[b]]) b = k; const l = todo.splice(b, 1)[0], at = d[l] + net.len[l]; if (at > 700 || net.js[l] < 0) continue; for (const p of into.get(net.js[l]) ?? []) if (net.rank[p] >= 3 && at < d[p]) { if (d[p] === BIG) todo.push(p); d[p] = at } }
+    let n = 0; while (todo.length) { if (++n % 64 === 0) yield; let b = 0; for (let k = 1; k < todo.length; k++) if (d[todo[k]] < d[todo[b]]) b = k; const l = todo.splice(b, 1)[0], at = d[l] + net.len[l]; if (at > 700 || net.js[l] < 0) continue; for (const p of into.get(net.js[l]) ?? []) if (net.rank[p] >= 3 && at < d[p]) { if (d[p] === BIG) todo.push(p); d[p] = at } }
+    this.busTo = d
   }
   // ---- office gates ---
   /** Booms on each link: place, number, place, number ... */ booms = new Map<number, number[]>(); /** name of each boom, and how far it is up: 0 down, 1 up; the owner tells, one never heard of stands open */ boomId: string[] = []; boomUp = new Float32Array(0)
   /** Links that lead to a gate from outside: how much they draw people who work there. Links behind a gate from which one comes out again. */ private door: Float32Array; private inside: Uint8Array
-  gateRoads() {
-    const { net } = this; this.boomUp = new Float32Array(this.boomId.length).fill(1); this.door.fill(0); this.inside.fill(0); if (!this.boomId.length) return
-    const into = new Map<number, number[]>(), from = new Map<number, number[]>(), put = (m: Map<number, number[]>, k: number, v: number) => { const q = m.get(k); if (q) q.push(v); else m.set(k, [v]) }; for (let l = 0; l < net.nLinks; l++) if (!net.con[l] && !(net.flag[l] & 1)) { if (net.jn[l] >= 0) put(into, net.jn[l], l); if (net.js[l] >= 0) put(from, net.js[l], l) }
+  gateRoads() { for (const _ of this.gateWork()); }
+  *gateWork(): Generator<void> {
+    const { net } = this, door = new Float32Array(net.nLinks), inside = new Uint8Array(net.nLinks); if (this.boomUp.length !== this.boomId.length) this.boomUp = new Float32Array(this.boomId.length).fill(1); if (!this.boomId.length) { this.door = door; this.inside = inside; return }
+    const into = new Map<number, number[]>(), from = new Map<number, number[]>(), put = (m: Map<number, number[]>, k: number, v: number) => { const q = m.get(k); if (q) q.push(v); else m.set(k, [v]) }; for (let l = 0; l < net.nLinks; l++) { if (l % 4096 === 0) yield; if (!net.con[l] && !(net.flag[l] & 1)) { if (net.jn[l] >= 0) put(into, net.jn[l], l); if (net.js[l] >= 0) put(from, net.js[l], l) } }
     /** metres from the nearest main road, driving there (back) or coming from it */
-    const far = (back: boolean) => { const d = new Float32Array(net.nLinks).fill(BIG); let todo: number[] = []; for (let l = 0; l < net.nLinks; l++) if (!net.con[l] && net.rank[l] >= 3) { d[l] = 0; todo.push(l) } while (todo.length) { const next: number[] = []; for (const l of todo) { const j = back ? net.js[l] : net.jn[l], at = d[l] + (net.rank[l] >= 3 ? 0 : net.len[l]); if (at > 900 || j < 0) continue; for (const q of (back ? into : from).get(j) ?? []) if (at < d[q] - 1) { d[q] = at; next.push(q) } } todo = next } return d }
-    const out = far(true), inn = far(false)
-    for (const l of this.booms.keys()) {
-      const entry = inn[l] <= out[l]; if (entry) { let now = [l]; this.door[l] = 1; for (let k = 0; k < 5; k++) { const up: number[] = []; for (const q of now) if (net.js[q] >= 0) for (const e of into.get(net.js[q]) ?? []) if (net.rank[e] <= 2 && this.door[e] < 1 - 0.1 * (k + 1)) { this.door[e] = 1 - 0.1 * (k + 1); up.push(e) } now = up } }
-      else { let now = [l]; this.inside[l] = 1; for (let k = 0; k < 4; k++) { const up: number[] = []; for (const q of now) if (net.js[q] >= 0) for (const e of into.get(net.js[q]) ?? []) if (net.rank[e] <= 2 && !this.inside[e] && !this.booms.has(e)) { this.inside[e] = 1; up.push(e) } now = up } }
+    const far = function* (back: boolean): Generator<void, Float32Array> { const d = new Float32Array(net.nLinks).fill(BIG); let todo: number[] = []; for (let l = 0; l < net.nLinks; l++) if (!net.con[l] && net.rank[l] >= 3) { d[l] = 0; todo.push(l) } while (todo.length) { yield; const next: number[] = []; for (const l of todo) { const j = back ? net.js[l] : net.jn[l], at = d[l] + (net.rank[l] >= 3 ? 0 : net.len[l]); if (at > 900 || j < 0) continue; for (const q of (back ? into : from).get(j) ?? []) if (at < d[q] - 1) { d[q] = at; next.push(q) } } todo = next } return d }
+    const out = yield* far(true), inn = yield* far(false)
+    yield; for (const l of this.booms.keys()) {
+      const entry = inn[l] <= out[l]; if (entry) { let now = [l]; door[l] = 1; for (let k = 0; k < 5; k++) { const up: number[] = []; for (const q of now) if (net.js[q] >= 0) for (const e of into.get(net.js[q]) ?? []) if (net.rank[e] <= 2 && door[e] < 1 - 0.1 * (k + 1)) { door[e] = 1 - 0.1 * (k + 1); up.push(e) } now = up } }
+      else { let now = [l]; inside[l] = 1; for (let k = 0; k < 4; k++) { const up: number[] = []; for (const q of now) if (net.js[q] >= 0) for (const e of into.get(net.js[q]) ?? []) if (net.rank[e] <= 2 && !inside[e] && !this.booms.has(e)) { inside[e] = 1; up.push(e) } now = up } }
     }
+    this.door = door; this.inside = inside
   }
   /** How strongly the offices draw in (8 to 11 h) and let go (17 to 21 h). guess, after docs/research/street/traffic.md */
   private pull(goingIn: boolean) { const h = this.world.hour, bell = (m: number, w: number) => Math.exp(-(((h - m) / w) ** 2)); return h < 6.5 || h > 23 ? 0.05 : goingIn ? 0.25 + bell(9.3, 1.2) + 0.3 * bell(14, 1) : 0.25 + bell(18.6, 1.5) + 0.3 * bell(13.2, 1) }
@@ -214,9 +227,9 @@ export class TrafficSim {
   }
   // ---- places to wait ---------------------------------------------------------------------------------------------------------------
   /** Stands at landmarks (stands.ts). Small roads on the way there get more cabs and autos than they would by chance. */
-  setStands(list: Stand[]) {
-    const { net } = this; this.stands = list; this.standsOn.clear(); this.lure.fill(0); this.standOf.fill(-1); const into = new Map<number, number[]>(); for (let l = 0; l < net.nLinks; l++) if (!net.con[l] && net.jn[l] >= 0) { const q = into.get(net.jn[l]); if (q) q.push(l); else into.set(net.jn[l], [l]) }
-    list.forEach((q, k) => {
+  setStands(list: Stand[], /** those before this one are known already: vehicles stand there */ from = 0) {
+    const { net } = this; this.stands = list; if (!from) { this.standsOn.clear(); this.lure.fill(0); this.standOf.fill(-1) } const into = new Map<number, number[]>(); for (let l = 0; l < net.nLinks; l++) if (!net.con[l] && net.jn[l] >= 0) { const q = into.get(net.jn[l]); if (q) q.push(l); else into.set(net.jn[l], [l]) }
+    list.forEach((q, k) => { if (k < from) return
       const on = this.standsOn.get(q.link); if (on) on.push(k); else this.standsOn.set(q.link, [k])
       let now = [q.link]; for (let deep = 0; deep < 6 && now.length; deep++) { const next: number[] = []; for (const l of now) { if (net.rank[l] > 2 || this.lure[l]) continue; this.lure[l] = 1; if (net.js[l] >= 0) next.push(...into.get(net.js[l]) ?? []) } if (now.some(l => net.rank[l] > 2)) break; now = next }
     })

@@ -12,6 +12,7 @@ import { RoadGraph } from '../src/core/roads.ts'
 import { cut, heightIn, reader } from '../src/core/relief.ts'
 import { bedOf, tileBed } from '../src/ground/decks.ts'
 import { buildDecks, withRoads } from '../src/ground/deck.ts'
+import { tileRoads, underDecks } from '../src/ground/roads.ts'
 import { footing } from '../src/towers/recipe.ts'
 const root = new URL('../public/', import.meta.url), baked = existsSync(new URL('world/decks.json', root)), skip = baked ? false : 'not baked'
 const get = async (p: string, kind: 'json' | 'bin'): Promise<any> => { const b = readFileSync(new URL(p, root)); return kind === 'json' ? JSON.parse(b.toString()) : b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }
@@ -45,4 +46,12 @@ test('every block of houses, its rim included, stands inside its piece with room
 test('the map for reflections has the same ground', { skip }, () => {
   const whole = new CityPlan([], [], null, { ...cut(G, G.x0, G.z0, G.x0 + G.nx * 4, G.z0 + G.nz * 4) }), part = new CityPlan([], [], null, () => 0), n = BLOCK / STEP
   for (const [i, j] of [[0, 0], [-3, 1], [2, -7], ...[[G.x0, G.z0]].map(([x, z]) => [Math.floor(x / BLOCK), Math.floor(z / BLOCK)])]) assert.deepEqual(part.piece(i * n, j * n, n, n, cut(G, i * BLOCK, j * BLOCK, (i + 1) * BLOCK, (j + 1) * BLOCK)), whole.piece(i * n, j * n, n, n), `${i}, ${j}`)
+})
+test('flyovers built with the roads that are sent along are the same as with all roads', { skip }, async t => {
+  const all = new RoadGraph(); all.load(await joined('world/roads.json', get)); const D = withRoads(await joined('world/decks.json', get), all.edges), some = underDecks(all, D), every = all.edges.filter(e => !e.bridge && !e.tunnel && !(e.layer > 0) && e.cls !== 'foot'), f = (x: number, z: number) => G.base(x, z)
+  const [a, b] = [every, some].map(u => buildDecks(D, u, f)); assert.deepEqual(b.walls, a.walls); assert.deepEqual(b.posts, a.posts); assert.equal(b.chunks.length, a.chunks.length); a.chunks.forEach((c, k) => { assert.deepEqual(b.chunks[k].mesh.pos, c.mesh.pos); assert.deepEqual(b.chunks[k].mesh.index, c.mesh.index) }); t.diagnostic(`${some.length} of ${every.length} roads`)
+})
+test('every tile gets the roads that have a point in it, in the order of their numbers', { skip }, async t => {
+  const all = new RoadGraph(); all.load(await joined('world/roads.json', get)); const want = new Map<string, number[]>(); all.edges.forEach((e, id) => { for (const k of new Set(e.pts.map(p => `${Math.floor(p[0] / 256)}_${Math.floor(p[2] / 256)}`))) { const l = want.get(k); if (l) l.push(id); else want.set(k, [id]) } })
+  let most = 0; for (const [k, ids] of want) { const [i, j] = k.split('_').map(Number), l = tileRoads(all, i, j); assert.deepEqual(l.map(e => e.id), ids, k); most = Math.max(most, l.length); structuredClone(l) } t.diagnostic(`${want.size} tiles, at most ${most} roads in one`)
 })

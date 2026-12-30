@@ -84,9 +84,9 @@ def tables():
             n = e[k]
             if n not in ni: ni[n] = len(N); N.append([r2(e['p'][q][0]), r2(e['p'][q][1]), nodes[n][2]]); ny[n] = float(e['y'][q])
             elif abs(ny[n] - e['y'][q]) > .02: print('    node height mismatch', nodes[n][:2], ny[n], e['y'][q], e['name'])
-    order = {v: k for k, v in ni.items()}; out = []
+    order = {v: k for k, v in ni.items()}; out = []; EDGE = getattr(None if AREA == 'hitec' else own('local'), 'edges', None); old = lambda e: bool(EDGE and EDGE.old(e))
     for i in keep:
-        e = E[i]; s = 'dirt' if e['surf'] == 'dirt' else 'concrete' if e['surf'] == 'concrete' else 'path' if e['cls'] == 'foot' else 'asphalt_old' if e['cls'] in ('residential', 'service') and not e['bridge'] else 'asphalt'
+        e = E[i]; s = 'dirt' if e['surf'] == 'dirt' else 'concrete' if e['surf'] == 'concrete' else 'path' if e['cls'] == 'foot' else 'asphalt_old' if (e['cls'] in ('residential', 'service') or old(e)) and not e['bridge'] else 'asphalt'
         o = dict(a=ni[e['a']], b=ni[e['b']], pts=[[r2(x), r2(y), r2(z)] for (x, z), y in zip(e['p'], e['y'])], w=round(e['w'], 1), lanes=e['lanes'], oneway=bool(e['oneway']), cls=e['cls'], name=e['name'], layer=e['layer'], bridge=bool(e['bridge'] or e['emb']), tunnel=bool(e['tunnel']), kmh=e['kmh'], surf=SURF[s][0])
         if e['steps']: o['steps'] = True
         if e.get('park'): o['park'] = e['park']      # width of the strip for parked cars along the left edge, inside w

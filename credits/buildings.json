@@ -24,12 +24,12 @@
   "changes": "Used only where OpenStreetMap has no outline; overlaps cut"
  },
  {
-  "title": "Overture Maps places 2026-12-16.0: positions and trades of shops",
-  "author": "Overture Maps Foundation and its contributors",
+  "title": "Overture Maps places 2026-12-16.0: positions, trades and names of shops",
+  "author": "Overture Maps Foundation and its contributors: Meta and Microsoft (CDLA Permissive 2.0), Foursquare (Apache License 2.0, Copyright 2024 Foursquare Labs, Inc.), AllThePlaces (CC0 1.0)",
   "source": "https://docs.overturemaps.org/attribution/",
-  "licence": "CDLA Permissive 2.0",
+  "licence": "CDLA Permissive 2.0, Apache License 2.0, CC0 1.0",
   "licenceUrl": "https://cdla.dev/permissive-2-0/",
-  "changes": "Only position and kind of trade are used; names are invented",
-  "open": "This licence is not on the list in CLAUDE.md. It is a permissive data licence; waiting for the owner's yes or no. To take it out: rerun pipeline/bake_buildings.py without the places file."
+  "changes": "HITEC City, Kondapur and Miyapur: position and kind of trade only, the names there are invented. Sections whose bake runs pipeline/open_names.py (Yousufguda first): also names, sorted, shortened to what fits a board and moved to the nearest front",
+  "open": "Permissive licences that allow use, change and sharing. Names were left out until 30 December 2026, when Tharun asked for them in Yousufguda. To take them out: bake the buildings without data/raw/<id>/ov_place.json."
  }
 ]

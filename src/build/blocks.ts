@@ -3,6 +3,7 @@
 // The files are written by pack.mjs. Pure code: page, workers, bake and tests.
 import { AREAS } from '../core/geo.ts'
 import { inArea, type Get } from '../core/join.ts'
+import type { RoadGraph } from '../core/roads.ts'
 import { cut, type Source } from '../core/relief.ts'
 import { TARGETS } from '../bike/params.ts'
 import type { BuildingRec } from './styles.ts'
@@ -15,13 +16,15 @@ export const blockKey = (i: number, j: number) => `${i}_${j}`
 export const boxOf = (i: number, j: number) => ({ x0: BX + i * BLOCK, z0: BZ + j * BLOCK, x1: BX + (i + 1) * BLOCK, z1: BZ + (j + 1) * BLOCK })
 /** The ground a worker needs for a whole block: houses belong to the block their middle is in, so the largest reach over its edge, and those of the rim stand beyond it. */
 export const groundOf = (g: Source, i: number, j: number) => { const q = boxOf(i, j); return cut(g, q.x0, q.z0, q.x1, q.z1, 200) }
+/** And the roads: houses ask for the nearest within 34 m of their walls. */
+export const roadsOf = (r: RoadGraph, i: number, j: number) => { const q = boxOf(i, j); return r.piece(q.x0 - 260, q.z0 - 260, q.x1 + 260, q.z1 + 260) }
 /** So far round a block its file also holds the buildings of the neighbours (`rim`), metres: a wall looks 9 m out for what stands before it, a fence as far and 1.6 m to the side. */
 export const RIM = 14
 
 /** `rim`: belongs to another block and is here only so that walls know what they look at. */
 export type FileRec = BuildingRec & { rim?: 1 }
-/** What must be known of the whole map, wherever the rider is: which blocks there are, and the buildings with a name, a shop or a landmark, because the lettering is one texture for all. */
-export interface Index { blocks: [i: number, j: number, n: number][]; special: BuildingRec[]; /** one building for each look, in the order of the full list: for the table of looks (core/citymap.ts) */ looks: BuildingRec[] }
+/** What must be known of the whole map, wherever the rider is: which blocks there are, and the buildings that a landmark may take over. */
+export interface Index { blocks: [i: number, j: number, n: number][]; /** outlines of the buildings with a landmark */ special: BuildingRec[]; /** one building for each look, in the order of the full list: for the table of looks (core/citymap.ts) */ looks: BuildingRec[] }
 export interface BlockInfo { i: number; j: number; n: number; /** the files it is made of, one for each area that has buildings there */ files: string[] }
 export const INDEX = 'world/buildings/index.json'
 export const blockFile = (i: number, j: number, area: string) => inArea(`world/buildings/b_${blockKey(i, j)}.json`, area)

@@ -34,9 +34,29 @@ test('steady bends: radius against theory within 5 %', t => {
   t.diagnostic(`largest difference ${(worst * 100).toFixed(1)} %`)
 })
 
+// the machine by itself, with the steering slider at its lowest; from 100 % on the rider's body leans it, see the next test
 test('countersteer: at speed the bar first turns away from the bend', () => {
-  for (const id of IDS) { const w = world(), kmh = id === 'cycle' ? 25 : 60, b = start(id, w, kmh); run(b, w, 1, () => hold(b, kmh / 3.6)); const s = run(b, w, 0.8, () => { hold(b, kmh / 3.6); b.input.steer = 1 }); assert.ok(Math.min(...s.map(q => q.steer)) < -0.003, id); assert.ok(b.out.roll > 0.2, id); assert.ok(b.out.steer > 0, id) }
+  for (const id of IDS) { const w = world(), kmh = id === 'cycle' ? 25 : 60, b = start(id, w, kmh); b.input.agile = 0.5; run(b, w, 1, () => hold(b, kmh / 3.6)); const s = run(b, w, 1, () => { hold(b, kmh / 3.6); b.input.steer = 1 }); assert.ok(Math.min(...s.map(q => q.steer)) < -0.003, id); assert.ok(b.out.roll > 0.2, id); assert.ok(b.out.steer > 0, id) }
   const w = world(), b = start('cycle', w, 5); const s = run(b, w, 1, () => { hold(b, 5 / 3.6); b.input.steer = 1 }); assert.ok(Math.min(...s.map(q => q.steer)) > -0.12 && b.out.steer > 0.3, 'at walking pace the bar goes straight to where you want')
+})
+
+test('a turn begins at once: a third of a second to the first 2 degrees, not the wrong way first, and the slider for steering changes it', t => {
+  const turn = (id: 'cycle' | 'scooter' | 'bullet', kmh: number, agile: number, wet: number, gas = false) => {
+    const w = world({ wet }), b = start(id, w, kmh); b.input.agile = agile; const go = () => { if (gas) b.input.throttle = 1; else hold(b, kmh / 3.6) }; run(b, w, 0.75, go); const h = b.out.heading; let n = 0, wrong = 0
+    run(b, w, 1.2, k => { go(); b.input.steer = 1; const a = deg(b.out.heading - h); wrong = Math.min(wrong, a); if (!n && a > 2) n = k }); assert.equal(b.out.mode, 0); return { s: n, wrong }
+  }
+  for (const id of IDS) {
+    const said: string[] = []; for (const kmh of id === 'cycle' ? [12, 20, 30] : id === 'scooter' ? [15, 25, 40, 60, 80] : [15, 25, 40, 60, 80, 100]) {
+      const [slow, mid, fast] = [0.5, 1, 2].map(k => turn(id, kmh, k, 0)), rain = turn(id, kmh, 1, 1), open = turn(id, kmh, 1, 0, true); said.push(`${kmh}: ${[slow, mid, fast].map(q => q.s.toFixed(2)).join(' / ')}`)
+      assert.ok(mid.s > 0 && mid.s < 0.42 && mid.wrong > -0.5, `${id} ${kmh} km/h: turns after ${mid.s.toFixed(2)} s, ${mid.wrong.toFixed(1)} degrees the wrong way first`); assert.ok(rain.s > 0 && rain.s < 0.5, `${id} ${kmh} km/h in the wet: ${rain.s.toFixed(2)} s`); assert.ok(open.s > 0 && open.s < 0.45 && open.wrong > -1.5, `${id} ${kmh} km/h, full throttle: ${open.s.toFixed(2)} s, ${open.wrong.toFixed(1)} degrees the wrong way`)
+      assert.ok(slow.s > mid.s * 1.4 && fast.s < mid.s * 1.05, `${id} ${kmh} km/h, slider at 50, 100, 200 %: ${said[said.length - 1]}`)
+    }
+    t.diagnostic(`${id}, s to 2 degrees at 50 / 100 / 200 %, ${said.join('; ')}`)
+  }
+})
+
+test('nobody gets along by weaving instead of pedalling', () => {
+  for (const agile of [1, 2]) for (const hz of [0.35, 0.8, 1.5]) { const w = world(), b = start('cycle', w, 28); b.input.agile = agile; run(b, w, 40, k => { b.input.steer = Math.sign(Math.sin(k * hz * 2 * Math.PI)) }); assert.ok(b.out.speed * 3.6 < 13.5, `${agile}, ${hz} Hz: ${(b.out.speed * 3.6).toFixed(1)} km/h`) }
 })
 
 test('nothing swings: straight running at every speed, and quick settling after a push of the bar', () => {
@@ -53,8 +73,9 @@ test('6 % hill: speed where power meets slope, wind and rolling', t => {
   const c = parseFloat(out[0].split(' ')[1]); assert.ok(c > 12 && c < 17, 'cyclist at 250 W: ' + c); t.diagnostic(out.join(', '))
 })
 
+// from second to second only the machine by itself: with the slider for steering above its lowest the rider's body moves too, and may give back what it took
 test('coasting never makes energy', () => {
-  for (const id of IDS) for (const steer of [0, 1]) { const w = world(), b = start(id, w, 28); run(b, w, 0.5, () => {}); const e0 = b.energy(); let last = e0; for (let k = 0; k < 20; k++) { let m = 0; run(b, w, 1, t => { b.input.steer = steer ? Math.sign(Math.sin((k + t) * 2.2)) : 0; m += b.energy() / 120; assert.ok(b.energy() < e0 + 3) }); assert.ok(m < last + 0.5, `${id}: ${m} after ${last}`); last = m } }
+  for (const agile of [0.5, 1, 2]) for (const id of IDS) for (const steer of [0, 1]) { const w = world(), b = start(id, w, 28); b.input.agile = agile; run(b, w, 0.5, () => {}); const e0 = b.energy(); let last = e0; for (let k = 0; k < 20; k++) { let m = 0; run(b, w, 1, t => { b.input.steer = steer ? Math.sign(Math.sin((k + t) * 2.2)) : 0; m += b.energy() / 120; assert.ok(b.energy() < e0 + 3) }); assert.ok(m < last + 0.5 || agile > 0.5 && steer, `${id}: ${m} after ${last}`); last = m } }
 })
 
 // an engine in gear holds the machine back at walking pace, a bicycle runs away

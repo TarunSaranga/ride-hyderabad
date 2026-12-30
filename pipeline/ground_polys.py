@@ -123,7 +123,8 @@ def main():
     hole = deck_holes(decks); c('holes for ramps and trenches', round(hole.area), 'm2')
 
     # asphalt
-    kind = lambda e: 'dirt' if e['surf'] == 'dirt' else 'concrete' if e['surf'] == 'concrete' else 'asphalt' if e['cls'] in MAJOR else 'asphalt_old'
+    OWN = None if HITEC else area_own('local'); EDGE = getattr(OWN, 'edges', None)      # edges.py: what street photos show of the roads and their edges, in the sections that came later
+    kind = lambda e: 'dirt' if e['surf'] == 'dirt' else 'concrete' if e['surf'] == 'concrete' else 'asphalt' if e['cls'] in MAJOR and not (EDGE and EDGE.old(e)) else 'asphalt_old'
     parts = defaultdict(list); inc = defaultdict(list)
     for i in R:
         e = E[i]; parts[kind(e)].append(ln[i].buffer(e['w'] / 2, cap_style='flat', quad_segs=3)); inc[e['a']].append((i, 0)); inc[e['b']].append((i, 1))
@@ -159,7 +160,7 @@ def main():
             _, i, q = best; sc = cum(q); L_ = min(20., sc[-1]); hw = E[i]['w'] / 2; nr = normals(q); st = np.concatenate([[0], np.linspace(min(3., L_ / 2), L_, 5)]); wd = np.maximum(np.interp(st, [0, min(3., L_ / 2), max(L_, .1)], [d['w'] / 2, d['w'] / 2, hw if L_ > 15 else d['w'] / 2]), hw)
             c_ = np.stack([np.interp(st, sc, q[:, 0]), np.interp(st, sc, q[:, 1])], 1); n_ = np.stack([np.interp(st, sc, nr[:, 0]), np.interp(st, sc, nr[:, 1])], 1); n0 = np.array([o[1], -o[0]]); n0 = n0 if n0 @ n_[0] > 0 else -n0; back = d['p'][k] - o * .9
             g = Polygon([back + n0 * d['w'] / 2, d['p'][k] + n0 * d['w'] / 2, *(c_ + n_ * wd[:, None])[1:], *(c_ - n_ * wd[:, None])[1:][::-1], d['p'][k] - n0 * d['w'] / 2, back - n0 * d['w'] / 2]); parts[kind(E[i])].append(g if g.is_valid else g.buffer(0)); mouths += 1
-    c('ramp mouths widened', mouths); OWN = None if HITEC else area_own('local')
+    c('ramp mouths widened', mouths)
     if OWN:
         T_ = tapers(E, nodes, inc, ln)
         for i, g in T_: parts[kind(E[i])].append(g)
@@ -216,7 +217,7 @@ def main():
 
     PARK = ground_mindspace.park() if HITEC else Polygon(); KNOWN = [(capitaland()[1], 3.0)] if HITEC else OWN.footpaths() if OWN else []      # footpaths seen without a break, and their width; 0 = seen that there is none
     # footpaths on the left kerb, broken on lesser roads
-    FW = {'primary': 2.4, 'secondary': 2.2, 'tertiary': 1.8, 'link': 1.8}; MISS = {'primary': .06, 'secondary': .12, 'tertiary': .34, 'link': .1}; F = {'kerb_bw': [], 'kerb': []}; rng = np.random.default_rng(7)
+    FW = {'primary': 2.4, 'secondary': 2.2, 'tertiary': 1.8, 'link': 1.8}; MISS = {'primary': .06, 'secondary': .12, 'tertiary': .34, 'link': .1}; F = {'kerb_bw': [], 'kerb': []}; rng = np.random.default_rng(7); MISS = EDGE.missing(MISS) if EDGE else MISS; bare = []
     for i in R:
         e = E[i]
         if e['cls'] not in FW or ln[i].length < 4 or e['rab']: continue
@@ -227,6 +228,7 @@ def main():
                 w = 2.0 if ground_inorbit.FRONT_WAY in e['ways'] else next((w for g, w in KNOWN if g.contains(m)), None)
                 if w: keep[q], wide_[q] = True, w
                 elif w == 0: keep[q] = False
+            if EDGE and e['cls'] != 'link' and not EDGE.green(e): bare += [substring(ln[i], ln[i].length * a / n, ln[i].length * (b + 1) / n).buffer(side * (e['w'] / 2 + EDGE.EARTH), single_sided=True, quad_segs=3) for a, b in runs(~keep)]
             for a, b in [r for w in np.unique(wide_) for r in runs(keep & (wide_ == w))]:
                 s = substring(ln[i], ln[i].length * a / n, ln[i].length * (b + 1) / n); F['kerb' if e['cls'] == 'tertiary' and not PARK.contains(ln[i].interpolate(.5, normalized=True)) else 'kerb_bw'].append(s.buffer(side * (e['w'] / 2 + wide_[a]), single_sided=True, quad_segs=3))
     blds = unary_union([b.buffer(.4, join_style='mitre') for b in bt]); near = Aall.buffer(.15, quad_segs=2)
@@ -238,6 +240,7 @@ def main():
 
     SH = {'residential': .8, 'service': .5}
     sh = U([ln[i].buffer(E[i]['w'] / 2 + SH.get(E[i]['cls'], 1.5), cap_style='flat', quad_segs=2) for i in R if E[i]['surf'] != 'dirt'])
+    if bare: sh = add(sh, cut(U(bare), blds))      # no footpath: bare earth, wider than the dusty rim of a lane
     layer('shoulder', sh.simplify(.06), .15)
     layer('path', U([ln[i].buffer(e['w'] / 2, quad_segs=2) for i, e in enumerate(E) if e['cls'] == 'foot' and at(e)]).simplify(.05), .15)
     if HITEC:

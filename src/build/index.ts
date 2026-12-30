@@ -6,25 +6,28 @@ import { LAYER, type Ctx, type System, type TileKey } from '../core/types.ts'
 import { running } from '../core/engine.ts'
 import { clamp } from '../core/geo.ts'
 import { Mesher } from '../core/mesh.ts'
+import { patch } from '../core/patch.ts'
 import { hidden, type Walls } from '../core/hidden.ts'
 import { hideStats, hideStep, hiding, mirror, veil } from '../core/veil.ts'
 import type { Landmark } from '../landmarks/index.ts'
-import { blockAt, blockKey, gapTo, boxOf, groundOf, levelOf, readIndex, topSpeed, type BlockInfo, type Rider } from './blocks.ts'
+import { blockAt, blockKey, gapTo, boxOf, groundOf, roadsOf, levelOf, readIndex, topSpeed, type BlockInfo, type Rider } from './blocks.ts'
 import { askLandmarks } from './claims.ts'
 import { known } from '../towers/claims.ts'
 import { CellFade, makeMaterials, type BuildMats } from './facade.ts'
+import { Loans, type Loan } from './loans.ts'
 import { cellOf, CELL, CELLS, CNX, SLOTS, slotCell } from './plan.ts'
+import { PLATE, plateAt, PLATE_H, PLATE_W } from './signs.ts'
 import type { SkinOut } from './skin.ts'
-import type { Ask, Claims, Drop, Far, Fetch, Init, Letters, Lost, Made, PartsOut, Ready, Whole } from './worker.ts'
+import type { Ask, Claims, Drop, Far, Fetch, Init, Ink, Letters, Lost, Made, PartsOut, Ready, Whole } from './worker.ts'
 
 interface Group { meshes: { m: Mesh; part: boolean }[]; cells: number[]; soft: number; tris: number; bytes: number }
-interface Square { zone: Zone; key: number; cells: number[]; x0: number; z0: number; x1: number; z1: number; state: 0 | 1 | 2; g: Group | null; want: boolean; d: number; kind: 'near' | 'close'; n: number }
+interface Square { zone: Zone; key: number; cells: number[]; x0: number; z0: number; x1: number; z1: number; state: 0 | 1 | 2; g: Group | null; want: boolean; d: number; kind: 'near' | 'close'; n: number; /** a near one: how many real names it has, and its plates in the lettering (signs.ts), from the first detail in it to the last */ names: number; loan: Loan | null }
 /** A block of the city and what of it is in memory. */
 interface Zone extends BlockInfo { key: string; /** metres from the rider's way */ d: number; want: 0 | 1 | 2; /** what a worker is making for it: 2 whole, 1 light */ job: 0 | 1 | 2; /** not before this time, ms: a file did not come */ rest: number
   light: Block | null; whole: Quarter[] | null; /** quarters on their way to the graphics card, drawn once those of the whole block are there */ coming: { q: Quarter; sent: boolean }[]; /** the worker that holds it, and its place (plan.ts, SLOTS); -1: none */ w: number; slot: number; bytes: number; left: number; wait: (() => void)[] }
 interface Quarter { b: Block; g: Group }
 const NC = CELLS
-export const S = { mats: null as unknown as BuildMats, fade: null as unknown as CellFade, workers: [] as Worker[], busy: [] as number[], zones: new Map<string, Zone>(), slots: new Array<Zone | null>(SLOTS).fill(null), jobs: [] as number[], tiles: new Map<string, TileKey>(), roamed: { x: 1e9, z: 1e9 }, /** nothing is spread out over frames: at the start, and after a jump */ rush: true, /** 1 or more: a jump, and the city there has not come yet */ jump: 0, /** any mesh of walls, for the stand-ins */ sample: null as SkinOut | null, lost: 0, city: [] as Block[], clutter: 700, real: 0, /** for measuring: 1 skyline, 2 near parts, 4 close relief, 8 their shadows are not drawn */ off: 0, near: [] as Square[], close: [] as Square[], ofNear: new Array<Square | null>(NC).fill(null), ofClose: new Array<Square | null>(NC).fill(null), ofBlock: new Array<Group | null>(NC).fill(null), wNear: new Float32Array(NC), wClose: new Float32Array(NC), active: new Set<number>(), queue: [] as { q: Square; m: Made }[], solids: [] as { owner: string; w: Float32Array; at: number }[], asks: [] as { a: Ask; d: number; z: Zone }[], pend: new Map<number, (m: Made) => void>(), id: 1, px: 1e9, pz: 1e9, cityMs: 0, blockMs: 0, lettersMs: 0, workMs: 0, workN: 0, workMax: 0, upBytes: 0, dirty: false }
+export const S = { mats: null as unknown as BuildMats, fade: null as unknown as CellFade, workers: [] as Worker[], busy: [] as number[], zones: new Map<string, Zone>(), slots: new Array<Zone | null>(SLOTS).fill(null), jobs: [] as number[], tiles: new Map<string, TileKey>(), roamed: { x: 1e9, z: 1e9 }, /** nothing is spread out over frames: at the start, and after a jump */ rush: true, /** 1 or more: a jump, and the city there has not come yet */ jump: 0, /** any mesh of walls, for the stand-ins */ sample: null as SkinOut | null, lost: 0, city: [] as Block[], clutter: 700, /** the lettering, once a worker has drawn it, and names that came before it */ letters: null as DataTexture | null, inks: [] as Ink[], loans: new Loans(), /** for measuring: 1 skyline, 2 near parts, 4 close relief, 8 their shadows are not drawn */ off: 0, near: [] as Square[], close: [] as Square[], ofNear: new Array<Square | null>(NC).fill(null), ofClose: new Array<Square | null>(NC).fill(null), ofBlock: new Array<Group | null>(NC).fill(null), wNear: new Float32Array(NC), wClose: new Float32Array(NC), active: new Set<number>(), queue: [] as { q: Square; m: Made }[], solids: [] as { owner: string; w: Float32Array; at: number }[], asks: [] as { a: Ask; d: number; z: Zone }[], pend: new Map<number, (m: Made) => void>(), id: 1, px: 1e9, pz: 1e9, cityMs: 0, blockMs: 0, lettersMs: 0, workMs: 0, workN: 0, workMax: 0, upBytes: 0, dirty: false }
 
 function skinGeometry(s: SkinOut) {
   const g = new BufferGeometry(), a = new InterleavedBuffer(s.a, 6), n = new InterleavedBuffer(s.n, 4), c = new InterleavedBuffer(s.c, 8)
@@ -94,16 +97,17 @@ function pumpAsks() { for (let w = 0; w < S.busy.length; w++) { if (S.busy[w] > 
 function roam(ctx: Ctx) {
   const p = ctx.player, me: Rider = { x: p.x, z: p.z, vx: p.vx, vz: p.vz, top: Math.max(topSpeed(p.vehicle, p.mode), Math.hypot(p.vx, p.vz)) }, { level, p: q } = ctx.quality; S.roamed.x = p.x; S.roamed.z = p.z
   for (const z of S.zones.values()) { z.d = gapTo(z, me); z.want = levelOf(z.d, me, level, q.near, z.whole || z.coming.length ? 2 : z.light ? 1 : 0); if (z.want < 2 && z.job !== 2 && z.light) unload(ctx, z); if (!z.want) { if (z.job !== 2) unload(ctx, z); if (z.light) { dropBlock(ctx, z.light); z.light = null } if (!z.job) told(z) } }
-  pumpZones(ctx.ground)
+  pumpZones(ctx)
 }
 const told = (z: Zone) => { for (const f of z.wait.splice(0)) f() }
 /** Hands out blocks, the nearest first, one at a time to each worker, so that detail near the rider has its turn; after a jump four, because nothing is to be seen before they are there. */
 const exact = (g: Ctx['ground'], z: Zone) => { const q = boxOf(z.i, z.j); return !g.nx || g.knows(q.x0, q.z0, q.x1, q.z1) } // else it waits for the exact ground
-function pumpZones(g: Ctx['ground']) {
+function pumpZones(ctx: Ctx) {
+  const g = ctx.ground
   const now = performance.now(), todo: Zone[] = []; for (const z of S.zones.values()) if (!z.job && z.rest <= now && (z.want === 2 ? z.slot < 0 && exact(g, z) : z.want === 1 && !z.light)) todo.push(z); todo.sort((a, b) => a.d - b.d)
   for (const z of todo) {
     let w = -1; for (let i = 0; i < S.workers.length; i++) if (S.jobs[i] < (S.rush ? 4 : 1) && (w < 0 || S.jobs[i] < S.jobs[w] || S.jobs[i] === S.jobs[w] && held(i) < held(w))) w = i; if (w < 0) return
-    const m: Fetch = { t: z.want === 2 ? 'whole' : 'far', block: z.key, files: z.files, slot: -1 }; if (z.want === 2) { const s = S.slots.indexOf(null); if (s < 0) continue; S.slots[s] = z; z.slot = m.slot = s; z.w = w; m.h = g.nx ? groundOf(g, z.i, z.j) : null } z.job = z.want as 1 | 2; S.jobs[w]++; S.workers[w].postMessage(m)
+    const m: Fetch = { t: z.want === 2 ? 'whole' : 'far', block: z.key, files: z.files, slot: -1 }; if (z.want === 2) { const s = S.slots.indexOf(null); if (s < 0) continue; S.slots[s] = z; z.slot = m.slot = s; z.w = w; m.h = g.nx ? groundOf(g, z.i, z.j) : null; m.roads = roadsOf(ctx.roads, z.i, z.j) } z.job = z.want as 1 | 2; S.jobs[w]++; S.workers[w].postMessage(m, [m.h?.h.buffer, m.roads?.at.buffer].filter(b => b) as ArrayBuffer[])
   }
 }
 const held = (w: number) => { let n = 0; for (const z of S.slots) if (z?.w === w) n += z.n; return n }
@@ -111,7 +115,7 @@ const dropBlock = (ctx: Ctx, b: Block) => { for (const m of b.all) { ctx.scene.r
 /** Takes a whole block out of memory: meshes, detail and what its worker holds. Walls to run into stay with their tile. */
 function unload(ctx: Ctx, z: Zone) {
   if (z.slot < 0) return; for (const q of [...z.whole ?? [], ...z.coming.map(c => c.q)]) dropBlock(ctx, q.b); z.whole = null; z.coming = []
-  const mine = (s: Square) => { if (s.zone !== z) return true; if (s.g) { drop(ctx, s.g); s.g = null } s.want = false; s.state = 0; return false }; S.near = S.near.filter(mine); S.close = S.close.filter(mine); S.queue = S.queue.filter(q => q.q.zone !== z)
+  const mine = (s: Square) => { if (s.zone !== z) return true; giveBack(s); if (s.g) { drop(ctx, s.g); s.g = null } s.want = false; s.state = 0; return false }; S.near = S.near.filter(mine); S.close = S.close.filter(mine); S.queue = S.queue.filter(q => q.q.zone !== z)
   S.asks = S.asks.filter(q => { if (q.z !== z) return true; const f = S.pend.get(q.a.id); S.pend.delete(q.a.id); f?.({ t: 'made', id: q.a.id, kind: q.a.t, key: q.a.key, skin: null, parts: null, walls: null, ms: 0, tris: 0 }); return false })
   for (let c = z.slot << 8, e = c + 256; c < e; c++) { S.active.delete(c); S.ofBlock[c] = S.ofNear[c] = S.ofClose[c] = null; if (S.wNear[c] || S.wClose[c]) { S.wNear[c] = S.wClose[c] = 0; write(c) } }
   S.workers[z.w].postMessage({ t: 'drop', block: z.key } satisfies Drop); S.slots[z.slot] = null; z.slot = z.w = -1
@@ -124,9 +128,9 @@ function takeWhole(ctx: Ctx, z: Zone, m: Whole) {
   if (m.quarters.length) S.sample ??= m.quarters[0].skin; z.coming = m.quarters.map(({ skin, cells, walls }, i) => { const b = cityMeshes(ctx, skin, `build-city-${z.key}-${i}`); b.walls = walls; for (const q of b.all) q.visible = false; const g: Group = { cells, tris: skin.ni / 3, soft: 0, meshes: [b.base, ...b.tail, b.extra].flatMap(m => m ? [{ m, part: false }] : []), bytes: skin.a.byteLength + skin.n.byteLength + skin.c.byteLength + skin.index.byteLength }; return { q: { b, g }, sent: false } })
   const quads = new Map<number, Square>(), at = z.slot << 8
   for (let k = 0; k < 256; k++) {
-    if (!m.count[k]) continue; const o = k * 4, c = at | k, n = m.count[k], b = { x0: m.cells[o], z0: m.cells[o + 1], x1: m.cells[o + 2], z1: m.cells[o + 3] }, h = (k >> 5) * 8 + (k >> 1 & 7), base = { zone: z, ...b, state: 0 as const, g: null, want: false, d: 0, n }
+    if (!m.count[k]) continue; const o = k * 4, c = at | k, n = m.count[k], b = { x0: m.cells[o], z0: m.cells[o + 1], x1: m.cells[o + 2], z1: m.cells[o + 3] }, h = (k >> 5) * 8 + (k >> 1 & 7), base = { zone: z, ...b, state: 0 as const, g: null, want: false, d: 0, n, names: 0, loan: null }
     S.close.push(S.ofClose[c] = { ...base, key: c, cells: [c], kind: 'close' })
-    const q = quads.get(h); if (q) { q.cells.push(c); q.n += n; q.x0 = Math.min(q.x0, b.x0); q.z0 = Math.min(q.z0, b.z0); q.x1 = Math.max(q.x1, b.x1); q.z1 = Math.max(q.z1, b.z1) } else quads.set(h, { ...base, key: at | h, cells: [c], kind: 'near' })
+    const q = quads.get(h); if (q) { q.cells.push(c); q.n += n; q.x0 = Math.min(q.x0, b.x0); q.z0 = Math.min(q.z0, b.z0); q.x1 = Math.max(q.x1, b.x1); q.z1 = Math.max(q.z1, b.z1) } else quads.set(h, { ...base, key: at | h, cells: [c], kind: 'near', names: m.names[h] })
   }
   for (const q of quads.values()) { S.near.push(q); for (const c of q.cells) S.ofNear[c] = q }
   for (const t of S.tiles.values()) if (zoneAt(t) === z) void solid(ctx, z, t); if (S.rush) while (bring(ctx));
@@ -155,7 +159,7 @@ function want(ctx: Ctx, x: number, z: number) {
   const l: Square[] = []; for (const s of S.close) { s.d = dist(s); s.want = false; if (s.d < rClose + (s.state ? 14 : 0)) l.push(s) }
   l.sort((a, b) => a.d - b.d); let t = 0; for (const s of l) { const e = s.g?.tris ?? s.n * 2600; if (t + e > cap && s.d > 12) continue; t += e; s.want = true }
   for (const list of [S.close, S.near]) for (const s of list) {
-    if (s.want && s.state === 0 && !s.g) { s.state = 1; ask(s.zone, { t: s.kind, key: s.key, list: s.cells }, s.d + (s.kind === 'near' ? 0 : 10)).then(m => { if (s.zone.slot < 0 || (s.kind === 'close' ? S.ofClose : S.ofNear)[s.cells[0]] !== s) return /* its block has gone */; S.workMs += m.ms; S.workN++; S.workMax = Math.max(S.workMax, m.ms); S.queue.push({ q: s, m }) }) }
+    if (s.want && s.state === 0 && !s.g) { s.state = 1; ask(s.zone, { t: s.kind, key: s.key, list: s.cells, loan: lend(s) }, s.d + (s.kind === 'near' ? 0 : 10)).then(m => { if (s.zone.slot < 0 || (s.kind === 'close' ? S.ofClose : S.ofNear)[s.cells[0]] !== s) return /* its block has gone */; S.workMs += m.ms; S.workN++; S.workMax = Math.max(S.workMax, m.ms); S.queue.push({ q: s, m }) }) }
     else if (s.want && s.state === 0) { s.state = 2; s.cells.forEach(begin) }
     else if (!s.want && s.state === 2) { s.state = 0; s.cells.forEach(begin) }
   }
@@ -165,7 +169,7 @@ const target = (c: number, close: boolean) => { const s = close ? S.ofClose[c] :
 const begin = (c: number) => { if (!S.active.has(c)) { S.active.add(c); eachGroup(c, 1) } }
 const write = (c: number) => { const o = c * 4, d = S.fade.data, n = S.wNear[c], k = S.wClose[c]; d[o] = Math.round((1 - k) * 255); d[o + 1] = k >= 1 ? 0 : Math.round(n * 255); d[o + 2] = Math.round(k * 255); d[o + 3] = Math.round((1 - Math.max(n, k)) * 255); S.dirty = true }
 function arrive(ctx: Ctx, s: Square, m: Made) {
-  if (!s.want) { s.state = 0; return 0 }
+  if (!s.want) { s.state = 0; unlettered(s); return 0 }
   const meshes: Group['meshes'] = [], name = `build-${s.kind}-${s.key}`; if (m.skin) meshes.push({ m: skinMesh(m.skin, name), part: false }); const casters: Mesh[] = []; if (m.parts) for (const k of partMeshes(ctx, m.parts, name)) { meshes.push({ m: k, part: false }); if (!m.parts.cast || +(ctx.params.get('bx') ?? 0) & 4) continue; const g = new BufferGeometry(); for (const a in k.geometry.attributes) g.setAttribute(a, k.geometry.attributes[a]); g.setIndex(k.geometry.index); g.boundingSphere = k.geometry.boundingSphere; g.setDrawRange(0, m.parts.cast); const c = new Mesh(g, k.material); c.name = name; c.matrixAutoUpdate = false; c.matrix.copy(k.matrix); c.updateMatrixWorld(true); c.matrixWorldAutoUpdate = false; casters.push(c) }
   // The plain block goes on casting the shadow of the walls; only what stands out of them adds its own.
   // Nearest first, so that what they hide is not shaded.
@@ -177,10 +181,21 @@ function addSolids(ctx: Ctx, n: number) {
   while (n > 0 && S.solids.length) { const s = S.solids[0], w = s.w; ctx.solids.begin(s.owner); for (; s.at < w.length && n > 0; s.at += 7, n--) { const o = s.at; if (w[o] === 0) ctx.solids.addWall(w[o + 1], w[o + 2], w[o + 3], w[o + 4], w[o + 5], w[o + 6], 0); else ctx.solids.addCircle(w[o + 1], w[o + 2], w[o + 3], w[o + 5], w[o + 6], 0) } ctx.solids.end(); if (s.at >= w.length) S.solids.shift() }
 }
 
+// ---- real names: plates of the lettering, lent to the squares that have detail
+/** A square borrows when the first detail in it is asked for. */
+const lend = (s: Square) => { const q = S.ofNear[s.cells[0]]!; return q.loan ??= S.loans.lend(q.names) }
+const giveBack = (q: Square) => { if (q.loan) S.loans.back(q.loan); q.loan = null }
+/** Some detail of a square has gone. With the last of it the plates are free again. */
+const unlettered = (s: Square) => { const q = S.ofNear[s.cells[0]], has = (k: Square | null) => !!k && (!!k.g || k.state > 0); if (q?.loan && !has(q) && !q.cells.some(c => has(S.ofClose[c]))) giveBack(q) }
+/** Puts the names of a square on their plates. */
+function setInk(ctx: Ctx, k: Ink) {
+  if (!S.loans.open(k.no)) return /* the square has gone in the meantime */; if (!S.letters) { S.inks.push(k); return }
+  const f = k.w / PLATE_W; patch(ctx.renderer, S.letters, RGFormat, k, PLATE_H * f, k.at.map(p => { const q = plateAt(p); return { x: q.x * f, y: q.y * f } }))
+}
 /** The lettering arrives while the city is still being built; every material that shows boards then reads the new texture. */
-function setLetters(l: Letters) {
+function setLetters(ctx: Ctx, l: Letters) {
   const t = new DataTexture(l.data, l.w, l.h, RGFormat); t.magFilter = LinearFilter; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.unpackAlignment = 2; t.needsUpdate = true
-  S.mats.signNode.value = t; S.mats.signH.value = l.h * 4096 / l.w; S.real = l.real; S.lettersMs = l.ms; if (!l.telugu) console.warn('[build] no Telugu font on this machine: boards are in English only')
+  S.mats.signNode.value = S.letters = t; S.mats.signH.value = l.h * 4096 / l.w; S.lettersMs = l.ms; for (const k of S.inks.splice(0)) setInk(ctx, k); if (!l.telugu) console.warn('[build] no Telugu font on this machine: boards are in English only')
 }
 let started = false, rushEnd = 0
 /** What landmarks take over, and the landmarks themselves (claims.ts). */
@@ -199,16 +214,16 @@ const sys: System = {
     const g = ctx.ground
     const far = (l: Landmark) => { const [x, z] = l.at, y = g.base(x, z), m = new Mesher(); l.far(m, ctx, y); return { built: m.out(), x, y, z } }
     const town = await ctx.assets.town(); for (const b of town.blocks) { const key = blockKey(b.i, b.j); S.zones.set(key, { ...b, key, d: 1e9, want: 0, job: 0, rest: 0, light: null, whole: null, coming: [], w: -1, slot: -1, bytes: 0, left: 0, wait: [] }) }
-    const n = ctx.quality.lean || ctx.quality.device ? 1 /* each holds the roads (core/rescue.ts) */ : clamp(Math.floor((navigator.hardwareConcurrency || 4) / 3), 2, 3)
+    const n = ctx.quality.lean || ctx.quality.device ? 1 /* each holds the houses round the rider (core/rescue.ts) */ : clamp(Math.floor((navigator.hardwareConcurrency || 4) / 3), 2, 3)
     const ready = Promise.all(Array.from({ length: n }, (_, index) => new Promise<void>((ok, no) => {
       const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'buildings' }); S.workers.push(w); S.busy.push(0); S.jobs.push(0); w.onerror = e => no(new Error('building worker: ' + e.message))
       const done = (key: string) => { S.jobs[index]--; const z = S.zones.get(key)!; z.job = 0; return z }
-      w.onmessage = (e: MessageEvent<Ready | Letters | Whole | Far | Lost | Made | { t: 'failed'; error: string }>) => {
-        const m = e.data; if (m.t === 'ready') ok(); else if (m.t === 'letters') setLetters(m); else if (m.t === 'failed') no(new Error(m.error))
+      w.onmessage = (e: MessageEvent<Ready | Letters | Ink | Whole | Far | Lost | Made | { t: 'failed'; error: string }>) => {
+        const m = e.data; if (m.t === 'ready') ok(); else if (m.t === 'letters') setLetters(ctx, m); else if (m.t === 'ink') setInk(ctx, m); else if (m.t === 'failed') no(new Error(m.error))
         else if (m.t === 'made') { if (m.kind !== 'solids') S.busy[index]--; const f = S.pend.get(m.id); S.pend.delete(m.id); f?.(m); pumpAsks() }
-        else { const z = done(m.block); if (m.t === 'lost') lose(ctx, z, m); else { S.blockMs = Math.max(S.blockMs, m.ms); if (m.t === 'whole') takeWhole(ctx, z, m); else takeLight(ctx, z, m) } pumpZones(ctx.ground); pumpAsks() }
+        else { const z = done(m.block); if (m.t === 'lost') lose(ctx, z, m); else { S.blockMs = Math.max(S.blockMs, m.ms); if (m.t === 'whole') takeWhole(ctx, z, m); else takeLight(ctx, z, m) } pumpZones(ctx); pumpAsks() }
       }
-      const m: Init = { t: 'init', base, special: town.special, letters: index ? 0 : ctx.quality.level > 1 ? 1 : 0.5 }; w.postMessage(m)
+      const m: Init = { t: 'init', base, special: town.special, scale: ctx.quality.level > 1 ? 1 : 0.5, letters: !index }; w.postMessage(m)
     })))
     const list = await askLandmarks([...new Set(town.special.flatMap(r => r.lm ? [r.lm] : []))], IDS(), MODELS(), p, far, undefined, known).catch(e => { console.error('[build] landmarks', e); return [] }); for (const q of S.workers) q.postMessage({ t: 'claims', list } satisfies Claims)
     await ready; await arrived(ctx); S.cityMs = performance.now() - t0
@@ -236,11 +251,11 @@ const sys: System = {
     for (const c of S.active) {
       const n = target(c, false), k = target(c, true); let a = S.wNear[c], b = S.wClose[c]; a = a < n ? Math.min(n, a + step) : Math.max(n, a - step); b = b < k ? Math.min(k, b + step) : Math.max(k, b - step); S.wNear[c] = a; S.wClose[c] = b; write(c)
       if (a !== n || b !== k) continue
-      S.active.delete(c); eachGroup(c, -1); for (const s of [S.ofNear[c], S.ofClose[c]]) if (s?.g && s.state === 0 && s.cells.every(q => !S.active.has(q))) { drop(ctx, s.g); s.g = null }
+      S.active.delete(c); eachGroup(c, -1); for (const s of [S.ofNear[c], S.ofClose[c]]) if (s?.g && s.state === 0 && s.cells.every(q => !S.active.has(q))) { drop(ctx, s.g); s.g = null; unlettered(s) }
     }
     if (ctx.params.has('boff')) hide(+ctx.params.get('boff')!); if (S.dirty) { S.dirty = false; S.fade.tex.needsUpdate = true }
     const hr = ctx.env.hour < 12 ? ctx.env.hour + 24 : ctx.env.hour, eve = (a: number, b: number) => clamp(hr - a, 0, 1) * clamp(b - hr, 0, 1); S.mats.lit.value.set(Math.min(1, eve(17, 21.5) * 0.95 + eve(20.5, 32) * 0.3), Math.min(1, eve(17.5, 23.5) + eve(22.5, 31) * 0.1), Math.min(1, eve(17, 23) + eve(22, 32) * 0.12), Math.min(1, eve(17, 24) * 0.9 + eve(23, 31) * 0.35))
   },
-  stats: () => ({ buildings: [...S.zones.values()].reduce((n, z) => n + (z.whole ? z.n - z.left : 0), 0), ofAll: [...S.zones.values()].reduce((n, z) => n + z.n, 0), whole: S.slots.filter(z => z?.whole).length, light: [...S.zones.values()].filter(z => z.light).length, blocks: S.zones.size, blocksDue: [...S.zones.values()].filter(z => z.job || z.coming.length).length, lost: S.lost, blockMs: Math.round(S.blockMs), realNames: S.real, cityMs: Math.round(S.cityMs), lettersMs: Math.round(S.lettersMs), near: S.near.filter(s => s.g).length, close: S.close.filter(s => s.g).length, closeTris: S.close.reduce((n, s) => n + (s.g?.tris ?? 0), 0), nearTris: S.near.reduce((n, s) => n + (s.g?.tris ?? 0), 0), cityTris: S.city.reduce((n, b) => n + b.tris, 0), workAvg: +(S.workMs / Math.max(1, S.workN)).toFixed(1), workMax: +S.workMax.toFixed(1), waiting: S.queue.length + S.asks.length + S.pend.size, mbUp: +(S.upBytes / 1e6).toFixed(1), ...hideStats() }),
+  stats: () => ({ buildings: [...S.zones.values()].reduce((n, z) => n + (z.whole ? z.n - z.left : 0), 0), ofAll: [...S.zones.values()].reduce((n, z) => n + z.n, 0), whole: S.slots.filter(z => z?.whole).length, light: [...S.zones.values()].filter(z => z.light).length, blocks: S.zones.size, blocksDue: [...S.zones.values()].filter(z => z.job || z.coming.length).length, lost: S.lost, blockMs: Math.round(S.blockMs), realNames: S.loans.names, noRoom: S.near.reduce((n, q) => n + (q.g ? q.names - Math.min(q.names, (q.loan?.at.length ?? 0) * PLATE) : 0), 0), plates: S.loans.left, cityMs: Math.round(S.cityMs), lettersMs: Math.round(S.lettersMs), near: S.near.filter(s => s.g).length, close: S.close.filter(s => s.g).length, closeTris: S.close.reduce((n, s) => n + (s.g?.tris ?? 0), 0), nearTris: S.near.reduce((n, s) => n + (s.g?.tris ?? 0), 0), cityTris: S.city.reduce((n, b) => n + b.tris, 0), workAvg: +(S.workMs / Math.max(1, S.workN)).toFixed(1), workMax: +S.workMax.toFixed(1), waiting: S.queue.length + S.asks.length + S.pend.size, mbUp: +(S.upBytes / 1e6).toFixed(1), ...hideStats() }),
 }
 export default sys
