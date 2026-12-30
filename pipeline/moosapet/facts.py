@@ -43,14 +43,19 @@ FOOT = {130510831, 130510833, 130510835, 130510836, 130510837}
 
 WIDE, INNER = 13.4, 2.1      # the highway's carriageway next door in KPHB and Miyapur; from the middle of the viaduct to the kerb of the planters
 
+# Middle of the highway's carriageways at the stations, metres from the viaduct: (station in METRO, side: 1 = south-west, middle). From the planters 2.1 m out to the foot of the columns and stairs, which the photos show on the footpath; +-1 m
+BESIDE = [(0, -1, 7.8), (0, 1, 8.8), (1, -1, 7.7), (1, 1, 7.8), (2, -1, 8.1), (2, 1, 8.1)]
+
 def shape(E, pos, split, c):
     import numpy as np, shapely
     from shapely import LineString
+    from section.beside import beside
     from section.metro import _straight, _tracks
     n = len(E); E[:] = [e for e in E if e.get('given') or not (STATION | FOOT) & set(e['ways'])]; c('foot bridges and stairs of the stations left to their models:', n - len(E))
     p = max((p for _, p in _tracks()), key=len)
     for a, b, *_ in METRO['stations']: p = _straight(p, a, b)
-    line = LineString(p); W = {}
+    line = LineString(p); W = {}; at = [line.project(shapely.Point((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) for a, b, *_ in METRO['stations']]
+    beside(E, pos, line, [(at[i] - 112, at[i] + 112, k, off) for i, k, off in BESIDE], lambda e: e['cls'] == 'trunk' and not e['bridge'], c)
     for e in E:
         if e.get('given'): continue
         e['name'] = NAMES.get(e['name'], e['name'])

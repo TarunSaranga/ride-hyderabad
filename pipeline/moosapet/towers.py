@@ -71,7 +71,7 @@ R['w1212172826'] = dict(use='shop', style='mall', lv=7, h=35.5, name='Ashoka One
 PLACES.append((4176, -4412, 4380, -4256))
 
 if __name__ == '__main__':
-    f = HERE / 'readings.json'; S = json.loads(f.read_text()); old = json.loads((ROOT / 'data/build/world/areas/moosapet/buildings/all.json').read_text()); old = old if isinstance(old, list) else old['buildings']
-    gone = {q['id'] for q in old for c in [shapely.Polygon(q['p']).centroid] for a in PLACES if a[0] < c.x < a[2] and a[1] < c.y < a[3]} - set(OUTLINES)
+    f = HERE / 'readings.json'; S = json.loads(f.read_text()); sys.path.insert(0, str(HERE.parent)); import buildings_lib as lib
+    gone = {q['id'] for q in lib.load(set(), lambda *a: None) for c in [q['poly'].centroid] for a in PLACES if a[0] < c.x < a[2] and a[1] < c.y < a[3]} - set(OUTLINES)      # from the maps themselves, not from the last bake, which has them no more
     S['outlines'] = OUTLINES; S['buildings'] = {**{k: v for k, v in S['buildings'].items() if not k.startswith('s-')}, **R}; S['gone'] = sorted({*S['gone'], *gone}); f.write_text(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
     (HERE / 'towers.json').write_text(json.dumps(T, ensure_ascii=False, separators=(',', ':')) + '\n'); print(len(T), 'towers,', len(OUTLINES), 'outlines by hand,', len(S['gone']), 'gone')

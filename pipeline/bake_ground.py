@@ -71,11 +71,11 @@ def tables():
         bounds = water_boxes([w for w in L['water'] if not w.get('given') and not w['poly'].is_empty])
         heights['waters'] = bounds
     dump('height.json', heights)
-    W = []
+    W = []; mats = getattr(own('facts'), 'MATS', {}) if AREA != 'hitec' else {}      # lakes with beds of floating plants: no mud there (shores in src/ground/index.ts)
     for w in L['water']:
         if w.get('given'): continue
         g = w['poly'].simplify(.3)
-        for q in getattr(g, 'geoms', [g]): W.append({'name': w['name'], 'y': w['y'], 'rings': [[[r2(x), r2(z)] for x, z in r.coords[:-1]] for r in [q.exterior, *q.interiors]], **behind(q, w['y'], L['h'])})      # one entry a pond: the first ring is its shore, the others are islands
+        for q in getattr(g, 'geoms', [g]): W.append({'name': w['name'], 'y': w['y'], 'rings': [[[r2(x), r2(z)] for x, z in r.coords[:-1]] for r in [q.exterior, *q.interiors]], **behind(q, w['y'], L['h']), **({'mats': 1} if w['name'] in mats else {})})      # one entry a pond: the first ring is its shore, the others are islands
     dump('water.json', W)
     E, nodes = L['edges'], L['nodes']; keep = [i for i, e in enumerate(E) if not e['out']]; ei = {i: k for k, i in enumerate(keep)}; ni, N, ny = {}, [], {}
     for i in keep:
