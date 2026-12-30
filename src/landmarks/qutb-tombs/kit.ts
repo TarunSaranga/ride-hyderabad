@@ -81,6 +81,8 @@ export function turret(m: Mesher, x: number, y: number, z: number, r: number, h:
 const mix = (a: number, b: number, t: number) => { const c = (s: number) => Math.round((a >> s & 255) + ((b >> s & 255) - (a >> s & 255)) * t); return c(16) << 16 | c(8) << 8 | c(0) }
 /** Plaster of a dome: pale where the petals shelter it, nearly black with algae towards the crown. */
 export const PALE = 0xb9ad98, SOOT = 0x5f5a53
+/** As on photos of 2023 to 2025: the domes that wait for their new plaster are nearly black, only the domes of Abdullah and of Hayat Bakshi Begum are grey. */
+export const DARKER = [0x8d8678, 0x403f3e] as const
 /**
  * A great dome with its foot at height `y`. `n` sides; `ribs` > 0 gives it that many swelling gores, as on the tombs of Abdullah, Subhan and the physicians (then `n` counts sides within one gore). Light runs round it smoothly,
  * the weathering is in the colour of the corners: patches that the sun has bleached stand between dark runs.
@@ -107,5 +109,5 @@ export function merlons(m: Mesher, L: number, y: number, z: number, w: number, h
 /** What a dome of radius `D` with its foot at `y3` stands on: the drum from the roof at `y2`, a moulded ring, and the petals that the dome seems to grow out of. */
 export function calyx(m: Mesher, D: number, y2: number, y3: number, n: number, leavesN = 40) {
   lime(m, LIME, 0.85); const r = D * 0.9; m.lathe(0, 0, 0, leavesN ? [[r, y2], [r, y3 - 0.2 * D], [D * 0.95, y3 - 0.17 * D], [D * 0.985, y3 - 0.13 * D], [D * 0.985, y3 - 0.09 * D], [D * 0.93, y3 - 0.05 * D], [D * 0.87, y3 + 0.01 * D]] : [[r, y2], [D * 0.96, y3 - 0.1 * D], [D * 0.87, y3 + 0.01 * D]], n)
-  if (!leavesN) return; lime(m, 0xcabfab, 0.85); petals(m, leavesN, D * 0.9, D * 1.035, y3 - 0.03 * D, y3 + 0.3 * D); if (y3 - y2 > 0.35 * D) { lime(m, WORN, 0.85); petals(m, leavesN, D * 0.92, D * 1.0, y3 - 0.36 * D, y3 - 0.19 * D) }
+  if (!leavesN) return; lime(m, 0xcabfab, 0.85); petals(m, leavesN, D * 0.9, D * 1.0, y3 - 0.03 * D, y3 + 0.25 * D); if (y3 - y2 > 0.35 * D) { lime(m, WORN, 0.85); petals(m, leavesN, D * 0.92, D * 1.0, y3 - 0.36 * D, y3 - 0.19 * D) }
 }

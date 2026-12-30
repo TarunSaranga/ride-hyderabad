@@ -39,6 +39,7 @@ export function tomb(T: Tomb): Landmark {
     m.look({ col: 0x2b2723, rough: 0.95 }).box(0, y1 + 0.02, -R + 0.82, 1.5, 2.6, 0.1, 'bs')
     // the band with what is left of the tiles, then the hanging balcony of pierced slabs
     lime(m, LIME, 0.8).box(0, y2 - 2.1, -R + 0.25, 2 * R, 2.1, 0.5, 'bs'); lime(m, TILE, 0.95); for (let i = 0; i < 26; i++) { const k = (i * 7919 + 13) % 97 / 97; if (k < 0.42) m.box(-R + 1 + i * (2 * R - 2) / 25, y2 - 2.02, -R - 0.02, 0.34, 0.34, 0.06, 'bs') }
+    if (T.plain) { lime(m, 0x9d9484, 0.9); ledge(m, R, y2 - 1.8, -R, 0.7, 0.7); ledge(m, R, y2 - 0.1, -R, 0.35, 0); lime(m, 0xa89e8c, 0.9); merlons(m, R - 0.8, y2, -R + 0.2, 1.15, 1.25); for (const e of [-0.6, -0.2, 0.2, 0.6]) turret(m, e * R, y2, -R + 0.2, 0.42, 1.5, [], 8, false, 0x857c6d); return }
     lime(m, LIME, 0.8); ledge(m, R, y2 - 1.45, -R, 1.05, 0.95); screen(m, R + 0.8, y2 - 1.12, -R - 0.85, 0.95, 1.6); lime(m, 0xcabfab, 0.75); for (let i = 0; i <= 10; i++) m.lathe(-R - 0.8 + i * (2 * R + 1.6) / 10, y2 - 0.07, -R - 0.85, [[0.12, 0], [0.17, 0.14], [0.08, 0.3], [0.01, 0.42]], 5)
     merlons(m, R - 0.8, y2, -R + 0.2, 1.15, 1.25)
   }); lime(m, WORN, 0.9).box(0, y2 - 0.3, 0, 2 * R, 0.3, 2 * R, 'b') }

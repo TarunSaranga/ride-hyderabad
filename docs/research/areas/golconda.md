@@ -1,6 +1,6 @@
 # Golconda
 
-7.9 km² south of Shaikpet and east of Manikonda: x 768 to 3328, z 4608 to 7680. @N@ buildings, Golconda Fort with its outer wall, the royal tombs of the Qutb Shahis, Deccan Park (also where it reaches over the border to Shaikpet), Naya Qila, Chevella Road and the Musi. Made by the common steps ([NEW-AREA.md](../../NEW-AREA.md)) and the files in `pipeline/golconda/`.
+7.9 km² south of Shaikpet and east of Manikonda: x 768 to 3328, z 4608 to 7680. 10,692 buildings, Golconda Fort with its outer wall, the royal tombs of the Qutb Shahis, Deccan Park (also where it reaches over the border to Shaikpet), Naya Qila, Chevella Road and the Musi. Made by the common steps ([NEW-AREA.md](../../NEW-AREA.md)) and the files in `pipeline/golconda/`.
 
 Large grounds of the army lie in this section. They are built from the open map alone, plainly, and nothing was looked up about them.
 
@@ -27,7 +27,8 @@ No photo is in the game.
 - **Outer wall** (`golconda-wall`): 11.6 km from bastion to bastion with Fateh, Mecca, Banjara and Moti Darwaza, Petla Burj and Naya Qila.
 - **Tombs** (`golconda-tombs`): twelve tombs with their own measures, 27 small ones and mosques, the hammam, Badi Baoli cut into the ground, the tomb without a roof.
 - **Deccan Park** (`deccan-park`): the wall and green fence with bougainvillea along the road, two gates, the arch with the park's name, the grassy mount. The conference hall, the pools and the toy train of 1997 to 2017 are gone on the height map of 2023, and so they are here.
-- **Lawns**: in the tomb park, the courts of the citadel and Deccan Park only those trees stand that the height map shows (`"lawns"` in `streets.json`).
+- **Lawns of the citadel** before and behind the Balahisar gate, before the armoury and in the court of the Taramati Mosque, with clipped cones, hedges and walks of concrete blocks, as on photos of 2012 to 2023 (`local.py`, `streets.json`).
+- **Trees of the parks**: in the tomb park, the courts of the citadel and Deccan Park only those trees stand that the height map shows (`"lawns"` in `streets.json`).
 - **Park ways** are paved with stone and carry no cars (`src/traffic/shut.ts`).
 - **Petrol station** on Chevella Road (`src/landmarks/petrol-stations`), 8 places to visit, 12 names for the map screen, 7 street names in Telugu.
 
@@ -46,7 +47,7 @@ Outer wall:
 Tombs:
 - Heights of the smaller tombs, right to about a metre from photos. Which small grave is whose.
 - The outside of the hammam. At Badi Baoli the 9 m from the rim to the water, the pavilion's side and the stairs.
-- The graves on the platforms, and where the plaster is pale or dark. It may be paler now: the restoration by the Aga Khan Trust for Culture goes on.
+- The graves on the platforms, and where the plaster is pale or dark. The domes are nearly black as in 2023 to 2025; they may be paler now: the restoration by the Aga Khan Trust for Culture goes on.
 
 Deccan Park:
 - The front is that of January 2017. Which of its two gates has the arch.
@@ -54,6 +55,8 @@ Deccan Park:
 - That the ground before the park is paved.
 
 Everywhere else:
+- The bridge over the Musi at Langar Houz: one laser point lies on its deck. It is level from its middle on and falls to Chevella Road.
+- The edges of the citadel's lawns and every single hedge and bush there.
 - Fronts, floors and colours of all houses. No house of this section was read from photos.
 - Numbers of huts, carts and walls by the road, and of footpaths in the lanes.
 - The canopy, pumps and office of the petrol station, but for their place, height and colours.

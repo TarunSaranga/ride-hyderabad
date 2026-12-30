@@ -33,10 +33,10 @@
  },
  {
   "title": "Copernicus Sentinel-2 L2A, scenes of 2026 over Golconda",
-  "author": "European Union, Copernicus programme (ESA)",
-  "source": "https://sentinels.copernicus.eu/",
-  "licence": "Free, full and open access under the Copernicus Sentinel data terms",
-  "licenceUrl": "https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice",
+  "author": "European Union, Copernicus; contains modified Copernicus Sentinel data 2026",
+  "source": "https://dataspace.copernicus.eu/",
+  "licence": "Copernicus Sentinel data terms (free, full and open)",
+  "licenceUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
   "changes": "Water, greenery, and what stands in Deccan Park today. No picture is shipped"
  },
  {

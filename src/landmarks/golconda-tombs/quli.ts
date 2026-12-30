@@ -3,7 +3,7 @@
 import type { Landmark, Part } from '..'
 import { BUCKET, PATTERN, type Mesher } from '../../core/mesh.ts'
 import type { Solids } from '../../core/solids.ts'
-import { CROWN, DEEP, LIME, WORN, arcade, calyx, dome, lime, merlons, spike, turret } from '../qutb-tombs/kit.ts'
+import { CROWN, DARKER, DEEP, LIME, WORN, arcade, calyx, dome, lime, merlons, spike, turret } from '../qutb-tombs/kit.ts'
 import { CREAM, DOOR, GRANITE, STONE, grave, stairs, stone } from './plain.ts'
 
 const AT: [number, number] = [1267.4, 4842.5], TURN = 2, T = 29.7, TOMB: [number, number] = [1.6, 3.8]      // the tomb stands a little south-east of the middle of its terrace, as the map has it
@@ -49,9 +49,9 @@ const balcony = (fine: boolean): Part => m => four(m, () => {
   if (fine) { lime(m, 0xd3c8b4, 0.9); for (let i = 0; i < 8; i++) { m.push().turn(i * 45 + 22.5); for (const u of [-0.45, 0.45]) m.push().move(u, BAL + 1.55, -2.1 * Math.cos(Math.PI / 8) - 0.01).tilt(-90).lathe(0, 0, 0, [[0.36, 0], [0.3, 0.06], [0.12, 0.09], [0, 0.09]], 8).pop(); m.pop() } }
   stone(m, STONE, 0.75); m.lathe(0, 0, 0, fine ? [[1.05, H2], [1.05, H2 + 0.5], [0.92, H2 + 0.7], [0.88, BAL - 2.0], [1.02, BAL - 1.85], [1.02, BAL - 1.6], [0.9, BAL - 1.5], [1.35, BAL - 0.85], [1.35, BAL - 0.6], [1.75, BAL - 0.2], [1.75, BAL - 0.02]] : [[0.95, H2], [0.9, BAL - 1.5], [1.7, BAL - 0.1]], fine ? 8 : 6); m.pop() })
 const attic = (fine: boolean): Part => m => { const A = W - 0.5; four(m, () => { arcade(m, -A, A, BAL + 0.5, ATTIC - 0.5, -A, 15, { w: 0.86, spring: BALTOP - BAL + 0.35, rise: 0.62, deep: 0.3 }, { seg: fine ? 6 : 2, col: CREAM, back: 0xcabd9f, flat: !fine, age: 0.8 }); lime(m, 0xb9ad98, 0.95).box(0, ATTIC - 0.5, -A + 0.1, 2 * A + 0.2, 0.42, 0.44, 's').box(0, ATTIC - 0.08, -A + 0.05, 2 * A + 0.4, 0.14, 0.6, 's'); lime(m, 0xcabfab, 0.9); if (fine) merlons(m, A - 0.6, ATTIC, -A + 0.15, 1.42, TIP - ATTIC); else m.box(0, ATTIC, -A + 0.15, 2 * A, 0.8, 0.2, 'b') }); lime(m, WORN, 0.9).box(0, ATTIC - 0.2, 0, 2 * A, 0.2, 2 * A, 'b') }
-const towers = (fine: boolean): Part => m => four(m, () => { const c = -W - 0.05; if (fine) turret(m, c, BALTOP - 0.1, c, 0.92, 5.2, [], 12, true, 0x9a907f); else { lime(m, LIME, 0.9); m.lathe(c, BALTOP, c, [[0.92, 0], [0.88, 5.2], [1.1, 6], [0.5, 6.9], [0, 8.2]], 5) } })
+const towers = (fine: boolean): Part => m => four(m, () => { const c = -W - 0.05; if (fine) turret(m, c, BALTOP - 0.1, c, 0.92, 5.2, [], 12, true, 0x80776a); else { lime(m, LIME, 0.9); m.lathe(c, BALTOP, c, [[0.92, 0], [0.88, 5.2], [1.1, 6], [0.5, 6.9], [0, 8.2]], 5) } })
 const top = (fine: boolean): Part => m => { calyx(m, R, ATTIC, FOOT, fine ? 48 : 14, fine ? 40 : 0); if (fine) { lime(m, 0xcabfab, 0.85) } }
-const bulb = (fine: boolean): Part => m => { dome(m, R, FOOT, fine ? 56 : 16, fine ? 2 : 0); if (fine) spike(m, R, CROWNY, 4.9); else { lime(m, DEEP).lathe(0, CROWNY, 0, [[0.4, -0.2], [0, 4.6]], 4) } }
+const bulb = (fine: boolean): Part => m => { dome(m, R, FOOT, fine ? 56 : 16, fine ? 2 : 0, 0, ...DARKER); if (fine) spike(m, R, CROWNY, 4.9); else { lime(m, DEEP).lathe(0, CROWNY, 0, [[0.4, -0.2], [0, 4.6]], 4) } }
 const PIECES = [terrace(0), terrace(1), terrace(2), terrace(3), decks].map(f => at(f, false)).concat([low, side(0), side(1), side(2), side(3), balcony(true), attic(true), towers(true), top(true), bulb(true)].map(f => at(f)))
 export const quli: Landmark = {
   id: 'tomb-muhammad-quli', name: 'Tomb of Muhammad Quli Qutb Shah', at: AT, r: 44, reach: 440, near: PIECES[0], parts: PIECES.slice(1),
