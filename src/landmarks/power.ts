@@ -12,27 +12,30 @@ import type { Wire } from './metro-line/way.ts'
 import { world } from './rail.ts'
 
 type P2 = readonly [number, number]
-export interface PowerLine { way: number; kv: number; /** number of the first point of `p` along the way; `towers` and `spans` count along the way too */ from: number; p: number[][]; towers: number[]; spans: number[] }
+export interface PowerLine { way: number; kv: number; /** number of the first point of `p` along the way; `towers` and `spans` count along the way too */ from: number; p: number[][]; towers: number[]; spans: number[]; /** towers with a narrow foot that stand in the divider of a road */ slim?: number[] }
 export interface Yard { way: number; name: string; kv: number; ring: number[][] }
 export interface Power { lines: PowerLine[]; yards: Yard[] }
 
 const steel: Look = { tex: TEX.galvanised, col: 0xc3c8ca, rough: .5, metal: .45, age: .3 }, glass: Look = { col: 0x3a2a26, rough: .35, age: .2 }, foot: Look = { tex: TEX.concrete, col: 0xa19c92, rough: .9, age: .7 }
 /** Levels of the lattice and half the width of the body there; arms at 17.6, 21.8 and 26 m, their half length. */
 const BODY: P2[] = [[0, 2.7], [4.2, 2.2], [8, 1.8], [11.4, 1.42], [14.6, 1.1], [17.6, .95], [19.7, .9], [21.8, .85], [23.9, .8], [26, .72], [28.6, .12]], ARMS: P2[] = [[17.6, 4.4], [21.8, 4.1], [26, 3.7]], HANG = 1.5
-const half = (h: number) => { let i = 1; while (i < BODY.length - 1 && BODY[i][0] < h) i++; const [a, b] = [BODY[i - 1], BODY[i]]; return a[1] + (b[1] - a[1]) * (h - a[0]) / (b[0] - a[0]) }
+/** Half the distance of the feet: of the usual tower, and of one with a body as narrow below as above. */
+const FEET = 2.7, SLIM = .95
+const wide = (h: number) => { let i = 1; while (i < BODY.length - 1 && BODY[i][0] < h) i++; const [a, b] = [BODY[i - 1], BODY[i]]; return a[1] + (b[1] - a[1]) * (h - a[0]) / (b[0] - a[0]) }
 /** One tower in its own frame: x across the line, z along it. `bent`: the wires pull at strings that lie in their direction, no string hangs down. */
-function tower(m: Mesher, far: boolean, bent: boolean) {
+function tower(m: Mesher, far: boolean, bent: boolean, slim = false) {
+  const F = slim ? SLIM : FEET, half = (h: number) => Math.min(F, wide(h))
   // 20 triangles, for there are dozens of towers and all within 5 km are drawn: of each leg the outer face, up to the tip, and three arms.
-  if (far) { m.look(steel); const d = .13, T = 28.6; for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as P2[]) { const p = (h: number, w: number, t: number): V3 => [x * w - z * t, h, z * w + x * t]; m.quad(p(0, 2.7, d), p(0, 2.7, -d), p(T, .1, -d), p(T, .1, d)) }
+  if (far) { m.look(steel); const d = .13, T = 28.6; for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as P2[]) { const p = (h: number, w: number, t: number): V3 => [x * w - z * t, h, z * w + x * t]; m.quad(p(0, F, d), p(0, F, -d), p(T, .1, -d), p(T, .1, d)) }
     for (const [h, l] of ARMS) { const q = (k: number): V3[] => [[-l * k, h - .1, 0], [l * k, h - .1, 0], [l * k, h + .45, 0], [-l * k, h + .45, 0]]; m.quad(...q(1) as [V3, V3, V3, V3]); m.quad(...q(-1) as [V3, V3, V3, V3]) } return }
   const at = (h: number, [x, z]: P2): V3 => [x * half(h), h, z * half(h)], L = BODY.map(b => b[0]), C = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as P2[]
   m.look(steel); for (let i = 1; i < L.length; i++) for (let k = 0; k < 4; k++) { const a = C[k], b = C[(k + 1) % 4], [p, q] = [L[i - 1], L[i]]; m.bar(at(p, a), at(q, a), .075, .07, 4)
     const r = .035; m.bar(at(p, a), at(q, b), r, r, 3); m.bar(at(p, b), at(q, a), r, r, 3); if (i < L.length - 1) m.bar(at(q, a), at(q, b), r, r, 3) }
   for (const [h, l] of ARMS) for (const d of [-1, 1]) { const w = half(h), u = half(h + 1.5), tip: V3 = [d * l, h, 0]; for (const z of [-1, 1]) { m.bar([d * w, h, z * w], tip, .05, .04, 3); m.bar([d * u, h + 1.5, z * u], tip, .04, .035, 3); const t = .5, A: V3 = [d * (w + (l - w) * t), h, z * w * (1 - t)], B: V3 = [d * (u + (l - u) * t), h + 1.5 * (1 - t), z * u * (1 - t)]; m.bar(A, B, .03, .03, 3); m.bar(B, [d * w, h, z * w], .03, .03, 3) } }
   if (!bent) { m.look(glass); for (const [h, l] of ARMS) for (const d of [-1, 1]) m.lathe(d * l, h - HANG, 0, Array.from({ length: 19 }, (_, i): P2 => [i % 2 ? .13 : .035, HANG - .1 - (HANG - .15) * i / 18]).reverse(), 7) }
-  m.look(foot); for (const [x, z] of C) m.box(x * 2.7, -.8, z * 2.7, .8, 1.15, .8)
+  m.look(foot); for (const [x, z] of C) m.box(x * F, -.8, z * F, slim ? .5 : .8, 1.15, slim ? .5 : .8)
 }
-interface Tower { x: number; z: number; turn: number; bent: boolean; line: PowerLine; i: number }
+interface Tower { x: number; z: number; turn: number; bent: boolean; slim: boolean; line: PowerLine; i: number }
 const turnAt = (l: PowerLine, k: number) => { const a = l.p[Math.max(0, k - 1)], b = l.p[k], c = l.p[Math.min(l.p.length - 1, k + 1)], u = (p: number[], q: number[]) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[0] - p[0]) / d, (q[1] - p[1]) / d] }, s = k ? u(a, b) : u(b, c), t = k < l.p.length - 1 ? u(b, c) : s, x = s[0] + t[0], z = s[1] + t[1]; return { turn: Math.atan2(x, -z) * 180 / Math.PI, bent: s[0] * t[0] + s[1] * t[1] < .985 || k === 0 || k === l.p.length - 1 } }
 /** The wires of one stretch: three on each side and the thin one from top to top. At a bend they start behind a string of insulators. */
 function span(l: PowerLine, i: number, ctx: Ctx, strings: { a: V3; b: V3 }[]): Wire[] {
@@ -66,14 +69,14 @@ function transformer(m: Mesher, x: number, k: number) {
 }
 /** All towers, wires and yards of a section, each a landmark of its own. */
 export function power(data: Power, id: string): Landmark[] {
-  const T: Tower[] = data.lines.flatMap(l => l.towers.map(i => { const k = i - l.from; return { x: l.p[k][0], z: l.p[k][1], ...turnAt(l, k), line: l, i } })), mine = new Map<Tower, { line: PowerLine; i: number }[]>()
+  const T: Tower[] = data.lines.flatMap(l => l.towers.map(i => { const k = i - l.from; return { x: l.p[k][0], z: l.p[k][1], ...turnAt(l, k), slim: !!l.slim?.includes(i), line: l, i } })), mine = new Map<Tower, { line: PowerLine; i: number }[]>()
   // a stretch of wire hangs with one of the towers that hold it
   for (const line of data.lines) for (const i of line.spans) { const t = T.find(t => t.line === line && t.i === i) ?? T.find(t => t.line === line && t.i === i + 1) ?? T.find(t => [i, i + 1].some(n => { const p = line.p[n - line.from]; return Math.hypot(p[0] - t.x, p[1] - t.z) < 1 })); if (t) mine.set(t, [...mine.get(t) ?? [], { line, i }]) }
   const towers = T.map((t): Landmark => { const at: [number, number] = [t.x, t.z], own = mine.get(t) ?? []
-    return { id: `${id}-${t.line.way}-${t.i}`, name: `Power line of ${t.line.kv} kV`, at, r: 6, reach: 420, closeReach: 30, far: m => { m.push().turn(t.turn); tower(m, true, t.bent); m.pop() }, near: m => { m.push().turn(t.turn); tower(m, false, t.bent); m.pop() },
+    return { id: `${id}-${t.line.way}-${t.i}`, name: `Power line of ${t.line.kv} kV`, at, r: 6, reach: 420, closeReach: 30, far: m => { m.push().turn(t.turn); tower(m, true, t.bent, t.slim); m.pop() }, near: m => { m.push().turn(t.turn); tower(m, false, t.bent, t.slim); m.pop() },
       parts: own.length ? [world(at, (m, ctx) => { const S: { a: V3; b: V3 }[] = []; for (const o of own) span(o.line, o.i, ctx, S); m.look(glass); for (const s of S) m.bar(s.a, s.b, .1, .1, 6) })] : undefined,
       extra: (c, y) => { const g = new Group(), w = own.flatMap(o => span(o.line, o.i, c, [])); if (w.length) g.add(wires(c, w, at, y)); return g }, update: (_dt, c) => sharpen(c),
-      solids: (s, ctx) => { const a = t.turn * Math.PI / 180; for (const [x, z] of [[-2.7, -2.7], [2.7, -2.7], [2.7, 2.7], [-2.7, 2.7]]) { const X = t.x + x * Math.cos(a) - z * Math.sin(a), Z = t.z + x * Math.sin(a) + z * Math.cos(a), g = ctx.ground.base(X, Z); if (within(X, Z)) s.addCircle(X, Z, .45, g - 1, g + 12) } } } })
+      solids: (s, ctx) => { const a = t.turn * Math.PI / 180, f = t.slim ? SLIM : FEET; for (const [x, z] of [[-f, -f], [f, -f], [f, f], [-f, f]]) { const X = t.x + x * Math.cos(a) - z * Math.sin(a), Z = t.z + x * Math.sin(a) + z * Math.cos(a), g = ctx.ground.base(X, Z); if (within(X, Z)) s.addCircle(X, Z, t.slim ? .3 : .45, g - 1, g + 12) } } } })
   const yards = data.yards.map((y): Landmark => { const F = yardFrame(y); return { id: `${id}-yard-${y.way}`, name: y.name || 'Substation', at: F.c, r: Math.ceil(F.r), reach: 220, far: world(F.c, (m, ctx) => yard(m, ctx, y, true)), near: world(F.c, (m, ctx) => yard(m, ctx, y, false)),
     solids: (s, ctx) => { F.R.forEach((p, i) => { const q = F.R[(i + 1) % F.R.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.ceil(l / 12); for (let k = 0; k < n; k++) { const e = (t: number): P2 => [p[0] + (q[0] - p[0]) * t / n, p[1] + (q[1] - p[1]) * t / n], a = e(k), b = e(k + 1), g = [ctx.ground.base(...a), ctx.ground.base(...b)]; s.addWall(a[0], a[1], b[0], b[1], Math.min(...g) - .5, Math.max(...g) + 2.4) } }) } } })
   return [...towers, ...yards]

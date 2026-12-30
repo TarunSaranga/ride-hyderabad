@@ -71,11 +71,11 @@ def tables():
         bounds = water_boxes([w for w in L['water'] if not w.get('given') and not w['poly'].is_empty])
         heights['waters'] = bounds
     dump('height.json', heights)
-    W = []
+    W = []; mats = getattr(own('facts'), 'MATS', {}) if AREA != 'hitec' else {}      # lakes with beds of floating plants: no mud there (shores in src/ground/index.ts)
     for w in L['water']:
         if w.get('given'): continue
         g = w['poly'].simplify(.3)
-        for q in getattr(g, 'geoms', [g]): W.append({'name': w['name'], 'y': w['y'], 'rings': [[[r2(x), r2(z)] for x, z in r.coords[:-1]] for r in [q.exterior, *q.interiors]], **behind(q, w['y'], L['h'])})      # one entry a pond: the first ring is its shore, the others are islands
+        for q in getattr(g, 'geoms', [g]): W.append({'name': w['name'], 'y': w['y'], 'rings': [[[r2(x), r2(z)] for x, z in r.coords[:-1]] for r in [q.exterior, *q.interiors]], **behind(q, w['y'], L['h']), **({'mats': 1} if w['name'] in mats else {})})      # one entry a pond: the first ring is its shore, the others are islands
     dump('water.json', W)
     E, nodes = L['edges'], L['nodes']; keep = [i for i, e in enumerate(E) if not e['out']]; ei = {i: k for k, i in enumerate(keep)}; ni, N, ny = {}, [], {}
     for i in keep:
@@ -84,12 +84,13 @@ def tables():
             n = e[k]
             if n not in ni: ni[n] = len(N); N.append([r2(e['p'][q][0]), r2(e['p'][q][1]), nodes[n][2]]); ny[n] = float(e['y'][q])
             elif abs(ny[n] - e['y'][q]) > .02: print('    node height mismatch', nodes[n][:2], ny[n], e['y'][q], e['name'])
-    order = {v: k for k, v in ni.items()}; out = []; EDGE = getattr(None if AREA == 'hitec' else own('local'), 'edges', None); old = lambda e: bool(EDGE and EDGE.old(e))
+    order = {v: k for k, v in ni.items()}; out = []; ROAD = getattr(own('facts'), 'road_more', None); EDGE = getattr(None if AREA == 'hitec' else own('local'), 'edges', None); old = lambda e: bool(EDGE and EDGE.old(e))
     for i in keep:
         e = E[i]; s = 'dirt' if e['surf'] == 'dirt' else 'concrete' if e['surf'] == 'concrete' else 'path' if e['cls'] == 'foot' else 'asphalt_old' if (e['cls'] in ('residential', 'service') or old(e)) and not e['bridge'] else 'asphalt'
         o = dict(a=ni[e['a']], b=ni[e['b']], pts=[[r2(x), r2(y), r2(z)] for (x, z), y in zip(e['p'], e['y'])], w=round(e['w'], 1), lanes=e['lanes'], oneway=bool(e['oneway']), cls=e['cls'], name=e['name'], layer=e['layer'], bridge=bool(e['bridge'] or e['emb']), tunnel=bool(e['tunnel']), kmh=e['kmh'], surf=SURF[s][0])
         if e['steps']: o['steps'] = True
         if e.get('park'): o['park'] = e['park']      # width of the strip for parked cars along the left edge, inside w
+        if ROAD: ROAD(o)      # what an area knows of a road's cross-section, for the traffic; the ground keeps its width
         out.append(o)
     dump('roads.json', {'nodes': [[n[0], r2(ny[order[k]]), n[1], n[2]] for k, n in enumerate(N)], 'edges': out})
     D = []; names = deck_ids(P['decks']); MORE = getattr(own('facts'), 'deck_more', None)      # what an area knows of the cross-section of a deck

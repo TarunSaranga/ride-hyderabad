@@ -19,6 +19,8 @@
     { "id": "nallagandla", "name": "Nallagandla", "box": [-8960, -4096, -5888, -1536], "fetch": [17.4507, 78.2974, 17.4762, 78.3288] },
     { "id": "financial-district", "name": "Financial District and Nanakramguda", "box": [-5888, 1280, -2230, 3584], "fetch": [17.4044, 78.3263, 17.4276, 78.3632] },
     { "id": "jubilee-hills", "name": "Jubilee Hills", "box": [2230, 512, 5376, 2435], "fetch": [17.4148, 78.4028, 17.4345, 78.4348] },
-    { "id": "golconda", "name": "Golconda Fort and the Qutb Shahi tombs", "box": [768, 4608, 3328, 7680], "fetch": [17.3674, 78.389, 17.3975, 78.4156] }
+    { "id": "golconda", "name": "Golconda Fort and the Qutb Shahi tombs", "box": [768, 4608, 3328, 7680], "fetch": [17.3674, 78.389, 17.3975, 78.4156] },
+    { "id": "bachupally", "name": "Miyapur north and Bachupally road", "box": [-3958.452, -10240, -502.452, -7316.076], "fetch": [17.5029, 78.3445, 17.5317, 78.3795] },
+    { "id": "moosapet", "name": "Moosapet and Kukatpally south", "box": [2048, -5300.076, 5376, -2435], "fetch": [17.4588, 78.4011, 17.4871, 78.4348] }
   ]
 }

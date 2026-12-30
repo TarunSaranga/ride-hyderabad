@@ -1,0 +1,41 @@
+{
+ "id": "metro-balanagar",
+ "note": "Model: src/landmarks/metro-stations/balanagar.ts with red.ts and rooms.ts.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Middle line of the box: (4083.94, -4335.55) to (4198.68, -4258.4)",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/635386176"
+  },
+  {
+   "what": "Slab under the rails, height above the sea less 560 m",
+   "value": -0.62,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 ATL03, 10 March 2020, on the parapet beside the eastern end"
+  },
+  {
+   "what": "Piers A853 to A862",
+   "value": 10,
+   "evidence": "counted",
+   "source": "Mapillary 296894115242299, 477407513467869, 1265437945162489, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Walkway over the northern carriageway; blue strips on the southern stairs in November 2026",
+   "value": "",
+   "evidence": "counted",
+   "source": "Mapillary 296894115242299, 477407513467869, 1265437945162489, CC BY-SA 4.0, looked at only"
+  }
+ ],
+ "guess": [
+  "bridge to Lakeshore Mall: plan and height read on three pictures, +-4 m",
+  "lengths of the stairs +-2 m"
+ ],
+ "unknown": [
+  "inside of the walkways",
+  "lifts"
+ ]
+}
