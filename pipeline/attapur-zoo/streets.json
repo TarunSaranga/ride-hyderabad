@@ -1,0 +1,337 @@
+{
+"_": "Telugu of the street signs: names of the roads as OpenStreetMap has them and of TGSRTC's stops, written out by sound and not checked by a reader; the state's own signs were not seen. guess: which quarter an unnamed lane belongs to; places of Hassan Nagar, Attapur and Hyderguda. lawns: the zoo, whose trees stand in the canopy map.",
+"names": {
+"Inner Ring Road": [
+"ఇన్నర్ రింగ్ రోడ్డు",
+"Inner Ring Road"
+],
+"P. V. Narasimha Rao Expressway": [
+"పి. వి. నరసింహారావు ఎక్స్‌ప్రెస్‌వే",
+"P. V. Narasimha Rao Expressway"
+],
+"Dr. Manmohan Singh Flyover": [
+"డా. మన్మోహన్ సింగ్ ఫ్లైఓవర్",
+"Dr. Manmohan Singh Flyover"
+],
+"Zoo Park Road": [
+"జూ పార్క్ రోడ్డు",
+"Zoo Park Road"
+],
+"Bahadurpura Flyover": [
+"బహదూర్‌పురా ఫ్లైఓవర్",
+"Bahadurpura Flyover"
+],
+"Zoo Park Main Road": [
+"జూ పార్క్ మెయిన్ రోడ్డు",
+"Zoo Park Main Road"
+],
+"Hyderguda Road": [
+"హైదర్‌గూడ రోడ్డు",
+"Hyderguda Road"
+],
+"Rajendranagar Road": [
+"రాజేంద్రనగర్ రోడ్డు",
+"Rajendranagar Road"
+],
+"Mahmood Nagar Road": [
+"మహమూద్ నగర్ రోడ్డు",
+"Mahmood Nagar Road"
+],
+"Mir Mahmood Dargah Road": [
+"మీర్ మహమూద్ దర్గా రోడ్డు",
+"Mir Mahmood Dargah Road"
+],
+"M.H. Zama Road": [
+"ఎం.హెచ్. జమా రోడ్డు",
+"M.H. Zama Road"
+],
+"Prince Colony": [
+"ప్రిన్స్ కాలనీ",
+"Prince Colony"
+],
+"Road No. 9": [
+"రోడ్డు నం. 9",
+"Road No. 9"
+],
+"Police Colony": [
+"పోలీస్ కాలనీ",
+"Police Colony"
+],
+"Hassan Nagar Road": [
+"హసన్ నగర్ రోడ్డు",
+"Hassan Nagar Road"
+]
+},
+"places": [
+[
+"ఉప్పర్‌పల్లి",
+"Upperpally",
+4179,
+9110
+],
+[
+"డెయిరీ ఫామ్",
+"Dairy Farm",
+3476,
+10187
+],
+[
+"లాల్ ధాబా",
+"Lal Dhaba",
+4192,
+10598
+],
+[
+"బహదూర్‌పురా",
+"Bahadurpura",
+7647,
+9075
+],
+[
+"జూ పార్క్",
+"Zoo Park",
+7381,
+9657
+],
+[
+"తాడ్‌బండ్",
+"Tadbund",
+7202,
+10270
+],
+[
+"మీర్ ఆలం ట్యాంక్",
+"Mir Alam Tank",
+7174,
+10749
+],
+[
+"దానమ్మ ఝోప్డీ",
+"Danamma Jhopdi",
+7050,
+11205
+],
+[
+"చింతల్‌మెట్",
+"Chintalmet",
+4155,
+9496
+],
+[
+"ఎం.ఎం. పహాడీ",
+"M.M. Pahadi",
+4886,
+9628
+],
+[
+"కిషన్‌బాగ్",
+"Kishanbagh",
+6482,
+8712
+],
+[
+"ఉప్పర్‌పల్లి",
+"Upperpally",
+4017,
+8738
+],
+[
+"హసన్ నగర్",
+"Hassan Nagar",
+5700,
+8980
+],
+[
+"అత్తాపూర్",
+"Attapur",
+4500,
+8750
+],
+[
+"హైదర్‌గూడ",
+"Hyderguda",
+4300,
+9000
+]
+],
+"lawns": [
+[
+[
+7050,
+8927
+],
+[
+7043,
+8993
+],
+[
+6983,
+9112
+],
+[
+6890,
+9111
+],
+[
+6555,
+9194
+],
+[
+6475,
+9392
+],
+[
+6457,
+9402
+],
+[
+6384,
+9261
+],
+[
+6341,
+9239
+],
+[
+6274,
+9271
+],
+[
+6222,
+9283
+],
+[
+6121,
+9244
+],
+[
+6119,
+9238
+],
+[
+6151,
+9164
+],
+[
+5952,
+9086
+],
+[
+5932,
+9174
+],
+[
+5901,
+9259
+],
+[
+5876,
+9313
+],
+[
+5839,
+9373
+],
+[
+5741,
+9474
+],
+[
+5784,
+9564
+],
+[
+5803,
+9562
+],
+[
+5828,
+9522
+],
+[
+5861,
+9527
+],
+[
+5928,
+9588
+],
+[
+5950,
+9669
+],
+[
+6005,
+9775
+],
+[
+6144,
+9942
+],
+[
+6281,
+10045
+],
+[
+6432,
+10112
+],
+[
+6577,
+10129
+],
+[
+6643,
+10127
+],
+[
+6701,
+10185
+],
+[
+6746,
+10208
+],
+[
+7012,
+10218
+],
+[
+7109,
+10237
+],
+[
+7184,
+10230
+],
+[
+7223,
+10117
+],
+[
+7260,
+9946
+],
+[
+7382,
+9547
+],
+[
+7528,
+9179
+],
+[
+7121,
+9167
+],
+[
+7119,
+9162
+],
+[
+7191,
+8973
+]
+]
+]
+}

@@ -1,0 +1,601 @@
+{
+ "_": [
+  "gone: what is a model of its own (src/landmarks/nfdb-fish, mantra-mall, zoo-gate, palace-hall, petrol-stations).",
+  "buildings: kind of front, colour (nearest of the kit's) and storeys, read by eye on 212 fronts cut out of Mapillary's street photos (CC BY-SA 4.0, looked at only) by pipeline/section/photos.py: the Inner Ring Road on 13 June 2020, Zoo Park Road on 10 January 2016 and 13 August 2017, the tank's shore on 30 April 2023. Sheds of the marble yards at Upperpally as they stood in 2020; where the height map of 2023 has a higher house, the house is taken. guess: that a front has not been painted anew since."
+ ],
+ "buildings": {
+  "w1597227687": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0,
+   "lv": 7
+  },
+  "v616dad37c2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "v7ba32a73a0": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "v0ded5d18b9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "v44f63cb63a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4,
+   "lv": 3
+  },
+  "s7637x9075": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "lv": 3
+  },
+  "vb60297350d": {
+   "use": "shop",
+   "style": "office_small",
+   "col": 3,
+   "lv": 5
+  },
+  "v6a6b30ea70": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "s7578x9201": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 2
+  },
+  "v588b38fd2b": {
+   "use": "school",
+   "style": "institute",
+   "col": 2,
+   "lv": 4
+  },
+  "v970c21fff8": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2,
+   "lv": 3
+  },
+  "s7456x9514": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "v9324109406": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "v530b7c845e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 2,
+   "lv": 1
+  },
+  "v2a1480e970": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "v2579d726d4": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "vdf9e3eb395": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 1
+  },
+  "v3b321997da": {
+   "use": "house",
+   "style": "villa",
+   "col": 0,
+   "lv": 2
+  },
+  "vfd7b5eb735": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "lv": 1
+  },
+  "vb07dea17ca": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5,
+   "lv": 1
+  },
+  "v6e00c7390c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "v81747062b9": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 2,
+   "lv": 1
+  },
+  "vd7277a27e4": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 2,
+   "lv": 1
+  },
+  "v4ffca16d2a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "v7ce0f795a2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "vc31122010f": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 2,
+   "lv": 1
+  },
+  "v0c3051d0cb": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "veffc8d4f8a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 1
+  },
+  "v924685dcfd": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 2
+  },
+  "s4151x9072": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "w358859049": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "lv": 3
+  },
+  "w356548644": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "s4145x9170": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 3
+  },
+  "w359487000": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "lv": 2
+  },
+  "w359486896": {
+   "use": "shop",
+   "style": "office_small",
+   "col": 6,
+   "look": "bands",
+   "lv": 3
+  },
+  "v52ffe9eca3": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 1
+  },
+  "s4104x9202": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "w361669486": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 3
+  },
+  "v4128e5f042": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "v0d73471d56": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6,
+   "lv": 4
+  },
+  "v91dc05d39d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "w357677115": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "lv": 4
+  },
+  "v5f902b4357": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "lv": 3
+  },
+  "w357635784": {
+   "use": "shop",
+   "style": "office_small",
+   "col": 1,
+   "lv": 2
+  },
+  "w357635864": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "v7063ef1acb": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 1
+  },
+  "v998ab59543": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "va762a0d416": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4,
+   "lv": 1
+  },
+  "w902982046": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "vab93801446": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "w357591926": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6,
+   "lv": 4
+  },
+  "s3542x10142": {
+   "use": "hall",
+   "style": "office_small",
+   "look": "bands",
+   "col": 3,
+   "lv": 3
+  },
+  "vd13218948e": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 5
+  },
+  "v5d005dd961": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "w358818357": {
+   "use": "hall",
+   "style": "institute",
+   "col": 0,
+   "lv": 3
+  },
+  "s3552x10274": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "w357591914": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 1
+  },
+  "v99de9806ec": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 1
+  },
+  "vb398896802": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 1
+  },
+  "v06b21a2d06": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 3,
+   "lv": 5
+  },
+  "v4287299d2a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "w358178325": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 4
+  },
+  "s3673x10417": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "lv": 1
+  },
+  "w357616844": {
+   "use": "hall",
+   "style": "institute",
+   "col": 1,
+   "lv": 1
+  },
+  "w357616639": {
+   "use": "hall",
+   "style": "institute",
+   "col": 3,
+   "lv": 1
+  },
+  "v252b5f4dc3": {
+   "use": "industrial",
+   "style": "office_small",
+   "look": "squares",
+   "col": 0,
+   "lv": 4
+  },
+  "v96fc951193": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "lv": 1
+  },
+  "w358886269": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "w357635775": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4,
+   "lv": 2
+  },
+  "w357616714": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4,
+   "lv": 3
+  },
+  "s3954x10518": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "w358141400": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 1
+  },
+  "w358141208": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 2
+  },
+  "w357635871": {
+   "use": "school",
+   "style": "institute",
+   "col": 2,
+   "lv": 4
+  },
+  "vf4d3533c45": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "w359090811": {
+   "use": "office",
+   "style": "office_small",
+   "look": "piers",
+   "col": 1,
+   "lv": 2
+  },
+  "s4036x10528": {
+   "use": "office",
+   "style": "office_small",
+   "look": "piers",
+   "col": 1,
+   "lv": 2
+  },
+  "w357635835": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 1
+  },
+  "ve2e49d2636": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "s4236x10590": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 3
+  },
+  "v7ded59e22c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6,
+   "lv": 2
+  },
+  "vcd01e1377d": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "lv": 1
+  },
+  "vd3f8f8ac77": {
+   "use": "mosque",
+   "style": "institute",
+   "col": 3,
+   "lv": 2
+  },
+  "w764552030": {
+   "use": "hotel",
+   "style": "office_small",
+   "look": "bands",
+   "col": 0,
+   "lv": 5
+  },
+  "v34932f6cd7": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "v94e887adbd": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "lv": 1
+  },
+  "w764552029": {
+   "use": "shop",
+   "style": "office_small",
+   "col": 4,
+   "lv": 4
+  },
+  "s4575x11049": {
+   "use": "shop",
+   "style": "office_small",
+   "col": 4,
+   "lv": 4
+  },
+  "vd20ba34e73": {
+   "use": "house",
+   "style": "house",
+   "col": 5,
+   "lv": 1
+  },
+  "v9f57ea901e": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "vd69e5494ce": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 0,
+   "lv": 1
+  },
+  "v099bce1beb": {
+   "use": "industrial",
+   "style": "tin_shed",
+   "col": 1,
+   "lv": 1
+  },
+  "v4e25029e3f": {
+   "use": "house",
+   "style": "house",
+   "col": 2,
+   "lv": 2
+  },
+  "s4392x10724": {
+   "use": "hall",
+   "style": "institute",
+   "col": 2,
+   "lv": 4,
+   "name": "Rhodium 7"
+  },
+  "w358141573": {
+   "use": "hall",
+   "style": "institute",
+   "col": 2,
+   "lv": 4
+  }
+ },
+ "gone": [
+  "w358108314",
+  "vc77f2725d4",
+  "w1122014051",
+  "v5aac3207e3",
+  "v768f8e4ac6",
+  "v30dbf5b301",
+  "v1ecd9bc665",
+  "va0d399c4f3",
+  "s3554x9781",
+  "v594c7ec7c5",
+  "v782582effb",
+  "s4397x10677",
+  "v18d1438d72",
+  "vdf08e29483"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "nfdb-fish",
+ "osm": [
+  "way/358108314"
+ ],
+ "iouGate": false,
+ "note": "The body swells and the tail swings, so the outline of the model is not that of the map.",
+ "parts": [
+  {
+   "name": "Fish",
+   "osm": "way/358108314"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Place and direction",
+   "value": "Middle at (3996.3, 10653.6), head to the east-south-east (104.5 degrees)",
+   "evidence": "measured",
+   "source": "rays of five Mapillary photos of 13 June 2020 (298015658470675, 524471142234770, 4080462628679099, 2995996367290157, 514418479586344; CC BY-SA 4.0, looked at only), crossed at fin and tail; OpenStreetMap 358108314 agrees to 3 m"
+  },
+  {
+   "what": "Length",
+   "value": 53,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "the same rays, +-1.5 m"
+  },
+  {
+   "what": "Skin",
+   "value": "stainless steel panels, on pale blue pilotis; four storeys",
+   "evidence": "reported",
+   "source": "https://en.wikipedia.org/wiki/National_Fisheries_Development_Board_building"
+  },
+  {
+   "what": "Bands, eye, louvres, fin over the middle, tail swung to the north",
+   "value": "as seen on the north and east side",
+   "evidence": "counted",
+   "source": "the same photos"
+  },
+  {
+   "what": "Opened",
+   "value": "April 2012",
+   "evidence": "reported",
+   "source": "https://en.wikipedia.org/wiki/National_Fisheries_Development_Board_building"
+  },
+  {
+   "what": "South side, entrance under the belly, night lighting",
+   "value": "mirrored from the north side; plain",
+   "evidence": "guess",
+   "source": "no free photo"
+  }
+ ],
+ "unknown": [
+  "south side",
+  "inside of the ground floor"
+ ]
+}

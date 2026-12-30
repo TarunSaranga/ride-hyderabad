@@ -1,0 +1,920 @@
+{
+ "_": "Boards read by eye on Mapillary's street photos (CC BY-SA 4.0, looked at only); `seen` is the month of the photo, `photo` its number, sure: 'block' where the photo may show the house next door. Lettering and colours are the game's own. guess: shops of 2016 and 2020 that nobody has listed since may have changed.",
+ "boards": [
+  {
+   "id": "v44f63cb63a",
+   "x": 7630.6,
+   "z": 9050.1,
+   "name": "Grace Excel High School",
+   "kind": "amenity=school",
+   "floor": 2,
+   "colors": [
+    "cream",
+    "red"
+   ],
+   "seen": "2016-01",
+   "photo": "1756926594489701",
+   "sure": "yes"
+  },
+  {
+   "id": "s7456x9514",
+   "x": 7452.9,
+   "z": 9510.7,
+   "name": "TVS",
+   "kind": "shop=motorcycle",
+   "floor": 0,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2016-01",
+   "photo": "509934180040108",
+   "sure": "block"
+  },
+  {
+   "id": "s7456x9514",
+   "x": 7450.4,
+   "z": 9516.4,
+   "name": "Reliant Computerised Wheel Care",
+   "kind": "shop=tyres",
+   "floor": 0,
+   "colors": [
+    "yellow",
+    "red"
+   ],
+   "seen": "2016-01",
+   "photo": "509934180040108",
+   "sure": "block"
+  },
+  {
+   "id": "v9324109406",
+   "x": 7445.7,
+   "z": 9528.3,
+   "name": "Exide Sana Batteries",
+   "kind": "shop=car_parts",
+   "floor": 0,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2016-01",
+   "photo": "472038594122483",
+   "sure": "yes"
+  },
+  {
+   "id": "v9324109406",
+   "x": 7445.3,
+   "z": 9530.8,
+   "name": "Exide",
+   "kind": "shop=car_parts",
+   "floor": 1,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2016-01",
+   "photo": "472038594122483",
+   "sure": "yes"
+  },
+  {
+   "id": "v9324109406",
+   "x": 7444.5,
+   "z": 9535.9,
+   "name": "Amaron",
+   "kind": "shop=car_parts",
+   "floor": 1,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "seen": "2016-01",
+   "photo": "472038594122483",
+   "sure": "yes"
+  },
+  {
+   "id": "v2579d726d4",
+   "x": 7369.1,
+   "z": 9744.1,
+   "name": "Car Glass",
+   "kind": "shop=car_parts",
+   "floor": 0,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2016-01",
+   "photo": "2877699019176792",
+   "sure": "block"
+  },
+  {
+   "id": "v6e00c7390c",
+   "x": 7238.5,
+   "z": 10232.2,
+   "name": "A to Z Auto Parts",
+   "kind": "shop=car_parts",
+   "floor": 0,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2016-01",
+   "photo": "1616944468493633",
+   "sure": "yes"
+  },
+  {
+   "id": "v6e00c7390c",
+   "x": 7238.5,
+   "z": 10232.2,
+   "name": "A to Z Auto Parts",
+   "kind": "shop=car_parts",
+   "floor": 1,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2016-01",
+   "photo": "1616944468493633",
+   "sure": "yes"
+  },
+  {
+   "id": "v7ce0f795a2",
+   "x": 7181.3,
+   "z": 10641.9,
+   "name": "ZMI",
+   "kind": "shop=tyres",
+   "floor": 1,
+   "colors": [
+    "green",
+    "yellow"
+   ],
+   "seen": "2016-01",
+   "photo": "146234424127258",
+   "sure": "block"
+  },
+  {
+   "id": "s4151x9072",
+   "x": 4153.7,
+   "z": 9078.8,
+   "name": "Somany Ceramics",
+   "kind": "shop=tiles",
+   "floor": 1,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "264210352160521",
+   "sure": "yes"
+  },
+  {
+   "id": "s4151x9072",
+   "x": 4155.9,
+   "z": 9076.7,
+   "name": "Aashish Medicals",
+   "kind": "amenity=pharmacy",
+   "floor": 0,
+   "colors": [
+    "white",
+    "green"
+   ],
+   "seen": "2020-06",
+   "photo": "264210352160521",
+   "sure": "yes"
+  },
+  {
+   "id": "w358859049",
+   "x": 4138.3,
+   "z": 9089.2,
+   "name": "Chettinad Cement",
+   "kind": "shop=trade",
+   "floor": 1,
+   "colors": [
+    "dark blue",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "166560378636761",
+   "sure": "block"
+  },
+  {
+   "id": "w358859049",
+   "x": 4142.5,
+   "z": 9085.2,
+   "name": "Star",
+   "kind": "shop=tiles",
+   "floor": 0,
+   "colors": [
+    "brown",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "166560378636761",
+   "sure": "block"
+  },
+  {
+   "id": "s4126x9102",
+   "x": 4128.6,
+   "z": 9104.3,
+   "name": "Super Clean Car Wash and Detailing",
+   "kind": "shop=car_repair",
+   "floor": 0,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2020-06",
+   "photo": "511459506700583",
+   "sure": "block"
+  },
+  {
+   "id": "w356548644",
+   "x": 4077.4,
+   "z": 9138.9,
+   "name": "Stone Park",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "823859871555582",
+   "sure": "block"
+  },
+  {
+   "id": "s4145x9170",
+   "x": 4149.0,
+   "z": 9154.7,
+   "name": "Cafe Sahara",
+   "kind": "amenity=cafe",
+   "floor": 0,
+   "colors": [
+    "dark blue",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "329298358556527",
+   "sure": "block"
+  },
+  {
+   "id": "s4145x9170",
+   "x": 4146.4,
+   "z": 9154.4,
+   "name": "Ganga Bhavani Restaurant and Bar",
+   "kind": "amenity=bar",
+   "floor": 1,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-06",
+   "photo": "329298358556527",
+   "sure": "block"
+  },
+  {
+   "id": "w359487000",
+   "x": 4065.1,
+   "z": 9156.3,
+   "name": "RR Ceramics",
+   "kind": "shop=tiles",
+   "floor": 0,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "284711753351574",
+   "sure": "block"
+  },
+  {
+   "id": "v52ffe9eca3",
+   "x": 4110.0,
+   "z": 9189.5,
+   "name": "Balaji Wines",
+   "kind": "shop=alcohol",
+   "floor": 0,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "762501041104937",
+   "sure": "yes"
+  },
+  {
+   "id": "w361669486",
+   "x": 4082.3,
+   "z": 9211.2,
+   "name": "Fame Timber Traders",
+   "kind": "shop=trade",
+   "floor": 1,
+   "colors": [
+    "yellow",
+    "green"
+   ],
+   "seen": "2020-06",
+   "photo": "234199178464278",
+   "sure": "yes"
+  },
+  {
+   "id": "w361669486",
+   "x": 4089.4,
+   "z": 9204.7,
+   "name": "Doodles Academy",
+   "kind": "amenity=school",
+   "floor": 1,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "234199178464278",
+   "sure": "yes"
+  },
+  {
+   "id": "v4128e5f042",
+   "x": 4020.4,
+   "z": 9200.6,
+   "name": "RR Granites and Marbles",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "grey",
+    "maroon"
+   ],
+   "seen": "2020-06",
+   "photo": "281409603672880",
+   "sure": "block"
+  },
+  {
+   "id": "v0d73471d56",
+   "x": 4001.1,
+   "z": 9216.7,
+   "name": "Bridal Studio",
+   "kind": "shop=beauty",
+   "floor": 1,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "193493079291275",
+   "sure": "block"
+  },
+  {
+   "id": "v91dc05d39d",
+   "x": 4066.9,
+   "z": 9227.0,
+   "name": "One 2 One The Restaurant",
+   "kind": "amenity=restaurant",
+   "floor": 0,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "378702936812993",
+   "sure": "yes"
+  },
+  {
+   "id": "w357677115",
+   "x": 3993.2,
+   "z": 9219.8,
+   "name": "Beauty Parlour and Spa, Makeup Studio",
+   "kind": "shop=beauty",
+   "floor": 0,
+   "colors": [
+    "dark blue",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "2987870704872705",
+   "sure": "yes"
+  },
+  {
+   "id": "v5f902b4357",
+   "x": 3923.4,
+   "z": 9280.5,
+   "name": "Kings Wines",
+   "kind": "shop=alcohol",
+   "floor": 1,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2020-06",
+   "photo": "143342661110340",
+   "sure": "yes"
+  },
+  {
+   "id": "w357635784",
+   "x": 3887.6,
+   "z": 9300.3,
+   "name": "Maruti Suzuki Arena",
+   "kind": "shop=car",
+   "floor": 1,
+   "colors": [
+    "grey",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "481563106232571",
+   "sure": "block"
+  },
+  {
+   "id": "w357635864",
+   "x": 3928.6,
+   "z": 9348.5,
+   "name": "J.B. Marmo (P) Ltd",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-06",
+   "photo": "489159809200885",
+   "sure": "yes"
+  },
+  {
+   "id": "v7063ef1acb",
+   "x": 3809.3,
+   "z": 9381.3,
+   "name": "Amir Broiler",
+   "kind": "shop=butcher",
+   "floor": 0,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "303667187879383",
+   "sure": "block"
+  },
+  {
+   "id": "v998ab59543",
+   "x": 3783.2,
+   "z": 9398.3,
+   "name": "Auto Chill Car A/C Service",
+   "kind": "shop=car_repair",
+   "floor": 0,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-06",
+   "photo": "759716224729366",
+   "sure": "block"
+  },
+  {
+   "id": "va762a0d416",
+   "x": 3771.5,
+   "z": 9416.7,
+   "name": "Sweets and Tiffins",
+   "kind": "amenity=fast_food",
+   "floor": 0,
+   "colors": [
+    "dark blue",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "2318724971592261",
+   "sure": "block"
+  },
+  {
+   "id": "v625d86c620",
+   "x": 3807.2,
+   "z": 9451.4,
+   "name": "Johnson Tiles",
+   "kind": "shop=tiles",
+   "floor": 0,
+   "colors": [
+    "grey",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "324280425710973",
+   "sure": "yes"
+  },
+  {
+   "id": "w902982046",
+   "x": 3658.6,
+   "z": 9711.9,
+   "name": "Trishla Granites and Marbles",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2020-06",
+   "photo": "164420425617271",
+   "sure": "block"
+  },
+  {
+   "id": "vab93801446",
+   "x": 3650.9,
+   "z": 9734.3,
+   "name": "Tiles Studio Somany",
+   "kind": "shop=tiles",
+   "floor": 0,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "3943922932309812",
+   "sure": "block"
+  },
+  {
+   "id": "s3542x10142",
+   "x": 3524.3,
+   "z": 10136.7,
+   "name": "Paramount Palace Function Hall",
+   "kind": "amenity=events_venue",
+   "floor": 0,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "4157659297632982",
+   "sure": "yes"
+  },
+  {
+   "id": "vd13218948e",
+   "x": 3465.2,
+   "z": 10170.1,
+   "name": "Deccan Elite Restaurant",
+   "kind": "amenity=restaurant",
+   "floor": 1,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "508238957207723",
+   "sure": "block"
+  },
+  {
+   "id": "v5d005dd961",
+   "x": 3461.1,
+   "z": 10210.2,
+   "name": "Crown Traders",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-06",
+   "photo": "285809436583804",
+   "sure": "block"
+  },
+  {
+   "id": "s3552x10274",
+   "x": 3543.0,
+   "z": 10277.4,
+   "name": "Al-Bilal Cafe",
+   "kind": "amenity=cafe",
+   "floor": 0,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "1611071302416680",
+   "sure": "yes"
+  },
+  {
+   "id": "s3552x10274",
+   "x": 3543.1,
+   "z": 10277.6,
+   "name": "UltraTech Cement",
+   "kind": "shop=trade",
+   "floor": 1,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "seen": "2020-06",
+   "photo": "1611071302416680",
+   "sure": "yes"
+  },
+  {
+   "id": "v99de9806ec",
+   "x": 3558.2,
+   "z": 10301.7,
+   "name": "Mohammedia Hotel",
+   "kind": "amenity=restaurant",
+   "floor": 0,
+   "colors": [
+    "brown",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "296812365274670",
+   "sure": "yes"
+  },
+  {
+   "id": "vb398896802",
+   "x": 3561.9,
+   "z": 10307.2,
+   "name": "Mohammedia Shawarma",
+   "kind": "amenity=fast_food",
+   "floor": 0,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "296812365274670",
+   "sure": "yes"
+  },
+  {
+   "id": "w358886299",
+   "x": 3600.8,
+   "z": 10367.9,
+   "name": "Birla Cement",
+   "kind": "shop=trade",
+   "floor": 1,
+   "colors": [
+    "yellow",
+    "red"
+   ],
+   "seen": "2020-06",
+   "photo": "477435580190737",
+   "sure": "yes"
+  },
+  {
+   "id": "w358178325",
+   "x": 3647.0,
+   "z": 10403.6,
+   "name": "Concrete Cement",
+   "kind": "shop=trade",
+   "floor": 1,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "seen": "2020-06",
+   "photo": "299843848404512",
+   "sure": "yes"
+  },
+  {
+   "id": "s3673x10417",
+   "x": 3664.2,
+   "z": 10427.5,
+   "name": "Mahindra",
+   "kind": "shop=car",
+   "floor": 0,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "310218363949426",
+   "sure": "yes"
+  },
+  {
+   "id": "w357616639",
+   "x": 3705.9,
+   "z": 10465.9,
+   "name": "Hayat Palace",
+   "kind": "amenity=events_venue",
+   "floor": 0,
+   "colors": [
+    "grey",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "319649706195356",
+   "sure": "yes"
+  },
+  {
+   "id": "v96fc951193",
+   "x": 3799.3,
+   "z": 10498.7,
+   "name": "Ashirvad by Aliaxis",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "1096739640848622",
+   "sure": "yes"
+  },
+  {
+   "id": "w358886269",
+   "x": 3809.8,
+   "z": 10502.2,
+   "name": "Ashirvad Pipes",
+   "kind": "shop=trade",
+   "floor": 1,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "831712694107992",
+   "sure": "yes"
+  },
+  {
+   "id": "s3954x10518",
+   "x": 3951.4,
+   "z": 10524.3,
+   "name": "Penna Cement",
+   "kind": "shop=trade",
+   "floor": 1,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "176678317696178",
+   "sure": "yes"
+  },
+  {
+   "id": "s3954x10518",
+   "x": 3953.8,
+   "z": 10524.8,
+   "name": "Shawarma King",
+   "kind": "amenity=fast_food",
+   "floor": 0,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "176678317696178",
+   "sure": "yes"
+  },
+  {
+   "id": "w357635871",
+   "x": 3964.8,
+   "z": 10530.8,
+   "name": "Iqra Talent School",
+   "kind": "amenity=school",
+   "floor": 1,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-06",
+   "photo": "1407148643002517",
+   "sure": "yes"
+  },
+  {
+   "id": "vf4d3533c45",
+   "x": 3987.7,
+   "z": 10537.0,
+   "name": "Varmora",
+   "kind": "shop=tiles",
+   "floor": 1,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "305124330989334",
+   "sure": "yes"
+  },
+  {
+   "id": "vf4d3533c45",
+   "x": 3993.5,
+   "z": 10537.8,
+   "name": "Jaquar",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "305124330989334",
+   "sure": "yes"
+  },
+  {
+   "id": "w357635835",
+   "x": 4101.5,
+   "z": 10566.9,
+   "name": "Service Center",
+   "kind": "shop=motorcycle_repair",
+   "floor": 0,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "518225436197992",
+   "sure": "yes"
+  },
+  {
+   "id": "ve2e49d2636",
+   "x": 4127.1,
+   "z": 10572.5,
+   "name": "TS Bar",
+   "kind": "amenity=bar",
+   "floor": 0,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2020-06",
+   "photo": "2827416524188948",
+   "sure": "yes"
+  },
+  {
+   "id": "vcd01e1377d",
+   "x": 4348.3,
+   "z": 10659.8,
+   "name": "M.S Earth Movers",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-06",
+   "photo": "1455217651488941",
+   "sure": "yes"
+  },
+  {
+   "id": "v34932f6cd7",
+   "x": 4476.8,
+   "z": 10878.8,
+   "name": "Radium Designer",
+   "kind": "shop=copyshop",
+   "floor": 0,
+   "colors": [
+    "black",
+    "yellow"
+   ],
+   "seen": "2020-06",
+   "photo": "2259862877478165",
+   "sure": "yes"
+  },
+  {
+   "id": "v94e887adbd",
+   "x": 4548.4,
+   "z": 11027.8,
+   "name": "Mahaveer Marbles",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "brown",
+    "yellow"
+   ],
+   "seen": "2020-06",
+   "photo": "481618933071593",
+   "sure": "yes"
+  },
+  {
+   "id": "v9f57ea901e",
+   "x": 4571.8,
+   "z": 11174.6,
+   "name": "Gurudev Marbles",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "white",
+    "green"
+   ],
+   "seen": "2020-06",
+   "photo": "136672838490387",
+   "sure": "yes"
+  },
+  {
+   "id": "vd69e5494ce",
+   "x": 4579.3,
+   "z": 11191.6,
+   "name": "Gurudev Granites and Marbles",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "white",
+    "green"
+   ],
+   "seen": "2020-06",
+   "photo": "154847956650755",
+   "sure": "yes"
+  },
+  {
+   "id": "v099bce1beb",
+   "x": 4594.1,
+   "z": 11231.4,
+   "name": "Granites and Marbles",
+   "kind": "shop=trade",
+   "floor": 0,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2020-06",
+   "photo": "5799060000134488",
+   "sure": "yes"
+  }
+ ]
+}

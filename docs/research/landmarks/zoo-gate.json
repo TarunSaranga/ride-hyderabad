@@ -1,0 +1,69 @@
+{
+ "id": "zoo-gate",
+ "osm": [
+  "way/27937605",
+  "way/1072143073"
+ ],
+ "iouGate": false,
+ "parts": [
+  {
+   "name": "Gate",
+   "osm": "way/27937605"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Two openings under one beam, tiled in red-brown; two concave tents of blue cloth with pale ribs and stacked finials",
+   "value": "26.6 m wide, beam 4.7 to 5.9 m, tents to 10.2 m",
+   "evidence": "estimated",
+   "source": "Wikimedia Commons, Photo from Nehru zoological park, Hyderabad 4175 to 4179 (CC BY-SA, looked at only); people beside it as the scale, +-15 %"
+  },
+  {
+   "what": "Name over the southern opening",
+   "value": "Nehru Zoological Park, in raised white letters",
+   "evidence": "counted",
+   "source": "https://commons.wikimedia.org/wiki/File:Photo_from_Nehru_zoological_park,_Hyderabad_4176.JPG"
+  },
+  {
+   "what": "Plate on the middle pier",
+   "value": "HYDERABAD ZOOLOGICAL PARK OPENED BY GENERAL S.M. SRINAGESH GOVERNOR OF ANDHRA PRADESH; below it a bronze plate of the INTACH heritage award of 1996",
+   "evidence": "counted",
+   "source": "https://commons.wikimedia.org/wiki/File:Photo_from_Nehru_zoological_park,_Hyderabad_4176.JPG"
+  },
+  {
+   "what": "Opened to the public",
+   "value": "6 October 1963",
+   "evidence": "reported",
+   "source": "https://en.wikipedia.org/wiki/Nehru_Zoological_Park"
+  },
+  {
+   "what": "Roundabout",
+   "value": "five curved tubes in blue, silver-lilac, green, maroon and pale silver, about 9.8 m high, on a steel drum over a terrace of dark granite; hedges in red and green",
+   "evidence": "estimated",
+   "source": "Wikimedia Commons, Photo from Nehru zoological park, Hyderabad 4175 to 4179 (CC BY-SA, looked at only)"
+  },
+  {
+   "what": "Wall",
+   "value": "courses of grey stone 1.95 m high, iron railing with spikes to 2.85 m",
+   "evidence": "estimated",
+   "source": "https://commons.wikimedia.org/wiki/File:Photo_from_Nehru_zoological_park,_Hyderabad_4176.JPG"
+  },
+  {
+   "what": "Wall all round the zoo, but for the lake",
+   "value": "4.6 km",
+   "evidence": "guess",
+   "source": "OpenStreetMap 27937605 for the line; one photo of the wall beside the gate"
+  },
+  {
+   "what": "Telugu line over the northern opening",
+   "value": "left out",
+   "evidence": "guess",
+   "source": "not readable on the photos"
+  }
+ ],
+ "unknown": [
+  "back of the gate",
+  "wall away from the gate",
+  "what stands there in 2026"
+ ]
+}

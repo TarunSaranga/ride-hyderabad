@@ -10,7 +10,9 @@ export const SHUT: readonly (readonly [x: number, z: number, why: string])[] = [
   [251.9, 92, 'Mindspace south, columns of the porch'], [-230, -620.5, 'Mindspace, wall of the yard'], [-2169.9, 41.5, 'tower w568476325']]
 /** Grounds for walkers only, with paths that the map has as service roads: no vehicle but the player's goes there. */
 export const PARKS: readonly { why: string; ring: readonly (readonly [x: number, z: number])[] }[] = [
-  { why: 'Qutb Shahi tombs and Deccan Park', ring: [[1040, 4738], [1160, 4700], [1195, 4570], [1320, 4500], [1520, 4520], [1520, 4606], [1610, 4622], [1836, 4640], [1836, 4740], [1800, 4950], [1400, 4990], [1080, 4990]] }]
+  { why: 'Qutb Shahi tombs and Deccan Park', ring: [[1040, 4738], [1160, 4700], [1195, 4570], [1320, 4500], [1520, 4520], [1520, 4606], [1610, 4622], [1836, 4640], [1836, 4740], [1800, 4950], [1400, 4990], [1080, 4990]] },
+  { why: 'Nehru Zoological Park', ring: [[7049, 8926], [7042, 8993], [6982, 9111], [6890, 9110], [6554, 9194], [6457, 9401], [6385, 9260], [6222, 9282], [6122, 9243], [6152, 9163], [5951, 9085], [5875, 9313], [5740, 9474], [5783, 9565], [5828, 9523], [5861, 9528], [5927, 9588], [6004, 9776],
+    [6143, 9943], [6281, 10046], [6431, 10113], [6642, 10128], [6746, 10209], [7184, 10231], [7383, 9547], [7529, 9178], [7122, 9166], [7192, 8972]] }]
 const inside = (r: readonly (readonly [number, number])[], x: number, z: number) => { let on = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > z !== r[j][1] > z && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) on = !on; return on }
 /** Which edges of the graph are shut. A place that fits no road any more (the map was baked anew) shuts nothing. */
 export function shutEdges(g: RoadGraph, places = SHUT): Set<number> {
