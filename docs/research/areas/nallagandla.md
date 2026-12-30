@@ -30,6 +30,6 @@
 - Telugu names were spelled by ear and need a look by somebody who reads Telugu.
 
 ## Still missing or out of date
-- **Nallagandla itself hangs on nothing yet.** Its 97 km of streets go on only to the north, into Lingampally: Nallagandla Road at (-7910, -4096), 100 Feet Road at (-8320, -4096), Nallagandla-Tellapur Road at (-8870, -4055). The two gates in the wall of the campus near (-7540, -2550) are private on the map and stay shut. The University's 19 km hang on Gachibowli. Until Lingampally is built one gets there only by `?ll=17.4668,78.3098`.
-- When Lingampally is in, these places can go into `src/areas/nallagandla/places.json`: Aparna Neo Mall (w1212194479, x -7760, z -3160: set to open on 31 May 2024, with more than 80 shops and a cinema of over 1,200 seats), Citizens Specialty Hospital (n6536715097), the temple of Sri Ranganatha Swamy at Gopanpally (n6377187394).
+- Nallagandla's own streets go on only to the north, into [Lingampally](lingampally.md): Nallagandla Road, 100 Feet Road and Nallagandla-Tellapur Road. The two gates in the wall of the campus near (-7540, -2550) are private on the map and stay shut. The University's 19 km hang on Gachibowli.
+- The temple of Sri Ranganatha Swamy at Gopanpally (n6377187394) is not among the places to visit: no source with facts about it was found.
 - The University has no street photos. Its houses are plain blocks between trees, its gates are not modelled.

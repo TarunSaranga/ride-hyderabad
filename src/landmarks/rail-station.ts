@@ -1,7 +1,7 @@
 // A plain station on a railway made with rail.ts, for any section: platforms, short roofs of sheet, yellow name boards, lamps, a foot bridge with stairs. What a station has comes from its site.ts.
 // First made for Chandanagar. guess, everywhere: colours, posts and slopes; the photos known so far show no such halt from near by.
 import type { Landmark } from './index.ts'
-import type { Mesher, V3 } from '../core/mesh.ts'
+import type { Look, Mesher, V3 } from '../core/mesh.ts'
 import { TEX } from '../core/texindex.ts'
 import type { Ctx } from '../core/types.ts'
 import type { Solids } from '../core/solids.ts'
@@ -24,9 +24,22 @@ function slabs(S: Site, m: Mesher, ctx: Ctx, far = false) {
       face(F(b, 0, 1.4), F(a, 0, 1.4), F(a, 0), F(b, 0), s); face(low(a), low(b), F(b, -1), F(a, -1), s) }
     for (const [r, first] of [[rows[0], true], [rows[rows.length - 1], false]] as const) { const q = F(r, -1), g = ctx.ground.base(q[0], q[2]) - .4, a: V3 = [r[0], r[4] - 1.4, r[1]], b: V3 = [q[0], Math.min(g, r[4] - 1.4), q[2]]; if (first === s) m.quad(a, b, q, F(r, 0)); else m.quad(b, a, F(r, 0), q) } })
 }
+/** Two wings that rise from a gutter in the middle, light blue bands of sheet along the eaves, dark below with tubes of light: Lingampally, Mapillary 1159964091083244, 7 February 2021. guess: 4.2 m to the gutter, .7 m of rise. */
+function wings(S: Site, o: Site['roofs'][number], mid: number, m: Mesher, far: boolean) {
+  const n = Math.max(1, Math.round(o.long / (far ? 42 : 7))), top: Look = { tex: TEX.corrugated, col: 0x7fa3b4, rough: .55, metal: .3, age: .45 }, band: Look = { tex: TEX.corrugated, col: 0x8fcbe2, rough: .5, metal: .15, age: .3 }, dark: Look = { tex: TEX.corrugated, col: 0x545c60, rough: .8, age: .5 }
+  for (let i = 0; i < n; i++) { const a = S.at(o.k, o.from + o.long * i / n), b = S.at(o.k, o.from + o.long * (i + 1) / n), C = (r: typeof a, w: number, h: number): V3 => [r.x + r.dx * w, r.y + h, r.z + r.dz * w], q = (p: V3, r: V3, u: V3, v: V3, flip: boolean) => flip ? m.quad(v, u, r, p) : m.quad(p, r, u, v), s = S.south[o.k]
+    for (const d of [-1, 1]) { const e = mid + d * o.w / 2, F = (d > 0) === s
+      m.look(top); q(C(a, mid, 4.24), C(a, e, 4.94), C(b, e, 4.94), C(b, mid, 4.24), !F); m.look(dark); q(C(a, mid, 4.18), C(a, e, 4.86), C(b, e, 4.86), C(b, mid, 4.18), F)
+      m.look(band); q(C(a, e, 4.35), C(b, e, 4.35), C(b, e, 5.1), C(a, e, 5.1), F); q(C(a, e - d * .03, 4.35), C(b, e - d * .03, 4.35), C(b, e - d * .03, 5.1), C(a, e - d * .03, 5.1), !F)
+      for (const [r, f] of [[a, i === 0], [b, i === n - 1]] as const) if (f) for (const k of [true, false]) q(C(r, mid, 3.7), C(r, e, 4.35), C(r, e, 5.1), C(r, mid, 4.45), k) }
+    if (far) continue
+    for (const r of i === n - 1 ? [a, b] : [a]) { m.look(paint(0x7f959e)).bar(C(r, mid, 0), C(r, mid, 4.2), .11, .11, 8); for (const d of [-1, 1]) m.bar(C(r, mid, 3.5), C(r, mid + d * o.w * .42, 4.72), .045, .045, 5) }
+    m.look({ col: 0xeef2f4, rough: .4, glow: .7 }); for (const d of [-1, 1]) { const p = C(a, mid + d * 1.7, 4.3), r = C(b, mid + d * 1.7, 4.3), f = (t: number): V3 => [p[0] + (r[0] - p[0]) * t, p[1], p[2] + (r[2] - p[2]) * t]; m.bar(f(.4), f(.6), .03, .03, 5) }
+    if (i % 2 === 0) { const c = C(a, mid, 0), e = C(b, mid, 0); m.look({ tex: TEX.granite_clad, col: 0x8a5a50, rough: .5, age: .4 }); m.push().move((c[0] + e[0]) / 2, c[1], (c[2] + e[2]) / 2).turn(a.turn); m.box(0, .4, 0, 1.8, .07, .9, ''); m.box(0, .47, 0, 1.8, .4, .06, 'b'); for (const x of [-.65, .65]) m.box(x, 0, 0, .14, .4, .7); m.pop() } }
+}
 /** guess: grey sheet on two rows of posts, 3.9 m over the floor. Where the roofs stand shows in the height map of 2023. */
 function roofs(S: Site, m: Mesher, far: boolean) {
-  for (const o of S.roofs) { const n = Math.round(o.long / (far ? 56 : 7)); for (let i = 0; i < n; i++) { const a = S.at(o.k, o.from + o.long * i / n), b = S.at(o.k, o.from + o.long * (i + 1) / n), C = (r: typeof a, w: number, h: number): V3 => [r.x + r.dx * w, r.y + h, r.z + r.dz * w], mid = o.w / 2 + 1.1, q = (h: number, side: 0 | 1, flip: boolean) => { const p: V3[] = side ? [C(a, mid, h + .55), C(a, o.w + 1.4, h), C(b, o.w + 1.4, h), C(b, mid, h + .55)] : [C(a, .9, h), C(a, mid, h + .55), C(b, mid, h + .55), C(b, .9, h)]; if (S.south[o.k] === flip) p.reverse(); m.quad(p[0], p[1], p[2], p[3]) }
+  for (const o of S.roofs) { if (o.wings) { wings(S, o, o.wings, m, far); continue } const n = Math.round(o.long / (far ? 56 : 7)); for (let i = 0; i < n; i++) { const a = S.at(o.k, o.from + o.long * i / n), b = S.at(o.k, o.from + o.long * (i + 1) / n), C = (r: typeof a, w: number, h: number): V3 => [r.x + r.dx * w, r.y + h, r.z + r.dz * w], mid = o.w / 2 + 1.1, q = (h: number, side: 0 | 1, flip: boolean) => { const p: V3[] = side ? [C(a, mid, h + .55), C(a, o.w + 1.4, h), C(b, o.w + 1.4, h), C(b, mid, h + .55)] : [C(a, .9, h), C(a, mid, h + .55), C(b, mid, h + .55), C(b, .9, h)]; if (S.south[o.k] === flip) p.reverse(); m.quad(p[0], p[1], p[2], p[3]) }
       m.look({ tex: TEX.corrugated, col: 0x9a9e9d, rough: .6, metal: .3, age: .6 }); q(3.9, 0, false); q(3.9, 1, false); m.look({ tex: TEX.corrugated, col: 0x7e8180, rough: .7, age: .5 }); q(3.86, 0, true); q(3.86, 1, true); if (far) continue
       m.look(paint(0x66747d)); for (const w of [2.1, o.w + .3]) { m.bar(C(a, w, 0), C(a, w, 4.1), .07, .07, 7); if (i === n - 1) m.bar(C(b, w, 0), C(b, w, 4.1), .07, .07, 7) } m.bar(C(a, 1, 3.85), C(a, o.w + 1.3, 3.85), .05, .05, 5)
       if (i % 2 === 0) { const c = C(a, mid, 0), e = C(b, mid, 0), x = (c[0] + e[0]) / 2, z = (c[2] + e[2]) / 2; m.look({ tex: TEX.granite_clad, col: 0x6f6a66, rough: .45, age: .4 }); m.push().move(x, c[1], z).turn(a.turn); m.box(0, .4, 0, 1.8, .07, .5, ''); for (const d of [-.65, .65]) m.box(d, 0, 0, .14, .4, .44); m.pop() } } }

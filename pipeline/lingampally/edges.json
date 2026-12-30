@@ -1,0 +1,14 @@
+{
+ "_": [
+  "Read by eye on the street photos of Mapillary (CC BY-SA 4.0, looked at only). BHEL Road, 7 February 2021 and December 2019: kerbs in yellow and black, footpaths on both sides, walls and trees, no stalls inside the gate. Station Road, February 2021: a paved footpath on the station's side, bare earth with huts on the other. Old Bombay Road between Taranagar and the crossing, September 2018 and April 2025: bare earth up to the shops, many stalls.",
+  "guess: the township's lanes (BHEL Road, BHEL MIG Road) have neither huts nor carts and few open plots without a wall (`trade`, `empty`); the bazaar roads of Lingampally keep the common number, so the shares lie between Manikonda's and an office quarter's."
+ ],
+ "seen": [
+  {"line": [[-7240, -6259], [-7289, -6238], [-7560, -6120], [-7935, -6064]], "left": 1.8, "right": 1.8},
+  {"line": [[-7120, -5036], [-6986, -5059], [-6920, -5071], [-6868, -5089], [-6700, -5167]], "right": 2.0, "left": 0}
+ ],
+ "green": ["BHEL Road", "Nallagandla Flyover", "BHEL Flyover"],
+ "share": {"secondary": 0.15, "tertiary": 0.12, "primary": 0.12},
+ "trade": {"trunk": 1.0, "primary": 1.4, "secondary": 1.6, "tertiary": 0.7},
+ "empty": {"sheet": 0.25, "plot": 0.45}
+}
