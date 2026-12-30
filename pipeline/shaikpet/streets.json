@@ -1,0 +1,297 @@
+{
+ "_": "Telugu of the street signs: names of the roads as OpenStreetMap has them, written out by hand; the state's signs were not seen. guess: which part of town an unnamed lane belongs to. bare: the lawns round the royal tombs, which stand free in their garden. guess: how far the lawns reach.",
+ "names": {
+  "Shaikpet Flyover": [
+   "షేక్‌పేట్ ఫ్లైఓవర్",
+   "Shaikpet Flyover"
+  ],
+  "Old Bombay Highway": [
+   "పాత బొంబాయి హైవే",
+   "Old Bombay Highway"
+  ],
+  "Old Bombay Road": [
+   "పాత బొంబాయి రోడ్డు",
+   "Old Bombay Road"
+  ],
+  "Film Nagar Main Road": [
+   "ఫిల్మ్ నగర్ మెయిన్ రోడ్డు",
+   "Film Nagar Main Road"
+  ],
+  "Manikonda Road": [
+   "మణికొండ రోడ్డు",
+   "Manikonda Road"
+  ],
+  "Manikonda Rd": [
+   "మణికొండ రోడ్డు",
+   "Manikonda Road"
+  ],
+  "Pupplaguda-Shaikpet Road": [
+   "పుప్పాలగూడ - షేక్‌పేట్ రోడ్డు",
+   "Puppalaguda - Shaikpet Road"
+  ],
+  "Pupplaguda - Shaikpet Rd": [
+   "పుప్పాలగూడ - షేక్‌పేట్ రోడ్డు",
+   "Puppalaguda - Shaikpet Road"
+  ],
+  "Abdul Waheed Khan Marg": [
+   "అబ్దుల్ వహీద్ ఖాన్ మార్గ్",
+   "Abdul Waheed Khan Marg"
+  ],
+  "Old Bombay Highway To Jubliee Hills Road": [
+   "జూబ్లీ హిల్స్ రోడ్డు",
+   "Jubilee Hills Road"
+  ],
+  "Satya Colony": [
+   "సత్య కాలనీ",
+   "Satya Colony"
+  ],
+  "Satya Colony - AGN Colony": [
+   "సత్య కాలనీ - ఏజీఎన్ కాలనీ",
+   "Satya Colony - AGN Colony"
+  ],
+  "Bharani Layout Road": [
+   "భరణి లేఅవుట్ రోడ్డు",
+   "Bharani Layout Road"
+  ],
+  "Narne Road": [
+   "నార్నె రోడ్డు",
+   "Narne Road"
+  ],
+  "OU Colony Road": [
+   "ఓయూ కాలనీ రోడ్డు",
+   "OU Colony Road"
+  ],
+  "Abdul Rahman Ave": [
+   "అబ్దుల్ రహమాన్ అవెన్యూ",
+   "Abdul Rahman Avenue"
+  ],
+  "Friends Colony Road": [
+   "ఫ్రెండ్స్ కాలనీ రోడ్డు",
+   "Friends Colony Road"
+  ],
+  "Road No. 78, Jubilee Hills": [
+   "రోడ్ నం. 78, జూబ్లీ హిల్స్",
+   "Road No. 78, Jubilee Hills"
+  ],
+  "Reddy Street": [
+   "రెడ్డి వీధి",
+   "Reddy Street"
+  ],
+  "Vinayak Nagar Road": [
+   "వినాయక్ నగర్ రోడ్డు",
+   "Vinayak Nagar Road"
+  ],
+  "RB Internal Road": [
+   "ఆర్‌బీ అంతర్గత రోడ్డు",
+   "RB Internal Road"
+  ],
+  "Brindavan Colony Road": [
+   "బృందావన్ కాలనీ రోడ్డు",
+   "Brindavan Colony Road"
+  ],
+  "Khurshid Street": [
+   "ఖుర్షీద్ వీధి",
+   "Khurshid Street"
+  ],
+  "Masjid E Osman Ghani": [
+   "మస్జిద్-ఎ-ఉస్మాన్ గనీ వీధి",
+   "Masjid-e-Osman Ghani Street"
+  ],
+  "Huda Colony Main Road": [
+   "హుడా కాలనీ మెయిన్ రోడ్డు",
+   "HUDA Colony Main Road"
+  ],
+  "Rahmath": [
+   "రహమత్ వీధి",
+   "Rahmath Street"
+  ],
+  "Road No. 1": [
+   "రోడ్ నం. 1",
+   "Road No. 1"
+  ],
+  "Road No. 7": [
+   "రోడ్ నం. 7",
+   "Road No. 7"
+  ],
+  "Road No. 8": [
+   "రోడ్ నం. 8",
+   "Road No. 8"
+  ],
+  "Road No. 9": [
+   "రోడ్ నం. 9",
+   "Road No. 9"
+  ],
+  "Road No. 11": [
+   "రోడ్ నం. 11",
+   "Road No. 11"
+  ],
+  "Road No. 13": [
+   "రోడ్ నం. 13",
+   "Road No. 13"
+  ],
+  "Road No. 16": [
+   "రోడ్ నం. 16",
+   "Road No. 16"
+  ],
+  "Road No. 79": [
+   "రోడ్ నం. 79",
+   "Road No. 79"
+  ],
+  "Road No. 80": [
+   "రోడ్ నం. 80",
+   "Road No. 80"
+  ],
+  "Road No. 81": [
+   "రోడ్ నం. 81",
+   "Road No. 81"
+  ],
+  "Street No. 1": [
+   "వీధి నం. 1",
+   "Street No. 1"
+  ],
+  "Street No. 3": [
+   "వీధి నం. 3",
+   "Street No. 3"
+  ],
+  "Street No. 11": [
+   "వీధి నం. 11",
+   "Street No. 11"
+  ],
+  "Lane No. 5": [
+   "లేన్ నం. 5",
+   "Lane No. 5"
+  ],
+  "Lane No. 6": [
+   "లేన్ నం. 6",
+   "Lane No. 6"
+  ]
+ },
+ "places": [
+  [
+   "షేక్‌పేట్",
+   "Shaikpet",
+   1500,
+   3650
+  ],
+  [
+   "షేక్‌పేట్ నాలా",
+   "Shaikpet Nala",
+   2150,
+   3500
+  ],
+  [
+   "ఓయూ కాలనీ",
+   "OU Colony",
+   1010,
+   3360
+  ],
+  [
+   "దర్గా",
+   "Shaikpet Dargah",
+   1230,
+   2760
+  ],
+  [
+   "ఫిల్మ్ నగర్",
+   "Film Nagar",
+   2350,
+   2850
+  ],
+  [
+   "సత్య కాలనీ",
+   "Satya Colony",
+   1900,
+   3700
+  ],
+  [
+   "ఆదిత్య నగర్ కాలనీ",
+   "Aditya Nagar Colony",
+   1900,
+   3850
+  ],
+  [
+   "బృందావన్ కాలనీ",
+   "Brindavan Colony",
+   2480,
+   3950
+  ],
+  [
+   "కోహ్-ఎ-సార్ కాలనీ",
+   "Koh-e-Sar Colony",
+   2494,
+   3255
+  ],
+  [
+   "కుతుబ్ షాహీ సమాధులు",
+   "Qutb Shahi Tombs",
+   1580,
+   4500
+  ],
+  [
+   "నారాయణమ్మ కాలేజ్",
+   "G. Narayanamma College",
+   1650,
+   3000
+  ],
+  [
+   "హకీంపేట్ కుంట",
+   "Hakimpet Kunta",
+   2300,
+   3090
+  ],
+  [
+   "జూబ్లీ హిల్స్",
+   "Jubilee Hills",
+   2650,
+   2600
+  ],
+  [
+   "టోలిచౌకి",
+   "Tolichowki",
+   2790,
+   3850
+  ]
+ ],
+ "bare": [
+  [
+   [
+    1648,
+    4482
+   ],
+   [
+    1748,
+    4476
+   ],
+   [
+    1746,
+    4562
+   ],
+   [
+    1716,
+    4588
+   ],
+   [
+    1650,
+    4585
+   ]
+  ],
+  [
+   [
+    1434,
+    4524
+   ],
+   [
+    1522,
+    4527
+   ],
+   [
+    1520,
+    4604
+   ],
+   [
+    1434,
+    4598
+   ]
+  ]
+ ]
+}

@@ -20,6 +20,9 @@ game uses them, which numbers are guesses, and how to connect to it.
 | `render.ts`, `index.ts`, `riders.ts` | GPU skinning, level of detail, shadows; the System; bodies for the riders of the traffic |
 | `astride.ts` | people on machines near by: their clip, put right in every picture (feet, hands, back, head) |
 | `../bike/stride.ts` | the player on foot: the crowd's recorded walks on the player's own body |
+| `converse.ts` | who speaks in a group, what kind of thing it is, what the others do and where they look. Pure |
+| `gestures.ts`, `hem.ts` | recorded gestures for all bodies, a mirrored one, gestures laid over a walk; the panels under a skirt for clips made while loading |
+| `local.ts` | a namaste and the sway of the head, posed by hand |
 | `gait.ts` | where in each walk the left foot is in front, so that the legs keep in step when somebody changes to another one |
 | `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs, and feet near by that stay where they were put down: the numbers (tested in node), and the few lines of shader that use them |
 | `talk.ts`, `lines.json` | what they say (135 lines of `chatter.md`, made by `bake/lines.mjs`) |
@@ -90,12 +93,32 @@ Two old faults came to light with this and are gone. Somebody who turned round w
 
 Checked in the real city for two minutes at two places: as many people as before (144 to 147, and 160 to 164), and the simulation costs the same (0.15 ms a frame in node). `tests/people-character.test.ts` keeps watch.
 
+## How they talk
+Nobody hears what a group says, but one sees it. `converse.ts` keeps one turn for each group: who speaks, to whom, and what kind of thing it is.
+- **Turns**: the next one begins about 0.2 s after the last has ended. Who likes to talk (trait) speaks more often and longer, who has a temper complains more, who is curious shows things to the others.
+- **It fits together**: a question goes to somebody, and that one answers: tells, nods, shakes the head or shrugs. After a joke all laugh. A complaint gets a nod, a head shaken or another complaint.
+  What is shown is really there: the place of the last fall near by (for 90 s), or the player who comes by; all of them look at it, the speaker points with the arm on that side.
+- **Eyes**: who listens looks at the speaker for about three quarters of the time, who speaks looks away more, above all in the first second.
+- **Gestures**: sixteen, all from one actress who played them one after the other, each from a quiet stand and back to it, so any can follow any other. The men's skeleton has them in the file, `gestures.ts` lends them to
+  the women while loading. Who holds a cup, a phone or a bag only nods, shakes the head or shrugs. Friends on the way gesture while they walk: the arms of a gesture over the legs of the walk, for whole rounds, so that no foot slips.
+- **Waiting**: who waits looks at the watch (more often when late), puts the hands on the hips, now and then yawns (more often early and late) or stretches. Who listens stands in a way of their own, and changes it now and then.
+- **Looking**: the eyes go first, the head follows, and from about 65 degrees on, or when the look stays, the chest turns too. Measured in the recordings: up to 65 degrees the chest stays, at 100 it turns 7 to 23, at 120 it turns 25 to 31.
+  Chest and eyes travel to the shader in front of the point of the person's seed (`turned()` in `life.ts`), so a person still takes eight texels.
+- **Dropped phones**: who jumps aside with a phone drops it, and picks it up when the danger is over.
+- guess: every share and time that is not named above; the sources are at the top of `converse.ts`.
+- **Local gestures**: there is no free recording of them, so `local.ts` poses two on top of the way people stand. *Namaste*: the hands come up, then together, fingers up, with a small bow. *Sway of the head*: three
+  times to both sides by up to 12 degrees, for yes, fine, understood. The hand at rest is half closed and has one bone for all fingers, so the palms stay a little hollow. The hand that asks "what?" is still missing.
+- **Who does what** (`hello()`, `yes()` in `sim.ts`): eight in ten greet somebody old with a namaste, six in ten of the old greet others so, three in ten of the rest, the young hardly ever: they wave. The same two greet
+  the same way each time, and part as they met. Whoever carries something uses the head. Yes is a sway six times in ten, a nod otherwise, and a seller sways the head after handing something over. guess: all shares.
+
 ## Numbers
 | What | Value | Source |
 |---|---|---|
 | People in the window (radius 90 to 150 m by quality) | up to 200 | task; day curve by `street/people.md` |
 | Walking speed | the ground speed of the clip nearest to the wish of the person (men 0.86, 1.17, 1.60 m/s; women 0.78, 0.94, 1.40 at size 1) | the recordings behind the clips (ACCAD, 100STYLE) |
 | Setting off | at most 2.4 m/s2, so the pace is reached within a step and a half; not for who hurries, dodges or is close to the player | guess |
+| Leaning into the first step | about 5 to 9 degrees of the trunk, gone within a second; the head turns back by 0.7 of it | people lean by 7 degrees on average from the first move of the knee to the first step (Leteneur and others 2013, PMC3559329); how it follows from the push: guess |
+| Leaning back in a stop | 2 to 6 degrees | guess |
 | Turning on the spot | 2.4 rad/s, a quarter turn takes two steps | guess |
 | Speed with the phone in hand | at most 1.4 times the speed of that clip (about 0.7 to 0.95 m/s) | guess |
 | Groups | 1 to 5 | `street/people.md` |

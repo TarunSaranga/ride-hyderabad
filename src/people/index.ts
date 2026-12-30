@@ -21,7 +21,7 @@ import { drawer } from './drawer'
 import { Feet, pack, tread } from './feet'
 import { dress } from './looks'
 import { ROLE } from './day'
-import { BLINKS, face, lids, MOUTH, mouth } from './life'
+import { BLINKS, face, leant, lids, MOUTH, mouth, turned } from './life'
 import { Spots } from './spots'
 import { Links } from './links'
 import { Animals, BEAST, BODY, MAXA } from './animals'
@@ -126,9 +126,8 @@ function setPieces(ctx: Ctx, d: CrowdDraw, shade: boolean) {
 let until = 0
 function says(c: Crowd, i: number) {
   if (i === speaker && c.time < until) return MOUTH.TALK; const a = c.mix[i] > 0.5 ? c.ca[i] : c.cb[i], turn = Math.floor(c.time / 4.5 + c.lead[i] * 0.61)
-  if (a === CLIP.TALK) return MOUTH.TALK; if (a === CLIP.LAUGH) return MOUTH.LAUGH; if (a === CLIP.ANGRY || a === CLIP.CHEER) return MOUTH.SHOUT
-  if (a === CLIP.CALL || a === CLIP.CALL_WALK) return (turn * 7 + i) % 5 < 3 ? MOUTH.TALK : MOUTH.SHUT
-  return c.st[i] === ST.WALK && c.size[i] > 1 && (turn * 7 + c.lead[i]) % 10 < 7 && c.talks(i) ? MOUTH.TALK : MOUTH.SHUT
+  if (a === CLIP.ANGRY || a === CLIP.CHEER || a === CLIP.SCOLD || a === CLIP.FLICK) return MOUTH.SHOUT; const v = c.voice(i); if (v >= 0) return v === 2 ? MOUTH.LAUGH : v ? MOUTH.TALK : MOUTH.SHUT; if (a === CLIP.TALK) return MOUTH.TALK; if (a === CLIP.LAUGH) return MOUTH.LAUGH
+  return (a === CLIP.CALL || a === CLIP.CALL_WALK) && (turn * 7 + i) % 5 < 3 ? MOUTH.TALK : MOUTH.SHUT
 }
 /** Lids and lips of person i; `limp` 0..1: a body that has gone limp has its eyes shut. */
 function features(c: Crowd, i: number, t: number, limp: number) { const what = limp > 0.5 ? MOUTH.SHUT : says(c, i), s = c.seed[i]; return face(Math.max(limp, lids(t, s, (c.fem[i] ? BLINKS.f : BLINKS.m) * (what ? BLINKS.talk : 1))), mouth(t, s, what)) }
@@ -143,9 +142,9 @@ function draw(ctx: Ctx, dt: number) {
     const seen = depth > -1 && sx < depth * tw + 1.4 && sy < depth * th + 1.6, shade = dist < 48 && c.fade[i] > 0.5; if (!seen && !shade) continue
     const m = P.meshes[mesh[i]], sk = P.skels[m.skel], T = table[m.skel], a = sk.clips[T[c.ca[i]]], b = sk.clips[T[c.cb[i]]], o = i * 32, ra = sk.row0 + a.row0 + c.pa[i] * (a.loop ? a.n : a.n - 1), rb = sk.row0 + b.row0 + c.pb[i] * (b.loop ? b.n : b.n - 1), t = c.mix[i], pv = Math.round(ra) * 2
     X[o] = x; X[o + 1] = y; X[o + 2] = z; X[o + 3] = c.h[i]; X[o + 4] = ra; X[o + 5] = rb; X[o + 6] = t * t * (3 - 2 * t); X[o + 7] = size[i]; X[o + 8] = c.yaw[i]; X[o + 9] = c.fade[i]; X[o + 10] = pivot[pv]; X[o + 11] = pivot[pv + 1]
-    const doll = L ? L.row(i) : -1; if (doll >= 0) { const w = L!.out(i), u = w * w * (3 - 2 * w); X[o + 4] = c.mix[i] > 0.5 || w <= 0 ? ra : rb; X[o + 5] = P.rows + doll; X[o + 6] = u; if (w <= 0) X[o + 4] = X[o + 5]; X[o + 8] *= u }
+    let turn = 1; const doll = L ? L.row(i) : -1; if (doll >= 0) { const w = L!.out(i), u = w * w * (3 - 2 * w); X[o + 4] = c.mix[i] > 0.5 || w <= 0 ? ra : rb; X[o + 5] = P.rows + doll; X[o + 6] = u; if (w <= 0) X[o + 4] = X[o + 5]; X[o + 8] *= u; turn = u }
     X[o + 15] = 0; if (F) { X[o + 15] = pack(F.step(i, c, sk, a, b, c.pa[i], c.pb[i], ra, rb, X[o + 6], size[i], footing(c, i, dist, sure), dt, dist < still ? Math.min(1, (still - dist) / 5) : 0), F.y - y); X[o + 1] = F.y }
-    X[o + 28] = c.hurt[i]; X[o + 29] = c.seed[i] % 997 / 997; X[o + 30] = nose[mesh[i] * 2]; X[o + 31] = nose[mesh[i] * 2 + 1]
+    X[o + 28] = leant(c.hurt[i], c.lean[i] * turn); X[o + 29] = c.seed[i] % 997 / 997 + turned(c.twist[i] * turn, c.eye[i] * turn); X[o + 30] = nose[mesh[i] * 2]; X[o + 31] = nose[mesh[i] * 2 + 1]
     const flat = c.st[i] === ST.FALL && c.act[i] > 0 && c.act[i] !== 4; X[o + 12] = dist < 60 ? 1 : 0.7; X[o + 13] = flat ? 0.75 : 0.42 * c.tall[i]; X[o + 14] = flat ? 1.3 : 1
     if (seen) {
       const px1 = 1.7 * H / Math.max(0.5, dist) * K; let l = px1 > 250 ? 0 : px1 > 105 ? 1 : px1 > 42 ? 2 : 3; if (lodOf[i] < 4 && l !== lodOf[i]) { const u = px1 * (l > lodOf[i] ? 1.12 : 0.9), l2 = u > 250 ? 0 : u > 105 ? 1 : u > 42 ? 2 : 3; if (l2 === lodOf[i]) l = l2 } lodOf[i] = l; l = Math.min(l, m.lods.length - 1); X[o + 19] = l ? 0 : features(c, i, ctx.env.u.time.value, doll >= 0 ? X[o + 6] : 0) // nobody sees a blink from farther away

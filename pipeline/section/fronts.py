@@ -1,7 +1,7 @@
 """House fronts of a section, read from street photos by a small open picture model that runs on this computer.
 
     data/.venv/bin/python pipeline/section/photos.py <area>                 cuts the fronts out of the photos (fronts.json and pictures under data/raw/<area>/photos/)
-    <python with torch> pipeline/section/fronts.py <area> read [part/of]    reads them, about 13 s a picture on four cores; goes on where it stopped; parts can run side by side
+    <python with torch> pipeline/section/fronts.py <area> read [part/of]    reads them, six at once (HYD_TOGETHER), about 8 s a picture on four cores; goes on where it stopped; parts can run side by side
     <python with rapidocr> pipeline/section/fronts.py <area> words [part/of] a plain text reader looks at the same pictures, as a second witness for the boards
     data/.venv/bin/python pipeline/section/fronts.py <area> boards          -> pipeline/<area>/boards_read.json: boards that a second witness has too
     data/.venv/bin/python pipeline/section/fronts.py <area> make            (after boards) -> pipeline/<area>/fronts.json, which section/buildings.py takes after readings.json
@@ -12,7 +12,7 @@ Only facts leave the photos: storeys, the colour of the wall, what kind of front
 beside tests or a browser it takes many times as long."""
 import collections, json, math, os, re, sys, time, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, f'{ROOT}/pipeline')
-AREA = sys.argv[1]; os.environ['HYD_AREA'] = AREA; D = f'{ROOT}/data/raw/{AREA}/photos'; MODEL, MOST = os.environ.get('HYD_READER', 'Qwen/Qwen3-VL-4B-Instruct'), 768
+AREA = sys.argv[1]; os.environ['HYD_AREA'] = AREA; D = f'{ROOT}/data/raw/{AREA}/photos'; MODEL, MOST = os.environ.get('HYD_READER', 'Qwen/Qwen3-VL-4B-Instruct'), 768; TOGETHER = int(os.environ.get('HYD_TOGETHER', 6))
 KIND = {'shops': ('shop', 'mixed_shop'), 'flats': ('apartments', 'apt_balcony'), 'house': ('house', 'house'), 'villa': ('house', 'villa'), 'office': ('office', 'office_small'), 'shed': None, 'site': None, 'wall': None, 'other': None}
 ASK = '''The picture is cut from a street photo in Hyderabad, India. It should show the front of one building, in the middle. Answer with JSON only, no other words:
 {"seen": how much of that building's front is really visible, 0 to 100,
@@ -58,14 +58,19 @@ def read(part='1/1'):
     def note(r): t = parse(r['text']) or {}; saw[r['id']] = max(saw[r['id']], t['seen'] if isinstance(t.get('seen'), (int, float)) else 0)
     for r in old: note(r)
     rank = lambda q: (q[1], q[2].get('hidden', 0) + q[2].get('green', 0)); todo = [q for k, q in enumerate(sorted(pictures(), key=rank)) if k % b == a - 1 and mark(q[2]) not in have]; print(len(todo), 'pictures to read,', len(have), 'read', flush=True)
-    M = AutoModelForImageTextToText.from_pretrained(MODEL, dtype=torch.bfloat16).eval(); P = AutoProcessor.from_pretrained(MODEL); t0 = time.time(); k = 0
+    M = AutoModelForImageTextToText.from_pretrained(MODEL, dtype=torch.bfloat16).eval(); P = AutoProcessor.from_pretrained(MODEL); P.tokenizer.padding_side = 'left'; t0 = time.time(); k = 0
     with open(f'{D}/answers.{a}of{b}.jsonl', 'a') as f:
-        for i, n, p in todo:
-            if n and b == 1 and saw[i] < 30: continue      # its best picture showed only trees or a wall
-            x = P.apply_chat_template([{'role': 'user', 'content': [{'type': 'image', 'image': front(p)}, {'type': 'text', 'text': ASK}]}], tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors='pt'); c = x['input_ids'].shape[1]
+        while todo:      # several at once: every word of an answer goes through the whole model, which costs six pictures hardly more than one
+            some = []
+            while todo and len(some) < TOGETHER:
+                i, n, p = todo.pop(0)
+                if n and b == 1 and saw[i] < 30: continue      # its best picture showed only trees or a wall
+                some.append((i, n, p))
+            if not some: break
+            x = P.apply_chat_template([[{'role': 'user', 'content': [{'type': 'image', 'image': front(p)}, {'type': 'text', 'text': ASK}]}] for i, n, p in some], tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors='pt', processor_kwargs={'padding': True}); c = x['input_ids'].shape[1]
             with torch.inference_mode(): o = M.generate(**x, max_new_tokens=180, do_sample=False, repetition_penalty=1.03)
-            r = dict(id=i, n=n, cut=mark(p), text=P.decode(o[0, c:], skip_special_tokens=True)); note(r); f.write(json.dumps(r, ensure_ascii=False) + '\n'); f.flush(); k += 1
-            if k % 10 == 1: print(k, round((time.time() - t0) / k, 1), 's each', flush=True)
+            for (i, n, p), y in zip(some, o): r = dict(id=i, n=n, cut=mark(p), text=P.decode(y[c:], skip_special_tokens=True)); note(r); f.write(json.dumps(r, ensure_ascii=False) + '\n')
+            f.flush(); k += len(some); print(k, 'read,', round((time.time() - t0) / k, 1), 's each', flush=True)
 
 
 def words(part='1/1'):
@@ -139,12 +144,12 @@ def judge(L, high=0):
 
 
 NOT = re.compile(r'\b(?:parking|to-? ?let|for (?:sale|rent)|end of season|sale|discount|offer|go slow|side road|narrow road|ahead|one way|approved|available|chief guest|wash ?room|entrance|exit|welcome|admissions?|flats|vote|traffic|police|pollution|petrol|diesel)\b', re.I)      # road signs, notices, posters
-BRANDS = tuple((re.compile(rf'^(?:{w})\b', re.I), t) for w, t in (('exide|amaron|luminous', 'electronics'), ('honda|tvs|hero|bajaj|yamaha|suzuki', 'bikes'), ('mrf|ceat|bridgestone|jk tyre', 'tyres'), ('axis|hdfc|icici|sbi|canara|indusind|kotak', 'bank'), ('adidas|nike|puma|reebok|levi|raymond|peter england', 'clothes'), ('bata|skechers|woodland', 'shoes'), ('apollo', 'pharmacy'), ('domino|pizza|kfc|mcdonald|subway|burger', 'restaurant')))
-PLAIN = ((re.compile(r'\b(?:foods?|sweets?|snacks)\b', re.I), 'sweets'), (re.compile(r'\b(?:pan (?:shop|house|palace)|general|kirana|stores)\b', re.I), 'kirana'), (re.compile(r'\b(?:store|shop|needs?|world|emporium|enterprises|bazaa?r|novelties|corner|tent house|collection)\b', re.I), 'gifts'))      # guess: what a shop sells whose board says no more than this
+BRANDS = tuple((re.compile(rf'^(?:{w})\b', re.I), t) for w, t in (('exide|amaron|luminous', 'electronics'), ('honda|tvs|hero|bajaj|yamaha|suzuki', 'bikes'), ('mrf|ceat|bridgestone|jk tyre', 'tyres'), ('axis|hdfc|icici|sbi|canara|indusind|kotak', 'bank'), ('adidas|nike|puma|reebok', 'sports'), ('levi|raymond|peter england', 'clothes'), ('bata|skechers|woodland', 'shoes'), ('apollo', 'pharmacy'), ('domino|pizza|kfc|mcdonald|subway|burger', 'restaurant')))
+PLAIN = ((re.compile(r'\b(?:fast foods?|food court)\b', re.I), 'tiffin'), (re.compile(r'\b(?:foods?|sweets?|snacks)\b', re.I), 'sweets'), (re.compile(r'\b(?:pan (?:shop|house|palace)|general|kirana|stores)\b', re.I), 'kirana'), (re.compile(r'\b(?:store|shop|needs?|world|emporium|enterprises|bazaa?r|novelties|corner|tent house|collection)\b', re.I), 'gifts'))      # guess: what a shop sells whose board says no more than this
 squash = lambda t: re.sub('[^a-z0-9]', '', t.lower())
 
 
-LOOSE = set('the new sri shri sree sai exclusive showroom store stores shop shops world house center centre services service hotel hyderabad jubilee hills yousufguda yusufguda road and of a in all city international private limited food foods palace point works bazar bazaar company group'.split())
+LOOSE = set('the new sri shri sree sai exclusive showroom store stores shop shops world house center centre services service hotel hyderabad jubilee hills yousufguda yusufguda road and of a in all city international private limited food foods palace point works bazar bazaar company group enterprises traders agencies professional photography print out legal types size sizes'.split())
 
 
 def same(a, b):
@@ -218,12 +223,12 @@ def boards(*_):
             x0, z0, x1, z1 = p['edge']; X, Z = (x0 + x1) / 2, (z0 + z1) / 2; there = [(same(n, q[2]) - math.hypot(q[0] - X, q[1] - Z) / 600, q) for q in near if math.hypot(q[0] - X, q[1] - Z) < 60]; best = max(there, key=lambda q: q[0], default=None)
             place = best[1] if best and same(n, best[1][2]) >= .8 else None; twice = any(same(n, m) >= .75 and q['photo'] != p['photo'] and q['date'] != p['date'] for m, q, _ in got)
             if not (place or box or twice): why['nobody else read it'] += 1; continue
-            if not place and all(w in LOOSE or w in open_names.PLACES or len(w) < 3 or any(q.fullmatch(w) for q, _ in open_names.SAYS) for w in open_names.fold(n).split()): why['no name of its own'] += 1; continue
             if NOT.search(n): why['a road sign or a notice'] += 1; continue
-            t = place and open_names.trade(place[3], place[2]) or open_names.trade({}, n) or next((v for r, v in BRANDS + PLAIN if r.search(n)), None)
+            t = next((v for r, v in BRANDS if r.search(n)), None) or place and open_names.trade(place[3], place[2]) or open_names.trade({}, n) or next((v for r, v in PLAIN if r.search(n)), None)
             if not t: why['no trade in the words'] += 1; continue
             read_ = squash(' '.join(str(t) for _, a in L for t in a.get('boards') or [])) + ' ' + squash(' '.join(l[4] for q, _ in L for l in W.get(mark(q), [])))
             name = place[2] if place and sum(w in read_ for w in open_names.fold(place[2]).split()) >= .6 * len(place[2].split()) else n      # the list may say more than the board does
+            if name == n and all(w in LOOSE or w in open_names.PLACES or len(w) < 3 or any(q.fullmatch(w) for q, _ in open_names.SAYS) for w in open_names.fold(n).split()): why['no name of its own'] += 1; continue
             if any(same(name, d) >= .7 for d in done): continue
             if any(same(name, b['name']) >= .7 and (b.get('id') == i or math.hypot(b['x'] - X, b['z'] - Z) < 40) for b in hand): why['a person read it'] += 1; done.append(name); used.append(box); continue
             if trades.ADVERT.search(name): why['an advertisement'] += 1; continue
