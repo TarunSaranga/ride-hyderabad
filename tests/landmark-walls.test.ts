@@ -10,7 +10,7 @@ import { hasWorld, loadWorld, where } from './ride-world.ts'
 const LONGEST = 300
 /** Real walls that are longer than LONGEST: landmark, greatest length in metres, reason. Name a wall here, do not raise the limit. */
 /** Buildings that really stand across the end of the map, and by how many metres. */
-const OVER: Record<string, number> = { 'metro-yard': 33 /* the sheds of the depot */, 'metro-stations': 19 /* the east stairs of KPHB Colony, until Moosapet is built */ }
+const OVER: Record<string, number> = { 'metro-yard': 33 /* the sheds of the depot */ }
 const LONG: { id: string; upTo: number; why: string }[] = []
 
 class Calls extends Solids {

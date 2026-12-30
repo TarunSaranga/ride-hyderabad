@@ -69,7 +69,8 @@ def _join(p, given):
 
 def build(g, under, given, c):
     """The section's viaducts as decks for roads_profile.py."""
-    from roads_profile import CLEAR, THICK, lp, pin, survey
+    from roads_profile import CLEAR, THICK, lp, pin
+    from .level import survey      # the section's own readings (facts.py); until 2026-12-30 those of HITEC City were read here, and no section's viaduct kept to its laser
     M = getattr(FACTS, 'METRO', {}); out = []; win = shapely.box(PX0 - PAST, PZ0 - PAST, PX1 + PAST, PZ1 + PAST); given = [d for d in given if d['kind'] == 'metro']
     for name, p in _tracks():
         name = M.get('name', name)
@@ -85,6 +86,8 @@ def build(g, under, given, c):
                 if not k.any(): continue
                 tgt[k], tw[k] = np.median(gy[k]) + OVER if y is None else y, 12.; grade[at(mid)] = .0002
             pins = pin(survey(), 'Hyderabad Metro', q, 9.); fixed = {}
+            if pins:      # between two readings the line keeps its shape over the street and is moved as a whole
+                sc = cum(q); know = sorted([(sc[k] + u * (sc[k + 1] - sc[k]), v - np.interp(sc[k] + u * (sc[k + 1] - sc[k]), sc, tgt)) for k, u, v, _ in pins] + [(sc[k], 0.) for k in np.flatnonzero(tw > 1)] + [(sc[e], h - tgt[e]) for e, (h, _) in held.items()]); tgt = tgt + np.interp(sc, *np.array(know).T)
             for e, (y, slope) in held.items():
                 fixed['m0' if e == 0 else 'm1'] = y; pins += [(i if e == 0 else len(q) - 2 - i, 1. if e == 0 else 0., y + slope * STEP_M * (i + 1), 8000.) for i in range(2)]
             y = lp([dict(p=q, a='m0', b='m1', w=9., target=tgt, tw=tw, grade=grade, R=2200., lo=[(k, v + (3. if f['cls'] == 'foot' else CLEAR) + THICK['metro']) for k, v, f in X] + [(k, gy[k] + 7.2) for k in range(len(q))], hi=[], pins=pins)], 'metro', c, name, fixed)[0]
