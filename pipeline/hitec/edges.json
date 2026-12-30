@@ -1,0 +1,32 @@
+{
+ "_": ["Read by eye on Mapillary's street photos (CC BY-SA 4.0, looked at only): 32 forward views spread along the main roads, March 2018 to April 2025, and one view each of 48 stretches where the map has no house, January 2019 to November 2026.",
+       "Of the 48 stretches 41 are really without a house. 7 have blue sheet iron or builder's boards, 8 a wall of blocks or stone, 7 a wire or iron fence, 19 trees, a hedge or bare ground. The shares in \"empty\" are 7 and 8 of the 48, since the rule sees all 48 as empty; a fence counts as open.",
+       "Huts and carts: about 6 on some 3 km of road in the 80 views, one of them a cloth seller under a black tarpaulin (6 December 2019, in \"huts\", its place good to about ten metres); most roads before offices have none.",
+       "guess: \"trade\" is that count, more on the smaller roads as elsewhere, because scatter_props.py has put 2,400 stalls into HITEC City already. \"heaps\" is low for the same reason: it has its own heaps of sand and refuse."],
+ "walls": [
+  ["plot", [-1878, -985], [-1956, -990]],
+  ["sheet", [-1375, -553], [-1331, -538]],
+  ["sheet", [-869, 108], [-853, 122]],
+  ["board", [-762, 1185], [-773, 1176]],
+  ["sheet", [-327, 1540], [-356, 1516]],
+  ["sheet", [1418, -436], [1406, -443]],
+  ["plot", [1638, -1484], [1660, -1481]],
+  ["plot", [922, -45], [939, -39]],
+  ["plot", [1425, -1860], [1438, -1860]],
+  ["open", [-1981, 1670], [-1905, 1687]],
+  ["open", [-1347, -2252], [-1333, -2249]],
+  ["open", [-1171, 2032], [-1147, 1958]],
+  ["open", [-565, 1349], [-597, 1322]],
+  ["open", [-389, -1358], [-386, -1372]],
+  ["open", [132, -2059], [121, -2027]],
+  ["open", [1200, -848], [1206, -865]],
+  ["open", [1303, -1054], [1291, -1022]],
+  ["open", [1380, -1269], [1354, -1195]],
+  ["open", [1433, -1419], [1408, -1346]],
+  ["open", [1553, 2279], [1567, 2279]],
+  ["open", [1743, 1550], [1796, 1504]]
+ ],
+ "huts": [["tarp_hut", 1427, -1402]],
+ "trade": {"primary": 0.1, "secondary": 0.2, "tertiary": 0.3},
+ "empty": {"sheet": 0.15, "plot": 0.17, "heaps": 0.3}
+}
