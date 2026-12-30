@@ -9,10 +9,12 @@ import json, os, sys, zlib
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from shapely import LineString, Polygon
-from geo import AREA, ROOT, TX0, TX1, TZ0, TZ1, Clock, heading, load_osm, way_xz
-from town import MEDIAN, Town, pillars, sample
+import shapely
+from shapely import LineString, Point, Polygon
+from geo import AREA, ROOT, TX0, TX1, TZ0, TZ1, WORLD, Clock, heading, load, load_osm, own, way_xz
+from town import MEDIAN, PLANTS, Town, pillars, sample
 from section import edges, roadside
+from section.planters import planters
 
 f = Path(ROOT, 'pipeline', AREA, 'streets.json'); KNOWN = json.loads(f.read_text()) if f.exists() else {}
 
@@ -31,10 +33,10 @@ def kept(key):
 def power(t):
     """Lattice towers and wires of the overhead power lines: OpenStreetMap's lines (a tower at every corner of the line) and those of "pylons". The model is one of 24 m with three pairs of arms;
     guess: towers of 220,000 volts and more are 1.35 times as large. A line that goes on next door ends at its last tower here.
-    A section whose towers are models of their own (`power.py`, src/landmarks/<id>-power) gets none from here."""
-    if Path(ROOT, 'src/landmarks', f'{AREA}-power', 'lines.json').exists(): return
-    L = [(way_xz(w), 1.35 if any(v.isdigit() and int(v) >= 200000 for v in w['tags'].get('voltage', '').split(';')) else 1.) for w in load_osm('lines') if w['type'] == 'way' and w.get('tags', {}).get('power') == 'line' and len(w.get('geometry') or []) > 1]
-    L += [(np.array(p, float), 1.) for p in KNOWN.get('pylons', [])]; n = 0
+    A section whose towers are models of their own (`power.py`, src/landmarks/<id>-power) gets only the smaller ones of 33,000 volts from here: {"p": [[x, z], ...], "k": size} in "pylons"."""
+    models = Path(ROOT, 'src/landmarks', f'{AREA}-power', 'lines.json').exists(); known = KNOWN.get('pylons', [])
+    L = [] if models else [(way_xz(w), 1.35 if any(v.isdigit() and int(v) >= 200000 for v in w['tags'].get('voltage', '').split(';')) else 1.) for w in load_osm('lines') if w['type'] == 'way' and w.get('tags', {}).get('power') == 'line' and len(w.get('geometry') or []) > 1]
+    L += [(np.array(p['p'] if isinstance(p, dict) else p, float), p['k'] if isinstance(p, dict) else 1.) for p in known if isinstance(p, dict) or not models]; n = 0
     for p, k in L:
         last = None
         for i, (x, z) in enumerate(p):
@@ -55,18 +57,46 @@ def power(t):
 
 
 def along(t):
-    """Trees seen all along a road, one row on each side of it or in its divider."""
+    """Trees seen all along a road (its name, or OpenStreetMap's number for one without a name), one row on each side of it or in its divider."""
     for kind, road, off, step, size, *where in KNOWN.get('along', []):
         n, done, low = 0, [], kind in ('hedge', 'ixora', 'duranta')      # clipped hedges stand in line and turn with the road
+        way = shapely.union_all([LineString(e['p']) for e in load('graph')['edges'] if road in e['ways']]).buffer(.5) if isinstance(road, int) else None
         for i in t.low:
             e, line = t.edges[i], t.lines[i]
-            if e['name'] != road or off < 0 and not e['oneway']: continue
+            if (e['name'] != road if way is None else not way.contains(line.interpolate(.5, normalized=True))) or off < 0 and not e['oneway']: continue
             for d in np.arange(t.rng.uniform(2, step), line.length - 3, step):
                 for side in ((-1,) if off < 0 else (1,) if e['oneway'] else (1, -1)):
                     x, z, h = sample(line, d + (0 if low else t.rng.uniform(-1, 1)), side * (e['w'] / 2 + abs(off)))
                     if where and not (where[0][0] < x < where[0][2] and where[0][1] < z < where[0][3]) or off < 0 and t.surface(x, z) not in MEDIAN or any((x - u) ** 2 + (z - v) ** 2 < (.8 * step) ** 2 for u, v in done[-400:]): continue
                     if t.plant(kind, x, z, size * (t.rng.uniform(.95, 1.05) if low else t.rng.uniform(.85, 1.15)), h if low else None, hand=True): n += 1; done.append((x, z))
         print(n, kind, 'along', road, flush=True)
+
+
+def floating(t):
+    """Beds of water hyacinth, with reeds in patches and at the shore, where MATS in facts.py has green ground on a lake (level.py)."""
+    n = 0
+    for p in getattr(own('facts'), 'MATS', {}).values():
+        shapely.prepare(p); x0, z0, x1, z1 = p.bounds; edge = p.boundary
+        for x in np.arange(x0, x1, 3.6):
+            for z in np.arange(z0, z1, 3.6):
+                u, v = x + t.rng.uniform(-1.7, 1.7), z + t.rng.uniform(-1.7, 1.7)
+                if not shapely.contains_xy(p, u, v): continue
+                k = np.sin(u * .043 + 1.3) * np.sin(v * .057) + .5 * np.sin(u * .11 - v * .09); tall = k > .8 or edge.distance(Point(u, v)) < 9 and t.rng.random() < .3
+                if (tall or t.rng.random() < .8) and t.plant('reeds' if tall else 'hyacinth', u, v, t.rng.uniform(.4, .75) if tall else t.rng.uniform(.9, 1.7), hand=True): n += 1
+    if n: print(n, 'floating plants and reeds', flush=True)
+
+
+def pots(t):
+    """Clay pots with shrubs and lamps with two arms on the median between the two halves of a flyover: POTS = {name of the road: (metres from one to the next, every how many-th is a lamp)} in facts.py. The median itself
+    comes from `median=1` in deck_more."""
+    for name, (step, lamp) in getattr(own('facts'), 'POTS', {}).items():
+        a, b = ([(p[0], p[2], p[1]) for p in d['pts']] for d in json.loads(Path(WORLD, 'decks.json').read_text()) if d['name'] == name); la, lb = LineString([p[:2] for p in a]), LineString([p[:2] for p in b]); n = [0, 0]
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(np.array(a)[:, :2], axis=0).T))]); mid = LineString([((q := la.interpolate(v)).x / 2 + (r := lb.interpolate(lb.project(q))).x / 2, q.y / 2 + r.y / 2) for v in np.arange(1, la.length, 3.)])
+        for k, v in enumerate(np.arange(2., mid.length - 1, step)):
+            x, z, h = sample(mid, v); y = float(np.interp(la.project(Point(x, z)), s, [p[2] for p in a])) + .3; n[k % lamp == lamp // 2] += 1
+            if k % lamp == lamp // 2: t.put('lamp_twin', x, y, z, h, tint=0)
+            else: t.lift[len(t.plants)] = y; t.plants.append((x, z, PLANTS['potcroton'][0], 0, float(t.rng.uniform(1.1, 1.5)), True))
+        print(name, '- pots on the median', n[0], 'lamps', n[1], flush=True)
 
 
 def grounds(t):
@@ -91,12 +121,12 @@ def main():
     t.clear += [Polygon(p) for p in KNOWN.get('lawns', [])]
     for kind, x, z, r in KNOWN.get('seen', []): t.seen(kind, x, z, r)
     power(t); roadside.seen(t)
-    t.transit(); edges.poles(t); t.streets(name_of(t)); roadside.walls(t); roadside.huts(t); t.write_props(); c('furniture')
+    t.transit(); planters(t); edges.poles(t); t.streets(name_of(t)); roadside.walls(t); roadside.huts(t); pots(t); t.write_props(); c('furniture')
     bare = [Polygon(p) for p in KNOWN.get('bare', [])]; t.clear += bare; t.bare += bare
     for k, x, z, s in KNOWN.get('trees', []): t.plant(k, x, z, s, hand=True) or print('   no room for the', k, x, z)
     for k, a, b, step, s in KNOWN.get('rows', []):
         l = LineString([a, b])
         for d in np.arange(1, l.length, step): low = k in ('hedge', 'ixora', 'duranta'); x, z, h = sample(l, d, 0 if low else t.rng.uniform(-.8, .8)); t.plant(k, x, z, s * (t.rng.uniform(.95, 1.05) if low else t.rng.uniform(.85, 1.15)), h if low else None, hand=True)      # clipped hedges stand in line
-    along(t); t.crowns(); edges.bushes(t); t.shores(); t.wild(20261213); t.write_plants(weeds + paved, len(weeds)); c('plants')
+    along(t); t.crowns(); edges.bushes(t); t.shores(); floating(t); t.wild(20261213); t.write_plants(weeds + paved, len(weeds)); c('plants')
 
 if __name__ == '__main__': main()

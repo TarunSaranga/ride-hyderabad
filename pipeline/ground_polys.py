@@ -111,6 +111,7 @@ def main():
     c = Clock(); L = load('level'); E, nodes, decks = L['edges'], L['nodes'], L['decks']; area = box(TX0, TZ0, TX1, TZ1); trial = os.environ.get('HYD_CUT')      # HYD_CUT=x0,z0,x1,z1: only this cut-out, for tests
     if trial: area = box(*map(float, trial.split(',')))
     at = lambda e: not (e['bridge'] or e['tunnel'] or e['emb'])
+    from deck_cross import widen; c('decks with a width of their own', widen(decks))
     ln = [LineString(e['p']) for e in E]; R = [i for i, e in enumerate(E) if at(e) and e['cls'] != 'foot']; RF = R + [i for i, e in enumerate(E) if at(e) and e['cls'] == 'foot' and not e['steps']]; etree = STRtree([ln[i] for i in RF])
     for d in decks:                                       # samples of a deck with a road straight below
         if d['kind'] in ('flyover', 'cable', 'ramp'):
@@ -147,20 +148,29 @@ def main():
             s = min(ln[i].length, hw[0] + 3.2 * r); stub.append((substring(ln[i], 0, s) if end == 0 else substring(ln[i], ln[i].length - s, ln[i].length)).buffer(E[i]['w'] / 2, cap_style='flat', quad_segs=2))
         u = unary_union(stub); f = u.buffer(r, quad_segs=5).buffer(-r, quad_segs=5).difference(u.buffer(-.05))
         f = f.intersection(o.buffer(hw[0] + 2.4 * r)); parts[k] += [p for p in polys(f) if p.area > .3]
-    # where a ramp lands, the road starts as wide as the ramp and narrows over 20 m
-    mouths = 0
+    # where a ramp lands, the road starts as wide as the ramp and narrows over 20 m, also when the map cuts these 20 m into several pieces
+    mouths = 0; LAND = .4      # metres between the deck's end and the ground of the map there; the ground is drawn up to the deck afterwards (trim_under in roads_profile.py)
+    def onward(node, o, seen=()):
+        """The road that goes on straightest and widest from a node: (edge, its line from there on, the node at its far end)."""
+        best = None
+        for i, end in inc.get(node, []):
+            if i in seen: continue
+            q = E[i]['p'] if end == 0 else E[i]['p'][::-1]; u = q[1] - q[0]; al = u @ o / max(np.hypot(*u), 1e-6)
+            if al > .7 and (best is None or E[i]['w'] * al > best[0]): best = (E[i]['w'] * al, i, q, E[i]['b' if end == 0 else 'a'])
+        return best and best[1:]
     for d in decks:
         if d['kind'] in ('metro', 'foot') or d['e'] is None: continue
         for key, k, m in (('a', 0, 1), ('b', -1, -2)):
-            if abs(d['y'][k] - d['gy'][k]) > .15: continue
-            o = d['p'][k] - d['p'][m]; o /= max(np.hypot(*o), 1e-6); best = None
-            for i, end in inc.get(d['e'][key], []):
-                q = E[i]['p'] if end == 0 else E[i]['p'][::-1]; u = q[1] - q[0]; al = u @ o / max(np.hypot(*u), 1e-6)
-                if al > .7 and (best is None or E[i]['w'] * al > best[0]): best = (E[i]['w'] * al, i, q)
-            if best is None: continue
-            _, i, q = best; sc = cum(q); L_ = min(20., sc[-1]); hw = E[i]['w'] / 2; nr = normals(q); st = np.concatenate([[0], np.linspace(min(3., L_ / 2), L_, 5)]); wd = np.maximum(np.interp(st, [0, min(3., L_ / 2), max(L_, .1)], [d['w'] / 2, d['w'] / 2, hw if L_ > 15 else d['w'] / 2]), hw)
+            if abs(d['y'][k] - d['gy'][k]) > LAND: continue
+            o = d['p'][k] - d['p'][m]; o /= max(np.hypot(*o), 1e-6); way = []; node, u = d['e'][key], o; L_ = 0
+            while L_ < 20 and len(way) < 6 and (r := onward(node, u, [w[0] for w in way])):
+                way.append(r); node = r[2]; L_ += cum(r[1])[-1]; u = r[1][-1] - r[1][-2]; u = u / max(np.hypot(*u), 1e-6)
+            if not way: continue
+            q = np.concatenate([way[0][1], *(w[1][1:] for w in way[1:])]); q = q[np.concatenate([[True], np.hypot(*np.diff(q, axis=0).T) > 1e-3])]; to = np.cumsum([cum(w[1])[-1] for w in way]); sc = cum(q); L_ = min(20., sc[-1]); nr = normals(q)
+            st = np.concatenate([[0], np.unique([*np.linspace(min(3., L_ / 2), L_, 5), *to[to < L_ - .5]])]); hw = np.array([E[way[min(int(np.searchsorted(to, s)), len(way) - 1)][0]]['w'] / 2 for s in st])
+            wd = np.maximum(d['w'] / 2 + (hw - d['w'] / 2) * (np.clip((st - 3) / (L_ - 3), 0, 1) if L_ > 15 else 0), hw)
             c_ = np.stack([np.interp(st, sc, q[:, 0]), np.interp(st, sc, q[:, 1])], 1); n_ = np.stack([np.interp(st, sc, nr[:, 0]), np.interp(st, sc, nr[:, 1])], 1); n0 = np.array([o[1], -o[0]]); n0 = n0 if n0 @ n_[0] > 0 else -n0; back = d['p'][k] - o * .9
-            g = Polygon([back + n0 * d['w'] / 2, d['p'][k] + n0 * d['w'] / 2, *(c_ + n_ * wd[:, None])[1:], *(c_ - n_ * wd[:, None])[1:][::-1], d['p'][k] - n0 * d['w'] / 2, back - n0 * d['w'] / 2]); parts[kind(E[i])].append(g if g.is_valid else g.buffer(0)); mouths += 1
+            g = Polygon([back + n0 * d['w'] / 2, d['p'][k] + n0 * d['w'] / 2, *(c_ + n_ * wd[:, None])[1:], *(c_ - n_ * wd[:, None])[1:][::-1], d['p'][k] - n0 * d['w'] / 2, back - n0 * d['w'] / 2]); parts[kind(E[way[0][0]])].append(g if g.is_valid else g.buffer(0)); mouths += 1
     c('ramp mouths widened', mouths)
     if OWN:
         T_ = tapers(E, nodes, inc, ln)

@@ -1,0 +1,68 @@
+{
+ "id": "abhaya-anjaneya-temple",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Name on the board, in Telugu: Sri Abhaya Anjaneya Swamy Devalayam",
+   "value": 1,
+   "evidence": "counted",
+   "source": "Mapillary 1716078445666029 and 591309916907814, 13 June 2025, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Outlines of the temple and of the shed beside it",
+   "value": [
+    [
+     18.2,
+     9.3
+    ],
+    [
+     21.7,
+     5.5
+    ]
+   ],
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Overture Maps vc118c79c4c and v489c33a916"
+  },
+  {
+   "what": "Highest point",
+   "value": 8,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the picture, with the width of the front as the scale (7.7 m), and Open Buildings 2023 (7.5 m)"
+  },
+  {
+   "what": "Porch under blue sheet iron on orange posts, ledge of coloured waves, niche under a ribbed dome, two discs, four small towers, pillar, open shed to the south",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "Mapillary 1716078445666029 and 591309916907814, 13 June 2025, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Figures, everything behind the porch, the back",
+   "value": "simple shapes",
+   "evidence": "guess"
+  },
+  {
+   "what": "Shrine with a white cone at High Tension Line Road (second place in the same folder): cone with ribs and gold tip over a green roof, behind a wall",
+   "value": 1,
+   "evidence": "counted",
+   "source": "Mapillary 1235239678181389, 13 June 2025, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Its place and size",
+   "value": [
+    -1636,
+    -7761
+   ],
+   "unit": "m",
+   "evidence": "guess",
+   "source": "direction from that one picture, the distance from the size of the autorickshaws before the wall"
+  }
+ ],
+ "unknown": [
+  "age of the temple",
+  "the flood-lights at night"
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "idpl-footbridge",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "A foot bridge of the HMDA with two lift towers and roofed stairs stands over the main road at the IDPL crossing",
+   "value": 1,
+   "evidence": "counted",
+   "source": "1515123929, 1515123993, 1515124025, 1515124041, KartaView, 11 June 2022, CC BY-SA 4.0, looked at only; being built on Mapillary 475183433753081, February 2021"
+  },
+  {
+   "what": "Lattice deck in blue grey steel, dark grey roof, no pier on the divider; towers in light grey sheets with dark joints, letters \"hmda\" near the top",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "the same pictures"
+  },
+  {
+   "what": "Room under the deck, height of the deck, height of the towers",
+   "value": [
+    5.8,
+    2.9,
+    12.9
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same pictures, with the width of the carriageway as the scale"
+  },
+  {
+   "what": "Place across the road",
+   "value": [
+    7128.4,
+    -5437.2
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "crossing of the lines of sight of four pictures; good to about 4 m"
+  },
+  {
+   "what": "Stairs: two flights to the north on both sides",
+   "value": "as drawn",
+   "evidence": "estimated",
+   "source": "1515124041 shows those in the west; guess: the eastern ones"
+  },
+  {
+   "what": "Doors, lights, signs at the lifts",
+   "value": "as drawn",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "what the stairs look like from behind"
+ ]
+}

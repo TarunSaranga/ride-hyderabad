@@ -6,7 +6,7 @@ from geo import *
 from ground_kerbs import FLYOVER
 import sys, re, gzip, subprocess
 HELP = {'terrain_dem': ['terrain_laser'], 'roads_graph': ['roads_local', 'ground_sattva', 'ground_mindspace', 'ground_kcroad'], 'roads_profile': ['ground_sattva', 'ground_mindspace', 'ground_podium', 'ground_inorbit', 'ground_kcroad', 'ground_pits', 'terrain_laser'],
-        'ground_polys': ['ground_kerbs', 'ground_inorbit', 'ground_mindspace', 'ground_kcroad'], 'ground_paint': ['ground_kcroad'], 'ground_mesh': ['ground_kerbs']}      # modules a stage imports
+        'ground_polys': ['deck_cross', 'ground_kerbs', 'ground_inorbit', 'ground_mindspace', 'ground_kcroad'], 'ground_paint': ['ground_kcroad'], 'ground_mesh': ['ground_kerbs']}      # modules a stage imports
 STAGES = [('terrain_dem', 'dem', []), ('roads_graph', 'graph', []), ('roads_profile', 'level', ['dem', 'graph']), ('ground_polys', 'polys', ['level']), ('ground_paint', 'paint', ['level', 'polys_src']), ('ground_mesh', 'mesh_stats', ['polys_src', 'paint'])]
 SURF = surfaces()
 
@@ -71,11 +71,11 @@ def tables():
         bounds = water_boxes([w for w in L['water'] if not w.get('given') and not w['poly'].is_empty])
         heights['waters'] = bounds
     dump('height.json', heights)
-    W = []
+    W = []; mats = getattr(own('facts'), 'MATS', {}) if AREA != 'hitec' else {}      # lakes with beds of floating plants: no mud there (shores in src/ground/index.ts)
     for w in L['water']:
         if w.get('given'): continue
         g = w['poly'].simplify(.3)
-        for q in getattr(g, 'geoms', [g]): W.append({'name': w['name'], 'y': w['y'], 'rings': [[[r2(x), r2(z)] for x, z in r.coords[:-1]] for r in [q.exterior, *q.interiors]], **behind(q, w['y'], L['h'])})      # one entry a pond: the first ring is its shore, the others are islands
+        for q in getattr(g, 'geoms', [g]): W.append({'name': w['name'], 'y': w['y'], 'rings': [[[r2(x), r2(z)] for x, z in r.coords[:-1]] for r in [q.exterior, *q.interiors]], **behind(q, w['y'], L['h']), **({'mats': 1} if w['name'] in mats else {})})      # one entry a pond: the first ring is its shore, the others are islands
     dump('water.json', W)
     E, nodes = L['edges'], L['nodes']; keep = [i for i, e in enumerate(E) if not e['out']]; ei = {i: k for k, i in enumerate(keep)}; ni, N, ny = {}, [], {}
     for i in keep:
@@ -84,15 +84,15 @@ def tables():
             n = e[k]
             if n not in ni: ni[n] = len(N); N.append([r2(e['p'][q][0]), r2(e['p'][q][1]), nodes[n][2]]); ny[n] = float(e['y'][q])
             elif abs(ny[n] - e['y'][q]) > .02: print('    node height mismatch', nodes[n][:2], ny[n], e['y'][q], e['name'])
-    order = {v: k for k, v in ni.items()}; out = []; EDGE = getattr(None if AREA == 'hitec' else own('local'), 'edges', None); old = lambda e: bool(EDGE and EDGE.old(e))
+    order = {v: k for k, v in ni.items()}; out = []; ROAD = getattr(own('facts'), 'road_more', None); EDGE = getattr(None if AREA == 'hitec' else own('local'), 'edges', None); old = lambda e: bool(EDGE and EDGE.old(e))
     for i in keep:
         e = E[i]; s = 'dirt' if e['surf'] == 'dirt' else 'concrete' if e['surf'] == 'concrete' else 'path' if e['cls'] == 'foot' else 'asphalt_old' if (e['cls'] in ('residential', 'service') or old(e)) and not e['bridge'] else 'asphalt'
         o = dict(a=ni[e['a']], b=ni[e['b']], pts=[[r2(x), r2(y), r2(z)] for (x, z), y in zip(e['p'], e['y'])], w=round(e['w'], 1), lanes=e['lanes'], oneway=bool(e['oneway']), cls=e['cls'], name=e['name'], layer=e['layer'], bridge=bool(e['bridge'] or e['emb']), tunnel=bool(e['tunnel']), kmh=e['kmh'], surf=SURF[s][0])
         if e['steps']: o['steps'] = True
         if e.get('park'): o['park'] = e['park']      # width of the strip for parked cars along the left edge, inside w
+        if ROAD: ROAD(o)      # what an area knows of a road's cross-section, for the traffic; the ground keeps its width
         out.append(o)
-    dump('roads.json', {'nodes': [[n[0], r2(ny[order[k]]), n[1], n[2]] for k, n in enumerate(N)], 'edges': out})
-    D = []; names = deck_ids(P['decks']); MORE = getattr(own('facts'), 'deck_more', None)      # what an area knows of the cross-section of a deck
+    D = []; names = deck_ids(P['decks']); from deck_cross import cross      # what this area and the one next door know of the cross-section of a deck
     from ground_polys import deck_holes
     past = lambda d: d['e'] is not None and d['e'].get('out') and any(a['id'] != AREA and a['box'][0] < d['p'][len(d['p']) // 2][0] < a['box'][2] and a['box'][1] < d['p'][len(d['p']) // 2][1] < a['box'][3] for a in AREAS['areas'])      # a stub past our border, where another area has the whole deck
     names = [i for i, d in zip(names, P['decks']) if not past(d)]; P['decks'] = [d for d in P['decks'] if not past(d)]
@@ -106,7 +106,8 @@ def tables():
             first, then = (w_, e_) if q[0, 0] < 488 else (e_, w_); o['surf'] = first; o['surfs'] = [[0, first], [round(float(at), 1), then]]
         if o['id'] in FLYOVER: o['paint'] = 2      # green and white, see ground_kerbs.py
         if d['fill']: o['fill'] = d['fill']
-        if MORE: MORE(o)
+        side = cross(o)
+        if side and 'edge' in o: out[o['edge']].update(w=side[0], lanes=side[1])
         if d['cover']: o['cover'] = [[round(a, 2), round(b, 2)] for a, b in d['cover']]
         D.append(o)
     # where exactly two decks meet, both get half a metre of the same heading, so that their square ends touch along one line
@@ -123,6 +124,7 @@ def tables():
         m /= l
         for (k, q), sg in zip(L_, (1, -1)):
             p = D[k]['pts']; J = p[q]; nx = p[1 if q == 0 else -2]; w = .5 / max(math.hypot(nx[0] - J[0], nx[2] - J[2]), .6); new = [round(J[0] + sg * m[0] * .5, 3), round(J[1] + (nx[1] - J[1]) * w, 3), round(J[2] + sg * m[1] * .5, 3)]; p.insert(1 if q == 0 else len(p) - 1, new)
+    dump('roads.json', {'nodes': [[n[0], r2(ny[order[k]]), n[1], n[2]] for k, n in enumerate(N)], 'edges': out})
     dump('decks.json', D)
     B = load('paint')['bumps'] if os.path.exists(f'{BUILD}/paint.pkl') else []
     if AREA not in ('hitec', 'miyapur', 'kondapur'): B = [b for b in B if not any(q[0] <= b[0] <= q[2] and q[1] <= b[1] <= q[3] for q in map(borders, (a for a in AREAS['areas'] if a['id'] != AREA)))]      # those of a neighbour stand in its own table

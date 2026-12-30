@@ -2,7 +2,7 @@
 // Company names stand where the map has them, in plain lettering; colours of the bands by eye, no logos.
 // Heights, island and pump numbers, offices, boards: guess, by the usual Indian forecourt, except where `src` names a source.
 export type P = readonly [number, number]
-export type Brand = 'HP' | 'IOC' | 'BP'
+export type Brand = 'HP' | 'IOC' | 'BP' | 'ESSAR'
 export interface Office { /** middle, along the front and towards the road */ u: number; v: number; w: number; d: number }
 export interface Station {
   id: string; brand: Brand; /** middle of the canopy */ x: number; z: number; /** compass direction the front looks to: the road */ f: number
@@ -13,7 +13,7 @@ export interface Station {
   /** how far the concrete goes from the middle of the canopy: along the front to both sides, towards the road, to the back */ slab?: readonly [number, number, number]
   src: string
 }
-/** Stations that stand near each other share one mesh: nine groups, nine draws. */
+/** Stations that stand near each other share one mesh. */
 export const GROUPS: readonly { id: string; name: string; at: P; r: number; list: readonly Station[] }[] = [
   { id: 'fuel-west', name: 'HP station, Hitech City Road west', at: [-1853, 33], r: 32, list: [
     { id: 'w356223445', brand: 'HP', x: -1852.9, z: 33.5, f: 218, L: 12, W: 20.4, rows: 2, isl: 7.6, shift: 3, pumps: 1, office: { u: 0, v: -6.2, w: 5.4, d: 2.8 }, slab: [13, 14, 13], board: [-1863.5, 46.2], air: [-1850.6, 20.0], src: 'outline w356223445' }] },
@@ -37,12 +37,49 @@ export const GROUPS: readonly { id: string; name: string; at: P; r: number; list
     { id: 'n11770993370', brand: 'HP', x: 138.2, z: -2281, f: 95, L: 13, W: 10, rows: 1, isl: 7.4, pumps: 2, office: { u: 2, v: -12, w: 7, d: 4 }, median: [149.3, -2281.3], board: [159.1, -2279.2], air: [131.8, -2288.1], src: 'node 11770993370 and its lane loop; guess: canopy' },
     { id: 'w769186091', brand: 'IOC', x: 229, z: -2353, f: 272, L: 12, W: 22, rows: 2, isl: 9, pumps: 1, office: { u: 0, v: -19.5, w: 8, d: 4.6 }, slab: [7.4, 14, 26], board: [201.0, -2354.0], air: [241.3, -2346.6], src: 'plot 769186091; guess: canopy' }] },
   { id: 'fuel-ameenpur', name: 'HP station, Ameenpur Road', at: [-6812, -8617], r: 45, list: [
-    { id: 'vee82608e75', brand: 'HP', x: -6815.9, z: -8617.7, f: 98.2, L: 10.4, W: 24, rows: 1, segs: 2, isl: 7, pumps: 1, slab: [13, 26, 24], board: [-6800.7, -8614.6], median: [-6811, -8616.5], air: [-6822.6, -8626.9], src: 'price board on Mapillary, 11 February 2020, sequence ocsf; its place from four pictures, 2 m; guess: the outline vee82608e75 beside it is the canopy' }] },
+    { id: 'vee82608e75', brand: 'HP', x: -6815.9, z: -8617.7, f: 98.2, L: 10.4, W: 24, rows: 1, segs: 2, isl: 7, pumps: 1, slab: [13, 26, 24], board: [-6800.7, -8614.6], median: [-6811, -8616.5], air: [-6822.5, -8626.3], src: 'price board on Mapillary, 11 February 2020, sequence ocsf; its place from four pictures, 2 m; guess: the outline vee82608e75 beside it is the canopy' }] },
+  { id: 'fuel-kokapet', name: 'Indian Oil station, Shankarpalli Road', at: [-5780, 5530], r: 24, list: [
+    { id: 'w356011466', brand: 'IOC', x: -5779.8, z: 5529.7, f: 225.4, L: 14.5, W: 16.6, rows: 2, isl: 8, pumps: 1, slab: [12, 16, 13], board: [-5797.5, 5543.5], src: 'node 13299230990, roof outline w356011466 (6.7 m in the height map); price board seen on Mapillary, 3 December 2026, its place +-10 m; guess: pumps' }] },
+  { id: 'fuel-gandipet-road', name: 'HP station, Gandipet Road', at: [-4402, 5590], r: 30, list: [
+    { id: 'w1233641190', brand: 'HP', x: -4402.5, z: 5590, f: 344.3, L: 14, W: 18, rows: 2, isl: 9, pumps: 1, office: { u: 0, v: -11.6, w: 7, d: 3 }, slab: [12, 22, 15], board: [-4406, 5568], src: 'plot 1233641190 and its lane loop; roof of about 16 x 20 m on the satellite picture of 13 December 2026; guess: canopy, office, board' }] },
   { id: 'fuel-kphb', name: 'Petrol stations on NH 65, KPHB', at: [1015, -6572], r: 455, list: [
     { id: 'w341121684', brand: 'IOC', x: 603.7, z: -6673.8, f: 6.5, L: 20.2, W: 12.5, top: 42.6, rows: 1, segs: 2, isl: 7, pumps: 1, office: { u: 0, v: -10.4, w: 18, d: 6.4 }, slab: [13, 9, 8], board: [592.7, -6683.9], air: [612.5, -6665.5], src: 'outline w341121684; front edge, height and price board solved on Mapillary 225398735652772, 238683291362014, 2983977225257022 (7 December 2019), +-0.5 m; guess: pumps, office' },
     { id: 's1423x-6471', brand: 'BP', x: 1427, z: -6473, f: 197, L: 20, W: 14, rows: 2, isl: 8, pumps: 1, slab: [13, 12, 9], board: [1404, -6452], air: [1436.5, -6464.5], src: 'node 13073959951, roof in the height raster (7.5 m); price board on Mapillary 304220371113511 and 864158564441576 (3 February 2019), +-5 m; guess: canopy' }] },
+  { id: 'fuel-miyapur-depot', name: 'HP station at the bus depots, Miyapur', at: [-2366, -8323], r: 34, list: [
+    { id: 'v2682abe69d', brand: 'HP', x: -2366.2, z: -8322.8, f: 82, L: 11.5, W: 8.3, rows: 1, isl: 7, pumps: 2, slab: [9, 9, 8], board: [-2352.2, -8317.3], air: [-2371.5, -8315], src: 'node 8386169031; guess: the outline v2682abe69d of 4.7 m beside it is the canopy' }] },
+  { id: 'fuel-nizampet', name: 'Indian Oil, Nizampet Road', at: [-850, -9356], r: 34, list: [
+    { id: 'w355726363', brand: 'IOC', x: -851.8, z: -9358.3, f: 274, L: 12.6, W: 8.6, rows: 1, isl: 7.5, pumps: 2, slab: [8, 8, 7], board: [-859.5, -9343.5], air: [-846.6, -9366.5], src: 'node 9887289842 and its lane loop, outline w355726363; place and size from the height map of 2023 (5.5 m)' }] },
+  { id: 'fuel-bachupally', name: 'Indian Oil, Bachupally Road', at: [-2934, -10206], r: 40, list: [
+    { id: 'g-2936_-10207', brand: 'IOC', x: -2936.3, z: -10207.4, f: 116.5, L: 13, W: 23, rows: 2, isl: 8, pumps: 1, office: { u: -15, v: -9, w: 9, d: 5 }, slab: [19.5, 17, 14], board: [-2908.5, -10211], air: [-2941, -10216], src: 'node 13189937439 and its lane loop; canopy in the height map of 2023 (22 by 13 m, 6 m); orange band with the name, tall board and white office on Mapillary 478031303410550 and 3954414391294735, 4 September 2018; guess: pumps' }] },
   { id: 'fuel-golconda', name: 'Petrol station on Chevella Road, Langar Houz', at: [2982, 7152], r: 30, list: [
     { id: 'n9914734117', brand: 'BP', x: 2982.5, z: 7153.5, f: 183, L: 24, W: 14, rows: 2, isl: 9, pumps: 2, office: { u: 1, v: -13, w: 18, d: 6 }, slab: [15, 16, 17], board: [2999, 7170], air: [2968.5, 7160], src: 'node 9914734117, yard way 1431091471, roof traced from the height raster (7.4 m); four Mapillary photos of June and July 2020, looked at only: blue and yellow canopy with gables, price board at its east end, a sandwich shop behind; guess: islands, pumps' }] },
+  { id: 'fuel-moosapet', name: 'Petrol stations on NH 65, Moosapet and Balanagar', at: [4205, -4110], r: 670, list: [
+    { id: 'n11770993375', brand: 'HP', x: 3736.6, z: -4544.2, f: 39, L: 13.4, W: 13.3, rows: 2, isl: 8, pumps: 1, slab: [13, 12, 9], board: [3751, -4554.5], air: [3741.5, -4534.8], src: 'node 11770993375 and its lanes; canopy in the height raster of 2023, +-2 m' },
+    { id: 'w356176890', brand: 'BP', x: 4018.6, z: -4328.2, f: 32, L: 11.5, W: 27, rows: 1, segs: 2, isl: 8, pumps: 1, slab: [12, 16, 16], board: [4039.5, -4340.5], air: [4014, -4345.5], src: 'node 11770993372 and its lanes; canopy in the height raster of 2023, +-2 m; seen on Mapillary 2408078413264401 (November 2026)' },
+    { id: 'n11774401371', brand: 'HP', x: 4439.6, z: -3894.4, f: 72, L: 12.3, W: 19.6, rows: 1, segs: 2, isl: 7, pumps: 1, office: { u: 0, v: -13.2, w: 9, d: 5 }, slab: [13, 13, 11], board: [4455.3, -3899.2], air: [4433, -3884], src: 'node 11774401371 and its lane; canopy in the height raster of 2023, +-2 m; seen on Mapillary 549779789338969 (September 2018)' },
+    { id: 'w356453711', brand: 'BP', x: 4674.7, z: -3665.8, f: 222, L: 13, W: 14.5, rows: 2, isl: 8, pumps: 2, slab: [15, 14, 11], board: [4672.5, -3646.5], air: [4665.8, -3674.7], src: 'outline w356453711; seen on Mapillary 744008098569596 and 1750169515873083 (July 2025)' }] },
+  // Lingampally: outlines are roofs of OpenStreetMap, tops from the height raster (seven canopies, six looked at on photographs of 2018 to 2025; the station at (-6637, -6265) shows no roof in the raster of 2023 and is left out).
+  { id: 'fuel-nallagandla-road', name: 'Petrol stations on Nallagandla Road, Lingampally', at: [-6948, -4565], r: 262, list: [
+    { id: 'w1032026208', brand: 'HP', x: -7158, z: -4595.2, f: 7.2, L: 11.1, W: 22, rows: 1, segs: 2, isl: 7, pumps: 1, office: { u: 0, v: -14.4, w: 8, d: 4.4 }, slab: [13, 19, 17], board: [-7147.5, -4614.5], air: [-7150.5, -4584], src: 'outline w1032026208; price board from Mapillary 215761573387751, 470905060873663 (3 September 2018) and 2021829621326835 (7 September 2018), 2 m; guess: pumps, office' },
+    { id: 'w1032026209', brand: 'HP', x: -6740.1, z: -4518.2, f: 2.2, L: 31.8, W: 11, rows: 1, segs: 2, isl: 9, pumps: 2, slab: [19, 14, 8], board: [-6717.5, -4524], air: [-6758.5, -4513], src: 'outline w1032026209; price board from Mapillary 491868525346090 (15 September 2018), direction only; guess: pumps' },
+    { id: 'w416846866', brand: 'IOC', x: -6835.7, z: -4572.3, f: 4.2, L: 17.8, W: 23.6, top: 11.8, rows: 2, segs: 1, isl: 9, pumps: 1, office: { u: 0, v: -16, w: 9, d: 4.6 }, slab: [14, 15, 19], board: [-6849.6, -4588.2], air: [-6824, -4561], src: 'outline w416846866; price board from Mapillary 794824967895797, 327325758743527 (3 September 2018), 562973718018939 (7 September 2018), 2 m; guess: pumps, office' }] },
+  { id: 'fuel-nallagandla-west', name: 'IndianOil station, Nallagandla', at: [-7847, -4320], r: 48, list: [
+    { id: 'w1592330534', brand: 'IOC', x: -7848.4, z: -4318.6, f: 265.5, L: 12, W: 15, top: 15.9, rows: 1, segs: 2, isl: 5, pumps: 1, slab: [12, 22, 9], board: [-7864.6, -4328.6], air: [-7841, -4311], src: 'outline w1592330534, its wide part; no photograph: guess: brand from the map node, board, pumps' }] },
+  { id: 'fuel-bhel', name: 'IndianOil station at the BHEL junction', at: [-7946, -7325], r: 48, list: [
+    { id: 'w339788062', brand: 'IOC', x: -7946.4, z: -7324.6, f: 31.4, L: 18, W: 18, rows: 2, isl: 11, pumps: 2, office: { u: -5, v: -13, w: 8, d: 4.4 }, slab: [14, 13, 16], board: [-7954.5, -7338.5], air: [-7932.5, -7322], src: 'outline w339788062; price board from Mapillary 219067176225460 (7 September 2018), 319408399710770 (28 December 2019) and 512442673237924 (4 December 2019), 3 m; guess: pumps, office' }] },
+  { id: 'fuel-gulmohar', name: 'Bharat Petroleum station, Old Bombay Road', at: [-6708, -5254], r: 48, list: [
+    { id: 'w356156607', brand: 'BP', x: -6708.9, z: -5254.4, f: 83.6, L: 14.2, W: 22.5, top: 3.4, rows: 2, isl: 9, pumps: 1, slab: [12, 21, 14], board: [-6691, -5251], air: [-6716, -5243.5], src: 'outline w356156607; blue and yellow roof and the price board on Mapillary 301926554721718 (15 September 2018), direction only; guess: pumps' }] },
+  { id: 'fuel-taranagar', name: 'Essar station, Taranagar', at: [-6958, -5846], r: 40, list: [
+    { id: 'w356010201', brand: 'ESSAR', x: -6957.5, z: -5846, f: 194, L: 8.5, W: 20, top: 0.6, rows: 1, segs: 2, isl: 4.4, shift: 2.5, pumps: 1, slab: [9, 15, 11], board: [-6965.7, -5836.6], air: [-6951, -5852], src: 'red and white canopy, price board and barriers on Mapillary 1247243067012102, 1436244347538002 and 1718967472025327 (7 April 2025), board to 1 m; canopy as a strip of 4 to 5 m in the height raster; the mapped lane passes between the two islands; guess: pumps' }] },
+  { id: 'fuel-tolichowki', name: 'HP station, Old Bombay Highway, Tolichowki', at: [4309, 4551], r: 34, list: [
+    { id: 'w357439578', brand: 'HP', x: 4310, z: 4549.1, f: 209.5, L: 15.2, W: 24, rows: 2, isl: 8, pumps: 1, slab: [8.2, 16.5, 12.5], board: [4295, 4560.2], air: [4320.8, 4551], src: 'node 2710628568 and outline w357439578 as the canopy; blue band, tall board beside the shops, open side to the highway on Mapillary 928998317899570 and 4004048403004615 (June and July 2020)' }] },
+  { id: 'fuel-neknampur', name: 'Petrol stations on Gandipet Road', at: [-1730, 6270], r: 590, list: [
+    { id: 'v3ec622ee4c', brand: 'HP', x: -2181.5, z: 5947, f: 206, L: 11.1, W: 32.7, rows: 1, segs: 2, isl: 10, pumps: 2, slab: [12, 34, 20], board: [-2179, 5969.2], air: [-2194.5, 5958], src: 'outline v3ec622ee4c is the canopy: both its front corners fit on Mapillary 2826377547628146 and 154605399951902 (13 June 2020); price board on the same photos, +-5 m' },
+    { id: 'vba5617f5b1', brand: 'BP', x: -1748.3, z: 6314.3, f: 33.5, L: 13.9, W: 24, rows: 2, isl: 10, pumps: 2, slab: [18, 34, 14], board: [-1752.5, 6281], air: [-1737.5, 6301], src: 'outline vba5617f5b1 is the canopy; price board on Mapillary 984175785672933 (13 June 2020), +-4 m' },
+    { id: 'v41c900ab37', brand: 'BP', x: -1277.4, z: 6562.6, f: 212, L: 14, W: 27, rows: 2, isl: 10, pumps: 2, slab: [13, 30, 15], board: [-1287, 6584], air: [-1291, 6577], src: 'outline v41c900ab37 is the canopy: its corners fit on Mapillary 241814527730412 and 745618409450409 (13 June 2020); guess: the price board' }] },
+  { id: 'fuel-idpl', name: 'Petrol stations at the IDPL crossing', at: [7155, -5550], r: 60, list: [
+    { id: 'w355953349', brand: 'IOC', x: 7180.8, z: -5541.6, f: 284.1, L: 20.6, W: 14.5, rows: 2, isl: 9, pumps: 2, office: { u: 15, v: -1, w: 7.6, d: 11 }, slab: [19, 13, 11], board: [7178.6, -5560.5], air: [7171.8, -5532.6], src: 'node 7465741949, outline w355953349, roof in the height raster of 2023 (4 to 5 m); orange band with the name, white office at the southern end on KartaView 397579274 and 397578990 (28 April 2019), tall board in the north on Mapillary 1441615572898483 (7 February 2021); guess: islands, pumps' },
+    { id: 'w355954513', brand: 'IOC', x: 7131.5, z: -5562.6, f: 104.8, L: 21, W: 17, rows: 2, isl: 9, pumps: 2, office: { u: 0, v: -11.6, w: 11, d: 4 }, slab: [11.5, 14, 13.5], board: [7119.5, -5559.5], air: [7122.5, -5572], src: 'node 7465741950, outline w355954513; roof, two rows of pillars, office with an orange band and the tall board beside the side road on KartaView 397580034 and 397578826 (28 April 2019) and 1515124169 (11 June 2022); guess: islands, pumps' }] }
 ]
 export const ALL: readonly Station[] = GROUPS.flatMap(g => g.list)
 /** Full name for the front of the canopy (the short one is the key, as the map and addresses in it write it), main band, second band, letters. */
@@ -50,6 +87,7 @@ export const BRAND: Record<Brand, { name: string; main: number; second: number; 
   HP: { name: 'HP', main: 0x1c3f94, second: 0xd3232a, ink: 0xf2f3f3 },
   IOC: { name: 'INDIAN OIL', main: 0xe9601f, second: 0x1b2a63, ink: 0xf2f3f3 },
   BP: { name: 'BHARAT PETROLEUM', main: 0xf2c31b, second: 0x1a5ba6, ink: 0x173f7d },
+  ESSAR: { name: 'ESSAR', main: 0xc92a2f, second: 0xdcdedd, ink: 0xf2f3f3 },
 }
 /** World place of a point of a station: u along the front (to the right for one who looks at it), v towards the road. */
 export const spot = (s: Station, u: number, v: number): [number, number] => { const a = s.f * Math.PI / 180, sx = Math.sin(a), sz = -Math.cos(a); return [s.x + sz * u + sx * v, s.z - sx * u + sz * v] }

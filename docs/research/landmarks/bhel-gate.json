@@ -1,0 +1,58 @@
+{
+  "id": "bhel-gate",
+  "iouGate": false,
+  "osm": [],
+  "parts": [
+    "bhel-gate",
+    "bhel-statue",
+    "bhel-board"
+  ],
+  "facts": [
+    {
+      "what": "Place of the gate",
+      "value": "middle at (-7191.7, -6280.3), looking east-north-east at the crossing; +-1 m",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 228040712423074, 7 February 2021: worked out with the camera that Mapillary solved"
+    },
+    {
+      "what": "Four columns",
+      "value": "30.7 m from the first to the last, 5.6 m and 7.3 m high; +-0.5 m",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 228040712423074"
+    },
+    {
+      "what": "Three beams with letters in Telugu, English and Hindi",
+      "value": "salmon columns, cream beams, dark blue letters",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 228040712423074"
+    },
+    {
+      "what": "Guard house between the two ways, a lawn behind a wall in yellow and black",
+      "value": "form and place",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 228040712423074"
+    },
+    {
+      "what": "Golden statue of a woman with a raised arm on the round island",
+      "value": "2.8 m high on a base of 2.5 m",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 1124974464580739, 15 September 2018"
+    },
+    {
+      "what": "The company's board on a frame of steel",
+      "value": "10.4 x 6 m, its lower edge 12.8 m above the ground",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 1124974464580739, 1009896480685562"
+    },
+    {
+      "what": "Depth of the beams and back of the gate",
+      "value": "the same as the front, without letters",
+      "evidence": "guess"
+    }
+  ],
+  "unknown": [
+    "whom the statue shows",
+    "whether gate, board and statue were moved for the BHEL Flyover, opened on 5 May 2025: the photographs are older",
+    "the back of the gate"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+ "_": "Read by eye on Mapillary's street photos of 13 June 2020 (CC BY-SA 4.0, looked at only). x, z: the wall behind the board, good to 3 m. Telugu: written from the English name by sound. guess: shops change.",
+ "boards": [
+  {
+   "id": "w356513319",
+   "x": -2150,
+   "z": 6024,
+   "name": "Uttari",
+   "te": "ఉత్తరి",
+   "kind": "amenity=restaurant",
+   "floor": 1,
+   "wide": 6,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w356513319",
+   "x": -2141,
+   "z": 6029,
+   "name": "Poddar Plywood & Hardware",
+   "te": "పొద్దార్ ప్లైవుడ్ & హార్డ్‌వేర్",
+   "kind": "shop=hardware",
+   "floor": 0,
+   "wide": 9,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w356511927",
+   "x": -2140,
+   "z": 5984,
+   "name": "Landmark",
+   "te": "ల్యాండ్‌మార్క్",
+   "kind": "office=yes",
+   "floor": 5,
+   "wide": 8,
+   "colors": [
+    "white",
+    "brown"
+   ],
+   "seen": "2020-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w356512955",
+   "x": -2160,
+   "z": 5986,
+   "name": "KVMR Pride Gardens",
+   "te": "కె.వి.ఎం.ఆర్ ప్రైడ్ గార్డెన్స్",
+   "kind": "amenity=events_venue",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "blue",
+    "yellow"
+   ],
+   "seen": "2020-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w356513220",
+   "x": -2023,
+   "z": 6059,
+   "name": "Ambica Ispat",
+   "te": "అంబికా ఇస్పాత్",
+   "kind": "shop=hardware",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "yellow",
+    "green"
+   ],
+   "seen": "2020-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w356512365",
+   "x": -1703,
+   "z": 6313,
+   "name": "M.S. Royal Function Hall",
+   "te": "ఎం.ఎస్. రాయల్ ఫంక్షన్ హాల్",
+   "kind": "amenity=events_venue",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2020-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w356512365",
+   "x": -1692,
+   "z": 6320,
+   "name": "Royal Tea Emporium",
+   "te": "రాయల్ టీ ఎంపోరియం",
+   "kind": "shop=tea",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "yellow",
+    "red"
+   ],
+   "seen": "2020-06",
+   "sure": "yes"
+  },
+  {
+   "id": "v6558b29b33",
+   "x": -1421,
+   "z": 6466,
+   "name": "Madhusudan Granites",
+   "te": "మధుసూదన్ గ్రానైట్స్",
+   "kind": "shop=trade",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-06",
+   "sure": "yes"
+  }
+ ]
+}

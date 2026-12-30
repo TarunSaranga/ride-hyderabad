@@ -1,0 +1,58 @@
+{
+ "id": "miyapur-depots",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Grounds of the depots Miyapur 1 and 2 and of the Bus Body Building Unit, the lanes inside",
+   "value": 3,
+   "evidence": "measured",
+   "source": "OpenStreetMap ways 1497374194, 1497374193, 265365148"
+  },
+  {
+   "what": "Blue gate in two leaves under a blue arch in the form of a wave, cream posts",
+   "value": 1,
+   "evidence": "counted",
+   "source": "Mapillary 826203124667587, 801691867120032, 1451435121883243, 192581145930344, 377295910259840, 4 September 2018, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Width between the outer posts and height of the arch",
+   "value": [
+    14.6,
+    5.4
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the first of these pictures from about 20 m, field of view 65 degrees"
+  },
+  {
+   "what": "Cream wall in bays with red-brown posts, painted with adverts",
+   "value": 2,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Mapillary 826203124667587, 801691867120032, 1451435121883243, 192581145930344, 377295910259840, 4 September 2018, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "White buses with an orange sweep, parked before the depot; red and cream ones",
+   "value": 4,
+   "evidence": "counted",
+   "source": "Mapillary 826203124667587, 801691867120032, 1451435121883243, 192581145930344, 377295910259840, 4 September 2018, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Rows of buses inside: long white patches that are no roofs",
+   "value": 5,
+   "evidence": "estimated",
+   "source": "Sentinel-2, 13 December 2026, 10 m a pixel; +-5 m"
+  },
+  {
+   "what": "How many buses, and that they are buses",
+   "value": 47,
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "what the gate looks like today: the photographs are eight years old",
+  "workshops, fuel pumps and washing bay inside"
+ ]
+}

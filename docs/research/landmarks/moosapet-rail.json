@@ -1,0 +1,71 @@
+{
+ "id": "moosapet-rail",
+ "iouGate": false,
+ "osm": [
+  "node/1437209842"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Tracks of the main line, the goods yard and its sidings",
+   "value": "26 tracks, 15.2 km in the section",
+   "evidence": "measured",
+   "source": "railway=rail ways of OpenStreetMap; pipeline/moosapet/facts.py, RAIL_ZONE"
+  },
+  {
+   "what": "Height of the rails",
+   "value": "-7.5 m where the line comes in from Borabanda, by laser; from there evenly down to -13.7 at the station and -15.3 at the eastern border (560 m above the sea = 0), as the radar's ground allows; steepest 1.2 %",
+   "evidence": "estimated",
+   "source": "NASA ICESat-2 ATL03 at the western border (docs/research/landmarks/borabanda-rail.json); Copernicus GLO-30; pipeline/moosapet/facts.py, RAIL"
+  },
+  {
+   "what": "Two platforms",
+   "value": "outlines",
+   "evidence": "measured",
+   "source": "OpenStreetMap, railway=platform beside node 1437209842"
+  },
+  {
+   "what": "Foot bridge over the platforms that goes on beyond them to a long ramp on each side",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/130510831 and 130510835"
+  },
+  {
+   "what": "Floor of the foot bridge 7 m over the rails",
+   "value": 7,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the wires below need 6.5 m"
+  },
+  {
+   "what": "Roofs on the platforms",
+   "value": "where the open height map and Overture's outlines show them, +-5 m",
+   "evidence": "estimated",
+   "source": "Google Open Buildings 2.5D Temporal, mid 2023; Overture Maps buildings"
+  },
+  {
+   "what": "Floor of the platforms above the rails",
+   "value": 0.84,
+   "unit": "m",
+   "evidence": "guess",
+   "source": "height of a high platform of Indian Railways, 760 to 840 mm"
+  },
+  {
+   "what": "The goods yard lies lower than the main line; its sidings .8 m over the ground beside them",
+   "value": 0.8,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "NASA ICESat-2 met its stones at -14.3 m where the main line passes at about -9.5 m"
+  },
+  {
+   "what": "Yellow boards with the name in Telugu, Hindi and English",
+   "value": "the usual form of Indian Railways; this station's own boards were not seen",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "daylight photo of the platforms",
+  "station building and ticket office",
+  "wagons in the yard"
+ ]
+}

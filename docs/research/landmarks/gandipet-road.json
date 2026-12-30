@@ -1,0 +1,12 @@
+{
+ "id": "gandipet-road",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  { "what": "Red wall north of the road from x 516 to 766 and south of it from 599 to 655, about 2.2 m high", "value": 2.15, "unit": "m", "evidence": "estimated", "source": "Mapillary, 13 June 2020 (CC BY-SA 4.0, looked at only), against riders and the kerb" },
+  { "what": "Low wall of cut stone in five courses at the bend by the little bridge, straight on the edge of the road", "value": 5, "evidence": "counted", "source": "Mapillary, 13 June 2020" },
+  { "what": "Concrete posts with wire before the trees, x -1640 to -942 and -780 to -742; bent heads east of -1290", "value": 3, "unit": "m from post to post", "evidence": "estimated", "source": "Mapillary, 13 June 2020" }
+ ],
+ "unknown": [ "Built since June 2020: walls that may have changed", "The land of the army behind the red wall: drawn plainly, its gates and signs are left out on purpose" ]
+}
