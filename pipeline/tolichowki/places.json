@@ -1,0 +1,281 @@
+{
+ "_": "Names of the map screen. Places: OpenStreetMap (src); quarters: Overture. Telugu: written from the English name by sound, not checked by a reader.",
+ "places": [
+  {
+   "id": "command-centre",
+   "name": "Police Command Centre",
+   "te": "పోలీస్ కమాండ్ కంట్రోల్ సెంటర్",
+   "kind": "seen",
+   "x": 4738,
+   "z": 2578,
+   "r": 70,
+   "src": "w1598610505"
+  },
+  {
+   "id": "jagannath-temple",
+   "name": "Jagannath Temple",
+   "te": "జగన్నాథ దేవాలయం",
+   "kind": "temple",
+   "x": 4576,
+   "z": 2525,
+   "r": 35,
+   "src": "n4432377892"
+  },
+  {
+   "id": "filmnagar-temple",
+   "name": "Film Nagar Temple",
+   "te": "ఫిల్మ్ నగర్ దేవాలయం",
+   "kind": "temple",
+   "x": 2890,
+   "z": 2494,
+   "r": 35,
+   "src": "w357376752"
+  },
+  {
+   "id": "lotus-pond",
+   "name": "Lotus Pond",
+   "te": "లోటస్ పాండ్",
+   "kind": "lake",
+   "x": 3949,
+   "z": 2668,
+   "r": 110,
+   "src": "w361685060"
+  },
+  {
+   "id": "mch-park",
+   "name": "MCH Park",
+   "te": "ఎంసీహెచ్ పార్క్",
+   "kind": "park",
+   "x": 4217,
+   "z": 3035,
+   "r": 60,
+   "src": "w361681579"
+  },
+  {
+   "id": "tolichowki-flyover",
+   "name": "Tolichowki Flyover",
+   "te": "టోలిచౌకి ఫ్లైఓవర్",
+   "kind": "bridge",
+   "x": 3560,
+   "z": 4352,
+   "r": 90,
+   "src": "w728941828"
+  },
+  {
+   "id": "apollo-hospitals",
+   "name": "Apollo Hospitals, Jubilee Hills",
+   "te": "అపోలో హాస్పిటల్స్",
+   "kind": "hospital",
+   "x": 3190,
+   "z": 2560,
+   "r": 110,
+   "src": "w860344899"
+  },
+  {
+   "id": "ntv",
+   "name": "NTV",
+   "te": "ఎన్టీవీ",
+   "kind": "office",
+   "x": 3747,
+   "z": 2499,
+   "r": 35,
+   "src": "w359812187"
+  },
+  {
+   "id": "nirankari-bhawan",
+   "name": "Sant Nirankari Satsang Bhawan",
+   "te": "సంత్ నిరంకారీ సత్సంగ్ భవన్",
+   "kind": "culture",
+   "x": 3721,
+   "z": 2576,
+   "r": 45,
+   "src": "w574302684"
+  },
+  {
+   "id": "rnr-auditorium",
+   "name": "Ravi Narayana Reddy Auditorium",
+   "te": "రావి నారాయణ రెడ్డి ఆడిటోరియం",
+   "kind": "culture",
+   "x": 4092,
+   "z": 2670,
+   "r": 30,
+   "src": "w356442724"
+  },
+  {
+   "id": "omega-hospital",
+   "name": "Omega Hospital",
+   "te": "ఒమేగా హాస్పిటల్",
+   "kind": "hospital",
+   "x": 4355,
+   "z": 2697,
+   "r": 35,
+   "src": "w356271386"
+  },
+  {
+   "id": "galaxy-theatre",
+   "name": "Galaxy Theatre",
+   "te": "గెలాక్సీ థియేటర్",
+   "kind": "mall",
+   "x": 2848,
+   "z": 3804,
+   "r": 30,
+   "src": "n7243983823"
+  },
+  {
+   "id": "yusuf-tekri",
+   "name": "Yusuf Tekri Food Court",
+   "te": "యూసుఫ్ టెక్రి ఫుడ్ కోర్ట్",
+   "kind": "mall",
+   "x": 4410,
+   "z": 4539,
+   "r": 40,
+   "src": "w186438288"
+  },
+  {
+   "id": "ankura-hospital",
+   "name": "Avis Ankura Hospital",
+   "te": "అవిస్ అంకుర హాస్పిటల్",
+   "kind": "hospital",
+   "x": 5247,
+   "z": 2912,
+   "r": 35,
+   "src": "n6503655627"
+  },
+  {
+   "id": "kv-golconda",
+   "name": "Kendriya Vidyalaya No. 2",
+   "te": "కేంద్రీయ విద్యాలయ నం. 2",
+   "kind": "school",
+   "x": 4737,
+   "z": 4064,
+   "r": 60,
+   "src": "n7357914981"
+  }
+ ],
+ "areas": [
+  {
+   "name": "Tolichowki",
+   "te": "టోలిచౌకి",
+   "x": 3060,
+   "z": 4170
+  },
+  {
+   "name": "Film Nagar",
+   "te": "ఫిల్మ్ నగర్",
+   "x": 2920,
+   "z": 2650
+  },
+  {
+   "name": "Deen Dayal Nagar",
+   "te": "దీన్ దయాళ్ నగర్",
+   "x": 2830,
+   "z": 2924
+  },
+  {
+   "name": "Paramount Hills",
+   "te": "పారామౌంట్ హిల్స్",
+   "x": 3206,
+   "z": 3599
+  },
+  {
+   "name": "Brindavan Colony",
+   "te": "బృందావన్ కాలనీ",
+   "x": 2913,
+   "z": 3680
+  },
+  {
+   "name": "Deluxe Colony",
+   "te": "డీలక్స్ కాలనీ",
+   "x": 3378,
+   "z": 3921
+  },
+  {
+   "name": "Navnirman Nagar",
+   "te": "నవనిర్మాణ్ నగర్",
+   "x": 3751,
+   "z": 2871
+  },
+  {
+   "name": "Venkateshwara Colony",
+   "te": "వెంకటేశ్వర కాలనీ",
+   "x": 4378,
+   "z": 3282
+  },
+  {
+   "name": "Al Hasnath Colony",
+   "te": "అల్ హస్నాత్ కాలనీ",
+   "x": 4171,
+   "z": 4365
+  },
+  {
+   "name": "Salarjung Colony",
+   "te": "సాలార్జంగ్ కాలనీ",
+   "x": 4280,
+   "z": 4640
+  },
+  {
+   "name": "Syed Nagar",
+   "te": "సయ్యద్ నగర్",
+   "x": 5211,
+   "z": 3591
+  },
+  {
+   "name": "NBT Nagar",
+   "te": "ఎన్బీటీ నగర్",
+   "x": 5121,
+   "z": 3103
+  },
+  {
+   "name": "Bhavani Nagar",
+   "te": "భవానీ నగర్",
+   "x": 5169,
+   "z": 2704
+  },
+  {
+   "name": "Hakeempet",
+   "te": "హకీంపేట్",
+   "x": 3420,
+   "z": 3250
+  },
+  {
+   "name": "Banjara Hills",
+   "te": "బంజారా హిల్స్",
+   "x": 4850,
+   "z": 2850
+  }
+ ],
+ "streets": {
+  "Old Bombay Highway": "పాత బొంబాయి హైవే",
+  "Tolichowki Road": "టోలిచౌకి రోడ్డు",
+  "Tolichowki Flyover": "టోలిచౌకి ఫ్లైఓవర్",
+  "KBR Park Nature Trail": "కేబీఆర్ పార్క్ నడక దారి",
+  "Hanuman Temple Street": "హనుమాన్ దేవాలయం వీధి",
+  "IAS Colony, Hakeempet Road": "ఐఏఎస్ కాలనీ, హకీంపేట్ రోడ్డు",
+  "IAS Colony Road": "ఐఏఎస్ కాలనీ రోడ్డు",
+  "New Hakeempet Road": "న్యూ హకీంపేట్ రోడ్డు",
+  "Brindavan Colony Road": "బృందావన్ కాలనీ రోడ్డు",
+  "Apollo Hospital Road": "అపోలో హాస్పిటల్ రోడ్డు",
+  "Arif Road": "ఆరిఫ్ రోడ్డు",
+  "Sri Abhayanjaneya Temple": "శ్రీ అభయాంజనేయ దేవాలయం",
+  "Aditya Nagar Colony Sub": "ఆదిత్య నగర్ కాలనీ",
+  "Film Nagar Main Road": "ఫిల్మ్ నగర్ మెయిన్ రోడ్డు",
+  "Jubilee Hills Road Number 86": "జూబ్లీ హిల్స్ రోడ్ నం. 86",
+  "Abdul Waheed Khan Marg": "అబ్దుల్ వహీద్ ఖాన్ మార్గ్",
+  "Inner Road": "ఇన్నర్ రోడ్డు",
+  "Lane No. 2": "లేన్ నం. 2",
+  "Road No. 1": "రోడ్ నం. 1",
+  "Road No. 2": "రోడ్ నం. 2",
+  "Road No. 3": "రోడ్ నం. 3",
+  "Road No. 4": "రోడ్ నం. 4",
+  "Road No. 5": "రోడ్ నం. 5",
+  "Road No. 6": "రోడ్ నం. 6",
+  "Road No. 7": "రోడ్ నం. 7",
+  "Road No. 8": "రోడ్ నం. 8",
+  "Road No. 10": "రోడ్ నం. 10",
+  "Road No. 11": "రోడ్ నం. 11",
+  "Road No. 12": "రోడ్ నం. 12",
+  "Road No. 86": "రోడ్ నం. 86",
+  "Road No. 92": "రోడ్ నం. 92",
+  "Road No. 96": "రోడ్ నం. 96"
+ }
+}
