@@ -14,7 +14,7 @@ Grounds of the army lie on both sides of Gandipet Road. They are built from the 
 | Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), with 36 laser readings on roofs |
 | Eleven towers built since 2023 | Outlines and shadows on Sentinel-2 (13 December 2026), `towers.py` |
 | Gandipet Road: kerbs, footpaths, walls, fences, fronts, boards, petrol stations | Mapillary, 13 and 30 June 2020 (CC BY-SA 4.0, looked at only) |
-| Taramati Baradari | Four of those photos solved together with their cameras; Wikimedia Commons (stairs), [Wikipedia](https://en.wikipedia.org/wiki/Taramati_Baradari), [MIT Libraries](https://dome.mit.edu/handle/1721.3/36816) |
+| Taramati Baradari | Four of those photos solved together with their cameras; near photos on Wikimedia Commons (2017, 2020, 1924), [Wikipedia](https://en.wikipedia.org/wiki/Taramati_Baradari), [MIT Libraries](https://dome.mit.edu/handle/1721.3/36816) |
 | Premamati Mosque | One photo on Wikimedia Commons solved to a pixel, [published measures](https://telangana360.com/2023/09/premamati-mosque.html), [Wikipedia](https://en.wikipedia.org/wiki/Premamati_Mosque), [MIT Libraries](https://dome.mit.edu/handle/1721.3/36760) |
 
 No photo is in the game.
@@ -24,7 +24,7 @@ No photo is in the game.
 **Buildings on no map.** `pipeline/section/trace.py` drew 930 roofs that stand in the height map of 2023 but on no map (`traced.json`). 21 were walls, terraces, tanks or have gone since (`gone` in `readings.json`).
 
 ## Set by hand
-- **Taramati Baradari** (`src/landmarks/taramati-baradari`): the pavilion with its arches and pierced parapet, the gallery of 2006 under it, the walled terrace, the stairs, and at the road the gate, the dairy stall, the fence of white posts, the steel hoops, the restaurant and the long cream wall.
+- **Taramati Baradari** (`src/landmarks/taramati-baradari`): the pavilion with its double arches and pierced parapet on a base of stone, the terrace with the gallery in its northern side, the stairs, and at the road the gate, the dairy stall, the fence of white posts, the steel hoops, the restaurant and the long cream wall.
 - **Premamati Mosque** (`premamati-mosque`): the granite hall with its great cornice, the front with five arches, the terrace on its row of arches.
 - **Gandipet Road** (`gandipet-road`, `edges.json`): red wall, wall of cut stone, fences of posts, sheets, plastered walls and footpaths where photos show them.
 - **Three petrol stations** (`src/landmarks/petrol-stations`), **twelve water towers** (`neknampur-tanks`), 43 power towers by the common step.

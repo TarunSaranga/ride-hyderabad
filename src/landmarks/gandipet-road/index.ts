@@ -18,7 +18,7 @@ function run(m: Mesher, a: V3, b: V3, h: number, t: number, paint: () => void, c
   if (!cope) { m.quad(f(a, 1, h), f(b, 1, h), f(b, -1, h), f(a, -1, h), 0, 0, L, t); return }
   cope(); m.quad(f(a, 1, h, 1.3), f(b, 1, h, 1.3), f(b, 1, h + .09, 1.3), f(a, 1, h + .09, 1.3)).quad(f(b, -1, h, 1.3), f(a, -1, h, 1.3), f(a, -1, h + .09, 1.3), f(b, -1, h + .09, 1.3)).quad(f(a, 1, h + .09, 1.3), f(b, 1, h + .09, 1.3), f(b, -1, h + .09, 1.3), f(a, -1, h + .09, 1.3))
 }
-const red = (m: Mesher) => m.look({ tex: TEX.plaster_stained, col: 0x844436, rough: .95, age: .9 }), coping = (m: Mesher) => m.look({ tex: TEX.plaster_stained, col: 0x6f3a2e, rough: .95, age: .95 }), blocks = (m: Mesher, k = 0) => m.look({ tex: TEX.granite_rock, col: [0x8f8478, 0x9b8f80, 0x857a70, 0xa2968a][k & 3], rough: .95, age: .7 })
+const red = (m: Mesher) => m.look({ tex: TEX.plaster_stained, col: 0x5f342b, rough: .95, age: .9 }), coping = (m: Mesher) => m.look({ tex: TEX.plaster_stained, col: 0x4f2c25, rough: .95, age: .95 }), blocks = (m: Mesher, k = 0) => m.look({ tex: TEX.granite_rock, col: [0x8f8478, 0x9b8f80, 0x857a70, 0xa2968a][k & 3], rough: .95, age: .7 })
 
 function draw(m: Mesher, w: Piece, a: P, b: P, i: number, put: (p: P) => V3, fine: boolean) {
   const A = put(a), B = put(b), L = Math.hypot(b[0] - a[0], b[1] - a[1]), h = HIGH[w.kind], at = (t: number): V3 => put([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]), dir = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, out = w.side === 'S' ? -1 : 1      // the road lies at own -z for walls on its southern side

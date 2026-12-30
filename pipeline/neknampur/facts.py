@@ -42,7 +42,7 @@ def water():
 
 
 # The two rocks with the monuments. Radar maps smooth such hills and hold the walls and the shrubs for ground, so each gets a lid: the ground outside the terraces, whose walls the landmarks draw.
-# Taramati Baradari: the floor of the pavilion lies at -29.4 (street photos of June 2020 solved together: src/landmarks/taramati-baradari), the rubble wall under it is about 4 m high.
+# Taramati Baradari: the terrace lies at -30.6 (street photos of June 2020 solved together: src/landmarks/taramati-baradari), the gallery in its northern side stands on about -35.6.
 # Premamati Mosque: radar and one photo of March 2026 (Wikimedia Commons, looked at only) agree best with a terrace at -30.6 whose arcade stands on -35.3. guess: both to 3 m
 TARA, PREMA = (-513.4, 6848.0, 4.3), (-341.2, 6464.6, 4.6)      # middle and turn of the terraces, 44.5 and 43.6 m square
 
@@ -56,7 +56,8 @@ def hill(X, Z, bare, raw):
     """The common step's smooth sheet cuts both hills off: near them the radar map stands, without the walls and without 3.5 m of shrubs where they cover the slope."""
     from scipy.ndimage import gaussian_filter
     out = bare.copy(); r = gaussian_filter(raw, .7); fade = lambda d, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((b - d) / (b - a), 0, 1))
-    out += np.maximum(np.minimum(r, -34.1) - bare, 0) * fade(np.hypot(X - TARA[0], Z - TARA[1]), 62., 120.)
+    u, v = _sides(X, Z, TARA); lid = -34.1 - 1.7 * np.clip((-v - 17) / 5, 0, 1)      # lowest before the gallery in its northern side
+    out += np.maximum(np.minimum(r, lid) - bare, 0) * fade(np.hypot(X - TARA[0], Z - TARA[1]), 62., 120.)
     u, v = _sides(X, Z, PREMA); t = np.maximum(np.clip((u + 17) / 20, 0, 1) * np.clip((v + 23) / 12, 0, 1), np.clip((v - 18) / 9, 0, 1)); lid = -35.3 + 4.2 * t      # low at its north and west side, where the arcade shows; the hill goes on behind it
     d = np.hypot(X - PREMA[0], Z - PREMA[1]); w = fade(d, 75., 150.); return out + (np.minimum(np.maximum(np.minimum(r - 3.5, lid), np.minimum(bare, lid)), 0) - out) * w
 

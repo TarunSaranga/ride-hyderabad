@@ -28,7 +28,7 @@ def main():
         if a['id'] == geo.AREA or not f.exists() or not box(*geo.borders(a)).intersects(BOX.buffer(80)): continue
         L = json.loads(f.read_text()); out, cut, gone = [], 0, 0
         for b in L:
-            p = Polygon(b['p']); near = T.query(p, predicate='intersects') if BOX.buffer(12).contains(p.representative_point()) else []
+            p = Polygon(b['p']); near = T.query(p, predicate='intersects') if p.intersects(BOX.buffer(-1)) or BOX.buffer(12).contains(p.representative_point()) else []
             road = shapely.union_all(T.geometries[near]) if len(near) else None
             if road is None or p.intersection(road.buffer(-.25)).area < LEAST: out.append(b); continue
             q = max(lib.polys(p.difference(road)), key=lambda q: q.area, default=None); q = q and lib.tidy(q, .18); q = q and lib.on_grid(q)
