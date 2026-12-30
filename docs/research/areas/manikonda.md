@@ -6,6 +6,9 @@ Sources: OpenStreetMap and Overture (roads, outlines, names), Copernicus (ground
 ![Three streets of Manikonda in the game, before and after the fronts were read](../../pictures/manikonda-fronts.webp)
 _The same three spots in the game: left as the rules made them, right as read from the street photos. Top: the green flats and the shops opposite. Middle: Party Addiction and AS Mobile Store. Bottom: Landmark Gift Gallery and the mustard front behind it._
 
+![Three streets of Manikonda in the game, before and after their edges were read](../../pictures/manikonda-street-edges.webp)
+_The edges of the same streets: left with paved footpaths, hedges and lane lines by rule, right with bare earth, electric posts, dusty tarmac and larger shop boards, as on the street photos (`pipeline/section/edges.py`)._
+
 ## What was measured, counted, estimated
 | What | Value | How known |
 |---|---|---|
@@ -14,6 +17,10 @@ _The same three spots in the game: left as the rules made them, right as read fr
 | Traced outlines | 0.49 overlap with 512 mapped houses, where the height map itself has 0.54; 0.74 for the 166 houses where the two agree | `trace.py test` |
 | Fronts of 61 houses | use, kind of front and colour (`readings.json`); storeys of 16 of them | read by eye on street photos, nearly all of June 2020. Only houses that the photo surely shows: the places of the photos were corrected first (up to 11 m), and a cut counts from a `fit` of .08 on. The colour is the nearest of the paints that the game has |
 | 63 shop boards on 32 houses | name, trade, floor, width and colours (`boards.json`) | the same photos, 61 boards of 2020 and 2 of 2019; only boards that can be read whole. Place good to 1 to 3 m |
+| Edges of the main road (Lanco Hills Road from x -860 on, Manikonda Road to x 770) | 2.7 km of edges are bare earth without a kerb, 250 m have a footpath; no painted lines (`edges.json`) | read on 55 of 79 strips of road seen from above, made from 1,416 well placed street photos, nearly all of June 2020 (`pipeline/section/edges.py`) |
+| Tarmac | as light as the earth beside it: in the middle 1.1 times, half of 178 strips here and in Yousufguda between 0.8 and 1.5. The lanes of the game had 0.6 and have 0.83 now | the same strips, middle of the road against its edge |
+| Shop boards | 0.8 to 2.0 m high, half of them above 1.3 m | measured on photos that are to scale (`photos.py cut`) |
+| Electric posts | on both sides of the main road, most with several thick bundles of cable, coils hanging on them | the street photos. guess: 25 m apart on one side, 40 m on the other |
 | Lanco Hills, 14 towers | twelve of 36 floors and 119 m, one of 27, one of 24 | published, outlines from OpenStreetMap; storeys and fronts from two photos (`towers.py` names them) |
 | Sutherland tower | 25 storeys, 88 m, three open parking decks at its foot | counted in a photo |
 | The Vue Residences | third tower 85.3 m | laser, 30 April 2026 |
@@ -21,6 +28,7 @@ _The same three spots in the game: left as the rules made them, right as read fr
 | Rock hill of Khajaguda | `docs/research/landmarks/khajaguda-rocks.json` | edge from OpenStreetMap, boulders by rule |
 
 ## Guesses
+- Footpaths of roads without a street photo follow the share of those with one; no kerb or footpath is known to have been built since 2020. Where each electric post stands, which bundles it carries and where wires cross the road.
 - Fronts, colours and most shop names away from the towers and the 61 houses above follow the rules of the main area; nobody has read them from the street.
 - Whether the shops of 2020 are still there. Telugu on their boards is written from the English name, except on Karur Vysya Bank.
 - The lanes of Chitrapuri Colony climb straight up the slope, up to 15 in 100 (`facts.py`). There may be terraces with walls.
