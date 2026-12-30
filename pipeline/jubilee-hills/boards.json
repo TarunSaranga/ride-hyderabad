@@ -1,0 +1,853 @@
+{
+ "_": "Read by eye on Mapillary's street photos (CC BY-SA 4.0, looked at only), most from the drive of 7 February 2026 along Roads No. 5, 10 and 36 (AwHaNReE5Pmj8zUbtX3fuF), others of 2018 to 2026, each put on its house by pipeline/section/photos.py. x, z: the point on the wall behind the board, good to about 5 m. Telugu: written from the English name by sound. guess: shops change; those of 2018 to 2020 may have gone.",
+ "boards": [
+  {
+   "id": "w356280696",
+   "x": 4490.3,
+   "z": 908.0,
+   "name": "Feelings",
+   "te": "ఫీలింగ్స్",
+   "kind": "shop=gift",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356261559",
+   "x": 4125.05,
+   "z": 852.0,
+   "name": "CamKit",
+   "te": "క్యామ్‌కిట్",
+   "kind": "shop=electronics",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "white",
+    "black"
+   ],
+   "seen": "2020-11",
+   "sure": "yes"
+  },
+  {
+   "id": "w356261260",
+   "x": 3902.77,
+   "z": 824.41,
+   "name": "Küche Finale",
+   "te": "కుచే ఫినాలే",
+   "kind": "shop=kitchen",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "white",
+    "black"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "s3870x851",
+   "x": 3875.2,
+   "z": 840.2,
+   "name": "Zigly",
+   "te": "జిగ్లీ",
+   "kind": "shop=pet",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "yellow",
+    "black"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356234292",
+   "x": 3352.4,
+   "z": 1208.38,
+   "name": "Bhagyashree Jewellers",
+   "te": "భాగ్యశ్రీ జ్యువెలర్స్",
+   "kind": "shop=jewelry",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "maroon",
+    "gold"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356234292",
+   "x": 3333.82,
+   "z": 1194.78,
+   "name": "MAA Hospitals",
+   "te": "మా హాస్పిటల్స్",
+   "kind": "amenity=hospital",
+   "floor": 1,
+   "wide": 9,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w358470757",
+   "x": 3297.07,
+   "z": 1162.08,
+   "name": "Sri Mahalaxmi Jewellers & Pearls",
+   "te": "శ్రీ మహాలక్ష్మి జ్యువెలర్స్ & పెర్ల్స్",
+   "kind": "shop=jewelry",
+   "floor": 0,
+   "wide": 9,
+   "colors": [
+    "maroon",
+    "gold"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356233712",
+   "x": 3284.07,
+   "z": 1152.07,
+   "name": "Shears",
+   "te": "షియర్స్",
+   "kind": "shop=hairdresser",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356233996",
+   "x": 3263.54,
+   "z": 1118.57,
+   "name": "Stanley Boutique",
+   "te": "స్టాన్లీ బొటిక్",
+   "kind": "shop=furniture",
+   "floor": 0,
+   "wide": 9,
+   "colors": [
+    "black",
+    "gold"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356233996",
+   "x": 3249.99,
+   "z": 1104.99,
+   "name": "P Satyanarayan & Sons Jewellers",
+   "te": "పి సత్యనారాయణ్ & సన్స్ జ్యువెలర్స్",
+   "kind": "shop=jewelry",
+   "floor": 0,
+   "wide": 10,
+   "colors": [
+    "maroon",
+    "gold"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356234320",
+   "x": 3224.96,
+   "z": 1070.04,
+   "name": "HDFC Bank",
+   "te": "హెచ్‌డీఎఫ్‌సీ బ్యాంక్",
+   "kind": "amenity=bank",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356233946",
+   "x": 3184.94,
+   "z": 1039.96,
+   "name": "GKB Opticals",
+   "te": "జీకేబీ ఆప్టికల్స్",
+   "kind": "shop=optician",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "s3122x978",
+   "x": 3122.4,
+   "z": 988.1,
+   "name": "Krishna Jewellers Pearls & Gems",
+   "te": "కృష్ణ జ్యువెలర్స్ పెర్ల్స్ & జెమ్స్",
+   "kind": "shop=jewelry",
+   "floor": 0,
+   "wide": 9,
+   "colors": [
+    "maroon",
+    "gold"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356432847",
+   "x": 2745.67,
+   "z": 866.2,
+   "name": "Max",
+   "te": "మ్యాక్స్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356461086",
+   "x": 2794.64,
+   "z": 857.19,
+   "name": "Kankatala",
+   "te": "కంకటాల",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "maroon",
+    "gold"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "s2814x849",
+   "x": 2806.65,
+   "z": 857.25,
+   "name": "The Diamond Store",
+   "te": "ద డైమండ్ స్టోర్",
+   "kind": "shop=jewelry",
+   "floor": 0,
+   "wide": 9,
+   "colors": [
+    "gold",
+    "black"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "s2570x748",
+   "x": 2571.3,
+   "z": 745.8,
+   "name": "Kamal Watch Co",
+   "te": "కమల్ వాచ్ కో",
+   "kind": "shop=watches",
+   "floor": 1,
+   "wide": 9,
+   "colors": [
+    "beige",
+    "black"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "s4572x629",
+   "x": 4577.8,
+   "z": 630.95,
+   "name": "Swagath Bakery",
+   "te": "స్వాగత్ బేకరీ",
+   "kind": "shop=bakery",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356459206",
+   "x": 4599.35,
+   "z": 571.75,
+   "name": "Suzuki",
+   "te": "సుజుకి",
+   "kind": "shop=motorcycle",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-11",
+   "sure": "yes"
+  },
+  {
+   "id": "w356485941",
+   "x": 4083.15,
+   "z": 808.2,
+   "name": "Unique Glass",
+   "te": "యూనిక్ గ్లాస్",
+   "kind": "shop=houseware",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-11",
+   "sure": "yes"
+  },
+  {
+   "id": "w356459375",
+   "x": 4515.0,
+   "z": 780.5,
+   "name": "Airtel",
+   "te": "ఎయిర్‌టెల్",
+   "kind": "shop=mobile_phone",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356458914",
+   "x": 4533.0,
+   "z": 739.8,
+   "name": "Vivo",
+   "te": "వివో",
+   "kind": "shop=mobile_phone",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356435756",
+   "x": 4627.55,
+   "z": 664.95,
+   "name": "Usha",
+   "te": "ఉషా",
+   "kind": "shop=electronics",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2026-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w356461483",
+   "x": 2844.25,
+   "z": 883.95,
+   "name": "Y-Axis",
+   "te": "వై-యాక్సిస్",
+   "kind": "office=educational_institution",
+   "floor": 1,
+   "wide": 8,
+   "colors": [
+    "gray",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w356432850",
+   "x": 2805.95,
+   "z": 899.55,
+   "name": "Berkowits Hair & Skin Clinic",
+   "te": "బెర్కోవిట్స్ హెయిర్ & స్కిన్ క్లినిక్",
+   "kind": "amenity=clinic",
+   "floor": 1,
+   "wide": 8,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w356461661",
+   "x": 2719.8,
+   "z": 806.55,
+   "name": "Nissan",
+   "te": "నిస్సాన్",
+   "kind": "shop=car",
+   "floor": 0,
+   "wide": 9,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w356262127",
+   "x": 4105.15,
+   "z": 841.35,
+   "name": "AGL Tiles",
+   "te": "ఏజీఎల్ టైల్స్",
+   "kind": "shop=houseware",
+   "floor": 1,
+   "wide": 7,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-11",
+   "sure": "yes"
+  },
+  {
+   "id": "w356261041",
+   "x": 4495.65,
+   "z": 835.3,
+   "name": "HDFC Bank",
+   "te": "హెచ్‌డీఎఫ్‌సీ బ్యాంక్",
+   "kind": "amenity=bank",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2018-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w356261041",
+   "x": 4497.22,
+   "z": 831.59,
+   "name": "Samsung",
+   "te": "శాంసంగ్",
+   "kind": "shop=electronics",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2018-08",
+   "sure": "yes"
+  },
+  {
+   "id": "v0de8b31a5a",
+   "x": 4572.7,
+   "z": 924.5,
+   "name": "Sai Baba Foot Wear",
+   "te": "సాయి బాబా ఫుట్ వేర్",
+   "kind": "shop=shoes",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "s4601x921",
+   "x": 4601.5,
+   "z": 919.0,
+   "name": "Anupama Restaurant & Bar",
+   "te": "అనుపమ రెస్టారెంట్ & బార్",
+   "kind": "amenity=restaurant",
+   "floor": 0,
+   "wide": 9,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w356484859",
+   "x": 4648.05,
+   "z": 899.2,
+   "name": "Wudsense",
+   "te": "వుడ్‌సెన్స్",
+   "kind": "shop=furniture",
+   "floor": 1,
+   "wide": 8,
+   "colors": [
+    "brown",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w417238477",
+   "x": 4728.6,
+   "z": 895.25,
+   "name": "Cera",
+   "te": "సెరా",
+   "kind": "shop=houseware",
+   "floor": 1,
+   "wide": 6,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w356436362",
+   "x": 4749.75,
+   "z": 918.25,
+   "name": "Kohler",
+   "te": "కోహ్లర్",
+   "kind": "shop=houseware",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w339889489",
+   "x": 4863.65,
+   "z": 919.85,
+   "name": "Tirumala Lights",
+   "te": "తిరుమల లైట్స్",
+   "kind": "shop=lighting",
+   "floor": 1,
+   "wide": 8,
+   "colors": [
+    "gray",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w340233956",
+   "x": 4933.85,
+   "z": 898.8,
+   "name": "RAK Ceramics",
+   "te": "ఆర్ఏకే సిరామిక్స్",
+   "kind": "shop=houseware",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "white",
+    "black"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w340235140",
+   "x": 5066.9,
+   "z": 897.15,
+   "name": "Tulsi Stones",
+   "te": "తులసి స్టోన్స్",
+   "kind": "shop=stone",
+   "floor": 0,
+   "wide": 8,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "s5105x926",
+   "x": 5105.05,
+   "z": 921.5,
+   "name": "Sree Raj Granites",
+   "te": "శ్రీ రాజ్ గ్రానైట్స్",
+   "kind": "shop=stone",
+   "floor": 0,
+   "wide": 12,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w340235264",
+   "x": 5156.0,
+   "z": 905.8,
+   "name": "K.P. Stones",
+   "te": "కె.పి. స్టోన్స్",
+   "kind": "shop=stone",
+   "floor": 0,
+   "wide": 9,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w359965118",
+   "x": 3740.45,
+   "z": 985.75,
+   "name": "Weddingz.in",
+   "te": "వెడ్డింగ్జ్.ఇన్",
+   "kind": "office=company",
+   "floor": 2,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "s3692x1057",
+   "x": 3689.9,
+   "z": 1055.55,
+   "name": "Fitness Turf",
+   "te": "ఫిట్‌నెస్ టర్ఫ్",
+   "kind": "leisure=fitness_centre",
+   "floor": 2,
+   "wide": 7,
+   "colors": [
+    "gray",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w339875232",
+   "x": 5285.0,
+   "z": 1083.6,
+   "name": "ICICI Bank",
+   "te": "ఐసీఐసీఐ బ్యాంక్",
+   "kind": "amenity=bank",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "orange",
+    "white"
+   ],
+   "seen": "2026-11",
+   "sure": "yes"
+  },
+  {
+   "id": "w1113328948",
+   "x": 2487.35,
+   "z": 1233.85,
+   "name": "Plüsch",
+   "te": "ప్లష్",
+   "kind": "shop=furniture",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-11",
+   "sure": "yes"
+  },
+  {
+   "id": "w1113328949",
+   "x": 2554.95,
+   "z": 1291.0,
+   "name": "Art Home Studio",
+   "te": "ఆర్ట్ హోమ్ స్టూడియో",
+   "kind": "shop=interior_decoration",
+   "floor": 2,
+   "wide": 7,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-11",
+   "sure": "yes"
+  },
+  {
+   "id": "w1113328949",
+   "x": 2549.99,
+   "z": 1285.24,
+   "name": "Cube",
+   "te": "క్యూబ్",
+   "kind": "shop=houseware",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-11",
+   "sure": "yes"
+  },
+  {
+   "id": "w356262184",
+   "x": 4916.6,
+   "z": 1552.15,
+   "name": "Mango",
+   "te": "మ్యాంగో",
+   "kind": "shop=clothes",
+   "floor": 1,
+   "wide": 6,
+   "colors": [
+    "white",
+    "black"
+   ],
+   "seen": "2022-05",
+   "sure": "yes"
+  },
+  {
+   "id": "w356261126",
+   "x": 4930.8,
+   "z": 1550.65,
+   "name": "Nautica",
+   "te": "నాటికా",
+   "kind": "shop=clothes",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w356261362",
+   "x": 4973.3,
+   "z": 1539.7,
+   "name": "Northend",
+   "te": "నార్త్ఎండ్",
+   "kind": "office=company",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "s5205x1502",
+   "x": 5203.0,
+   "z": 1492.65,
+   "name": "Kajaria",
+   "te": "కజారియా",
+   "kind": "shop=houseware",
+   "floor": 1,
+   "wide": 8,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2018-09",
+   "sure": "yes"
+  },
+  {
+   "id": "w359965157",
+   "x": 5223.5,
+   "z": 1490.6,
+   "name": "Van Heusen",
+   "te": "వాన్ హ్యూసెన్",
+   "kind": "shop=clothes",
+   "floor": 0,
+   "wide": 9,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2019-03",
+   "sure": "yes"
+  },
+  {
+   "id": "w357376790",
+   "x": 2938.25,
+   "z": 2373.4,
+   "name": "Churrolto",
+   "te": "చురోల్టో",
+   "kind": "amenity=cafe",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w357376790",
+   "x": 2935.47,
+   "z": 2378.58,
+   "name": "Body Garage Fitness",
+   "te": "బాడీ గ్యారేజ్ ఫిట్‌నెస్",
+   "kind": "leisure=fitness_centre",
+   "floor": 2,
+   "wide": 6,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  },
+  {
+   "id": "w360453077",
+   "x": 2950.45,
+   "z": 2356.15,
+   "name": "Conçu",
+   "te": "కాన్సు",
+   "kind": "shop=bakery",
+   "floor": 0,
+   "wide": 6,
+   "colors": [
+    "white",
+    "black"
+   ],
+   "seen": "2020-07",
+   "sure": "yes"
+  }
+ ]
+}

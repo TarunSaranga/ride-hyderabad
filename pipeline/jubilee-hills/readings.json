@@ -1,1 +1,2000 @@
-{"_": "gone: outlines of the metro stations, which are models of their own, and houses that OpenStreetMap or the height map (trace.py) shows where the viaduct or a station's stairs stand. outlines: houses cut back to the line of the viaduct and the stairs; the map drew them before the metro was built.", "buildings": {"w361691482": {"lv": 2, "use": "house", "style": "villa", "col": 0}, "w361691484": {"lv": 1}}, "gone": ["s4266x895", "s4294x904", "vf2ee09ae49", "w356459445", "w635428043", "w635428046"], "outlines": {"s4449x892": [[4440.3, 895.3], [4450.5, 899.1], [4451.0, 898.8], [4454.3, 897.4], [4457.9, 887.7], [4444.8, 882.9]], "s4482x840": [[4472.8, 834.2], [4471.1, 838.5], [4491.0, 846.3], [4492.7, 842.1]], "s4251x856": [[4243.2, 856.0], [4258.1, 861.0], [4259.7, 856.0], [4244.8, 851.1]], "s4312x874": [[4307.9, 877.8], [4313.5, 879.8], [4317.1, 869.1], [4311.5, 867.2]], "w358470757": [[3302.2, 1187.9], [3320.0, 1170.0], [3318.1, 1167.9], [3319.8, 1166.2], [3309.7, 1156.3], [3308.1, 1157.8], [3304.8, 1154.3], [3286.6, 1172.6]], "w356234423": [[3206.8, 1003.3], [3208.3, 1001.8], [3221.5, 1015.7], [3233.4, 1006.0], [3214.3, 982.9], [3199.7, 994.8]], "w356234182": [[3438.6, 1238.4], [3458.6, 1218.2], [3457.8, 1217.4], [3452.3, 1218.1], [3447.0, 1218.4], [3435.7, 1218.3], [3427.0, 1227.1]], "w356233712": [[3294.8, 1162.1], [3303.4, 1152.9], [3287.7, 1136.2], [3278.0, 1146.4]], "w356288116": [[2588.9, 675.9], [2566.2, 666.2], [2563.8, 671.6], [2566.3, 683.2], [2582.7, 690.2]], "w356233761": [[3242.4, 1109.3], [3253.1, 1098.0], [3250.3, 1095.4], [3249.6, 1096.1], [3237.8, 1083.8], [3227.1, 1095.1]], "w356234290": [[3435.0, 1206.7], [3439.9, 1206.9], [3451.5, 1195.0], [3440.2, 1184.2], [3426.4, 1198.3]], "w356234320": [[3225.7, 1091.0], [3235.3, 1080.9], [3221.5, 1066.4], [3211.1, 1077.4]], "w356484196": [[4383.5, 893.4], [4379.5, 905.9], [4385.0, 908.8], [4386.6, 909.9], [4390.4, 910.3], [4395.1, 910.4], [4399.0, 898.4]], "w356261041": [[4477.8, 821.4], [4473.2, 833.2], [4493.2, 841.1], [4498.1, 829.5]], "w356261156": [[4471.6, 839.6], [4467.6, 848.8], [4469.4, 849.8], [4486.4, 857.0], [4490.5, 847.5]], "w356261304": [[4332.2, 875.3], [4317.7, 871.1], [4315.0, 880.2], [4329.3, 885.1]], "w356233836": [[3405.8, 1201.7], [3414.0, 1203.8], [3421.5, 1196.5], [3410.8, 1185.6], [3400.1, 1195.9]], "w356262083": [[4266.2, 859.7], [4264.1, 867.7], [4276.3, 871.8], [4278.6, 862.9]], "w356461281": [[2766.0, 831.6], [2755.8, 824.5], [2751.5, 830.7], [2761.9, 837.4]]}}
+{
+ "_": "gone: outlines of the metro stations, which are models of their own, and houses that OpenStreetMap or the height map (trace.py) shows where the viaduct or a station's stairs stand. outlines: houses cut back to the line of the viaduct and the stairs; the map drew them before the metro was built.",
+ "buildings": {
+  "w361691482": {
+   "lv": 2,
+   "use": "house",
+   "style": "villa",
+   "col": 0
+  },
+  "w361691484": {
+   "lv": 1
+  },
+  "w356245784": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "name": "Sanali Info Park"
+  },
+  "r5320890": {
+   "use": "school",
+   "style": "institute"
+  },
+  "w360453104": {
+   "use": "school",
+   "style": "institute"
+  },
+  "w1598610503": {
+   "use": "hospital",
+   "style": "hospital"
+  },
+  "w356262067": {
+   "use": "office",
+   "style": "office_small"
+  },
+  "w860523780": {
+   "use": "office",
+   "style": "office_small"
+  },
+  "w860543672": {
+   "use": "office",
+   "style": "office_small"
+  },
+  "w860543668": {
+   "use": "office",
+   "style": "it_beige",
+   "lv": 3,
+   "h": 16.8
+  },
+  "s2959x1951": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "v6e370e098d": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "s5075x1417": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "s3470x1361": {
+   "use": "apartments",
+   "style": "apt_tower"
+  },
+  "w645761790": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356416563": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4,
+   "lv": 5
+  },
+  "w356458839": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356280883": {
+   "use": "house",
+   "style": "villa",
+   "col": 0,
+   "lv": 3
+  },
+  "w417154150": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 3
+  },
+  "s4572x629": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356458715": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6
+  },
+  "s4586x580": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6
+  },
+  "w356459387": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "look": "shop_paint",
+   "lv": 3
+  },
+  "w356459206": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "look": "shop_paint"
+  },
+  "w417165769": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w417165986": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 4,
+   "lv": 5
+  },
+  "w417165892": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "lv": 4
+  },
+  "w417166033": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 4
+  },
+  "w417165968": {
+   "use": "office",
+   "style": "office_small",
+   "col": 5
+  },
+  "w417260833": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w417260789": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "s4643x542": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w356416339": {
+   "use": "house",
+   "style": "house",
+   "col": 5
+  },
+  "w356416545": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356416504": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 5
+  },
+  "s2570x748": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 3
+  },
+  "w356287887": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 6
+  },
+  "w356416430": {
+   "use": "shop",
+   "style": "mall"
+  },
+  "s2609x785": {
+   "use": "shop",
+   "style": "mall"
+  },
+  "w356287716": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 6
+  },
+  "w627273619": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 4,
+   "lv": 4
+  },
+  "w356234119": {
+   "use": "house",
+   "style": "house",
+   "col": 2
+  },
+  "ve05d65fba1": {
+   "use": "house",
+   "style": "house",
+   "col": 2
+  },
+  "v4d93bfc6b2": {
+   "use": "house",
+   "style": "house",
+   "col": 2
+  },
+  "w356459318": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 7,
+   "lv": 3
+  },
+  "w356458685": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4,
+   "look": "shop_paint"
+  },
+  "w356261096": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6,
+   "lv": 4
+  },
+  "w356485941": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w356262078": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 1
+  },
+  "w356262076": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0,
+   "lv": 5
+  },
+  "w356261657": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w356459355": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 4
+  },
+  "w380025030": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w380024993": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6,
+   "lv": 3
+  },
+  "w356458914": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "look": "shop_paint",
+   "lv": 3
+  },
+  "w356458698": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "lv": 3
+  },
+  "w356458706": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "s4547x696": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5,
+   "lv": 3
+  },
+  "w356290933": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 4,
+   "lv": 4
+  },
+  "w417154043": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4,
+   "look": "shop_paint",
+   "lv": 3
+  },
+  "w356484037": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w361366316": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 4
+  },
+  "w356436670": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint",
+   "lv": 5
+  },
+  "w1334647009": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 6
+  },
+  "w356435756": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "s2484x834": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356461661": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "w356461288": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "w356432850": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "look": "shop_paint",
+   "lv": 3
+  },
+  "w356461086": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "s2814x849": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w356432789": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4,
+   "lv": 4
+  },
+  "w356461488": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w356461483": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "s2863x954": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 5
+  },
+  "v72036969fe": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "s3013x844": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 4
+  },
+  "w1059327340": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356233804": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 3,
+   "lv": 5
+  },
+  "w356233618": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "s3116x903": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 4
+  },
+  "w356234430": {
+   "use": "hospital",
+   "style": "hospital",
+   "lv": 3
+  },
+  "w1059327324": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356261260": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w1059327325": {
+   "use": "house",
+   "style": "house",
+   "col": 7
+  },
+  "w356484051": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356484970": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vbe3d355ede": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356262127": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356261559": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "look": "shop_paint",
+   "lv": 3
+  },
+  "s4123x819": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "w116436700": {
+   "use": "office",
+   "style": "office_small",
+   "col": 5,
+   "lv": 3
+  },
+  "s4385x936": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "v56ca2af072": {
+   "use": "house",
+   "style": "house",
+   "col": 7,
+   "lv": 2
+  },
+  "w356484196": {
+   "use": "house",
+   "style": "villa",
+   "col": 0
+  },
+  "w356261641": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "w356261156": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w356261041": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "w356280696": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 5
+  },
+  "w356280777": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w358470697": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "lv": 2
+  },
+  "w356484567": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w417218651": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w356484217": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "look": "shop_paint"
+  },
+  "v0de8b31a5a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w417238438": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "s4601x921": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w358470764": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w356485304": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "w356485354": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint",
+   "lv": 5
+  },
+  "w417238526": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w356484075": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint",
+   "lv": 5
+  },
+  "w356280584": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4,
+   "lv": 4
+  },
+  "w356484275": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 5
+  },
+  "w356483992": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356281491": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w417238477": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w356436362": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w417238468": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356436227": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4,
+   "lv": 6
+  },
+  "w356484530": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w356485690": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 4
+  },
+  "w341110816": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 4
+  },
+  "w339882438": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 5
+  },
+  "w339889489": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "w339882425": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w339882379": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 4
+  },
+  "w339882344": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 4
+  },
+  "w339882329": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 4
+  },
+  "s4930x941": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 4
+  },
+  "w340233956": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w340234126": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "s4967x889": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3,
+   "lv": 4
+  },
+  "w340234125": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6
+  },
+  "w340235123": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6,
+   "lv": 3
+  },
+  "w339881756": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w340235296": {
+   "use": "office",
+   "style": "office_small",
+   "col": 5,
+   "lv": 5
+  },
+  "s5337x891": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 6
+  },
+  "w339873274": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "s2891x969": {
+   "use": "office",
+   "style": "it_beige",
+   "lv": 5
+  },
+  "vbf10fd0092": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w364851785": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "s3692x1057": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356261485": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 3,
+   "lv": 5
+  },
+  "w356261306": {
+   "use": "office",
+   "style": "office_small",
+   "col": 5
+  },
+  "w356459555": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6,
+   "lv": 3
+  },
+  "w359965118": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w356485071": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w799789316": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w356485277": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6,
+   "lv": 3
+  },
+  "w340232281": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 3,
+   "lv": 3
+  },
+  "w340232266": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w340231965": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w339880271": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0,
+   "lv": 4
+  },
+  "s5002x1028": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w339880339": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w340231952": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w339880236": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w340231995": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 5,
+   "lv": 3
+  },
+  "w758997663": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w339879756": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6,
+   "lv": 3
+  },
+  "w417218493": {
+   "use": "hospital",
+   "style": "hospital",
+   "col": 1,
+   "lv": 5
+  },
+  "w339875185": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "look": "shop_paint",
+   "lv": 5
+  },
+  "w339875232": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 2
+  },
+  "w339875454": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w339875615": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w358470692": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w356461056": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6,
+   "lv": 2
+  },
+  "w1113328948": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356461198": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6,
+   "lv": 2
+  },
+  "w356432832": {
+   "use": "office",
+   "style": "office_small",
+   "col": 5,
+   "lv": 3
+  },
+  "s3392x1262": {
+   "use": "office",
+   "style": "it_beige"
+  },
+  "w356234130": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2,
+   "lv": 3
+  },
+  "w1059327345": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "s3702x1279": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w356484139": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w356484069": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 7
+  },
+  "w340232302": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0,
+   "lv": 4
+  },
+  "w339879866": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 4
+  },
+  "w339879893": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w339879907": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w339879958": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "s5222x1159": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w339879651": {
+   "use": "house",
+   "style": "house",
+   "col": 2
+  },
+  "w1534556255": {
+   "use": "house",
+   "style": "villa",
+   "col": 0,
+   "lv": 3
+  },
+  "w1113328949": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w357376764": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint",
+   "lv": 2
+  },
+  "w356432730": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5,
+   "lv": 2
+  },
+  "v4ba0288385": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5,
+   "lv": 2
+  },
+  "w356485581": {
+   "use": "office",
+   "style": "office_small",
+   "col": 5
+  },
+  "w356432871": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356432882": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4,
+   "lv": 4
+  },
+  "w356432899": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 3
+  },
+  "w356458855": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "vc23b01a278": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356245786": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356245740": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 6
+  },
+  "s4076x1422": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w356245819": {
+   "use": "office",
+   "style": "office_small",
+   "col": 3,
+   "lv": 5
+  },
+  "w356436897": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w642221248": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w356484979": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356484833": {
+   "use": "house",
+   "style": "house",
+   "col": 5
+  },
+  "va9495c2f75": {
+   "use": "house",
+   "style": "villa",
+   "col": 1,
+   "lv": 3
+  },
+  "w356432826": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w357165681": {
+   "use": "house",
+   "style": "house",
+   "col": 5
+  },
+  "s3179x1559": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 3,
+   "lv": 5
+  },
+  "w356245971": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "look": "shop_paint",
+   "lv": 5
+  },
+  "s4198x1472": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 5
+  },
+  "w356261106": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint",
+   "lv": 5
+  },
+  "w356262170": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "v0dccac1a5d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "s4411x1549": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "va7e95f1490": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "w1059327331": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6
+  },
+  "w674024712": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356261997": {
+   "use": "office",
+   "style": "it_beige",
+   "lv": 5
+  },
+  "s4894x1569": {
+   "use": "office",
+   "style": "it_beige",
+   "lv": 5
+  },
+  "w356262184": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint",
+   "lv": 3
+  },
+  "w356261126": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "s4944x1556": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "w356261250": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356261362": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "look": "shop_paint"
+  },
+  "v8f2863a2fd": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 7
+  },
+  "s5073x1535": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 5
+  },
+  "w356261056": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w356261208": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "s5172x1507": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356261741": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "s5205x1502": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 3
+  },
+  "w359965157": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 3
+  },
+  "w356261365": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 3
+  },
+  "s5259x1493": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 3
+  },
+  "vd58cf41e0a": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 3
+  },
+  "w359965117": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 3
+  },
+  "w356485431": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2,
+   "lv": 4
+  },
+  "w356484990": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 7
+  },
+  "w356485217": {
+   "use": "house",
+   "style": "villa",
+   "col": 1
+  },
+  "w356485624": {
+   "use": "house",
+   "style": "house",
+   "col": 5,
+   "lv": 2
+  },
+  "w356485264": {
+   "use": "house",
+   "style": "house",
+   "col": 2
+  },
+  "w356485020": {
+   "use": "house",
+   "style": "villa",
+   "col": 0
+  },
+  "w356485485": {
+   "use": "house",
+   "style": "house",
+   "col": 7,
+   "lv": 2
+  },
+  "w356485297": {
+   "use": "house",
+   "style": "villa",
+   "col": 1
+  },
+  "v3fc56c22af": {
+   "use": "house",
+   "style": "house",
+   "col": 5,
+   "lv": 3
+  },
+  "w356485125": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0,
+   "lv": 4
+  },
+  "w642228252": {
+   "use": "house",
+   "style": "house",
+   "col": 5
+  },
+  "w356484952": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w356485008": {
+   "use": "house",
+   "style": "villa",
+   "col": 0
+  },
+  "w642228253": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 3
+  },
+  "w642228255": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w570426517": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "w356484914": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 3,
+   "lv": 5
+  },
+  "w356262122": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356262043": {
+   "use": "office",
+   "style": "it_glass_blue"
+  },
+  "s4734x1624": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 5
+  },
+  "s2540x1766": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w356485328": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 4
+  },
+  "w356484904": {
+   "use": "house",
+   "style": "villa",
+   "col": 1
+  },
+  "vaa414dbe97": {
+   "use": "house",
+   "style": "house",
+   "col": 5
+  },
+  "w356485475": {
+   "use": "house",
+   "style": "house",
+   "col": 5
+  },
+  "w356485549": {
+   "use": "house",
+   "style": "house",
+   "col": 1
+  },
+  "w356485017": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0,
+   "lv": 3
+  },
+  "w356485226": {
+   "use": "house",
+   "style": "house",
+   "col": 1,
+   "lv": 3
+  },
+  "w356485652": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 5
+  },
+  "w356485268": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w356485235": {
+   "use": "house",
+   "style": "house",
+   "col": 5
+  },
+  "w356485255": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "w356485114": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w356537111": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6,
+   "lv": 3
+  },
+  "w356485199": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6,
+   "look": "shop_paint"
+  },
+  "w356485194": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w356536678": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w357376791": {
+   "use": "house",
+   "style": "house",
+   "col": 3
+  },
+  "w356234096": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "lv": 3
+  },
+  "s3091x2069": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w356233648": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4,
+   "look": "shop_paint",
+   "lv": 4
+  },
+  "w360453101": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356530343": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint",
+   "lv": 3
+  },
+  "w356234544": {
+   "use": "house",
+   "style": "house",
+   "col": 2
+  },
+  "w356234487": {
+   "use": "house",
+   "style": "house",
+   "col": 2
+  },
+  "w356234324": {
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 4
+  },
+  "w356536801": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w357376790": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "w360453077": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1,
+   "look": "shop_paint"
+  },
+  "w357376789": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "v2f1a2770e7": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356234261": {
+   "use": "office",
+   "style": "it_glass_blue"
+  }
+ },
+ "gone": [
+  "s4266x895",
+  "s4294x904",
+  "vf2ee09ae49",
+  "w250951951",
+  "w356459445",
+  "w635428043",
+  "w635428046"
+ ],
+ "outlines": {
+  "s4449x892": [
+   [
+    4440.3,
+    895.3
+   ],
+   [
+    4450.5,
+    899.1
+   ],
+   [
+    4451.0,
+    898.8
+   ],
+   [
+    4454.3,
+    897.4
+   ],
+   [
+    4457.9,
+    887.7
+   ],
+   [
+    4444.8,
+    882.9
+   ]
+  ],
+  "s4482x840": [
+   [
+    4472.8,
+    834.2
+   ],
+   [
+    4471.1,
+    838.5
+   ],
+   [
+    4491.0,
+    846.3
+   ],
+   [
+    4492.7,
+    842.1
+   ]
+  ],
+  "s4251x856": [
+   [
+    4243.2,
+    856.0
+   ],
+   [
+    4258.1,
+    861.0
+   ],
+   [
+    4259.7,
+    856.0
+   ],
+   [
+    4244.8,
+    851.1
+   ]
+  ],
+  "s4312x874": [
+   [
+    4307.9,
+    877.8
+   ],
+   [
+    4313.5,
+    879.8
+   ],
+   [
+    4317.1,
+    869.1
+   ],
+   [
+    4311.5,
+    867.2
+   ]
+  ],
+  "w358470757": [
+   [
+    3302.2,
+    1187.9
+   ],
+   [
+    3320.0,
+    1170.0
+   ],
+   [
+    3318.1,
+    1167.9
+   ],
+   [
+    3319.8,
+    1166.2
+   ],
+   [
+    3309.7,
+    1156.3
+   ],
+   [
+    3308.1,
+    1157.8
+   ],
+   [
+    3304.8,
+    1154.3
+   ],
+   [
+    3286.6,
+    1172.6
+   ]
+  ],
+  "w356234423": [
+   [
+    3206.8,
+    1003.3
+   ],
+   [
+    3208.3,
+    1001.8
+   ],
+   [
+    3221.5,
+    1015.7
+   ],
+   [
+    3233.4,
+    1006.0
+   ],
+   [
+    3214.3,
+    982.9
+   ],
+   [
+    3199.7,
+    994.8
+   ]
+  ],
+  "w356234182": [
+   [
+    3438.6,
+    1238.4
+   ],
+   [
+    3458.6,
+    1218.2
+   ],
+   [
+    3457.8,
+    1217.4
+   ],
+   [
+    3452.3,
+    1218.1
+   ],
+   [
+    3447.0,
+    1218.4
+   ],
+   [
+    3435.7,
+    1218.3
+   ],
+   [
+    3427.0,
+    1227.1
+   ]
+  ],
+  "w356233712": [
+   [
+    3294.8,
+    1162.1
+   ],
+   [
+    3303.4,
+    1152.9
+   ],
+   [
+    3287.7,
+    1136.2
+   ],
+   [
+    3278.0,
+    1146.4
+   ]
+  ],
+  "w356288116": [
+   [
+    2588.9,
+    675.9
+   ],
+   [
+    2566.2,
+    666.2
+   ],
+   [
+    2563.8,
+    671.6
+   ],
+   [
+    2566.3,
+    683.2
+   ],
+   [
+    2582.7,
+    690.2
+   ]
+  ],
+  "w356233761": [
+   [
+    3242.4,
+    1109.3
+   ],
+   [
+    3253.1,
+    1098.0
+   ],
+   [
+    3250.3,
+    1095.4
+   ],
+   [
+    3249.6,
+    1096.1
+   ],
+   [
+    3237.8,
+    1083.8
+   ],
+   [
+    3227.1,
+    1095.1
+   ]
+  ],
+  "w356234290": [
+   [
+    3435.0,
+    1206.7
+   ],
+   [
+    3439.9,
+    1206.9
+   ],
+   [
+    3451.5,
+    1195.0
+   ],
+   [
+    3440.2,
+    1184.2
+   ],
+   [
+    3426.4,
+    1198.3
+   ]
+  ],
+  "w356234320": [
+   [
+    3225.7,
+    1091.0
+   ],
+   [
+    3235.3,
+    1080.9
+   ],
+   [
+    3221.5,
+    1066.4
+   ],
+   [
+    3211.1,
+    1077.4
+   ]
+  ],
+  "w356484196": [
+   [
+    4383.5,
+    893.4
+   ],
+   [
+    4379.5,
+    905.9
+   ],
+   [
+    4385.0,
+    908.8
+   ],
+   [
+    4386.6,
+    909.9
+   ],
+   [
+    4390.4,
+    910.3
+   ],
+   [
+    4395.1,
+    910.4
+   ],
+   [
+    4399.0,
+    898.4
+   ]
+  ],
+  "w356261041": [
+   [
+    4477.8,
+    821.4
+   ],
+   [
+    4473.2,
+    833.2
+   ],
+   [
+    4493.2,
+    841.1
+   ],
+   [
+    4498.1,
+    829.5
+   ]
+  ],
+  "w356261156": [
+   [
+    4471.6,
+    839.6
+   ],
+   [
+    4467.6,
+    848.8
+   ],
+   [
+    4469.4,
+    849.8
+   ],
+   [
+    4486.4,
+    857.0
+   ],
+   [
+    4490.5,
+    847.5
+   ]
+  ],
+  "w356261304": [
+   [
+    4332.2,
+    875.3
+   ],
+   [
+    4317.7,
+    871.1
+   ],
+   [
+    4315.0,
+    880.2
+   ],
+   [
+    4329.3,
+    885.1
+   ]
+  ],
+  "w356233836": [
+   [
+    3405.8,
+    1201.7
+   ],
+   [
+    3414.0,
+    1203.8
+   ],
+   [
+    3421.5,
+    1196.5
+   ],
+   [
+    3410.8,
+    1185.6
+   ],
+   [
+    3400.1,
+    1195.9
+   ]
+  ],
+  "w356262083": [
+   [
+    4266.2,
+    859.7
+   ],
+   [
+    4264.1,
+    867.7
+   ],
+   [
+    4276.3,
+    871.8
+   ],
+   [
+    4278.6,
+    862.9
+   ]
+  ],
+  "w356461281": [
+   [
+    2766.0,
+    831.6
+   ],
+   [
+    2755.8,
+    824.5
+   ],
+   [
+    2751.5,
+    830.7
+   ],
+   [
+    2761.9,
+    837.4
+   ]
+  ]
+ }
+}
