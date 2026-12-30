@@ -1,0 +1,5 @@
+[
+  {"id": "nalla-cheruvu", "name": "Nalla Cheruvu", "te": "నల్ల చెరువు", "kind": "lake", "x": 3752, "z": -5399, "r": 60, "src": "w129532522", "fact": "Waste and encroachment had shrunk this lake to 16 acres. It was dug out to 30 acres and opened again on 9 March 2026."},
+  {"id": "sivananda-home", "name": "Sivananda Rehabilitation Home", "te": "శివానంద పునరావాస గృహం", "kind": "health", "x": 2696, "z": -5626, "r": 60, "src": "n8760895243", "fact": "Rani Kumudini Devi founded this home for people with leprosy in 1958."},
+  {"id": "jagathgirigutta", "name": "Arch of Jagathgiri Gutta", "te": "జగద్గిరిగుట్ట కమాన్", "kind": "culture", "x": 4580.9, "z": -7117.6, "r": 60, "src": "n9523929899", "fact": "Jagathgirigutta means universal hill in Telugu. A temple of Lord Venkateshwara stands on the hill and holds a fair every year."}
+]

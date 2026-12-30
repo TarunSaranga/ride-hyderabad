@@ -1,0 +1,66 @@
+{
+ "id": "yerra-pochamma-temple",
+ "iouGate": false,
+ "osm": [
+  "way/355888089"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Name on the banner",
+   "value": "శ్రీ శ్రీ శ్రీ ఎర్ర పోచమ్మ ఆలయము",
+   "evidence": "counted",
+   "source": "Mapillary 949764811249542, 1314013523926943, 1269025028652804 and 1875271280526687, 12 April 2026, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Place: the house on the north-west corner of the crossing, its front to the east",
+   "value": [
+    3375.75,
+    -7023.1
+   ],
+   "unit": "m",
+   "evidence": "measured",
+   "source": "outline of OpenStreetMap w355888089, 11.2 m wide; directions from three of the photos meet there"
+  },
+  {
+   "what": "Front: cream tiles and a red lotus band, dark grille, red iron door, black gate posts, cornice of mint and pink petals, three niches with figures, two guardians on blue panels, turrets, loudspeaker",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "Mapillary 949764811249542, 1314013523926943, 1269025028652804 and 1875271280526687, 12 April 2026, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Heights: top of the wall 1.7, cornice 3.3 to 4.4, top of the round niches 6.2, of the middle one 6.4",
+   "value": 6.4,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same photos from 12 to 15 m, a person of 1.65 m before the gate; +-0.4 m"
+  },
+  {
+   "what": "Roof of sheets across the street, ridge along it, posts on both sides, trusses of thin pipe",
+   "value": [
+    12.6,
+    10.3,
+    4.5,
+    5.5
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "length, width, eaves, ridge from five photos taken while riding below it, 4 to 5 m apart; +-1.5 m in length, +-0.5 m in height"
+  },
+  {
+   "what": "Names of the three deities on the board: the middle and the right one are readable, the left one half",
+   "value": "శ్రీ రాజశ్యామల దేవి",
+   "evidence": "guess",
+   "source": "1875271280526687"
+  },
+  {
+   "what": "Hall behind the front, number of posts, what the festival banner shows (drawn as rows of blank ovals)",
+   "value": "plain",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "the hall inside",
+  "the back"
+ ]
+}

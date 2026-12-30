@@ -1,0 +1,53 @@
+{
+ "id": "kukatpally-power",
+ "iouGate": false,
+ "osm": [
+  "way/1467545245",
+  "way/243008531",
+  "way/243008535",
+  "way/243008596",
+  "way/1188020782"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Four lines of 132 and 220 kV with 30 towers in the section",
+   "value": 30,
+   "evidence": "measured",
+   "source": "OpenStreetMap ways 243008531, 243008535, 243008596 and 1188020782 and their power=tower nodes; moved beside the road where a foot stood on it (pipeline/section/power.py)"
+  },
+  {
+   "what": "Bright lattice towers over the middle of High Tension Road and beside Jagathgiri Gutta Road",
+   "value": "seen",
+   "evidence": "counted",
+   "source": "Mapillary 912055302965354, 947856652713496 (3 February 2019), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Height of a tower",
+   "value": 28,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "as measured on two pictures of the same lines in Borabanda (borabanda-power.json)"
+  },
+  {
+   "what": "Outline of the substation yard",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/1467545245"
+  },
+  {
+   "what": "Gantries, switches, transformers, gravel and wall inside the outline",
+   "value": "the usual make-up of such yards",
+   "evidence": "guess"
+  },
+  {
+   "what": "How far the wires hang through",
+   "value": "7 m in a stretch of 250 m",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "buildings inside the yard",
+  "height of the single towers"
+ ]
+}
