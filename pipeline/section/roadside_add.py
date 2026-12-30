@@ -4,7 +4,7 @@
 
 Works on public/world and needs of the raw data only the open map (node tools/fetch-osm.mjs --area=<id> land lines roads). What stands there, landmarks too, is asked from the game's own code
 (solids.ts). The new things go where nothing stands; bushes and weeds in their place are taken out, trees are not. A section that has them is left alone, so it can be run twice.
-A later bake of the section puts them down by the same rules (streets.py), not at exactly the same places. Only Miyapur's own street script does not know them: there run this after a bake."""
+A later bake of the section puts them down by the same rules (streets.py), not at exactly the same places. Only the street scripts of Miyapur and HITEC City (scatter_props.py) do not know them: there run this after a bake."""
 import gzip, json, math, os, struct, subprocess, sys, zlib
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
