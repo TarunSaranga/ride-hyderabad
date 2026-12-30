@@ -32,10 +32,10 @@ for (const a of AREAS) {
   }
   for (const f of readdirSync(root + dir)) if (/^b_.*\.json$/.test(f) && !keep.has(f)) check ? wrong.push(dir + f) : rmSync(root + dir + f)
   const T = inArea('world/towers.json', a.id), towers = new Set(existsSync(root + T) ? json(T).towers.map(t => t.id) : []), seen = new Set(), few = (r, ...k) => Object.fromEntries(k.flatMap(n => r[n] === undefined ? [] : [[n, r[n]]]))
-  const special = mine.filter(({ r }) => r.lm || r.name || r.shop || r.boards).map(({ r }) => few(r, 'id', 'p', 'holes', 'y', 'dy', 'h', 'name', 'lm', 'shop', 'boards'))
+  const special = mine.filter(({ r }) => r.lm).map(({ r }) => few(r, 'id', 'p', 'holes', 'y', 'dy', 'h', 'name', 'lm'))
   const looks = mine.filter(({ r }) => { if (r.lm || towers.has(r.id) || OWN_LOOKS.has(r.id)) return true; const k = r.style + r.col; return !seen.has(k) && !!seen.add(k) }).map(({ r }) => few(r, 'id', 'p', 'y', 'h', 'lv', 'use', 'style', 'seed', 'col', 'lm')), txt = JSON.stringify({ blocks, special, looks }); put(dir + 'index.json', txt); bytes += gzipSync(txt).length
   // The list of files of the area: size and hash, in the form of pipeline/bake_ground.py.
   const M = inArea('world/manifest.json', a.id); if (existsSync(root + M)) { const m = json(M), files = Object.fromEntries(Object.entries(m.files).filter(([f]) => !/^buildings\/(b_.*|index)\.json$/.test(f))); if (!check || !wrong.length) for (const f of [...keep, 'index.json']) { const b = readFileSync(root + dir + f); files['buildings/' + f] = [b.length, createHash('sha1').update(b).digest('hex').slice(0, 12)] } put(M, JSON.stringify({ ...m, files: Object.fromEntries(Object.entries(files).sort(([p], [q]) => p < q ? -1 : 1)) })) }
-  console.log(`${a.id}: ${mine.length} buildings in ${blocks.length} blocks, ${special.length} with a name, a shop or a landmark; index ${(gzipSync(txt).length / 1e6).toFixed(2)} MB gzipped`)
+  console.log(`${a.id}: ${mine.length} buildings in ${blocks.length} blocks, ${special.length} with a landmark; index ${(gzipSync(txt).length / 1e6).toFixed(2)} MB gzipped`)
 }
 console.log(`${all.length} buildings, ${files} files, ${(bytes / 1e6).toFixed(2)} MB gzipped with the indexes`); if (wrong.length) { console.error('not packed anew after the last bake:', wrong.slice(0, 8).join(' ')); process.exit(1) }
