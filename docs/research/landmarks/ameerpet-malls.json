@@ -1,12 +1,13 @@
 {
  "id": "ameerpet-malls",
- "note": "Model: src/landmarks/ameerpet-malls (galleria.ts, satyam.ts, central.ts, tycoon.ts, common parts in kit.ts). Heights are metres above the sea less 560 m unless a height above the street is named.",
+ "note": "Model: src/landmarks/ameerpet-malls (galleria.ts, satyam.ts, central.ts, platinum.ts, tycoon.ts, common parts in kit.ts). Heights are metres above the sea less 560 m unless a height above the street is named.",
  "osm": [
   "way/630918550",
   "way/1349067159",
   "way/250927610",
   "way/356534682",
-  "way/75364517"
+  "way/75364517",
+  "way/116396034"
  ],
  "parts": [
   {
@@ -28,6 +29,10 @@
   {
    "name": "My Home Tycoon (mapped as Lifestyle Building)",
    "osm": "way/75364517"
+  },
+  {
+   "name": "Value Zone with the Platinum Cinemas",
+   "osm": "way/116396034"
   }
  ],
  "facts": [
@@ -152,13 +157,33 @@
    "value": "JBL Studio, Rareism, Benetton, Subway, Club 8",
    "evidence": "published",
    "source": "Overture Maps places; their doors are a guess"
+  },
+  {
+   "what": "Value Zone / Platinum Cinemas: outline",
+   "value": "as mapped, front 42.5 m",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/116396034"
+  },
+  {
+   "what": "Value Zone / Platinum Cinemas: front: red ribbed box from 6.8 to 19 m between a silver upper wall and a low grey floor, glass hall of 10.4 m between 17 and 27.4 m from the left, slab over it at 14.4 to 15.8 m, big poster on the left, name on the right, way in with a shutter, shop windows, steps, ramp to the basement",
+   "value": "+-7 %",
+   "evidence": "measured",
+   "source": "Mapillary 26114919228138728, 1262834665708363, 1256882092968867, 1356843452828122 (7 February 2026), 1262061311895387 (27 August 2025), CC BY-SA 4.0, looked at only; scale from the mapped width and from the 17 m between two of the photos"
+  },
+  {
+   "what": "Value Zone / Platinum Cinemas: height",
+   "value": 26.6,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Open Buildings 2.5D Temporal, 2023"
   }
  ],
  "guess": [
   "Next Galleria: walls to the west, the halls on the roof (only their height is in the height map), windows of the ground floor",
   "Asian Satyam Mall: south and east side, windows of the north side",
   "Hyderabad Central: sides away from the street, halls on the roof, +-1.5 m for every height",
-  "My Home Tycoon: the upper four rows, hidden by the metro, the other sides and the roof"
+  "My Home Tycoon: the upper four rows, hidden by the metro, the other sides and the roof",
+  "Value Zone / Platinum Cinemas: three sides, roof; the name on the upper wall stands there in Telugu"
  ],
  "unknown": [
   "How much of the signs changed after the photos"

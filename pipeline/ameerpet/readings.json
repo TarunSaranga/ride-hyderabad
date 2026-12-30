@@ -1,5 +1,5 @@
 {
- "_": "gone: roofs of the platforms, rooms and foot bridge of Begumpet's railway station, and the boxes, stairs and entrances of the metro stations (r9903176 is the strip of rooms along Ameerpet's hall), which are models of their own (src/landmarks/ameerpet-rail, metro-stations); w31549637 is the whole plot of a petrol station, w356565302 and w339879123 are canopies of two others (src/landmarks/petrol-stations); s...: what trace.py took for houses there; w232038383 is the Kanaka Durga Temple (src/landmarks/ameerpet-shrines), whose hall fills only half of the mapped plot. outlines: two houses cut back where the raised road to Balkampet passes them; guess: shops and a shed, so that no garden wall stands in that road.",
+ "_": "gone: roofs of the platforms, rooms and foot bridge of Begumpet's railway station, and the boxes, stairs and entrances of the metro stations (r9903176 is the strip of rooms along Ameerpet's hall), which are models of their own (src/landmarks/ameerpet-rail, metro-stations); w31549637 is the whole plot of a petrol station, w356565302 and w339879123 are canopies of two others (src/landmarks/petrol-stations); s...: what trace.py took for houses there; w232038383 is the Kanaka Durga Temple (src/landmarks/ameerpet-shrines), whose hall fills only half of the mapped plot. outlines: two houses cut back where the raised road to Balkampet passes them; guess: shops and a shed, so that no garden wall stands in that road. Read on the drive of February 2026: a former hospital, a clinic and a hotel on the maps are rows of shops today (w116397192, w357310764, w356565049); w116397239 is a clothes store with closed walls, w116397241 has grey panels and bands of glass.",
  "buildings": {
   "w357648192": {
    "use": "shop",
@@ -54,6 +54,31 @@
   "w233493253": {
    "lv": 7,
    "h": 24.0
+  },
+  "w116397192": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 3
+  },
+  "w357310764": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 5
+  },
+  "w356565049": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 4
+  },
+  "w116397239": {
+   "use": "shop",
+   "style": "mall",
+   "lv": 4
+  },
+  "w116397241": {
+   "use": "office",
+   "style": "office_small",
+   "lv": 6
   }
  },
  "gone": [
