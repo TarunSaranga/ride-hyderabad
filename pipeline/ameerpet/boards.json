@@ -1,0 +1,996 @@
+{
+"_": "Written by enclave.py, which says where every board comes from. `photo`: number of the Mapillary photo (CC BY-SA 4.0, looked at only) on which it was read; `source`: from the open list of places.",
+"boards": [
+{
+"id": "w357342522",
+"x": 6609.8,
+"z": 109.9,
+"name": "Lenovo",
+"kind": "shop=computer",
+"floor": 0,
+"wide": 4.4,
+"colors": [
+"red",
+"white"
+],
+"seen": "2025-08",
+"photo": "1492064458600467",
+"sure": "yes"
+},
+{
+"id": "w357342522",
+"x": 6612.0,
+"z": 109.8,
+"name": "Linux DevOps AWS Terraform",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 7,
+"colors": [
+"blue",
+"white"
+],
+"seen": "2025-08",
+"photo": "1492064458600467",
+"sure": "yes"
+},
+{
+"id": "w357342522",
+"x": 6620.8,
+"z": 109.1,
+"name": "DevOps Linux Azure",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 5,
+"colors": [
+"blue",
+"white"
+],
+"seen": "2025-08",
+"photo": "1492064458600467",
+"sure": "yes"
+},
+{
+"id": "w357342522",
+"x": 6611.6,
+"z": 109.8,
+"name": "Salesforce CRM Generative AI",
+"kind": "amenity=college",
+"floor": 1,
+"wide": 5.4,
+"colors": [
+"yellow",
+"red"
+],
+"seen": "2026-06",
+"photo": "1553467206132873",
+"sure": "yes"
+},
+{
+"id": "w357342522",
+"x": 6618.0,
+"z": 109.3,
+"name": "Capital Info Solutions",
+"kind": "amenity=college",
+"floor": 1,
+"wide": 5.4,
+"colors": [
+"yellow",
+"brown"
+],
+"seen": "2025-08",
+"photo": "1492064458600467",
+"sure": "yes"
+},
+{
+"id": "w357342522",
+"x": 6624.0,
+"z": 108.9,
+"name": "Ramdev Stationers",
+"kind": "shop=stationery",
+"floor": 1,
+"wide": 6.4,
+"colors": [
+"yellow",
+"green"
+],
+"seen": "2025-08",
+"photo": "1492064458600467",
+"sure": "yes"
+},
+{
+"id": "w357342355",
+"x": 6585.7,
+"z": 109.8,
+"name": "Dell Exclusive Store",
+"kind": "shop=computer",
+"floor": 1,
+"wide": 6,
+"colors": [
+"blue",
+"white"
+],
+"seen": "2026-06",
+"photo": "1519011503098521",
+"sure": "yes"
+},
+{
+"id": "w357342355",
+"x": 6576.1,
+"z": 120.7,
+"name": "Acer Mall",
+"kind": "shop=computer",
+"floor": 0,
+"wide": 6.4,
+"colors": [
+"black",
+"white"
+],
+"seen": "2025-08",
+"photo": "753770924107785",
+"sure": "yes"
+},
+{
+"id": "w357342355",
+"x": 6580.1,
+"z": 117.7,
+"name": "Online IT Certifications",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 5.6,
+"colors": [
+"red",
+"white"
+],
+"seen": "2025-08",
+"photo": "753770924107785",
+"sure": "yes"
+},
+{
+"id": "w357342355",
+"x": 6580.8,
+"z": 112.2,
+"name": "Tealogy Cafe",
+"kind": "amenity=cafe",
+"floor": 0,
+"wide": 3,
+"colors": [
+"white",
+"red"
+],
+"seen": "2026-06",
+"photo": "1519011503098521",
+"sure": "yes"
+},
+{
+"id": "w357342355",
+"x": 6580.7,
+"z": 112.6,
+"name": "Shiva Computers",
+"kind": "amenity=college",
+"floor": 1,
+"wide": 4.4,
+"colors": [
+"yellow",
+"red"
+],
+"seen": "2025-08",
+"photo": "753770924107785",
+"sure": "yes"
+},
+{
+"id": "w357342355",
+"x": 6580.1,
+"z": 117.7,
+"name": "Infocus Technologies",
+"kind": "amenity=college",
+"floor": 3,
+"wide": 5,
+"colors": [
+"white",
+"black"
+],
+"seen": "2026-06",
+"photo": "1519011503098521",
+"sure": "yes"
+},
+{
+"id": "w1124046739",
+"x": 6568.7,
+"z": 114.4,
+"name": "SAP FICO MM Basis ABAP",
+"kind": "amenity=college",
+"floor": 1,
+"wide": 6,
+"colors": [
+"teal",
+"white"
+],
+"seen": "2025-08",
+"photo": "753770924107785",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6610.2,
+"z": 135.2,
+"name": "Infologic",
+"kind": "amenity=college",
+"floor": 1,
+"wide": 7.5,
+"colors": [
+"yellow",
+"red"
+],
+"seen": "2026-06",
+"photo": "1553467206132873",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6620.1,
+"z": 133.9,
+"name": "Acharya",
+"kind": "amenity=college",
+"floor": 1,
+"wide": 5,
+"colors": [
+"white",
+"black"
+],
+"seen": "2026-06",
+"photo": "1553467206132873",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6619.1,
+"z": 134.1,
+"name": "Route Point",
+"kind": "amenity=college",
+"floor": 5,
+"wide": 5,
+"colors": [
+"white",
+"black"
+],
+"seen": "2026-06",
+"photo": "1553467206132873",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6624.3,
+"z": 133.4,
+"name": "Surya Restaurant",
+"kind": "amenity=restaurant",
+"floor": 1,
+"wide": 9,
+"colors": [
+"red",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6604.9,
+"z": 135.8,
+"name": "IR Technologies",
+"kind": "amenity=college",
+"floor": 1,
+"wide": 9,
+"colors": [
+"blue",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6585.6,
+"z": 138.3,
+"name": "Ink Tattoo and Piercing Studio",
+"kind": "shop=tattoo",
+"floor": 1,
+"wide": 9,
+"colors": [
+"green",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6566.2,
+"z": 140.7,
+"name": "Swastik's Digitals",
+"kind": "shop=copyshop",
+"floor": 1,
+"wide": 9,
+"colors": [
+"yellow",
+"black"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6626.2,
+"z": 133.2,
+"name": "Visualpath It",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 9,
+"colors": [
+"yellow",
+"black"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6610.8,
+"z": 135.1,
+"name": "Accounts Hub",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 9,
+"colors": [
+"white",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6595.2,
+"z": 137.1,
+"name": "SSIT",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 9,
+"colors": [
+"white",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6579.8,
+"z": 139.0,
+"name": "Axis Services",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 9,
+"colors": [
+"blue",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6564.2,
+"z": 140.9,
+"name": "Harshini Vidya Academy",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 9,
+"colors": [
+"teal",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6624.3,
+"z": 133.4,
+"name": "ICA Edu Skills",
+"kind": "amenity=college",
+"floor": 3,
+"wide": 9,
+"colors": [
+"white",
+"blue"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6604.9,
+"z": 135.8,
+"name": "MTJ Job Solution",
+"kind": "amenity=college",
+"floor": 3,
+"wide": 9,
+"colors": [
+"red",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6585.6,
+"z": 138.3,
+"name": "SAP FICO Training",
+"kind": "amenity=college",
+"floor": 3,
+"wide": 9,
+"colors": [
+"white",
+"blue"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6566.2,
+"z": 140.7,
+"name": "Polyglot IT Solutions",
+"kind": "amenity=college",
+"floor": 3,
+"wide": 9,
+"colors": [
+"teal",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6627.5,
+"z": 133.0,
+"name": "Mahaveer Soft Solutions",
+"kind": "amenity=college",
+"floor": 4,
+"wide": 9,
+"colors": [
+"white",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6614.6,
+"z": 134.6,
+"name": "Sieve Softech India",
+"kind": "amenity=college",
+"floor": 4,
+"wide": 9,
+"colors": [
+"white",
+"blue"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6601.7,
+"z": 136.2,
+"name": "One-Q Soft Solutions",
+"kind": "amenity=college",
+"floor": 4,
+"wide": 9,
+"colors": [
+"red",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6588.8,
+"z": 137.9,
+"name": "Vinod Film Academy",
+"kind": "amenity=college",
+"floor": 4,
+"wide": 9,
+"colors": [
+"blue",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6575.9,
+"z": 139.5,
+"name": "Capitalnine Services",
+"kind": "amenity=college",
+"floor": 4,
+"wide": 9,
+"colors": [
+"red",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6563.0,
+"z": 141.1,
+"name": "MindLinks",
+"kind": "amenity=college",
+"floor": 4,
+"wide": 9,
+"colors": [
+"teal",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6614.6,
+"z": 134.6,
+"name": "Chalapathi Estates",
+"kind": "office=estate_agent",
+"floor": 5,
+"wide": 9,
+"colors": [
+"white",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6575.9,
+"z": 139.5,
+"name": "VR IT SOLUTIONS",
+"kind": "amenity=college",
+"floor": 5,
+"wide": 9,
+"colors": [
+"white",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6627.5,
+"z": 133.0,
+"name": "Quality Thought",
+"kind": "amenity=college",
+"floor": 6,
+"wide": 9,
+"colors": [
+"white",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6614.6,
+"z": 134.6,
+"name": "Next IT Career",
+"kind": "amenity=college",
+"floor": 6,
+"wide": 9,
+"colors": [
+"yellow",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6601.7,
+"z": 136.2,
+"name": "Rishyaa DigiCorp",
+"kind": "amenity=college",
+"floor": 6,
+"wide": 9,
+"colors": [
+"white",
+"blue"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6588.8,
+"z": 137.9,
+"name": "ShineNexgen",
+"kind": "amenity=college",
+"floor": 6,
+"wide": 9,
+"colors": [
+"blue",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6575.9,
+"z": 139.5,
+"name": "Sri Vinay Tech House",
+"kind": "amenity=college",
+"floor": 6,
+"wide": 9,
+"colors": [
+"blue",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493254",
+"x": 6563.0,
+"z": 141.1,
+"name": "LiveTech",
+"kind": "amenity=college",
+"floor": 6,
+"wide": 9,
+"colors": [
+"white",
+"blue"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6521.4,
+"z": 155.2,
+"name": "IBM DataPower Training",
+"kind": "amenity=college",
+"floor": 1,
+"wide": 9,
+"colors": [
+"teal",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6540.7,
+"z": 186.7,
+"name": "ECS Technologies",
+"kind": "amenity=college",
+"floor": 1,
+"wide": 9,
+"colors": [
+"yellow",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6562.2,
+"z": 218.6,
+"name": "Chintamani Infotech",
+"kind": "amenity=college",
+"floor": 1,
+"wide": 9,
+"colors": [
+"yellow",
+"black"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6527.8,
+"z": 150.8,
+"name": "Formula Technologies",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 9,
+"colors": [
+"white",
+"blue"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6527.8,
+"z": 167.5,
+"name": "Digital Wiings",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 9,
+"colors": [
+"yellow",
+"black"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6540.7,
+"z": 186.7,
+"name": "ZYPE Academy",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 9,
+"colors": [
+"white",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6553.6,
+"z": 205.8,
+"name": "Joshimedicode",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 9,
+"colors": [
+"yellow",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6566.5,
+"z": 224.9,
+"name": "SAP SAC Trainings",
+"kind": "amenity=college",
+"floor": 2,
+"wide": 9,
+"colors": [
+"white",
+"blue"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6524.6,
+"z": 162.7,
+"name": "Omni Tech Masters",
+"kind": "amenity=college",
+"floor": 3,
+"wide": 9,
+"colors": [
+"red",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6556.9,
+"z": 210.6,
+"name": "The Computer Bazar",
+"kind": "shop=computer",
+"floor": 3,
+"wide": 9,
+"colors": [
+"green",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6521.4,
+"z": 155.2,
+"name": "NCFM Academy",
+"kind": "amenity=college",
+"floor": 4,
+"wide": 9,
+"colors": [
+"teal",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6540.7,
+"z": 186.7,
+"name": "RCP Technologies",
+"kind": "amenity=college",
+"floor": 4,
+"wide": 9,
+"colors": [
+"green",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6562.2,
+"z": 218.6,
+"name": "SivaSoft Technologies",
+"kind": "amenity=college",
+"floor": 4,
+"wide": 9,
+"colors": [
+"green",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6529.4,
+"z": 149.7,
+"name": "MSR projects",
+"kind": "amenity=college",
+"floor": 5,
+"wide": 9,
+"colors": [
+"teal",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6524.6,
+"z": 162.7,
+"name": "Primark Infotech",
+"kind": "amenity=college",
+"floor": 5,
+"wide": 9,
+"colors": [
+"green",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6535.3,
+"z": 178.7,
+"name": "Satya Paramedical Institute",
+"kind": "amenity=college",
+"floor": 5,
+"wide": 9,
+"colors": [
+"white",
+"blue"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6546.1,
+"z": 194.6,
+"name": "Influnext",
+"kind": "amenity=college",
+"floor": 5,
+"wide": 9,
+"colors": [
+"white",
+"blue"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6556.9,
+"z": 210.6,
+"name": "QA Training Hub",
+"kind": "amenity=college",
+"floor": 5,
+"wide": 9,
+"colors": [
+"white",
+"red"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6567.6,
+"z": 226.5,
+"name": "Lakshmi Infra Developers",
+"kind": "office=estate_agent",
+"floor": 5,
+"wide": 9,
+"colors": [
+"red",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6521.4,
+"z": 155.2,
+"name": "Tst Academy Of Engineering",
+"kind": "amenity=college",
+"floor": 6,
+"wide": 9,
+"colors": [
+"red",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6540.7,
+"z": 186.7,
+"name": "EntersoftLabs",
+"kind": "amenity=college",
+"floor": 6,
+"wide": 9,
+"colors": [
+"white",
+"blue"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+},
+{
+"id": "w233493253",
+"x": 6562.2,
+"z": 218.6,
+"name": "Sap Analytics Cloud",
+"kind": "amenity=college",
+"floor": 6,
+"wide": 9,
+"colors": [
+"green",
+"white"
+],
+"source": "Overture Maps, address",
+"sure": "yes"
+}
+]
+}
