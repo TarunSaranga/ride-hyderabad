@@ -69,12 +69,15 @@ export class Feet {
   private pin: Float32Array; private off: Float32Array; private left: Float32Array; private stride: Float32Array; private idle: Float32Array; private was: Float32Array; private spin: Float32Array; private pinned: Uint8Array
   /** for both feet, in the body's frame: shift x, z, turn, lift */ private o = new Float64Array(8)
   private j = new Float64Array(SIDE * 2); private to = new Float64Array(6); private q = new Float64Array(4)
+  /** a foot that goes back under the body at this share of the speed of the clip, or faster, stands */ firm = 0.35
   constructor(pack: Bodies, people: number, ground: (x: number, z: number, y: number) => Under, data: Float32Array = new Float32Array(SLOTS * ROW)) {
     this.data = data; this.P = pack; this.ground = ground; this.joints = new Float32Array(pack.rows * SIDE * 2); this.known = new Uint8Array(pack.rows)
     this.last = new Uint32Array(people); this.who = new Uint32Array(people); this.w = new Float32Array(people); this.level = new Float32Array(people); this.sink = new Float32Array(people)
     this.from = new Float32Array(people * 6); this.line = new Float32Array(people * 2); this.tx = new Float32Array(people * 2); this.tz = new Float32Array(people * 2); this.spot = new Float32Array(people * 24); this.up = new Uint8Array(people * 2); this.slip = new Float32Array(people * 2)
     this.pin = new Float32Array(people * 6); this.off = new Float32Array(people * 6); this.left = new Float32Array(people * 6); this.stride = new Float32Array(people * 2); this.idle = new Float32Array(people); this.was = new Float32Array(people); this.spin = new Float32Array(people); this.pinned = new Uint8Array(people)
   }
+  /** How much foot s of the last person carries: 1 on the ground, less as long as it is in the air. */
+  carries(s: number) { return this.to[s] }
   /** Before the first person of a picture. */
   begin() { this.n = 0; this.frame++ }
 
@@ -92,14 +95,14 @@ export class Feet {
     const a = Math.floor(r), f = r - a, J = this.joints, j = this.j; let o = this.row(sk, a); for (let k = 0; k < SIDE * 2; k++) j[k] += J[o + k] * w * (1 - f)
     if (f > 0.001) { o = this.row(sk, a + 1); for (let k = 0; k < SIDE * 2; k++) j[k] += J[o + k] * w * f }
   }
-  /** Steps of a clip that walks or runs; null if it stands. A standing foot goes back under the body as fast as the body moves on. */
+  /** Steps of a clip that walks or runs; null if it stands. A standing foot goes back under the body as fast as the body moves on. Speed below 0: a walk backwards. */
   gait(sk: SkelInfo, c: ClipInfo): Gait | null {
     let g = this.gaits.get(c); if (g !== undefined) return g; g = null
-    if (c.speed > 0 && c.loop && !c.seat) {
+    if (c.speed && c.loop && !c.seat) {
       const n = c.n, J = this.joints, down = new Uint8Array(n * 2), wait = new Float32Array(n * 2), air = new Float32Array(n * 2), at = new Float32Array(n * 4); let steps = 0
       for (let s = 0; s < 2; s++) {
         const D = down.subarray(s * n, s * n + n), l = s * SIDE, ra = sk.rest[(22 + s * LEG) * 3 + 1], rt = sk.rest[(23 + s * LEG) * 3 + 1]
-        for (let k = 0; k < n; k++) { const a = this.row(sk, sk.row0 + c.row0 + k) + l, b = this.row(sk, sk.row0 + c.row0 + k + 1) + l, back = (J[b + ANKLE + 2] + J[b + TOE + 2] - J[a + ANKLE + 2] - J[a + TOE + 2]) / 2 * n / c.dur; D[k] = back > 0.35 * c.speed && Math.min(J[a + ANKLE + 1] - ra, J[a + TOE + 1] - rt) < 0.06 ? 1 : 0 }
+        for (let k = 0; k < n; k++) { const a = this.row(sk, sk.row0 + c.row0 + k) + l, b = this.row(sk, sk.row0 + c.row0 + k + 1) + l, back = (J[b + ANKLE + 2] + J[b + TOE + 2] - J[a + ANKLE + 2] - J[a + TOE + 2]) / 2 * n / c.dur; D[k] = back * Math.sign(c.speed) > this.firm * Math.abs(c.speed) && Math.min(J[a + ANKLE + 1] - ra, J[a + TOE + 1] - rt) < 0.06 ? 1 : 0 }
         for (const v of [0, 1]) for (let k = 0; k < n; k++) { if (D[k] !== v || D[(k + n - 1) % n] === v) continue; let m = 1; while (m < n && D[(k + m) % n] === v) m++; if (m < Math.max(2, n * 0.06)) for (let q = 0; q < m; q++) D[(k + q) % n] = 1 - v } // single frames that waver
         for (let k = 0; k < n; k++) {
           if (D[k]) continue; let m = 1, p = 0; while (m < n && !D[(k + m) % n]) m++; if (m >= n) break; while (!D[(k + n - p - 1) % n]) p++; let r = 1; while (r < n && D[(k + m + r) % n]) r++; r >>= 1; const e = this.row(sk, sk.row0 + c.row0 + (k + m + r) % n) + l, i = s * n + k // halfway through its stand it lies still
@@ -146,7 +149,7 @@ export class Feet {
       if (wait > 0) this.up[f] = 1; else if (this.up[f]) { this.up[f] = 0; if (!fresh) S.copyWithin(o, o + 6, o + 12) } // it comes down where it was going to, and stays there: a hand's breadth beside the edge of a kerb changes nothing any more
       const here = this.ask(o, X, Y, y0, g ? wait > 0 ? 0.05 : 0.2 : 0.06, fresh || again && (!g || wait > 0), fx, fz, wait > 0); let plan = here, nx = S[o + 3], nz = S[o + 4], stand = 1
       if (wait > 0) { // in the air: from where it stood to where it will stand
-        const far = wait / g!.n * clip.speed * clip.dur * size, ux = v > 0.1 ? vx / v : Z, uz = v > 0.1 ? vz / v : -C, ex = g!.at[k * 2] * size, ez = g!.at[k * 2 + 1] * size, next = this.ask(o + 6, x + ux * far + ex * C - ez * Z, z + uz * far + ex * Z + ez * C, y0, 0.05, fresh || again, fx, fz, false), u = 1 - wait / air
+        const far = wait / g!.n * Math.abs(clip.speed) * clip.dur * size, ux = v > 0.1 ? vx / v : Z, uz = v > 0.1 ? vz / v : -C, ex = g!.at[k * 2] * size, ez = g!.at[k * 2 + 1] * size, next = this.ask(o + 6, x + ux * far + ex * C - ez * Z, z + uz * far + ex * Z + ez * C, y0, 0.05, fresh || again, fx, fz, false), u = 1 - wait / air
         const nX = S[o + 6], nZ = S[o + 7]; if (fresh) { G[f * 3] = X; G[f * 3 + 1] = Y; G[f * 3 + 2] = here }
         // the slope goes on evenly under the foot; only what is left over is a step, taken early on the way up and late on the way down
         const sx = (nx + S[o + 9]) / 2, sz = (nz + S[o + 10]) / 2, rise = next - G[f * 3 + 2] - sx * (nX - G[f * 3]) - sz * (nZ - G[f * 3 + 1]); plan = next - sx * (nX - X) - sz * (nZ - Y) - rise * (1 - (rise > 0 ? ease(u / 0.55) : ease((u - 0.35) / 0.65))); const lift = Math.max(0, Math.min(j[l + ANKLE + 1] - sk.rest[(22 + s * LEG) * 3 + 1] * size, j[l + TOE + 1] - sk.rest[(23 + s * LEG) * 3 + 1] * size)); plan = Math.max(plan, here - Math.max(0, lift - 0.03)) // over the edge, not through it
