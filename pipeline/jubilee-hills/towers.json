@@ -910,5 +910,144 @@
    "Mapillary 1146769972767498 (May 2022)",
    "KartaView 846824382 (June 2020)"
   ]
+ },
+ "w860543668": {
+  "h": 16.8,
+  "floors": 3,
+  "sides": {
+   "all": {
+    "sys": "panel",
+    "col": "#d9d3c4",
+    "trim": "#b5b0a5",
+    "glass": "grey",
+    "bay": 7,
+    "floor": 5.6,
+    "win": [
+     1.6,
+     1.0,
+     2.2
+    ]
+   }
+  },
+  "ground": {
+   "h": 5,
+   "face": "panel",
+   "col": "#d9d3c4"
+  },
+  "crown": {
+   "type": "parapet",
+   "h": 1.0,
+   "col": "#cfcabd"
+  },
+  "roof": [
+   "solar",
+   "chiller"
+  ],
+  "night": {
+   "lit": 0.2
+  },
+  "evidence": {
+   "h": "estimated",
+   "floors": "guess",
+   "sides": "guess",
+   "col": "guess"
+  },
+  "source": [
+   "Open Buildings 2.5D 2023",
+   "OpenStreetMap: solar panels on the roof of way 860543668"
+  ],
+  "name": "Annapurna Studios"
+ },
+ "w860523780": {
+  "h": 16.4,
+  "floors": 3,
+  "sides": {
+   "all": {
+    "sys": "panel",
+    "col": "#cfc7b6",
+    "trim": "#b5b0a5",
+    "glass": "grey",
+    "bay": 7,
+    "floor": 5.47,
+    "win": [
+     1.6,
+     1.0,
+     2.2
+    ]
+   }
+  },
+  "ground": {
+   "h": 5,
+   "face": "panel",
+   "col": "#cfc7b6"
+  },
+  "crown": {
+   "type": "parapet",
+   "h": 1.0,
+   "col": "#cfcabd"
+  },
+  "roof": [
+   "solar",
+   "chiller"
+  ],
+  "night": {
+   "lit": 0.2
+  },
+  "evidence": {
+   "h": "estimated",
+   "floors": "guess",
+   "sides": "guess",
+   "col": "guess"
+  },
+  "source": [
+   "Open Buildings 2.5D 2023",
+   "OpenStreetMap: solar panels on the roof of way 860543668"
+  ]
+ },
+ "w860543672": {
+  "h": 14.6,
+  "floors": 3,
+  "sides": {
+   "all": {
+    "sys": "panel",
+    "col": "#ddd8cc",
+    "trim": "#b5b0a5",
+    "glass": "grey",
+    "bay": 7,
+    "floor": 4.87,
+    "win": [
+     1.6,
+     1.0,
+     2.2
+    ]
+   }
+  },
+  "ground": {
+   "h": 5,
+   "face": "panel",
+   "col": "#ddd8cc"
+  },
+  "crown": {
+   "type": "parapet",
+   "h": 1.0,
+   "col": "#cfcabd"
+  },
+  "roof": [
+   "solar",
+   "chiller"
+  ],
+  "night": {
+   "lit": 0.2
+  },
+  "evidence": {
+   "h": "estimated",
+   "floors": "guess",
+   "sides": "guess",
+   "col": "guess"
+  },
+  "source": [
+   "Open Buildings 2.5D 2023",
+   "OpenStreetMap: solar panels on the roof of way 860543668"
+  ]
  }
 }

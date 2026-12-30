@@ -1,0 +1,6 @@
+[
+  { "id": "kbr-park", "name": "KBR National Park", "te": "కేబీఆర్ జాతీయ ఉద్యానవనం", "kind": "park", "x": 4612, "z": 1664, "r": 60, "src": "w28268610", "fact": "More than 600 kinds of plants and 140 kinds of birds live in these 390 acres. It became a national park in 1998." },
+  { "id": "peddamma-temple", "name": "Peddamma Temple", "te": "పెద్దమ్మ గుడి", "kind": "temple", "x": 2386, "z": 817, "r": 45, "src": "w692916541", "fact": "The temple is known above all for its Bonalu and Shakambari festivals, which draw great crowds." },
+  { "id": "checkpost-metro", "name": "Jubilee Hills Check Post metro station", "te": "జూబ్లీ హిల్స్ చెక్ పోస్ట్ మెట్రో స్టేషన్", "kind": "metro", "x": 3258, "z": 1089, "r": 60, "src": "w635428043", "fact": "This station on the Blue Line opened on 18 May 2019." },
+  { "id": "annapurna", "name": "Annapurna Studios", "te": "అన్నపూర్ణ స్టూడియోస్", "kind": "culture", "x": 4317, "z": 947, "r": 45, "src": "w116436664", "fact": "The actor Akkineni Nageswara Rao founded this film studio in 1976. Its grounds cover 22 acres." }
+]

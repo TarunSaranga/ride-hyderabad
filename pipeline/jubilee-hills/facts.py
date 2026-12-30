@@ -32,11 +32,17 @@ NAMES = {'Roasd No 5': 'Road No. 5', 'Kamalapui Colony Main Road': 'Kamalapuri C
 def shape(E, pos, split, c):
     """The roads under the metro. On every street photo of 2018 to 2026 the piers stand in the divider; OpenStreetMap's carriageways lie up to 6 m beside that. Widths from the lanes on the photos and the free space
     between piers and stair columns (12.6 m from the middle), +-0.5 m. Road No. 5 has two carriageways, both one way to the west (KartaView 3273805 drives the northern one, 22 November 2020); the map has one."""
+    import numpy as np
     from shapely import LineString, Point
+    from shapely.ops import substring
     from section.metro import _straight, _tracks
     from section.viaduct import around, twin
     for e in E:
         if not e.get('given'): e['name'] = NAMES.get(e['name'], e['name'])
+    for e in E:                  # a lane that ran down a 1.9 m bank into Shaikpet's road, where no map has a junction: it ends above the bank, 12 m before the road
+        l = LineString(e['p']); near = [k for k, q in (('a', 0), ('b', -1)) if np.hypot(e['p'][q][0] - 2819.2, e['p'][q][1] - 2433.3) < 1]
+        if e.get('given') or not near or not 35 < l.length < 60: continue
+        e['p'] = np.array(substring(l, 12, l.length).coords if near[0] == 'a' else substring(l, 0, l.length - 12).coords); pos[e[near[0]]] = e['p'][0 if near[0] == 'a' else -1].copy(); c('lane at the border to Shaikpet cut back')
     p = next(p for n, p in _tracks() if 'Blue' in n or 'blue' in n)
     for a, b, _ in METRO['stations']: p = _straight(p, a, b)
     line = LineString(p); at = lambda x, z: line.project(Point(x, z))
