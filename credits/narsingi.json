@@ -38,21 +38,5 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "changes": "Looked at for facts only: fronts, signs, kerbs, hedges and the roof of the cycle track. No picture is shipped"
- },
- {
-  "title": "TGSRTC timetable (GTFS) of 1 February 2026: places and names of bus stops",
-  "author": "Telangana State Road Transport Corporation, Open Data Telangana; kept by the Mobility Database (mdb-3361)",
-  "source": "https://data.telangana.gov.in/",
-  "licence": "Open Data Telangana; attribution asked for: \"Contains data provided by TGSRTC\"",
-  "licenceUrl": "https://data.telangana.gov.in/",
-  "changes": "Contains data provided by TGSRTC. Stops joined with those of OpenStreetMap and moved to the nearest free kerb (tools/fetch-tgsrtc.py)"
- },
- {
-  "title": "High Resolution Canopy Height Maps (CHM) v2, 1 m, over Narsingi",
-  "author": "World Resources Institute and Meta; source imagery © 2016 Maxar",
-  "source": "https://registry.opendata.aws/dataforgood-fb-forests",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "changes": "Places and heights of trees read from it, kept only where the satellite picture of December 2026 still shows green; the map itself is not shipped (pipeline/town.py)"
  }
 ]

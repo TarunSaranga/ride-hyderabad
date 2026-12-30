@@ -174,6 +174,15 @@ def cloud_score(a):
     return best * min(1, len(p) / 800)
 
 
+def beside(D, ref):
+    """Piece after piece with only the points near it (ref is sorted by x): all points for every piece took more than 14 GB in Gachibowli."""
+    for n, d in enumerate(D):
+        for a, b in d['L']:
+            pts = d['P'][(d['k'] >= a) & (d['k'] < b)]; r = ref[:0]
+            if len(pts): x0, x1 = np.searchsorted(ref[:, 0], (pts[:, 0].min() - REACH - 3, pts[:, 0].max() + REACH + 3)); r = ref[x0:x1]; r = r[(r[:, 3] != n) & (np.abs(r[:, 1] - (pts[:, 1].min() + pts[:, 1].max()) / 2) < (pts[:, 1].max() - pts[:, 1].min()) / 2 + REACH + 4)]
+            yield pts, r[:, :3]
+
+
 def chain(score):
     """The best move for each piece when neighbours differ little, and how far it leads over the best that is more than 3 m away."""
     apart = ((MOVE[:, None] - MOVE[None])**2).sum(-1); near = .004 * apart; S = [p - .0003 * (MOVE**2).sum(1) for p in score]; A = [S[0]]
@@ -201,8 +210,8 @@ def fit():
             ref = []
             for n, d in enumerate(D):
                 if turn: m = d['lead'][d['k']] > SURE; ref.append(np.c_[d['P'][m] + d['move'][d['k'][m]] @ np.array([[0, 1, 0], [1, 0, 0]]), np.full(m.sum(), n)])
-            ref = np.concatenate(ref) if turn else np.zeros((0, 4)); jobs = [(d['P'][(d['k'] >= a) & (d['k'] < b)], ref[ref[:, 3] != n][:, :3]) for n, d in enumerate(D) for a, b in d['L']] if turn else []
-            more = iter(pool.imap(cloud_score, jobs, 4))
+            ref = np.concatenate(ref) if turn else np.zeros((0, 4)); ref = ref[np.argsort(ref[:, 0])]
+            more = iter(pool.imap(cloud_score, beside(D, ref) if turn else [], 1))
             for d in D:
                 extra = [2 * next(more) for _ in d['L']] if turn else [0] * len(d['L']); i, lead = chain([a + b for a, b in zip(d['score'], extra)]); mid = [(a + b - 1) / 2 for a, b in d['L']]; n = np.arange(len(d['C']))
                 d['move'] = np.stack([np.interp(n, mid, MOVE[i, c]) for c in (0, 1)], 1); d['lead'] = np.interp(n, mid, lead); d['lead'][np.abs(d['move']).max(1) > REACH - 1] = 0      # at the edge of what is tried: no answer
