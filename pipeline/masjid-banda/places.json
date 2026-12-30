@@ -1,0 +1,37 @@
+{
+"places": [
+{"id": "hcu-gate", "name": "University of Hyderabad", "te": "హైదరాబాద్ విశ్వవిద్యాలయం", "kind": "school", "x": -5400, "z": -3140, "r": 120, "src": "OpenStreetMap: buildings of the campus"},
+{"id": "masjid-banda-x", "name": "Masjid Banda junction", "te": "మసీద్ బండ కూడలి", "kind": "junction", "x": -4360, "z": -3050, "r": 40, "src": "Mapillary, August 2018"},
+{"id": "hcu-depot-x", "name": "HCU Depot junction", "te": "హెచ్‌సీయూ డిపో కూడలి", "kind": "junction", "x": -5504, "z": -3350, "r": 40, "src": "signals: OpenStreetMap"},
+{"id": "gopi-cheruvu", "name": "Gopi Cheruvu", "te": "గోపి చెరువు", "kind": "lake", "x": -5681, "z": -4606, "r": 150, "src": "w263825342"},
+{"id": "kudikunta", "name": "Kudikunta Lake", "te": "కుడికుంట చెరువు", "kind": "lake", "x": -3914, "z": -3238, "r": 60, "src": "w221156977"},
+{"id": "pochamma-kunta", "name": "Pochamma Kunta", "te": "పోచమ్మ కుంట", "kind": "lake", "x": -4461, "z": -2462, "r": 50, "src": "w715753112"},
+{"id": "vaishali-underpass", "name": "Vaishali Nagar underpass", "te": "వైశాలి నగర్ అండర్‌పాస్", "kind": "bridge", "x": -3535, "z": -4948, "r": 40, "src": "Siasat, 15 July 2026; w824830122"},
+{"id": "lakescape", "name": "Candeur Lakescape", "te": "క్యాండోర్ లేక్‌స్కేప్", "kind": "homes", "x": -4986, "z": -4467, "r": 110, "src": "skyscraperpage.com 192457"},
+{"id": "serene-park", "name": "Aparna Serene Park", "te": "అపర్ణా సెరీన్ పార్క్", "kind": "homes", "x": -4804, "z": -2846, "r": 150, "src": "w778828695"},
+{"id": "luxor-park", "name": "Aparna Luxor Park", "te": "అపర్ణా లక్సర్ పార్క్", "kind": "homes", "x": -5010, "z": -3100, "r": 80, "src": "w1590271442"},
+{"id": "vinay-iconia", "name": "SMR Vinay Iconia", "te": "ఎస్‌ఎంఆర్ వినయ్ ఐకోనియా", "kind": "homes", "x": -5062, "z": -3460, "r": 130, "src": "w1413084804"},
+{"id": "my-home-mangala", "name": "My Home Mangala", "te": "మై హోమ్ మంగళ", "kind": "homes", "x": -3865, "z": -4099, "r": 150, "src": "w1527256707"},
+{"id": "shiva-temple", "name": "Shiva Temple", "te": "శివాలయం", "kind": "temple", "x": -4213, "z": -3115, "r": 15, "src": "w355910869"},
+{"id": "veeranjaneya-temple", "name": "Veeranjaneya Swamy Temple", "te": "వీరాంజనేయ స్వామి దేవాలయం", "kind": "temple", "x": -4838, "z": -3112, "r": 15, "src": "red board on Mapillary 608863875478200, March 2025; place good to 15 m"},
+{"id": "masjid-banda-mosque", "name": "Mosque of Masjid Banda", "te": "మసీద్ బండ మసీదు", "kind": "mosque", "x": -4352, "z": -3233, "r": 15, "src": "n14457454101"},
+{"id": "jerusalem-prayer-house", "name": "Jerusalem Prayer House", "te": "జెరూసలేం ప్రార్థనా మందిరం", "kind": "church", "x": -5741, "z": -5027, "r": 15, "src": "w793420240"},
+{"id": "kondapur-hospital", "name": "Government Area Hospital, Kondapur", "te": "ప్రభుత్వ ఏరియా ఆసుపత్రి, కొండాపూర్", "kind": "hospital", "x": -3194, "z": -2799, "r": 50, "src": "w200173462"},
+{"id": "chirec-kondapur", "name": "CHIREC International School", "te": "చిరెక్ ఇంటర్నేషనల్ స్కూల్", "kind": "school", "x": -3321, "z": -2706, "r": 50, "src": "OpenStreetMap; its name on the roof: Mapillary 3968356780061470"},
+{"id": "chirec-gachibowli", "name": "CHIREC International School", "te": "చిరెక్ ఇంటర్నేషనల్ స్కూల్", "kind": "school", "x": -5384, "z": -3873, "r": 50, "src": "w879138798"},
+{"id": "arbor-school", "name": "Arbor School", "te": "ఆర్బర్ స్కూల్", "kind": "school", "x": -3548, "z": -3333, "r": 30, "src": "w221156976"},
+{"id": "gautami-park", "name": "Gouthami Enclave Park", "te": "గౌతమి ఎన్‌క్లేవ్ పార్క్", "kind": "park", "x": -3501, "z": -3076, "r": 35, "src": "w495694430"},
+{"id": "pearl-village-park", "name": "Pearl Village Park", "te": "పెర్ల్ విలేజ్ పార్క్", "kind": "park", "x": -3852, "z": -2529, "r": 30, "src": "w362010510"}
+],
+"areas": [
+{"name": "Masjid Banda", "te": "మసీద్ బండ", "x": -4300, "z": -3260},
+{"name": "University of Hyderabad", "te": "హైదరాబాద్ విశ్వవిద్యాలయం", "x": -5560, "z": -2800},
+{"name": "Gouthami Enclave", "te": "గౌతమి ఎన్‌క్లేవ్", "x": -3480, "z": -3230},
+{"name": "Sriram Nagar", "te": "శ్రీరామ్ నగర్", "x": -3300, "z": -3720},
+{"name": "Doyens Colony", "te": "డోయెన్స్ కాలనీ", "x": -5380, "z": -4000},
+{"name": "Spring Valley", "te": "స్ప్రింగ్ వ్యాలీ", "x": -4660, "z": -4200},
+{"name": "Narne Estates", "te": "నార్నే ఎస్టేట్స్", "x": -4960, "z": -4980},
+{"name": "Vaishali Nagar", "te": "వైశాలి నగర్", "x": -3650, "z": -5140}
+],
+"streets": {"Old Bombay Road": "పాత బొంబాయి రోడ్డు", "Masjid Banda Road": "మసీద్ బండ రోడ్డు", "Masjid Banda Main Road": "మసీద్ బండ మెయిన్ రోడ్డు", "Masjid Banda Link Road": "మసీద్ బండ లింక్ రోడ్డు", "Gouthami Enclave Road": "గౌతమి ఎన్‌క్లేవ్ రోడ్డు", "Spring Valley Road": "స్ప్రింగ్ వ్యాలీ రోడ్డు", "Luxor Avenue": "లక్సర్ అవెన్యూ", "Alind Colony Main Road": "అలిండ్ కాలనీ మెయిన్ రోడ్డు", "Narne Estate Road": "నార్నే ఎస్టేట్ రోడ్డు"}
+}

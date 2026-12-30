@@ -22,7 +22,7 @@ Write the id of your section ([list](SECTIONS.md)) for `<id>`.
 | Step | Command | Time | What it does |
 |---|---|---|---|
 | Start | `data/.venv/bin/python pipeline/section/join.py start <id>` | 1 s | Copies the section from `pipeline/sections.json` into `src/core/areas.json`. What the neighbours had drawn inside your section goes, because you build it properly: ends of flyovers, and the roads and houses of Miyapur, which goes on for up to 300 m past its border |
-| Fetch | `data/.venv/bin/python pipeline/section/make.py <id> fetch` | 1 min | OpenStreetMap, Overture, heights of ground and buildings, satellite picture, into `data/raw/<id>` (not in git) |
+| Fetch | `data/.venv/bin/python pipeline/section/make.py <id> fetch` | 1 min | OpenStreetMap, Overture (outlines, places, names of quarters), heights of ground, buildings and trees, bus stops of TGSRTC, satellite picture, into `data/raw/<id>` (not in git) |
 | Bake | `data/.venv/bin/python pipeline/section/make.py <id> bake` | 3 min | Everything of the section, aside in `data/build/world`; ends with the checks at the border |
 | Publish | `data/.venv/bin/python pipeline/section/make.py <id> publish` | 4 min | Copies it into `public/world`, then makes what depends on the whole map (below) |
 | Look | `npm run dev`, then `http://127.0.0.1:5199/?ll=<lat>,<lon>,<heading>` | | `&view=free` flies, `&gl=1` runs without WebGPU |
@@ -53,8 +53,10 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 |---|---|---|
 | `facts.py` | Lanes, widths, names, layers and bridges of roads; lanes that are steeper than usual; signals; levels that were measured; stations of the metro (`pipeline/section/roads.py` and `level.py` describe each entry) | `graph` |
 | `facts.py`, functions for what the lists cannot say | `hold` lays ground at a known height, such as a railway's bed; `below` says what roads must clear; `deck_more` adds to a flyover, for instance `held`: metres whose piers a landmark draws. Khanamet uses all three | `level` |
+| `facts.py`, `LAKES` | `{name of the lake in OpenStreetMap: water level}` in game metres (metres above sea less 560), where the radar map of 2011 to 2015 saw it dry or at another level. `laser.py make` prints the level of every lake by day. `known` can then lift roads beside it, `hold` can build a dam (Ameenpur does both) | `dem` |
 | `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places; `land(land)` changes the kinds of ground themselves | `polys` |
 | `readings.json`, `boards.json`, `laser.json`, `towers.json` | Floors, colours and shops of single buildings; shop boards; measured roofs; the shape of towers (`pipeline/section/buildings.py`) | `buildings` |
+| `fronts.json`, `boards_read.json` | The same colours, kinds of front and shop boards, read by a small open picture model instead of by you (`pipeline/section/fronts.py`, below). What stands in `readings.json` and `boards.json` wins | `buildings` |
 | `traced.json` | Outlines of buildings that no map has, traced from the height map; see below | `buildings` |
 | `streets.json` | Street signs in Telugu, trees and things seen on the spot (`pipeline/section/streets.py`) | `streets` |
 | `places.json` | Names on the map screen (`pipeline/section/maps.py`) | `maps` |
@@ -66,6 +68,8 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 |---|---|---|
 | `pipeline/section/laser.py` (`fetch`, `make`) | Points of NASA's ICESat-2 laser: heights of the ground (`ground_points.csv`), of a dozen or more roofs (`laser.json`), and of the stones of a railway (note `railway`). Run it after `fetch`, before `bake` | `bake` |
 | `pipeline/section/trace.py` | Finds buildings that no map has; see below | `bake` from `buildings` |
+| `pipeline/section/photos.py` | Finds the house fronts of the section on open street photos (Mapillary), cuts them out, straightened and to scale, to read floors, colours and shop boards from. It corrects the places of the photos first (up to 11 m off) and says for every cut how sure they are: use those with `fit` from .04 on. Needs a Mapillary key; about four minutes. The pictures stay outside the repository | nothing |
+| `pipeline/section/edges.py` | The edges of the streets: footpath or bare earth, posts with bundles of cable along the main roads, few bushes at the kerb. Every bake uses it, with shares read in Manikonda and Yousufguda (30 % of the edges of secondary roads have a footpath, 8 % of tertiary ones). `edges.py <out folder>` turns the street photos of `photos.py` into strips of road seen from above, so that you can read the real edges into `pipeline/<id>/edges.json` in half an hour | `edges.json`: what was seen, roads of old tarmac without lines, other shares. An office quarter with footpaths everywhere needs its own `share` |
 | `pipeline/section/rail.py` | The railway: plan from OpenStreetMap, height of the rails from the laser, roads that pass below, platforms. Writes `src/landmarks/<id>-rail/line.json`; `src/landmarks/rail.ts` draws it (`chandanagar-rail` shows how, with a station) | `publish` is not needed: it is a landmark |
 | `pipeline/section/power.py` | Power lines on lattice towers and substations, from OpenStreetMap. Writes `src/landmarks/<id>-power/lines.json` and rings that keep plants off the feet; `src/landmarks/power.ts` draws it (`borabanda-power` shows how, in four lines) | `bake` from `streets` |
 | `pipeline/section/metro.py` | The viaducts of the metro; `bake` runs it when `facts.py` names the stations. See [Metro lines](#metro-lines) | |
@@ -74,11 +78,25 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 
 When the laser points of a railway scatter (trains stand on it, bridges cross it), or its cutting is too narrow for the ground's own data, give its level by hand: `RAIL = [((x, z), height), …]` in `facts.py`, from west to east, and `RAIL_WEST = x` when the rails must begin before the border, where a neighbour's stop. `rail.py` then draws through these heights and says how steep it gets (Indian main lines stay under about 1.2 %), and the bake cuts the ground down to the bed of the track. `pipeline/borabanda/facts.py` shows both.
 
+**Divided roads that the map draws too close together:** OpenStreetMap often has the two sides of a divided road 6 to 9 m apart, and the common step then makes them narrower. `spread()` in `pipeline/section/dual.py`, called from `shape()` in `facts.py`, moves the sides apart to the width of a side and of the divider that you read from street photos (`pipeline/masjid-banda/facts.py` shows how).
+
+**In `streets.json`:** `along` plants a row on each side of a named road, or in its divider (kind, road, distance from the kerb, step, size); `pylons` is a list of overhead power lines that the map lacks. Lines that it has (`power=line`) get their lattice towers and wires without a word.
+
+**A neighbour's ground made without laser can be metres off** (Gachibowli's is about 5 m too high along Old Bombay Road). Next to it your own laser points would make a ramp out of the difference: `NO_LASER = [(x, z, radius)]` in `facts.py` leaves them out there.
+
+Things that cost time in Narsingi: a river that the map has as a line only gets its water from `water()` in `facts.py` (one entry for each level pool, `firm=True` where it is only a few cells wide, so that the banks do not fill its bed). A road that passes under an embankment on a short bridge leaves cliffs beside the bridge: lengthen the opening there with the bridge's own class and give it walls (`emb`). Medians narrower than 1.6 m are paved unless `planted()` in `local.py` names the place. Rows of clipped hedge go into `"rows"` of `streets.json`; `pipeline/narsingi/track.py` lays them along a kerb.
+
 Things that cost time in Chandanagar: a lane that the map calls a tunnel under a railway usually runs level through a high bank (`WAYS[...] = dict(tunnel=False, layer=0)`); mapped stairs of a foot bridge need `dict(bridge=True, layer=1, keep=True)` and a height for their foot in `pins`; outlines of Overture beside a highway can be the stairs of a foot bridge (`gone` in `readings.json`).
 
 A height in OpenStreetMap that cannot belong to its own number of storeys is left out when the height map knows the house: one mapper in Yousufguda had written 90 m at houses of five floors.
 
+**Fronts from street photos.** `pipeline/section/photos.py` cuts the house fronts of a section out of Mapillary's photos. Then `pipeline/section/fronts.py <id>` turns them into facts: `read` asks a small open picture model (Qwen3-VL-4B, about 8 s a picture on four cores, six pictures at once, 9 GB of memory) for the kind of front, the colour of the wall and the words on the boards; `words` lets a plain text reader look at the same pictures; `make` and `boards` write the two files of the table above. A board counts only if somebody else has its words too: the text reader, a photo of another day, or the open list of places. Storeys are not taken from photos, because the height map knows them better (in Yousufguda right in 15 of 21 houses, the model in 4 of 15). `check` compares all of it with what a person read. Houses without a photo take after the read houses round about.
+
 The street photos of [KartaView](https://kartaview.org) (CC BY-SA 4.0, looked at only) cover most main roads and are the best source for floors, colours and signs. Its interface is `api.kartaview.org`, pictures come from `cdn.kartaview.org`.
+
+[Mapillary](https://www.mapillary.com) (CC BY-SA 4.0, looked at only as well) has pictures where KartaView has none, for instance in Ameenpur. Its interface `graph.mapillary.com` needs a free key: `images?fields=id,computed_geometry,compass_angle,captured_at,thumb_2048_url&bbox=<west,south,east,north>`, in boxes of about 0.005 degrees.
+
+A border may lie exactly on the edge of a tile (Ameenpur against Chandanagar): the neighbour's tiles then stay as they are and `check` compares both edges.
 
 **Buildings that no map has.** Where much was built in the last years, OpenStreetMap and Overture are empty or still show the small houses of before (in Manikonda 0.5 km² of roofs were missing). After the bake has passed `tables`, `HYD_AREA=<id> HYD_WORLD=data/build/world data/.venv/bin/python pipeline/section/trace.py` finds them in the height map of 2023 and writes `traced.json`; bake again from `buildings`. The same command with `test` at its end traces houses that the map does have and tells how well that went. Place, size and height are good, corners are not. Outlines drawn by hand are left alone. Towers that the file gets wrong are drawn by hand in `readings.json` under `outlines`, and what is gone or drawn wrongly goes under `gone`. The script also takes viaducts, stations and roofs of landmarks for houses: look for traced outlines beside them and put these under `gone` too.
 
@@ -127,6 +145,6 @@ One pull request at a time can be merged this way; the next one runs the three c
 
 ## What limits the map as a whole
 
-- **Loaded at the start for the whole map**, however far away: `roads.json`, heights, the far models of towers. Each section adds to everybody's wait. Ordinary buildings, flyovers, plants, ground and light load round the rider only. [Open work](OPEN-WORK.md) has the state of this.
+- **Loaded at the start for the whole map**, however far away: `roads.json`, rough heights (`world/around.bin`), the far models of towers. Each section adds to everybody's wait. Ordinary buildings, flyovers, plants, exact heights, ground and light load round the rider only. [Open work](OPEN-WORK.md) has the state of this.
 - **Number of files.** A section adds 250 to 700 files, by its size. The free plan of Cloudflare Pages takes 20,000 files a site, the paid ones 100,000 ([limits](https://developers.cloudflare.com/pages/platform/limits/)). Counted over the list of sections, the free plan is full in about round 9; before that, tiles have to be put together in packs.
 - **Size of the repository.** Tiles of new sections are stored compressed.

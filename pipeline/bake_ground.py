@@ -49,6 +49,17 @@ def water_boxes(W):
         part = [{0.: 16., 16.: 4.}.get(s, 1.) if k in bad else s for k, s in enumerate(part)]
     assert not bad, ('lakes too close to each other', [W[k]['name'] for k in bad]); return [b for q in B for b in q]
 
+def behind(q, y, h, cell=16):
+    """The game's sheet of water reaches a square of 16 m past the shore, under the banks (src/water/shape.ts). Behind a dam the land can lie lower than the lake: such squares are named here and left out there."""
+    import shapely; from scipy.ndimage import binary_dilation, binary_propagation
+    x0, z0, x1, z1 = q.bounds; a, c = math.floor(x0 / cell) - 1, math.floor(z0 / cell) - 1; w, d = math.ceil(x1 / cell) + 1 - a, math.ceil(z1 / cell) + 1 - c; I, J = np.meshgrid(np.arange(w), np.arange(d)); on = np.zeros((d, w), bool)
+    for u, v in ((.5, .5), (.1, .1), (.9, .1), (.1, .9), (.9, .9)): on |= shapely.contains_xy(q, (a + I + u) * cell, (c + J + v) * cell)
+    p = np.floor(shapely.get_coordinates(q) / cell).astype(int); on[p[:, 1] - c, p[:, 0] - a] = True
+    X, Z = np.meshgrid(np.arange(w * cell // 4 + 1) * 4 + a * cell, np.arange(d * cell // 4 + 1) * 4 + c * cell); i, j = ((X - TX0) // STEP).astype(int), ((Z - TZ0) // STEP).astype(int); ok = (i >= 0) & (j >= 0) & (i < NX) & (j < NZ)
+    low = ok & (h[np.clip(j, 0, NZ - 1), np.clip(i, 0, NX - 1)] < (y - .1) * 100); lake = shapely.contains_xy(q, X, Z); low &= ~binary_propagation(lake, mask=low | lake)      # lower than the water, and no way for the water to get there
+    out = [[int(a + i), int(c + j)] for j, i in zip(*np.nonzero(binary_dilation(on, np.ones((3, 3), bool)) & ~on)) if low[j * 4:j * 4 + 5, i * 4:i * 4 + 5].any()]
+    return {'dry': out} if out else {}
+
 def tables():
     c = Clock(); L, P = load('level'), load('polys'); os.makedirs(WORLD, exist_ok=True)
     P['decks'] = [d for d in P['decks'] if not d.get('given')]      # those of a neighbouring area stand in its own table
@@ -64,7 +75,7 @@ def tables():
     for w in L['water']:
         if w.get('given'): continue
         g = w['poly'].simplify(.3)
-        for q in getattr(g, 'geoms', [g]): W.append({'name': w['name'], 'y': w['y'], 'rings': [[[r2(x), r2(z)] for x, z in r.coords[:-1]] for r in [q.exterior, *q.interiors]]})      # one entry a pond: the first ring is its shore, the others are islands
+        for q in getattr(g, 'geoms', [g]): W.append({'name': w['name'], 'y': w['y'], 'rings': [[[r2(x), r2(z)] for x, z in r.coords[:-1]] for r in [q.exterior, *q.interiors]], **behind(q, w['y'], L['h'])})      # one entry a pond: the first ring is its shore, the others are islands
     dump('water.json', W)
     E, nodes = L['edges'], L['nodes']; keep = [i for i, e in enumerate(E) if not e['out']]; ei = {i: k for k, i in enumerate(keep)}; ni, N, ny = {}, [], {}
     for i in keep:
@@ -73,9 +84,9 @@ def tables():
             n = e[k]
             if n not in ni: ni[n] = len(N); N.append([r2(e['p'][q][0]), r2(e['p'][q][1]), nodes[n][2]]); ny[n] = float(e['y'][q])
             elif abs(ny[n] - e['y'][q]) > .02: print('    node height mismatch', nodes[n][:2], ny[n], e['y'][q], e['name'])
-    order = {v: k for k, v in ni.items()}; out = []
+    order = {v: k for k, v in ni.items()}; out = []; EDGE = getattr(None if AREA == 'hitec' else own('local'), 'edges', None); old = lambda e: bool(EDGE and EDGE.old(e))
     for i in keep:
-        e = E[i]; s = 'dirt' if e['surf'] == 'dirt' else 'concrete' if e['surf'] == 'concrete' else 'path' if e['cls'] == 'foot' else 'asphalt_old' if e['cls'] in ('residential', 'service') and not e['bridge'] else 'asphalt'
+        e = E[i]; s = 'dirt' if e['surf'] == 'dirt' else 'concrete' if e['surf'] == 'concrete' else 'path' if e['cls'] == 'foot' else 'asphalt_old' if (e['cls'] in ('residential', 'service') or old(e)) and not e['bridge'] else 'asphalt'
         o = dict(a=ni[e['a']], b=ni[e['b']], pts=[[r2(x), r2(y), r2(z)] for (x, z), y in zip(e['p'], e['y'])], w=round(e['w'], 1), lanes=e['lanes'], oneway=bool(e['oneway']), cls=e['cls'], name=e['name'], layer=e['layer'], bridge=bool(e['bridge'] or e['emb']), tunnel=bool(e['tunnel']), kmh=e['kmh'], surf=SURF[s][0])
         if e['steps']: o['steps'] = True
         if e.get('park'): o['park'] = e['park']      # width of the strip for parked cars along the left edge, inside w

@@ -9,7 +9,8 @@ const L: Record<string, Look2> = {
   none: { a: 'dust_gravel' }, hole: { a: 'dust_gravel' },
   // Tarmac by the photos, read against the grey card of tools/colour.py: 0.05 to 0.07 at IKEA (kv_4379673_437), near 0.1 on the flyover at Skyview if the towers shade it there as they do here (_392), 0.11 on Knowledge City Road in 2020 (kv3277305_0159); faintly blue but for the last.
   asphalt: { a: 'asphalt_worn', tint: [0.48, 0.53, 0.62], b: 'dust_gravel', share: 0.0, soft: 0.1, tintB: [0.86, 0.84, 0.8], drift: 0.2 },
-  asphalt_old: { a: 'asphalt_worn', tint: [0.7, 0.71, 0.74], bump: 1.25, b: 'asphalt_cracked', share: 0.3, soft: 0.07, tintB: [0.72, 0.74, 0.76], drift: 0.32 },
+  // Lanes and worn main roads: dust makes them as light as the earth beside them. In 178 strips of road seen from above in Manikonda and Yousufguda (mostly 2020, pipeline/section/edges.py) half have 0.8 to 1.5 times the light of their edge, the middle one 1.1; here 0.83.
+  asphalt_old: { a: 'asphalt_worn', tint: [1.05, 1.03, 1.03], bump: 1.25, b: 'asphalt_cracked', share: 0.3, soft: 0.07, tintB: [1.05, 1.05, 1.06], drift: 0.32 },
   concrete: { a: 'concrete_road', tint: [0.92, 0.91, 0.88], b: 'dust_gravel', share: 0.06, soft: 0.12, drift: 0.2 },
   dirt: { a: 'dust_gravel', tint: [0.8, 0.74, 0.7], b: 'soil_red', share: 0.34, soft: 0.16, tintB: [0.95, 1.3, 1.4], drift: 0.3 },
   shoulder: { a: 'dust_gravel', tint: [0.7, 0.69, 0.7], b: 'soil_red', share: 0.24, soft: 0.14, tintB: [0.9, 1.25, 1.4], drift: 0.3 },

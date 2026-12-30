@@ -22,6 +22,8 @@ export function standRest(): Float64Array {
 }
 
 const clamp = (v: number, a: number, b: number) => v < a ? a : v > b ? b : v
+/** A bone and all that hang on it. */
+const KIDS = PARENT.map((_, b) => PARENT.map((_, k) => k).filter(k => { for (let q = k; q >= 0; q = PARENT[q]) if (q === b) return true; return false })), UPPER = KIDS.map(l => l.filter(b => b < 20 || b > 27))
 
 export class Rig {
   /** rest joints, posed joints (x y z), global rotations (x y z w) */ readonly R: Float64Array; readonly P = new Float64Array(NB * 3); readonly Q = new Float64Array(NB * 4)
@@ -141,12 +143,22 @@ export class Rig {
       const a = Q[i], c = Q[i + 1], d = Q[i + 2], e = Q[i + 3]; Q[i] = w * a + x * e + y * d - z * c; Q[i + 1] = w * c - x * d + y * e + z * a; Q[i + 2] = w * d + x * c - y * a + z * e; Q[i + 3] = w * e - x * a - y * c - z * d
     }
   }
+  /** Turns bone b and all that hang on it about a point: up, to the right, leaned right, radians. Without `legs` those stay; they are brought back to their feet afterwards. */
+  spin(b: number, px: number, py: number, pz: number, pitch: number, yaw: number, roll: number, legs = true) {
+    if (!pitch && !yaw && !roll) return; const c1 = Math.cos(pitch / 2), s1 = Math.sin(pitch / 2), c2 = Math.cos(yaw / 2), s2 = -Math.sin(yaw / 2), c3 = Math.cos(roll / 2), s3 = -Math.sin(roll / 2), x = s1 * c2 * c3 + c1 * s2 * s3, y = c1 * s2 * c3 - s1 * c2 * s3, z = c1 * c2 * s3 - s1 * s2 * c3, w = c1 * c2 * c3 + s1 * s2 * s3, P = this.P, Q = this.Q, L = (legs ? KIDS : UPPER)[b]
+    for (let n = 0; n < L.length; n++) {
+      const o = L[n] * 3, i = L[n] * 4, vx = P[o] - px, vy = P[o + 1] - py, vz = P[o + 2] - pz, tx = 2 * (y * vz - z * vy), ty = 2 * (z * vx - x * vz), tz = 2 * (x * vy - y * vx); P[o] = px + vx + w * tx + y * tz - z * ty; P[o + 1] = py + vy + w * ty + z * tx - x * tz; P[o + 2] = pz + vz + w * tz + x * ty - y * tx
+      const a = Q[i], c = Q[i + 1], d = Q[i + 2], e = Q[i + 3]; Q[i] = w * a + x * e + y * d - z * c; Q[i + 1] = w * c - x * d + y * e + z * a; Q[i + 2] = w * d + x * c - y * a + z * e; Q[i + 3] = w * e - x * a - y * c - z * d
+    }
+  }
+  /** Bends the body at joint b. */
+  bend(b: number, pitch: number, yaw: number, roll: number) { const P = this.P, o = b * 3; this.spin(b, P[o], P[o + 1], P[o + 2], pitch, yaw, roll) }
   /** Copy of the pose, for blending: joints then rotations. */
   save(to: Float64Array) { to.set(this.P, 0); to.set(this.Q, NB * 3) }
-  /** This pose moved a share k towards a saved one (0 = stay). */
-  blend(from: Float64Array, k: number) {
-    if (k <= 0) return; const P = this.P, Q = this.Q, m = 1 - k; for (let i = 0; i < NB * 3; i++) P[i] = P[i] * m + from[i] * k
-    for (let b = 0, o = NB * 3; b < NB; b++, o += 4) { const i = b * 4, s = Q[i] * from[o] + Q[i + 1] * from[o + 1] + Q[i + 2] * from[o + 2] + Q[i + 3] * from[o + 3] < 0 ? -k : k; const x = Q[i] * m + from[o] * s, y = Q[i + 1] * m + from[o + 1] * s, z = Q[i + 2] * m + from[o + 2] * s, w = Q[i + 3] * m + from[o + 3] * s, l = 1 / (Math.hypot(x, y, z, w) || 1); Q[i] = x * l; Q[i + 1] = y * l; Q[i + 2] = z * l; Q[i + 3] = w * l }
+  /** This pose, or the bones from `first` to before `end`, moved a share k towards a saved one (0 = stay). */
+  blend(from: Float64Array, k: number, first = 0, end = NB) {
+    if (k <= 0) return; const P = this.P, Q = this.Q, m = 1 - k; for (let i = first * 3; i < end * 3; i++) P[i] = P[i] * m + from[i] * k
+    for (let b = first, o = NB * 3 + first * 4; b < end; b++, o += 4) { const i = b * 4, s = Q[i] * from[o] + Q[i + 1] * from[o + 1] + Q[i + 2] * from[o + 2] + Q[i + 3] * from[o + 3] < 0 ? -k : k; const x = Q[i] * m + from[o] * s, y = Q[i + 1] * m + from[o + 1] * s, z = Q[i + 2] * m + from[o + 2] * s, w = Q[i + 3] * m + from[o + 3] * s, l = 1 / (Math.hypot(x, y, z, w) || 1); Q[i] = x * l; Q[i + 1] = y * l; Q[i + 2] = z * l; Q[i + 3] = w * l }
   }
 }
 export const SAVED = NB * 7

@@ -18,12 +18,12 @@ const lines = LINE.map(([id, name, at, r, x0, x1]): Landmark => { const deep = t
   return { id: `hitec-tracks-${id}`, name, at, r, reach: 300, far: (m, ctx, y) => { deep(m, ctx, y); posts(m, ctx, y); slabs(m, ctx, y) }, near: first, parts: [second, slabs, track.masts(at, x0, x1), track.wires(at, x0, x1)], solids: s => track.solids(s, x0, x1) } })
 const at: Point = world([0, 0]), east: Point = world([264, -10]), CUT = 131, parts = (p: Point, f: ((m: Mesher, ctx: Ctx) => void)[]) => f.map(g => inStation(p, g))
 const station: Landmark = { id: 'hitec-station', name: 'HITEC City railway station', at, r: 140, reach: 300, closeReach: 60,
-  far: inStation(at, (m, ctx) => { plat.slabs(m, -200, CUT); plat.roofs(m, -200, CUT, true); bridge.far(m); booking.house(m, ctx, false); house.body(m, ctx); house.porch(m, ctx, false) }),
+  far: inStation(at, (m, ctx) => { plat.slabs(m, -200, CUT, true); plat.roofs(m, -200, CUT, true); bridge.far(m); booking.house(m, ctx, false); house.body(m, ctx); house.porch(m, ctx, false) }),
   near: inStation(at, m => plat.slabs(m, -200, CUT)),
   parts: parts(at, [m => plat.roofs(m, -200, CUT), m => plat.furniture(m, -200, CUT), m => plat.boards(m, -200, CUT), m => bridge.old(m, true), bridge.hall, bridge.legs, m => bridge.ramps(m, 0), m => bridge.ramps(m, 1), house.body, house.porch, house.front, house.letters, house.pots, booking.house]),
   solids: (s, ctx) => { plat.solids(s); bridge.solids(s); house.solids(s, ctx); booking.solids(s) } }
 /** The long eastern end of the platforms, on both sides of the KPHB Road flyover. */
-const ends: Landmark = { id: 'hitec-station-east', name: 'HITEC City railway station, eastern platforms', at: east, r: 160, reach: 260, far: inStation(east, m => { plat.slabs(m, CUT, 999); plat.roofs(m, CUT, 999, true) }), near: inStation(east, m => plat.slabs(m, CUT, 999)), parts: parts(east, [m => plat.roofs(m, CUT, 999), m => plat.furniture(m, CUT, 999), m => plat.boards(m, CUT, 999)]) }
+const ends: Landmark = { id: 'hitec-station-east', name: 'HITEC City railway station, eastern platforms', at: east, r: 160, reach: 260, far: inStation(east, m => { plat.slabs(m, CUT, 999, true); plat.roofs(m, CUT, 999, true) }), near: inStation(east, m => plat.slabs(m, CUT, 999)), parts: parts(east, [m => plat.roofs(m, CUT, 999), m => plat.furniture(m, CUT, 999), m => plat.boards(m, CUT, 999)]) }
 const over: Point = world([...road.MIDDLE])
 const crossing: Landmark = { id: 'hitec-station-flyover', name: 'KPHB Road flyover over HITEC City station', at: over, r: 42, reach: 300, far: inStation(over, m => road.deck(m, false)), near: inStation(over, m => road.deck(m)), solids: road.solids }
 export const each: Landmark[] = [station, ends, crossing, ...lines]

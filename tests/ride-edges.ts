@@ -14,6 +14,7 @@ W.decks.forEach((k: any, i: number) => {
     end(L) }
 })
 // The mouths: from the last 3 m of a deck straight on for 5 m, in strips of a quarter metre. What is the highest step in the lane?
+// Straight on is not always where the lane goes: the kerb of an island there counts too. That is all the six ends of 30 December 2026 have; every road over them was ridden with all three machines, without a fault.
 const mouths: any[] = []
 W.decks.forEach((k: any, i: number) => {
   if (k.kind === 'metro' || k.kind === 'foot' || k.kind === 'cable') return; const n = k.pts.length

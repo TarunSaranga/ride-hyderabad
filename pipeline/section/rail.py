@@ -77,6 +77,20 @@ def bed(E, goal, wr, near):
     bare = geo.Grid(geo.load('dem')['bare']).at(X, Z); m = k & (bare > y) & (np.where(d < 9, 2e4, 900) > wr); goal[m], wr[m] = y[m], np.where(d[m] < 9, 2e4, 900)
 
 
+def doors():
+    """Where the tracks of the sections next door end, with the height of their rails there: ours go on from it. Hafeezpet's file has no heights; its model takes the mean ground of 30 m and .55 m for the stones."""
+    from section import seam
+    out = [(Point(p[:2]), p[2]) for f in sorted(Path(geo.ROOT, 'src/landmarks').glob('*/line.json')) if f.parent.name != f'{geo.AREA}-rail' for t in json.loads(f.read_text())['tracks'] for p in (t['p'][0], t['p'][-1])]
+    h, own_, *_ = seam.heights(); g = geo.Grid(np.where(own_, h, 0)); there = geo.Grid(own_.astype(float))
+    for t in json.loads(Path(geo.ROOT, 'src/landmarks/hafeezpet-rail/tracks.json').read_text()):
+        l = LineString(t['p'])
+        for s in (0, l.length):
+            q = shapely.get_coordinates(shapely.line_interpolate_point(l, np.abs(s-np.arange(0, 31, 6.)))); q = q[(q[:, 0] > geo.TX0) & (q[:, 0] < geo.TX1) & (q[:, 1] > geo.TZ0) & (q[:, 1] < geo.TZ1)]
+            q = q[there.at(q[:, 0], q[:, 1]) > .99] if len(q) else q
+            if len(q) > 2: out.append((l.interpolate(s), float(g.at(q[:, 0], q[:, 1]).mean())+.55))
+    return out
+
+
 def main():
     zone = next(box(*a['box']) if 'box' in a else None for a in geo.AREAS['areas'] if a['id'] == geo.AREA) or box(geo.PX0, geo.PZ0, geo.PX1, geo.PZ1)
     R = given(); T = tracks(region(geo.own('facts')) if R else zone.buffer(-.5)); level = geo.load('level'); g = geo.Grid(level['h']/100)
@@ -92,6 +106,9 @@ def main():
         if every.distance(Point(x, z)) < 4.6: k = (day, round(main.project(Point(x, z))/40)); seen[k] = max(seen.get(k, (-1e9,)), (y, main.project(Point(x, z)), sd))
     n = len(s); D = np.diff(np.eye(n), 2, axis=0); A, b = [D*60, np.eye(n)*.05], [np.zeros(n-2), .05*(land+.8)]      # even slope first; the ground only where the laser saw nothing
     for y, u, sd in seen.values(): w = np.zeros(n); i = min(int(u//STEP), n-2); t = (u-s[i])/max(s[i+1]-s[i], .1); w[i], w[i+1] = 1-t, t; A.append(w[None]/sd); b.append(np.array([(y+STONES)/sd]))
+    for q, h in doors():      # next door the rails lie already
+        if main.distance(q) > 3 or not (main.project(q) < 5 or main.project(q) > main.length-5): continue
+        w = np.zeros(n); w[0 if main.project(q) < 5 else -1] = 60; A.append(w[None]); b.append(np.array([60*h])); print(f'  goes on from next door at {q.x:.0f}, {q.y:.0f}: rails {h:.2f}')
     y = np.linalg.lstsq(np.vstack(A), np.concatenate(b), rcond=None)[0]
     lack = np.maximum(land+OVER-y, 0); y = y+np.maximum(gaussian_filter1d(maximum_filter1d(lack, 9), 3, mode='nearest'), lack)
     if R: y = R.at(s)

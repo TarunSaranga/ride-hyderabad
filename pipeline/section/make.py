@@ -2,7 +2,7 @@
 
     data/.venv/bin/python pipeline/section/make.py <id> fetch      raw map data into data/raw/<id>, about a minute
     data/.venv/bin/python pipeline/section/make.py <id> bake       ground, buildings, street furniture, plants and map into data/build/world, about three minutes; then the checks at the border
-    data/.venv/bin/python pipeline/section/make.py <id> publish    copies that into public/world and makes what hangs on it: crowd, sounds, the distant view, baked light, lists of files; about four minutes
+    data/.venv/bin/python pipeline/section/make.py <id> publish    copies that into public/world and makes what hangs on it: crowd, sounds, the distant view, baked light, lists of files; about four minutes. `publish same` leaves the distant view alone: enough as long as no area was added
     ... bake from <step>                                          goes on with that step: dem graph level polys paint mesh tables buildings streets maps check
 
 Logs: .run/section/<id>/<step>.txt. Before the first step: pipeline/section/join.py start <id>."""
@@ -19,9 +19,9 @@ def run(area, jobs, aside=False):
     if bad: sys.exit(f"see {', '.join(f'{D}/{n}.txt' for n in bad)}")
 
 def fetch(a):
-    osm = ['node', 'tools/fetch-osm.mjs', f'--area={a}']; run(a, {'osm': [*osm, 'roads', 'buildings', 'land', 'lines', 'nodes', 'routes'], 'overture': [PY, 'tools/fetch-overture.py', 'building', f'--area={a}'], 'places': [PY, 'tools/fetch-overture.py', 'place', f'--area={a}'],
+    osm = ['node', 'tools/fetch-osm.mjs', f'--area={a}']; run(a, {'osm': [*osm, 'roads', 'buildings', 'land', 'lines', 'nodes', 'routes'], 'overture': [PY, 'tools/fetch-overture.py', 'building', f'--area={a}'], 'places': [PY, 'tools/fetch-overture.py', 'place', f'--area={a}'], 'quarters': [PY, 'tools/fetch-overture.py', 'division', f'--area={a}'],
          'dem': [PY, 'pipeline/terrain_fetch.py'], 'satellite': [PY, 'pipeline/terrain_sat.py']})
-    run(a, {'heights': [PY, 'pipeline/buildings_fetch_heights.py']})
+    run(a, {'heights': [PY, 'pipeline/buildings_fetch_heights.py'], 'crowns': [PY, 'tools/assets-veg-chm.py', 'v2'], 'buses': [PY, 'tools/fetch-tgsrtc.py', f'--area={a}']})
 
 STEPS = {k: [PY, f'pipeline/{f}'] for k, f in dict(dem='terrain_dem.py', graph='roads_graph.py', level='roads_profile.py', polys='ground_polys.py', paint='ground_paint.py', mesh='ground_mesh.py', tables='bake_ground.py', buildings='buildings.py', streets='streets.py', maps='maps.py', check='section/check.py').items()}
 STEPS['tables'].append('tables')
@@ -34,13 +34,13 @@ def bake(a, *more):
         run(a, {k: cmd}, aside=True)
     print(open(f'.run/section/{a}/check.txt').read())
 
-def publish(a):
+def publish(a, *more):
     src, dst = f'{NEXT}/areas/{a}', f'public/world/areas/{a}'; sys.path.insert(0, 'pipeline'); os.environ['HYD_AREA'] = a; from geo import tiles
     shutil.copytree(src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns('manifest.json', '.*'))
     for k in ('ground', 'paint', 'surf'):
         for i, j in tiles():      # new tiles are kept compressed (the game unpacks them). Those that HITEC City's and Kondapur's own scripts read stay plain
             f = f'public/world/{k}/t_{i}_{j}.bin'; old = open(f, 'rb').read(2) if os.path.exists(f) else b'\x1f\x8b'; b = open(f'{NEXT}/{k}/t_{i}_{j}.bin', 'rb').read(); open(f, 'wb').write(gzip.compress(b, 9, mtime=0) if old == b'\x1f\x8b' else b)
-    print('copied to', dst, flush=True); run(a, {'crowd': ['node', 'src/people/bake/places.mjs'], 'sounds': [PY, 'tools/assets-audio/places.py']}); distant(a); run(a, {'light': ['node', 'tools/bake-lightmap.mjs']}); run(a, {'finish': [PY, 'pipeline/section/join.py', 'finish', a]})
+    print('copied to', dst, flush=True); run(a, {'crowd': ['node', 'src/people/bake/places.mjs'], 'sounds': [PY, 'tools/assets-audio/places.py']}); more == ('same',) or distant(a); run(a, {'light': ['node', 'tools/bake-lightmap.mjs']}); run(a, {'finish': [PY, 'pipeline/section/join.py', 'finish', a]})
 
 def distant(a):
     """The country round the map moves when the map grows: the game does not start with one that was made for other areas."""

@@ -2,13 +2,13 @@
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { dated } from '../core/dated.ts'
 import { open } from '../core/pack.ts'
-import { heightIn, reader, type Relief } from '../core/relief.ts'
+import { heightIn, reader, type Mosaic, type Relief } from '../core/relief.ts'
 import { compact, groundMesh, infoRaster, Locator, merge, paintMesh, refine, shadeRoads, skirt, TILE, trodden, unpack, type GroundMesh } from './build'
-import { decals, type DecalEdge } from './decals'
+import { decals, type TileRoad } from './decals'
 import { buildDecks, deckSquares, solidsIn, type DeckLine, type Under } from './deck'
 import { noiseTexture } from './noise'
 import { synthHeight, synthTile } from './synth'
-let base = '/', synth = false, classes = false, fit = false, light = false, edges: DecalEdge[] = [], byTile = new Map<string, number[]>(), /** the ground round the tile that is being made */ bed: Relief | null = null, /** the ground below the flyovers */ below = (_x: number, _z: number) => 0
+let base = '/', synth = false, classes = false, fit = false, light = false, /** the ground round the tile that is being made */ bed: Relief | null = null, /** the ground below the flyovers */ below = (_x: number, _z: number) => 0, mud: Mosaic = new Map()
 const post = (m: any, t: Transferable[] = []) => (self as any).postMessage(m, t)
 async function bin(p: string): Promise<{ buf: ArrayBuffer; bytes: number } | null> {
   for (let k = 0; ; k++) try {
@@ -31,7 +31,7 @@ function thin(m: GroundMesh, share: number, error: number): GroundMesh {
   const s = 1 / MeshoptSimplifier.getScale(m.pos, 3), [index] = MeshoptSimplifier.simplifyWithAttributes(m.index, m.pos, 3, at, 4, [2, 2, 0.4, 0.4], null, Math.floor(m.index.length * share / 3) * 3, error * s, ['LockBorder']); return compact({ ...m, index })
 }
 const rasters = new Map<string, Promise<any>>(); void rasters
-async function tile(i: number, j: number, lod: number, h: Relief | null) {
+async function tile(i: number, j: number, lod: number, h: Relief | null, roads: TileRoad[]) {
   const t0 = performance.now(), k = `${i}_${j}`; let g: ArrayBuffer | null = null, p: ArrayBuffer | null = null, s: Uint8Array | null = null, bytes = 0
   if (synth) { const y = synthTile(i, j); g = y.ground; p = y.paint; s = lod === 0 ? y.surf : null } else {
     const [a, b, c] = await Promise.all([bin(`world/ground/t_${k}.bin`), bin(`world/paint/t_${k}.bin`), lod === 0 ? bin(`world/surf/t_${k}.bin`) : null]); g = a?.buf ?? null; p = b?.buf ?? null; s = c ? new Uint8Array(c.buf) : null; bytes = (a?.bytes ?? 0) + (b?.bytes ?? 0) + (c?.bytes ?? 0)
@@ -41,8 +41,8 @@ async function tile(i: number, j: number, lod: number, h: Relief | null) {
     let full = groundMesh(unpack(g, i, j), classes); if (fit && s && lod === 0 && s.length >= 1048576) full = refine(full, height, trodden(s, i, j)); const parts: GroundMesh[] = []; let near: Locator | null = null
     if (lod === 0) parts.push(full); else parts.push(thin(full, 0.3, 0.12))
     if (p && p.byteLength > 20) { near = new Locator(full, i * TILE, j * TILE); parts.push(paintMesh(unpack(p, i, j), near)) }
-    if (lod === 0) { near ??= new Locator(full, i * TILE, j * TILE); const d = decals(edges, byTile.get(k) ?? [], i, j, near); if (d.nv) parts.push(d) }
-    parts.push(skirt(parts[0], i, j, lod === 0 ? 1.5 : 5)); const all = merge(parts); if (light) shadeRoads(all, (byTile.get(k) ?? []).map(id => edges[id] as any).filter(e => e.flat && e.surf === 1)); mesh = pack(all); move.push(...moved(mesh))
+    if (lod === 0) { near ??= new Locator(full, i * TILE, j * TILE); const d = decals(roads, i, j, near); if (d.nv) parts.push(d) }
+    parts.push(skirt(parts[0], i, j, lod === 0 ? 1.5 : 5)); const all = merge(parts); if (light) shadeRoads(all, roads.filter(e => e.flat && e.surf === 1)); mesh = pack(all); move.push(...moved(mesh))
   }
   if (s && s.length >= 1048576) { info = infoRaster(s, hollow, i, j); if (s.byteOffset || s.byteLength !== s.buffer.byteLength) s = s.slice(); move.push(info.buffer, s.buffer) } else s = null
   post({ t: 'tile', i, j, lod, mesh, surf: s, info, bytes, load: t1 - t0, build: performance.now() - t1 }, move)
@@ -61,10 +61,9 @@ self.onmessage = async (ev: MessageEvent) => {
   const m = ev.data
   try {
     if (m.t === 'init') {
-      base = m.base; synth = m.synth; fit = m.fit; light = m.light; if (synth) below = synthHeight; else if (m.bed) { let n = 0; below = reader(m.bed, (x, z) => { if (n++ < 3) console.warn(`[ground] no height sent for the flyover at ${x.toFixed()}, ${z.toFixed()}`) }) } const [, about] = await Promise.all([MeshoptSimplifier.ready, synth ? null : fetch(base + dated('world/height.json')).then(r => r.json()).catch(() => null)]); classes = about?.kerbClass === 1; edges = m.edges; byTile = new Map()
-      edges.forEach((e, id) => { const seen = new Set<string>(); for (const p of e.pts) seen.add(`${Math.floor(p[0] / TILE)}_${Math.floor(p[2] / TILE)}`); for (const k of seen) { const l = byTile.get(k); if (l) l.push(id); else byTile.set(k, [id]) } })
+      base = m.base; synth = m.synth; fit = m.fit; light = m.light; if (synth) below = synthHeight; else if (m.bed) { let n = 0; mud = m.bed; below = reader(mud, (x, z) => { if (n++ < 3) console.warn(`[ground] no height sent for the flyover at ${x.toFixed()}, ${z.toFixed()}`) }) } const [, about] = await Promise.all([MeshoptSimplifier.ready, synth ? null : fetch(base + dated('world/height.json')).then(r => r.json()).catch(() => null)]); classes = about?.kerbClass === 1
       const n = noiseTexture(); post({ t: 'noise', data: n }, [n.buffer])
       decks = m.decks; under = m.under; squares = deckSquares(decks); post({ t: 'squares', keys: [...squares.keys()] })
-    } else if (m.t === 'tile') await tile(m.i, m.j, m.lod, m.h); else if (m.t === 'decks') raise(m.list)
+    } else if (m.t === 'tile') await tile(m.i, m.j, m.lod, m.h, m.roads); else if (m.t === 'decks') raise(m.list); else if (m.t === 'bed') for (const [k, r] of m.bed) mud.set(k, r) // exact now
   } catch (e) { post({ t: 'error', of: m.t, keys: m.t === 'decks' ? m.list.map((q: DeckPart) => q.key) : undefined, i: m.i, j: m.j, lod: m.lod, text: String((e as Error)?.stack ?? e) }) }
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { Crowd, ST, ACT, SAY, CLIP, ANCHOR, GEAR, SELLS, VEH, anchor, type SimWorld, type Rider } from '../src/people/sim.ts'
+import { Crowd, ST, ACT, SAY, CLIP, ANCHOR, GEAR, SELLS, VEH, CLIPS, seen, anchor, type SimWorld, type Rider } from '../src/people/sim.ts'
 import { Net, type NetEdge } from '../src/people/net.ts'
 import { PLACE, ROLE, busy } from '../src/people/day.ts'
 import { Animals, BEAST, DO } from '../src/people/animals.ts'
@@ -39,14 +39,14 @@ test('a jump of the clock fills the street in front of the rider at once', () =>
   run(c, r, 5, 2.2); const night = seen(); run(c, r, 2, 9.3); assert.ok(seen() > want * 0.5, `${seen()} people ahead after the jump, ${night} at night, ${want} on a morning that started so`)
 })
 test('people keep apart, walk at human speed and never slide', () => {
-  const c = new Crowd(town(), { max: 160, radius: 140 }), r = rider(); let close = 0, pairs = 0, fast = 0, seen = 0, slip = 0, steps = 0; run(c, r, 5)
+  const c = new Crowd(town(), { max: 160, radius: 140 }), r = rider(); let close = 0, pairs = 0, fast = 0, all = 0, slip = 0, steps = 0; run(c, r, 5)
   const px = c.x.slice(), pz = c.z.slice(), ph = c.pa.slice(), pc = c.ca.slice(), id = c.serial.slice(); let f = 0
   run(c, r, 40, 13, 0, () => {
-    f++; for (let i = 0; i < c.max; i++) { if (!c.st[i]) continue; const v = Math.hypot(c.vx[i], c.vz[i]); seen++; if (v > 3.6) fast++
-      if (id[i] === c.serial[i] && pc[i] === c.ca[i] && c.clipSpeed[c.ca[i]] > 0 && c.st[i] !== ST.OFF) { const d = Math.hypot(c.x[i] - px[i], c.z[i] - pz[i]); let dp = c.pa[i] - ph[i]; if (dp < -0.5) dp += 1; const foot = dp * c.clipSpeed[c.ca[i]] * c.clipDur[c.ca[i]] * c.tall[i]; if (d < 0.2) { slip += Math.abs(foot - d); steps += d } } px[i] = c.x[i]; pz[i] = c.z[i]; ph[i] = c.pa[i]; pc[i] = c.ca[i]; id[i] = c.serial[i] }
+    f++; for (let i = 0; i < c.max; i++) { if (!c.st[i]) continue; const v = Math.hypot(c.vx[i], c.vz[i]); all++; if (v > 3.6) fast++
+      if (id[i] === c.serial[i] && pc[i] === c.ca[i] && c.clipSpeed[c.ca[i]] > 0 && c.st[i] !== ST.OFF) { const d = Math.hypot(c.x[i] - px[i], c.z[i] - pz[i]); let dp = c.pa[i] - ph[i]; if (dp < -0.5) dp += 1; const long = (k: number) => c.stride[i * CLIPS + k], u = seen(c.mix[i]), part = u < 1 ? long(c.ca[i]) * u + long(c.cb[i]) * (1 - u) : long(c.ca[i]) /* who sets off or goes slowly takes shorter steps */, foot = dp * part; if (d < 0.2) { slip += Math.abs(foot - d); steps += d } } px[i] = c.x[i]; pz[i] = c.z[i]; ph[i] = c.pa[i]; pc[i] = c.ca[i]; id[i] = c.serial[i] }
     if (f % 30 === 0) for (let i = 0; i < c.max; i++) if (c.st[i]) for (let j = i + 1; j < c.max; j++) if (c.st[j]) { const d = Math.hypot(c.x[i] - c.x[j], c.z[i] - c.z[j]); if (d < 3) { pairs++; if (d < 0.28) close++ } }
   })
-  assert.equal(fast, 0, 'nobody flies'); assert.ok(seen > 1000); assert.ok(close / pairs < 0.03, `overlaps ${close} of ${pairs}`); assert.ok(slip / steps < 0.02, `foot slip ${(slip / steps * 100).toFixed(2)} %`)
+  assert.equal(fast, 0, 'nobody flies'); assert.ok(all > 1000); assert.ok(close / pairs < 0.03, `overlaps ${close} of ${pairs}`); assert.ok(slip / steps < 0.02, `foot slip ${(slip / steps * 100).toFixed(2)} %`)
   assert.ok(c.crossings > 3, `crossings ${c.crossings}`)
 })
 test('people stay where people walk', () => {
@@ -167,9 +167,11 @@ test('a cart that opens in view gets its seller from the street, on foot', () =>
 })
 test('nobody strolls through a flower bed beside the footpath, not even the second of a pair', () => {
   // the bed: beyond 1.5 m of the footpath of the middle street, all along, with a gap at the crossings
-  const bed = (x: number, z: number) => { const d = Math.abs(x - 200); return d > 8.6 && d < 10.6 && Math.abs(z % 100 - 50) < 36 }, run1 = (soft: boolean) => { const v = town(), was = v.surf; v.surf = (x, z) => bed(x, z) ? 16 : was(x, z); if (soft) v.soft = bed; const c = new Crowd(v, { max: 160, radius: 130 }), r = rider(200, 215); let inBed = 0, all = 0, still = 0; const px = new Float32Array(400), pz = new Float32Array(400); run(c, r, 5, 18); let f = 0
-    run(c, r, 60, 18, 0, () => { if (f++ % 30) return; for (let i = 0; i < c.max; i++) if (c.st[i] && Math.abs(c.x[i] - 200) < 14) { all++; if (bed(c.x[i], c.z[i]) && Math.abs(c.x[i] - 200) > 8.9) inBed++; if (c.st[i] === ST.WALK && Math.hypot(c.x[i] - px[i], c.z[i] - pz[i]) < 0.03) still++; px[i] = c.x[i]; pz[i] = c.z[i] } }); return { share: inBed / all, still: still / all, all } }
-  const a = run1(false), b = run1(true); assert.ok(b.all > 500, `${b.all} looks`); assert.ok(a.share > 0.012, `without the rule ${(a.share * 100).toFixed(1)} % stand in the bed`); assert.ok(b.share < 0.006, `with it ${(b.share * 100).toFixed(1)} %`); assert.ok(b.still < a.still + 0.05, `held up: ${b.still.toFixed(2)} against ${a.still.toFixed(2)}`)
+  const bed = (x: number, z: number) => { const d = Math.abs(x - 200); return d > 8.6 && d < 10.6 && Math.abs(z % 100 - 50) < 36 }, run1 = (soft: boolean, seed: number) => { const v = town(), was = v.surf; v.surf = (x, z) => bed(x, z) ? 16 : was(x, z); if (soft) v.soft = bed; const c = new Crowd(v, { max: 160, radius: 130, seed }), r = rider(200, 215); let inBed = 0, all = 0, still = 0; const px = new Float32Array(400), pz = new Float32Array(400); run(c, r, 5, 18); let f = 0
+    run(c, r, 40, 18, 0, () => { if (f++ % 30) return; for (let i = 0; i < c.max; i++) if (c.st[i] && Math.abs(c.x[i] - 200) < 14) { all++; if (bed(c.x[i], c.z[i]) && Math.abs(c.x[i] - 200) > 8.9) inBed++; if (c.st[i] === ST.WALK && Math.hypot(c.x[i] - px[i], c.z[i] - pz[i]) < 0.03) still++; px[i] = c.x[i]; pz[i] = c.z[i] } }); return { share: inBed / all, still: still / all, all } }
+  // three crowds each: in a single one chance alone moves the share between 0.7 and 3.7 %
+  const mean = (soft: boolean) => { const l = [11, 12, 13].map(q => run1(soft, q)), m = (f: (o: typeof l[0]) => number) => l.reduce((s, o) => s + f(o) / 3, 0); return { share: m(o => o.share), still: m(o => o.still), all: m(o => o.all) } }
+  const a = mean(false), b = mean(true); assert.ok(b.all > 500, `${b.all} looks`); assert.ok(a.share > 0.01, `without the rule ${(a.share * 100).toFixed(1)} % stand in the bed`); assert.ok(b.share < 0.006, `with it ${(b.share * 100).toFixed(1)} %`); assert.ok(b.still < a.still + 0.05, `held up: ${b.still.toFixed(2)} against ${a.still.toFixed(2)}`)
 })
 test('helpers crouch clear of rider, machine and one another, and face the rider', () => {
   for (const off of [[0, 0], [1.4, 0.6], [-2.5, 1]]) { const c = new Crowd(town(), { max: 120, radius: 120 }), r = rider(205.5, 215); run(c, r, 6, 18); r.heading = 0.4; r.crash = true; r.bx = r.x + off[0]; r.bz = r.z + off[1]; let bent = 0, bad = 0, two = 0, turned = 0, near = 9

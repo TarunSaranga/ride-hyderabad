@@ -23,12 +23,17 @@ class Set:
             for k in np.radians(np.arange(-60, 61, 3)): f = qrot(qaxis(u, np.full(F, k)), P[:, h + 4] - P[:, h + 2]); e = abs(np.degrees(np.arctan2(f[:, 0] * sg, np.hypot(f[:, 1], f[:, 2]))).mean() - fore) + .04 * abs(np.degrees(k)); best = (e, k) if best is None or e < best[0] else best
             m['q'][:, ch] = qmul(qaxis(u, np.full(F, best[1]))[:, None], m['q'][:, ch])
         return m
-    def walk(s, name, src_, a, b, n0, n1, fps=24, edit=None, fade=8, arms=(9., -2.), **kw):
-        m = loop(take(src_, s.J, a, b), n0, n1, fade=fade); v = m['speed']; plant(m)
+    def walk(s, name, src_, a, b, n0, n1, fps=24, edit=None, fade=8, arms=(9., -2.), cut=None, **kw):
+        m = loop(take(src_, s.J, a, b), n0, n1, fade=fade, a0=cut, a1=None if cut is None else cut + n1 + 1); v = m['speed']; plant(m)   # cut: the frame to begin at, if the best seam is not the best walk
         if not np.isfinite(m['speed']): m = loop(take(src_, s.J, a, b), n0, n1, fade=fade); m['p'][:, 1] += -min(0, (fk(m['q'], m['p'], s.J)[:, [23, 27], 1] - s.J[23, 1]).min())
         if arms: s.arms(m, *arms)
         if edit: edit(m)
         s.put(name, m, fps, **kw)
+    def wear(s, m, src_, cut, n, w):
+        """The trunk, head and arms of another recorded walk on the legs of this one, step for step; w: how much of it. The styles were acted, so most are worn by half."""
+        o = loop(take(src_, s.J), n, n, fade=8, a0=cut, a1=cut + n + 1); at = lambda q, p: np.angle(np.exp(-2j * np.pi * np.arange(len(q)) / len(q)) @ (lambda P: P[:, 26, 2] - P[:, 22, 2])(fk(q, p, s.J))) / 2 / np.pi
+        F = len(m['q']); x = ((np.arange(F) / F + at(m['q'], m['p']) - at(o['q'], o['p'])) % 1) * n; i = x.astype(int) % n; f = (x - np.floor(x))[:, None]
+        q = slerp(o['q'][i, 1:20], o['q'][(i + 1) % n, 1:20], f); m['q'][:, 1:20] = slerp(m['q'][:, 1:20], q, w); return m
     def still(s, src_, a, b, n0, n1, fade=20): m = loop(take(src_, s.J, a, b), n0, n1, fade=fade, straight=False); m['speed'] = 0; plant(m, still=True); m['speed'] = 0; return m
     def idle(s, name, src_, a, b, n0, n1, fps=10, edit=None, arms=None, **kw):
         m = s.still(src_, a, b, n0, n1)
@@ -44,6 +49,9 @@ class Set:
         """head and neck look down by a, and to the right by b"""
         F = len(m['p']); r = lambda k: qmul(qy(np.broadcast_to(-np.asarray(b) * k, (F,))), lean(np.broadcast_to(np.asarray(a) * k, (F,)))); m['q'][:, 4] = qmul(m['q'][:, 4], r(.45)); m['q'][:, 5] = qmul(m['q'][:, 5], r(1.))
 
+    def eyes(s, m, deg):
+        """The head as recorded, but on average it looks `deg` degrees down: whoever plays a sad person looks at their toes, somebody tired still sees where they go."""
+        f = qrot(m['q'][:, 5], np.broadcast_to([0, 0, -1.], (len(m['p']), 3))); s.nod(m, np.radians(deg) - np.arctan2(-f[:, 1], np.hypot(f[:, 0], f[:, 2])).mean()); return m
     def lift(s, m, r=(.0, .09)):
         """nothing under the ground: feet by their soles, hips, chest, head, knees and hands by their thickness"""
         J = s.J; ids = [0, 2, 3, 5, 11, 18, 21, 25, 23, 27]; th = np.array([.085, .10, .11, .075, .03, .03, .05, .05, J[23, 1], J[23, 1]]) * [s.k] * 1; P = fk(m['q'], m['p'], J)[:, ids, 1]; m['p'][:, 1] += mo.gaussian_filter1d(-(P - th).min(1), 1.5, mode='nearest'); return m
@@ -56,6 +64,15 @@ class Set:
             turn(m, yaw(out['q'][-fade:, 0]).mean() - yaw(m['q'][:fade, 0]).mean()); m['p'][:, [0, 2]] += (out['p'][-fade:, [0, 2]] - m['p'][:fade, [0, 2]]).mean(0); w = np.linspace(0, 1, fade + 2)[1:-1]; w = w * w * (3 - 2 * w)
             q = np.stack([slerp(out['q'][-fade:, b_], m['q'][:fade, b_], w) for b_ in range(32)], 1); P = out['p'][-fade:] * (1 - w[:, None]) + m['p'][:fade] * w[:, None]; out['q'] = np.concatenate([out['q'][:-fade], q, m['q'][fade:]]); out['p'] = np.concatenate([out['p'][:-fade], P, m['p'][fade:]])
         return s.lift(out)
+    def act(s, name, parts, fps=15, out=8., edit=None):
+        """A gesture, once: recorded pieces, joined. It begins and ends in the actor's quiet stand. The suit holds the arms away from the body: as far as an arm hangs it is
+        turned in until the first pictures have it `out` degrees from the body; a raised arm stays where it was recorded."""
+        m = s.chain(parts); P = fk(m['q'], m['p'], s.J); F = len(P)
+        for h, sg in ((7, -1), (14, 1)):
+            u = P[:, h + 2] - P[:, h]; u /= np.linalg.norm(u, axis=1, keepdims=True); a = np.arctan2(u[:3, 0] * sg, -u[:3, 1]).mean() - np.radians(out); w = ease(-u[:, 1], .2, .85)
+            m['q'][:, h:h + 6] = qmul(qaxis(np.broadcast_to([0, 0, 1.], (F, 3)), -a * sg * w)[:, None], m['q'][:, h:h + 6])
+        if edit: edit(m)
+        s.put(name, m, fps)
     def bend(s, m, a):
         """trunk forward by a radians (per frame), arms and head carried along"""
         F = len(m['p']); P0 = fk(m['q'], m['p'], s.J); a = np.broadcast_to(np.asarray(a, float), (F,))
@@ -66,13 +83,15 @@ class Set:
 def build(sk):
     s = Set(sk); J, man = s.J, sk == 'm'; t0 = time.time()
     # ---- on foot, all recorded
-    s.walk('walk', *(('Male1_B3_Walk', 0, None, 28, 80) if man else ('Neutral_FW', 300, 3600, 55, 80)))
-    s.walk('walk_f', *(('Neutral_FW', 300, 3600, 55, 80) if man else ('Female1_B03_Walk1', 0, None, 28, 80)))
-    s.walk('stroll', *(('ArmsBehindBack_FW', 300, 3300, 55, 90) if man else ('ArmsBySide_FW', 300, 3300, 50, 90)), arms=None if man else (8., 0.))
-    s.walk('brisk', 'Rushed_FW', 260, 1700, 40, 70)
-    s.walk('phone_walk', 'Neutral_FW', 300, 3600, 55, 80, edit=lambda m: (s.reach(m, 'R', .06, .02, -.30, (-.45, .55, -.7), (0, .75, .65)), s.nod(m, .42)))
-    s.walk('call_walk', 'OnPhoneRight_FW', 300, 3700, 55, 80, arms=None)
-    s.walk('stop_hand', *(('Male1_B3_Walk', 0, None, 28, 80) if man else ('Female1_B03_Walk1', 0, None, 28, 80)), edit=lambda m: (s.reach(m, 'R', .52, .14, -.20, (.25, .95, -.1), (.93, -.2, -.25), (.2, -1, .2)), s.nod(m, .0, .9)))
+    # every loop is one step with each foot, from where the recorded person walks most evenly (the first frame is given): a longer one had an uneven step in it, which came back every three seconds
+    M1, NE = dict(src_='Male1_B3_Walk', a=0, b=None, n0=33, n1=33, cut=55), dict(src_='Neutral_FW', a=0, b=None, **(dict(n0=40, n1=40, cut=260) if man else dict(n0=41, n1=41, cut=287)))
+    s.walk('walk', **(M1 if man else NE))
+    s.walk('walk_f', **(NE if man else dict(src_='Female1_B03_Walk1', a=0, b=None, n0=28, n1=80)))
+    s.walk('stroll', *(('ArmsBehindBack_FW', 300, 3300, 55, 90) if man else ('ArmsBySide_FW', 0, None, 38, 38)), arms=None if man else (8., 0.), cut=None if man else 527)
+    s.walk('brisk', 'Male2_B3_Walk', 0, None, 30, 30, cut=60)   # 'Rushed_FW' of 100STYLE changes its step all the time: every loop cut from it slid by 20 cm/s
+    s.walk('phone_walk', **NE, edit=lambda m: (s.reach(m, 'R', .06, .02, -.30, (-.45, .55, -.7), (0, .75, .65)), s.nod(m, .42)))
+    s.walk('call_walk', 'OnPhoneRight_FW', 0, None, 44, 44, arms=None, cut=3351)
+    s.walk('stop_hand', **(M1 if man else dict(src_='Female1_B03_Walk1', a=0, b=None, n0=28, n1=80)), edit=lambda m: (s.reach(m, 'R', .52, .14, -.20, (.25, .95, -.1), (.93, -.2, -.25), (.2, -1, .2)), s.nod(m, .0, .9)))
     s.walk('run', 'Female1_C03_Run', 0, None, 17, 24, fade=4)
     def jog(m):   # the recorded run with a shorter stride: legs and arms nearer to their mean
         for b_ in (20, 21, 24, 25, 7, 9, 14, 16): c = mean_q(m['q'][:, b_]); m['q'][:, b_] = slerp(np.broadcast_to(c, m['q'][:, b_].shape), m['q'][:, b_], .62)
@@ -81,8 +100,22 @@ def build(sk):
         h = m['p'][:, 1]; m['p'][:, 1] = h.mean() + (h - h.mean()) * .7; m['fps'] = 27; m['speed'] = m['speed'] * .5; plant(m, m['speed']); P = fk(m['q'], m['p'], J); m['p'][:, 1] -= P[:, [23, 27], 1].min() - J[23, 1]
     s.walk('jog', 'Female1_C03_Run', 0, None, 17, 24, fade=4, edit=jog, arms=(12., -12.))
     s.walk('carry', 'Male1_B20_WalkWithBox' if man else 'Female1_B20_WalkWithBox', 0, None, 28, 80, arms=(9., -8.))
-    if not man: s.walk('walk_mid', 'Male1_B3_Walk', 0, None, 28, 80)
+    if not man: s.walk('walk_mid', **M1)
+    # ---- walks of their own (src/people/character.ts says whose): legs as above, the bearing from 100STYLE
+    F1 = dict(src_='Female1_B03_Walk1', a=0, b=None, n0=28, n1=80); go = M1 if man else F1
+    s.walk('walk_old', **NE, edit=lambda m: s.eyes(s.wear(s.wear(m, 'Depressed_FW', 663, 47, .8), 'BentForward_FW', 502, 33, .45), 14))
+    s.walk('walk_tired', **NE, edit=lambda m: s.eyes(s.wear(m, 'Depressed_FW', 663, 47, .55), 11))
+    s.walk('walk_heavy', 'Heavyset_FW', 0, None, 38, 38, arms=None, cut=1986, edit=lambda m: s.arms(m, 17., 2.))
+    s.walk('walk_swagger', **M1, edit=lambda m: s.wear(m, 'SwingShoulders_FW', 3067, 46, .5))
+    s.walk('walk_proud', **go, edit=lambda m: s.wear(m, 'Proud_FW', 2666, 38, .6))
+    s.walk('walk_fold', **NE, edit=lambda m: s.wear(m, 'ArmsFolded_FW', 319, 41, 1.))
+    s.walk('walk_limp', 'LimpLeft_FW', 0, None, 40, 40, cut=685)
+    if man: s.walk('walk_pockets', **M1, edit=lambda m: s.wear(m, 'HandsInPockets_FW', 3038, 43, 1.))
+    else: s.walk('walk_grace', **F1, edit=lambda m: s.wear(m, 'GracefulArms_FW', 3281, 47, .8))
     # ---- standing, recorded
+    s.idle('idle_old', 'Depressed_ID', 240, 780, 100, 170, arms=(8., 0.), edit=lambda m: s.eyes(s.bend(m, np.full(len(m['p']), .1)), 14))
+    s.idle('idle_tired', 'Depressed_ID', 240, 780, 100, 170, arms=(8., 0.), edit=lambda m: s.eyes(s.bend(m, np.full(len(m['p']), -.12)), 11))
+    s.idle('idle_proud', 'Proud_ID', 240, 700, 100, 170, arms=(10., 0.))
     s.idle('idle', *(('Neutral_ID', 240, 780, 150, 240) if man else ('ArmsBySide_ID', 240, 780, 150, 240)))
     s.idle('idle2', *(('HandsInPockets_ID', 230, 815, 150, 240) if man else ('ArmsFolded_ID', 200, 710, 150, 240)))
     s.idle('listen', *(('ArmsFolded_ID', 200, 710, 150, 240) if man else ('Neutral_ID', 240, 780, 150, 240)))
@@ -120,6 +153,13 @@ def build(sk):
     def rest(m): s.reach(m, 'R', .10, -.30, -.42, (-.4, -.5, -.8), (-.3, -.8, .4)); s.reach(m, 'L', .10, -.32, -.40, (-.4, -.5, -.8), (-.3, -.8, .4))
     def helping(m): F = len(m['p']); t = np.arange(F) / F * 2 * np.pi; s.bend(m, .22); s.reach(m, 'R', .06 + .03 * np.sin(t), -.34 + .02 * np.cos(2 * t), -.46, (-.2, -.75, -.7), (-.2, -.7, .7)); s.reach(m, 'L', .12, -.30, -.44 + .02 * np.sin(t), (-.2, -.7, -.7), (-.2, -.7, .7)); s.nod(m, .18)
     squat('squat', rest); squat('help', helping)
+    # ---- gestures. One actress played them one after the other, each from a quiet stand and back to it. They are kept once, on the men's bones; extra.ts lends them to the women
+    if man:
+        D3, D2 = 'Female1_D3_ConversationGestures', 'Female1_D2_Wait'
+        s.act('shrug', [(D3, 143, 196, 1.)]); s.act('no', [(D3, 212, 284, 1.1)], 20); s.act('nod', [(D3, 308, 354, 1.)], 24); s.act('ask', [(D3, 500, 548, 1.), (D3, 566, 600, 1.)])
+        s.act('tell', [(D3, 628, 666, 1.), (D3, 684, 718, 1.)]); s.act('scold', [(D3, 745, 800, 1.), (D3, 812, 838, 1.)]); s.act('plead', [(D3, 851, 902, 1.), (D3, 924, 960, 1.)]); s.act('vast', [(D3, 990, 1032, 1.), (D3, 1056, 1090, 1.)])
+        s.act('laugh', [(D3, 392, 464, 1.1)]); s.act('there', [(D3, 1112, 1200, 1.15)]); s.act('flick', [(D3, 1232, 1300, 1.)]); s.act('watch', [(D2, 224, 276, 1.), (D2, 290, 332, 1.)]); s.act('yawn', [(D2, 522, 592, 1.)]); s.act('stretch', [(D2, 740, 884, 1.1)]); s.act('pick', [('Male2_A5_PickUpBox', 14, 140, 1.35)])
+        s.idle('hips', 'Akimbo_ID', 240, 780, 100, 160)
     # ---- once only
     gone = lambda m: [float(m['p'][-1, 0] - m['p'][0, 0]), 0., float(m['p'][-1, 2] - m['p'][0, 2])]
     LIE, UP = ('Male1_A8_CrouchToLie', 'Male1_A10_LieToCrouch')
@@ -169,8 +209,9 @@ def build(sk):
             F = len(m['p']); fd = np.array(fingers, float); fd /= np.linalg.norm(fd); g = np.array(at, float); o = 11 if sd == 'L' else 18
             arm_ik(m, sd, np.broadcast_to(g - fd * .072 * s.k, (F, 3)), np.broadcast_to(np.array(elbow, float), (F, 3)).copy(), np.broadcast_to(hand(J, sd, fd, palm), (F, 4))); m['q'][:, o + 1] = qmul(m['q'][:, o], np.broadcast_to(qaxis(k_ * (1 if sd == 'R' else -flip), np.radians(turn_)), (F, 4)))
         return f
-    src_w = ('Male1_B3_Walk', 0, None, 28, 80) if man else ('Neutral_FW', 300, 3600, 55, 80); g = (-(.33 if man else .31), .80, -.05); s.walk('walk_lead', *src_w, edit=held('L', g, (-.25, -1, -.25), (.1, 0, 1), (-.45, -1, .5)), grip=list(g))
-    if not man: g = (.27, 1.00, -.06); s.walk('walk_hand', *src_w, edit=held('R', g, (.62, .45, -.35), (-.2, .1, -1), (.5, -1, .45), 15.), grip=list(g))
-    os.makedirs(mh.ROOT + '/build/clips', exist_ok=True); info = {n: {k: v for k, v in c.items() if k != 'dq'} for n, c in s.c.items()}; np.savez_compressed(f'{mh.ROOT}/build/clips/{sk}.npz', J=J, info=json.dumps(info), **{n: c['dq'] for n, c in s.c.items()}); print(sk, 'rows', sum(len(c['dq']) + c['loop'] for c in s.c.values()), round(time.time() - t0, 1), 's', flush=True)
+    src_w = M1 if man else NE; g = (-(.33 if man else .31), .80, -.05); s.walk('walk_lead', **src_w, edit=held('L', g, (-.25, -1, -.25), (.1, 0, 1), (-.45, -1, .5)), grip=list(g))
+    if not man: g = (.27, 1.00, -.06); s.walk('walk_hand', **src_w, edit=held('R', g, (.62, .45, -.35), (-.2, .1, -1), (.5, -1, .45), 15.), grip=list(g))
+    print(sk, 'rows', sum(len(c['dq']) + c['loop'] for c in s.c.values()), round(time.time() - t0, 1), 's', flush=True); return s
+def save(s): os.makedirs(mh.ROOT + '/build/clips', exist_ok=True); info = {n: {k: v for k, v in c.items() if k != 'dq'} for n, c in s.c.items()}; np.savez_compressed(f'{mh.ROOT}/build/clips/{s.sk}.npz', J=s.J, info=json.dumps(info), **{n: c['dq'] for n, c in s.c.items()})
 if __name__ == '__main__':
-    for k in (sys.argv[1:] or 'mf'): build(k)
+    for k in (sys.argv[1:] or 'mf'): save(build(k))

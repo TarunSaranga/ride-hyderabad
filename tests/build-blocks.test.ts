@@ -62,3 +62,14 @@ test('the map for reflections comes out the same from blocks as from the whole l
   }
   const e = part.piece(0, 0, n, n), none = new CityPlan([], towers, null, flat).piece(0, 0, n, n); assert.deepEqual(e.stack, none.stack, 'what was dropped is gone')
 })
+test('a house plans the same with the roads round its block as with all roads', async t => {
+  if (!baked) return t.skip('not baked')
+  const { readFileSync } = await import('node:fs'), { RoadGraph } = await import('../src/core/roads.ts'), { joined } = await import('../src/core/join.ts'), { City } = await import('../src/build/plan.ts'), B = await import('../src/build/blocks.ts')
+  const get = async (p: string, kind: 'json' | 'bin'): Promise<any> => { const b = readFileSync(new URL('../public/' + p, import.meta.url)); return kind === 'json' ? JSON.parse(b.toString()) : b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }
+  const all = new RoadGraph(); all.load(await joined('world/roads.json', get)); let n = 0, most = 0
+  for (const b of (await B.readIndex(get)).blocks) {
+    const piece = B.roadsOf(all, b.i, b.j), recs = await B.readBlock(b, get), C = [all, RoadGraph.of(structuredClone(piece))].map(r => { const c = new City(0); c.roads = r; c.add(structuredClone(recs)); return c }); most = Math.max(most, piece.list.length)
+    const own = recs.flatMap((r, k) => (r as any).rim ? [] : [k]); for (const k of own.filter((_, i) => i % 7 === 0)) { const [p, q] = C.map(c => JSON.stringify(c.plan(k), (key, v) => key === 'rec' ? undefined : v)); assert.equal(q, p, recs[k].id); n++ }
+  }
+  t.diagnostic(`${n} houses; at most ${most} of ${all.edges.length} roads for a block`)
+})

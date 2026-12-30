@@ -8,6 +8,8 @@ game uses them, which numbers are guesses, and how to connect to it.
 |---|---|
 | `sim.ts` | the people: states, groups, crossing, reactions, anchors. Pure, typed arrays, tested in node |
 | `net.ts`, `world.ts` | footpath strips and crossings from the surf raster and the road graph; the crowd's view of ground, solids and lights |
+| `character.ts` | who somebody is: traits, walk, errand, all from the person's seed. Pure |
+| `who.ts` | `?who=1`: cards over the people near by that show it |
 | `day.ts` | who is out at which hour (table of `street/people.md`), sizes of groups |
 | `spots.ts` | invented gathering places from the map (bus stops, gates, shops, stations, viewpoints, shelter under decks, sweepers) |
 | `links.ts` | the real things of other systems: stalls, booms, benches, shelters (`src/props/api`), lights and trains (`src/traffic/api`), marks of landmarks |
@@ -16,8 +18,13 @@ game uses them, which numbers are guesses, and how to connect to it.
 | `pack.ts`, `extra.ts`, `gear.ts`, `bag.ts`, `looks.ts` | bodies and clips from `public/assets/people`, clips made from them, carried things, backpack and lanyard laid on the body, clothes and their patterns |
 | `life.ts` | wind in clothes, blinking, talking lips: what is worked out from the bodies while loading, who blinks and talks when, and the shader parts for both drawers |
 | `render.ts`, `index.ts`, `riders.ts` | GPU skinning, level of detail, shadows; the System; bodies for the riders of the traffic |
-| `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs: the numbers (tested in node), and the few lines of shader that use them |
-| `talk.ts`, `lines.json` | what they say (120 lines of `chatter.md`, made by `bake/lines.mjs`) |
+| `astride.ts` | people on machines near by: their clip, put right in every picture (feet, hands, back, head) |
+| `../bike/stride.ts` | the player on foot: the crowd's recorded walks on the player's own body |
+| `converse.ts` | who speaks in a group, what kind of thing it is, what the others do and where they look. Pure |
+| `gestures.ts`, `hem.ts` | recorded gestures for all bodies, a mirrored one, gestures laid over a walk; the panels under a skirt for clips made while loading |
+| `gait.ts` | where in each walk the left foot is in front, so that the legs keep in step when somebody changes to another one |
+| `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs, and feet near by that stay where they were put down: the numbers (tested in node), and the few lines of shader that use them |
+| `talk.ts`, `lines.json` | what they say (135 lines of `chatter.md`, made by `bake/lines.mjs`) |
 | `standin.ts` | plain figures, only when the pack cannot be read |
 
 ## Where things are
@@ -60,16 +67,52 @@ game uses them, which numbers are guesses, and how to connect to it.
   wait walk to the door and in, as long as the time until it leaves is enough (guess: 45 % of them a second start to walk). Nobody appears or fades out outside the body
   (test in `people-sim.test.ts`). Up to nine wait at a shelter, under the roof and beside it: 36 of 47 shelters have all nine places, one has none (215, -908: road and bed in
   front), there they stand where `spots.ts` finds a place.
-- **After a fall** the two nearest with a free way within 32 m come over, one bends down, both talk, then go on. Vehicles never crash into each other, so there is nothing else to come to.
+- **After a fall** the two nearest with a free way within 32 m come over, one bends down, both talk, then go on; others look on (below). Vehicles never crash into each other, so there is nothing else to come to.
 - **Autos and cabs** that wait at a stand get a passenger: whoever waits for a cab there, else a walker or a pair from at most 16 m. guess: a third of a minute until somebody comes.
   They get in through its rear left door; `boarded(id, n)` tells the traffic.
 - **Rain**: umbrellas, the rest hurry; shelter under flyovers. **Splash**: who stands beside the puddle jumps back and complains.
+
+## Who they are
+Everybody has a seed, and `character.ts` works out who that is. The same seed is the same person every time. All means and shares below are guesses, set so that a street
+shows all kinds and nobody is a caricature.
+- **Six traits**, 0 to 1, spread around a mean for the role: nerve, temper, heart, curiosity, talk, haste. They set how soon somebody jumps aside (on a footpath, at 7 m/s: the timid at 12.5 m,
+  the bold at 9.8 m, medians of 24 made-up crowds), the gap they cross in, whether they complain, help, look on, greet or thank, and how fast they walk.
+- **A walk of their own**: plain, bent, tired, heavy, swagger, upright, arms folded, limping, or easy (men with their hands in the pockets, women with light arms). Role, traits and the hour decide:
+  swaggering takes nerve and temper, after five in the afternoon more office people are tired. Three ways of standing go with them. Whoever was hurt limps for a while.
+- **An errand**: work, train, bus, cab, tea, food, shop, a seat, the view, home, or just a stroll, by role and hour. They look for the nearest place that serves it within the crowd's window, turn at corners towards it,
+  stop there, and then want something else. Who wants something else passes most stalls by. Where the window has no such place they walk on as before. Some are late: they walk a fifth faster, cross in smaller gaps and stop for nobody.
+- **Memory**: every horn in the back, near miss and knock adds to a grudge, stopping for somebody on the road takes some away. Whoever holds one steps aside sooner, turns round or says so, by temper.
+  A walker is forgotten when they leave the window. **Sellers and guards belong to their place**: they are the same person each time you come back. After ten minutes two thirds of a grudge are gone.
+- **People who know each other** (about one pair in eight, a guess) wave when they meet, or stop for up to half a minute if both like to talk: about 2.5 times a minute within 60 m in the test town.
+- **After a fall** up to six of the curious come to look, from the footpath, beside the two who help. **A rider who stops** for somebody on the road gets a hand, a look or a word.
+- **Small children** walk at the hand of whoever leads them. The simulation knew this before, but its two clips were missing in the pack.
+
+Two old faults came to light with this and are gone. Somebody who turned round within three seconds, or stood still for a moment, was taken for stuck and gave up where they were going: 11 to 14 times in
+28 minutes round one queue, now never. And whoever walked past a kneeling helper pushed them against the bike.
+
+Checked in the real city for two minutes at two places: as many people as before (144 to 147, and 160 to 164), and the simulation costs the same (0.15 ms a frame in node). `tests/people-character.test.ts` keeps watch.
+
+## How they talk
+Nobody hears what a group says, but one sees it. `converse.ts` keeps one turn for each group: who speaks, to whom, and what kind of thing it is.
+- **Turns**: the next one begins about 0.2 s after the last has ended. Who likes to talk (trait) speaks more often and longer, who has a temper complains more, who is curious shows things to the others.
+- **It fits together**: a question goes to somebody, and that one answers: tells, nods, shakes the head or shrugs. After a joke all laugh. A complaint gets a nod, a head shaken or another complaint.
+  What is shown is really there: the place of the last fall near by (for 90 s), or the player who comes by; all of them look at it, the speaker points with the arm on that side.
+- **Eyes**: who listens looks at the speaker for about three quarters of the time, who speaks looks away more, above all in the first second.
+- **Gestures**: sixteen, all from one actress who played them one after the other, each from a quiet stand and back to it, so any can follow any other. The men's skeleton has them in the file, `gestures.ts` lends them to
+  the women while loading. Who holds a cup, a phone or a bag only nods, shakes the head or shrugs. Friends on the way gesture while they walk: the arms of a gesture over the legs of the walk, for whole rounds, so that no foot slips.
+- **Waiting**: who waits looks at the watch (more often when late), puts the hands on the hips, now and then yawns (more often early and late) or stretches. Who listens stands in a way of their own, and changes it now and then.
+- **Looking**: the eyes go first, the head follows, and from about 65 degrees on, or when the look stays, the chest turns too. Measured in the recordings: up to 65 degrees the chest stays, at 100 it turns 7 to 23, at 120 it turns 25 to 31.
+  Chest and eyes travel to the shader in front of the point of the person's seed (`turned()` in `life.ts`), so a person still takes eight texels.
+- **Dropped phones**: who jumps aside with a phone drops it, and picks it up when the danger is over.
+- guess: every share and time that is not named above; the sources are at the top of `converse.ts`. The gestures are general ones. For those of Hyderabad (the head that wobbles for yes, the hand that asks "what?") there is no free recording.
 
 ## Numbers
 | What | Value | Source |
 |---|---|---|
 | People in the window (radius 90 to 150 m by quality) | up to 200 | task; day curve by `street/people.md` |
-| Walking speed | the ground speed of the clip nearest to the wish of the person (men 0.86, 1.16, 1.66 m/s; women 0.72, 0.94, 1.46 at mean height) | CMU recordings behind the clips |
+| Walking speed | the ground speed of the clip nearest to the wish of the person (men 0.86, 1.17, 1.60 m/s; women 0.78, 0.94, 1.40 at size 1) | the recordings behind the clips (ACCAD, 100STYLE) |
+| Setting off | at most 2.4 m/s2, so the pace is reached within a step and a half; not for who hurries, dodges or is close to the player | guess |
+| Turning on the spot | 2.4 rad/s, a quarter turn takes two steps | guess |
 | Speed with the phone in hand | at most 1.4 times the speed of that clip (about 0.7 to 0.95 m/s) | guess |
 | Groups | 1 to 5 | `street/people.md` |
 | Gap accepted by someone who crosses | time to cross + 1 s, less for the bold | guess |
@@ -93,11 +136,66 @@ game uses them, which numbers are guesses, and how to connect to it.
 | Wind in clothes | a free end is blown aside by up to 0.3 m, half of that at 2.5 m/s; ripples up to 5 cm. Sarees and long skirts 100 %, lungi and abaya 68 %, kurtas 47 %, shirts worn outside 26 %, trousers, sleeves and tucked shirts 20 % or less | guess, by eye |
 | Knocked down above | 3.6 m/s relative speed, else a stumble | guess |
 
+## On machines
+The clips of riders, pillions, drivers and passengers hold one pose for each kind of machine. Within 42 m (up to 64 people a picture) that pose is taken as it is and put right each time (`astride.ts`), fading to the plain clip over
+the last 8 m; the finished bones go into the table that limp bodies use, so the shaders are the same. What they do is decided in `src/traffic/posture.ts`:
+- **At a stop** the left foot goes down for four in five, else the right one or both; the machine leans to that side. The foot lies on the road as it is there (slope, spring, lean); if the leg is too short, the heel comes up. Some rest the left hand on the thigh.
+- **Bars** turn up to 24 degrees near by, and the hands with them (further off up to 7 to 21 degrees by speed, because plain clips do not follow). Who waits lets them drop to one side now and then.
+- **Eyes** go to the signal, the dials, the mirror, whoever stands beside, and you. Before somebody pulls out they look over that shoulder. In a bend they look where they are going.
+- **Two on one machine** talk in bouts, seldom above 7 m/s.
+- guess: all these shares and times.
+
+Measured in node on 240 stops: ball of the foot at most 2.1 cm off the road, legs too short by at most 2.9 cm; heads turn 7 degrees a second on the move and 10 at a stop. 4.5 µs a person, so 0.3 ms with all 64.
+
+## You on foot
+Off the bike the player stands, walks, jogs and runs with the same recordings as the men in the street (`src/bike/stride.ts`). The player's body has their skeleton, so the turns fit as they are; `feet.ts` holds the feet, on kerbs and slopes too.
+How fast you go and how the keys feel is decided in `src/bike/onfoot.ts` and has not changed. Until the crowd's file is loaded, in the air, and with the bat or the fists in action, the old worked out pose takes over; `?stride=0` keeps it all the time, to compare.
+- **Time goes unevenly.** A recording moves on by the distance covered, but a runner's body slows down when a foot lands and speeds up when it pushes off. So the recording runs as fast as the foot that carries wants it at that moment, and the foot stays on its spot.
+- **Setting off** begins with one leg on its way past the other. **Stopping** from a run takes the step to its end; below 1.9 m/s the other foot comes down beside it. A spring (ready after about 0.3 s) mixes the two, so tapping a key does not jerk.
+- **Backwards and sideways** (first person): backwards the walk and the jog are played in reverse; sideways the legs go where you go, the hips turn half of the way and the back turns the rest.
+- **On top**: leaning into a start, a stop and a bend, knees that take a drop, the head turned to where the camera looks, other ways of standing after 9 s.
+- In first person the arms of the old pose stay: a runner's fists would fill the picture.
+- guess: how far the body leans, how quickly one walk becomes another, how high a runner's hands go.
+
+How far the foot that carries slides, cm for each second (`tests/bike-stride.test.ts`, level ground, 30 December 2026):
+
+| | worked out | recorded |
+|---|---|---|
+| walking | 13 | 0.3 |
+| jogging | 17 | 1.4 |
+| running, straight and in a bend | 14 to 22 | 0.5 |
+| turning back | 83 | 1.8 |
+| backwards, sideways (first person) | 13 to 16 | 1.5 |
+| stopping from a jog, from a run | 29, 48 | 2 |
+
+15 µs a picture in node, 10 ms once to unpack the recordings.
+
 ## Feet
 A walk clip is moved on by the distance walked, not by time: `phase += metres / (clip speed x size x length)`. Falls and trips move the hips by up to
 2.9 m; `extra.ts` takes that way out of the frames and the simulation moves the person along it, so walls count and nobody snaps back.
 The recorded jog is corrected when it is loaded (`calm()`): the women's standing foot hung about 5 cm over the ground, one hand rose above the shoulder, and
 the ground speed is now that of the planted foot (men 2.57, women 2.34 m/s). One frame of the push-off still dips 2.6 cm into the ground.
+
+**One walk each, in step.** A person picks a walk by the speed they mean to go and keeps it until they are more than half as fast again as its recording. In between, speed changes the step and not the clip:
+who goes slower than the recording is drawn between the walk and the way they stand, so steps get shorter and slower together, and `phase` counts the shorter steps. That share changes quickly while one leg passes the
+other and hardly while the feet are apart, where it would push the standing foot along the ground. If somebody does change (walk to phone, walk to run), the new clip starts with the same leg in front (`gait.ts`).
+- **Stopping**: the leg in the air is put down first, and the body goes the rest of that step with it. **Starting**: from the stand into the first step, no faster than the leg can follow.
+- **Near by** (26 m, times the factor of the quality) `feet.ts` also holds the foot that carries: it stays on its spot, up to 16 cm and 50 degrees from where the clip has it. Whoever stands and turns keeps both feet down until the legs are twisted, then puts one after the other round.
+- Starts, stops and turns are made from the recorded walks and stands this way. They are not recordings of their own: the free sets have no everyday turn on the spot (ACCAD's are from a fighting stance).
+
+How far the foot that stands slides, cm/s, in the city near (-60, 255), 30 December 2026. It is the speed of the stillest joint on the ground:
+
+| | before | now | now, near by |
+|---|---|---|---|
+| walking straight on | 8.6 | 4.8 | 0.8 |
+| the same, slower than the recording | not used before | 9.7 | 2.7 |
+| changing to another walk | 107 | 22 | 4.9 |
+| starting | 57 | 31 | 11 |
+| stopping | 61 | 57 | 13 |
+| turning while walking | 33 | 25 | 11 |
+| turning on the spot | 15 | 18 | 2.4 |
+
+Changes of walk: 21 a minute for each walking person before, about 2 now. `tests/people-gait.test.ts` keeps watch over this.
 
 **Slopes and kerbs** (`feet.ts`). The clips know only level floors and a person has one height. For people within 36 m (times the factor of the quality) each foot gets the height
 and tilt of the ground under it: the knee bends, the body comes down until the lower foot reaches, saree and kurta follow the knees. The shader adds these turns and shifts of the leg
@@ -106,7 +204,6 @@ bones to the finished pose, from a small table (96 people); who needs none keeps
 - The game's ground knows kerbs in squares of 25 cm, whose edge is 8 cm (median) and 21 cm (worst tenth) off the drawn one, measured at 321 places round (-60, 255). For feet, `tread()` lets the 4 x 4 squares round a point vote: 4 and 8 cm.
 - Not for who sits, lies, gets off a bus or stands on a raised floor. More than 45 cm up or down is a wall or a drop, no step (guess); a foot tilts by 45 % at most (guess).
 - In the tests, on a slope of 12 %, the standing foot of a walker was up to 3.6 to 7.2 cm off the ground (by clip, up and down the slope) and is at most 1.2 cm off now; at a kerb of 17 cm the body moved up at 2.4 m/s and now at 0.5 to 1.2.
-- The clips `brisk` and `phone_walk` slide back about 12 cm where their end meets their beginning; there a foot is now and then wrong at an edge (18 of 119,000 pictures).
 - Main thread: 0.12 ms a picture for 45 people in reach, 0.14 ms for 60 (29 December 2026, software-drawn browser on a cloud machine). The cost on a graphics chip is not measured.
 
 ## Drawing
@@ -130,7 +227,7 @@ bones to the finished pose, from a small table (96 people); who needs none keeps
 - A sleeping dog that hears something lifts its head (`wake()` in `extra.ts`, 13 cm) before it turns it, so the head does not go through the body.
 
 ## Debug
-`?people=lineup` puts bodies and clips in rows. `?beasts=0` leaves the animals out. `?feet=0` leaves the feet as the clip has them. `?skip=people` turns the system off.
+`?who=1` shows for the six people near by who they are, what they are out for, their traits, and what they hold against you or like you for. `?people=lineup` puts bodies and clips in rows. `?beasts=0` leaves the animals out. `?feet=0` leaves the feet as the clip has them. `?skip=people` turns the system off.
 In the console: `(await import('/src/people/index.ts')).crowd`, `.animals`, `.spots`.
 
 ## Measured (24 December 2026, `npm run perf -- --ab skip=people`, exclusive slot, other agents' work on the machine)

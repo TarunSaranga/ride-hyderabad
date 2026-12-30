@@ -1,6 +1,6 @@
 # People and animals: asset format and how they are made
 
-Status: format v1, in use by crowd and bike since 2026-12-24: eighteen people, 45 clips (44 on the men's skeleton, 45 on the women's), street dog, cow and the player's rider. Numbers marked (final) in
+Status: format v1, in use by crowd and bike since 2026-12-24: eighteen people, 75 clips (72 on the men's skeleton, 58 on the women's; gestures are kept once, on the men's), street dog, cow and the player's rider. Numbers marked (final) in
 `people.json` win over this text. Reference reader and shader: `tools/assets-people/preview/` (used by `tools/preview-people.mjs`).
 
 ## Conventions
@@ -75,7 +75,7 @@ of the real part, transform. No candy-wrapped wrists, no thinning.
 ## Bones (32)
 `0 hips 1 spine1 2 spine2 3 chest 4 neck 5 head | 6 claviL 7 uparmL 8 uptwistL 9 foreL 10 fortwistL 11 handL 12 fingL | 13..19 the same, R |
 20 thighL 21 shinL 22 footL 23 toeL | 24..27 the same, R | 28 skirtF 29 skirtB 30 skirtL 31 skirtR`
-Skirt bones hang from the hips and are driven by the legs when the clips are baked, so saree, kurta and veshti hems follow the stride.
+Skirt bones hang from the hips and are driven by the legs when the clips are baked, so saree, kurta and veshti hems follow the stride. For clips made while loading `src/people/hem.ts` does the same.
 
 ## `rider.glb` (made by `tools/assets-people/rider.py`)
 glTF 2 with WebP textures (`EXT_texture_webp`) and small number formats (`KHR_mesh_quantization`; three's GLTFLoader reads both), one skin with the 32 bones above (rest rotations identity, faces -z, 1.72 m, feet on y = 0).
@@ -88,6 +88,9 @@ Clips: idle, walk, ride_cycle, ride_scooter, ride_bike, ride_classic, wave (`rid
 ## Baking and publishing
 `zsh tools/assets-people/bake-all.sh` bakes all 22 bodies (two at a time, 15 to 30 s each on an idle machine), packs them into `build/pack`, copies the pack to `public/assets/people`, runs the people and bike
 tests and puts the old files back if a test fails or the folder exceeds 7 MB. With names it bakes only those: `... bake-all.sh kurti abaya`. `DRY=1` prints the commands. Log: `data/raw/people/build/bake.log`.
+**One motion only**: `python tools/assets-people/add.py brisk` bakes the named clips and puts them into the pack that is there, in seconds, with nothing but numpy, scipy and the recordings in `data/raw/people/mocap` (`zipget.py` fetches single takes out of the big archives).
+Walks are loops of one step with each foot. `cut` in `clips.py` names the first frame where the best seam is not the best walk; look at the slide that is printed, and at `tests/people-gait.test.ts`.
+The walks of character (`walk_old` to `walk_grace`) are plain walks that wear the trunk, head and arms of a recorded style, step for step (`wear` in `clips.py`, with a share of the style; the actors overdid it). So their feet are as steady as those of the plain walk. `walk_heavy` and `walk_limp` are recordings as they are, because there the legs make the style. `eyes` sets how far down the head looks on average: the recorded sad walk looks at its own toes.
 Changes of colours in `looks(...)` need no bake, only `node tools/heavy.mjs cpu -- data/raw/people/venv/bin/python tools/assets-people/pack.py people`. The packer lifts the skin colours of bodies whose painted skin is darker than the rest (`face_gain`).
 The game colours most people itself (`src/people/looks.ts`, `dress()`); palettes made here show on uniforms and on about one person in five.
 
