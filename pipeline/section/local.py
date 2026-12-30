@@ -7,7 +7,14 @@ from . import seam
 
 def kerb_zones():
     """Paint of the kerbs by place: {'white': black and white, 'green': green and white, 'plain': no paint}; everywhere else yellow and black."""
-    k = seam.kerbs(); return {'white': k[1], 'green': k[2]}
+    k = seam.kerbs(); return {'white': shapely.union_all([k[1], *stations()]), 'green': k[2]}
+
+def stations():
+    """The road under and 30 m round a metro station (METRO in facts.py): its kerbs are black and white, as at the stations of HITEC City and on street photos of Yusufguda (2020)."""
+    out = []
+    for a, b, *_ in getattr(own('facts'), 'METRO', {}).get('stations', []):
+        a, b = np.array(a, float), np.array(b, float); u = (b - a) / np.hypot(*(b - a)); out.append(shapely.LineString([a - u * 30, b + u * 30]).buffer(17, cap_style='flat'))
+    return out
 
 def surfaces(E, ln, R):
     """(paved with the roads), (solids beside them): lists of (surface, polygon), seen on pictures."""

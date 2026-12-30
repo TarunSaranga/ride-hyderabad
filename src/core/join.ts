@@ -109,6 +109,22 @@ export function joinPlants(all: (ArrayBuffer | null)[]): ArrayBuffer {
   return out.buffer
 }
 
+/** Metro viaducts come from each area up to its border and a little beyond (pipeline/section/metro.py). Two pieces of one name whose ends lie together become one, in the direction of the first, so that trains,
+ * piers, wires and stations see a single line. Pieces that do not meet yet stay apart. */
+export function joinMetro<T extends { id: string; kind: string; name: string; w: number; pts: number[][] }>(decks: T[]): T[] {
+  const out: T[] = [], meet = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[2] - b[2]) < 0.5 && Math.abs(a[1] - b[1]) < 0.2, end = (p: number[][]) => p[p.length - 1]
+  for (const d of decks) {
+    if (d.kind !== 'metro') { out.push(d); continue }
+    let q = d.pts, k = -1, at = -1
+    while ((k = out.findIndex(o => o.kind === 'metro' && o.name === d.name && o.pts !== q && [o.pts[0], end(o.pts)].some(e => meet(e, q[0]) || meet(e, end(q))))) >= 0) {
+      const o = out[k], a = o.pts; q = meet(end(a), q[0]) ? [...a, ...q.slice(1)] : meet(end(a), end(q)) ? [...a, ...q.slice(0, -1).reverse()] : meet(a[0], end(q)) ? [...q, ...a.slice(1)] : [...[...q].reverse(), ...a.slice(1)]
+      if (at < 0) { at = k; out[k] = { ...o, pts: q } } else { const [lo, hi] = at < k ? [at, k] : [k, at]; out[lo] = { ...out[lo], pts: q }; out.splice(hi, 1); at = lo }
+    }
+    if (at < 0) out.push(out.some(o => o.id === d.id) ? { ...d, id: `${d.id}-${out.length}` } : d)
+  }
+  return out
+}
+
 const flat = (l: any[][]) => l.flat()
 /** The sound map: one lattice, quiet between the areas. */
 export function joinSounds(list: { meta: any; g: Uint8Array }[]): { meta: any; g: Uint8Array } {
@@ -139,7 +155,7 @@ export async function joined(path: string, get: Get): Promise<any> {
   if (path === 'world/roads.json') return roadsOf(get)
   const needs = path === 'world/decks.json' || path === 'world/scatter/props_places.json' || path === 'world/scatter/props.bin', [all, S] = await Promise.all([pieces(path, get), needs ? shiftsOf(get) : null])
   switch (path) {
-    case 'world/decks.json': return all.flatMap((l: any[] | null, k) => (l ?? []).map(d => moved(d, S![k])))
+    case 'world/decks.json': return joinMetro(all.flatMap((l: any[] | null, k) => (l ?? []).map(d => moved(d, S![k]))))
     case 'world/scatter/props_places.json': return { gates: all.flatMap((q, k) => (q?.gates ?? []).map((g: any) => moved(g, S![k]))), stops: all.flatMap((q, k) => (q?.stops ?? []).map((g: any) => moved(g, S![k]))) }
     case 'world/scatter/props_names.json': return { names: joinNames(all).names }
     case 'world/scatter/props.bin': return joinProps(all, S!, joinNames(await pieces('world/scatter/props_names.json', get)).to)

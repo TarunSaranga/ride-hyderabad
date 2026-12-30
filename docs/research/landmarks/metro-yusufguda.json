@@ -1,0 +1,15 @@
+{
+  "id": "metro-yusufguda",
+  "note": "Model: src/landmarks/metro-stations/yusufguda.ts. Kept apart from metro-stations.json, whose stations set the levels of HITEC City's part of the line.",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    { "what": "Middle line of the box: (4681.55, 384.60) to (4731.05, 254.85), 138.9 m long, heading 20.9 degrees", "value": 138.9, "unit": "m", "evidence": "measured", "source": "https://www.openstreetmap.org/way/635428048 for place and direction; length as at the four measured stations" },
+    { "what": "Piers under the box, numbered C1533 in the south to C1524 in the north", "value": 10, "evidence": "counted", "source": "KartaView 2080250, pictures 226 to 246, 11 February 2020 (CC BY-SA 4.0)" },
+    { "what": "West side: three stairs under dark sheet roofs, joined by a passage on square columns; east side: two stairs", "value": 5, "evidence": "counted", "source": "KartaView 2080250, pictures 231 to 243" },
+    { "what": "Name on the end wall in Telugu, Hindi, English and Urdu", "value": 4, "evidence": "counted", "source": "KartaView 2080250, pictures 230 and 231" },
+    { "what": "Rails above the street", "value": "13.5 to 15.2 m", "evidence": "guess", "source": "as at the other stations of the line" }
+  ],
+  "guess": ["the west stairs' distance from the road +-1 m", "the east stairs, seen only through the piers, +-5 m", "the north-east end wall, as at the other stations", "the way from the passage into the hall"],
+  "unknown": ["shops and advertising in the station today", "lifts"]
+}

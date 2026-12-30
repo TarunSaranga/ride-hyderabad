@@ -89,7 +89,7 @@ def tables():
         if mates and min(mates) <= .03 and gr > .03: continue
         gs.append(gr)
         if gr > .03: loose.append((round(gr, 2), D[k]['id'], [round(float(v)) for v in o]))
-    loose.sort(reverse=True); say(not loose, 'deck ends meet the ground or another deck', f'{len(gs)} on the ground, worst {max(gs) * 100:.1f} cm; {len(loose)} open', '<= 3 cm')
+    loose.sort(reverse=True); say(not loose, 'deck ends meet the ground or another deck', f'{len(gs)} on the ground, worst {max(gs, default=0) * 100:.1f} cm; {len(loose)} open', '<= 3 cm')
     for v in loose[:12]: print('   open end:', v)
     # the same across the whole width: ground (with footpaths and kerbs as they lie) against the deck's edge; where decks join, the ground stays below them
     step = []; under = []; hidden = []; cnt = 0
