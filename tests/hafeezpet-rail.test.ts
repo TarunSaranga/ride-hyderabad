@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { loadWorld } from './ride-world.ts'
 import type { Ctx } from '../src/core/types.ts'
-const { ground } = await loadWorld(), ctx = { ground, params: new URLSearchParams() } as unknown as Ctx
+const { ground } = await loadWorld({ solids: false }), ctx = { ground, params: new URLSearchParams() } as unknown as Ctx
 const { Mesher } = await import('../src/core/mesh.ts'), { each } = await import('../src/landmarks/hafeezpet-rail/index.ts'), site = await import('../src/landmarks/hafeezpet-rail/site.ts')
 const { PEOPLE } = await import('../src/landmarks/hafeezpet-rail/marks.ts'), { lamps } = await import('../src/landmarks/hafeezpet-rail/lamps.ts')
 type Built = { tris: number; r: number }

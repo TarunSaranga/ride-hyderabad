@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { loadWorld } from './ride-world.ts'
 import type { Ctx } from '../src/core/types.ts'
-const { ground } = await loadWorld(), ctx = { ground, params: new URLSearchParams() } as unknown as Ctx
+const { ground } = await loadWorld({ solids: false }), ctx = { ground, params: new URLSearchParams() } as unknown as Ctx
 const { Mesher } = await import('../src/core/mesh.ts'), { each: hitex } = await import('../src/landmarks/hitex/index.ts'), { default: nexus } = await import('../src/landmarks/nexus-hyderabad/index.ts'), each = [...hitex, nexus], gate = await import('../src/landmarks/hitex/gate.ts'), { GATE } = await import('../src/landmarks/hitex/site.ts')
 const build = (l: (typeof each)[number], parts: readonly unknown[]) => {
   const m = new Mesher(), y = ground.base(...l.at); for (const p of parts) if (p) (p as (m: InstanceType<typeof Mesher>, c: Ctx, y: number) => void)(m, ctx, y)

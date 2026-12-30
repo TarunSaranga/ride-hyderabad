@@ -13,6 +13,7 @@
 | Bus stops | OpenStreetMap, and the timetable of TGSRTC of February 2026: contains data provided by TGSRTC |
 | Floors, colours, shop boards, station, stadium, temple | Street photos on KartaView (CC BY-SA 4.0): drives 2080250 and 2080478 of 11 February 2020, 2078402 and 2078398 of 7 February 2020, 5988313 of 28 August 2022. Only facts were read; no picture is in the game |
 | Kind and colour of 74 more fronts, 28 more shop boards | Street photos on Mapillary (CC BY-SA 4.0) of 2018 to 2026, most of 2020, read by a program (`fronts.json`, `boards_read.json`); no picture is in the game |
+| Edges of the streets | 102 pieces of road seen from above and 40 street photos (Mapillary, CC BY-SA 4.0, 2019 to 2026), `edges.json`: bare earth or grass on most of Road No. 10, a paved strip on its first 70 m; footpath with posts or a railing on Road No. 36; earth with stalls on Street No. 1 |
 
 The laser crosses five roofs well enough to use: 14.2, 12.7, 9.4 and 5.1 m on houses in the section, 7.0 m on one just north of it. On the four the raw height map lies 1.6 to 4.7 m lower, as it does in HITEC City, where the correction comes from. Four small roofs are too few to make a correction of their own.
 
@@ -33,6 +34,7 @@ The laser crosses five roofs well enough to use: 14.2, 12.7, 9.4 and 5.1 m on ho
 - The east stairs of the station (+-5 m) and its north-east end wall.
 - Roof colour and three sides of the stadium; the words on its board follow the building's name, the photo is too coarse to read them.
 - Fronts and colours away from the main road.
+- The edges of Yousufguda Main Road: most of its photos were taken through a car's side window. It has the common share, a footpath on 30 % of its length.
 
 ## Still missing or out of date
 - Most photos are of 2020, those of Mapillary run from 2018 to 2026. What was built or painted since is not known.

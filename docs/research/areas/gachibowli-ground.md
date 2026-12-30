@@ -1,7 +1,7 @@
 # Gachibowli: roads and street
 
 The section between HITEC City (x -2230) and x -5888, z -2435 to 1280: Old Bombay Road, ISB Road, the Outer Ring Road, the campuses of the university, IIIT and ISB. Metres of the one map (`docs/AREAS.md`).
-Sources: OpenStreetMap for every line (ODbL), Copernicus DEM for the ground, KartaView (CC BY-SA 4.0) for what was seen on the street. In code: `pipeline/gachibowli/facts.py` (levels, one bridge), `local.py` (kerbs), `streets.json` and `places.json` (names).
+Sources: OpenStreetMap for every line (ODbL), Copernicus DEM for the ground, KartaView and Mapillary (CC BY-SA 4.0) for what was seen on the street. In code: `pipeline/gachibowli/facts.py` (levels, one bridge), `local.py` (kerbs), `streets.json` and `places.json` (names).
 
 ## Levels
 | Place | What | How known |
@@ -17,6 +17,11 @@ Sources: OpenStreetMap for every line (ODbL), Copernicus DEM for the ground, Kar
 | ISB Road, Gopanpally - Wipro Road | kerbs green and white | read, 2020 and 2024 |
 | Outer Ring Road | kerbs white and black | read, 2024 |
 | Old Bombay Road, DLF Road | kerbs yellow and black, as in the rest of the city | read, 2024 |
+| ISB Road | paved footpath and railing at 6 of 7 places; at the seventh it was being dug up in June 2026 | Mapillary, 2018 to 2026 (`edges.json`) |
+| Gopanpally - Wipro Road, Pullela Gopichand Road | footpath on about half of the length, else earth | Mapillary, 2019 to 2026 |
+| Old Bombay Road, DLF Road | earth with parked vehicles or grass at 4 of 5 places | Mapillary, 2018 to 2026 |
+| Masjid Banda Road | earth and parked vehicles, light tarmac without lines | Mapillary, 2019 and 2024, its north end only |
+| Side lanes | bare earth on every one of the pieces seen from above | Mapillary |
 
 The brown truss with round hoops over Old Bombay Road at (-3091, -679) looks like a foot bridge from afar. A sharp photo (KartaView 1175118749) shows an empty frame for banners, without floor or stairs. It is a model (`src/landmarks/gachibowli-street`).
 
