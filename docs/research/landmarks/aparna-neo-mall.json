@@ -1,0 +1,19 @@
+{
+  "id": "aparna-neo-mall",
+  "osm": ["way/1212194479"],
+  "parts": [
+    { "name": "Southern block", "osm": "way/1212194479", "local": [[-7751.6, -3143.7], [-7747.5, -3180.4], [-7684.0, -3173.3], [-7688.1, -3136.7]], "ring": [[-7751.6, -3143.7], [-7747.5, -3180.4], [-7684.0, -3173.3], [-7688.1, -3136.7]], "ringWhy": "One part of the mapped outline: the open height map of 2023 shows a square block of even height in the south, NASA's laser of 30 April 2026 has the edge of its roof at the same place.", "roofY": 38.5, "height": 22.3, "evidence": "measured", "source": "NASA ICESat-2, ATL03, 30 April 2026, 45 photons on the roof" }
+  ],
+  "facts": [
+    { "what": "Outline", "value": "As mapped, 119 by 64 m.", "evidence": "measured", "source": "https://www.openstreetmap.org/way/1212194479" },
+    { "what": "Shape in the outline", "value": "A square block in the south, a leaf-shaped hall of 80 by 40 m with a white roof over the northern half, a stair tower of 14 by 14 m between them at the street, lower halls at the back.", "evidence": "measured", "source": "Google Open Buildings 2.5D Temporal, 2023 (CC BY 4.0); Sentinel-2, 13 December 2026" },
+    { "what": "Height of the leaf", "value": 34, "unit": "m", "evidence": "measured", "source": "NASA ICESat-2, ATL03, 30 April 2026, 22 photons between 33 and 34 m above the ground at the back; the photographs give 34 to 36 m" },
+    { "what": "Height of the stair tower", "value": 34.4, "unit": "m", "evidence": "estimated", "source": "Mapillary 1558366975237074 and 901265936036684, 8 March 2026, with the corner of the southern block as the scale" },
+    { "what": "West front", "value": "Dark grey-brown stone above 9 m on the southern block, on it boards in three columns; beige piers with tall shop windows below; a beige stair tower with a blue board; a grey band with boards under a beige parapet; blue glass in a long curve on the upper floors; white level bands and open terraces with sunshades at the north end.", "evidence": "counted", "source": "Mapillary 1558366975237074, 901265936036684, 1671926373964176, 1977165876221654, 1189587649702129, 1626987638725049 (CC BY-SA 4.0, looked at only)" },
+    { "what": "Name", "value": "NEO in yellow on a blue board at the top of the south side, at the corner to the street.", "evidence": "counted", "source": "Mapillary 1558366975237074" },
+    { "what": "Boards", "value": "Names as they hung on 8 March 2026, in plain letters.", "evidence": "counted", "source": "Mapillary 901265936036684" },
+    { "what": "Opening", "value": "31 May 2024; 3.5 lakh square feet, more than 80 shops, a cinema with 1,200 seats.", "evidence": "measured", "source": "press reports listed in docs/research/areas/nallagandla.md" },
+    { "what": "North and east sides, windows of the south side, depth of the terraces", "value": "Plain panels.", "evidence": "guess", "source": "no picture" }
+  ],
+  "unknown": ["north side", "east side"]
+}
