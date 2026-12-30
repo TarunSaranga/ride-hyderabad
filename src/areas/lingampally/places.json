@@ -1,0 +1,5 @@
+[
+  { "id": "lingampalli-station", "name": "Lingampalli railway station", "te": "లింగంపల్లి రైల్వే స్టేషన్", "kind": "metro", "x": -6928, "z": -4993.7, "r": 60, "src": "n1936294138", "fact": "About 5.8 million journeys began at this station in the year from April 2023 to March 2024." },
+  { "id": "bhel-township", "name": "BHEL Township", "te": "బీహెచ్‌ఈఎల్ టౌన్‌షిప్", "kind": "landmark", "x": -7218, "z": -6291, "r": 60, "src": "w31608207", "fact": "This township of 2,000 acres was built for the people who work at BHEL. Many peacocks live here too." },
+  { "id": "candeur-crescent", "name": "Candeur Crescent", "te": "", "kind": "landmark", "x": -6777, "z": -4748, "r": 60, "src": "w1592083375", "fact": "Each of these five towers has 50 floors. People were allowed to move in in July 2026." }
+]

@@ -1,0 +1,28 @@
+{
+ "id": "command-centre",
+ "iouGate": false,
+ "note": "Model: src/landmarks/command-centre. Seen on open photos only; nothing from Google.",
+ "osm": ["way/1598610505"],
+ "parts": [
+  { "name": "Tower A with helipad", "at": [-34, 16], "w": 32, "d": 24, "h": 83.5, "floors": 20, "evidence": "published" },
+  { "name": "Tower B", "at": [35.7, -7.7], "w": 27.5, "d": 39.5, "h": 64.2, "floors": 16, "evidence": "estimated" },
+  { "name": "Two storeys across the square", "at": [0, 0], "w": 99.5, "d": 55.5, "h": 64.2, "evidence": "estimated" },
+  { "name": "Auditorium", "at": [59.5, -0.5], "w": 15, "d": 25, "h": 13.6, "floors": 3, "evidence": "estimated" }
+ ],
+ "facts": [
+  { "what": "Total height with the helipad", "value": 83.5, "unit": "m", "evidence": "published", "source": "https://telanganatoday.com (10 things about the Integrated Command and Control Centre, August 2022); https://www.wfmmedia.com" },
+  { "what": "Storeys: Tower A ground and 19, Tower B ground and 15, auditorium ground and 2, a block at the 4th to 7th floor between the towers, two basements", "value": 20, "unit": "storeys", "evidence": "published", "source": "https://www.wfmmedia.com; https://en.wikipedia.org/wiki/Telangana_Integrated_Command_and_Control_Centre" },
+  { "what": "Museum and gallery round the whole square on the 14th and 15th floor; solar cells of half a megawatt", "value": 0.5, "unit": "MW", "evidence": "published", "source": "https://telanganatoday.com; https://newsmeter.in" },
+  { "what": "Opened on 4 August 2022", "value": 2022, "evidence": "published", "source": "https://en.wikipedia.org/wiki/Telangana_Integrated_Command_and_Control_Centre" },
+  { "what": "Plan of the frame, about 100 by 56 m, square to the compass", "value": 100, "unit": "m", "evidence": "measured", "source": "Mapillary 804156173636904 (5 February 2021), camera solved with the corners of the building; Open Buildings 2.5D Temporal, mid 2023; the ring road in OpenStreetMap" },
+  { "what": "Upper edge of the blue skin of Tower A, 71 m, and of the two storeys across, 61 to 66 m, over the plaza", "value": 71, "unit": "m", "evidence": "measured", "source": "the same photo, +-2 m" }
+ ],
+ "guess": [
+  "north and east sides, colour of the glass away from the street",
+  "level of the plaza (the land falls 9 m from Road No. 12 to the north-east; the basements show there)",
+  "size and front of the auditorium, letters over the plaza, the helipad's frame"
+ ],
+ "unknown": [
+  "OpenStreetMap draws the outline 17 m farther east than the photo, the height map and its own ring road have it"
+ ]
+}

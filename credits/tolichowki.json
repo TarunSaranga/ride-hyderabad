@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Tolichowki, Film Nagar and the south of Banjara Hills: streets, buildings, ponds and names",
+  "author": "OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/tolichowki and the area's tiles in public/world under ODbL 1.0."
+ },
+ {
+  "title": "Overture Maps buildings 2026-12-16.0: Google Open Buildings v3 outlines",
+  "author": "Google, via Overture Maps Foundation",
+  "source": "https://docs.overturemaps.org/attribution/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Outlines round Tolichowki that OpenStreetMap does not have."
+ },
+ {
+  "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+  "author": "Google Research",
+  "source": "https://sites.research.google/gr/open-buildings/temporal/",
+  "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Percentiles inside each outline; outlines of roofs that no map has; the roofs of the Jagannath Temple"
+ },
+ {
+  "title": "ICESat-2 ATL03 v7 Global Geolocated Photon Data over Tolichowki",
+  "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+  "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+  "licence": "Public domain (NASA open data)",
+  "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+  "changes": "Deck of the Tolichowki Flyover, hill of Hakeem Baba's dargah, water of two ponds and heights of roofs derived (pipeline/tolichowki/ground_points.csv, laser.json); photons themselves are not shipped"
+ },
+ {
+  "title": "Photos of the Jagannath Temple and the police command centre in Hyderabad",
+  "author": "Contributors to Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/Category:Jagannath_Temple,_Hyderabad",
+  "licence": "CC BY-SA and others, by photo",
+  "licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+  "changes": "Looked at for facts only: halls, roofs, colours. No picture is shipped"
+ }
+]
