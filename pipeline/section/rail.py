@@ -136,8 +136,29 @@ def main():
             v = sorted(((q-m)@r for q in shapely.get_coordinates(hit)), key=abs); side = np.sign(v[-1]); edge = max((float((np.array([t.interpolate(t.project(Point(m+r*side*2))).x, t.interpolate(t.project(Point(m+r*side*2))).y])-m)@r*side) for t in T if t.distance(Point(m)) < 9), default=0)
             rows.append([round(float(k), 2) for k in (*(m+r*side*(edge+1.68)), *(m+r*v[-1]), height(Point(m))+.76)])
         return rows
+    def sides(p):
+        """Tracks along both long sides of a platform: [(track, side)], seen from the middle of the platform."""
+        u = main.project(p.centroid); a, c = main.interpolate(u-1), main.interpolate(u+1); r = np.array([-(c.y-a.y), c.x-a.x])/2; o = np.array([p.centroid.x, p.centroid.y]); cut = LineString([o-40*r, o+40*r]); own_ = [(shapely.Point(q)) for q in shapely.get_coordinates(cut.intersection(p))]; out = []
+        for sign in (-1, 1):
+            e = max((float((np.array([q.x, q.y])-o)@r)*sign for q in own_), default=0); near = [(d, t) for t in T for q in shapely.get_parts(cut.intersection(t)) if q.geom_type == 'Point' and 0 < (d := float((np.array([q.x, q.y])-o)@r)*sign-e) < 4]
+            if near: out.append((min(near, key=lambda v: v[0])[1], sign))
+        return out
+    def halves(p):
+        """The same rows for a yard with many tracks: the edge follows the platform's own track; an island between two tracks is two platforms back to back."""
+        S = sides(p); out = []
+        for t, sign in S:
+            at = sorted({round(main.project(Point(q))) for q in p.exterior.coords}); at = sorted({*at, *np.arange(at[0], at[-1], 12.).tolist()}); rows = []
+            for u in at:
+                u = min(max(u, at[0]+.4), at[-1]-.4); a, c = main.interpolate(u-1), main.interpolate(u+1); d = np.array([c.x-a.x, c.y-a.y])/2; m = np.array([main.interpolate(u).x, main.interpolate(u).y]); r = np.array([-d[1], d[0]]); line = LineString([m-70*r, m+70*r])
+                hit, k = line.intersection(p), line.intersection(t)
+                if hit.is_empty or k.is_empty: continue
+                v = [float((q-m)@r)*sign for q in shapely.get_coordinates(hit)]; k = min(float((q-m)@r)*sign for q in shapely.get_coordinates(k)); edge, back = k-1.68, min(v) if len(S) == 1 else (min(v)+max(v))/2
+                if edge-back > 1.2: rows.append([round(float(q), 2) for q in (*(m+r*sign*edge), *(m+r*sign*back), height(Point(m))+.76)])
+            if len(rows) > 1: out.append(rows)
+        return out
+    yard = len(T) > 4      # guess: a halt on a line of two tracks needs none of this
     out = dict(tracks=[dict(id=chr(97+i), p=[[round(float(v), 2) for v in (*q, height(Point(q)))] for q in shapely.get_coordinates(t.simplify(.02).segmentize(24.))]) for i, t in enumerate(T)], gaps=gaps, over=over,
-               platforms=[strip(p) for p in plats], laser=len(seen))
+               platforms=[q for p in plats for q in halves(p)] if yard else [strip(p) for p in plats], laser=len(seen))
     f = Path(geo.ROOT, 'src/landmarks', f'{geo.AREA}-rail', 'line.json'); f.parent.mkdir(exist_ok=True)
     f.write_text('{\n'+',\n'.join(f'"{k}": '+('[\n'+',\n'.join(json.dumps(q, separators=(',', ':')) for q in v)+'\n]' if isinstance(v, list) and v else json.dumps(v)) for k, v in out.items())+'\n}\n'); print(f, len(gaps), 'bridges,', len(plats), 'platforms')
 

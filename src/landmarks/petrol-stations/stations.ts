@@ -2,7 +2,7 @@
 // Company names stand where the map has them, in plain lettering; colours of the bands by eye, no logos.
 // Heights, island and pump numbers, offices, boards: guess, by the usual Indian forecourt, except where `src` names a source.
 export type P = readonly [number, number]
-export type Brand = 'HP' | 'IOC' | 'BP'
+export type Brand = 'HP' | 'IOC' | 'BP' | 'ESSAR'
 export interface Office { /** middle, along the front and towards the road */ u: number; v: number; w: number; d: number }
 export interface Station {
   id: string; brand: Brand; /** middle of the canopy */ x: number; z: number; /** compass direction the front looks to: the road */ f: number
@@ -13,7 +13,7 @@ export interface Station {
   /** how far the concrete goes from the middle of the canopy: along the front to both sides, towards the road, to the back */ slab?: readonly [number, number, number]
   src: string
 }
-/** Stations that stand near each other share one mesh: eight groups, eight draws. */
+/** Stations that stand near each other share one mesh. */
 export const GROUPS: readonly { id: string; name: string; at: P; r: number; list: readonly Station[] }[] = [
   { id: 'fuel-west', name: 'HP station, Hitech City Road west', at: [-1853, 33], r: 32, list: [
     { id: 'w356223445', brand: 'HP', x: -1852.9, z: 33.5, f: 218, L: 12, W: 20.4, rows: 2, isl: 7.6, shift: 3, pumps: 1, office: { u: 0, v: -6.2, w: 5.4, d: 2.8 }, slab: [13, 14, 13], board: [-1863.5, 46.2], air: [-1850.6, 20.0], src: 'outline w356223445' }] },
@@ -41,6 +41,19 @@ export const GROUPS: readonly { id: string; name: string; at: P; r: number; list
   { id: 'fuel-kphb', name: 'Petrol stations on NH 65, KPHB', at: [1015, -6572], r: 455, list: [
     { id: 'w341121684', brand: 'IOC', x: 603.7, z: -6673.8, f: 6.5, L: 20.2, W: 12.5, top: 42.6, rows: 1, segs: 2, isl: 7, pumps: 1, office: { u: 0, v: -10.4, w: 18, d: 6.4 }, slab: [13, 9, 8], board: [592.7, -6683.9], air: [612.5, -6665.5], src: 'outline w341121684; front edge, height and price board solved on Mapillary 225398735652772, 238683291362014, 2983977225257022 (7 December 2019), +-0.5 m; guess: pumps, office' },
     { id: 's1423x-6471', brand: 'BP', x: 1427, z: -6473, f: 197, L: 20, W: 14, rows: 2, isl: 8, pumps: 1, slab: [13, 12, 9], board: [1404, -6452], air: [1436.5, -6464.5], src: 'node 13073959951, roof in the height raster (7.5 m); price board on Mapillary 304220371113511 and 864158564441576 (3 February 2019), +-5 m; guess: canopy' }] },
+  // Lingampally: outlines are roofs of OpenStreetMap, tops from the height raster (seven canopies, six looked at on photographs of 2018 to 2025; the station at (-6637, -6265) shows no roof in the raster of 2023 and is left out).
+  { id: 'fuel-nallagandla-road', name: 'Petrol stations on Nallagandla Road, Lingampally', at: [-6948, -4565], r: 262, list: [
+    { id: 'w1032026208', brand: 'HP', x: -7158, z: -4595.2, f: 7.2, L: 11.1, W: 22, rows: 1, segs: 2, isl: 7, pumps: 1, office: { u: 0, v: -14.4, w: 8, d: 4.4 }, slab: [13, 19, 17], board: [-7147.5, -4614.5], air: [-7150.5, -4584], src: 'outline w1032026208; price board from Mapillary 215761573387751, 470905060873663 (3 September 2018) and 2021829621326835 (7 September 2018), 2 m; guess: pumps, office' },
+    { id: 'w1032026209', brand: 'HP', x: -6740.1, z: -4518.2, f: 2.2, L: 31.8, W: 11, rows: 1, segs: 2, isl: 9, pumps: 2, slab: [19, 14, 8], board: [-6717.5, -4524], air: [-6758.5, -4513], src: 'outline w1032026209; price board from Mapillary 491868525346090 (15 September 2018), direction only; guess: pumps' },
+    { id: 'w416846866', brand: 'IOC', x: -6835.7, z: -4572.3, f: 4.2, L: 17.8, W: 23.6, top: 11.8, rows: 2, segs: 1, isl: 9, pumps: 1, office: { u: 0, v: -16, w: 9, d: 4.6 }, slab: [14, 15, 19], board: [-6848.5, -4590], air: [-6824, -4561], src: 'outline w416846866; price board from Mapillary 794824967895797, 327325758743527 (3 September 2018), 562973718018939 (7 September 2018), 2 m; guess: pumps, office' }] },
+  { id: 'fuel-nallagandla-west', name: 'IndianOil station, Nallagandla', at: [-7847, -4320], r: 48, list: [
+    { id: 'w1592330534', brand: 'IOC', x: -7848.4, z: -4318.6, f: 265.5, L: 12, W: 15, top: 15.9, rows: 1, segs: 2, isl: 5, pumps: 1, slab: [12, 22, 9], board: [-7870, -4327], air: [-7841, -4311], src: 'outline w1592330534, its wide part; no photograph: guess: brand from the map node, board, pumps' }] },
+  { id: 'fuel-bhel', name: 'IndianOil station at the BHEL junction', at: [-7946, -7325], r: 48, list: [
+    { id: 'w339788062', brand: 'IOC', x: -7946.4, z: -7324.6, f: 31.4, L: 18, W: 18, rows: 2, isl: 11, pumps: 2, office: { u: -5, v: -13, w: 8, d: 4.4 }, slab: [14, 13, 16], board: [-7954.5, -7338.5], air: [-7932.5, -7322], src: 'outline w339788062; price board from Mapillary 219067176225460 (7 September 2018), 319408399710770 (28 December 2019) and 512442673237924 (4 December 2019), 3 m; guess: pumps, office' }] },
+  { id: 'fuel-gulmohar', name: 'Bharat Petroleum station, Old Bombay Road', at: [-6708, -5254], r: 48, list: [
+    { id: 'w356156607', brand: 'BP', x: -6708.9, z: -5254.4, f: 83.6, L: 14.2, W: 22.5, top: 3.4, rows: 2, isl: 9, pumps: 1, slab: [12, 21, 14], board: [-6691, -5251], air: [-6716, -5243.5], src: 'outline w356156607; blue and yellow roof and the price board on Mapillary 301926554721718 (15 September 2018), direction only; guess: pumps' }] },
+  { id: 'fuel-taranagar', name: 'Essar station, Taranagar', at: [-6958, -5846], r: 40, list: [
+    { id: 'w356010201', brand: 'ESSAR', x: -6957.5, z: -5846, f: 194, L: 8.5, W: 20, top: 0.6, rows: 1, segs: 2, isl: 6, pumps: 1, slab: [9, 15, 11], board: [-6966, -5834], air: [-6951, -5852], src: 'red and white canopy, price board and barriers on Mapillary 1247243067012102, 1436244347538002 and 1718967472025327 (7 April 2025), board to 1 m; canopy as a strip of 4 to 5 m in the height raster; guess: pumps' }] },
 ]
 export const ALL: readonly Station[] = GROUPS.flatMap(g => g.list)
 /** Full name for the front of the canopy (the short one is the key, as the map and addresses in it write it), main band, second band, letters. */
@@ -48,6 +61,7 @@ export const BRAND: Record<Brand, { name: string; main: number; second: number; 
   HP: { name: 'HP', main: 0x1c3f94, second: 0xd3232a, ink: 0xf2f3f3 },
   IOC: { name: 'INDIAN OIL', main: 0xe9601f, second: 0x1b2a63, ink: 0xf2f3f3 },
   BP: { name: 'BHARAT PETROLEUM', main: 0xf2c31b, second: 0x1a5ba6, ink: 0x173f7d },
+  ESSAR: { name: 'ESSAR', main: 0xc92a2f, second: 0xdcdedd, ink: 0xf2f3f3 },
 }
 /** World place of a point of a station: u along the front (to the right for one who looks at it), v towards the road. */
 export const spot = (s: Station, u: number, v: number): [number, number] => { const a = s.f * Math.PI / 180, sx = Math.sin(a), sz = -Math.cos(a); return [s.x + sz * u + sx * v, s.z - sx * u + sz * v] }

@@ -1,0 +1,95 @@
+{
+  "id": "lingampally-rail",
+  "iouGate": false,
+  "osm": [
+    "way/729552246"
+  ],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Eleven tracks, 10.5 km together",
+      "value": "plan of the tracks",
+      "evidence": "measured",
+      "source": "OpenStreetMap, railway=rail"
+    },
+    {
+      "what": "Height of the rails",
+      "value": "joined through 12 places where the laser met the stones, 9.6 m on the map's scale at the western border, 4.9 m at the eastern one, down to 1.2 m at the station; steepest 1.05 %; the laser is good to about 0.5 m",
+      "evidence": "measured",
+      "source": "NASA ICESat-2 ATL03 (pipeline/lingampally/ground_points.csv, note \"railway\")"
+    },
+    {
+      "what": "Six platforms: one at each side, two islands between",
+      "value": "outlines",
+      "evidence": "measured",
+      "source": "OpenStreetMap, railway=platform"
+    },
+    {
+      "what": "Floor of the platforms above the rails",
+      "value": 0.84,
+      "unit": "m",
+      "evidence": "guess",
+      "source": "height of a high platform of Indian Railways, 760 to 840 mm"
+    },
+    {
+      "what": "Roofs on the platforms",
+      "value": "218 m on platform 1, 200 and 35 m on the first island, 74 m on the second, where the height map shows 4 to 5 m; good to about 5 m",
+      "evidence": "estimated",
+      "source": "Google Open Buildings 2.5D Temporal, mid 2023"
+    },
+    {
+      "what": "Shape of the roofs",
+      "value": "light blue sheets that rise to both sides from one row of posts",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 302118834795692, 1159964091083244, 7 February 2021"
+    },
+    {
+      "what": "Width of the roofs",
+      "value": "8 m on platform 1, 7.4 m on the islands",
+      "evidence": "guess"
+    },
+    {
+      "what": "Portal beams of lattice over the station's tracks, single masts outside",
+      "value": "form",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 302118834795692; their places, 58 m apart, are a guess"
+    },
+    {
+      "what": "White wall with round tops, iron fans and plaques, stone wall and fence along Station Road",
+      "value": "places from the plan of the road, 1.7 m high beside platform 6",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 2969825187366626, 3035455946682995, 3603142966454153, 1159964091083244, 302118834795692"
+    },
+    {
+      "what": "Railway bridge over Old Bombay Road",
+      "value": "edge in red and white, two gauges for the height of lorries, barriers of concrete between the two ways",
+      "evidence": "estimated",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 252485733328003, 519838902357009, 1144145322679575, 15 September 2018"
+    },
+    {
+      "what": "Road below that bridge",
+      "value": -3.2,
+      "unit": "m",
+      "evidence": "guess",
+      "source": "4.9 m from the road to the rails, by the photographs"
+    },
+    {
+      "what": "Goods train with containers on the through track",
+      "value": "42 flat wagons; that such a train stands there was seen on 7 February 2021, its length and the order of colours are a guess",
+      "evidence": "guess",
+      "source": "Mapillary (CC BY-SA 4.0, looked at only) 1159964091083244, 302118834795692"
+    },
+    {
+      "what": "Yellow boards with the name in Telugu, Hindi, English and Urdu",
+      "value": "the usual form of Indian Railways",
+      "evidence": "guess"
+    }
+  ],
+  "unknown": [
+    "station building from near by and its ticket hall",
+    "benches, taps and stalls on the platforms",
+    "which tracks trains wait on, and when",
+    "people who wait: how many and when",
+    "whether the station was changed by the Amrit Bharat works since 2023"
+  ]
+}

@@ -2,7 +2,7 @@
 import type { Lamp } from '../props/lightgrid.ts'
 import type { Mark } from '../people/marks.ts'
 type Rows = readonly (readonly number[])[]
-export interface Roof { k: number; from: number; long: number; w: number }
+export interface Roof { k: number; from: number; long: number; w: number; /** a blue roof that rises to both sides from one row of posts, so many metres behind the edge (Lingampally) */ wings?: number }
 export interface Spot { k: number; s: number }
 export interface Floor { x: number; z: number; y: number; /** the way back from the tracks */ dx: number; dz: number; /** turn of a model that looks along the tracks */ turn: number }
 /** Foot bridge between the two platforms: its landings, the height of its floor, width, and how far its stairs reach along the platforms; `dir` 1 leads them east. */
@@ -19,7 +19,7 @@ export function site(place: [number, number], platforms: unknown, roofs: readonl
 export function lampsOf(S: Site): Lamp[] {
   const out: Lamp[] = [], put = (k: number, s: number, w: number, h: number, p: number, long: number) => { const q = S.at(k, s); out.push({ x: q.x + q.dx * w, z: q.z + q.dz * w, y: q.y + h, h, p, long, along: q.turn * Math.PI / 180, rgb: [.94, .97, 1] }) }
   for (const l of S.lamps) put(l.k, l.s, 5.4, 6.1, .8, 1.2)
-  for (const r of S.roofs) for (let i = 0; i < 4; i++) put(r.k, r.from + r.long * (i + .5) / 4, r.w / 2 + 1, 3.6, .5, 1.8)
+  for (const r of S.roofs) for (let i = 0; i < 4; i++) put(r.k, r.from + r.long * (i + .5) / 4, r.wings ?? r.w / 2 + 1, 3.6, .5, 1.8)
   return out
 }
 /** People who wait on platform `k`, `s` metres along it and `w` behind the edge. */

@@ -23,7 +23,7 @@ The shore is that of the satellite picture (91 hectares of water in December 202
 - Ameenpur Road was one carriageway of 8 m on the pictures of February 2020. OpenStreetMap shows it divided since. guess: its new width.
 - Several lanes carry the name of a house or a person in OpenStreetMap. They have no name here.
 - HMT Swarnapuri and the road to the lake do not meet. A mapper wrote after a visit in February 2022: "New concrete wall has come up after HMT Nagar, blocking access to the road to Ameenpur lake" (<https://www.openstreetmap.org/changeset/116893597>). The wall stands in the game. guess: its exact place and height.
-- So the section falls into two halves: 53 km of road in the east, joined to Chandanagar by 13 roads, and 85 km in the west with Ameenpur Road and the dam, which hang on Lingampally and Beeramguda. Until those are built one reaches the west by the map's jump, not by riding.
+- So the section falls into two halves: 53 km of road in the east, joined to Chandanagar by 13 roads, and 85 km in the west with Ameenpur Road and the dam, which hang on [Lingampally](lingampally.md) and Beeramguda. Since Lingampally is built one rides there from the Mumbai Highway.
 
 ## Houses
 - `trace.py` found 952 houses that no map has in the height map of 2023.

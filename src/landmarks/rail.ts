@@ -36,10 +36,10 @@ function beside(q: Q, x: number, z: number) { let best = { s: 0, v: 1e9 }; for (
 
 /** A part drawn in the coordinates of the whole map, for a landmark that stands at `at`. */
 export const world = (at: readonly [number, number], f: (m: Mesher, ctx: Ctx) => void): Part => (m, ctx, y) => { m.push().move(-at[0], -y, -at[1]); f(m, ctx); m.pop() }
-export function railway(line: Line, id: string, name: string, o: { length?: number; low?: number } = {}) {
+export function railway(line: Line, id: string, name: string, o: { length?: number; low?: number; /** a station yard: tracks up to so many metres beside the main one lie on the same bed, and gantries of steel carry their wires */ wide?: number } = {}) {
   const T = line.tracks.map(t => ({ id: t.id, q: stops(t.p) })), M = T[0].q, END = M[M.length - 1].s
   /** At a place of the main track: its point, the way across, and the outermost tracks beside it, to the right of the direction east. */
-  const across = (s: number) => { const p = on(M, s), [x, z] = dir(M, s); let lo = 0, hi = 0; for (const t of T.slice(1)) { const b = beside(t.q, p.x, p.z), h = on(t.q, b.s), v = (h.x - p.x) * -z + (h.z - p.z) * x; if (Math.hypot(h.x - p.x, h.z - p.z) < 14 && Math.abs((h.x - p.x) * x + (h.z - p.z) * z) < 1) { lo = Math.min(lo, v); hi = Math.max(hi, v) } } return { p, lo, hi, at: (v: number, y: number): V3 => [p.x - z * v, y, p.z + x * v] } }
+  const across = (s: number) => { const p = on(M, s), [x, z] = dir(M, s); let lo = 0, hi = 0; const all = [0]; for (const t of T.slice(1)) { const b = beside(t.q, p.x, p.z), h = on(t.q, b.s), v = (h.x - p.x) * -z + (h.z - p.z) * x; if (Math.hypot(h.x - p.x, h.z - p.z) < (o.wide ?? 14) && Math.abs((h.x - p.x) * x + (h.z - p.z) * z) < 1) { lo = Math.min(lo, v); hi = Math.max(hi, v); all.push(v) } } return { p, lo, hi, all: all.sort((p, q) => p - q), at: (v: number, y: number): V3 => [p.x - z * v, y, p.z + x * v] } }
   const cuts = line.gaps.map(g => { const s = beside(M, g.x, g.z).s, [x, z] = dir(M, s), skew = Math.max(.5, Math.abs(x * g.dir[1] - z * g.dir[0])), h = (g.w / 2 + .7) / skew; return { s, a: s - h, b: s + h, floor: g.floor } })
   const low = line.over.map(b => ({ s: beside(M, b.x, b.z).s, room: b.floor - .5 - on(M, beside(M, b.x, b.z).s).y }))
   const HANG = { contact: 5.4, carrier: 6.65 }
@@ -73,11 +73,24 @@ export function railway(line: Line, id: string, name: string, o: { length?: numb
     const p = thin(q).map((s): V3 => [s.x, s.y, s.z]); for (const d of [-HALF, HALF]) { m.look(web).sweep(p, [[d - .075, -TOP], [d - .036, -.012], [d + .036, -.012], [d + .075, -TOP]], false); m.look(head).sweep(p, [[d - .036, 0], [d + .036, 0]], false) }
   }
   const STAND = ends(0, END, 58).filter(s => s > 4 && s < END - 4 && !cuts.some(c => s > c.a - 3 && s < c.b + 3) && !low.some(b => Math.abs(s - b.s) < 8))
-  /** One mast on the outer side of each outer track, .4 m behind the edge of a platform where there is one. */
-  const posts = (s: number) => { const c = across(s); return [{ v: c.lo - 2.9, d: -1, c, t: c.lo }, { v: c.hi + 2.9, d: 1, c, t: c.hi }] }
+  /** One mast on the outer side of each outer track, .4 m behind the edge of a platform where there is one. In a yard each bundle of tracks between two platforms has its own; `span`: a gantry from this post to the next bundle's side. */
+  const posts = (s: number) => { const c = across(s), out: { v: number; d: number; c: typeof c; t: number; span?: number[] }[] = []; let from = 0
+    if (!o.wide) return [{ v: c.lo - 2.9, d: -1, c, t: c.lo }, { v: c.hi + 2.9, d: 1, c, t: c.hi }] as typeof out
+    for (let i = 1; i <= c.all.length; i++) { if (i < c.all.length && c.all[i] - c.all[i - 1] < 7.6) continue; const g = c.all.slice(from, i), lo = g[0], hi = g[g.length - 1]; from = i; out.push({ v: lo - 2.9, d: -1, c, t: lo, ...(hi - lo > 6.5 ? { span: g } : {}) }); if (hi - lo > 1.5) out.push({ v: hi + 2.9, d: 1, c, t: hi, ...(hi - lo > 6.5 ? { span: [] } : {}) }) }
+    return out }
+  /** Lattice of light steel: legs at the corners of a box and zigzags on its sides, from p to q, `w` wide. As the gantries of Lingampally station (Mapillary 1159964091083244 and 302118834795692, February 2021). */
+  function lattice(m: Mesher, p: V3, q: V3, w: number) {
+    const up = Math.abs(q[1] - p[1]) > 1, h = w / 2, C: [number, number][] = [[-h, -h], [h, -h], [h, h], [-h, h]], n = Math.max(3, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) / .85))
+    const at = (f: number, [a, b]: [number, number]): V3 => up ? [p[0] + a, p[1] + (q[1] - p[1]) * f, p[2] + b] : [p[0] + a, p[1] + b, p[2] + (q[2] - p[2]) * f]
+    for (const c of C) m.bar(at(0, c), at(1, c), .035, .035, 4)
+    for (let i = 0; i < n; i++) for (const j of [0, 1, 2, 3]) if (up || j % 2 === 1 || i % 2 === 0) { const e = (i + j) % 2; m.bar(at(i / n, C[(j + e) % 4]), at((i + 1) / n, C[(j + 1 - e) % 4]), .014, .014, 3) }
+  }
   function masts(m: Mesher, ctx: Ctx, a: number, b: number) {
     for (const s of STAND) { if (s < a || s >= b) continue; const [dx, dz] = dir(M, s), turn = Math.atan2(dz, dx) * 180 / Math.PI
-      for (const { v, d, c, t } of posts(s)) { const [x, , z] = c.at(v, 0), y = c.p.y, g = Math.min(ctx.ground.base(x, z), y - .3) - .4; m.push().move(x, 0, z).turn(turn); m.look(grey).box(0, g, 0, .7, y + .1 - g, .7); m.look(steel); for (const e of [-.13, .13]) m.box(0, y + .1, e, .18, 7.4, .06, 'b'); for (let k = 0; k < 9; k++) m.bar([0, y + .3 + k * .8, k % 2 ? .1 : -.1], [0, y + 1.1 + k * .8, k % 2 ? -.1 : .1], .018, .018, 3)
+      for (const { v, d, c, t, span } of posts(s)) { const [x, , z] = c.at(v, 0), y = c.p.y, g = Math.min(ctx.ground.base(x, z), y - .3) - .4; m.push().move(x, 0, z).turn(turn); m.look(grey).box(0, g, 0, .7, y + .1 - g, .7); m.look(steel)
+        if (span) { lattice(m, [0, y + .1, 0], [0, y + 8.5, 0], .42); if (span.length) { const L = span[span.length - 1] + 2.9 - v; lattice(m, [0, y + 8.25, 0], [0, y + 8.25, L], .5)
+          for (const q of span.slice(1, -1)) { const u = q - v + 2.35, k = contact(s); m.look(steel).bar([0, y + 8, u], [0, y + 5.3, u], .07, .07, 6); m.bar([0, y + 6.65, u], [0, y + 6.65, u - 2.35], .025, .025, 4); m.bar([0, y + 5.5, u], [0, y + 6.6, u - 2.3], .025, .025, 4); m.bar([0, y + 5.7, u - .4], [0, y + k, u - 2.35], .015, .015, 3) } } }
+        else for (const e of [-.13, .13]) m.box(0, y + .1, e, .18, 7.4, .06, 'b'); m.look(steel); for (let k = 0; k < 9; k++) if (!span) m.bar([0, y + .3 + k * .8, k % 2 ? .1 : -.1], [0, y + 1.1 + k * .8, k % 2 ? -.1 : .1], .018, .018, 3)
         const r = (t - v), h = contact(s); m.bar([0, y + 6.65, 0], [0, y + 6.65, r], .025, .025, 4); m.bar([0, y + 5.5, 0], [0, y + 6.6, r - d * -.1], .025, .025, 4); m.bar([0, y + 5.75, r * .15], [0, y + h, r], .015, .015, 3); m.look({ col: 0x6a3b2a, rough: .35, age: .2 }).bar([0, y + 6.65, r * .06], [0, y + 6.65, r * .19], .06, .06, 6); m.pop() } }
   }
   /** Contact wire, the wire that carries it, and the thin ones between them. */
@@ -87,7 +100,7 @@ export function railway(line: Line, id: string, name: string, o: { length?: numb
   }
   function far(m: Mesher, ctx: Ctx, a: number, b: number) {
     bank(m, ctx, a, b, 80, true); decks(m, a, b, true) // no rails: from 300 m on one is a quarter of a pixel wide
-    m.look(steel); for (const s of STAND) if (s >= a && s < b) for (const { v, c } of posts(s)) { const [x, , z] = c.at(v, 0); m.bar([x, c.p.y - .4, z], [x, c.p.y + 7.5, z], .15, .15, 3) }
+    m.look(steel); for (const s of STAND) if (s >= a && s < b) for (const { v, c, span } of posts(s)) { const [x, , z] = c.at(v, 0); m.bar([x, c.p.y - .4, z], [x, c.p.y + (span ? 8.4 : 7.5), z], .15, .15, 3); if (span?.length) m.bar([x, c.p.y + 8.2, z], c.at(span[span.length - 1] + 2.9, c.p.y + 8.2), .2, .2, 3) }
   }
   function solids(s: Solids, ctx: Ctx, a: number, b: number) {
     for (const [u, v] of solid(a, b)) { const S = ends(u, v, 10), R = S.map(k => shape(ctx, k)); /* the last ones at the edge of the map stand beyond it */ for (let i = 1; i < R.length; i++) for (const [f, e] of [[0, 1], [5, 4]]) { const w = (r: V3[]) => { const k = Math.min(1, .45 / Math.max(.45, r[e][1] - r[f][1])); return [r[f][0] + (r[e][0] - r[f][0]) * k, r[f][2] + (r[e][2] - r[f][2]) * k] as const }, p = w(R[i - 1]), q = w(R[i]); if (inside(...p) && inside(...q)) s.addWall(...p, ...q, Math.min(R[i - 1][f][1], R[i][f][1]) - 1, Math.max(R[i - 1][e][1], R[i][e][1]) + .3) }

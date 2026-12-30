@@ -5,7 +5,7 @@ import { TEX } from '../../core/texindex.ts'
 import type { Ctx } from '../../core/types.ts'
 import { world } from '../rail.ts'
 
-interface Tank { id: string; at: [number, number]; /** top above the ground */ h: number; /** radius of the bowl */ r: number; col: number }
+export interface Tank { id: string; name?: string; at: [number, number]; /** top above the ground */ h: number; /** radius of the bowl */ r: number; col: number }
 const TANKS: Tank[] = [{ id: 'serilingampally-tank-east', at: [-5485, -5160], h: 16, r: 6.6, col: 0xb9c2c4 }, { id: 'serilingampally-tank-west', at: [-5630, -5195], h: 20, r: 7.4, col: 0xc9bfa8 }]
 const shaft: Look = { tex: TEX.concrete, col: 0x9d988e, rough: .9, age: .7 }, rail: Look = { col: 0x7d8689, metal: .4, rough: .55, age: .6 }
 
@@ -20,7 +20,9 @@ function tank(m: Mesher, ctx: Ctx, t: Tank, far: boolean) {
   for (const s of [-.22, .22]) m.bar([x + R + .6, g - .3, z + s], [x + R + .6, y + 1.2, z + s], .03, .03, 5); for (let h = .3; h < y - g + 1; h += .32) m.bar([x + R + .6, g + h, z - .22], [x + R + .6, g + h, z + .22], .015, .015, 4)
   m.look({ col: 0x3f5a73, rough: .5, metal: .3, age: .5 }).bar([x, g - .5, z], [x, y - .7, z], .28, .28, 10); m.bar([x + 1.6, g - .5, z + 1.2], [x + 1.6, y - .7, z + 1.2], .16, .16, 8)
 }
-export const each: Landmark[] = TANKS.map(t => ({
-  id: t.id, name: 'Overhead water tank, Serilingampally', at: t.at, r: t.r + 1, reach: 220, far: world(t.at, (m, ctx) => tank(m, ctx, t, true)), near: world(t.at, (m, ctx) => tank(m, ctx, t, false)),
+/** A tank of this form for any section. */
+export const overhead = (t: Tank): Landmark => ({
+  id: t.id, name: t.name ?? 'Overhead water tank, Serilingampally', at: t.at, r: t.r + 1, reach: 220, far: world(t.at, (m, ctx) => tank(m, ctx, t, true)), near: world(t.at, (m, ctx) => tank(m, ctx, t, false)),
   solids: (s, ctx) => { const g = ctx.ground.base(t.at[0], t.at[1]); for (let k = 0; k < 8; k++) s.addCircle(t.at[0] + Math.cos(k * Math.PI / 4) * t.r * .72, t.at[1] + Math.sin(k * Math.PI / 4) * t.r * .72, .34, g - 1, g + t.h) },
-}))
+})
+export const each: Landmark[] = TANKS.map(overhead)
