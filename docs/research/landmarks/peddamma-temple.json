@@ -1,37 +1,44 @@
 {
-  "id": "peddamma-temple",
-  "note": "Model: src/landmarks/peddamma-temple with src/landmarks/gopuram.ts.",
-  "osm": [
-    "way/692916541"
-  ],
-  "parts": [],
-  "facts": [
-    {
-      "what": "Outline of the hall, 57.5 by 26.5 m, turned -1.4 degrees",
-      "value": 57.5,
-      "unit": "m",
-      "evidence": "measured",
-      "source": "OpenStreetMap (ODbL), way/692916541"
-    },
-    {
-      "what": "Height of the hall",
-      "value": 6.4,
-      "unit": "m",
-      "evidence": "measured",
-      "source": "Google Open Buildings 2.5D Temporal, 2023 (CC BY 4.0)"
-    },
-    {
-      "what": "Gate tower in the South Indian way, built after 1993",
-      "value": "",
-      "evidence": "published",
-      "source": "https://telanganatourism.gov.in/partials/destinations/divine-destinations/hyderabad/peddamma-temple.html"
-    }
-  ],
-  "guess": [
-    "storeys and height of the gate tower and of the tower over the shrine",
-    "all colours, pillars, flag mast, wall"
-  ],
-  "unknown": [
-    "no open photo of the temple was found; own photos would help"
-  ]
+ "id": "peddamma-temple",
+ "note": "Model: src/landmarks/peddamma-temple with src/landmarks/gopuram.ts.",
+ "osm": [
+  "way/692916541"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Outline of the hall, 57.5 by 26.5 m, turned -1.4 degrees",
+   "value": 57.5,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "OpenStreetMap (ODbL), way/692916541"
+  },
+  {
+   "what": "Height of the hall",
+   "value": 6.4,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Google Open Buildings 2.5D Temporal, 2023 (CC BY 4.0)"
+  },
+  {
+   "what": "Gate tower in the South Indian way, built after 1993",
+   "value": "",
+   "evidence": "published",
+   "source": "https://telanganatourism.gov.in/partials/destinations/divine-destinations/hyderabad/peddamma-temple.html"
+  },
+  {
+   "what": "Middle of the gate tower: a separate roof of 97 m2 on the axis of the hall, 6 m east of it",
+   "value": 6.4,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "Open Buildings 2.5D Temporal, mid 2023"
+  }
+ ],
+ "guess": [
+  "storeys and height of the gate tower and of the tower over the shrine",
+  "all colours, pillars, flag mast, wall"
+ ],
+ "unknown": [
+  "no open photo of the temple was found; own photos would help"
+ ]
 }

@@ -1,5 +1,5 @@
 {
- "_": "gone: outlines of the metro stations, which are models of their own, and houses that OpenStreetMap or the height map (trace.py) shows where the viaduct or a station's stairs stand, and the one inside the substation's yard, which is a model. outlines: houses cut back to the line of the viaduct and the stairs; the map drew them before the metro was built.",
+ "_": "gone: outlines of the metro stations, which are models of their own, and houses that OpenStreetMap or the height map (trace.py) shows where the viaduct or a station's stairs stand, and the one inside the substation's yard, which is a model, and the roof where Peddamma Temple's gate tower stands. outlines: houses cut back to the line of the viaduct and the stairs; the map drew them before the metro was built.",
  "buildings": {
   "w361691482": {
    "lv": 2,
@@ -1570,7 +1570,8 @@
   "w356459445",
   "w635428043",
   "w635428046",
-  "v4fc85ee5c2"
+  "v4fc85ee5c2",
+  "v9ac6970d0c"
  ],
  "outlines": {
   "s4449x892": [

@@ -20,7 +20,7 @@
    "source": "docs/research/landmarks/borabanda-power.json"
   },
   {
-   "what": "Outline of the substation",
+   "what": "Outline of the substation; its western third lies in HITEC City, where trees stand, so the model ends at the border",
    "value": 12349,
    "evidence": "measured",
    "unit": "m2",
