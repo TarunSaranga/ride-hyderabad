@@ -8,7 +8,7 @@ import plan from './plan.json' with { type: 'json' }
  * Sources and guesses: docs/research/landmarks/kukatpally-dividers.json.
  */
 type P = readonly [number, number]
-const HIGH = 0.85, HALF = 0.11, STRIPE = 1.05, LONG = 120, KINDS = { grey: { cols: [0x26272a, 0x6e706f], far: 0x4c4e4f, half: HALF, name: 'Divider of National Highway 65' }, yellow: { cols: [0x2b2926, 0x7d6434], far: 0x55483a, half: 0.08, name: 'Divider of Gajularamaram Road' } }
+const HIGH = 0.85, HALF = 0.11, STRIPE = 1.05, LONG = 120, KINDS = { grey: { cols: [0x232529, 0x5e6266], far: 0x43464a, half: HALF, name: 'Divider of National Highway 65' }, yellow: { cols: [0x2b2926, 0x5f4b28], far: 0x4a3f33, half: 0.08, name: 'Divider of Gajularamaram Road' } }
 type Kind = typeof KINDS.grey
 interface Row { p: P; /** outward, as a mitre: longer at a corner */ n: P; s: number }
 /** Points of a closed ring (its inside to the right on the map) about `step` metres apart, its corners among them, each with the direction away from the ring's inside. */

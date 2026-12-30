@@ -27,9 +27,10 @@ def rings(p, off):
 def middle(p, step):
     """A line down the middle of a narrow piece."""
     b = p.minimum_rotated_rectangle.exterior.coords; k = max(range(4), key=lambda i: np.hypot(b[i + 1][0] - b[i][0], b[i + 1][1] - b[i][1])); a, c = np.array(b[k]), np.array(b[k + 1]); u = (c - a) / np.hypot(*(c - a)); n = np.array([-u[1], u[0]]); o = []
-    for t in np.arange(1.2, np.hypot(*(c - a)) - 1, step):
+    L = np.hypot(*(c - a))
+    for t in np.linspace(.9, L - .9, max(2, round(L / step) + 1)):
         q = LineString([a + u * t - n * 60, a + u * t + n * 60]).intersection(p); q = max(shapely.get_parts(q), key=lambda g: g.length) if not q.is_empty else None
-        if q is not None and q.length > .7: o.append((round(q.centroid.x, 2), round(q.centroid.y, 2)))
+        if q is not None and q.length > .45: o.append((round(q.centroid.x, 2), round(q.centroid.y, 2)))
     return o
 
 if __name__ == '__main__':
