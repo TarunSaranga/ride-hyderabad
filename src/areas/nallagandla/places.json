@@ -1,4 +1,6 @@
 [
   { "id": "nallagandla-lake", "name": "Nallagandla Lake", "te": "నల్లగండ్ల చెరువు", "kind": "lake", "x": -6838, "z": -3478, "r": 60, "src": "r13111438", "fact": "Only rain fills this lake. Its bed covers about 90 acres, with a marsh in the south-west that never dries." },
-  { "id": "life-sciences", "name": "School of Life Sciences", "te": "స్కూల్ ఆఫ్ లైఫ్ సైన్సెస్", "kind": "school", "x": -7214, "z": -1965, "r": 60, "src": "r11965602", "fact": "The University founded this school in 1977. It began with a master's course in biochemistry." }
+  { "id": "life-sciences", "name": "School of Life Sciences", "te": "స్కూల్ ఆఫ్ లైఫ్ సైన్సెస్", "kind": "school", "x": -7214, "z": -1965, "r": 60, "src": "r11965602", "fact": "The University founded this school in 1977. It began with a master's course in biochemistry." },
+  { "id": "aparna-neo-mall", "name": "Aparna Neo Mall", "te": "అపర్ణా నియో మాల్", "kind": "landmark", "x": -7760, "z": -3160, "r": 60, "src": "w1212194479", "fact": "This mall opened in 2024. It was planned with more than 80 shops and a cinema of over 1,200 seats." },
+  { "id": "citizens-hospital", "name": "Citizens Specialty Hospital", "te": "సిటిజన్స్ స్పెషాలిటీ హాస్పిటల్", "kind": "health", "x": -7627, "z": -3604, "r": 60, "src": "n6536715097", "fact": "This hospital has 300 beds and treats many kinds of illness under one roof." }
 ]

@@ -1,0 +1,14 @@
+{
+ "id": "filmnagar-temple",
+ "iouGate": false,
+ "note": "Model: src/landmarks/filmnagar-temple with src/landmarks/gopuram.ts. Temple, retaining wall and the road side of the Film Nagar Cultural Center.",
+ "osm": ["way/357376752"],
+ "parts": [ { "name": "Terrace of the temple", "osm": "way/357376752" } ],
+ "facts": [
+  { "what": "Outline of the terrace, 42 by 35 m", "value": 42, "unit": "m", "evidence": "measured", "source": "OpenStreetMap (ODbL), way/357376752" },
+  { "what": "Roof of the hall and top of the small tower over the lane", "value": "15.5 and 21 m", "evidence": "measured", "source": "Mapillary (CC BY-SA 4.0) 2861653377384775 (23 July 2020) and 4180582888675386 (22 November 2020), +-1.5 m; Open Buildings 2.5D Temporal 2023: 17 m at the tower" },
+  { "what": "Small white tower of four storeys, domed shrines, golden mast, wheel, naamam and conch on two posts, trident, painted retaining wall, pink cultural centre with its name", "value": "", "evidence": "counted", "source": "the same photos and Mapillary 296946868592672 (27 October 2018)" }
+ ],
+ "guess": ["side away from the road, pillars, ornament", "what stands on the east half of the terrace", "metres of the cultural centre's front (+-2 m)", "colours of the painted wall today"],
+ "unknown": ["whether the scaffold and nets of 2020 are still there: left out"]
+}

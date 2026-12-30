@@ -1,0 +1,73 @@
+{
+ "_": [
+  "trade and share: read by eye on 71 street photos of Old Bombay Highway (Mapillary, CC BY-SA 4.0, looked at only): 12 of a drive of 4 April 2025 and 59 of 22 August 2025 that look straight at the south side between x 3425 and 4328. On those 650 m of one side stand 8 carts, huts and stalls; in front of the shops lie forecourts of tiles, checked tiles with a yellow and black kerb between x 4090 and 4200, elsewhere bare earth.",
+  "Banjara and Jubilee Hills (Roads No. 12, 10 and 92): drives of May and October 2018 and January 2019 show tiled footpaths on most of their length and hardly any cart. guess: the numbers, and the same for Film Nagar's side.",
+  "walls: blue sheets round a building site at the gate of Salarjung Colony (22 August 2025)."
+ ],
+ "share": {
+  "primary": 0.4,
+  "secondary": 0.5,
+  "tertiary": 0.08
+ },
+ "trade": {
+  "primary": 2.4,
+  "secondary": 0.5,
+  "tertiary": 2.2
+ },
+ "empty": {
+  "sheet": 0.35,
+  "plot": 0.45
+ },
+ "roads": {
+  "Road No. 12": 0.6,
+  "Jubilee Hills Road Number 86": 0.2
+ },
+ "walls": [
+  [
+   "sheet",
+   [
+    4268,
+    4594
+   ],
+   [
+    4251,
+    4589
+   ]
+  ]
+ ],
+ "seen": [
+  {
+   "line": [
+    [
+     4203,
+     4584
+    ],
+    [
+     4186,
+     4579
+    ],
+    [
+     4168,
+     4574
+    ],
+    [
+     4150,
+     4569
+    ],
+    [
+     4132,
+     4564
+    ],
+    [
+     4114,
+     4559
+    ],
+    [
+     4092,
+     4553
+    ]
+   ],
+   "right": 2.4
+  }
+ ]
+}

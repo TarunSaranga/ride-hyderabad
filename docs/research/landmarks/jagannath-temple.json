@@ -1,0 +1,20 @@
+{
+ "id": "jagannath-temple",
+ "iouGate": false,
+ "note": "Model: src/landmarks/jagannath-temple. OpenStreetMap has a point only.",
+ "osm": [],
+ "parts": [
+  { "name": "Tower over the shrine", "at": [10, 0], "w": 7.4, "d": 7.4, "h": 21, "evidence": "estimated" },
+  { "name": "Hall with stepped roof", "at": [2.6, 0], "w": 7.1, "d": 7.1, "h": 14.2, "evidence": "estimated" },
+  { "name": "Dancing hall", "at": [-4.7, 0], "w": 7.7, "d": 8.2, "h": 7.2, "evidence": "estimated" },
+  { "name": "Pavilion for offerings", "at": [-12.2, 0], "w": 5.8, "d": 5.8, "h": 11.5, "evidence": "estimated" }
+ ],
+ "facts": [
+  { "what": "Height of the main tower, about 70 feet", "value": 21.3, "unit": "m", "evidence": "published", "source": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Hyderabad" },
+  { "what": "Red sandstone from Odisha, 600 tonnes; opened in 2009", "value": 600, "unit": "t", "evidence": "published", "source": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Hyderabad" },
+  { "what": "Order of the four halls from east to west, their roofs, wheel and flag on each top, rail of steel, painted wall", "value": 4, "unit": "halls", "evidence": "counted", "source": "Wikimedia Commons, photos of the temple (CC BY-SA 4.0), looked at only" },
+  { "what": "Place of the roofs, 21 by 11 m, turned 9 degrees", "value": 21, "unit": "m", "evidence": "measured", "source": "Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0)" }
+ ],
+ "guess": ["metres of each part (+-1 m)", "height of the platform", "carving, white shrines in the yard, colour of the stone in the sun"],
+ "unknown": ["the inside"]
+}
