@@ -11,7 +11,7 @@ BLEND = 52.      # metres over which the ground passes from the neighbours' heig
 def water(W):
     """Lakes that a border cuts have one level, the neighbour's; what lies inside its borders is in its own tables. Where the neighbour already draws such a lake on beyond the border, its
     water stands here too, even if the satellite saw a dry bed: half a lake would end in a straight line."""
-    R = seam.far(); out = []; own_ = shapely.box(PX0, PZ0, PX1, PZ1)
+    R = seam.built(); out = []; own_ = shapely.box(PX0, PZ0, PX1, PZ1)
     theirs = [(shapely.Polygon(w['rings'][0], w['rings'][1:]).buffer(0), w) for s in seam.sides() for w in s('water')]
     on = [dict(name=o['name'], y=o['y'], raw=o['y'], bank=o['y'], poly=g, bed=g, given=True) for g, o in theirs if not R.is_empty and g.difference(R.buffer(.01)).intersection(own_).area > 60]
     for w in on: print(f"    {w['name']} goes on from next door, level {w['y']}")

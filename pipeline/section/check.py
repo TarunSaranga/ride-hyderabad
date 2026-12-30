@@ -38,11 +38,11 @@ def main():
             if TI0 <= i + di <= TI1 and TJ0 <= j + dj <= TJ1: continue
             a, b = rim(TILES, i, j, axis, at), rim(seam.PUB, i + di, j + dj, axis, at)
             if a is None or b is None or min(len(a[0]), len(b[0])) < 2: continue
-            t = np.arange(max(a[0][0], b[0][0]), min(a[0][-1], b[0][-1]), 1.); P = np.stack([np.full(len(t), at), t] if axis == 0 else [t, np.full(len(t), at)], 1); k = shapely.contains_xy(seam.built().buffer(-1), *P.T)
+            t = np.arange(max(a[0][0], b[0][0]), min(a[0][-1], b[0][-1]), 1.); P = np.stack([np.full(len(t), at), t] if axis == 0 else [t, np.full(len(t), at)], 1); k = shapely.contains_xy(shapely.union(seam.built().buffer(-1), seam.on_edge()), *P.T)
             if not k.any(): continue
             g = np.abs(np.interp(t, *a) - np.interp(t, *b))[k]; m = int(g.argmax())
             if g[m] > worst: worst, where = float(g[m]), P[k][m].tolist()
-    say(worst < .1, f'gap between our tiles and the unchanged ones beside them, inside the neighbours\' borders: at most {worst * 100:.1f} cm', where or '')
+    say(worst < .1, f'gap between our tiles and the unchanged ones beside them, inside and on the neighbours\' borders: at most {worst * 100:.1f} cm', where or '')
     D = js('decks'); O = [(s, d) for s in S for d in s('decks') if not seam.stub(d, s.box)]; joints = 0; off = 0.
     for d in D:
         p = np.array(d['pts'])
