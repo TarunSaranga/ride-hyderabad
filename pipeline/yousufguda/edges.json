@@ -1,0 +1,33 @@
+{
+ "_": [
+  "Read on 40 street photos along the main roads (Mapillary, CC BY-SA 4.0, January 2019 to February 2026, looked at only) and on 102 pieces of road seen from above, made by edges.py.",
+  "Road No. 10: bare earth or grass on most of the south edge between x 2650 and 3610, a paved strip only on the first 70 m, and here and there before a gate; that is the common share of edges.py, which was read there. Road No. 36: footpath with posts or a railing at 7 of 8 places, as every primary road has it. Street No. 1 and Yousufguda Basti: earth with stalls and parked vehicles.",
+  "guess: Yousufguda Main Road like the other secondary roads; most of its photos were taken through a car's side window and do not show the edge."
+ ],
+ "roads": {
+  "Street No. 1": 0,
+  "Yousufguda Basti": 0.1
+ },
+ "seen": [
+  {
+   "line": [
+    [2663.7, 512.0],
+    [2668.7, 507.4],
+    [2673.6, 502.8],
+    [2678.6, 498.1],
+    [2683.6, 493.5],
+    [2688.6, 488.9],
+    [2693.7, 484.3],
+    [2693.8, 484.2],
+    [2699.1, 479.5],
+    [2704.4, 474.7],
+    [2709.7, 470.0],
+    [2713.3, 466.9],
+    [2717.2, 464.0],
+    [2722.5, 460.2],
+    [2725.1, 458.3]
+   ],
+   "right": 2.4
+  }
+ ]
+}

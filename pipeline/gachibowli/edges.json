@@ -1,0 +1,8 @@
+{
+ "_": ["Read on some 70 street photos along the main roads (Mapillary, CC BY-SA 4.0, March 2018 to June 2026, looked at only) and on 145 pieces of road seen from above, made by edges.py. Side lanes: bare earth on every piece that shows its edge.",
+       "ISB Road: a paved footpath with a green and white kerb and a railing at 6 of 7 places; at the seventh it was being dug up in June 2026. Gopanpally - Wipro Road: footpath at 3 of 5. Pullela Gopichand Road: slabs over the drain at about half of 13, else earth under the trees.",
+       "Old Bombay Road, both names: earth with parked vehicles or grass at 15 of 19 places where the edge shows. DLF Road: earth and parked vehicles at 5 of 5, paved on a piece of the south side seen from above.",
+       "guess: Masjid Banda Road as on its north end, where 5 photos show earth and parked vehicles; Outer Ring Road as in Narsingi: grass behind the kerb, no posts with cables."],
+ "roads": {"ISB Road": 0.85, "Gopanpally - Wipro Road": 0.5, "Pullela Gopichand Road": 0.5, "Old Bombay Road": 0.2, "Old Bombay Road - Gachibowli Main Road": 0.2, "DLF Road": 0.2, "Masjid Banda Road": 0.2},
+ "green": ["Outer Ring Road"]
+}
