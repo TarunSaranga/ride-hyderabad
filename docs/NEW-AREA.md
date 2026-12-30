@@ -67,6 +67,7 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 |---|---|---|
 | `pipeline/section/laser.py` (`fetch`, `make`) | Points of NASA's ICESat-2 laser: heights of the ground (`ground_points.csv`), of a dozen or more roofs (`laser.json`), and of the stones of a railway (note `railway`). Run it after `fetch`, before `bake` | `bake` |
 | `pipeline/section/trace.py` | Finds buildings that no map has; see below | `bake` from `buildings` |
+| `pipeline/section/photos.py` | Finds the house fronts of the section on open street photos (Mapillary), cuts them out, straightened and to scale, to read floors, colours and shop boards from. It corrects the places of the photos first (up to 11 m off) and says for every cut how sure they are: use those with `fit` from .04 on. Needs a Mapillary key; about four minutes. The pictures stay outside the repository | nothing |
 | `pipeline/section/rail.py` | The railway: plan from OpenStreetMap, height of the rails from the laser, roads that pass below, platforms. Writes `src/landmarks/<id>-rail/line.json`; `src/landmarks/rail.ts` draws it (`chandanagar-rail` shows how, with a station) | `publish` is not needed: it is a landmark |
 | `pipeline/section/metro.py` | The viaducts of the metro; `bake` runs it when `facts.py` names the stations. See [Metro lines](#metro-lines) | |
 

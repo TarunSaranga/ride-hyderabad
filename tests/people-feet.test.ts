@@ -64,7 +64,7 @@ test('up and down a kerb: the foot goes over the edge, the body does not jump', 
     if (!a && !turn) console.log(`${tag}: body at most ${before.toFixed(2)} m/s before, ${fast.toFixed(2)} now; standing foot ${(off * 100).toFixed(1)} cm off, ball of the foot ${(deep * 100).toFixed(1)} cm in the kerb`)
     assert.ok(fast < 1.3 && fast < before * .6, `${tag}: body ${fast.toFixed(2)} m/s, before ${before.toFixed(2)}`); assert.ok(Math.abs(w.F.y - (up ? .17 : 0)) < .03, `${tag}: stays at ${w.F.y.toFixed(3)}`)
   }
-  // Two recorded walks slide back by 12 cm where their end meets their beginning; there a foot now and then ends up on the wrong side of the edge.
+  // Now and then a foot ends up on the wrong side of the edge.
   console.log(`of ${all} pictures of a standing foot ${loose} are more than 4 cm off, in ${foul} its ball is in the kerb`); assert.ok(loose < all * .005 && foul < all * .005, `${loose} and ${foul} of ${all}`)
 })
 test('one foot on the kerb, one on the road', opt, async () => {
