@@ -8,6 +8,7 @@ import { MOVER } from '../core/movers'
 import { joinCrowd } from '../core/join.ts'
 import cityData from './places.json'
 import { beds, cityWorld, type PlaceData } from './world'
+import { WAY } from './character.ts'
 import { ACT, Crowd, CLIP, CLIPS, GEAR, MAXP, SAY, SELLS, ST, VEH, type Rider } from './sim'
 import { THING } from './gear'
 import { Dolls, wraps, type Blow } from './limp'
@@ -64,6 +65,7 @@ function newLook(i: number, d: CrowdDraw) {
   for (let t = 0; t < 7; t++) { if (t === 6) seed = keep; mesh[i] = body(c.role[i], c.fem[i], ((seed >>> 7) % 1009) / 1009); const m = P.meshes[mesh[i]]; dress(pal, i * 64, c.role[i], !!c.fem[i], seed, m.id, m.palettes.length ? P.palettes[m.palettes[(seed >>> 13) % m.palettes.length]] : null); if (t === 6 || /guard|police|delivery|builder|sweeper/.test(m.id)) break
     let same = 0; for (let j = 0; j < c.max; j++) if (j !== i && c.st[j] && dressed[j] === c.serial[j] && (c.lead[j] === c.lead[i] || (c.x[j] - c.x[i]) ** 2 + (c.z[j] - c.z[i]) ** 2 < 50)) { const p = i * 64 + 8, q = j * 64 + 8; if (mesh[j] === mesh[i]) same++; if (pal[p + 3] === pal[q + 3] && Math.abs(pal[p] - pal[q]) + Math.abs(pal[p + 1] - pal[q + 1]) + Math.abs(pal[p + 2] - pal[q + 2]) < 40) same += 2 }
     if (same < best) { best = same; keep = seed } if (!same) break; seed = Math.imul(seed ^ 0x9e3779b9 + t, 0x85ebca6b) >>> 0 }
+  if (/heavy/.test(P.meshes[mesh[i]].id) && (c.way[i] === WAY.PLAIN || c.way[i] === WAY.SWAGGER || c.way[i] === WAY.EASY)) c.way[i] = WAY.HEAVY // the body decides here
   fitted(i, d, seed)
 }
 /** Box, size and steps that go with body mesh[i]. */

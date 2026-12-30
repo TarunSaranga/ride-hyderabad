@@ -29,6 +29,11 @@ class Set:
         if arms: s.arms(m, *arms)
         if edit: edit(m)
         s.put(name, m, fps, **kw)
+    def wear(s, m, src_, cut, n, w):
+        """The trunk, head and arms of another recorded walk on the legs of this one, step for step; w: how much of it. The styles were acted, so most are worn by half."""
+        o = loop(take(src_, s.J), n, n, fade=8, a0=cut, a1=cut + n + 1); at = lambda q, p: np.angle(np.exp(-2j * np.pi * np.arange(len(q)) / len(q)) @ (lambda P: P[:, 26, 2] - P[:, 22, 2])(fk(q, p, s.J))) / 2 / np.pi
+        F = len(m['q']); x = ((np.arange(F) / F + at(m['q'], m['p']) - at(o['q'], o['p'])) % 1) * n; i = x.astype(int) % n; f = (x - np.floor(x))[:, None]
+        q = slerp(o['q'][i, 1:20], o['q'][(i + 1) % n, 1:20], f); m['q'][:, 1:20] = slerp(m['q'][:, 1:20], q, w); return m
     def still(s, src_, a, b, n0, n1, fade=20): m = loop(take(src_, s.J, a, b), n0, n1, fade=fade, straight=False); m['speed'] = 0; plant(m, still=True); m['speed'] = 0; return m
     def idle(s, name, src_, a, b, n0, n1, fps=10, edit=None, arms=None, **kw):
         m = s.still(src_, a, b, n0, n1)
@@ -84,7 +89,21 @@ def build(sk):
     s.walk('jog', 'Female1_C03_Run', 0, None, 17, 24, fade=4, edit=jog, arms=(12., -12.))
     s.walk('carry', 'Male1_B20_WalkWithBox' if man else 'Female1_B20_WalkWithBox', 0, None, 28, 80, arms=(9., -8.))
     if not man: s.walk('walk_mid', **M1)
+    # ---- walks of their own (src/people/character.ts says whose): legs as above, the bearing from 100STYLE
+    F1 = dict(src_='Female1_B03_Walk1', a=0, b=None, n0=28, n1=80); go = M1 if man else F1
+    s.walk('walk_old', **NE, edit=lambda m: s.wear(s.wear(m, 'Depressed_FW', 663, 47, 1.), 'BentForward_FW', 502, 33, .45))
+    s.walk('walk_tired', **NE, edit=lambda m: s.wear(m, 'Depressed_FW', 663, 47, .75))
+    s.walk('walk_heavy', 'Heavyset_FW', 0, None, 38, 38, arms=None, cut=1986, edit=lambda m: s.arms(m, 17., 2.))
+    s.walk('walk_swagger', **M1, edit=lambda m: s.wear(m, 'SwingShoulders_FW', 3067, 46, .5))
+    s.walk('walk_proud', **go, edit=lambda m: s.wear(m, 'Proud_FW', 2666, 38, .6))
+    s.walk('walk_fold', **NE, edit=lambda m: s.wear(m, 'ArmsFolded_FW', 319, 41, 1.))
+    s.walk('walk_limp', 'LimpLeft_FW', 0, None, 40, 40, cut=685)
+    if man: s.walk('walk_pockets', **M1, edit=lambda m: s.wear(m, 'HandsInPockets_FW', 3038, 43, 1.))
+    else: s.walk('walk_grace', **F1, edit=lambda m: s.wear(m, 'GracefulArms_FW', 3281, 47, .8))
     # ---- standing, recorded
+    s.idle('idle_old', 'Depressed_ID', 240, 780, 100, 170, arms=(8., 0.), edit=lambda m: s.bend(m, np.full(len(m['p']), .2)))
+    s.idle('idle_tired', 'Depressed_ID', 240, 780, 100, 170, arms=(8., 0.))
+    s.idle('idle_proud', 'Proud_ID', 240, 700, 100, 170, arms=(10., 0.))
     s.idle('idle', *(('Neutral_ID', 240, 780, 150, 240) if man else ('ArmsBySide_ID', 240, 780, 150, 240)))
     s.idle('idle2', *(('HandsInPockets_ID', 230, 815, 150, 240) if man else ('ArmsFolded_ID', 200, 710, 150, 240)))
     s.idle('listen', *(('ArmsFolded_ID', 200, 710, 150, 240) if man else ('Neutral_ID', 240, 780, 150, 240)))
