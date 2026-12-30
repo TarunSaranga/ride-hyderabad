@@ -1,0 +1,36 @@
+{
+ "id": "flag-mast",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Mast",
+   "value": 88.7,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "291 ft, hoisted on 2 June 2016: https://en.wikipedia.org/wiki/Sanjeevaiah_Park"
+  },
+  {
+   "what": "Flag",
+   "value": [
+    32.9,
+    21.9
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "108 x 72 ft, the same page"
+  },
+  {
+   "what": "Place",
+   "value": "point",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/node/4415311799"
+  }
+ ],
+ "guess": [
+  "thickness of the mast, the round foot with its railing",
+  "which way the wind blows"
+ ],
+ "unknown": []
+}

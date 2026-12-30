@@ -8,7 +8,7 @@ import type { Ctx } from '../../core/types'
  */
 export interface Site { id: string; name: string; /** the two ends of the box, x and z, along the middle of the road */ a: [number, number]; b: [number, number]; /** measured height of the platform floor, m above 560 */ platform: number; /** the spine sits this much shallower on its piers than at the measured stations, m */ lift?: number; /** name of its line, where two lines run side by side */ line?: string; /** the box stands on columns of its own, not on a spine: nothing below the platform is ever pressed together */ box?: true
   /** everything left of the line from 4.4 m on is drawn narrower, so that the edge of the platform lies here: the next line is that near */ narrow?: number }
-export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddamma' | 'checkpost' | 'road5' | 'yusufguda' | 'jntu' | 'kphb' | 'madhura' | 'ameerpetBlue' | 'begumpet' | 'kukatpally' | 'balanagar' | 'moosapet' | 'bharat' | 'erragadda' | 'srnagar' | 'ameerpet' | 'punjagutta', Site> = {
+export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddamma' | 'checkpost' | 'road5' | 'yusufguda' | 'jntu' | 'kphb' | 'madhura' | 'ameerpetBlue' | 'begumpet' | 'kukatpally' | 'balanagar' | 'moosapet' | 'bharat' | 'erragadda' | 'srnagar' | 'ameerpet' | 'punjagutta' | 'khairatabad', Site> = {
   raidurg: { id: 'metro-raidurg', name: 'Raidurg metro station', a: [-619.1, -536.1], b: [-616.7, -397.1], platform: 50.0 },
   hitec: { id: 'metro-hitec', name: 'HITEC City metro station', a: [-20.9, -1265.5], b: [65.4, -1157.6], platform: 37.4 },
   durgam: { id: 'metro-durgam', name: 'Durgam Cheruvu metro station', a: [464.9, -603.4], b: [517.2, -474.3], platform: 27.0 },
@@ -33,6 +33,8 @@ export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddam
   srnagar: { id: 'metro-srnagar', name: 'S.R. Nagar metro station', a: [6198.0, -462.75], b: [6267.2, -343.95], platform: -3.88, lift: 1.4 },
   ameerpet: { id: 'metro-ameerpet', name: 'Ameerpet metro station', a: [6512.6, 203.7], b: [6584.0, 330.0], platform: -9.68, line: 'Miyapur Red Line', box: true },
   punjagutta: { id: 'metro-punjagutta', name: 'Punjagutta metro station', a: [7202.7, 989.0], b: [7280.2, 1104.8], platform: -12.58, box: true },
+  // Box: OpenStreetMap way 635386189. Level: laser on the viaduct 60 m before and 150 m behind it (pipeline/hussain-sagar/facts.py).
+  khairatabad: { id: 'metro-khairatabad', name: 'Khairatabad metro station', a: [8258.05, 2876.5], b: [8277.1, 2998.9], platform: -28.38, lift: 1.4 },
 }
 /** Platform floor over the line of decks.json: top of the rail 0.34 (src/ground/deck.ts, PLAN.rail in src/traffic/metro.ts) and door sill 0.95 above it, 3 cm to spare. */
 const OVER = 1.32

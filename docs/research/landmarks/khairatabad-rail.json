@@ -1,0 +1,40 @@
+{
+ "id": "khairatabad-rail",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Tracks of the line from Begumpet over Khairatabad to Lakdi-ka-pul",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "railway=rail ways of OpenStreetMap"
+  },
+  {
+   "what": "Height of the rails",
+   "value": "joined through the laser's places",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 ATL03, photons on the stones and rails (pipeline/hussain-sagar/ground_points.csv; facts.py, RAILS)"
+  },
+  {
+   "what": "Platforms and foot bridges of Khairatabad and Necklace Road",
+   "value": "outlines",
+   "evidence": "measured",
+   "source": "railway=platform and bridge ways of OpenStreetMap; Google Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), +-3 m for the roofs"
+  },
+  {
+   "what": "Yellow boards with the name in Telugu, Hindi, English and Urdu",
+   "value": "the usual form of Indian Railways",
+   "evidence": "guess",
+   "source": "names from OpenStreetMap"
+  }
+ ],
+ "guess": [
+  "form and colour of roofs, rooms and benches: as at Hafeezpet",
+  "masts of the wires every 58 m, phase unknown",
+  "people who wait: how many and when"
+ ],
+ "unknown": [
+  "station houses seen from the street"
+ ]
+}

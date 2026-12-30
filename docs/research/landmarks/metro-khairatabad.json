@@ -1,0 +1,46 @@
+{
+ "id": "metro-khairatabad",
+ "iouGate": false,
+ "osm": [
+  "way/635386189"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Hall over the road",
+   "value": "outline",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/635386189"
+  },
+  {
+   "what": "Platform",
+   "value": -28.38,
+   "unit": "m on the map's scale",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 ATL03 on the viaduct north and south of it"
+  },
+  {
+   "what": "Red Line kit: grey curved roof, red bands, stairs and lifts on both sides",
+   "value": "shape",
+   "evidence": "measured",
+   "source": "street photos on Mapillary, CC BY-SA 4.0, looked at only: 10 January 2019, 14 July 2025 and 14 April 2026"
+  },
+  {
+   "what": "Foot bridge that slants over the crossroads at the north end",
+   "value": "shape",
+   "evidence": "measured",
+   "source": "the same photos"
+  },
+  {
+   "what": "Pier A1179 at the south end",
+   "value": "number",
+   "evidence": "measured",
+   "source": "https://www.mapillary.com/app/?pKey=569382644496100"
+  }
+ ],
+ "guess": [
+  "numbers of the other piers count on from A1179",
+  "what the panels beside the stairs advertise: left empty"
+ ],
+ "unknown": []
+}

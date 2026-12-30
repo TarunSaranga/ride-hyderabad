@@ -1,0 +1,623 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). by: who else has these words: text, a second reader on the same picture; twice, a photo of another day; list, the open list of places. Boards read by a person (boards.json) win.",
+"boards": [
+{
+"id": "v0bb7ac9c1b",
+"x": 8472.88,
+"z": 3482.55,
+"name": "Gifts Toys Games",
+"trade": "gifts",
+"floor": 0,
+"wide": 1.6,
+"seen": "2025-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v0bb7ac9c1b",
+"x": 8474.0,
+"z": 3485.61,
+"name": "Computer Needs & Stationery",
+"trade": "books",
+"floor": 0,
+"wide": 4.0,
+"seen": "2025-04",
+"by": [
+"text",
+"twice"
+],
+"sure": "yes"
+},
+{
+"id": "v113aa6fa5d",
+"x": 10059.5,
+"z": 3474.15,
+"name": "Go Colors",
+"trade": "clothes",
+"floor": 0,
+"seen": "2020-06",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v1980ad5139",
+"x": 10049.53,
+"z": 3473.95,
+"name": "Maharaja Leathers and Luggage",
+"trade": "clothes",
+"floor": 1,
+"wide": 5.5,
+"seen": "2020-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v19adc841af",
+"x": 8530.21,
+"z": 3539.47,
+"name": "Dhanalakshmi Xerox",
+"trade": "print",
+"floor": 0,
+"wide": 5.1,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v19adc841af",
+"x": 8530.14,
+"z": 3539.39,
+"name": "Any Size Copy Print Scan Xerox",
+"trade": "print",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v204f5ffc40",
+"x": 10786.12,
+"z": 425.05,
+"name": "VRL Logistics",
+"trade": "courier",
+"floor": 0,
+"wide": 3.5,
+"seen": "2019-04",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v6da65c8e28",
+"x": 8406.18,
+"z": 1703.35,
+"name": "Alpine",
+"trade": "office",
+"floor": 0,
+"wide": 1.8,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v7b120b3257",
+"x": 10975.94,
+"z": 751.63,
+"name": "Superb Car Seat Covers",
+"trade": "garage",
+"floor": 0,
+"wide": 2.9,
+"seen": "2025-10",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v82c57fb898",
+"x": 10839.79,
+"z": 466.4,
+"name": "Star Automobiles",
+"trade": "garage",
+"floor": 0,
+"wide": 1.6,
+"seen": "2019-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v82c57fb898",
+"x": 10838.35,
+"z": 465.93,
+"name": "Sandy Tire",
+"trade": "tyres",
+"floor": 0,
+"wide": 1.7,
+"seen": "2019-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v8f681f4c23",
+"x": 10687.16,
+"z": 314.31,
+"name": "Ellahi Car Decors",
+"trade": "interior",
+"floor": 0,
+"wide": 3.9,
+"seen": "2019-04",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v9313a8467a",
+"x": 10690.94,
+"z": 333.05,
+"name": "Car Accessories Store & Seat Covers",
+"trade": "gifts",
+"floor": 0,
+"wide": 7.0,
+"seen": "2019-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v9313a8467a",
+"x": 10697.42,
+"z": 327.2,
+"name": "Ellahi Car Decors",
+"trade": "interior",
+"floor": 0,
+"wide": 2.4,
+"seen": "2019-04",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v9f48c9abfc",
+"x": 8703.56,
+"z": 3035.16,
+"name": "Fast Food Centre",
+"trade": "tiffin",
+"floor": 0,
+"wide": 7.7,
+"seen": "2025-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vfb874164ca",
+"x": 9642.33,
+"z": 3274.23,
+"name": "Haritha Restaurant",
+"trade": "biryani",
+"floor": 0,
+"wide": 1.9,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w116019312",
+"x": 8664.26,
+"z": 3543.47,
+"name": "Yagnesh Vipat Family Restaurant",
+"trade": "biryani",
+"floor": 0,
+"wide": 2.9,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w116019312",
+"x": 8666.12,
+"z": 3543.33,
+"name": "Yagnesh Virat Food Court",
+"trade": "tiffin",
+"floor": 0,
+"wide": 7.0,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w116019312",
+"x": 8672.49,
+"z": 3542.88,
+"name": "Bajaj Electronics",
+"trade": "bikes",
+"floor": 1,
+"wide": 9,
+"seen": "2020-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w116019312",
+"x": 8673.16,
+"z": 3542.83,
+"name": "Indian Chinese Tandoori Biryani",
+"trade": "biryani",
+"floor": 0,
+"wide": 1.8,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356490736",
+"x": 11029.83,
+"z": 1654.39,
+"name": "Veg-chinese-meals-juices",
+"trade": "juice",
+"floor": 0,
+"wide": 5.6,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357057522",
+"x": 10190.53,
+"z": 3567.11,
+"name": "kotak",
+"trade": "bank",
+"floor": 4,
+"wide": 2.5,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357057522",
+"x": 10187.1,
+"z": 3565.5,
+"name": "IDFC FIRST Bank",
+"trade": "bank",
+"floor": 0,
+"seen": "2020-06",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357073317",
+"x": 10220.32,
+"z": 3578.36,
+"name": "Dadu's",
+"trade": "sweets",
+"floor": 1,
+"wide": 7.1,
+"seen": "2020-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357073670",
+"x": 10234.11,
+"z": 3587.59,
+"name": "Byas Foto World",
+"trade": "gifts",
+"floor": 3,
+"wide": 2.4,
+"seen": "2022-05",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357073670",
+"x": 10233.69,
+"z": 3587.36,
+"name": "Samsung SmartCafé",
+"trade": "mobile",
+"floor": 1,
+"wide": 5.3,
+"seen": "2022-05",
+"by": [
+"text",
+"twice",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357107121",
+"x": 8548.55,
+"z": 3558.69,
+"name": "Sree Lakshmi Xerox Centre",
+"trade": "print",
+"floor": 0,
+"wide": 2.7,
+"seen": "2020-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357413265",
+"x": 8266.42,
+"z": 3587.53,
+"name": "Ultrasound, Diagnostics, Aesthetics",
+"trade": "lab",
+"floor": 0,
+"wide": 4.3,
+"seen": "2016-09",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357440442",
+"x": 8209.37,
+"z": 3283.43,
+"name": "A V R Consultants",
+"trade": "tutor",
+"floor": 2,
+"wide": 3.8,
+"seen": "2016-09",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w361504493",
+"x": 10059.44,
+"z": 3516.51,
+"name": "Raymond",
+"trade": "clothes",
+"floor": 1,
+"wide": 4.8,
+"seen": "2020-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w413782202",
+"x": 10339.4,
+"z": 3625.2,
+"name": "Dell Exclusive Store",
+"trade": "computer",
+"floor": 0,
+"seen": "2022-05",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w413794960",
+"x": 10229.45,
+"z": 3550.36,
+"name": "Kids Dream Lounge",
+"trade": "preschool",
+"floor": 3,
+"wide": 4.5,
+"seen": "2018-04",
+"by": [
+"text",
+"twice",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w413794960",
+"x": 10232.05,
+"z": 3545.65,
+"name": "DHL Express",
+"trade": "courier",
+"floor": 0,
+"seen": "2018-04",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w413794973",
+"x": 10124.46,
+"z": 3494.72,
+"name": "Akbar Academy",
+"trade": "tutor",
+"floor": 3,
+"wide": 4.8,
+"seen": "2025-10",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w413794975",
+"x": 10095.95,
+"z": 3488.05,
+"name": "ICICI Bank",
+"trade": "bank",
+"floor": 0,
+"seen": "2025-10",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w413854421",
+"x": 9993.03,
+"z": 3412.33,
+"name": "Jiva Clinic",
+"trade": "clinic",
+"floor": 0,
+"wide": 3.7,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w417195271",
+"x": 9149.95,
+"z": 3352.84,
+"name": "Dry Cleaning & Laundry",
+"trade": "laundry",
+"floor": 0,
+"wide": 4.3,
+"seen": "2020-11",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w417195271",
+"x": 9151.87,
+"z": 3353.2,
+"name": "Wash & Dry Cleaning Services",
+"trade": "laundry",
+"floor": 0,
+"wide": 3.4,
+"seen": "2020-01",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w417195271",
+"x": 9155.38,
+"z": 3353.85,
+"name": "Sarees & Suits",
+"trade": "saree",
+"floor": 0,
+"wide": 4.2,
+"seen": "2020-01",
+"by": [
+"text",
+"twice"
+],
+"sure": "yes"
+},
+{
+"id": "w417460122",
+"x": 10318.92,
+"z": 3604.2,
+"name": "Sandozi Health",
+"trade": "clinic",
+"floor": 4,
+"wide": 7.3,
+"seen": "2025-10",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w417460122",
+"x": 10315.69,
+"z": 3602.05,
+"name": "Tanishq Jewellery",
+"trade": "jewellery",
+"floor": 1,
+"wide": 6.1,
+"seen": "2025-10",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w417460639",
+"x": 9982.52,
+"z": 3396.09,
+"name": "Balaji Sri Ram Mithai Bhandar",
+"trade": "sweets",
+"floor": 0,
+"wide": 5.2,
+"seen": "2020-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w417460639",
+"x": 9984.75,
+"z": 3401.0,
+"name": "kotak",
+"trade": "bank",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-06",
+"by": [
+"text"
+],
+"sure": "yes"
+}
+]
+}

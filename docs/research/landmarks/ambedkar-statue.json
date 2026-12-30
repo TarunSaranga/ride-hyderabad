@@ -1,0 +1,51 @@
+{
+ "id": "ambedkar-statue",
+ "iouGate": false,
+ "osm": [
+  "way/1177236843"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Bronze figure",
+   "value": 38.1,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "125 ft, on a building of 50 ft: https://en.wikipedia.org/wiki/Statue_of_B._R._Ambedkar,_Hyderabad"
+  },
+  {
+   "what": "Whole height",
+   "value": 53.3,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "175 ft, the same page"
+  },
+  {
+   "what": "Unveiled",
+   "value": "14 April 2023",
+   "evidence": "estimated",
+   "source": "the same page"
+  },
+  {
+   "what": "Round hall of 41 m across with columns, stairs and a pool before it",
+   "value": "measures",
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Google Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), +-3 m; photo of the unveiling from the air, Wikimedia Commons, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Faces north, right arm stretched out, a book in the left",
+   "value": "pose",
+   "evidence": "measured",
+   "source": "street photos on Mapillary, CC BY-SA 4.0, looked at only: https://www.mapillary.com/app/?pKey=777397298418555 of 13 October 2025 and Wikimedia Commons"
+  }
+ ],
+ "guess": [
+  "face, folds of the suit, the back of the figure",
+  "36 columns: counted on half of the ring",
+  "steps and pool: size by eye"
+ ],
+ "unknown": [
+  "halls inside"
+ ]
+}

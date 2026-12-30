@@ -173,10 +173,11 @@ def main():
                 if 3 < d < ln.L - 6:
                     for k in range(6): S.add(ln.quad(d + k * .7, d + k * .7 + .3, -hw + .45, hw - .45), YELLOW, 90 + int(rng.integers(0, 50)), -1)      # guess: colour, number and spacing as on the other bars
         if e['cls'] != 'tertiary' and e['cls'] != 'link':
-            for y in (-hw + .3, hw - .3):
+            twin = e.get('twin')      # two halves of one carriageway without a divider: a white line on each side of its middle (Tank Bund)
+            for y in (-hw + .3, hw - (.24 if twin else .3)):
                 for a in np.arange(0, ln.L - .3, 6.0):
                     b = min(a + 6, ln.L)
-                    if free(a, b) and rng.random() > .06: S.add(ln.quad(a, b, y - .07, y + .07), YELLOW if e['oneway'] and y > 0 and not white(ln.quad(a, b, y, y)) else WHITE, w + 25 + int(rng.integers(0, 40)), i + 10 ** 6)
+                    if free(a, b) and rng.random() > .06: S.add(ln.quad(a, b, y - .07, y + .07), YELLOW if e['oneway'] and y > 0 and not twin and not white(ln.quad(a, b, y, y)) else WHITE, w + 25 + int(rng.integers(0, 40)), i + 10 ** 6)
     # drop what runs into a crossing road or over a hole
     G = np.array([shapely.Polygon(q) for q in S.q], dtype=object)
     ed = np.array(S.e); mid = shapely.centroid(G); keep = np.ones(len(G), bool); a, b = pt.query(mid, predicate='intersects'); o = own[b]; self_ = np.where(ed[a] >= 10 ** 6, ed[a] - 10 ** 6, ed[a]); other = (o != self_) & (ed[a] >= 0); isedge = ed[a] >= 10 ** 6; keep[a[other & (big[b] | isedge)]] = False

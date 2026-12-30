@@ -1,0 +1,81 @@
+{
+ "_": [
+  "gone: outlines that are parts of a model: hall and gate of the Ambedkar statue, the steel shell, wings and forecourt of the Martyrs' Memorial, the foot of the flag mast, Birla Mandir with a tower and stairs traced beside it, the gate house of the Secretariat, the base of the Buddha, roofs, platforms and stairs of the four railway stations and of Khairatabad's metro station, one roof traced over the tracks at Lakdi-ka-pul.",
+  "buildings: offices of the state and the city that the common step took for schools or flats, after their names on OpenStreetMap; guess: their paint."
+ ],
+ "buildings": {
+  "w89583435": {
+   "use": "office",
+   "style": "office_small"
+  },
+  "w89583444": {
+   "use": "office",
+   "style": "it_beige"
+  },
+  "w116019191": {
+   "use": "office",
+   "style": "office_small"
+  },
+  "w116019312": {
+   "use": "hotel",
+   "style": "hotel"
+  },
+  "w357161727": {
+   "name": "Andhra Bank Head Office",
+   "use": "office",
+   "style": "it_beige"
+  },
+  "w357057511": {
+   "use": "office",
+   "style": "office_small"
+  },
+  "w1419437501": {
+   "use": "worship",
+   "style": "temple"
+  },
+  "w1419437503": {
+   "use": "office",
+   "style": "office_small"
+  },
+  "w357161814": {
+   "name": "Metro Rail Bhavan",
+   "use": "office",
+   "style": "it_acp_ribbon"
+  }
+ },
+ "gone": [
+  "s8967x2741",
+  "v3d0cbbb6f9",
+  "s9551x3251",
+  "ve6cd497036",
+  "vc9d94c7e55",
+  "vc82b339031",
+  "s9570x942",
+  "s9158x3530",
+  "ve4ca15a115",
+  "s11079x572",
+  "s11057x565",
+  "s11061x586",
+  "w356266356",
+  "w356266311",
+  "s8289x2734",
+  "s8292x2765",
+  "v921b53f771",
+  "v20540cf473",
+  "s8473x1563",
+  "s8487x1602",
+  "s8492x1635",
+  "s8489x1560",
+  "w635386189",
+  "v7181e78b44",
+  "s8403x3529",
+  "v4b964f8085",
+  "s9366x3123",
+  "vbfbf100b17",
+  "s9126x3491",
+  "s9169x3500",
+  "s9155x3555",
+  "w105726070",
+  "w1419437502"
+ ]
+}

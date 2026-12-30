@@ -1,0 +1,69 @@
+{
+ "id": "tank-bund",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Plan of the dam and its two carriageways",
+   "value": "lines",
+   "evidence": "measured",
+   "source": "ways named Tank Bund Road on OpenStreetMap"
+  },
+  {
+   "what": "Height of the crest",
+   "value": "-41.6 to -42.3 over the whole length",
+   "unit": "m on the map's scale",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 ATL03, lowest photons on the road (pipeline/hussain-sagar/ground_points.csv)"
+  },
+  {
+   "what": "Dam built",
+   "value": "1562 to 1563",
+   "evidence": "estimated",
+   "source": "https://en.wikipedia.org/wiki/Hussain_Sagar"
+  },
+  {
+   "what": "34 statues of men and women of Telugu history, put up when the road was widened in 1987 and 1988, two later ones in the north",
+   "value": "names",
+   "evidence": "measured",
+   "source": "names on the plaques, read on street photos of 22 August 2025; https://en.wikipedia.org/wiki/Hussain_Sagar"
+  },
+  {
+   "what": "Places of the statues",
+   "value": "line of sight from one or two photos each, +-1.5 m along the road",
+   "evidence": "measured",
+   "source": "pipeline/hussain-sagar/bund.json holds every camera and heading; street photos on Mapillary, CC BY-SA 4.0, looked at only: 22 August 2025, camera looking sideways"
+  },
+  {
+   "what": "Pedestals 3.1 m high of red granite, figures about 2.6 m",
+   "value": "measures",
+   "unit": "m",
+   "evidence": "measured",
+   "source": "the same photos, against people and an auto rickshaw, +-10 %"
+  },
+  {
+   "what": "Promenade 9.9 m wide with grey and red paving, granite parapet .45 m, black railing 1 m with lattice, lamps 8 m high on both sides",
+   "value": "measures",
+   "unit": "m",
+   "evidence": "measured",
+   "source": "the same photos and those of 13 October 2025"
+  },
+  {
+   "what": "14 pavilions with tiled roofs",
+   "value": "places",
+   "evidence": "measured",
+   "source": "the same photos"
+  }
+ ],
+ "guess": [
+  "faces, folds and everything held in the hands where a photo shows only the outline",
+  "the smaller lines on the plaques are strokes, not words",
+  "lamps every 29 m, counted between two crossings, phase unknown",
+  "all of Yerrapragada's statue: no photo",
+  "backs of the pavilions"
+ ],
+ "unknown": [
+  "colour of the lamps at night"
+ ]
+}
