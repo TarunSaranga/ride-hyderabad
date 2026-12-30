@@ -41,4 +41,4 @@
 - A daylight photo of the platforms of Bharat Nagar railway station; wagons in the goods yard.
 - A fifth petrol station (Bharat Petroleum at 3245, -3399), which only Overture has.
 - The markets under the flyover.
-- The Moosapet flyover narrows from three lanes to two at the border to Borabanda, where the older section has it too narrow (8.3 m instead of 14.3; `WAYS` in `pipeline/moosapet/facts.py` has the right width for Borabanda's next bake).
+- The plants and lamps on the flyover's median end at the border to Borabanda, 80 m before its foot.

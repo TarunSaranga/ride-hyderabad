@@ -1,6 +1,6 @@
 # Places: positions, facts, sources
 
-Used by `src/game/places.ts`. 77 places. Collected on 2026-12-24; the three in Gachibowli on 2026-12-29, the one in Ameenpur on 2026-12-30, four in KPHB Colony on 2026-12-30.
+Used by `src/game/places.ts`. 101 places. Collected on 2026-12-24; the three in Gachibowli on 2026-12-29, the one in Ameenpur on 2026-12-30, four in KPHB Colony, four in Jubilee Hills and seven in Moosapet on 2026-12-30.
 
 **Positions** are the coordinates of the OpenStreetMap element named in the second column (w way, n node, r relation; data © OpenStreetMap contributors, ODbL).
 For large sites the point is a node of the outline beside a public road, given after the element. Where a rider stops is then the nearest rideable road, worked out from `roads.json` when the game starts.
