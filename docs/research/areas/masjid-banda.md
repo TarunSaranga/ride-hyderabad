@@ -9,6 +9,7 @@
 | Ground | Copernicus GLO-30, bent towards 1,603 points of NASA's ICESat-2 laser (before: half of them within 1.1 m; after: within 0.4 m) |
 | Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; 38 roofs by the laser |
 | Widths of roads, kerbs, floors, colours, trees, power towers | About 2,000 street photos: Mapillary (August 2018, February 2020, October 2024, March to June 2025) and KartaView (December 2019, October 2024, June 2025), both CC BY-SA 4.0. Only facts were read; no picture is in the game |
+| Shop names, trees, bus stops | Overture's list of places; the 1 m map of crowns by Meta and WRI (24,969 trees that the satellite still saw green in December 2026); TGSRTC's timetable (11 stops) |
 | Towers younger than the maps | Sentinel-2 scenes of 7 April and 13 December 2026; [skyscraperpage.com](https://skyscraperpage.com/b192457); pages of brokers, named in `known.py` |
 
 ## Set by hand
@@ -29,6 +30,6 @@
 
 ## Still missing or out of date
 - The University has no street photos: its buildings are plain two- and three-storey houses between trees, and its gates are not modelled.
-- Shop names are invented by the rule in CLAUDE.md, except the few on OpenStreetMap.
+- 145 shop names are real (Overture's open list of places; some may sit one door off), the others are invented by the rule in CLAUDE.md. Fronts have not been read from photos by `section/fronts.py` yet.
 - Old Bombay Road is 10 m a side here and 7.4 m in Gachibowli's part; the change lies at the border at (-4835, -2437).
 - Raghava Halo (three towers of 52 floors, 5 % built in July 2026) is left out.
