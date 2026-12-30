@@ -1,0 +1,46 @@
+{
+ "id": "bachupally-tanks",
+ "iouGate": false,
+ "osm": [
+  "way/355610725",
+  "way/355958448",
+  "way/356190866",
+  "way/356176497",
+  "way/356156869",
+  "way/1503406024",
+  "way/1503406013"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Seven water towers: place and width",
+   "value": 7,
+   "evidence": "measured",
+   "source": "OpenStreetMap ways 355610725 (HMT Swarnapuri Water Tower), 355958448, 356190866, 356176497, 356156869, 1503406024, 1503406013"
+  },
+  {
+   "what": "Their heights",
+   "value": [
+    23,
+    16.5,
+    12.5,
+    13,
+    10,
+    20.5,
+    10.5
+   ],
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Open Buildings 2.5D Temporal, 2023, highest value on each; blurred at this size"
+  },
+  {
+   "what": "Form: a round tank on 8 or 12 columns with ties and a stair, the two narrow ones on a shaft",
+   "value": "the usual forms in the city",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "no open photograph shows any of them",
+  "colour"
+ ]
+}

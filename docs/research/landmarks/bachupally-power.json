@@ -1,0 +1,48 @@
+{
+ "id": "bachupally-power",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Towers of the 132 kV line between Miyapur and HMT Swarnapuri in the section",
+   "value": 22,
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/243008535 and its corners"
+  },
+  {
+   "what": "Eight of them stand in the divider of High Tension Line Road, on a narrow foot",
+   "value": 8,
+   "evidence": "counted",
+   "source": "Mapillary 1221803042324693 (13 June 2025), 566584909158657 and 1059989915919520 (24 October 2024), 1931664687530859 (19 July 2026), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Second line, along Bachupally Road from High Tension Line Road to the first line",
+   "value": 5,
+   "evidence": "estimated",
+   "source": "directions from the drive JtKDlEGOhRL8P9x7YdjVUg of 13 June 2025, Mapillary, CC BY-SA 4.0, looked at only; +-15 m"
+  },
+  {
+   "what": "Third line, west of Bachupally Road north of Kendriya Vihar",
+   "value": 7,
+   "evidence": "estimated",
+   "source": "the same drive, and 290414006080978 of 4 September 2018; +-15 m"
+  },
+  {
+   "what": "Outlines of three small substations",
+   "value": 3,
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/1467545253, 1467545258, 1467545268"
+  },
+  {
+   "what": "Form and height of a tower, how far the wires hang through, all inside the yards",
+   "value": "as at Borabanda",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "voltage of the second and third line",
+  "where the third line comes from and goes to",
+  "height of the single towers"
+ ]
+}
