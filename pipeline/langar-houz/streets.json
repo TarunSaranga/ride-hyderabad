@@ -1,0 +1,43 @@
+{
+"_": "Telugu of the street signs: names of the roads as OpenStreetMap has them, written out by sound; the state's own signs were not seen. Quarters: Overture. trees, rows, lawns: the island at Nanal Nagar on Mapillary's photos of 2014 and July 2020 (looked at only): royal palms some 8 m high about 5 m apart, clipped bushes at the wall. guess: which part of town an unnamed lane belongs to; the number of the palms.",
+"names": {
+"Old Bombay Highway": ["పాత బొంబాయి హైవే", "Old Bombay Highway"],
+"P. V. Narasimha Rao Expressway": ["పి. వి. నరసింహారావు ఎక్స్‌ప్రెస్‌వే", "P. V. Narasimha Rao Expressway"],
+"Inner Ring Road": ["ఇన్నర్ రింగ్ రోడ్డు", "Inner Ring Road"],
+"Langar House Road": ["లంగర్‌హౌస్ రోడ్డు", "Langar House Road"],
+"Langar House Flyover": ["లంగర్‌హౌస్ ఫ్లైఓవర్", "Langar House Flyover"],
+"Golconda Road": ["గోల్కొండ రోడ్డు", "Golconda Road"],
+"Hyderguda Road": ["హైదర్‌గూడ రోడ్డు", "Hyderguda Road"],
+"Ambience Road": ["ఆంబియెన్స్ రోడ్డు", "Ambience Road"],
+"Khader Bagh Road": ["ఖాదర్ బాగ్ రోడ్డు", "Khader Bagh Road"],
+"Jana Priya Utopia Road": ["జనప్రియ యుటోపియా రోడ్డు", "Jana Priya Utopia Road"],
+"Eashwar Theatre Road": ["ఈశ్వర్ థియేటర్ రోడ్డు", "Eashwar Theatre Road"],
+"Gudimalkapur Road": ["గుడిమల్కాపూర్ రోడ్డు", "Gudimalkapur Road"],
+"Gudimalkapur Basti Road": ["గుడిమల్కాపూర్ బస్తీ రోడ్డు", "Gudimalkapur Basti Road"],
+"Dilshad Nagar Colony Road": ["దిల్‌షాద్ నగర్ కాలనీ రోడ్డు", "Dilshad Nagar Colony Road"],
+"Street No. 1": ["వీధి నం. 1", "Street No. 1"],
+"Street No. 24": ["వీధి నం. 24", "Street No. 24"],
+"Street No. 26": ["వీధి నం. 26", "Street No. 26"],
+"Street No. 8A": ["వీధి నం. 8ఎ", "Street No. 8A"],
+"Lane No. 2": ["లేన్ నం. 2", "Lane No. 2"],
+"Road No. 31": ["రోడ్ నం. 31", "Road No. 31"],
+"Pedda Tallakunta Road": ["పెద్ద తాళ్లకుంట రోడ్డు", "Pedda Tallakunta Road"],
+"Laxmi Nagar Colony Road": ["లక్ష్మీ నగర్ కాలనీ రోడ్డు", "Laxmi Nagar Colony Road"],
+"Market Road": ["మార్కెట్ రోడ్డు", "Market Road"],
+"KMG Road": ["కె.ఎం.జి. రోడ్డు", "KMG Road"],
+"Amina Masjid Road": ["అమీనా మసీదు రోడ్డు", "Amina Masjid Road"],
+"Hanuman Temple Road": ["హనుమాన్ ఆలయం రోడ్డు", "Hanuman Temple Road"],
+"Vijaya Satya Residency Road": ["విజయ సత్య రెసిడెన్సీ రోడ్డు", "Vijaya Satya Residency Road"],
+"Tejaswi Nagar Main Road": ["తేజస్వి నగర్ మెయిన్ రోడ్డు", "Tejaswi Nagar Main Road"],
+"Akbar Road": ["అక్బర్ రోడ్డు", "Akbar Road"]
+},
+"places": [
+["అత్తాపూర్", "Attapur", 5069, 7833], ["అత్తాపూర్", "Attapur", 4900, 7500], ["లంగర్‌హౌస్", "Langar Houz", 4103, 6681], ["లంగర్‌హౌస్", "Langar Houz", 4000, 6200], ["రేతిబౌలి", "Rethibowli", 4882, 4898], ["కాకతీయ నగర్", "Kakatiya Nagar", 4559, 4813], ["నానల్ నగర్", "Nanal Nagar", 5050, 4690],
+["రాంబాగ్ కాలనీ", "Rambagh Colony", 5102, 8369], ["తేజస్వి నగర్", "Tejaswi Nagar", 5330, 8207], ["మొఘల్ నగర్", "Moghal Nagar", 5063, 6941], ["కనకదుర్గ కాలనీ", "Kanaka Durga Colony", 5057, 6551], ["బాలాజీ నగర్", "Balaji Nagar", 5094, 5980], ["మారుతీ నగర్", "Maruti Nagar", 4693, 6176],
+["ప్రశాంత్ నగర్", "Prashant Nagar", 3620, 6902], ["రాధాకృష్ణ నగర్", "Radha Krishna Nagar", 4346, 8127], ["హసన్ నగర్", "Hasan Nagar", 4061, 7121], ["రెడ్డి కాలనీ", "Reddy Colony", 3364, 7292], ["సిరిమల్లె నగర్", "Sirimalle Nagar", 3475, 7781], ["లక్ష్మీ నగర్", "Laxmi Nagar", 3353, 6852],
+["బాగ్దాద్ కాలనీ", "Baghdad Colony", 3499, 6067], ["దర్గా నగర్", "Dargah Nagar", 3420, 5278], ["అక్బర్‌పురా", "Akbarpura", 3760, 4843], ["సాలార్‌జంగ్ కాలనీ", "Salarjung Colony", 4154, 4793], ["పద్మనాభ నగర్", "Padmanabha Nagar", 4935, 5232], ["పద్మనాభ నగర్", "Padmanabha Nagar", 4912, 5491], ["అయోధ్య నగర్", "Ayodhya Nagar", 5392, 5139], ["పి అండ్ టి కాలనీ", "P & T Colony", 5222, 4934], ["హైదర్‌గూడ", "Hyderguda", 4500, 7550]
+],
+"trees": [["royalpalm", 4763.2, 4650.3, 0.7], ["royalpalm", 4761.0, 4654.8, 0.76], ["royalpalm", 4756.6, 4657.2, 0.68], ["royalpalm", 4751.6, 4656.5, 0.73], ["royalpalm", 4748.0, 4653.0, 0.78], ["royalpalm", 4747.2, 4648.1, 0.7], ["royalpalm", 4749.4, 4643.6, 0.74], ["royalpalm", 4753.8, 4641.2, 0.69], ["royalpalm", 4758.8, 4641.9, 0.77], ["royalpalm", 4762.4, 4645.4, 0.72]],
+"rows": [["duranta", [4763.9, 4651.7], [4762.4, 4654.8], 0.6, 1.3], ["duranta", [4760.8, 4656.4], [4757.7, 4657.9], 0.6, 1.3], ["duranta", [4755.5, 4658.3], [4752.1, 4657.8], 0.6, 1.3], ["duranta", [4750.1, 4656.7], [4747.7, 4654.3], 0.6, 1.3], ["duranta", [4746.6, 4652.3], [4746.1, 4648.9], 0.6, 1.3], ["duranta", [4746.5, 4646.7], [4748.0, 4643.6], 0.6, 1.3], ["duranta", [4749.6, 4642.0], [4752.7, 4640.5], 0.6, 1.3], ["duranta", [4754.9, 4640.1], [4758.3, 4640.6], 0.6, 1.3], ["duranta", [4760.3, 4641.7], [4762.7, 4644.1], 0.6, 1.3], ["duranta", [4763.8, 4646.1], [4764.3, 4649.5], 0.6, 1.3]],
+"bare": [[[4765.4, 4649.2], [4764.8, 4652.7], [4763.0, 4655.8], [4760.3, 4658.0], [4757.0, 4659.2], [4753.4, 4659.2], [4750.1, 4658.0], [4747.4, 4655.8], [4745.6, 4652.7], [4745.0, 4649.2], [4745.6, 4645.7], [4747.4, 4642.6], [4750.1, 4640.4], [4753.4, 4639.2], [4757.0, 4639.2], [4760.3, 4640.4], [4763.0, 4642.6], [4764.8, 4645.7]]]
+}

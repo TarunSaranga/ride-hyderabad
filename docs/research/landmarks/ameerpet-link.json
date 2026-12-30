@@ -1,0 +1,13 @@
+{
+ "id": "ameerpet-link",
+ "note": "Track that joins the Red and the Blue Line west of Ameerpet station; trains with passengers do not use it.",
+ "osm": [],
+ "parts": ["ameerpet-link"],
+ "facts": [
+  {"what": "way of the track", "value": "from (6395, -20) on the Red Line to (6490, 202) on the Blue Line", "unit": "m", "evidence": "measured", "source": "OpenStreetMap ways 722490744 and 722490743 (ODbL)"},
+  {"what": "narrow girder of its own, portal frames of plain concrete across the carriageway", "value": "yes", "unit": "", "evidence": "seen", "source": "Mapillary 1083064148884152 (18 July 2020), 1599487004279472 (20 October 2024), CC BY-SA 4.0, looked at only"},
+  {"what": "heights at both ends", "value": "-16.05 and -17.5", "unit": "m over 560", "evidence": "measured", "source": "the two viaducts, pipeline/ameerpet/facts.py"}
+ ],
+ "guess": ["the four frames stand between the piers of the Red Line, columns in the divider and at the kerb", "even slope between the ends", "width 5.3 m, depth 1.9 m"],
+ "unknown": ["overhead wires of the track"]
+}
