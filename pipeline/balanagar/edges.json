@@ -1,0 +1,22 @@
+{
+ "_": [
+  "Read by eye on street photographs (KartaView and Mapillary, CC BY-SA 4.0, looked at only; drives in docs/research/areas/balanagar.md). Jeedimetla Main Road: a yellow and black kerb, a planted strip and a footpath of grey tiles along the west side from Balanagar to z -4850, bare earth in front of shops north of it; bare earth and bushes along the east side. Balanagar Road: a footpath of red and grey slabs under a row of trees on the north side. The road to Jagadgirigutta: bare earth with parked lorries on both sides.",
+  "guess: huts and carts stand as close as in Manikonda in front of the shops; none stands before the long walls of the factories and the wood of the IDPL estate, where the photographs show none."
+ ],
+ "seen": [
+  {"line": [[6763.1, -3544.0], [6855.0, -3946.8], [6900.3, -4156.9], [6920.7, -4290.8], [7014.7, -4836.0]], "left": 2.2},
+  {"line": [[7014.7, -4836.0], [7044.4, -4982.2], [7082.7, -5187.8], [7127.3, -5463.2]], "left": 0},
+  {"line": [[7142.7, -5476.7], [7127.0, -5399.8], [7092.4, -5192.5], [7036.9, -4902.8], [6909.6, -4145.3], [6895.5, -4089.8], [6876.6, -3992.7], [6772.9, -3544.0]], "left": 0},
+  {"line": [[7191.4, -5690.7], [7269.8, -5990.7], [7313.3, -6184.0]], "left": 0},
+  {"line": [[7321.7, -6184.0], [7273.7, -5971.6], [7200, -5690]], "left": 0},
+  {"line": [[5376.0, -3697.7], [5550.4, -3640.4], [5827.8, -3544.0]], "left": 3.0},
+  {"line": [[5809.0, -3544.0], [5520.3, -3642.1], [5376.0, -3689.0]], "left": 0}
+ ],
+ "share": {"primary": 0.05, "tertiary": 0.03},
+ "trade": {"primary": 1.4, "tertiary": 1.6},
+ "empty": {"sheet": 0.1, "plot": 0.5},
+ "clean": [
+  [[6763.1, -3544.0], [6855.0, -3946.8], [6900.3, -4156.9], [6920.7, -4290.8], [7000, -4760]],
+  [[5376.0, -3697.7], [5550.4, -3640.4], [5827.8, -3544.0]]
+ ]
+}

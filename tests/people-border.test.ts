@@ -1,20 +1,22 @@
 // Where a road leaves the map, only the rider is held back: people and dogs walk on over the border. Run: node --test tests/people-border.test.ts
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { BOUNDS } from '../src/core/geo.ts'
+import { AREAS } from '../src/core/geo.ts'
 import { Crowd, ST, type SimWorld, type Rider } from '../src/people/sim.ts'
 import { Animals, BEAST, DO } from '../src/people/animals.ts'
 import { beyond, type NetEdge } from '../src/people/net.ts'
 import { PLACE } from '../src/people/day.ts'
+/** The eastern border where these streets lie, at z = 0: other parts of the map reach farther east. */
+const EAST = Math.max(...AREAS.filter(({ box: b }) => b[1] < 0 && b[3] > 0).map(a => a.box[2]))
 
 /** One street, 7 m wide with a footpath on each side, that ends on the eastern border; the ground is unknown beyond it. */
 function street() {
-  const L = 200, x0 = BOUNDS.x1 - L, pts: [number, number, number][] = []; for (let k = 0; k <= 20; k++) pts.push([x0 + L * k / 20, 0, 0])
+  const L = 200, x0 = EAST - L, pts: [number, number, number][] = []; for (let k = 0; k <= 20; k++) pts.push([x0 + L * k / 20, 0, 0])
   const edges: NetEdge[] = [{ id: 0, a: 0, b: 1, pts, w: 7, oneway: false, cls: 'residential', len: L, cum: Float32Array.from(pts.map((_, k) => L * k / 20)), bridge: false, tunnel: false, layer: 0, lanes: 2 }]
-  const surf = (x: number, z: number) => x > BOUNDS.x1 ? -1 : Math.abs(z) < 3.5 ? 1 : Math.abs(z) < 6 ? 6 : 14
-  return { nodes: [[x0, 0, 0, 0], [BOUNDS.x1, 0, 0, 8]], edges, surf, height: (x: number) => x > BOUNDS.x1 ? -40 : 0, deck: () => -1, deckWalk: () => [0, 0, 0], under: (x: number, _y: number, z: number) => surf(x, z), push: () => false, signal: () => 0, feel: (_x: number, _z: number, _c: string, _b: boolean, out: Float32Array) => { out.fill(0); out[PLACE.ROAD] = 1; out[PLACE.OFFICE] = 1; out[PLACE.FOOD] = 1 } } as unknown as SimWorld
+  const surf = (x: number, z: number) => x > EAST ? -1 : Math.abs(z) < 3.5 ? 1 : Math.abs(z) < 6 ? 6 : 14
+  return { nodes: [[x0, 0, 0, 0], [EAST, 0, 0, 8]], edges, surf, height: (x: number) => x > EAST ? -40 : 0, deck: () => -1, deckWalk: () => [0, 0, 0], under: (x: number, _y: number, z: number) => surf(x, z), push: () => false, signal: () => 0, feel: (_x: number, _z: number, _c: string, _b: boolean, out: Float32Array) => { out.fill(0); out[PLACE.ROAD] = 1; out[PLACE.OFFICE] = 1; out[PLACE.FOOD] = 1 } } as unknown as SimWorld
 }
-const rider = (): Rider => { const x = BOUNDS.x1 - 40; return { x, y: 0, z: 0, vx: 0, vz: 0, speed: 0, heading: Math.PI / 2, crash: false, free: false, cx: x, cz: 0, fx: 1, fz: 0 } }
+const rider = (): Rider => { const x = EAST - 40; return { x, y: 0, z: 0, vx: 0, vz: 0, speed: 0, heading: Math.PI / 2, crash: false, free: false, cx: x, cz: 0, fx: 1, fz: 0 } }
 
 test('people walk out over the border and in again, nobody stops or turns there', () => {
   const c = new Crowd(street(), { max: 60, radius: 150, seed: 3 }), r = rider(), key = (i: number) => i * 1e6 + c.serial[i], from = new Map<number, number>(), still = new Map<number, number>(); let out = new Set<number>(), came = new Set<number>(), far = 0, worst = 0, low = 0, popped = 0
@@ -29,6 +31,6 @@ test('people walk out over the border and in again, nobody stops or turns there'
 })
 test('a dog at the border goes on over it and is taken away out there', () => {
   const c = new Crowd(street(), { max: 10, radius: 150, seed: 3 }), r = rider(), a = new Animals(c, 0); c.update(1 / 60, r, 13, 0); a.update(1 / 60, r, 13, 0)
-  const i = (a as any).make(BEAST.DOG, BOUNDS.x1 + 0.5, 0, 5, 0, false); a.todo[i] = DO.STAND; let far = 0, gone = -1; for (let f = 0; f < 60 * 120 && gone < 0; f++) { a.update(1 / 60, r, 13, 0); if (!a.kind[i]) gone = f / 60; else { far = Math.max(far, beyond(a.x[i], a.z[i])); assert.ok(a.y[i] > -0.5) } }
+  const i = (a as any).make(BEAST.DOG, EAST + 0.5, 0, 5, 0, false); a.todo[i] = DO.STAND; let far = 0, gone = -1; for (let f = 0; f < 60 * 120 && gone < 0; f++) { a.update(1 / 60, r, 13, 0); if (!a.kind[i]) gone = f / 60; else { far = Math.max(far, beyond(a.x[i], a.z[i])); assert.ok(a.y[i] > -0.5) } }
   assert.ok(far > 30 && far < 70, 'farthest ' + far); assert.ok(gone > 0, 'still there')
 })
