@@ -32,6 +32,14 @@
   "changes": "Looked at for facts only: floors, colours, words on boards, places and sizes of the station, the stadium and the temple. No picture is shipped"
  },
  {
+  "title": "Street photos of Yousufguda on Mapillary, 2018 to 2026",
+  "author": "Mapillary contributors",
+  "source": "https://www.mapillary.com/app/?lat=17.4365&lng=78.4265&z=15",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: colour and kind of house fronts, words on shop boards (pipeline/section/photos.py and fronts.py). No picture is shipped"
+ },
+ {
   "title": "Noto Sans Telugu, Noto Sans Devanagari, Noto Nastaliq Urdu, Overpass",
   "author": "The Noto Project Authors; Red Hat, Inc.",
   "source": "https://github.com/google/fonts",
