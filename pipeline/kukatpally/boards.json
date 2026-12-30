@@ -1,5 +1,6 @@
 {
  "_": "Read by eye on Mapillary's street photos (CC BY-SA 4.0, looked at only), each put on its house by pipeline/section/photos.py. x, z: the house, good to 3 to 8 m. Only boards whose name could be read. Telugu written from the English name. guess: shops change; those of 2018 to 2020 may have gone. The blocks along the highway carry theirs in towers.py.",
+ "struck": {"v972adb39a2": ["ment Enterprises Full Fledge"], "w355712509": ["Exide Exide"], "vdaf2e22adc": ["Lab-xray-cog"], "w355895731": ["Nitrogen Tyre, change"], "w355888702": ["Sin Medical & General Stores"], "w356190777": ["a fresh fish"], "w776418254": ["Shankar Hardi"], "w356211781": ["TVS"], "w356211805": ["TVS"], "w356211821": ["TVS"], "w356211829": ["Fresh Chicken Company Outlet"], "w355909542": ["Bajaj Bhavani Bajaj"]},
  "boards": [
   {
    "id": "w343607662",
