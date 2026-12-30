@@ -5,7 +5,7 @@ import { BALC, BLANK, BLIND, cellHash, colType, FRONT, hasPlinth, ledged, lowOf,
 import { between, eave, plinthPanel, roofs, shopsOf, special, type Shop } from './city.ts'
 import { acUnit, at01, balcony, board, frame, hex, lettered, pipes, pt, shade, taste, windowAt, type Taste } from './kit.ts'
 import { parapet, roofKit } from './roofs.ts'
-import { shop, tone } from './shops.ts'
+import { shop, sign, tone } from './shops.ts'
 import { HOUSES, inventedOf, realOf, type Lettering } from './names.ts'
 import { BOARD, smallUv } from './signs.ts'
 import { LV, MODE, type Skin } from './skin.ts'
@@ -66,6 +66,8 @@ function wall(pl: Plan, w: Wall, wi: number, t: Taste, k: Skin, m: Mesher, lod: 
     if (lod === 2) for (const r of between(pl, w, shops)) { if (r.as === 'stilt') { stilt(pl, w, t, k, m, foot, holes, r.a, r.b); parking(pl, w, t, m, r.a, r.b, gy) } else if (r.as === 'lobby') glazed(pl, w, t, k, m, foot, r.a, r.b); else k.wall(pl, w).panel(w, pl.yb, r.a, r.b, foot, pl.gh, r.as === 'wall' ? w.pat : holes) }
   } else if (w.ground === 'stilt' && w.L > 2) { if (lod === 2) stilt(pl, w, t, k, m, foot, holes); y0 = pl.gh; k0 = 1 }
   else if (w.ground === 'lobby') { if (lod === 2) lobby(pl, w, wi, t, k, m, foot, gy); y0 = pl.gh; k0 = 1 }
+  // Where boards hang: no air conditioner sticks out of them.
+  const signs = [...shops.map(s => { const [y, h] = sign(pl, s, roomOver(pl, w, wi, s)); return [s.s0, s.s1, y, y + h] }), ...hung(pl, w).map(u => { const y = upperAt(pl, u); return [u.s - u.W / 2, u.s + u.W / 2, y, y + upperHigh(u)] })]
   const cols: number[] = [], pun = !glassy(w.pat) && w.pat !== PAT.net && w.kind !== BLIND && w.L >= 1.6
   if (pun) for (let i = 0; i < w.nb; i++) { const h = cellHash(w.seed, i, 255); cols.push(w.pat === PAT.sheet ? at01(h, 0) < 0.16 ? WIN : BLANK : w.pat === PAT.big ? at01(h, 1) < st.glass && w.kind < NARROW ? WIN : BLANK : colType(w.seed, i, w.kind, bal)) }
   const bw = w.L / w.nb, lim = w.kind === FRONT ? 12 : 4.6, tier = (y: number) => lod === 2 && w.kind < NARROW ? y < lim ? 2 : y < 24 ? 1 : 0 : y < 20 ? 1 : 0, yOf = (f: number) => f ? pl.gh + (f - 1) * pl.fh : 0, hOf = (f: number) => f ? pl.fh : pl.gh
@@ -80,7 +82,7 @@ function wall(pl: Plan, w: Wall, wi: number, t: Taste, k: Skin, m: Mesher, lod: 
         const H = hOf(f), y = yOf(f), h = cellHash(w.seed, i, f); if (f === 0 && i === door) { if (lod === 2) mainDoor(m, t, sc, Math.min(1.25, bw - 0.4), H, h, gy, w.road); continue }
         if (c === BLANK || w.pat === PAT.sheet && f > 0) continue; const q = tier(y); if (q === 0 && c !== BALC) continue; windowAt(k, m, pl, w, t, c, sc, y, H, h, q, bw)
         if (c === BALC && f > 0 && D > 0.55) balcony(k, m, pl, w, t, sc, bw, y, D, h, q, H)
-        if (c === WIN && at01(h, 1) < st.clutter.ac && w.gap > 1.2 && bw > 2) { const [ww, wh, sill] = opening(st, c, bw, H), under = at01(h, 6) < 0.6 && (f > 0 || sill > 0.8); acUnit(m, under ? sc : Math.min(w.L - 0.5, sc + ww / 2 + 0.52), under ? y + sill - 0.68 : y + sill + wh * 0.3, q, h) }
+        if (c === WIN && at01(h, 1) < st.clutter.ac && w.gap > 1.2 && bw > 2) { const [ww, wh, sill] = opening(st, c, bw, H), under = at01(h, 6) < 0.6 && (f > 0 || sill > 0.8); const a = under ? sc : Math.min(w.L - 0.5, sc + ww / 2 + 0.52), v = under ? y + sill - 0.68 : y + sill + wh * 0.3; if (!signs.some(b => b[0] < a + 0.5 && b[1] > a - 0.5 && b[2] < v + 0.65 && b[3] > v - 0.05)) acUnit(m, a, v, q, h) }
       }
     }
     // One long sunshade over each floor instead of one over each window.
@@ -199,10 +201,11 @@ export function hung(pl: { lv: number }, w: { L: number; tenants: Tenant[] }): H
   }
   return out
 }
+const upperHigh = (u: Hung) => Math.min(1.25, Math.max(0.62, u.W / 4.4)), upperAt = (pl: Plan, u: Hung) => pl.gh + (u.b.up! - 1) * pl.fh - 0.12
 /** A business upstairs with a large board of its own, between the windows of its storey and those below. */
-function upperBoard(pl: Plan, w: Wall, { b, s, W }: Hung, k: Skin, m: Mesher, env: Env) {
-  const f = realOf(env.names, b.name, b.te); if (!f) return
-  const H = Math.min(1.25, Math.max(0.62, W / 4.4)), y = pl.gh + (b.up! - 1) * pl.fh - 0.12, bal = pl.st.balcony[1]
+function upperBoard(pl: Plan, w: Wall, u: Hung, k: Skin, m: Mesher, env: Env) {
+  const { b, s, W } = u, f = realOf(env.names, b.name, b.te); if (!f) return
+  const H = upperHigh(u), y = upperAt(pl, u), bal = pl.st.balcony[1]
   // In front of the rails where a balcony lies behind the board.
   let out = pl.st.pattern === 'balcony'; for (let i = Math.floor((s - W / 2) / w.bw); i * w.bw < s + W / 2 && !out; i++) out = i >= 0 && i < w.nb && !glassy(w.pat) && colType(w.seed, i, w.kind, bal) === BALC
   const z = out ? Math.max(0.14, Math.min(pl.st.balcony[0], w.gap - 0.7, w.road > 90 ? 9 : w.road + 0.2)) + 0.12 : 0.14 + proud(w); if (z > w.road + 0.4 && w.road > 0.2) return
