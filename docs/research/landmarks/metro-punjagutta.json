@@ -1,0 +1,47 @@
+{
+ "id": "metro-punjagutta",
+ "note": "Model: src/landmarks/metro-stations/punjagutta.ts with box.ts.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Middle line of the box: (7202.7, 989.0) to (7280.2, 1104.8)",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/635386187"
+  },
+  {
+   "what": "Slab under the rails, height above the sea less 560 m",
+   "value": -13.9,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 laser on the roof (pipeline/ameerpet/laser.json, facts.py)"
+  },
+  {
+   "what": "Piers A1093 to A1100",
+   "value": 8,
+   "evidence": "counted",
+   "source": "Mapillary 304699777908311, 213855453620532, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Wall in the south-east, beams, north-western end, roofed foot bridge over the whole road",
+   "value": "",
+   "evidence": "seen",
+   "source": "Mapillary 304699777908311, 213855453620532, 1237348246735000, 746765988177125, 1270643341424995, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Stairs along both footpaths",
+   "value": 8,
+   "evidence": "counted",
+   "source": "Mapillary 1827249264887029, 926553409946048, CC BY-SA 4.0, looked at only (drives of 14 July 2025 and 7 February 2026)"
+  }
+ ],
+ "guess": [
+  "places along the line +-4 m",
+  "walls of the lower floor along the road",
+  "both carriageways 10.6 m wide, 1.6 m from the middle row of columns"
+ ],
+ "unknown": [
+  "inside"
+ ]
+}
