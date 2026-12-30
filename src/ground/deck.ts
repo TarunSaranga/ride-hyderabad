@@ -316,8 +316,8 @@ export function buildDecks(decks: Deck[], under: Under[], height: (x: number, z:
       // ---- piers, caps, girders. Spans near `span`; a pier moves along if it would stand in a road.
       const span = metro ? 31 : foot ? 16 : 30, free: [number, number][] = []; let s0 = 0; for (const f of [...(d.fill ?? [])].sort((x, y) => x[0] - y[0])) { if (f[0] > s0 + 4) free.push([s0, f[0]]); s0 = Math.max(s0, f[1]) } if (s0 < r.len - 4) free.push([s0, r.len])
       if (own) for (let k = free.length - 1; k >= 0; k--) { const [f0, f1] = free[k]; if (own[1] <= f0 || own[0] >= f1) continue; free.splice(k, 1); if (own[0] > f0 + 4) free.push([f0, own[0]]); if (own[1] < f1 - 4) free.push([own[1], f1]) }
-      for (const h of stops0) for (let k = free.length - 1; k >= 0; k--) { const [f0, f1] = free[k]; if (h[1] <= f0 || h[0] >= f1) continue; free.splice(k, 1); if (h[0] > f0 + 4) free.push([f0, h[0] - 1.5]); if (h[1] < f1 - 4) free.push([h[1] + 1.5, f1]) }
-      const halt = (s: number) => stops0.some(h => Math.abs(s - h[0]) < 2 || Math.abs(s - h[1]) < 2) // the last pier stands just outside the station
+      const held = d.held ?? [] /* a landmark carries these stretches */; for (const h of [...stops0, ...held]) for (let k = free.length - 1; k >= 0; k--) { const [f0, f1] = free[k]; if (h[1] <= f0 || h[0] >= f1) continue; free.splice(k, 1); if (h[0] > f0 + 4) free.push([f0, h[0] - 1.5]); if (h[1] < f1 - 4) free.push([h[1] + 1.5, f1]) }
+      const halt = (s: number) => [...stops0, ...held].some(h => Math.abs(s - h[0]) < 2 || Math.abs(s - h[1]) < 2) // the last pier stands just outside the station
       /** No room for a pier in the middle, over a road or a lower deck: two columns beside it and a beam across. guess: the form; portal frames of this kind carry flyovers and the metro where they cross. */
       const portal = (r: Run, want: number, f0: number, f1: number, stops: number[]) => {
         const rad = metro ? 0.95 : 0.85, R = foot ? 0.4 : rad + 0.15; let best: { s: number; l: number; r: number } | null = null

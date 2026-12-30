@@ -1,0 +1,16 @@
+{
+  "id": "hitec-rail",
+  "iouGate": false,
+  "osm": [
+    "way/129208947"
+  ],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Everything",
+      "value": "See docs/research/landmarks/hitec-rail.md",
+      "evidence": "estimated",
+      "source": "docs/research/landmarks/hitec-rail.md"
+    }
+  ]
+}
