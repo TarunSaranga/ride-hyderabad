@@ -210,7 +210,7 @@ def main():
     med = cut(U([med] + pocket), solid); med = cut(med.buffer(.35, join_style='mitre').buffer(-.35, join_style='mitre'), solid); med = opened(med, .14)
     # a median has road along its sides; pieces that touch it only with an end are left over from bends
     beside = solid.buffer(.45, quad_segs=2); shapely.prepare(beside); parts_ = [m for m in flat(med) if m.area > 1.0]; keep_ = [m.boundary.intersection(beside).length > .4 * m.length for m in parts_]; c('left-over pieces of median dropped', len(parts_) - sum(keep_), [tuple(round(v) for v in m.centroid.coords[0]) for m, k in zip(parts_, keep_) if not k and m.area > 12][:12])
-    med = unary_union([m for m, k in zip(parts_, keep_) if k]).simplify(.04); wide = opened(med, .8); narrow = cut(med, wide)
+    med = unary_union([m for m, k in zip(parts_, keep_) if k]).simplify(.04); wide = opened(med, .8); wide = add(wide, opened(med.intersection(OWN.planted()), .38)) if hasattr(OWN, 'planted') else wide; narrow = cut(med, wide)      # planted(): where narrow medians too have plants
     wide = unary_union([w for w in flat(wide) if w.area > 5]); core = wide.buffer(-.2, join_style='mitre')
     med_all = layer('median', core, .1); layer('median_hard', cut(narrow.buffer(-.15, join_style='mitre'), core), .1); layer('kerb_yb', med, .04); c('medians and islands', round(med.area), 'm2')
 

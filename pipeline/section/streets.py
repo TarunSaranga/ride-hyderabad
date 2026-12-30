@@ -43,7 +43,7 @@ def main():
     for k, x, z, s in KNOWN.get('trees', []): t.plant(k, x, z, s, hand=True) or print('   no room for the', k, x, z)
     for k, a, b, step, s in KNOWN.get('rows', []):
         l = LineString([a, b])
-        for d in np.arange(1, l.length, step): x, z, _ = sample(l, d, t.rng.uniform(-.8, .8)); t.plant(k, x, z, s * t.rng.uniform(.85, 1.15), hand=True)
+        for d in np.arange(1, l.length, step): low = k in ('hedge', 'ixora', 'duranta'); x, z, h = sample(l, d, 0 if low else t.rng.uniform(-.8, .8)); t.plant(k, x, z, s * (t.rng.uniform(.95, 1.05) if low else t.rng.uniform(.85, 1.15)), h if low else None, hand=True)      # clipped hedges stand in line
     t.curbs(); t.shores(); t.wild(20261213); t.write_plants(weeds + paved, len(weeds)); c('plants')
 
 if __name__ == '__main__': main()

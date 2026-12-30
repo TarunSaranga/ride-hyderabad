@@ -57,7 +57,7 @@ for k, h in enumerate((42, 92, 92, 84)):
         **({'masts': [dict(at=[x + 30, 5779], top=round(-38 + h + 26), jib=42)]} if k in (1, 3) else {}), evidence=dict(h='estimated', floors='estimated', sides='guess', col='guess'))
 NCC = ['s-3595x5086', 's-3543x5085', 's-3565x5145', 's-3610x5146', 's-3634x5222', 's-3584x5223', 's-3606x5303', 's-3657x5320', 's-3647x5423', 's-3651x5482', 's-3687x5542', 's-3635x5543']
 ETANIA = ['s-3426x3836', 's-3378x3868', 's-3458x3891', 's-3363x3908', 's-3452x3933', 's-3368x3962', 's-3420x3977', 's-3395x4011']
-for i in NCC: T[i] = dict(name='NCC Urban One', **built(21, 66, PLAIN('#dcdad4', '#9fa3a6'), sure=('published', 'guess')))
+for i in NCC: T[i] = dict(name='NCC Urban One', **built(21, 66, PLAIN('#e6e0d2', '#8f7763'), sure=('published', 'guess'))); T[i]['evidence']['col'] = 'estimated'      # cream walls with upright brown strips: drive 10069929, picture 254
 for i in ETANIA: T[i] = dict(name='Lansum Etania', **built(20, 62, PLAIN('#e6dfd0', '#a98e74'), sure=('published', 'guess')))
 
 B = {i: dict(name=t['name'], use='office' if t['name'].startswith('Phoenix') else 'site' if t.get('state') == 'construction' else 'apartments', style='it_glass_blue' if t['name'].startswith('Phoenix') else 'site_net' if t.get('state') == 'construction' else 'apt_tower', lv=t['floors'], h=t['h']) for i, t in T.items()}
