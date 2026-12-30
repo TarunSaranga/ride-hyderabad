@@ -1,0 +1,86 @@
+{
+ "id": "pragathi-nagar",
+ "osm": [],
+ "iouGate": false,
+ "parts": [],
+ "facts": [
+  {
+   "what": "Statue of a man with his right arm raised, looking north, on a grey plinth on a painted terrace in the divider; the gilded figure is about 2.7 m high, the plinth 1.45 m, the terrace .9 m high and about 12 m long",
+   "value": "2.7 m",
+   "evidence": "estimated",
+   "source": "Mapillary 963836759381870, 1633627937680374, 2464835904030075 and 921415724035859, 12 April 2026, CC BY-SA 4.0, looked at only; against people, scooters and the railing"
+  },
+  {
+   "what": "Steel gallery behind it at 3.8 m with a stair to the south",
+   "value": "3.8 m",
+   "evidence": "estimated",
+   "source": "the same photos"
+  },
+  {
+   "what": "Elephant on a block with posters before the terrace",
+   "value": "about .95 m high",
+   "evidence": "estimated",
+   "source": "Mapillary 1633627937680374, 12 April 2026, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Second elephant at the tip of the garden north of the opening, with a mast hung with yellow flowers, flag poles and a board of a college",
+   "value": 1,
+   "evidence": "counted",
+   "source": "Mapillary 1475915044209719 and 948752830972214, 12 April 2026, CC BY-SA 4.0, looked at only; OpenStreetMap has it too"
+  },
+  {
+   "what": "Large board across the road on one steel column behind the statue: 9.3 by 5 m, lower edge 7.5 m over the lanes, a blue strip for HMT Colony and JNTU below",
+   "value": "9.3 x 5 m",
+   "evidence": "estimated",
+   "source": "Mapillary 1340009154624124 and 1475915044209719, 12 April 2026, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "A second such column before the cross street, with the shadow of its board on the lanes",
+   "value": 1,
+   "evidence": "counted",
+   "source": "Mapillary 990557133315950, 12 April 2026, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Small house of black panels and silver frames on the tip of the garden north of the middle crossing; a ring with a young peepal and a mast, and a blue board of the martyrs' memorial south of it",
+   "value": 3,
+   "evidence": "counted",
+   "source": "drive RPMHY1VSlULhTIsJAj6K3G of 12 April 2026, Mapillary, CC BY-SA 4.0, looked at only; name of the memorial from OpenStreetMap"
+  },
+  {
+   "what": "Gilded bust on a white and blue plinth under a large peepal, and a bare column of concrete further north",
+   "value": 2,
+   "evidence": "counted",
+   "source": "the same drive"
+  },
+  {
+   "what": "Carved arch across both carriageways before the lake: 6.4 m clear, 16.5 to 17 m between the inner columns, two columns .8 to .9 m wide on each side 1.8 m apart, beam 1.3 m, balustrade 1 m, about 8.7 m in all; hanging buds below the beam, curled brackets outside, creepers over the eastern pair",
+   "value": "6.4 m",
+   "evidence": "estimated",
+   "source": "Mapillary 1868400507171518, 2369850210109367, 3174442976076198 and 1222433133115067, 12 April 2026, CC BY-SA 4.0, looked at only; focal length from the lanes, good to .3 m"
+  },
+  {
+   "what": "Fences beside the lake from the arch to the causeway: corrugated sheet about 2.7 m high and chain-link about 2.6 m high on posts",
+   "value": "2.6 m",
+   "evidence": "estimated",
+   "source": "Mapillary 1426899985383352, 1868400507171518, 1663843684747899, 1618021216127444 and 925413630335740, 12 April 2026, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Gilded standing Gandhi on a plinth in the divider of Yellammabanda Road",
+   "value": 1,
+   "evidence": "counted",
+   "source": "drive x59mk4jz7q32qfx8zebg1s of 7 February 2021, Mapillary, CC BY-SA 4.0, looked at only"
+  }
+ ],
+ "guess": [
+  "whom the raised arm belongs to: nobody is named",
+  "the statue group stands 9 m further north than the photos put it, because the opening of the divider does so on the map",
+  "advertisements on the large boards are made up, no firm is copied; what stands on their southern faces",
+  "that the second column carries a board of the same size",
+  "folds, faces, carving in detail",
+  "where each kind of fence begins, to 5 m",
+  "size of the Gandhi statue and its plinth"
+ ],
+ "unknown": [
+  "OpenStreetMap has \"Three Wise Monkeys\" and \"Dancing Peacock\" in the garden: neither is on the photos of 2018 or 2026, so they are left out"
+ ]
+}

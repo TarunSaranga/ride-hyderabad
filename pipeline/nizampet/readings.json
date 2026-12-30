@@ -1,0 +1,676 @@
+{
+ "_": [
+  "Written by pipeline/nizampet/towers.py, which says where each of them comes from; `gone` may be added to by hand."
+ ],
+ "buildings": {
+  "s264x-8523": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 15,
+   "h": 45,
+   "name": "Vazhraa Prathik"
+  },
+  "s297x-8504": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 15,
+   "h": 45,
+   "name": "Vazhraa Prathik"
+  },
+  "s330x-8484": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 15,
+   "h": 45,
+   "name": "Vazhraa Prathik"
+  },
+  "s344x-8558": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 15,
+   "h": 45,
+   "name": "Vazhraa Prathik"
+  },
+  "s388x-8432": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 9,
+   "h": 28.6,
+   "name": "Vazhraa Pushpak"
+  },
+  "s423x-8419": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 8,
+   "h": 26,
+   "name": "Vazhraa Pushpak"
+  },
+  "s426x-8487": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 9,
+   "h": 27.5,
+   "name": "Vazhraa Pushpak"
+  },
+  "s459x-8473": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 9,
+   "h": 28.4,
+   "name": "Vazhraa Pushpak"
+  },
+  "s493x-8459": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 9,
+   "h": 27.8,
+   "name": "Vazhraa Pushpak"
+  },
+  "s-prathik-d": {
+   "name": "Vazhraa Prathik",
+   "use": "site",
+   "style": "site_net",
+   "lv": 15,
+   "h": 45
+  },
+  "s-prathik-e": {
+   "name": "Vazhraa Prathik",
+   "use": "site",
+   "style": "site_net",
+   "lv": 13,
+   "h": 39
+  },
+  "s-prathik-f": {
+   "name": "Vazhraa Prathik",
+   "use": "site",
+   "style": "site_net",
+   "lv": 10,
+   "h": 30
+  },
+  "s-white-1": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "col": 1,
+   "lv": 9,
+   "h": 28
+  },
+  "s-white-2": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "col": 1,
+   "lv": 9,
+   "h": 28
+  },
+  "s-courts-n": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "col": 0,
+   "lv": 9,
+   "h": 30.3
+  },
+  "s-courts-w": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "col": 0,
+   "lv": 9,
+   "h": 30.3
+  },
+  "s-courts-m": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "col": 0,
+   "lv": 9,
+   "h": 30.3
+  },
+  "s-courts-e": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "col": 0,
+   "lv": 9,
+   "h": 30.3
+  },
+  "s-courts-s": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "col": 0,
+   "lv": 9,
+   "h": 30.3
+  },
+  "s-blue-hall": {
+   "use": "shop",
+   "style": "tin_shed",
+   "col": 0,
+   "lv": 1,
+   "h": 9
+  },
+  "w865332013": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 5
+  },
+  "w355924449": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "s1280x-9721": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w355688085": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 2,
+   "name": "Bajrang Jewellers"
+  },
+  "w355688131": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 7
+  },
+  "w847485267": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2,
+   "lv": 6,
+   "h": 19
+  },
+  "w355678978": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w355678981": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 6
+  },
+  "w359272175": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 3
+  },
+  "w355679002": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 3
+  },
+  "w355679044": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 5
+  },
+  "w355679091": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 3
+  },
+  "w845709418": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "bands",
+   "col": 1,
+   "name": "Tirumala Furnitures"
+  },
+  "w845709419": {
+   "use": "hospital",
+   "style": "hospital"
+  },
+  "w845709424": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "bands",
+   "col": 1,
+   "lv": 5
+  },
+  "w356198360": {
+   "use": "shop",
+   "style": "tin_shed",
+   "lv": 1,
+   "h": 4.5
+  },
+  "w853755287": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 3,
+   "lv": 6
+  },
+  "s1544x-8524": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w355728822": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 5
+  },
+  "w355676906": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w355676777": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 1
+  },
+  "w355959730": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 0,
+   "lv": 5
+  },
+  "w847478237": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 4,
+   "lv": 6
+  },
+  "w847478236": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 7
+  },
+  "w355679073": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 6
+  },
+  "s1437x-8976": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 6
+  },
+  "s2112x-8047": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w356016054": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 4
+  },
+  "ve5e4232c2b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 6
+  },
+  "w356015723": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 3
+  }
+ },
+ "outlines": {
+  "s-prathik-d": [
+   [
+    356.6,
+    -8659.5
+   ],
+   [
+    378.5,
+    -8647.4
+   ],
+   [
+    367.4,
+    -8627.3
+   ],
+   [
+    363.0,
+    -8629.8
+   ],
+   [
+    358.1,
+    -8621.0
+   ],
+   [
+    362.5,
+    -8618.5
+   ],
+   [
+    351.4,
+    -8598.5
+   ],
+   [
+    329.5,
+    -8610.6
+   ],
+   [
+    340.6,
+    -8630.7
+   ],
+   [
+    345.0,
+    -8628.2
+   ],
+   [
+    349.9,
+    -8637.0
+   ],
+   [
+    345.5,
+    -8639.5
+   ]
+  ],
+  "s-prathik-e": [
+   [
+    403.6,
+    -8638.5
+   ],
+   [
+    425.5,
+    -8626.4
+   ],
+   [
+    414.4,
+    -8606.3
+   ],
+   [
+    410.0,
+    -8608.8
+   ],
+   [
+    405.1,
+    -8600.0
+   ],
+   [
+    409.5,
+    -8597.5
+   ],
+   [
+    398.4,
+    -8577.5
+   ],
+   [
+    376.5,
+    -8589.6
+   ],
+   [
+    387.6,
+    -8609.7
+   ],
+   [
+    392.0,
+    -8607.2
+   ],
+   [
+    396.9,
+    -8616.0
+   ],
+   [
+    392.5,
+    -8618.5
+   ]
+  ],
+  "s-prathik-f": [
+   [
+    436.7,
+    -8612.8
+   ],
+   [
+    458.5,
+    -8600.7
+   ],
+   [
+    448.2,
+    -8582.0
+   ],
+   [
+    443.8,
+    -8584.5
+   ],
+   [
+    439.3,
+    -8576.3
+   ],
+   [
+    443.7,
+    -8573.8
+   ],
+   [
+    433.3,
+    -8555.2
+   ],
+   [
+    411.5,
+    -8567.3
+   ],
+   [
+    421.8,
+    -8586.0
+   ],
+   [
+    426.2,
+    -8583.5
+   ],
+   [
+    430.7,
+    -8591.7
+   ],
+   [
+    426.3,
+    -8594.2
+   ]
+  ],
+  "s-white-1": [
+   [
+    466,
+    -8668
+   ],
+   [
+    496,
+    -8664
+   ],
+   [
+    499,
+    -8604
+   ],
+   [
+    484,
+    -8603
+   ],
+   [
+    479,
+    -8643
+   ],
+   [
+    466,
+    -8646
+   ]
+  ],
+  "s-white-2": [
+   [
+    523.7,
+    -8658.2
+   ],
+   [
+    539.2,
+    -8651.3
+   ],
+   [
+    526.5,
+    -8622.8
+   ],
+   [
+    523.8,
+    -8624.0
+   ],
+   [
+    518.2,
+    -8611.5
+   ],
+   [
+    521.0,
+    -8610.3
+   ],
+   [
+    508.3,
+    -8581.8
+   ],
+   [
+    492.8,
+    -8588.7
+   ],
+   [
+    505.5,
+    -8617.2
+   ],
+   [
+    508.2,
+    -8616.0
+   ],
+   [
+    513.8,
+    -8628.5
+   ],
+   [
+    511.0,
+    -8629.7
+   ]
+  ],
+  "s-blue-hall": [
+   [
+    460,
+    -7829
+   ],
+   [
+    524,
+    -7824
+   ],
+   [
+    520,
+    -7774
+   ],
+   [
+    457,
+    -7779
+   ]
+  ],
+  "s-courts-n": [
+   [
+    201.5,
+    -8037.8
+   ],
+   [
+    382.9,
+    -8033.1
+   ],
+   [
+    382.1,
+    -8011
+   ],
+   [
+    201.6,
+    -8013
+   ]
+  ],
+  "s-courts-w": [
+   [
+    203.3,
+    -8012.8
+   ],
+   [
+    235.6,
+    -8012.6
+   ],
+   [
+    235.3,
+    -7993.5
+   ],
+   [
+    203,
+    -7992.8
+   ]
+  ],
+  "s-courts-m": [
+   [
+    279.3,
+    -8011.4
+   ],
+   [
+    305.6,
+    -8011.7
+   ],
+   [
+    304.9,
+    -7991.9
+   ],
+   [
+    278.7,
+    -7992.2
+   ]
+  ],
+  "s-courts-e": [
+   [
+    350.8,
+    -8010.8
+   ],
+   [
+    375.7,
+    -8010.8
+   ],
+   [
+    375.1,
+    -7990.2
+   ],
+   [
+    350.2,
+    -7990.4
+   ]
+  ],
+  "s-courts-s": [
+   [
+    212.6,
+    -7992.6
+   ],
+   [
+    371.8,
+    -7989.9
+   ],
+   [
+    371,
+    -7964.8
+   ],
+   [
+    212.5,
+    -7969.7
+   ]
+  ]
+ },
+ "gone": [
+  "r5314076",
+  "s-227x-8799",
+  "s-340x-8820",
+  "s-344x-9002",
+  "v56708d6e0e",
+  "v97e13dc421",
+  "w845714172"
+ ]
+}
