@@ -11,6 +11,7 @@ M, S = 640.0, 16.0      # margin around the tiles and solver spacing, metres
 
 DRY = {122796940}     # pit beside Mindspace junction, outline unchanged since 2011; the 2026-12-13 and 2026-04-07 satellite scenes show a dark overgrown patch, not open water. Guess: plain ground
 LASER = {'Durgam Cheruvu': -1.6, 'Khajaguda Talab': -3.3, 'Malakam Cheruvu': -17.1, 'sunnam cheruvu': -.25}      # water levels from ICESat-2 (ATL13 of 2021-11, 2024-03, 2024-10 for Durgam Cheruvu: -1.82, -1.63, -1.40; ATL06 for the others). Copernicus gives -4.5, -1.5, -19.0, -1.0
+LASER |= getattr(own('facts'), 'LAKES', {})      # a new section's own: LAKES in pipeline/<area>/facts.py
 KEEP = ('Durgam Cheruvu',)      # the mapped shore agrees with the satellite (93 % of it is water) and is finer than 10 m pixels
 
 def contour(field, level, smooth=0):

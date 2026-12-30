@@ -86,6 +86,8 @@ const ROWS: Row[] = [
   ['gachibowli-stadium', 'GMC Balayogi Athletic Stadium', 'జిఎంసి బాలయోగి స్టేడియం', 'landmark', 17.4467823, 78.3432580, 'w116087827 n1310057222', 'It bears the name of G. M. C. Balayogi, a Speaker of the Lok Sabha who died in an air crash. The Afro-Asian Games of 2003 were held here.'],
   ['gopichand', 'Pullela Gopichand Badminton Academy', 'పుల్లెల గోపీచంద్ బ్యాడ్మింటన్ అకాడమీ', 'landmark', 17.4392934, 78.3487272, 'w187918702 n1985562009', 'Pullela Gopichand, who won the All England Open in 2001, founded this academy. Saina Nehwal and P. V. Sindhu trained here.'],
   ['iiit', 'IIIT Hyderabad', 'ఐఐఐటీ హైదరాబాద్', 'learning', 17.4447574, 78.3511577, 'w31355320 n349003506', 'Founded in 1998, it was the first IIIT in India run by the state and private partners together.'],
+  // Ameenpur
+  ['ameenpur-lake', 'Ameenpur Lake', 'అమీన్‌పూర్ చెరువు', 'lake', 17.5224613, 78.3423665, 'w115772000 n7901312775', 'In November 2016 it became the first lake in India to be named a Biodiversity Heritage Site.'],
 ]
 const types: Record<string,PlaceKind> = { school:'learning', metro:'station', junction:'junction', lake:'lake', park:'park', temple:'culture', food:'food', culture:'culture', bus:'landmark' }
 export const PLACES: readonly Place[] = [
