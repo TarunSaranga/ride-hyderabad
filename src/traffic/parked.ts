@@ -22,6 +22,8 @@ export class Parked {
   constructor(ctx: Ctx, s: TrafficSim, max: number) { this.ctx = ctx; this.s = s; this.max = max; this.stamp = new Int32Array(s.net.nLinks); for (const k of ['dirt', 'shoulder', 'footpath', 'path', 'plaza', 'plot', 'soil']) this.okay.add(SURF[k])
     this.reserved = reserveCurbs(Atlas.of(ctx.roads).halts.values())
   }
+  /** Roads of another area have come. */
+  grown() { const a = new Int32Array(this.s.net.nLinks); a.set(this.stamp); this.stamp = a }
   update(x: number, z: number) {
     const { net } = this.s; let news = false
     if (Math.hypot(x - this.at.x, z - this.at.z) > 22) {

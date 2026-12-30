@@ -7,7 +7,7 @@ import { wallBuffers, WallList, type Walls } from '../core/hidden.ts'
 import { open, openJson } from '../core/pack.ts'
 import { Mesher } from '../core/mesh.ts'
 import type { Levels } from '../core/levels.ts'
-import { RoadGraph } from '../core/roads.ts'
+import { RoadGraph, type RoadPiece } from '../core/roads.ts'
 import { cityBuilding, cityClutter, eave, posts } from './city.ts'
 import { leftOut } from './claims.ts'
 import type { Claim } from '../towers/claims.ts'
@@ -30,7 +30,7 @@ export interface Claims { t: 'claims'; list: Claim[] }
 /** Work on a block that is whole in this worker. The cells of one ask lie in one square of 128 m; `loan`: the room for its names. */
 export interface Ask { t: 'near' | 'close' | 'solids'; id: number; block: string; key: number; list: number[]; loan?: Loan | null }
 /** A block, whole (it stays in this worker until `drop`) or as the light mesh. */
-export interface Fetch { t: 'whole' | 'far'; block: string; files: string[]; slot: number; /** the ground under a whole block and round it */ h?: Relief | null }
+export interface Fetch { t: 'whole' | 'far'; block: string; files: string[]; slot: number; /** the ground under a whole block and round it */ h?: Relief | null; /** and the roads there */ roads?: RoadPiece }
 export interface Drop { t: 'drop'; block: string }
 export interface PartsOut { built: ReturnType<Mesher['out']>; codes: Uint16Array; /** the first so many indices throw shadows */ cast: number }
 /** Sorts the triangles so that those wide enough to throw a visible shadow come first; bars and wires have none. */
@@ -53,7 +53,7 @@ export interface Made { t: 'made'; id: number; kind: string; key: number; skin: 
 
 interface Town { city: City; h: Relief | null; /** the buildings of each cell, by its short number */ byCell: Map<number, number[]>; /** the names of each of its 64 squares */ squares: (Square | undefined)[] }
 interface Square extends Lettering { /** number of the loan its names have been drawn for */ no: number }
-const towns = new Map<string, Town>(); let scale = 0, ground: Relief | null = null, roads: RoadGraph | null = null, towers = new Set<string>(), claims: Claim[] = [], carried: BuildingRec[] = [], get: Get
+const towns = new Map<string, Town>(); let scale = 0, ground: Relief | null = null, towers = new Set<string>(), claims: Claim[] = [], carried: BuildingRec[] = [], get: Get
 /** Ground height under a point, for compound walls and steps: in the block that is being worked on. */
 const groundAt = (x: number, z: number) => ground ? heightIn(ground, x, z) : 0
 const NONE: Lettering = { real: [], at: new Map(), plates: [], cells: new Map(), houses: [0] }, env: Env = { ground: groundAt, names: NONE }
@@ -70,7 +70,7 @@ const OPEN = 85
 const shut = (pl: Plan) => pl.st.pattern !== 'open' && pl.st.pattern !== 'net' && pl.st.ground !== 'open'
 async function init(m: Init) {
   const t0 = performance.now(); get = fetcher(p => m.base + dated(p), open, openJson)
-  const [r, t, list] = await Promise.all([joined('world/roads.json', get).catch(() => null), joined('world/towers.json', get).catch(() => null), told]); if (r) { roads = new RoadGraph(); roads.load(r) }
+  const [t, list] = await Promise.all([joined('world/towers.json', get).catch(() => null), told])
   towers = towerIds(t); claims = list; carried = m.special.filter(r => r.lm); scale = m.scale
   if (m.letters) { try { const t = performance.now(), a = drawAtlas(INVENTED, SMALL, scale); postMessage({ t: 'letters', ...a, ms: performance.now() - t } satisfies Letters, [a.data.buffer] as any) } catch (e) { console.warn('[build] lettering', e) } }
   postMessage({ t: 'ready', ms: performance.now() - t0 } satisfies Ready)
@@ -91,7 +91,7 @@ async function far(m: Fetch) {
 /** The whole block. Built a quarter at a time: in between, detail that is wanted near the rider has its turn. */
 async function whole(m: Fetch) {
   const recs = await readBlock(m, get); let t0 = performance.now(), ms = 0; const gone = away(recs), city = new City(m.slot), byCell: Town['byCell'] = new Map(), cells = new Float32Array(256 * 4).fill(NaN), count = new Uint16Array(256), names = new Uint16Array(64), within: BuildingRec[][] = [], drawn: BuildingRec[] = [], parts: number[][] = [[], [], [], []]; let left = 0, n = 0
-  city.roads = roads; if (m.h) { const h = m.h; city.ground = (x, z) => heightIn(h, x, z) } city.add(recs)
+  city.roads = m.roads ? RoadGraph.of(m.roads) : null; if (m.h) { const h = m.h; city.ground = (x, z) => heightIn(h, x, z) } city.add(recs)
   // Landmarks and towers draw and collide for themselves. Their footprints stay in `city`, so neighbours still see a wall there.
   city.recs.forEach((r, k) => {
     if ((r as FileRec).rim) return; n++; if (gone(r)) { left++; return }
