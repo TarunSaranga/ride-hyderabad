@@ -39,7 +39,8 @@ export function grey(m: Mesher, ctx: Ctx) {
   parapet(m, GREY, GT - 1, GT, 0.25, 0xb3afa4, 0xa8a49a); if (fine()) on(m, GREY[0], GREY[1], () => { plaster(m, 0xaaa69b); m.box(24, GT - 1, -6, 6, 3.4, 5); m.box(8, GT - 1, -13, 3, 1.4, 2.4); tanks(m, [[30, -5], [32, -5]], GT - 1) })
 }
 /** Pakwan Grand (OpenStreetMap) and Zafrani Mandi (label of the picture) in one low house: panels, a strip of windows, a big framed square on the south-east end, green roof there. */
-export const PAK = plot([-617.3, 1324.3], [-636.2, 1310.8], 10.7), PT = 11.4
+/** Its front is level with the bank's, as on the street photos of 18 November 2020 (Mapillary 1441190992888825); 6.4 m further back, where it stood until December 2026, it closed the lane behind both. */
+export const PAK = plot([-613.6, 1319.1], [-632.5, 1305.6], 10.2), PT = 11.4
 export function pakwan(m: Mesher, ctx: Ctx) {
   const lo = low(ctx, PAK), g = ground(ctx, along(PAK[0], PAK[1], 10, 1)); walls(m, PAK, (i, L) => {
     if (i === 0) { panel(m, 0x8a8780); q(m, 0, L, 6.4, PT, 0); shops(m, 0.8, L - 0.6, lo, g, 6.4, 5.5, 31, 0x6d6a64); panel(m, 0x55575a); slab(m, 0, 0.8, lo, PT, 0, 0.25); slab(m, L - 0.6, L, lo, PT, -0.1, 0.2, 'nb'); m.glass(0x2f434b, 0.45, 0.6, 33, { spandrel: 0, rooms: ROOMS.shop }); pane(m, 1.6, L - 1.4, 7.6, 9.3, 0.05, 1.5, 7.6, 1.7); board(m, 7, 22, 9.7, 11.1, 'PAKWAN GRAND', 0x4a4c4e); board(m, 1.4, 12.5, 6.3, 7.4, 'ZAFRANI MANDI', 0x5d2a1a, 0xf6d9a0); trim(m, 0xc6cfcd); slab(m, 0.8, L - 0.6, 5.9, 6.15, 0, 2.2) }

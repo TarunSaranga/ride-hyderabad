@@ -4,7 +4,7 @@ import type { Mark, Marks, Spot } from '../../people/marks'
 /** Point s metres from A towards B and `out` metres before the front AB, as in frame.ts (which cannot be imported here). */
 const at = (a: readonly [number, number], b: readonly [number, number], s: number, out: number) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / L, z = (b[1] - a[1]) / L; return { x: a[0] + x * s - z * out, z: a[1] + z * s + x * out } }
 /** Fronts, left end first seen from the road; h = compass heading from the road to the shop. */
-const PAK = [[-617.3, 1324.3], [-636.2, 1310.8]] as const, ICICI = [[-632.8, 1305.4], [-656.3, 1288.6]] as const, SHAH = [[-673.6, 1268.2], [-716, 1229]] as const
+const PAK = [[-613.6, 1319.1], [-632.5, 1305.6]] as const, ICICI = [[-632.8, 1305.4], [-656.3, 1288.6]] as const, SHAH = [[-673.6, 1268.2], [-716, 1229]] as const
 const ROW = [[-649.6, 1199.2], [-582, 1256]] as const, NORTH = [[-745, 1108.8], [-692, 1162.7]] as const, OPT = [[-523.4, 1310.5], [-503.2, 1327.5]] as const
 const bikes = (l: readonly (readonly [number, number])[], s: number, n: number, h: number, note: string, out = 2.2): Mark => ({ ...at(l[0], l[1], s, out), h, n, gap: 0.78, hours: [9, 23], note })
 const cars = (l: readonly (readonly [number, number])[], s: number, n: number, h: number, note: string, out = 4.6): Mark => ({ ...at(l[0], l[1], s, out), h, n, gap: 2.6, hours: [9, 23], note })
