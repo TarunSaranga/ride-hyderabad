@@ -19,6 +19,7 @@
 - **378 buildings traced from the height map** (`traced.json`): place, size and height are good to a few metres, corners are not.
 - **30 shop boards** read on photos (`boards.json`) and 87 more names from open data at the place of the map.
 - **Divided roads** at their true width: Nallagandla Road 9.6 m a side with a divider of 2.6 m, planted with a clipped hedge and young peepal trees; 7.4 m a side north of z -3700. Old Bombay Road 10.2 m.
+- **Nallagandla Lake** has the water of 7 April 2026 (`WATER_DAY` in `facts.py`), with green marsh round it (`local.py`). Since August 2026 the lake is being dug out ([Telangana Tribune, 15 August 2026](https://www.telanganatribune.com/hydra-commissioner-launches-nallagandla-lake-restoration-as-farmers-donate-land-for-development/)) and it lies dry on the scene of 13 December 2026.
 - **The two lines of lattice pylons along Nallagandla Road** are not on the map (`streets.json`, `pylons`); 25 mapped lines have their towers and wires too.
 
 ## Guesses
