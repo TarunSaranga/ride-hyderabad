@@ -9,6 +9,7 @@
 | Ground | Copernicus GLO-30, fitted to the borders of HITEC City and Manikonda |
 | Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; 17 roofs by NASA's ICESat-2 laser; towers by their storeys |
 | Floors, colours, fronts, shop boards | Street photos on KartaView (CC BY-SA 4.0). Old Bombay Highway: drives 3302525 (November 2020), 4385241 (January 2022), 10119641 (October 2024), 10828969 (April 2025). Film Nagar Road: 1969633 (September 2019), 2378430 (June 2020). OU Colony: 11401545 (June 2025). Only facts were read; no picture is in the game |
+| Edges of the main roads | Street photos on Mapillary (CC BY-SA 4.0), looked at only: 179 of 22 August 2025 along the south edge of Old Bombay Highway, 28 April 2023 for the north edge east of the flyover, 15 June 2025 for Manikonda Road, and 247 pieces of road seen from above, mostly of 2020 (`pipeline/shaikpet/edges.json`) |
 | Storeys of the towers | Published figures of the builders and of property sites, checked by counting on the photos (`pipeline/shaikpet/known.py` names each) |
 | Tombs and Great Mosque | The map, the open height map and published descriptions; each fact with its source in `docs/research/landmarks/qutb-tombs.json` |
 
@@ -18,13 +19,15 @@
 
 ## Set by hand
 - **111 buildings** with floors, use and colours (`readings.json`), **69 with a front of their own** (`towers.json`): Aparna One, Harsha Sky High, Sattva Magnus and its offices, Aditya Empress Towers, Aparna Aura, the shop fronts on both sides of Old Bombay Highway, the government's flats on Film Nagar Road in their painted strips.
-- **73 shop boards** with their words as painted (`boards.json`), 100 more names from the maps at the place of the map. The other shop names are invented by the rule in CLAUDE.md.
+- **73 shop boards** with their words as painted (`boards.json`), 325 more names from open data at the place of the map. The other shop names are invented by the rule in CLAUDE.md.
 - **Three monuments** are models (`src/landmarks/qutb-tombs`): the tombs of Abdullah Qutb Shah and of Hayat Bakshi Begum, and the Great Mosque.
+- **Street edges** (`edges.json`): along Old Bombay Highway a tiled footpath with a yellow and black kerb by the old wall (x 950 to 1140), stone kerbs by the shops (x 1600 to 1840), bare earth and forecourts between them; bare earth along Film Nagar Road, the road to Jubilee Hills and Manikonda Road.
 - Telugu of the street signs and of the map screen (`streets.json`, `places.json`), written out from the English names.
 
 ## Guesses
 - Everything in the three monuments that no text or map gives: plinths, parapets, plaster colours, the storey heights of Hayat Bakshi's tomb, the height of the mosque's towers (22 m). No free photo of them could be opened while they were made.
 - Fronts and colours away from the main roads.
+- The north edge of Old Bombay Highway beside the flyover: bare earth in 2020, no photo since. It has a footpath along half its length, as the south edge has now.
 - The height map has Hayat Bakshi's tomb and the mosque 8 m further north than OpenStreetMap; the model follows OpenStreetMap, whose lanes fit its outlines.
 
 ## Still missing or out of date
