@@ -1,0 +1,149 @@
+{
+ "_": "Telugu of the street signs, written by sound from the names on OpenStreetMap; the state's own signs were not seen, the board on Gandipet Road before the Baradari has Telugu under the English. guess: which part of town an unnamed lane belongs to.",
+ "names": {
+  "Gandipet Road": [
+   "గండిపేట రోడ్డు",
+   "Gandipet Road"
+  ],
+  "Alkapur Main Road": [
+   "అల్కాపూర్ మెయిన్ రోడ్డు",
+   "Alkapur Main Road"
+  ],
+  "Road No. 25": [
+   "రోడ్డు నం. 25",
+   "Road No. 25"
+  ],
+  "Gandhamguda Road": [
+   "గంధంగూడ రోడ్డు",
+   "Gandhamguda Road"
+  ],
+  "Bairagiguda Road": [
+   "బైరాగిగూడ రోడ్డు",
+   "Bairagiguda Road"
+  ],
+  "Bay Hills Road": [
+   "బే హిల్స్ రోడ్డు",
+   "Bay Hills Road"
+  ],
+  "Caterpillar Road": [
+   "క్యాటర్‌పిల్లర్ రోడ్డు",
+   "Caterpillar Road"
+  ],
+  "Hallmark Skyrena Road": [
+   "హాల్‌మార్క్ స్కైరెనా రోడ్డు",
+   "Hallmark Skyrena Road"
+  ],
+  "Go Green Colony Road": [
+   "గో గ్రీన్ కాలనీ రోడ్డు",
+   "Go Green Colony Road"
+  ],
+  "Ibrahim Bagh Road": [
+   "ఇబ్రహీం బాగ్ రోడ్డు",
+   "Ibrahim Bagh Road"
+  ],
+  "Road No. 1": [
+   "రోడ్డు నం. 1",
+   "Road No. 1"
+  ],
+  "Road No. 24": [
+   "రోడ్డు నం. 24",
+   "Road No. 24"
+  ],
+  "Road No. 30": [
+   "రోడ్డు నం. 30",
+   "Road No. 30"
+  ]
+ },
+ "places": [
+  [
+   "నెక్నాంపూర్",
+   "Neknampur",
+   -900,
+   5700
+  ],
+  [
+   "నెక్నాంపూర్",
+   "Neknampur",
+   -900,
+   6050
+  ],
+  [
+   "నెక్నాంపూర్",
+   "Neknampur",
+   -450,
+   5550
+  ],
+  [
+   "అల్కాపూర్ టౌన్‌షిప్",
+   "Alkapur Township",
+   -1500,
+   5300
+  ],
+  [
+   "అల్కాపూర్ టౌన్‌షిప్",
+   "Alkapur Township",
+   -1450,
+   5650
+  ],
+  [
+   "నార్సింగి",
+   "Narsingi",
+   -1950,
+   5700
+  ],
+  [
+   "నార్సింగి",
+   "Narsingi",
+   -1950,
+   6250
+  ],
+  [
+   "ఇబ్రహీం బాగ్",
+   "Ibrahim Bagh",
+   -200,
+   6300
+  ],
+  [
+   "ఇబ్రహీం బాగ్",
+   "Ibrahim Bagh",
+   -550,
+   6450
+  ],
+  [
+   "ఇబ్రహీం బాగ్",
+   "Ibrahim Bagh",
+   -350,
+   6900
+  ],
+  [
+   "శివపురి",
+   "Shivapuri",
+   -950,
+   7350
+  ],
+  [
+   "బైరాగిగూడ",
+   "Bairagiguda",
+   -1200,
+   7350
+  ],
+  [
+   "గంధంగూడ",
+   "Gandhamguda",
+   -300,
+   7400
+  ],
+  [
+   "మణికొండ",
+   "Manikonda",
+   -300,
+   5250
+  ],
+  [
+   "మణికొండ",
+   "Manikonda",
+   300,
+   5250
+  ]
+ ]
+}

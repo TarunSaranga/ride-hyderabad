@@ -1,0 +1,12 @@
+{
+ "id": "neknampur-tanks",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  { "what": "Water towers of the section", "value": 12, "evidence": "counted", "source": "https://www.openstreetmap.org ways 356419102, 356511849, 356511845, 356511861, 356511857, 356526260, 356511853, 356487052, 356487055, 356487046, 356487049 and node 7236105446" },
+  { "what": "Width of the tanks", "value": [5.1, 13.9], "unit": "m", "evidence": "measured", "source": "the outlines of these ways; the one of the node is a guess" },
+  { "what": "Heights: the highest cell of the open height map of 2023 on each, and 1.5 to 3 m more, because that map lowers narrow things", "value": [8, 18], "unit": "m", "evidence": "estimated", "source": "Google Open Buildings 2.5D Temporal, CC BY 4.0" }
+ ],
+ "unknown": [ "Form and paint: all follow the common round tower of src/landmarks/water-tower.ts, no open photo shows one of them", "The wide ones may stand on columns or on the ground", "The one on the hill (way 356511857) is moved 9 m north and drawn 2.5 m narrower, because the map leads a lane through its middle" ]
+}
