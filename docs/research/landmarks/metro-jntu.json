@@ -1,0 +1,43 @@
+{
+  "id": "metro-jntu",
+  "note": "Model: src/landmarks/metro-stations/jntu.ts with rooms.ts. Kept apart from metro-stations.json, whose stations set the levels of HITEC City's part of the line.",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Middle line of the box: (557.55, -6721.35) to (695.35, -6702.45), 139 m long",
+      "value": 139,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "https://www.openstreetmap.org/way/635386173"
+    },
+    {
+      "what": "Piers A692 in the west to A701 in the east",
+      "value": 10,
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), 1125016164687290 and 471061090632213"
+    },
+    {
+      "what": "Closed rooms on square columns: south side at both ends, north side at the east end; underside 8.5 m under the platform, top 1.4 m under it",
+      "value": "8.5 / 1.4",
+      "unit": "m",
+      "evidence": "measured",
+      "source": "cameras solved on numbered piers, Mapillary (CC BY-SA 4.0), 1125016164687290 (3.6 pixels), 471061090632213 (3.0 pixels)"
+    },
+    {
+      "what": "Four stairs; gantry with a height bar and a green notice east of the station; name on the end wall in Telugu, Hindi, English and Urdu",
+      "value": "",
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), 471061090632213, 2991588027832671 (December 2019)"
+    }
+  ],
+  "guess": [
+    "rails: the viaduct climbs to the station and lies level through it, 26.5 m over the street",
+    "lengths of the stairs +-2 m",
+    "the wall behind the shops"
+  ],
+  "unknown": [
+    "how the station looks since March 2020: no daylight photo is open",
+    "lifts"
+  ]
+}

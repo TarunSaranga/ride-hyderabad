@@ -288,8 +288,9 @@ def main():
     for s in signals:                             # a signal is mapped on the approach; the junction nodes next to it carry the flag too
         for i in np.flatnonzero(np.hypot(*(XY - np.array(s)).T) < 26):
             if dg[int(i)] >= 3 and int(i) in big: nodes[int(i)][2] |= 1
+    # a radius of 3 m or less names one point, which may be a stop line between two crossings
     for q, r, why in roads_local.SIGNALS if HITEC else OWN.SIGNALS if OWN else ():
-        k = [int(i) for i in np.flatnonzero(np.hypot(*(XY - np.array(q)).T) < r) if dg[int(i)] >= 3 and int(i) in big]; c('signal', why, 'nodes', k)
+        k = [int(i) for i in np.flatnonzero(np.hypot(*(XY - np.array(q)).T) < r) if (dg[int(i)] >= 3 or r <= 3) and int(i) in big]; c('signal', why, 'nodes', k)
         for i in k: nodes[i][2] |= 1
         signals += [tuple(XY[i]) for i in k]
     save('graph', {'nodes': nodes, 'edges': E, 'signals': signals, 'crossings': crossings})

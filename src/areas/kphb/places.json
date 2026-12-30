@@ -1,0 +1,6 @@
+[
+  {"id": "jntu-metro", "name": "JNTU College metro station", "te": "జేఎన్‌టీయూ కాలేజ్ మెట్రో", "kind": "metro", "x": 626.5, "z": -6711.9, "r": 60, "src": "w635386173", "fact": "This station on the Red Line opened on 29 November 2017."},
+  {"id": "kphb-metro", "name": "KPHB Colony metro station", "te": "కేపీహెచ్‌బీ కాలనీ మెట్రో", "kind": "metro", "x": 1993.7, "z": -6173.1, "r": 60, "src": "w635386174", "fact": "This station on the Red Line opened on 29 November 2017."},
+  {"id": "jntu", "name": "JNTU Hyderabad", "te": "జేఎన్‌టీయూ హైదరాబాద్", "kind": "school", "x": 1109.0, "z": -6485.5, "r": 60, "src": "w493740300 n5742765297", "fact": "It began in 1965 as Nagarjuna Sagar Engineering College and became a university on 2 October 1972."},
+  {"id": "lulu-mall", "name": "Lulu Mall", "te": "లులు మాల్", "kind": "landmark", "x": 1020.0, "z": -5730.0, "r": 60, "src": "w880054935 n3899238750", "fact": "Lulu opened here in September 2023, after two years of rebuilding the former Manjeera Mall."}
+]
