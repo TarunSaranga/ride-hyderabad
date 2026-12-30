@@ -1,0 +1,76 @@
+{
+ "_": "Read on open street photos (Mapillary, January and February 2019, CC BY-SA 4.0, looked at only) where the height map of mid 2023 says that the same house still stands. lv: storeys counted. style and col: the nearest wall of the building kit to the colour that was seen. gone: outlines of roofs, foot bridges and stairs of the two stations, feet of the power lines' towers and two water towers, the yard of Erragadda Sub Station (an open yard on the map as a building), which are models of their own; s...: what trace.py took for houses there.",
+ "buildings": {
+  "w356261984": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356237896": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w362593149": {
+   "col": 3
+  },
+  "w793763913": {
+   "style": "apt_balcony",
+   "col": 2,
+   "use": "apartments"
+  },
+  "vbf84f8b687": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6
+  },
+  "vb4555c604d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "vb14740b351": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7
+  },
+  "w357092973": {
+   "col": 4
+  },
+  "w357093049": {
+   "col": 6
+  },
+  "vc46af014ad": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w362592886": {
+   "lv": 4,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  }
+ },
+ "gone": [
+  "s2611x-2363",
+  "s2625x-2342",
+  "vb1aca53a3e",
+  "v0b91715e2b",
+  "v15ec028024",
+  "s4169x-755",
+  "s3640x-889",
+  "s3563x-913",
+  "veaac690f69",
+  "v4f2adadae4",
+  "vdefda58ac7",
+  "vfc37074cd9",
+  "vec62d592ca",
+  "veafb29fdc2",
+  "vedbbc75697",
+  "v29b40e2718",
+  "s2794x-846",
+  "s3500x-2287",
+  "w243355835"
+ ]
+}

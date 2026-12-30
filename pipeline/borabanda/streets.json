@@ -1,0 +1,217 @@
+{
+ "_": "Telugu of the street signs: numbers and words of the roads as OpenStreetMap names them (two of its misspellings set right), written out by hand; the state's signs were not seen. guess: which part of town an unnamed lane belongs to, from the places on OpenStreetMap that carry the name.",
+ "names": {
+  "Borabanda–Allapur Road": [
+   "బోరబండ అల్లాపూర్ రోడ్డు",
+   "Borabanda–Allapur Road"
+  ],
+  "Borabanda–Moti Nagar Road": [
+   "బోరబండ మోతీ నగర్ రోడ్డు",
+   "Borabanda–Moti Nagar Road"
+  ],
+  "Moti Nagar Main Road": [
+   "మోతీ నగర్ మెయిన్ రోడ్డు",
+   "Moti Nagar Main Road"
+  ],
+  "Allapur Road": [
+   "అల్లాపూర్ రోడ్డు",
+   "Allapur Road"
+  ],
+  "Madhapur–Borabanda Road": [
+   "మాదాపూర్–బోరబండ రోడ్డు",
+   "Madhapur–Borabanda Road"
+  ],
+  "PR Nagar Road": [
+   "పీఆర్ నగర్ రోడ్డు",
+   "PR Nagar Road"
+  ],
+  "Kalyan Nagar Cross Road": [
+   "కళ్యాణ్ నగర్ క్రాస్ రోడ్డు",
+   "Kalyan Nagar Cross Road"
+  ],
+  "Sriram Nagar Road": [
+   "శ్రీరామ్ నగర్ రోడ్డు",
+   "Sriram Nagar Road"
+  ],
+  "GTS Colony Road": [
+   "జీటీఎస్ కాలనీ రోడ్డు",
+   "GTS Colony Road"
+  ],
+  "Goods Shed Road": [
+   "గూడ్స్ షెడ్ రోడ్డు",
+   "Goods Shed Road"
+  ],
+  "Road No. 10C": [
+   "రోడ్ నం. 10సీ",
+   "Road No. 10C"
+  ],
+  "Don Bosco Road": [
+   "డాన్ బాస్కో రోడ్డు",
+   "Don Bosco Road"
+  ],
+  "AG Colony Road No. 1": [
+   "ఏజీ కాలనీ రోడ్ నం. 1",
+   "AG Colony Road No. 1"
+  ],
+  "Vikaspuri Colony Road": [
+   "వికాస్‌పురి కాలనీ రోడ్డు",
+   "Vikaspuri Colony Road"
+  ],
+  "Mumbai Highway": [
+   "ముంబై హైవే",
+   "Mumbai Highway"
+  ],
+  "RK Society Road": [
+   "ఆర్‌కే సొసైటీ రోడ్డు",
+   "RK Society Road"
+  ],
+  "Borabanda Railway Station Road": [
+   "బోరబండ రైల్వే స్టేషన్ రోడ్డు",
+   "Borabanda Rly. Station Road"
+  ],
+  "Leela Hospital Road": [
+   "లీలా హాస్పిటల్ రోడ్డు",
+   "Leela Hospital Road"
+  ],
+  "Sanath Nagar Road": [
+   "సనత్ నగర్ రోడ్డు",
+   "Sanath Nagar Road"
+  ],
+  "Ghareeb Nawaz Road": [
+   "గరీబ్ నవాజ్ రోడ్డు",
+   "Ghareeb Nawaz Road"
+  ],
+  "Vengal Rao Nagar Road": [
+   "వెంగళరావు నగర్ రోడ్డు",
+   "Vengal Rao Nagar Road"
+  ],
+  "Moosapet Flyover": [
+   "మూసాపేట్ ఫ్లైఓవర్",
+   "Moosapet Flyover"
+  ],
+  "Swaraj Nagar Main Road": [
+   "స్వరాజ్ నగర్ మెయిన్ రోడ్డు",
+   "Swaraj Nagar Main Road"
+  ],
+  "Shivaji Nagar Main Road": [
+   "శివాజీ నగర్ మెయిన్ రోడ్డు",
+   "Shivaji Nagar Main Road"
+  ],
+  "Bada Chilla Road": [
+   "బడా చిల్లా రోడ్డు",
+   "Bada Chilla Road"
+  ],
+  "Rajeev Nagar Road No. 2": [
+   "రాజీవ్ నగర్ రోడ్ నం. 2",
+   "Rajeev Nagar Road No. 2"
+  ],
+  "Siddhartha Nagar Road No. 1": [
+   "సిద్ధార్థ నగర్ రోడ్ నం. 1",
+   "Siddhartha Nagar Road No. 1"
+  ],
+  "Siddhartha Nagar Road No. 2": [
+   "సిద్ధార్థ నగర్ రోడ్ నం. 2",
+   "Siddhartha Nagar Road No. 2"
+  ],
+  "Function Hall Lane": [
+   "ఫంక్షన్ హాల్ లేన్",
+   "Function Hall Lane"
+  ],
+  "Cross Road 6": [
+   "క్రాస్ రోడ్ 6",
+   "Cross Road 6"
+  ]
+ },
+ "places": [
+  [
+   "మోతీ నగర్",
+   "Moti Nagar",
+   4250,
+   -1900
+  ],
+  [
+   "మోతీ నగర్",
+   "Moti Nagar",
+   4450,
+   -1600
+  ],
+  [
+   "బోరబండ",
+   "Borabanda",
+   3450,
+   -1750
+  ],
+  [
+   "బోరబండ",
+   "Borabanda",
+   2900,
+   -1750
+  ],
+  [
+   "బోరబండ",
+   "Borabanda",
+   3350,
+   -1350
+  ],
+  [
+   "అల్లాపూర్",
+   "Allapur",
+   3300,
+   -2130
+  ],
+  [
+   "ఎర్రగడ్డ",
+   "Erragadda",
+   5200,
+   -2050
+  ],
+  [
+   "ఎర్రగడ్డ",
+   "Erragadda",
+   5250,
+   -1050
+  ],
+  [
+   "రాజీవ్ నగర్",
+   "Rajeev Nagar",
+   3050,
+   -880
+  ],
+  [
+   "శ్రీరామ్ నగర్",
+   "Sriram Nagar",
+   4300,
+   -1200
+  ],
+  [
+   "కార్మిక నగర్",
+   "Karmika Nagar",
+   3850,
+   -850
+  ],
+  [
+   "వికాస్‌పురి",
+   "Vikaspuri",
+   5120,
+   -1230
+  ],
+  [
+   "ఏజీ కాలనీ",
+   "AG Colony",
+   5080,
+   -850
+  ],
+  [
+   "జీటీఎస్ కాలనీ",
+   "GTS Colony",
+   4750,
+   -820
+  ],
+  [
+   "కబీర్ నగర్",
+   "Kabeer Nagar",
+   4150,
+   -2300
+  ]
+ ]
+}
