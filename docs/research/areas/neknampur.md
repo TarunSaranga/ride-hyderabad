@@ -1,6 +1,6 @@
 # Neknampur, Ibrahim Bagh and Bairagiguda
 
-7.7 km² west of Golconda and south of Manikonda: x -2230 to 768, z 5120 to 7680. 4,853 buildings, Gandipet Road with the bridge over the Musi, both halves of Neknampur Lake, Alkapur Township's south, Vasavi College, the two monuments of Ibrahim Bagh and the villages of Neknampur, Bairagiguda and Gandhamguda. Neighbours: Manikonda, Narsingi, Golconda. Made by the common steps ([NEW-AREA.md](../../NEW-AREA.md)) and the files in `pipeline/neknampur/`.
+7.7 km² west of Golconda and south of Manikonda: x -2230 to 768, z 5120 to 7680. 4,850 buildings, Gandipet Road with the bridge over the Musi, both halves of Neknampur Lake, Alkapur Township's south, Vasavi College, the two monuments of Ibrahim Bagh and the villages of Neknampur, Bairagiguda and Gandhamguda. Neighbours: Manikonda, Narsingi, Golconda. Made by the common steps ([NEW-AREA.md](../../NEW-AREA.md)) and the files in `pipeline/neknampur/`.
 
 Grounds of the army lie on both sides of Gandipet Road. They are built from the open map alone, plainly, and nothing was looked up about them. The road shows a red wall and fences of posts there; gates and signs are left out on purpose.
 
