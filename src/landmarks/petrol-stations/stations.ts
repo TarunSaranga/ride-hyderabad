@@ -2,7 +2,7 @@
 // Company names stand where the map has them, in plain lettering; colours of the bands by eye, no logos.
 // Heights, island and pump numbers, offices, boards: guess, by the usual Indian forecourt, except where `src` names a source.
 export type P = readonly [number, number]
-export type Brand = 'HP' | 'IOC' | 'BP' | 'ESSAR' | 'SUPERGAS'
+export type Brand = 'HP' | 'IOC' | 'BP' | 'ESSAR' | 'SUPERGAS' | 'RELIANCE' | 'ESSAY'
 export interface Office { /** middle, along the front and towards the road */ u: number; v: number; w: number; d: number }
 export interface Station {
   id: string; brand: Brand; /** middle of the canopy */ x: number; z: number; /** compass direction the front looks to: the road */ f: number
@@ -114,6 +114,16 @@ export const GROUPS: readonly { id: string; name: string; at: P; r: number; list
     { id: 'n2817379324', brand: 'HP', x: 5967.5, z: 6279, f: 32, L: 12, W: 18, rows: 2, isl: 9, pumps: 1, slab: [9, 14, 12], board: [5977.4, 6269.7], air: [5968.5, 6291], src: 'node 2817379324 and its lane loop; roof of 14 by 27 m in the height map of 2023; guess: canopy, board, pumps' }] },
   { id: 'fuel-kishan-bagh', name: 'Supergas station on Hyderguda Road', at: [5771.8, 8438.5], r: 24, list: [
     { id: 'vcade6fa067', brand: 'SUPERGAS', x: 5771.8, z: 8438.5, f: 206, L: 9, W: 8, rows: 1, isl: 6, pumps: 1, slab: [10, 9, 6], board: [5763.2, 8444.2], air: [5777.5, 8433], src: 'canopy and tall green board on KartaView drive 2378430, photos 610 to 613 (12 June 2020), place from their rays, +-3 m; outline cade6fa0' }] },
+  { id: 'fuel-zoo-road', name: 'Petrol stations on Zoo Park Road', at: [7278, 10110], r: 246, list: [
+    { id: 'v1ecd9bc665', brand: 'HP', x: 7338.7, z: 9895.4, f: 286, L: 32.7, W: 10.1, rows: 1, segs: 2, isl: 9, pumps: 2, office: { u: 1, v: -8.9, w: 14, d: 4 }, slab: [19, 10, 14], board: [7327.5, 9915.5], air: [7347, 9877.5], src: 'outline v1ecd9bc665 is the canopy (7.9 m in the height map); blue and white roof with a red step, "...PETROLEUM C..." on the wall, rack of yellow cylinders on Mapillary 151261803608923 and 799174574357718 (10 January 2016); guess: islands, board' },
+    { id: 'v30dbf5b301', brand: 'IOC', x: 7217.7, z: 10324.2, f: 282.6, L: 8.5, W: 22.4, rows: 1, segs: 2, isl: 7, pumps: 1, office: { u: 9, v: -9.5, w: 7, d: 4.5 }, slab: [11, 16, 13], board: [7199.3, 10337], air: [7224, 10335.5], src: 'outline v30dbf5b301 is the canopy; orange roof on Mapillary 507202750645289 (10 January 2016); guess: islands, office, board' }] },
+  { id: 'fuel-bahadurpura', name: 'Petrol stations at Bahadurpura', at: [7595, 9080], r: 380, list: [
+    { id: 'v768f8e4ac6', brand: 'HP', x: 7697.6, z: 8735.5, f: 284.5, L: 11.2, W: 15.2, rows: 2, isl: 7.5, pumps: 1, office: { u: 1, v: -13, w: 11, d: 5 }, slab: [13, 12, 16], board: [7684.6, 8749], air: [7704.5, 8746.5], src: 'way 1597227686 and outline v768f8e4ac6, the canopy; blue and white roof, red and white office behind it on Mapillary 460647711863227 (10 January 2016); the node 14517849939 80 m further on, under the flyover, is taken for the same station; guess: islands, board' },
+    { id: 'va0d399c4f3', brand: 'ESSAY', x: 7493.7, z: 9423.1, f: 284.9, L: 7.8, W: 6.2, rows: 1, isl: 5, pumps: 1, slab: [10, 11, 8], board: [7488.4, 9415.6], air: [7499, 9429], src: 'outline va0d399c4f3 (4.7 m in the height map); "ESSAY PETROLEUM", "AUTO LPG STATION" and a dark blue canopy on Mapillary 860744491177512 (10 January 2016); guess: size of the canopy, board' }] },
+  { id: 'fuel-upperpally', name: 'Indian Oil station on the Inner Ring Road', at: [4261.3, 8962.5], r: 32, list: [
+    { id: 'v594c7ec7c5', brand: 'IOC', x: 4261.3, z: 8962.5, f: 135, L: 30.8, W: 9.5, rows: 1, segs: 2, isl: 11, pumps: 2, slab: [17, 9, 9], board: [4246.5, 8984.5], air: [4277, 8947.5], src: 'outline v594c7ec7c5 is the canopy; faded orange edge with IndianOil on it, four columns, tall white board at its western end on Mapillary 304345491246750 (13 June 2020); guess: islands' }] },
+  { id: 'fuel-ring-road-west', name: 'Reliance station on the Inner Ring Road', at: [3554.7, 9780.9], r: 32, list: [
+    { id: 'w903250432', brand: 'RELIANCE', x: 3554.7, z: 9780.9, f: 104.7, L: 10.7, W: 24, rows: 1, segs: 2, isl: 7.5, pumps: 1, median: [3556, 9781.2], board: [3568.3, 9785.5], src: 'way 903250432, "Reliance petrol bunk - Fidalis fuel point", with its lanes; canopy of 7.3 m in the height map; guess: colours by the company\'s usual ones, islands, board' }] },
   { id: 'fuel-nizampet-east', name: 'Petrol stations on Nizampet Road', at: [-284, -8809], r: 85, list: [
     { id: 's-340x-8820', brand: 'HP', x: -340.6, z: -8820.3, f: 12.6, L: 11.4, W: 19.7, rows: 1, segs: 2, isl: 7, pumps: 1, slab: [7, 20, 14], board: [-339.5, -8836.5], air: [-345.6, -8808.6], src: 'way 355676697 and its lane loop; canopy in the height map of 2023 (7.7 m); guess: board, pumps' },
     { id: 's-227x-8799', brand: 'ESSAR', x: -227.7, z: -8798.4, f: 215.6, L: 18.9, W: 13.3, rows: 2, isl: 8, pumps: 1, slab: [12, 16, 10], board: [-238.2, -8782.6], air: [-241, -8793], src: 'way 357300789 and its lane loop; canopy in the height map of 2023 (6.7 m); guess: board, pumps' }] },
@@ -128,6 +138,8 @@ export const BRAND: Record<Brand, { name: string; main: number; second: number; 
   BP: { name: 'BHARAT PETROLEUM', main: 0xf2c31b, second: 0x1a5ba6, ink: 0x173f7d },
   ESSAR: { name: 'ESSAR', main: 0xc92a2f, second: 0xdcdedd, ink: 0xf2f3f3 },
   SUPERGAS: { name: 'SUPERGAS', main: 0x17594d, second: 0xf0b323, ink: 0xf2f3f3 },
+  ESSAY: { name: 'ESSAY PETROLEUM', main: 0x24408c, second: 0xc4342f, ink: 0xf2f3f3 },
+  RELIANCE: { name: 'RELIANCE', main: 0x22428c, second: 0xc8a13a, ink: 0xf2f3f3 },
 }
 /** World place of a point of a station: u along the front (to the right for one who looks at it), v towards the road. */
 export const spot = (s: Station, u: number, v: number): [number, number] => { const a = s.f * Math.PI / 180, sx = Math.sin(a), sz = -Math.cos(a); return [s.x + sz * u + sx * v, s.z - sx * u + sz * v] }

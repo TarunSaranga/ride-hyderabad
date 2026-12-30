@@ -9,6 +9,7 @@ import { esi } from './esi'
 import { hitec } from './hitec'
 import { jntu } from './jntu'
 import { kphb } from './kphb'
+import { khairatabad } from './khairatabad'
 import { kukatpally } from './kukatpally'
 import { madhapur } from './madhapur'
 import { madhura } from './madhura'
@@ -20,4 +21,4 @@ import { road5 } from './road5'
 import { srnagar } from './srnagar'
 import { yusufguda } from './yusufguda'
 /** From W to E along the Blue Line, then the Red Line. */
-export const ALL = [raidurg, hitec, durgam, madhapur, peddamma, checkpost, road5, yusufguda, madhura, ameerpetBlue, begumpet, jntu, kphb, kukatpally, balanagar, moosapet, bharat, erragadda, esi, srnagar, ameerpet, punjagutta]
+export const ALL = [raidurg, hitec, durgam, madhapur, peddamma, checkpost, road5, yusufguda, madhura, ameerpetBlue, begumpet, jntu, kphb, kukatpally, balanagar, moosapet, bharat, erragadda, esi, srnagar, ameerpet, punjagutta, khairatabad]

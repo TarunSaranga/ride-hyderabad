@@ -170,8 +170,8 @@ export function groundMaterials(ctx: Ctx): GroundMats {
     const damp = T(float(0)).toVar()
     if (wear && !deck) If(P.y.lessThan(u.lakeY.add(0.8)).and(P.x.greaterThan(u.lake.x)).and(P.z.greaterThan(u.lake.y)).and(P.x.lessThan(u.lake.z)).and(P.z.lessThan(u.lake.w)).and(id.greaterThan(3.5)), () => {
       const h = T(P.y.sub(u.lakeY).add(n0.x.sub(0.5).mul(0.22)).add(n1.y.sub(0.5).mul(0.16)).add(n2.x.sub(0.5).mul(0.05))).toVar(), soft = id.lessThan(5.5).or(id.greaterThan(13.5).and(id.lessThan(17.5)))
-      const mud = T(smoothstep(0.42, 0.16, h).mul(soft.select(0.88, 0))).toVar(), tone = T(hgt.mul(0.5).add(0.6).add(n1.z.sub(0.5).mul(0.5))).toVar()
-      col.assign(mix(col, vec3(0.088, 0.061, 0.041).mul(tone), mud)); damp.assign(smoothstep(0.34, 0.05, h).mul(0.62))
+      const bed = smoothstep(-4.4, -3.4, h) /* deeper than any bed (3 m): low ground behind a dam, inside the box of the lake */, mud = T(smoothstep(0.42, 0.16, h).mul(bed).mul(soft.select(0.88, 0))).toVar(), tone = T(hgt.mul(0.5).add(0.6).add(n1.z.sub(0.5).mul(0.5))).toVar()
+      col.assign(mix(col, vec3(0.088, 0.061, 0.041).mul(tone), mud)); damp.assign(smoothstep(0.34, 0.05, h).mul(bed).mul(0.62))
       // The line itself: rotting leaves with paler scum, in stretches.
       const lt = T(h.sub(0.1).div(0.05)).toVar(), lie = T(exp(lt.mul(lt).negate()).mul(smoothstep(0.42, 0.6, n0.y.mul(0.65).add(n1.x.mul(0.35))))).toVar()
       If(lie.greaterThan(0.03).and(dist.lessThan(60)), () => {

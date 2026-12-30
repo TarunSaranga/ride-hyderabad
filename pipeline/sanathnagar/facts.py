@@ -32,14 +32,15 @@ def ground():
 
 # Height of the rails. Main line: Moosapet's end, then the laser on the stones on five days (2020 to 2023) with .3 m for the rails, then Ameerpet's beginning. The branch to Ferozguda stays high on a bank and crosses the low land
 # on bridges: laser on its long bridge (2021) and on its stones (2019, 2022, 2025). guess: its last 400 m, as high over Balanagar Main Road as the height gauges there allow
-RAIL = [((5376.5, -2635.8), -15.3), ((5549, -2623), -16.45), ((5660, -2614), -17.1), ((6020, -2592), -18.05), ((6108, -2580), -18.4), ((6509, -2556), -19.1), ((7172, -1747), -24.8), ((7177, -1790), -24.75), ((7394, -768.5), -31.1)]
-RAIL.sort(key=lambda q: (q[0][0] > 7100, q[0][0] if q[0][0] <= 7100 else q[0][1]))
-RAIL_ZONE = [[(5376.5, -2800), (6665, -2800), (6665, -2604), (6560, -2604), (6560, -2558.6), (6600, -2559), (6640, -2561), (6700, -2572), (6760, -2580), (6850, -2560), (7050, -2400), (7180, -2200), (7250, -1800), (7450, -768.5), (7000, -768.5), (7000, -2200), (6800, -2450), (6560, -2500), (6560, -2000), (5376.5, -2000)]]
-RAIL_YARD, RAIL_RISE, RAIL_ISLANDS = 45., True, True      # the sidings to the sheds of Erragadda climb with the land (laser on their stones, 4 February 2021)
-RAIL_BRIDGES = [((7298, -1058), (7292, -1083), 12.)]
-RAIL_ALSO = {'branch': dict(rail=[((6560, -2570), -19.15), ((6804, -2669), -19.4), ((7162, -2791), -19.95), ((7386, -2725), -19.75), ((7652, -2655), -19.25), ((7807, -2659), -19.3), ((8127, -2834), -17.6), ((8191, -2940), -17.3)],
-                            zone=[[(6560.5, -2604), (6560.5, -2559), (6600, -2559.5), (6640, -2561.5), (6700, -2573), (6760, -2581), (6900, -2600), (8191.5, -2500), (8191.5, -3000), (6700, -3000), (6700, -2604)]],
-                            bridges=[((7026, -2801), (7181, -2783), 19.)])}
+_MAIN = [((5376.5, -2635.8), -15.3), ((5549, -2623), -16.45), ((5660, -2614), -17.1), ((6020, -2592), -18.05), ((6108, -2580), -18.4), ((6509, -2556), -19.1), ((7172, -1747), -24.8), ((7177, -1790), -24.75), ((7394, -768.5), -31.1)]
+_MAIN.sort(key=lambda q: (q[0][0] > 7100, q[0][0] if q[0][0] <= 7100 else q[0][1]))
+_ZONE = [[(5376.5, -2800), (6665, -2800), (6665, -2604), (6560, -2604), (6560, -2558.6), (6600, -2559), (6640, -2561), (6700, -2572), (6760, -2580), (6850, -2560), (7050, -2400), (7180, -2200), (7250, -1800), (7450, -768.5), (7000, -768.5), (7000, -2200), (6800, -2450), (6560, -2500), (6560, -2000), (5376.5, -2000)]]
+RAILS = [
+    dict(name='sanathnagar-rail', RAIL=_MAIN, RAIL_ZONE=_ZONE, RAIL_YARD=45., RAIL_RISE=True, RAIL_ISLANDS=True,      # the sidings to the sheds of Erragadda climb with the land (laser on their stones, 4 February 2021)
+         RAIL_BRIDGES=[((7298, -1058), (7292, -1083), 12.)]),
+    dict(name='sanathnagar-branch', RAIL=[((6560, -2570), -19.15), ((6804, -2669), -19.4), ((7162, -2791), -19.95), ((7386, -2725), -19.75), ((7652, -2655), -19.25), ((7807, -2659), -19.3), ((8127, -2834), -17.6), ((8191, -2940), -17.3)],
+         RAIL_ZONE=[[(6560.5, -2604), (6560.5, -2559), (6600, -2559.5), (6640, -2561.5), (6700, -2573), (6760, -2581), (6900, -2600), (8191.5, -2500), (8191.5, -3000), (6700, -3000), (6700, -2604)]],
+         RAIL_BRIDGES=[((7026, -2801), (7181, -2783), 19.)])]
 
 SPELL = {'Balanagar - Moosapet Y Junction Road': BALANAGAR, 'Moosapet Y Junction - Balanagar Road': BALANAGAR, 'PALM Road - Balanagar Road': BALANAGAR, 'FatehNagar-BalaNagar Road': FATEH, 'Sanath Nagar Road': NH65, 'Mumbai Highway · NH 65': NH65,
          'Bharata Nagar Slum': 'Bharat Nagar Colony Road', 'Esae Digitronics Rd': '', 'SRT, Ward 100 Sanath Nagar': 'SRT Colony Road', 'Prasant Nagar Colony Road': 'Prashant Nagar Colony Road', 'Vikaspuri Colony': 'Vikaspuri Colony Road', 'KLNY Rythu Market Road': 'Rythu Bazaar Road',
@@ -189,6 +190,6 @@ def hold(E, goal, wr, near):
     """The yard of Sanat Nagar station is level across: the laser met the stones of ten tracks within .6 m of each other (3 December 2023, 4 February 2021). The radar map lies 1 to 2 m higher there."""
     import geo, numpy as np, shapely
     from section import rail
-    R = rail.Rails(rail.lines(geo.own('facts'))[0][1]); T = [t for t in rail.tracks(rail.region(geo.own('facts'))) if t.bounds[2] < 6700 or t is R.line]
+    main = rail.lines(geo.own('facts'))[0]; R = rail.Rails(main); T = [t for t in rail.tracks(rail.region(main)) if t.bounds[2] < 6700 or t is R.line]
     yard = shapely.union_all([t.intersection(R.line.buffer(78)) for t in T] + [R.line.intersection(shapely.box(5376, -2700, 6560, -2500))]).buffer(12).buffer(-6).intersection(shapely.box(5376, -2700, 6640, -2556))
     X, Z = np.meshgrid(geo.TX0 + np.arange(geo.NX) * geo.STEP, geo.TZ0 + np.arange(geo.NZ) * geo.STEP); k = shapely.contains_xy(yard, X, Z) & (near > 1.5) & (wr < 1e6); goal[k] = R.height(X[k], Z[k]) - .8; wr[k] = 2e4

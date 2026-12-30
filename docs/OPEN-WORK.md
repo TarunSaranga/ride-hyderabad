@@ -82,7 +82,6 @@ The automatic check leaves it out by name (`.github/workflows/check.yml`). Whoev
 - No road is narrowed any more so far that one has to ride beside it (`round` in the same scan). `tests/ride-scan.test.ts` keeps it that way and names the place when a new one comes up. How the nine places of December were put right stands in the dossiers of Vega, CR Rao, the offices at the flyover, Mindspace, Nexity and the tech park, and in `pipeline/hitec_lanes.py`.
 - The service lane before the tech park ends 3 m before the pier of gate 1, as on the street photos. Its real way in lies just behind that pier (17.4358, 78.3825); it needs a dropped kerb, so a new bake of that ground.
 - The flyover at Malaysian Township is 7.8 m wide on Khanamet's side and 9.7 m on KPHB's. `HYD_AREA=kphb … give_way.py` gives both the same width; after that Khanamet's ground has to be baked from `polys`, or kerbs stand in the lane.
-- At some joints of flyovers a barrier swings up to 4 m into the lane: `src/ground/deck.ts` measures the distance to the other direction from the nearest deck, and at a joint that is the next part of the same one. Decks marked `full` measure it right. Taking `|| !d.full` out there does it for all: 18 of these spots go (Shilpa Layout, PJR, Malaysian Township, the cable bridge), 12 slighter ones come. Each of them needs a look and a run of `tests/ride-scan.test.ts`.
 - More notes for some places: `docs/handover/`.
 
 ## Behaviour

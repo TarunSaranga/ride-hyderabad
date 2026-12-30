@@ -1,0 +1,306 @@
+{
+ "_": "Names of the map screen. Places: OpenStreetMap (src). Quarters: TGSRTC's bus stops and OpenStreetMap. Telugu: written from the English name, not checked by a reader.",
+ "places": [
+  {
+   "id": "zoo-gate",
+   "name": "Nehru Zoological Park",
+   "te": "నెహ్రూ జంతు ప్రదర్శనశాల",
+   "kind": "park",
+   "x": 7273,
+   "z": 9652,
+   "r": 60,
+   "src": "w27937605"
+  },
+  {
+   "id": "mir-alam-tank",
+   "name": "Mir Alam Tank",
+   "te": "మీర్ ఆలం ట్యాంక్",
+   "kind": "lake",
+   "x": 5950,
+   "z": 10350,
+   "r": 420,
+   "src": "OpenStreetMap"
+  },
+  {
+   "id": "mir-alam-dam",
+   "name": "Dam of Mir Alam Tank",
+   "te": "మీర్ ఆలం ట్యాంక్ ఆనకట్ట",
+   "kind": "seen",
+   "x": 6890,
+   "z": 10330,
+   "r": 60,
+   "src": "OpenStreetMap: shoreline"
+  },
+  {
+   "id": "nfdb-fish",
+   "name": "National Fisheries Development Board",
+   "te": "జాతీయ మత్స్య అభివృద్ధి మండలి",
+   "kind": "office",
+   "x": 3996,
+   "z": 10654,
+   "r": 40,
+   "src": "w358108314"
+  },
+  {
+   "id": "mantra-mall",
+   "name": "Mantra Mall (Cinépolis)",
+   "te": "మంత్ర మాల్",
+   "kind": "mall",
+   "x": 4011,
+   "z": 9348,
+   "r": 50,
+   "src": "w1122014051"
+  },
+  {
+   "id": "singos-tank",
+   "name": "Singos Tank",
+   "te": "సింగోస్ చెరువు",
+   "kind": "lake",
+   "x": 7100,
+   "z": 9250,
+   "r": 60,
+   "src": "OpenStreetMap"
+  },
+  {
+   "id": "kala-hanuman-mandir",
+   "name": "Kala Hanuman Mandir",
+   "te": "కాలా హనుమాన్ మందిరం",
+   "kind": "temple",
+   "x": 4643,
+   "z": 8891,
+   "r": 15,
+   "src": "n8389339489"
+  },
+  {
+   "id": "laccones",
+   "name": "LaCONES",
+   "te": "లాకోన్స్",
+   "kind": "office",
+   "x": 4752,
+   "z": 8908,
+   "r": 40,
+   "src": "OpenStreetMap"
+  },
+  {
+   "id": "bahadurpura-police",
+   "name": "Bahadurpura Police Station",
+   "te": "బహదూర్‌పురా పోలీస్ స్టేషన్",
+   "kind": "office",
+   "x": 7685,
+   "z": 8790,
+   "r": 20,
+   "src": "n14517517274"
+  },
+  {
+   "id": "jamia-masjid-ramnaspura",
+   "name": "Jamia Masjid Ramnaspura",
+   "te": "జామియా మసీదు రామ్నాస్‌పురా",
+   "kind": "mosque",
+   "x": 7687,
+   "z": 9570,
+   "r": 14,
+   "src": "w1596829504"
+  },
+  {
+   "id": "masjid-noor",
+   "name": "Masjid Noor",
+   "te": "మసీదు నూర్",
+   "kind": "mosque",
+   "x": 7862,
+   "z": 9490,
+   "r": 14,
+   "src": "w1597167288"
+  },
+  {
+   "id": "jamia-masjid-chanda-bibi",
+   "name": "Jamia Masjid Chanda Bibi",
+   "te": "జామియా మసీదు చాంద్ బీబీ",
+   "kind": "mosque",
+   "x": 8056,
+   "z": 8953,
+   "r": 14,
+   "src": "w1597204950"
+  },
+  {
+   "id": "quli-qutub-polytechnic",
+   "name": "Quli Qutub Shah Polytechnic",
+   "te": "కులీ కుతుబ్ షా పాలిటెక్నిక్",
+   "kind": "school",
+   "x": 7865,
+   "z": 9578,
+   "r": 40,
+   "src": "w1597167289"
+  },
+  {
+   "id": "asian-grammar-school",
+   "name": "Asian Grammar High School",
+   "te": "ఏషియన్ గ్రామర్ హై స్కూల్",
+   "kind": "school",
+   "x": 7668,
+   "z": 9098,
+   "r": 25,
+   "src": "w1597203145"
+  },
+  {
+   "id": "progress-global-school",
+   "name": "The Progress Global High School",
+   "te": "ది ప్రోగ్రెస్ గ్లోబల్ హై స్కూల్",
+   "kind": "school",
+   "x": 8135,
+   "z": 9233,
+   "r": 25,
+   "src": "w1597167290"
+  },
+  {
+   "id": "khaja-function-hall",
+   "name": "Khaja Function Hall",
+   "te": "ఖాజా ఫంక్షన్ హాల్",
+   "kind": "culture",
+   "x": 7817,
+   "z": 9471,
+   "r": 20,
+   "src": "w1596829505"
+  },
+  {
+   "id": "taibah-function-hall",
+   "name": "Taibah Function Hall",
+   "te": "తైబా ఫంక్షన్ హాల్",
+   "kind": "culture",
+   "x": 8151,
+   "z": 9149,
+   "r": 20,
+   "src": "w1597167291"
+  },
+  {
+   "id": "ib-palace",
+   "name": "IB Palace",
+   "te": "ఐబీ ప్యాలెస్",
+   "kind": "culture",
+   "x": 3427,
+   "z": 10205,
+   "r": 30,
+   "src": "w358818357"
+  },
+  {
+   "id": "human-touch-hospital",
+   "name": "Human Touch Hospital",
+   "te": "హ్యూమన్ టచ్ హాస్పిటల్",
+   "kind": "hospital",
+   "x": 3725,
+   "z": 9416,
+   "r": 20,
+   "src": "n6549197557"
+  },
+  {
+   "id": "fatima-hospital",
+   "name": "Fatima Hospital",
+   "te": "ఫాతిమా హాస్పిటల్",
+   "kind": "hospital",
+   "x": 8076,
+   "z": 10310,
+   "r": 15,
+   "src": "n6549133126"
+  },
+  {
+   "id": "bahadurpura-x",
+   "name": "Bahadurpura Crossroads",
+   "te": "బహదూర్‌పురా చౌరస్తా",
+   "kind": "junction",
+   "x": 7605,
+   "z": 9060,
+   "r": 45,
+   "src": "TGSRTC; signals: Mapillary, August 2017"
+  }
+ ],
+ "areas": [
+  {
+   "name": "Upperpally",
+   "te": "ఉప్పర్‌పల్లి",
+   "x": 4179,
+   "z": 9110
+  },
+  {
+   "name": "Dairy Farm",
+   "te": "డెయిరీ ఫామ్",
+   "x": 3476,
+   "z": 10187
+  },
+  {
+   "name": "Bahadurpura",
+   "te": "బహదూర్‌పురా",
+   "x": 7647,
+   "z": 9075
+  },
+  {
+   "name": "Tadbund",
+   "te": "తాడ్‌బండ్",
+   "x": 7202,
+   "z": 10270
+  },
+  {
+   "name": "Danamma Jhopdi",
+   "te": "దానమ్మ ఝోప్డీ",
+   "x": 7050,
+   "z": 11205
+  },
+  {
+   "name": "Chintalmet",
+   "te": "చింతల్‌మెట్",
+   "x": 4155,
+   "z": 9496
+  },
+  {
+   "name": "M.M. Pahadi",
+   "te": "ఎం.ఎం. పహాడీ",
+   "x": 4886,
+   "z": 9628
+  },
+  {
+   "name": "Kishanbagh",
+   "te": "కిషన్‌బాగ్",
+   "x": 6482,
+   "z": 8712
+  },
+  {
+   "name": "Upperpally",
+   "te": "ఉప్పర్‌పల్లి",
+   "x": 4017,
+   "z": 8738
+  },
+  {
+   "name": "Hassan Nagar",
+   "te": "హసన్ నగర్",
+   "x": 5700,
+   "z": 8980
+  },
+  {
+   "name": "Attapur",
+   "te": "అత్తాపూర్",
+   "x": 4500,
+   "z": 8750
+  },
+  {
+   "name": "Hyderguda",
+   "te": "హైదర్‌గూడ",
+   "x": 4300,
+   "z": 9000
+  }
+ ],
+ "streets": {
+  "Inner Ring Road": "ఇన్నర్ రింగ్ రోడ్డు",
+  "P. V. Narasimha Rao Expressway": "పి. వి. నరసింహారావు ఎక్స్‌ప్రెస్‌వే",
+  "Dr. Manmohan Singh Flyover": "డా. మన్మోహన్ సింగ్ ఫ్లైఓవర్",
+  "Zoo Park Road": "జూ పార్క్ రోడ్డు",
+  "Bahadurpura Flyover": "బహదూర్‌పురా ఫ్లైఓవర్",
+  "Zoo Park Main Road": "జూ పార్క్ మెయిన్ రోడ్డు",
+  "Hyderguda Road": "హైదర్‌గూడ రోడ్డు",
+  "Rajendranagar Road": "రాజేంద్రనగర్ రోడ్డు",
+  "Mahmood Nagar Road": "మహమూద్ నగర్ రోడ్డు",
+  "Mir Mahmood Dargah Road": "మీర్ మహమూద్ దర్గా రోడ్డు",
+  "M.H. Zama Road": "ఎం.హెచ్. జమా రోడ్డు",
+  "Prince Colony": "ప్రిన్స్ కాలనీ",
+  "Road No. 9": "రోడ్డు నం. 9",
+  "Police Colony": "పోలీస్ కాలనీ",
+  "Hassan Nagar Road": "హసన్ నగర్ రోడ్డు"
+ }
+}

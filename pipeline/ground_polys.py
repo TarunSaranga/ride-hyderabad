@@ -20,11 +20,14 @@ def flat(g):
 def solid2(g):                          # only the areas: overlays can leave stray lines and points behind
     if g.is_empty or g.geom_type in ('Polygon', 'MultiPolygon'): return g
     f = flat(g); return shapely.MultiPolygon(f) if f else Polygon()
-def cut(a, b): return solid2(shapely.difference(solid2(a), solid2(b), grid_size=Q))
-def cap(a, b):
-    try: return solid2(shapely.intersection(solid2(a), solid2(b), grid_size=Q))
-    except shapely.errors.GEOSException: return solid2(shapely.intersection(solid2(shapely.make_valid(a)), solid2(shapely.make_valid(b)), grid_size=Q))    # opened() can leave an outline that touches itself
-def add(a, b): return solid2(shapely.union(solid2(a), solid2(b), grid_size=Q))
+def safe(f, a, b):
+    """GEOS rarely gives up on its own rounding ("side location conflict"): then the same step without it, rounded afterwards."""
+    a, b = solid2(a), solid2(b)
+    try: return solid2(f(a, b, grid_size=Q))
+    except shapely.errors.GEOSException: return solid2(shapely.set_precision(solid2(f(shapely.make_valid(a), shapely.make_valid(b))), Q))
+def cut(a, b): return safe(shapely.difference, a, b)
+def cap(a, b): return safe(shapely.intersection, a, b)
+def add(a, b): return safe(shapely.union, a, b)
 def opened(g, r): return g.buffer(-r, join_style='mitre').buffer(r, join_style='mitre', mitre_limit=2)
 def runs(k):
     k = np.concatenate([[0], np.asarray(k, int), [0]]); d = np.diff(k); return list(zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1) - 1))

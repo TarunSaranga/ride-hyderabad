@@ -25,7 +25,7 @@ def water(W):
         q = w['poly'].difference(R.buffer(.01)); hit = sorted(((g.intersection(w['bed'].buffer(2)).area, o['y']) for g, o in theirs if g.intersects(w['bed'].buffer(2))), reverse=True); w = dict(w, y=hit[0][1] if hit else w['y'])
         if q.area > 60: out.append(dict(w, poly=q)); print(f"    {w['name']} goes on beyond the border, level {w['y']}")
     if hasattr(FACTS, 'MATS'):      # floating plants, {name of the lake: polygon}: no open water there, but green ground a hand's breadth over it (hold() below, land() of the section's local.py)
-        out = [{**w, 'poly': w['poly'].difference(FACTS.MATS[w['name']])} if w['name'] in FACTS.MATS else w for w in out]; _H['mats'] = [(FACTS.MATS[w['name']].intersection(w['bed']), w['y'] + .08) for w in out if w['name'] in FACTS.MATS]
+        out = [{**w, 'poly': w['poly'].difference(FACTS.MATS[w['name']])} if w['name'] in FACTS.MATS else w for w in out]; _H['mats'] = [(FACTS.MATS[w['name']].intersection(w['bed']), w['y'] + .08) for w in W if w['name'] in FACTS.MATS and not w.get('given')]; out = [w for w in out if w['poly'].area > 60]
     return on + out
 
 def known(E):
@@ -41,7 +41,7 @@ def _theirs():
 def hold(E, goal, wr, near):
     h, own_, d = _theirs(); t = np.clip(1 - d / BLEND, 0, 1); w = np.where(np.isnan(h), 0, 400 * t ** 3 * (near > 5.7)); m = (w > wr) & ~own_
     goal[m], wr[m] = h[m], w[m]; goal[own_], wr[own_] = h[own_], 1e7
-    if hasattr(FACTS, 'RAIL'): from .rail import bed; bed(E, goal, wr, near)
+    if hasattr(FACTS, 'RAIL') or hasattr(FACTS, 'RAILS'): from .rail import bed; bed(E, goal, wr, near)
     for p, y in _H.get('mats', []):
         x, z = np.meshgrid(TX0 + np.arange(NX) * STEP, TZ0 + np.arange(NZ) * STEP); k = shapely.contains_xy(p, x, z) & (near > 5.7) & ~own_; goal[k], wr[k] = y, 2e4
     if hasattr(FACTS, 'hold'): FACTS.hold(E, goal, wr, near)      # levels of this section's own ground, such as a railway's bed

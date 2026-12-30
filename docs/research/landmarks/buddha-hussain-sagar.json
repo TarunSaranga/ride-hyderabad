@@ -1,0 +1,48 @@
+{
+ "id": "buddha-hussain-sagar",
+ "iouGate": false,
+ "osm": [
+  "way/1413252355"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Figure of one piece of white granite with its lotus",
+   "value": 17.4,
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "58 ft, without the platform of 15 ft: https://en.wikipedia.org/wiki/Buddha_Statue_of_Hyderabad; photos on Wikimedia Commons give the shares of figure, lotus and base"
+  },
+  {
+   "what": "Set up on the rock in the lake",
+   "value": "1 December 1992",
+   "evidence": "estimated",
+   "source": "the same page"
+  },
+  {
+   "what": "Pier and place",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/1413252355 and the outline of the rock"
+  },
+  {
+   "what": "Water level",
+   "value": -46.2,
+   "unit": "m on the map's scale (560 m above the sea = 0)",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 ATL03, still water on several passes"
+  },
+  {
+   "what": "Base of two storeys with reliefs, railings, lamps, landing stage with tyres",
+   "value": "shape",
+   "evidence": "measured",
+   "source": "four photos on Wikimedia Commons, CC BY-SA, looked at only"
+  }
+ ],
+ "guess": [
+  "reliefs are plain fields",
+  "plants in tubs, number of lamps",
+  "the landing stage on the east side: length by eye"
+ ],
+ "unknown": []
+}

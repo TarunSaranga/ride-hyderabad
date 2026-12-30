@@ -1,7 +1,7 @@
 // Turns lake outlines into flat grid meshes that reach a little under the banks (the ground hides what is too much), and measures depth.
 import type { Ground } from '../core/ground'
-export interface Body { name: string; y: number; rings: [number, number][][]; /** squares of 16 m beside the lake whose land lies lower than its water, behind a dam (behind() in pipeline/bake_ground.py): no water is drawn there */ dry?: [number, number][] }
-export interface Sheet { name: string; y: number; pos: Float32Array<ArrayBuffer>; index: Uint32Array<ArrayBuffer>; box: [number, number, number, number]; /** squares of 64 m: centre x, z */ parts: Float32Array; area: number }
+export interface Body { name: string; y: number; rings: [number, number][][]; /** squares of 16 m beside the lake whose land lies lower than its water, behind a dam (behind() in pipeline/bake_ground.py): no water is drawn there */ dry?: [number, number][]; /** strips along a wall that stands in the lake, in pieces of 64 m: the ground there is left out and its height lattice is that of the wall's top, but the water reaches the wall in its full depth (pipeline/bake_ground.py) */ wall?: [number, number][][] }
+export interface Sheet { name: string; y: number; pos: Float32Array<ArrayBuffer>; index: Uint32Array<ArrayBuffer>; box: [number, number, number, number]; /** squares of 64 m: centre x, z */ parts: Float32Array; area: number; wall?: [number, number][][] }
 export function inside(b: { rings: [number, number][][] }, x: number, z: number) { let c = false; for (const q of b.rings) for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const a = q[i], d = q[j]; if ((a[1] > z) !== (d[1] > z) && x < (d[0] - a[0]) * (z - a[1]) / (d[1] - a[1]) + a[0]) c = !c } return c }
 export function sheet(b: Body, cell = 16): Sheet {
   let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9, area = 0; for (const r of b.rings) for (const p of r) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]) }
@@ -13,11 +13,14 @@ export function sheet(b: Body, cell = 16): Sheet {
   if (cell === 16) for (const [i, j] of b.dry ?? []) wide[(j - c) * w + i - a] = 0
   const id = new Int32Array((w + 1) * (h + 1)).fill(-1), pos: number[] = [], idx: number[] = [], parts = new Set<string>(), put = (i: number, j: number) => { const k = j * (w + 1) + i; if (id[k] < 0) { id[k] = pos.length / 3; pos.push((a + i) * cell, b.y, (c + j) * cell) } return id[k] }
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (wide[j * w + i]) { const p = put(i, j), q = put(i, j + 1), r = put(i + 1, j), s = put(i + 1, j + 1); idx.push(p, q, r, r, q, s); parts.add(`${Math.floor((a + i) * cell / 64)},${Math.floor((c + j) * cell / 64)}`) }
-  const P = [...parts].flatMap(k => k.split(',').map(v => (+v + 0.5) * 64)); return { name: b.name, y: b.y, pos: new Float32Array(pos), index: new Uint32Array(idx), box: [a * cell, c * cell, (a + w) * cell, (c + h) * cell], parts: new Float32Array(P), area }
+  const P = [...parts].flatMap(k => k.split(',').map(v => (+v + 0.5) * 64)); return { name: b.name, y: b.y, pos: new Float32Array(pos), index: new Uint32Array(idx), box: [a * cell, c * cell, (a + w) * cell, (c + h) * cell], parts: new Float32Array(P), area, wall: b.wall }
 }
 /** Water depth at a piece of the height lattice, 0..255 for 0..`full` metres; 0 where there is no lake. */
 export function depths(sheets: Sheet[], g: Pick<Ground, 'x0' | 'z0' | 'step' | 'part'>, full: number, i0: number, j0: number, nx: number, nz: number) {
   const d = new Uint8Array(nx * nz); let h: Int16Array | null = null
-  for (const s of sheets) { const a0 = Math.max(0, Math.floor((s.box[0] - g.x0) / g.step) - i0), a1 = Math.min(nx - 1, Math.ceil((s.box[2] - g.x0) / g.step) - i0), b0 = Math.max(0, Math.floor((s.box[1] - g.z0) / g.step) - j0), b1 = Math.min(nz - 1, Math.ceil((s.box[3] - g.z0) / g.step) - j0); if (a1 < a0 || b1 < b0) continue; h ??= g.part(i0, j0, nx, nz); for (let j = b0; j <= b1; j++) for (let i = a0; i <= a1; i++) { const v = s.y - h[j * nx + i] / 100; if (v > 0) d[j * nx + i] = Math.min(255, Math.round(v / full * 255)) } }
+  for (const s of sheets) { const a0 = Math.max(0, Math.floor((s.box[0] - g.x0) / g.step) - i0), a1 = Math.min(nx - 1, Math.ceil((s.box[2] - g.x0) / g.step) - i0), b0 = Math.max(0, Math.floor((s.box[1] - g.z0) / g.step) - j0), b1 = Math.min(nz - 1, Math.ceil((s.box[3] - g.z0) / g.step) - j0); if (a1 < a0 || b1 < b0) continue; h ??= g.part(i0, j0, nx, nz); for (let j = b0; j <= b1; j++) for (let i = a0; i <= a1; i++) { const v = s.y - h[j * nx + i] / 100; if (v > 0) d[j * nx + i] = Math.min(255, Math.round(v / full * 255)) } 
+    for (const r of s.wall ?? []) { const X = r.map(p => (p[0] - g.x0) / g.step - i0), Z = r.map(p => (p[1] - g.z0) / g.step - j0), rings: [number, number][][] = [X.map((x, k) => [x, Z[k]])]
+      for (let j = Math.max(0, Math.ceil(Math.min(...Z))); j <= Math.min(nz - 1, Math.max(...Z)); j++) for (let i = Math.max(0, Math.ceil(Math.min(...X))); i <= Math.min(nx - 1, Math.max(...X)); i++) if (inside({ rings }, i, j)) d[j * nx + i] = 255 }
+  }
   return d
 }

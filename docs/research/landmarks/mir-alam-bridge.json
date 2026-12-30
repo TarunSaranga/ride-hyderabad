@@ -1,0 +1,43 @@
+{
+ "id": "mir-alam-bridge",
+ "osm": [
+  "relation/39024"
+ ],
+ "iouGate": false,
+ "parts": [
+  {
+   "name": "Works",
+   "osm": "relation/39024"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Bridge to come",
+   "value": "2.65 km long, 22.2 m wide, four lanes, cable-stayed, from Shastripuram to Chintalmet",
+   "evidence": "reported",
+   "source": "https://www.siasat.com/?p=3305839 (28 November 2025) and https://www.siasat.com/?p=3432327 (10 March 2026)"
+  },
+  {
+   "what": "Work began",
+   "value": "27 November 2025",
+   "evidence": "reported",
+   "source": "https://www.siasat.com/?p=3305839"
+  },
+  {
+   "what": "Bank of earth through the lake with platforms every 34 m",
+   "value": "860 m of it",
+   "evidence": "measured",
+   "source": "Sentinel-2 of 13 December 2026"
+  },
+  {
+   "what": "State of the piers, rigs, cabins",
+   "value": "some columns stand, others are cages of steel or bare piles",
+   "evidence": "guess",
+   "source": "no photo; the usual order of such works"
+  }
+ ],
+ "unknown": [
+  "how far the columns are today",
+  "the pylon"
+ ]
+}
