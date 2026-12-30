@@ -11,7 +11,7 @@ import { PLANTS } from '../core/kinds'
 import { CHUNK } from './expand'
 import { Grass, lawn, type Ring } from './grass'
 import { LESS, PICTURED, has, inCascade, limits, sunAxes } from './limits'
-import { BLOCK, cell, CELL, gap, LATTICE, near, NONE, PER, rankOf, Rows, sheet, span, TALL, type Plant, type Sheet } from './plot'
+import { BLOCK, cell, CELL, gap, LATTICE, near, NONE, PER, rankOf, ROWS, Rows, sheet, span, TALL, type Plant, type Sheet } from './plot'
 import { shrubMark, shrubsClose, shrubsOpen } from './shrubs'
 import { kindFor } from './squeeze'
 import type { Ask, Far, VegData } from './load.worker'
@@ -54,7 +54,7 @@ class Veg implements System {
     const off = this.off = new Set((ctx.params.get('vegoff') ?? '').split(',')), kind = off.has('squeeze') || off.has('new') ? '' : kindFor(f => !(off.has('bc7') && f === 'texture-compression-bc') && (ctx.renderer as any).hasFeature(f)), two = !half && kind !== ''
     const ask = <T>(part?: Ask['part'], held: Record<string, ArrayBuffer> = {}) => new Promise<T>((ok, no) => { const w = new Worker(new URL('./load.worker.ts', import.meta.url), { type: 'module' }), end = (f: () => void) => { w.terminate(); f() }; w.onmessage = e => end(() => e.data.error ? no(new Error(e.data.error)) : ok(e.data)); w.onerror = e => end(() => no(new Error('veg worker: ' + e.message))); const a: Ask = { base, half: half ? 2 : 1, kind, part, held }; w.postMessage(a, Object.values(held)) })
     const mine = (far: boolean) => Object.fromEntries(Object.entries(held).filter(([f]) => /\/imp-/.test(f) === far))
-    this.lattice(ctx.quality.p.trees, ctx.quality.device || q === 0 ? 384 : 640); const [d, far] = await Promise.all([two ? ask<VegData>('leaf', mine(false)) : ask<VegData>(undefined, held), two ? ask<Far>('imp', mine(true)) : null, this.plan(ctx, 900)]); if (far) { d.bytes += far.bytes; d.impCol = far.impCol; d.impDat = far.impDat; d.impKind = far.impKind }
+    this.lattice(ctx.quality.p.trees, ctx.quality.device || q === 0 ? ROWS[0] : ROWS[1]); const [d, far] = await Promise.all([two ? ask<VegData>('leaf', mine(false)) : ask<VegData>(undefined, held), two ? ask<Far>('imp', mine(true)) : null, this.plan(ctx, 900)]); if (far) { d.bytes += far.bytes; d.impCol = far.impCol; d.impDat = far.impDat; d.impKind = far.impKind }
     // ?vegoff=grass,models,far,shadow leaves parts out, for measuring; ?vegoff=free keeps the sources of the textures in memory, ?vegoff=squeeze leaves them unpacked, ?vegoff=bc7 packs them as phones do, where the chip can read that
     this.d = d; const on = this.trial = new Set((ctx.params.get('veg') ?? '').split(',')); this.lv = limits(on); this.sorts = has(on, 'sort'); this.culls = !has(on, 'whole'); this.pics = has(on, 'pic') && this.culls && ctx.quality.p.shadow[2] > 0; this.part = has(on, 'less') ? LESS : 1; for (const b of this.blocks) { const w = this.want(b, ctx); if (w < NONE && this.ready4(b)) this.fill(b, w) } this.stat.bytes += d.bytes
     const W = 1024, V = d.meta.plants.length, head = HEAD.at = Math.ceil(this.n * 2 / W) * W, table = new Float32Array(W * (head / W + Math.ceil(V / W)) * 4)
