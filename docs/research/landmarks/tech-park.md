@@ -76,5 +76,8 @@ Which storeys are lit in the evening and in what tone; size and exact place of t
 Terrace hedges are plants with a `lift` (their foot stands on the terrace, not on the baked ground). The young pongamia beside the bus bay board was moved to u 158.5, out 13.8, since its crown covered the lettering; guess: the exact places of the young trees and of the 362 low shrubs in the bed.
 The bed itself is `soil` in the ground baked on 2026-12-24 (out 14.2 to between 15.7 and 22.9), with the shared grass; the plants were fitted to that band.
 
+## The service lane
+The map lets it run on through the northern pier of gate 1. On Mapillary 1171256990208540, 547695874211160 and 1006991720682621 (April 2023, CC BY-SA 4.0, looked at only) the pier is closed and reaches from the plants to the footpath, and the lane begins behind it. In the game the lane ends 3 m before the pier (`pipeline/hitec_lanes.py`).
+
 ## The data centre
 Built since 25 December as a place of its own: `src/landmarks/tech-park-dc`, dossier tech-park-dc.md. Where this page says "not modelled" that is out of date.

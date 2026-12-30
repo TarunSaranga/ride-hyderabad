@@ -12,7 +12,7 @@ import { rig } from './rig.ts'
 import { beds, gatesOf, hasPlate, panels, ramp, site } from './site.ts'
 import { craneMast, skeleton } from './under.ts'
 import { face, ledge, post, rail } from './wall.ts'
-import { areaOf, at, boxOf, centre, clean, clipped, cornered, distTo, inside, offset, ring, simple, type P2, type Ring, type Run } from './poly.ts'
+import { areaOf, at, boxOf, centre, clean, clipped, coreOf, cornered, distTo, inside, offset, ring, simple, type P2, type Ring, type Run } from './poly.ts'
 import { apart, headingOf, hex, onSide, rnd, type SideR, type Tower } from './recipe.ts'
 export { FAR, BASE, NEAR, CLOSE } from './facade.ts'
 /** Shadow stand-in, seen only by the sun. */
@@ -181,7 +181,7 @@ function hull(m: Mesher, p: Plan) {
 export function walls(p: Plan, gy: (x: number, z: number) => number): number[] {
   const o: number[] = [], add = (q: readonly P2[], lo: number, hi: number) => { for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length]; o.push(a[0], a[1], b[0], b[1], lo, hi) } }, r = p.t.r, kind = r.ground?.face ?? (p.t.use === 'apartments' ? 'stilt' : 'glass'), up = r.state === 'construction'
   const rec = r.ground?.recess && !p.pod && p.tiers.length ? offset(p.podPoly, -r.ground.recess) : null
-  if (kind === 'stilt' && !up) { const b = boxOf(p.podPoly), hw = b.hw * 0.42, hd = Math.min(b.hd * 0.4, 4), P = (u: number, v: number): P2 => [b.x + b.ux * u - b.uz * v, b.z + b.uz * u + b.ux * v]; add([P(-hw, -hd), P(hw, -hd), P(hw, hd), P(-hw, hd)], p.foot, p.ground.y1); for (const R of p.ground.ring.runs) { const n = Math.max(1, Math.round(R.L / 4.2)); if (R.L > 1.5) for (let i = 0; i <= n; i++) { const q = at(R, Math.min(R.L - 0.2, Math.max(0.2, R.L * i / n)), -0.27); o.push(q[0], q[1], NaN, 0.32, p.foot, p.ground.y1) } } if (p.tiers.length) add(p.poly, p.ground.y1, p.topY) } else { const foot = rec ?? p.podPoly; add(p.lean.length ? foot.map(q => leant(p, q[0], q[1], p.zero + 1.5)) : foot, p.foot, (p.pod ?? p.ground).y1); if (p.tiers.length) add(p.poly, (p.pod ?? p.ground).y1, p.topY) }
+  if (kind === 'stilt' && !up) { const core = coreOf(p.podPoly, p.t.holes); if (core) add(core, p.foot, p.ground.y1); for (const R of p.ground.ring.runs) { const n = Math.max(1, Math.round(R.L / 4.2)); if (R.L > 1.5) for (let i = 0; i <= n; i++) { const q = at(R, Math.min(R.L - 0.2, Math.max(0.2, R.L * i / n)), -0.27); o.push(q[0], q[1], NaN, 0.32, p.foot, p.ground.y1) } } if (p.tiers.length) add(p.poly, p.ground.y1, p.topY) } else { const foot = rec ?? p.podPoly; add(p.lean.length ? foot.map(q => leant(p, q[0], q[1], p.zero + 1.5)) : foot, p.foot, (p.pod ?? p.ground).y1); if (p.tiers.length) add(p.poly, (p.pod ?? p.ground).y1, p.topY) }
   if (r.dome) return domeWalls(r.dome, p.foot)
   const s = p.t.site; if (s && r.site?.wall !== false) { const g = ring(clean(s.ring, false, 0.3)), gs = gatesOf(g, s.gates); for (const R of g.runs) for (const q of panels({ gy }, R, gs)) { const a = at(R, q.a, 0), ax = a[0], az = a[1], b = at(R, q.b, 0); o.push(ax, az, b[0], b[1], q.lo - 1, q.hi + 1.9) } if (r.site?.cabin !== false && gs[0]?.cab) { const q = gs[0], e = q.cab < 0 ? q.s - q.w / 2 - 1.7 : q.s + q.w / 2 + 1.7, c = at(q.R, Math.max(1.4, Math.min(q.R.L - 1.4, e)), -2.1); o.push(c[0], c[1], NaN, 1.3, gy(c[0], c[1]) - 0.5, gy(c[0], c[1]) + 2.6) } }
   return o
