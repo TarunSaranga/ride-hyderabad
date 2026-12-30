@@ -7,7 +7,11 @@
   "way/250927610",
   "way/356534682",
   "way/75364517",
-  "way/116396034"
+  "way/116396034",
+  "way/232038381",
+  "way/733460027",
+  "way/357464053",
+  "way/357464248"
  ],
  "parts": [
   {
@@ -33,6 +37,22 @@
   {
    "name": "Value Zone with the Platinum Cinemas",
    "osm": "way/116396034"
+  },
+  {
+   "name": "R.S. Brothers in the Pavani Estates building",
+   "osm": "way/232038381"
+  },
+  {
+   "name": "The house of the Tanishq store (mapped as Thanishq Jewellery)",
+   "osm": "way/733460027"
+  },
+  {
+   "name": "Oasis Centre",
+   "osm": "way/357464053"
+  },
+  {
+   "name": "The Westside house",
+   "osm": "way/357464248"
   }
  ],
  "facts": [
@@ -176,6 +196,61 @@
    "unit": "m",
    "evidence": "measured",
    "source": "Open Buildings 2.5D Temporal, 2023"
+  },
+  {
+   "what": "R.S. Brothers: outline",
+   "value": "as mapped, front 37.3 m",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/232038381"
+  },
+  {
+   "what": "R.S. Brothers: front: maroon panels between silver lines, bay of pale glass 9.3 m wide with the name, black granite and a way in 5.4 m high under it, carved sandstone arch of a silk shop, shops with posters, name of the building at the top right, steps along the whole front",
+   "value": "top 17.9 m over the platform, +-7 %",
+   "evidence": "measured",
+   "source": "Mapillary 1626582231342444, 2220977498354456 (14 July 2025), CC BY-SA 4.0, looked at only; scale from the mapped width"
+  },
+  {
+   "what": "House of the Tanishq store: outline",
+   "value": "front moved 4 to 5 m to the west against the map, bent once",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/733460027 and the Open Buildings 2.5D Temporal height map of 2023, on which the house stands 5 m further west"
+  },
+  {
+   "what": "House of the Tanishq store: blue glass between black fins 2.45 m apart, red-brown canopy at 7.6 to 8.4 m, wide brown roof at 19 m, box of the store over two shop windows, white box at the northern corner, brown and pale shutters",
+   "value": "+-7 %",
+   "evidence": "measured",
+   "source": "Mapillary 690765408308693, 972933986578561, 316001516586055 (7 January 2020), 553744772697170, 774674749900379 (11 July 2020), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Oasis Centre: outline",
+   "value": "as mapped",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/357464053"
+  },
+  {
+   "what": "Oasis Centre: green glass in five floors on both sides of a recess of grey courses, striped cornice over the northern part, stone pier, signs of the stores (Splash, Home Centre, Max, FBB, Jalpaan) as they hung in January 2020",
+   "value": "top 24.5 m over the ground, floors at 3.6, 7.6, 11.6, 16.1 and 19.7 m, +-5 %",
+   "evidence": "measured",
+   "source": "Mapillary 183644446972812, 485924709291040, 140194638128459, 593996794917228 (7 January 2020), CC BY-SA 4.0, looked at only; scale from five mapped corners"
+  },
+  {
+   "what": "Westside house: outline",
+   "value": "as mapped",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/357464248"
+  },
+  {
+   "what": "Westside house: open frame of dark sheet 21 m high before a plain grey hall, a red and a white poster wall with the two store names",
+   "value": "+-7 %",
+   "evidence": "measured",
+   "source": "Mapillary 593996794917228 (7 January 2020), CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Westside house: height of the hall",
+   "value": 16.7,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "Open Buildings 2.5D Temporal, 2023"
   }
  ],
  "guess": [
@@ -183,7 +258,9 @@
   "Asian Satyam Mall: south and east side, windows of the north side",
   "Hyderabad Central: sides away from the street, halls on the roof, +-1.5 m for every height",
   "My Home Tycoon: the upper four rows, hidden by the metro, the other sides and the roof",
-  "Value Zone / Platinum Cinemas: three sides, roof; the name on the upper wall stands there in Telugu"
+  "Value Zone / Platinum Cinemas: three sides, roof; the name on the upper wall stands there in Telugu",
+  "R.S. Brothers: height of the steps, lower right part of the front, storey on the roof, other sides",
+  "Begumpet houses: ground floors behind the parapet of the flyover, sides away from it, roofs, what the posters show"
  ],
  "unknown": [
   "How much of the signs changed after the photos"

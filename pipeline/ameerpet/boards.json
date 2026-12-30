@@ -1266,6 +1266,70 @@
 "sure": "yes"
 },
 {
+"id": "w357310697",
+"x": 6607.3,
+"z": 278.1,
+"name": "India Bazar",
+"kind": "shop=clothes",
+"floor": 1,
+"wide": 14,
+"colors": [
+"white",
+"red"
+],
+"seen": "2025-07",
+"photo": "609642742184133",
+"sure": "yes"
+},
+{
+"id": "w357310697",
+"x": 6596.3,
+"z": 274.8,
+"name": "India Bazar",
+"kind": "shop=clothes",
+"floor": 1,
+"wide": 7,
+"colors": [
+"white",
+"red"
+],
+"seen": "2024-10",
+"photo": "951010870183117",
+"sure": "yes"
+},
+{
+"id": "vab33534aec",
+"x": 6627.7,
+"z": 273.8,
+"name": "Om Sai Cement Traders",
+"kind": "shop=hardware",
+"floor": 0,
+"wide": 6,
+"colors": [
+"white",
+"black"
+],
+"seen": "2025-07",
+"photo": "609642742184133",
+"sure": "yes"
+},
+{
+"id": "vab33534aec",
+"x": 6628.7,
+"z": 273.6,
+"name": "RK Boys Hostel",
+"kind": "tourism=hotel",
+"floor": 2,
+"wide": 5,
+"colors": [
+"yellow",
+"red"
+],
+"seen": "2025-07",
+"photo": "609642742184133",
+"sure": "yes"
+},
+{
 "id": "w1124046737",
 "x": 7504.1,
 "z": 1511.9,

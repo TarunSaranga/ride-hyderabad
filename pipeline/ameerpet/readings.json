@@ -79,6 +79,18 @@
    "use": "office",
    "style": "office_small",
    "lv": 6
+  },
+  "w357310697": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 2
+  },
+  "vab33534aec": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 4,
+   "h": 13.2,
+   "col": 6
   }
  },
  "gone": [
@@ -119,7 +131,8 @@
   "s8109x-55",
   "s8144x-48",
   "s8169x-25",
-  "s8176x-43"
+  "s8176x-43",
+  "s7778x818"
  ],
  "outlines": {
   "w357648192": [

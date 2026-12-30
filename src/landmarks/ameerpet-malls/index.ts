@@ -1,10 +1,12 @@
-// The big malls of the section and My Home Tycoon with the Lifestyle store. What is known and what is a guess: docs/research/landmarks/ameerpet-malls.json
+// The big malls and stores of the section. What is known and what is a guess: docs/research/landmarks/ameerpet-malls.json
 import type { Landmark } from '../index.ts'
+import { begumpet } from './begumpet.ts'
+import { brothers } from './brothers.ts'
 import { central } from './central.ts'
 import { galleria } from './galleria.ts'
 import { platinum } from './platinum.ts'
 import { satyam } from './satyam.ts'
 import { tycoon } from './tycoon.ts'
 
-export const each: Landmark[] = [galleria, satyam, central, platinum, tycoon]
+export const each: Landmark[] = [galleria, satyam, central, platinum, tycoon, brothers, ...begumpet]
 export default galleria
