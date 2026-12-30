@@ -1,41 +1,53 @@
 {
-  "id": "de-shaw",
-  "note": "Model: src/landmarks/de-shaw/index.ts.",
-  "osm": [
-    "way/645761790"
-  ],
-  "parts": [],
-  "facts": [
-    {
-      "what": "Outline",
-      "value": "88 by 37 m",
-      "evidence": "measured",
-      "source": "OpenStreetMap (ODbL), way/645761790"
-    },
-    {
-      "what": "Roof above the ground beside it, on average",
-      "value": 19.5,
-      "unit": "m",
-      "evidence": "measured",
-      "source": "NASA ICESat-2 ATL03, 2 March 2023, public domain (18 photons)"
-    },
-    {
-      "what": "Bronze glass with level joints, thin roof that climbs to the north-east corner, slanting struts, terraces cut into that corner",
-      "value": "",
-      "evidence": "counted",
-      "source": "Mapillary (CC BY-SA 4.0), 1869157859906413, 27 October 2018"
-    },
-    {
-      "what": "Name in letters on the roof towards Road No. 92",
-      "value": "D E Shaw & Co",
-      "evidence": "counted",
-      "source": "KartaView (CC BY-SA 4.0), 588756502, 11 February 2020; Mapillary 152948543441050, 26 May 2018"
-    }
-  ],
-  "guess": [
-    "height of the roof edge at both ends +-2 m",
-    "number and place of the struts +-3 m",
-    "rear side"
-  ],
-  "unknown": []
+ "id": "de-shaw",
+ "iouGate": false,
+ "note": "Model: src/landmarks/de-shaw/index.ts.",
+ "osm": [
+  "way/645761790"
+ ],
+ "parts": [
+  {
+   "name": "Office",
+   "osm": "way/645761790"
+  }
+ ],
+ "facts": [
+  {
+   "what": "Outline",
+   "value": "88 by 37 m",
+   "evidence": "measured",
+   "source": "OpenStreetMap (ODbL), way/645761790"
+  },
+  {
+   "what": "Roof above the ground beside it, on average",
+   "value": 19.5,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "NASA ICESat-2 ATL03, 2 March 2023, public domain (18 photons)"
+  },
+  {
+   "what": "Bronze glass with level joints, thin roof that climbs to the north-east corner, slanting struts, terraces cut into that corner",
+   "value": "",
+   "evidence": "counted",
+   "source": "Mapillary (CC BY-SA 4.0), 1869157859906413, 27 October 2018"
+  },
+  {
+   "what": "Name in letters on the roof towards Road No. 92",
+   "value": "D E Shaw & Co",
+   "evidence": "counted",
+   "source": "KartaView (CC BY-SA 4.0), 588756502, 11 February 2020; Mapillary 152948543441050, 26 May 2018"
+  },
+  {
+   "what": "The model covers the whole mapped outline and reaches 25 % beyond it: the roof plate, the struts that carry it and the glass porch stand outside the walls",
+   "value": 0.75,
+   "evidence": "measured",
+   "source": "npm run accuracy -- de-shaw"
+  }
+ ],
+ "guess": [
+  "height of the roof edge at both ends +-2 m",
+  "number and place of the struts +-3 m",
+  "rear side"
+ ],
+ "unknown": []
 }
