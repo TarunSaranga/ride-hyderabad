@@ -15,6 +15,7 @@ Build it again: `make.py khanamet bake`, then `rail.py`, then `make.py khanamet 
 The step of 2.2 m that the trial showed at (152, -3732) was the station's underpass: the map has it, the ground model did not. Its level is now in `facts.py`.
 
 The "quarry" at (320, -2560) is a pond (OpenStreetMap way 1199771915) at the foot of a hill of rubble. It stays as measured.
+- 30 December 2026: where KPHB Road's flyover comes down in the south, two tiles of ground (0_-12, 1_-12) were baked again with its full width of 9 m; the road narrows over 20 m now, ten shrubs left the lane and a dustbin moved to the divider.
 
 ## Heights
 - NASA's ICESat-2 measured 43 roofs (`laser.py`, `laser.json`), 38 of them on buildings that the bake draws. The others come from the open height map of 2023 and from OpenStreetMap's floors.

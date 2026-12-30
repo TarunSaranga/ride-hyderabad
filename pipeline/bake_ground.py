@@ -6,7 +6,7 @@ from geo import *
 from ground_kerbs import FLYOVER
 import sys, re, gzip, subprocess
 HELP = {'terrain_dem': ['terrain_laser'], 'roads_graph': ['roads_local', 'ground_sattva', 'ground_mindspace', 'ground_kcroad'], 'roads_profile': ['ground_sattva', 'ground_mindspace', 'ground_podium', 'ground_inorbit', 'ground_kcroad', 'ground_pits', 'terrain_laser'],
-        'ground_polys': ['ground_kerbs', 'ground_inorbit', 'ground_mindspace', 'ground_kcroad'], 'ground_paint': ['ground_kcroad'], 'ground_mesh': ['ground_kerbs']}      # modules a stage imports
+        'ground_polys': ['deck_cross', 'ground_kerbs', 'ground_inorbit', 'ground_mindspace', 'ground_kcroad'], 'ground_paint': ['ground_kcroad'], 'ground_mesh': ['ground_kerbs']}      # modules a stage imports
 STAGES = [('terrain_dem', 'dem', []), ('roads_graph', 'graph', []), ('roads_profile', 'level', ['dem', 'graph']), ('ground_polys', 'polys', ['level']), ('ground_paint', 'paint', ['level', 'polys_src']), ('ground_mesh', 'mesh_stats', ['polys_src', 'paint'])]
 SURF = surfaces()
 
@@ -92,8 +92,7 @@ def tables():
         if e.get('park'): o['park'] = e['park']      # width of the strip for parked cars along the left edge, inside w
         if ROAD: ROAD(o)      # what an area knows of a road's cross-section, for the traffic; the ground keeps its width
         out.append(o)
-    dump('roads.json', {'nodes': [[n[0], r2(ny[order[k]]), n[1], n[2]] for k, n in enumerate(N)], 'edges': out})
-    D = []; names = deck_ids(P['decks']); MORE = getattr(own('facts'), 'deck_more', None)      # what an area knows of the cross-section of a deck
+    D = []; names = deck_ids(P['decks']); from deck_cross import cross      # what this area and the one next door know of the cross-section of a deck
     from ground_polys import deck_holes
     past = lambda d: d['e'] is not None and d['e'].get('out') and any(a['id'] != AREA and a['box'][0] < d['p'][len(d['p']) // 2][0] < a['box'][2] and a['box'][1] < d['p'][len(d['p']) // 2][1] < a['box'][3] for a in AREAS['areas'])      # a stub past our border, where another area has the whole deck
     names = [i for i, d in zip(names, P['decks']) if not past(d)]; P['decks'] = [d for d in P['decks'] if not past(d)]
@@ -107,7 +106,8 @@ def tables():
             first, then = (w_, e_) if q[0, 0] < 488 else (e_, w_); o['surf'] = first; o['surfs'] = [[0, first], [round(float(at), 1), then]]
         if o['id'] in FLYOVER: o['paint'] = 2      # green and white, see ground_kerbs.py
         if d['fill']: o['fill'] = d['fill']
-        if MORE: MORE(o)
+        side = cross(o)
+        if side and 'edge' in o: out[o['edge']].update(w=side[0], lanes=side[1])
         if d['cover']: o['cover'] = [[round(a, 2), round(b, 2)] for a, b in d['cover']]
         D.append(o)
     # where exactly two decks meet, both get half a metre of the same heading, so that their square ends touch along one line
@@ -124,6 +124,7 @@ def tables():
         m /= l
         for (k, q), sg in zip(L_, (1, -1)):
             p = D[k]['pts']; J = p[q]; nx = p[1 if q == 0 else -2]; w = .5 / max(math.hypot(nx[0] - J[0], nx[2] - J[2]), .6); new = [round(J[0] + sg * m[0] * .5, 3), round(J[1] + (nx[1] - J[1]) * w, 3), round(J[2] + sg * m[1] * .5, 3)]; p.insert(1 if q == 0 else len(p) - 1, new)
+    dump('roads.json', {'nodes': [[n[0], r2(ny[order[k]]), n[1], n[2]] for k, n in enumerate(N)], 'edges': out})
     dump('decks.json', D)
     B = load('paint')['bumps'] if os.path.exists(f'{BUILD}/paint.pkl') else []
     if AREA not in ('hitec', 'miyapur', 'kondapur'): B = [b for b in B if not any(q[0] <= b[0] <= q[2] and q[1] <= b[1] <= q[3] for q in map(borders, (a for a in AREAS['areas'] if a['id'] != AREA)))]      # those of a neighbour stand in its own table
