@@ -12,6 +12,7 @@ import { hideStats, hideStep, hiding, mirror, veil } from '../core/veil.ts'
 import type { Landmark } from '../landmarks/index.ts'
 import { blockAt, blockKey, gapTo, boxOf, groundOf, roadsOf, levelOf, readIndex, topSpeed, type BlockInfo, type Rider } from './blocks.ts'
 import { askLandmarks } from './claims.ts'
+import { census } from '../landmarks/census.ts'
 import { known } from '../towers/claims.ts'
 import { CellFade, makeMaterials, type BuildMats } from './facade.ts'
 import { Loans, type Loan } from './loans.ts'
@@ -225,7 +226,7 @@ const sys: System = {
       }
       const m: Init = { t: 'init', base, special: town.special, scale: ctx.quality.level > 1 ? 1 : 0.5, letters: !index }; w.postMessage(m)
     })))
-    const list = await askLandmarks([...new Set(town.special.flatMap(r => r.lm ? [r.lm] : []))], IDS(), MODELS(), p, far, undefined, known).catch(e => { console.error('[build] landmarks', e); return [] }); for (const q of S.workers) q.postMessage({ t: 'claims', list } satisfies Claims)
+    const c = await census(p), list = c ? [] : await askLandmarks([...new Set(town.special.flatMap(r => r.lm ? [r.lm] : []))], IDS(), MODELS(), p, far, undefined, known).catch(e => { console.error('[build] landmarks', e); return [] }); for (const q of S.workers) q.postMessage({ t: 'claims', list, gone: c?.houses } satisfies Claims)
     await ready; await arrived(ctx); S.cityMs = performance.now() - t0
     if (S.sample) standIns(ctx, S.sample)
     ctx.env.before.unshift(() => { hideStep(ctx); cull(ctx) }) // when the camera stands where the picture is taken from, and before the mirror is drawn

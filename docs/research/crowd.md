@@ -19,6 +19,7 @@ game uses them, which numbers are guesses, and how to connect to it.
 | `life.ts` | wind in clothes, blinking, talking lips: what is worked out from the bodies while loading, who blinks and talks when, and the shader parts for both drawers |
 | `render.ts`, `index.ts`, `riders.ts` | GPU skinning, level of detail, shadows; the System; bodies for the riders of the traffic |
 | `astride.ts` | people on machines near by: their clip, put right in every picture (feet, hands, back, head) |
+| `../bike/stride.ts` | the player on foot: the crowd's recorded walks on the player's own body |
 | `gait.ts` | where in each walk the left foot is in front, so that the legs keep in step when somebody changes to another one |
 | `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs, and feet near by that stay where they were put down: the numbers (tested in node), and the few lines of shader that use them |
 | `talk.ts`, `lines.json` | what they say (135 lines of `chatter.md`, made by `bake/lines.mjs`) |
@@ -129,6 +130,29 @@ the last 8 m; the finished bones go into the table that limp bodies use, so the 
 - guess: all these shares and times.
 
 Measured in node on 240 stops: ball of the foot at most 2.1 cm off the road, legs too short by at most 2.9 cm; heads turn 7 degrees a second on the move and 10 at a stop. 4.5 µs a person, so 0.3 ms with all 64.
+
+## You on foot
+Off the bike the player stands, walks, jogs and runs with the same recordings as the men in the street (`src/bike/stride.ts`). The player's body has their skeleton, so the turns fit as they are; `feet.ts` holds the feet, on kerbs and slopes too.
+How fast you go and how the keys feel is decided in `src/bike/onfoot.ts` and has not changed. Until the crowd's file is loaded, in the air, and with the bat or the fists in action, the old worked out pose takes over; `?stride=0` keeps it all the time, to compare.
+- **Time goes unevenly.** A recording moves on by the distance covered, but a runner's body slows down when a foot lands and speeds up when it pushes off. So the recording runs as fast as the foot that carries wants it at that moment, and the foot stays on its spot.
+- **Setting off** begins with one leg on its way past the other. **Stopping** from a run takes the step to its end; below 1.9 m/s the other foot comes down beside it. A spring (ready after about 0.3 s) mixes the two, so tapping a key does not jerk.
+- **Backwards and sideways** (first person): backwards the walk and the jog are played in reverse; sideways the legs go where you go, the hips turn half of the way and the back turns the rest.
+- **On top**: leaning into a start, a stop and a bend, knees that take a drop, the head turned to where the camera looks, other ways of standing after 9 s.
+- In first person the arms of the old pose stay: a runner's fists would fill the picture.
+- guess: how far the body leans, how quickly one walk becomes another, how high a runner's hands go.
+
+How far the foot that carries slides, cm for each second (`tests/bike-stride.test.ts`, level ground, 30 December 2026):
+
+| | worked out | recorded |
+|---|---|---|
+| walking | 13 | 0.3 |
+| jogging | 17 | 1.4 |
+| running, straight and in a bend | 14 to 22 | 0.5 |
+| turning back | 83 | 1.8 |
+| backwards, sideways (first person) | 13 to 16 | 1.5 |
+| stopping from a jog, from a run | 29, 48 | 2 |
+
+15 µs a picture in node, 10 ms once to unpack the recordings.
 
 ## Feet
 A walk clip is moved on by the distance walked, not by time: `phase += metres / (clip speed x size x length)`. Falls and trips move the hips by up to

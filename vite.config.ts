@@ -1,6 +1,8 @@
+import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { createReadStream, readdirSync, readFileSync, statSync } from 'node:fs'
 import { stat } from 'node:fs/promises'
+import { promisify } from 'node:util'
 import { extname, join, normalize, sep } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 const TYPES: Record<string, string> = { '.json': 'application/json', '.bin': 'application/octet-stream', '.gz': 'application/octet-stream', '.glb': 'model/gltf-binary', '.ktx2': 'image/ktx2', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.hdr': 'application/octet-stream', '.woff2': 'font/woff2', '.ogg': 'audio/ogg', '.webm': 'audio/webm', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm' }
@@ -46,10 +48,24 @@ const liveGlobs = (): Plugin => {
  * Only for the finished build; about a second for 440 MB.
  */
 const folders = () => { const out: string[] = [], walk = (d: string): string[] => statSync(d).isDirectory() ? readdirSync(d).sort().flatMap(f => walk(join(d, f))) : [d]; for (const top of ['world', 'assets']) for (const k of readdirSync(join('public', top)).sort()) { const h = createHash('sha1').update('1'); for (const f of walk(join('public', top, k))) h.update(f).update(readFileSync(f)); out.push(`${top}/${k}=${h.digest('hex').slice(0, 8)}`) } return out.join() }
+/** What tools/census.ts finds out about the landmarks, about two seconds. Without an answer the game asks them itself, which takes longer to start. While developing it is asked again after a change to a landmark. */
+const census = (): Plugin => {
+  const own = '\0virtual:census'
+  return {
+    name: 'census',
+    resolveId: id => id === 'virtual:census' ? own : null,
+    async load(id) {
+      if (id !== own) return null
+      try { const { stdout, stderr } = await promisify(execFile)(process.execPath, ['--disable-warning=ExperimentalWarning', new URL('tools/census.ts', import.meta.url).pathname], { maxBuffer: 64e6 }); if (stderr) console.warn(stderr.trim()); return `export default ${JSON.stringify(JSON.parse(stdout))}` }
+      catch (e) { if (this.environment.mode === 'build') throw e; console.warn('[census]', e); return 'export default null' }
+    },
+    configureServer(server) { const stale = (file: string) => { if (!file.includes(`${sep}src${sep}landmarks${sep}`)) return; const g = server.environments.client.moduleGraph, m = g.getModuleById(own); if (m) g.invalidateModule(m) }; for (const e of ['add', 'change', 'unlink'] as const) server.watcher.on(e, stale) },
+  }
+}
 // Many agents edit at once, so no hot reload: every page load sees the files as they are at that moment.
 export default defineConfig(({ command }) => ({
   define: command === 'build' ? { __DATED__: JSON.stringify(folders()) } : {},
-  plugins: [livePublic(), liveGlobs()],
+  plugins: [livePublic(), liveGlobs(), census()],
   server: { hmr: false, watch: { ignored: ['**/data/**', '**/.run/**', '**/public/**', '**/docs/**', '**/shots/**', '**/pipeline/**', '**/credits/**'] } },
   build: { target: 'es2023', assetsInlineLimit: 0, chunkSizeWarningLimit: 1500, sourcemap: false },
   worker: { format: 'es' },
