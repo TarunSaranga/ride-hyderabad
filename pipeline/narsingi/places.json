@@ -1,0 +1,40 @@
+{
+ "_": "Names of the map screen. Places: OpenStreetMap (src), for five of them Overture Maps. Telugu: OpenStreetMap for the Musi, the others written from the English name.",
+ "places": [
+  {"id": "narsingi-circle", "name": "Narsingi Circle", "te": "నార్సింగి సర్కిల్", "kind": "junction", "x": -3343, "z": 5772, "r": 70, "src": "n11350498461"},
+  {"id": "manchirevula-junction", "name": "Manchirevula Junction", "te": "మంచిరేవుల జంక్షన్", "kind": "junction", "x": -3551, "z": 7216, "r": 60, "src": "n11230925477"},
+  {"id": "kakatiya-arch", "name": "Kakatiya Kala Thoranam", "te": "కాకతీయ కళా తోరణం", "kind": "culture", "x": -3316, "z": 5676, "r": 12, "src": "n10722816683"},
+  {"id": "healthway-smartbike", "name": "Healthway cycle hire", "te": "హెల్త్‌వే సైకిల్ స్టేషన్", "kind": "culture", "x": -3264, "z": 4772, "r": 14, "src": "w1474129569"},
+  {"id": "timber-lake", "name": "Timber Lake", "te": "టింబర్ లేక్", "kind": "lake", "x": -3132, "z": 7378, "r": 90, "src": "w790538808"},
+  {"id": "musi-river", "name": "Musi River", "te": "మూసీ నది", "kind": "lake", "x": -3402, "z": 5965, "r": 40, "src": "w27935408"},
+  {"id": "venu-gopala", "name": "Venu Gopala Swamy Temple", "te": "వేణుగోపాల స్వామి ఆలయం", "kind": "temple", "x": -3753, "z": 7445, "r": 18, "src": "n13108193490"},
+  {"id": "narsingi-jama-masjid", "name": "Jama Masjid", "te": "జామా మసీదు", "kind": "mosque", "x": -3027, "z": 5563, "r": 16, "src": "Overture"},
+  {"id": "holy-family", "name": "Holy Family Church", "te": "హోలీ ఫ్యామిలీ చర్చి", "kind": "church", "x": -2667, "z": 5812, "r": 18, "src": "Overture"},
+  {"id": "sankara-eye", "name": "Sankara Eye Hospital", "te": "శంకర కంటి ఆసుపత్రి", "kind": "hospital", "x": -3518, "z": 4041, "r": 60, "src": "w1300732264"},
+  {"id": "narsingi-phc", "name": "Urban Primary Health Centre", "te": "పట్టణ ప్రాథమిక ఆరోగ్య కేంద్రం", "kind": "hospital", "x": -2984, "z": 5631, "r": 14, "src": "n6656722815"},
+  {"id": "swaminarayan-gurukul", "name": "Shree Swaminarayan Gurukul", "te": "శ్రీ స్వామినారాయణ్ గురుకులం", "kind": "school", "x": -2918, "z": 6389, "r": 60, "src": "Overture"},
+  {"id": "my-home-avatar", "name": "My Home Avatar", "te": "మై హోమ్ అవతార్", "kind": "homes", "x": -2875, "z": 4411, "r": 140, "src": "w975084201"},
+  {"id": "rajapushpa-provincia", "name": "Rajapushpa Provincia", "te": "రాజపుష్ప ప్రావిన్షియా", "kind": "homes", "x": -2982, "z": 4527, "r": 140, "src": "w1271779610"},
+  {"id": "jayabheri-summit", "name": "Jayabheri The Summit", "te": "జయభేరి ది సమ్మిట్", "kind": "homes", "x": -3447, "z": 4183, "r": 70, "src": "w1234928443"},
+  {"id": "ncc-urban-one", "name": "NCC Urban One", "te": "ఎన్‌సీసీ అర్బన్ వన్", "kind": "homes", "x": -3636, "z": 5300, "r": 120, "src": "Overture"},
+  {"id": "hallmark-vicinia", "name": "Hallmark Vicinia", "te": "హాల్‌మార్క్ విసినియా", "kind": "homes", "x": -2703, "z": 4408, "r": 80, "src": "w1234957428"},
+  {"id": "mantri-euphoria", "name": "Mantri Euphoria", "te": "మంత్రి యుఫోరియా", "kind": "homes", "x": -2794, "z": 7584, "r": 100, "src": "w790536960"},
+  {"id": "npci", "name": "NPCI", "te": "ఎన్‌పీసీఐ", "kind": "office", "x": -3358, "z": 4228, "r": 40, "src": "w1234931076"}
+ ],
+ "areas": [
+  {"name": "Narsingi", "te": "నార్సింగి", "x": -2800, "z": 5450},
+  {"name": "Manchirevula", "te": "మంచిరేవుల", "x": -3400, "z": 7010}
+ ],
+ "streets": {
+  "Outer Ring Road": "ఔటర్ రింగు రోడ్డు",
+  "ORR Service Road": "ఔటర్ రింగు రోడ్డు సర్వీస్ రోడ్డు",
+  "Gandipet Road": "గండిపేట రోడ్డు",
+  "APPA - Manchirevula - Narsingi Road": "అప్పా - మంచిరేవుల - నార్సింగి రోడ్డు",
+  "Narsingi - Puppalaguda Main Road": "నార్సింగి - పుప్పాలగూడ మెయిన్ రోడ్డు",
+  "Narsingi - Nanakramguda Service Road": "నార్సింగి - నానక్‌రామ్‌గూడ సర్వీస్ రోడ్డు",
+  "Narsingi Flyover": "నార్సింగి ఫ్లైఓవర్",
+  "Caterpillar Road": "క్యాటర్‌పిల్లర్ రోడ్డు",
+  "Hallmark Skyrena Road": "హాల్‌మార్క్ స్కైరెనా రోడ్డు",
+  "Market Road": "మార్కెట్ రోడ్డు"
+ }
+}
