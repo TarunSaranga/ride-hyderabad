@@ -9,6 +9,7 @@ import numpy as np
 from shapely import LineString, Point, Polygon
 from geo import WORLD, Clock, heading, load_osm, way_xz
 from kondapur.rail import ANGLE, LAWNS, front, place, yard
+from section import roadside
 from town import MAIN, MEDIAN, PLANTS, SURF, Town, pillars, sample
 
 ROAD = 'Gachibowli–Miyapur Road'
@@ -130,7 +131,7 @@ def main():
         g = w.get('geometry') or []
         if w['type'] == 'way' and len(g) > 3 and w.get('tags', {}).get('amenity') in ('school', 'college', 'place_of_worship', 'hospital', 'grave_yard'): p = Polygon(way_xz(w)).buffer(0); p.is_empty or t.clear.append(p)
     t.clear += [yard()[2], front()['all']]      # tracks, platforms, the station's houses and their forecourt
-    main_road(t); flyover_foot(t); flyover_top(t); forecourt(t); t.transit(); t.streets(name_of(t)); t.write_props(); c('furniture')
+    main_road(t); flyover_foot(t); flyover_top(t); forecourt(t); roadside.seen(t); t.transit(); t.streets(name_of(t)); roadside.walls(t); roadside.huts(t); t.write_props(); c('furniture')
     for k, x, z, s in TREES: t.plant(k, x, z, s, hand=True) or print('   no room for the', k, x, z)
     for k, a, b, step, s in ROWS:
         l = LineString([a, b])
