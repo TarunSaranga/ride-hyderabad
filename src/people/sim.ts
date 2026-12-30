@@ -268,7 +268,7 @@ export class Crowd {
     let best = far(s.id) + 6, k = 3; const o = [far(l.foot), l.w < 16 && !s.elevated ? far(l.over) : 1e9, far(l.round)]; for (let q = 0; q < 3; q++) if (o[q] < best) { best = o[q]; k = q } return k
   }
   /** Something the player did to them, or for them. */
-  minds(i: number, by: number) { this.grudge[i] = Math.max(-1, Math.min(1, this.grudge[i] + (by > 0 ? by * (1.25 - 0.5 * this.trait(i, TRAIT.HEART)) : by))) }
+  minds(i: number, by: number) { this.grudge[i] = Math.max(-1, Math.min(1, this.grudge[i] + (by > 0 ? by * (1.25 - 0.5 * this.trait(i, TRAIT.HEART)) : by))); if (by > 0) this.mindAt[i] = Math.max(this.mindAt[i], this.time + 12) /* "you again" is for the next time they meet */ }
   private remember(i: number) { this.regulars.set(this.seed[i], { grudge: this.grudge[i], met: this.met[i], at: this.time }); this.regular[i] = 0 }
   /** guess: after ten minutes two thirds of a grudge are gone */
   private recall(i: number) { const m = this.regular[i] ? this.regulars.get(this.seed[i]) : undefined; this.grudge[i] = m ? m.grudge * Math.exp(-(this.time - m.at) / 600) : 0; this.met[i] = m ? m.met : 0 }
