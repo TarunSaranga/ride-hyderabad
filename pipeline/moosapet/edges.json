@@ -1,0 +1,18 @@
+{
+ "_": [
+  "Read by eye on the ground seen from above that pipeline/section/edges.py makes from Mapillary's street photos (CC BY-SA 4.0, looked at only) of 2018 to 2026, 134 pieces of road.",
+  "No paved footpath on the streets of Balaji Nagar, Moosapet village and Bharat Nagar, nor on Balanagar Road: bare earth and sand up to the shops, light worn tarmac. The road past the IDL lake has a divider with yellow and black kerbs and bougainvillea; National Highway 65 was too full to see its edges.",
+  "guess: roads without a photo are like these; huts and carts as counted in Manikonda."
+ ],
+ "share": {
+  "primary": 0.1,
+  "secondary": 0.05,
+  "tertiary": 0.05
+ },
+ "old": [
+  "Goods Shed Road",
+  "Balaji Nagar Main Road",
+  "Bharat Nagar Station Road",
+  "Balanagar Road"
+ ]
+}

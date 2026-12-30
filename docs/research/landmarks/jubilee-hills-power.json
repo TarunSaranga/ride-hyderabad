@@ -1,0 +1,45 @@
+{
+ "id": "jubilee-hills-power",
+ "iouGate": false,
+ "osm": [
+  "way/243355856"
+ ],
+ "parts": [],
+ "facts": [
+  {
+   "what": "4 towers of two lines of 132 kV in the section, two circuits each",
+   "value": 4,
+   "evidence": "measured",
+   "source": "OpenStreetMap ways 243231110 and 243355867 and their power=tower nodes"
+  },
+  {
+   "what": "Form and height of a tower: as in Borabanda, where the same line was seen on street photos",
+   "value": 28,
+   "evidence": "estimated",
+   "unit": "m",
+   "source": "docs/research/landmarks/borabanda-power.json"
+  },
+  {
+   "what": "Outline of the substation; its western third lies in HITEC City, where trees stand, so the model ends at the border",
+   "value": 12349,
+   "evidence": "measured",
+   "unit": "m2",
+   "source": "https://www.openstreetmap.org/way/243355856"
+  },
+  {
+   "what": "Voltage of the yard: two lines of 132 kV end in it",
+   "value": 132,
+   "evidence": "estimated",
+   "unit": "kV",
+   "source": "OpenStreetMap ways 243231110 and 243355867"
+  },
+  {
+   "what": "Gantries, switches, transformers, gravel and wall inside the outline",
+   "value": "the usual make-up of such yards",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "buildings inside the yard"
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "deccan-park",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Front on the road: a low plastered wall with stains, a green iron fence with bows at the top of its bars, bougainvillea in red, pink and white over it, mast trees and rain trees behind it",
+   "value": 1,
+   "evidence": "counted",
+   "source": "Mapillary 163249635724729, 901948453990038, 461220524968006 and eleven more of the same drive, 29 January 2017, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Height of the wall and of the fence",
+   "value": [
+    0.72,
+    2.35
+   ],
+   "evidence": "estimated",
+   "source": "the same photos, against the kerb and a car",
+   "unit": "m"
+  },
+  {
+   "what": "Gate: an arch of sheet iron on the posts, DECCAN PARK in green capitals, QULI QUTUB SHAH URBAN DEVELOPMENT AUTHORITY small in red above, the name in Urdu at its northern foot; a second gate without an arch further south",
+   "value": 2,
+   "evidence": "counted",
+   "source": "Mapillary 163249635724729, 901948453990038, 461220524968006 and eleven more of the same drive, 29 January 2017, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Width of the gate, reach of the arch",
+   "value": [
+    7.2,
+    8.2
+   ],
+   "evidence": "estimated",
+   "source": "the same photos, scaled by the height of the gate; half of the arch is outside the picture",
+   "unit": "m"
+  },
+  {
+   "what": "Course of the drives behind the gates",
+   "value": 1,
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/253509641 and 253509643"
+  },
+  {
+   "what": "A man-made mount 50 feet high, a swimming pool, a pool for children, a conference hall and a toy train",
+   "value": 5,
+   "evidence": "counted",
+   "source": "https://www.thehansindia.com/posts/index/Hans/2015-10-02/Deccan-Park-to-be-merged-with-Qutub-Shahi-Tombs/178852"
+  },
+  {
+   "what": "Boats, fountain and toy train out of use",
+   "value": 3,
+   "evidence": "counted",
+   "source": "https://thehansindia.com/news/cities/hyderabad/park-in-dire-straits-due-to-severe-fund-crunch-575046"
+  },
+  {
+   "what": "Size, opened in 2017",
+   "value": 31,
+   "evidence": "counted",
+   "source": "https://en.wikipedia.org/wiki/Deccan_Park_(park)",
+   "unit": "acres"
+  },
+  {
+   "what": "The hall, the pool and the small buildings that OpenStreetMap still has are gone: the open height map of mid 2023 shows 0 to 2 m there, and the satellite pictures bare or green ground",
+   "value": 6,
+   "evidence": "estimated",
+   "source": "Google Research Open Buildings 2.5D Temporal, 2023; Sentinel-2, 7 April and 13 December 2026 (Copernicus, open licence)"
+  },
+  {
+   "what": "Place of the mount: open watered grass at about (1540, 4785) that stands 4 to 5 m over the ground west of it and 10 m over the basin east of it on the radar map (which flattens such a hill)",
+   "value": [
+    1540,
+    4785
+   ],
+   "evidence": "estimated",
+   "source": "Copernicus GLO-30; Sentinel-2, 7 April and 13 December 2026 (Copernicus, open licence)"
+  },
+  {
+   "what": "Landscape works from 2023: paths, trees, open water planned",
+   "value": 1,
+   "evidence": "counted",
+   "source": "https://telanganatoday.com/hyderabad-sandeep-kumar-sultania-inspects-works-at-qutb-shahi-tombs-deccan-park"
+  }
+ ],
+ "unknown": [
+  "How the front looks since the works of 2023 to 2026: the photos are of 2017",
+  "Which of the two gates has the arch",
+  "Form and exact height of the mount; built as a round grassy hill 15 m above the basin",
+  "Whether the basin of the boats holds water in the rains: dry on both satellite pictures",
+  "The Telugu name at the southern foot of the arch",
+  "Palms and clipped hedges along the drive: only a strip is seen through the gate"
+ ]
+}

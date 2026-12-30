@@ -1,0 +1,207 @@
+{
+ "_": "Telugu written by sound from the English names, as in the neighbouring sections; Kukatpally, Moosapet, Balanagar and Bharat Nagar as on the boards of the metro stations. Needs a look by somebody who reads Telugu. places: the name on a sign in a street that has none on the map: parts of town after the clinics, wards and schools on OpenStreetMap that carry the name; x, z are rough middles (guess).",
+ "names": {
+  "Mumbai Highway": [
+   "ముంబై రహదారి",
+   "Mumbai Highway · NH 65"
+  ],
+  "Moosapet Flyover": [
+   "మూసాపేట్ ఫ్లైఓవర్",
+   "Moosapet Flyover"
+  ],
+  "Green Hills Road": [
+   "గ్రీన్ హిల్స్ రోడ్డు",
+   "Green Hills Road"
+  ],
+  "Goods Shed Road": [
+   "గూడ్స్ షెడ్ రోడ్డు",
+   "Goods Shed Road"
+  ],
+  "Balanagar Road": [
+   "బాలానగర్ రోడ్డు",
+   "Balanagar Road"
+  ],
+  "Prashanti Nagar Industrial Road": [
+   "ప్రశాంతి నగర్ ఇండస్ట్రియల్ రోడ్డు",
+   "Prashanti Nagar Industrial Road"
+  ],
+  "IDL Access Road": [
+   "ఐడీఎల్ రోడ్డు",
+   "IDL Access Road"
+  ],
+  "Balaji Nagar Main Road": [
+   "బాలాజీ నగర్ మెయిన్ రోడ్డు",
+   "Balaji Nagar Main Road"
+  ],
+  "Bharat Nagar Station Road": [
+   "భరత్ నగర్ స్టేషన్ రోడ్డు",
+   "Bharat Nagar Station Road"
+  ],
+  "Moosapet Road": [
+   "మూసాపేట్ రోడ్డు",
+   "Moosapet Road"
+  ],
+  "High Tension Road": [
+   "హై టెన్షన్ రోడ్డు",
+   "High Tension Road"
+  ],
+  "Street No. 3": [
+   "వీధి నం. 3",
+   "Street No. 3"
+  ],
+  "BJP Road": [
+   "బీజేపీ రోడ్డు",
+   "BJP Road"
+  ],
+  "IDPL Road": [
+   "ఐడీపీఎల్ రోడ్డు",
+   "IDPL Road"
+  ],
+  "Industrial Estate Road": [
+   "ఇండస్ట్రియల్ ఎస్టేట్ రోడ్డు",
+   "Industrial Estate Road"
+  ],
+  "HP Road": [
+   "హెచ్‌పీ రోడ్డు",
+   "HP Road"
+  ],
+  "Road No. 1": [
+   "రోడ్ నం. 1",
+   "Road No. 1"
+  ],
+  "PR Nagar Road": [
+   "పీఆర్ నగర్ రోడ్డు",
+   "PR Nagar Road"
+  ],
+  "ZPH School Lane": [
+   "జెడ్‌పీహెచ్ స్కూల్ లేన్",
+   "ZPH School Lane"
+  ],
+  "Maruthi Nagar": [
+   "మారుతి నగర్",
+   "Maruthi Nagar"
+  ],
+  "Kukatpally Road": [
+   "కూకట్‌పల్లి రోడ్డు",
+   "Kukatpally Road"
+  ],
+  "Sunder Road": [
+   "సుందర్ రోడ్డు",
+   "Sunder Road"
+  ],
+  "Moti Nagar Main Road": [
+   "మోతీ నగర్ మెయిన్ రోడ్డు",
+   "Moti Nagar Main Road"
+  ]
+ },
+ "places": [
+  [
+   "కూకట్‌పల్లి",
+   "Kukatpally",
+   3150,
+   -5050
+  ],
+  [
+   "బాలాజీ నగర్",
+   "Balaji Nagar",
+   2700,
+   -5050
+  ],
+  [
+   "వివేకానంద నగర్",
+   "Vivekananda Nagar",
+   2300,
+   -5050
+  ],
+  [
+   "మూసాపేట్",
+   "Moosapet",
+   4450,
+   -3400
+  ],
+  [
+   "మూసాపేట్",
+   "Moosapet",
+   4700,
+   -3300
+  ],
+  [
+   "భరత్ నగర్",
+   "Bharat Nagar",
+   4750,
+   -2950
+  ],
+  [
+   "ప్రశాంత్ నగర్",
+   "Prashanth Nagar",
+   4700,
+   -4550
+  ],
+  [
+   "ప్రశాంత్ నగర్",
+   "Prashanth Nagar",
+   4850,
+   -5000
+  ],
+  [
+   "జనతా నగర్",
+   "Janata Nagar",
+   5150,
+   -3450
+  ],
+  [
+   "అంజయ్య నగర్",
+   "Anjaiah Nagar",
+   4500,
+   -3620
+  ],
+  [
+   "హబీబ్ నగర్",
+   "Habeeb Nagar",
+   3750,
+   -3850
+  ],
+  [
+   "చిత్తారమ్మ నగర్",
+   "Chittaramma Nagar",
+   3950,
+   -3300
+  ],
+  [
+   "రాజీవ్ గాంధీ నగర్",
+   "Rajiv Gandhi Nagar",
+   3150,
+   -2650
+  ],
+  [
+   "సఫ్దర్ నగర్",
+   "Safdar Nagar",
+   2650,
+   -2650
+  ],
+  [
+   "పాండురంగ నగర్",
+   "Panduranga Nagar",
+   4650,
+   -2500
+  ],
+  [
+   "దయార్‌గూడ",
+   "Dayarguda",
+   3800,
+   -5000
+  ],
+  [
+   "రెయిన్‌బో విస్టాస్",
+   "Rainbow Vistas",
+   2650,
+   -3260
+  ],
+  [
+   "దిల్‌ఖుష్ నగర్",
+   "Dilkhush Nagar",
+   3940,
+   -3560
+  ]
+ ]
+}

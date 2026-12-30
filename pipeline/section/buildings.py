@@ -24,6 +24,7 @@ import geo
 import open_names
 from miyapur import boards, names
 from miyapur.heights import Heights as Measured
+from section.stations import station
 
 PIPE = Path(geo.ROOT)/'pipeline'
 HERE = PIPE/geo.AREA
@@ -96,10 +97,11 @@ def footprints(water):
     seen, gone = SEEN.get('buildings', {}), set(SEEN.get('gone', []))
     keep = set(seen)
     bs = [b for b in lib.load(keep, city.log) if (b['src'] == 'osm' or b.get('conf', 1) >= .62 or b['id'] in keep) and b['id'] not in gone]
+    n = len(bs); bs = [b for b in bs if b['id'] in keep or not station(b['poly'])]; city.log(n - len(bs), 'outlines are metro stations')
     zone = BOX.buffer(BEYOND, join_style='mitre')
     bs = [b for b in bs if zone.contains(b['poly'].representative_point())]
     bs.sort(key=lambda b: b['id'])
-    ours = {i: Polygon(p) for i, p in {**TRACED, **SEEN.get('outlines', {})}.items() if i not in gone}
+    ours = {i: Polygon(p) for i, p in {**TRACED, **SEEN.get('outlines', {})}.items() if i not in gone and not (i in TRACED and station(Polygon(p)))}
     if ours:            # nothing else stands under an outline that was set by hand
         hand = shapely.STRtree(list(ours.values()))
         bs = [dict(b, poly=ours[b['id']]) if b['id'] in ours else b for b in bs if b['id'] in ours or not any(b['poly'].intersection(hand.geometries[i]).area > .4*b['poly'].area for i in hand.query(b['poly'], predicate='intersects'))]
@@ -121,7 +123,7 @@ def footprints(water):
         if near: p = p.difference(shapely.union_all(near))
         for k, q in enumerate(sorted(lib.polys(p), key=lambda q: -q.area)[:3]):
             if k and q.area < 100: continue
-            q = lib.tidy(q, .18)
+            q = lib.blunt(lib.tidy(q, .18))
             q = lib.on_grid(q) if q is not None and q.area >= 15 else None
             if q is None or not q.is_valid or q.area < 30 and lib.width(q) < 2.75 or b['id'] in TRACED and q.area < 50: continue
             out.append(dict(b, poly=q, id=b['id']+(f'.part{k}' if k else ''), dos={}))

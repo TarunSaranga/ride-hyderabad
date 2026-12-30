@@ -1,0 +1,41 @@
+{
+  "id": "ocean-park",
+  "osm": [],
+  "iouGate": false,
+  "parts": [],
+  "facts": [
+    {
+      "what": "Ocean Park, on Shankarpalli Road, and the place of its gate",
+      "value": "17.3892, 78.3279",
+      "evidence": "measured",
+      "source": "OpenStreetMap, way/544177153; gate where way/940538486 leaves the road"
+    },
+    {
+      "what": "Sea shell of five whorls, yellow below and rose above, with two mouths with pink lips, on a green foot",
+      "value": 3.6,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "Mapillary pictures 1233893792536234 and 3058176874530675, 3 December 2026, looked at only; width and height from two bearings"
+    },
+    {
+      "what": "Letters OCEAN PARK in blue, red, yellow, green and purple on the fence",
+      "value": 0.7,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "the same pictures"
+    },
+    {
+      "what": "Cream fence of three rails on a low turquoise wall, a cream gate post, a painted wall with waves before the gate, a turquoise breaking wave on either side",
+      "value": 2.1,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "the same pictures"
+    }
+  ],
+  "guess": [
+    "place of the shell to about 10 m (the drive's positions lie 9 m beside the road)",
+    "depth and back of the shell and the waves",
+    "length of the painted wall",
+    "text on the board"
+  ]
+}

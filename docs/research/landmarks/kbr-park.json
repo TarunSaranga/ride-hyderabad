@@ -1,0 +1,47 @@
+{
+  "id": "kbr-park",
+  "note": "Model: src/landmarks/kbr-park, ring of the wall by pipeline/jubilee-hills/park.py.",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Ring of the wall",
+      "value": 5116,
+      "unit": "m",
+      "evidence": "measured",
+      "source": "OpenStreetMap (ODbL), way/28268610, moved off the edges of the roads"
+    },
+    {
+      "what": "Granite wall under an iron fence along Road No. 2; painted diamonds beside the main gate",
+      "value": "",
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), drive p2ynf1WKYhIZwDQtXgesrH, May 2022"
+    },
+    {
+      "what": "Main gate opposite NTR Trust Bhavan, further gates on the east, west and south-west sides",
+      "value": 4,
+      "evidence": "counted",
+      "source": "OpenStreetMap (ODbL); Mapillary (CC BY-SA 4.0), drive MMr2uHajQhSrkw0MXIdE9w (January 2019), DFqlp3dBT2-FX5f5FGpeDg (May 2018), nz9fulh22jo10qxc5ssiqg (February 2021)"
+    },
+    {
+      "what": "Footpath of red, grey and white tiles with a yellow and black kerb",
+      "value": "",
+      "evidence": "counted",
+      "source": "the same pictures"
+    },
+    {
+      "what": "Building work round the park for a steel flyover from the Checkpost over Road No. 2 (132 piers), first piers in December 2026; not shown in the game",
+      "value": 2026,
+      "evidence": "published",
+      "source": "https://www.thehansindia.com, 15 December 2026"
+    }
+  ],
+  "guess": [
+    "height of wall 0.75 m and fence 2.25 m +-0.3 m",
+    "look of the gates",
+    "every tree inside: drawn from the open canopy map, not surveyed"
+  ],
+  "unknown": [
+    "Chiran Palace: no open photo"
+  ]
+}

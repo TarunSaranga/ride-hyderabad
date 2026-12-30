@@ -1,0 +1,38 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). wall: colour in the reader's words, col and look the nearest paint of the building kit; seen: month of the newest photo; cuts: photos that showed the house. What a person read (readings.json) wins. struck: houses that a person took out, because their photos show something else; add ids by hand, they stay.",
+"struck": [
+"v0890b6f5ff",
+"v56c2d13c80",
+"vb3e7387adc",
+"vcf109e2832",
+"w1366620482",
+"w355712786",
+"w355712889"
+],
+"buildings": {
+"v66e990af09": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "gray",
+"seen": "2020-02",
+"cuts": 1,
+"col": 2
+},
+"w355712940": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "yellow",
+"seen": "2026-04",
+"cuts": 1,
+"col": 3
+},
+"w355865565": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "beige",
+"seen": "2026-04",
+"cuts": 2,
+"col": 0
+}
+}
+}

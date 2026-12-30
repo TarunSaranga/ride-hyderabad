@@ -9,15 +9,10 @@ Olympus by Sumadhura 45, 153.3 m); makers' and builders' pages and listings (Ama
 
 Outlines set by hand stand on Sentinel-2 pictures of 13 December 2026, 10 m a pixel, good to about 8 m; roofs of 120 m lie some 7 m west and 5 m south of their feet there, which is taken off. guess: their plan
 inside that; every front with `sides: guess`; which floors a shell has reached (from the length of its shadow, sun 45 degrees up, 154 degrees round)."""
-import json, math
+import sys
 from pathlib import Path
-
-CREAM, WHITE, STONE, GREY, SILVER, BROWN, SAND = '#e9e2d0', '#e6e4de', '#8f9190', '#a7aaab', '#c3c7c9', '#6b5648', '#cbb894'
-
-def plan(x, z, w, d, turn=0., notch=0.):
-    """Outline round a middle: w across, d along, turned clockwise by so many degrees; `notch` cuts a light well of that depth into the middle of each wide wall."""
-    a, b, n = w / 2, d / 2, w * .11; P = [(-a, -b), (-n, -b), (-n, -b + notch), (n, -b + notch), (n, -b), (a, -b), (a, b), (n, b), (n, b - notch), (-n, b - notch), (-n, b), (-a, b)] if notch else [(-a, -b), (a, -b), (a, b), (-a, b)]
-    c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn)); return [[round(x + u * c - v * s, 1), round(z + u * s + v * c, 1)] for u, v in P]
+sys.path.insert(0, str(Path(__file__).parents[1]))
+from section.tower_kit import *
 
 SPRINGS = [(-3497, 3072), (-3536, 3135), (-3413, 3158), (-3489, 3211), (-3364, 3208), (-3264, 3265), (-3204, 3290)]
 MARINA = [(-3711, 3022), (-3594, 3029), (-3688, 3096), (-3638, 3108)]
@@ -31,22 +26,6 @@ GONE = ['w1527499440',      # the outline of a whole walled compound, not of a h
         's-2509x2032', 's-2484x2056', 's-2452x1987', 's-2460x2004', 'v7d6811a835', 's-3817x3399', 's-3765x3410', 's-3510x2059', 's-3598x2048', 's-4037x2396', 's-4056x2426', 's-3985x2460', 'vd96bf7d213',
         's-3738x2125', 's-3814x2221', 's-3898x2246', 'v4ac1d359d2', 'v54bba0902f', 's-3988x1916', 's-3963x1934', 's-3929x1956', 'vd7c1078dc6', 's-4031x2001', 's-5026x1958', 's-4636x1924', 'v7d9d8c319e', 'vb5033aa442', 'vfa50ce1837', 's-4843x1515', 's-4859x1486',
         's-4145x1884', 've14cedeb83', 's-3808x1509', 's-2971x2440', 'vb2f9fb76ae', 'w1251536292', 's-4791x2764.part1', 'v3f26e16b71', 'v41563f5f64', 's-4329x1763']
-
-GLASS = lambda glass, tint, **o: dict(dict(sys='curtain', glass=glass, tint=tint, mirror=.45, bay=1.5, mullion='vertical', spandrel=.9), **o)
-def office(name, floors, h, sides, crown=None, base=None, sure=('estimated', 'guess'), use='office', style='it_glass_blue', state='built', **o):
-    s = sides if any(k in sides for k in ('all', 'north', 'south', 'east', 'west')) else {'all': sides}
-    return dict(name=name, h=h, floors=floors, ground=base or dict(h=7, face='glass', canopy=True), sides=s, crown=crown or dict(type='screen', h=3.6, col=SILVER), roof=['chiller', 'lift', 'tank'], night=dict(lit=.42), far='storeys', detail=24, state=state,
-                evidence=dict(h=sure[0], floors=sure[0], sides=sure[1], col='estimated' if sure[1] != 'guess' else 'guess'), _use=use, _style=style, **o)
-def flats(name, floors, h, col=CREAM, trim=BROWN, sure=('published', 'guess'), rail='bars', glass=None, **o):
-    deep = dict(sys='balcony', col=col, d=-1.1, veranda=dict(deep=1.1, rail=rail, col=trim if rail != 'glass' else '#9fb4bb')); wall = dict(sys='punched', col=col, trim=trim, win=[1.5, 1.45, .9], bay=3.3, glass='grey', mirror=.2, ac=.1, wash=.12)
-    long = dict(wall, zones=[dict(u=[.06, .2], **deep), dict(u=[.24, .3], sys='panel', col=trim), dict(u=[.4, .6], **deep), dict(u=[.7, .76], sys='panel', col=trim), dict(u=[.8, .94], **deep)])
-    return dict(name=name, h=h, floors=floors, ground=dict(h=5, face='stilt'), sides={'all': long}, crown=dict(type='parapet', h=1.8, col=col), roof=['tank', 'lift', 'solar'], night=dict(lit=.32), far='storeys', detail=20, state='built',
-                evidence=dict(h=sure[0], floors=sure[0], sides=sure[1], col='guess' if sure[1] == 'guess' else 'estimated'), _use='apartments', _style='apt_tower', **o)
-def shell(name, h, at=None, fh=3.3, net='#4f8f6a', office_=False, **o):
-    """A tower still being built: bare frame with nets, a crane beside it."""
-    return dict(name=name, h=h, floors=round(h / fh), state='construction', clad=0., net=net, sides={'all': dict(sys='frame', bay=6. if not office_ else 8.4, col='#aaa79f')}, crown=dict(type='flat'), night=dict(lit=.02), far='storeys', detail=16,
-                **({'masts': [dict(at=at[:2], top=at[2], jib=45)]} if at else {}), evidence=dict(h='estimated', floors='estimated', sides='guess', col='guess'), _use='site', _style='site_net', **o)
-SIGN = lambda text, side, col='#ffffff', h=2.6, at='top', **o: dict(text=text, side=side, at=at, col=col, h=h, lit=True, **o)
 
 T = {}
 # ---- ICICI Bank: one long block of deep blue glass on a grey stone base; upright silver strips, big square openings with terraces, the name in red and orange high up on the east end
@@ -133,7 +112,7 @@ for i in ('s-4733x3333', 's-4777x3376', 's-4729x3411', 's-4674x3414', 's-hillcre
 for i, n in (('s-4182x2544', 1), ('s-4213x2602', 2), ('s-4249x2662', 3)): T[i] = flats('Rajapushpa Eterna', 13, 42., '#e6e0d2', '#9b8a74', sure=('estimated', 'guess'))
 T['w1234973007'] = flats('', 30, 96.6, '#e4e0d6', '#7f8a92', sure=('estimated', 'guess'))
 
-B = {i: dict(name=t['name'], use=t.pop('_use'), style=t.pop('_style'), lv=t['floors'], h=t['h']) if '_use' in t else None for i, t in T.items()}
+B = houses(T)
 B['w1235238469'] = dict(B['w626328379']); T['w1235238469'].pop('_use', 0); T['w1235238469'].pop('_style', 0)
 for i, q in {      # lower blocks that photographs or signs name
     'w386897463': dict(name='WaveRock Tower 1', use='office', style='it_glass_blue', lv=13, h=54.2), 'w1222714453': dict(name='WaveRock Tower 2.2', use='office', style='it_glass_blue', lv=12, h=53.3), 'w630847222': dict(name='WaveRock Tower 2.3', use='office', style='it_glass_blue', lv=12, h=52.),
@@ -146,8 +125,4 @@ for i, q in {      # lower blocks that photographs or signs name
     's-5506x1694': dict(use='office', style='it_glass_blue', lv=11, h=47.8), 's-5454x1856': dict(use='office', style='it_glass_blue', lv=11, h=47.8), 's-4949x2844': dict(use='office', style='it_glass_blue', lv=11, h=47.8), 's-5009x2819': dict(use='office', style='it_glass_blue', lv=15, h=65.5), 's-4158x2762': dict(use='office', style='it_glass_blue', lv=12, h=48.9),
     's-4180x2796': dict(use='office', style='it_glass_blue', lv=9, h=40.1), 'v606072b741': dict(use='office', style='it_glass_blue', lv=13, h=57.1), 's-2419x2102': dict(use='office', style='it_acp_ribbon', lv=9, h=40.2), 's-4346x1604': dict(use='office', style='it_glass_blue', lv=17, h=70.8)}.items(): B[i] = q
 
-if __name__ == '__main__':
-    H = Path(__file__).parent; J = lambda v: json.dumps(v, ensure_ascii=False); rows = lambda d: '{\n' + ',\n'.join(f'"{k}": {J(v)}' for k, v in d.items()) + '\n}'
-    (H / 'towers.json').write_text(rows(T) + '\n'); old = json.loads((H / 'readings.json').read_text()) if (H / 'readings.json').exists() else {}
-    more = {i: v for i, v in old.get('buildings', {}).items() if i not in B}      # what was read elsewhere stays
-    (H / 'readings.json').write_text('{\n"_": "High-rises are written by towers.py, whose text names the sources; `gone` are blocks traced over two towers at once, and machine-drawn pieces at the feet of mapped ones.",\n' f'"gone": {J(GONE)},\n"outlines": {rows(OUTLINES)},\n"buildings": {rows({**B, **more})}' '\n}\n'); print(len(T), 'towers,', len(B), 'readings')
+if __name__ == '__main__': write(Path(__file__).parent, T, B, GONE, OUTLINES)

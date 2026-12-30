@@ -6,6 +6,7 @@ import { hasWorld, loadWorld } from './ride-world.ts'
 import { readFileSync } from 'node:fs'
 import { areaAt } from '../src/core/geo.ts'
 import { inArea } from '../src/core/join.ts'
+import { SIGHT } from '../src/landmarks/plan.ts'
 const at = (f: string) => new URL('../src/landmarks/petrol-stations/' + f, import.meta.url).href
 const { ALL, GROUPS, columns, pumps, rect, spot, uv, ISLAND } = await import(at('stations.ts')), { ids } = await import(at('ids.ts')), { each } = await import(at('index.ts')), { walls } = await import(at('walls.ts'))
 const skip = !hasWorld && 'public/world is not baked', W = hasWorld ? await loadWorld({ solids: false }) : null as any
@@ -36,15 +37,16 @@ test('from both sides of every pump a rider gets to the road', { skip }, () => {
   const bad: string[] = []
   for (const s of ALL) { const C = 0.4, R = 0.45, N = 200, x0 = s.x - N * C / 2, z0 = s.z - N * C / 2, P = pieces(s), free = new Int8Array(N * N).fill(-1), other = recs.filter(r => !ids.includes(r.id) && Math.hypot(r.p[0][0] - s.x, r.p[0][1] - s.z) < 90)
     const ok = (i: number, j: number) => { const k = j * N + i; if (free[k] < 0) { const x = x0 + i * C, z = z0 + j * C; free[k] = P.every(p => seg(x, z, [p[0], p[1]], [p[2], p[3]]) > R) && !other.some(r => inPoly(r.p, x, z)) ? 1 : 0 } return free[k] === 1 }
-    const seen = new Uint8Array(N * N), todo: number[] = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (W.ground.surfaceAt(x0 + i * C, z0 + j * C) === 1 && ok(i, j)) { seen[j * N + i] = 1; todo.push(j * N + i) }
+    const mains = edges.filter(e => !['residential', 'service', 'foot'].includes(e.cls) && e.pts.some((p: number[]) => Math.hypot(p[0] - s.x, p[2] - s.z) < 90)), road = (x: number, z: number) => { const k = W.ground.surfaceAt(x, z); return k === 1 || k === 2 && mains.some(e => e.pts.some((p: number[], i: number) => i && seg(x, z, [e.pts[i - 1][0], e.pts[i - 1][2]], [p[0], p[2]]) < e.w / 2)) }     // 2: a main road of old tarmac
+    const seen = new Uint8Array(N * N), todo: number[] = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (road(x0 + i * C, z0 + j * C) && ok(i, j)) { seen[j * N + i] = 1; todo.push(j * N + i) }
     while (todo.length) { const k = todo.pop()!, i = k % N, j = (k - i) / N; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = i + a, v = j + b, q = v * N + u; if (u < 0 || v < 0 || u >= N || v >= N || seen[q] || !ok(u, v)) continue; seen[q] = 1; todo.push(q) } }
     for (const p of pumps(s)) for (const k of [1, -1]) { const [x, z] = spot(s, ...uv(s, p.a, p.b + k * (ISLAND / 2 + 0.9)) as [number, number]); if (!seen[Math.round((z - z0) / C) * N + Math.round((x - x0) / C)]) bad.push(`${s.id}: pump at ${p.a.toFixed(1)}, side ${k}`) } }
   assert.deepEqual(bad, [])
 })
 test('budget: the stations and the yard that a rider can have near him together', { skip }, t => {
-  const ctx: any = { ground: W.ground, roads: W.roads }, at: [number, number, number][] = []; let near = 0, far = 0, draws = 0
+  const ctx: any = { ground: W.ground, roads: W.roads }, at: [number, number, number, number][] = []; let near = 0, far = 0, draws = 0
   for (const l of each) { const y = W.ground.base(l.at[0], l.at[1]), a = new Mesher(), b = new Mesher(); for (const f of [l.near, ...l.parts ?? []]) { const n = performance.now(); f(a, ctx, y); const ms = performance.now() - n; if (ms > 4) t.diagnostic(`${l.id}: a piece of ${ms.toFixed(1)} ms`) } l.far(b, ctx, y)
-    near += a.tris; far += b.tris; at.push([l.at[0], l.at[1], a.tris]); draws += a.b.filter((k: any) => k.ni).length; t.diagnostic(`${l.id}: near ${a.tris}, far ${b.tris}`); for (const g of GROUPS) if (g.id === l.id) for (const s of g.list) assert.ok(Math.hypot(s.x - l.at[0], s.z - l.at[1]) + 20 < l.r, `${s.id} lies outside r of ${l.id}`)
+    near += a.tris; far += b.tris; at.push([l.at[0], l.at[1], a.tris, b.tris]); draws += a.b.filter((k: any) => k.ni).length; t.diagnostic(`${l.id}: near ${a.tris}, far ${b.tris}`); for (const g of GROUPS) if (g.id === l.id) for (const s of g.list) assert.ok(Math.hypot(s.x - l.at[0], s.z - l.at[1]) + 20 < l.r, `${s.id} lies outside r of ${l.id}`)
     if (l.id === 'fuel-madhapur') assert.ok(Math.hypot(331 - l.at[0], 557 - l.at[1]) + 30 < l.r, 'the yard lies outside'); for (const v of a.b[0].pos.subarray(0, a.b[0].nv * 3)) if (!Number.isFinite(v)) assert.fail(l.id + ' has a NaN') }
-  t.diagnostic(`near ${near}, far ${far}, draws ${draws}, columns ${ALL.flatMap(columns).length}, pumps ${ALL.flatMap(pumps).length}`); for (const [x, z] of at) { const n = at.reduce((s, q) => s + (Math.hypot(q[0] - x, q[1] - z) < 3000 ? q[2] : 0), 0); assert.ok(n <= 12000, `near ${n} within 3 km of ${x}, ${z}`) } assert.ok(far <= 3000, `far ${far}`); assert.ok(draws <= GROUPS.length, `draws ${draws}`)
+  t.diagnostic(`near ${near}, far ${far}, draws ${draws}, columns ${ALL.flatMap(columns).length}, pumps ${ALL.flatMap(pumps).length}`); for (const [x, z] of at) { const n = at.reduce((s, q) => s + (Math.hypot(q[0] - x, q[1] - z) < 3000 ? q[2] : 0), 0); assert.ok(n <= 12000, `near ${n} within 3 km of ${x}, ${z}`); const m = at.reduce((s, q) => s + (Math.hypot(q[0] - x, q[1] - z) < SIGHT + 1000 ? q[3] : 0), 0); assert.ok(m <= 3000, `far ${m} within sight of ${x}, ${z}`) } assert.ok(draws <= GROUPS.length, `draws ${draws}`)
 })

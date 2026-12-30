@@ -1,0 +1,39 @@
+{
+  "id": "metro-road-no-5",
+  "note": "Model: src/landmarks/metro-stations/road5.ts with plain.ts.",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    {
+      "what": "Outline and place of the box",
+      "value": "",
+      "evidence": "measured",
+      "source": "OpenStreetMap (ODbL), outline of the station"
+    },
+    {
+      "what": "Piers from C1568 at the west end to C1559 at the east end",
+      "value": 10,
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), drive AwHaNReE5Pmj8zUbtX3fuF, 7 February 2026; Mapillary (CC BY-SA 4.0), drive tRaOkuFK5JE7Axk1ndObFU, 23 July 2020"
+    },
+    {
+      "what": "Platform above the sea less 560 m",
+      "value": 17.9,
+      "unit": "m",
+      "evidence": "estimated",
+      "source": "NASA ICESat-2 ATL03, public domain (pipeline/jubilee-hills/laser.json) on the viaduct beside the station"
+    },
+    {
+      "what": "Name on the boards",
+      "value": "Road No. 5 Jubilee Hills",
+      "evidence": "counted",
+      "source": "Mapillary (CC BY-SA 4.0), drive AwHaNReE5Pmj8zUbtX3fuF, 7 February 2026"
+    }
+  ],
+  "guess": [
+    "inside of the rooms",
+    "lengths of the stairs +-2 m",
+    "heights of the rooms above the street +-1 m"
+  ],
+  "unknown": []
+}
