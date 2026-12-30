@@ -39,6 +39,7 @@ export class Look {
     If(k.w.greaterThan(.01), () => { const v = (this.air as any).x.toVar(), w = v.mul(.0011).min(.02), t = (this.air as any).y, f = (sin(p.y.mul(31).add(p.x.mul(17)).add(t)) as any).mul(.6).add(sin(p.y.mul(57).sub(p.x.mul(41)).add(t.mul(1.73))).mul(.4)); p.addAssign(n.mul(k.w).mul(w.mul(f.add(.55)))) })
     const turn = (v: any): any => v.add(cross(a.xyz, cross(a.xyz, v).add(v.mul(a.w))).mul(2)), t = d.xyz.mul(a.w).sub(a.xyz.mul(d.w)).add(cross(a.xyz, d.xyz)).mul(2)
     p.assign(turn(p).add(t)); if (nor) nor.assign(turn(n))
+    if (four) return p // the rider has no spokes: his third number of `look` is how round he is there (person.ts), and where it happened to be KIND.spoke he was drawn out to far under the road from 30 km/h on
     const kind = k.z.mul(255), blur = select(i0.equal(PART.wheelF * 2), (this.move as any).y, (this.move as any).z) // spokes shrink to nothing when they are a haze anyway
     If(kind.greaterThan(KIND.spoke - .5).and(kind.lessThan(KIND.spoke + .5)).and(blur.greaterThan(.96)), () => { p.assign(vec3(0, -50, 0)) })
     return p

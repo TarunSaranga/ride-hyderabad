@@ -1,0 +1,14 @@
+{"_": "Shop boards read on photographs of Mapillary (CC BY-SA 4.0) of February and September 2020; no picture is in the project. x, z: the wall behind the board, good to about 5 m along the front. Format as in miyapur/boards.json. The photographs are old, so a shop may have changed hands.",
+"boards": [
+{"id": "w879200143", "x": -6904.0, "z": -7912.0, "name": "Chef Bakers", "kind": "shop=bakery", "floor": 1, "wide": 6, "colors": ["red", "white"], "seen": "2020-02", "sure": "yes"},
+{"id": "w879200143", "x": -6903.8, "z": -7923.0, "name": "more", "kind": "shop=supermarket", "floor": 2, "wide": 9, "colors": ["orange", "white"], "seen": "2020-02", "sure": "yes"},
+{"id": "w879200143", "x": -6903.6, "z": -7934.0, "name": "Sree Krishna Pure Ghee Sweets", "kind": "shop=confectionery", "floor": 1, "wide": 7, "colors": ["yellow", "red"], "seen": "2020-02", "sure": "yes"},
+{"id": "w993420808", "x": -6881.9, "z": -7657.5, "name": "HDFC Bank", "kind": "amenity=bank", "floor": 1, "wide": 6, "colors": ["blue", "white"], "seen": "2020-02", "sure": "yes"},
+{"id": "w993420808", "x": -6882.0, "z": -7664.0, "name": "Malathi Dental Hub", "kind": "amenity=dentist", "floor": 2, "wide": 5, "colors": ["blue", "white"], "seen": "2020-02", "sure": "yes"},
+{"id": "w993420808", "x": -6885.5, "z": -7667.2, "name": "Vijaya Health Care", "kind": "healthcare=laboratory", "floor": 1, "wide": 6, "colors": ["white", "blue"], "seen": "2020-02", "sure": "yes"},
+{"id": "w733184928", "x": -6882.4, "z": -7827.0, "name": "Gujrat Tiles", "kind": "shop=tiles", "floor": 1, "wide": 8, "colors": ["red", "white"], "seen": "2020-02", "sure": "yes"},
+{"id": "vcf109e2832", "x": -6787.7, "z": -8738.0, "name": "Simpolo", "kind": "shop=tiles", "floor": 1, "wide": 5, "colors": ["black", "white"], "seen": "2020-02", "sure": "yes"},
+{"id": "vcf109e2832", "x": -6795.0, "z": -8741.4, "name": "Sintex", "kind": "shop=plumbing", "floor": 1, "wide": 5, "colors": ["white", "red"], "seen": "2020-02", "sure": "yes"},
+{"id": "w355610975", "x": -4070.0, "z": -8744.3, "name": "Axis Bank", "kind": "amenity=bank", "floor": 1, "wide": 7, "colors": ["maroon", "white"], "seen": "2020-09", "sure": "yes"},
+{"id": "v7279c7b8cb", "x": -4050.6, "z": -8717.5, "name": "Balaji Diagnostics Centre", "kind": "healthcare=laboratory", "floor": 1, "wide": 6, "colors": ["white", "blue"], "seen": "2020-09", "sure": "yes"}
+]}

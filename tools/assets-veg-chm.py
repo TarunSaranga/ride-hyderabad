@@ -63,4 +63,4 @@ for tx, ty in want:
 xs = np.unique(np.concatenate([p[0] for p in parts]).round(3)); zs = np.unique(np.concatenate([p[1] for p in parts]).round(3)); out = np.zeros((len(zs), len(xs)), 'f4')
 for x, z, im in parts: i = np.searchsorted(xs, x.round(3)); j = np.searchsorted(zs, z.round(3)); out[np.ix_(j, i)] = np.where(im > 100, 0, im)
 print('window', out.shape, 'step m', np.diff(xs).mean().round(3), np.diff(zs).mean().round(3), 'max', out.max(), 'share >3m', (out > 3).mean().round(4), '>8m', (out > 8).mean().round(4))
-np.savez_compressed(f'{geo.RAW}/chm/chm_{VER}.npz', h=out, x=xs, z=zs)
+os.makedirs(f'{geo.RAW}/chm', exist_ok=True); np.savez_compressed(f'{geo.RAW}/chm/chm_{VER}.npz', h=out, x=xs, z=zs)

@@ -7,6 +7,7 @@ import { Engine, running } from './engine'
 import { Env } from './env'
 import { clamp, headingDir, toLat, toLon, toX, toZ, within } from './geo'
 import { Ground } from './ground'
+import { Terrain } from './terrain'
 import { Input } from './input'
 import { Mats } from './mats'
 import { Movers } from './movers'
@@ -56,15 +57,16 @@ async function boot() {
   if ((hand || soon) && !lean && !params.has('only') && num('ahead', 4) > 0) assets.ahead = new Ahead(quality.small, (params.get('skip') ?? '').split(','), p => assets.early(p), num('ahead', 4), placed ? { x: toX(ll[1]), z: toZ(ll[0]) } : { x: toX(START.lon), z: toZ(START.lat) }) // four files at once ahead of need; ?ahead=0 without, ?ahead=8 so many at once
   // Map data and graphics start together.
   const soft = async (k: string, f: () => Promise<void>) => { try { await f() } catch (e) { errors.push(`${k}: ${e}`); console.warn(`[data] ${k} missing`, e) } }
+  const from = placed ? within(toX(ll[1]), toZ(ll[0]), 5) : { x: toX(START.lon), z: toZ(START.lat) }, terrain = new Terrain(ground, assets.piece, !!hand || !!lean)
   await Promise.all([
     engine.init(ctx),
-    soft('height', async () => { const { meta, h } = await assets.heights(); ground.setHeights(meta, h) }),
+    soft('height', () => terrain.start(from.x, from.z)),
     soft('roads', async () => { roads.load(await assets.json('world/roads.json')) }),
     soft('decks', async () => { ground.setDecks(await assets.json('world/decks.json')) }),
   ])
   ;(ctx as any).renderer = engine.renderer; (ctx as any).mats.attach?.(ctx); mark('data')
   const p = ctx.player; rescue.where = () => Number.isFinite(p.x) && (p.x || p.z) ? { ll: [toLat(p.z).toFixed(6), toLon(p.x).toFixed(6), p.heading.toFixed(0)].join(), y: +p.y.toFixed(1), hour: +env.hour.toFixed(2) } : {}
-  const put = (lat: number, lon: number, heading: number, yHint = 1e9) => { const at = within(toX(lon), toZ(lat), 5); p.x = at.x; p.z = at.z; p.heading = heading; p.y = ground.at(p.x, p.z, yHint).y; p.vx = p.vy = p.vz = p.speed = 0; p.mode = view === 'free' ? 'free' : 'ride' }
+  const put = (lat: number, lon: number, heading: number, yHint = 1e9) => { const at = within(toX(lon), toZ(lat), 5); p.x = at.x; p.z = at.z; p.heading = heading; p.y = ground.at(p.x, p.z, yHint).y; p.vx = p.vy = p.vz = p.speed = 0; p.mode = view === 'free' ? 'free' : 'ride'; for (const f of ground.follow) f(p.x, p.z) }
   let view = params.get('view') ?? 'ride'; if (placed) put(ll[0], ll[1], ll[2] ?? 0, num('y', params.has('ll') ? 1e9 : back?.y ?? 1e9)); else put(START.lat, START.lon, START.heading)
   env.update(0, 0)
   const loaded: Loaded[] = await loadSystems(ctx, (d, n, name) => { part(0, 25, d / n, name); if (soon) try { engine.begin() } catch (e) { console.warn('[start] materials are made later', e) } }, () => assets.ahead?.start()); mark('systems'); part(25, 31, 0, 'streets')
@@ -91,6 +93,7 @@ async function boot() {
     if (view === 'free' || !hasBike) free(sim || (view === 'free' ? dt : 0))
     for (const s of upd) timed(s.name, () => guard(s, () => s.update!(sim, ctx)))
     ctx.movers.flip() // what the systems just wrote is what physics and everybody else sees next
+    if (ctx.frame % 30 === 0) { terrain.update(p.x, p.z, p.vx, p.vz); for (const f of ground.follow) f(p.x, p.z) }
     stream.plan(); stream.pump(2); if (draw) { if (dive) { dive.pose(engine.camera, dt); env.u.eye.value.copy(engine.camera.position) } timed('render', () => engine.render(ctx)); if (dive && !dive.back(engine.camera)) dive = null } ctx.input.endFrame()
   }
   const times = new Float32Array(4096); let tn = 0
@@ -125,8 +128,8 @@ async function boot() {
   engine.shadow.again() /* the far map was drawn with the first picture, when not every building was there yet */; frame(1 / 60); mark('first')
   const api = {
     ctx, engine, stream, systems: loaded, errors, marks, cost, times: () => { const n = Math.min(tn, 4096); return Array.from({ length: n }, (_, i) => times[(tn - n + i) & 4095]) }, clearTimes: () => { tn = 0 },
-    ready: Promise.resolve(true), stats: () => { const i = engine.renderer.info; return { backend: engine.backend, fps: 1000 / smoothMs, ms: smoothMs, cpu: engine.cpuMs, gpu: engine.gpuMs, draws: (i.render as any).drawCalls, tris: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, scale: quality.scale, level: quality.level, tiles: stream.live.size, busy: stream.busy, solids: ctx.solids.count, mb: +(assets.bytes / 1e6).toFixed(1), heap: Math.round(((performance as any).memory?.usedJSHeapSize ?? 0) / 1e6), lat: toLat(p.z), lon: toLon(p.x), y: p.y, heading: p.heading, speed: p.speed, mode: p.mode, failed: [...bad], parts: Object.fromEntries(systems.flatMap(s => Object.entries(s.stats?.() ?? {}).map(([k, v]) => [`${s.name}.${k}`, v]))) } },
-    teleport: async (o: { lat: number; lon: number; heading?: number; y?: number }) => { land(); put(o.lat, o.lon, o.heading ?? 0, o.y); ctx.bus.emit('toast', { text: '' }); stream.plan(true); await stream.settled(quality.p.near) },
+    ready: Promise.resolve(true), stats: () => { const i = engine.renderer.info; return { backend: engine.backend, fps: 1000 / smoothMs, ms: smoothMs, cpu: engine.cpuMs, gpu: engine.gpuMs, draws: (i.render as any).drawCalls, tris: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, scale: quality.scale, level: quality.level, tiles: stream.live.size, busy: stream.busy, heights: terrain.stats(), solids: ctx.solids.count, mb: +(assets.bytes / 1e6).toFixed(1), heap: Math.round(((performance as any).memory?.usedJSHeapSize ?? 0) / 1e6), lat: toLat(p.z), lon: toLon(p.x), y: p.y, heading: p.heading, speed: p.speed, mode: p.mode, failed: [...bad], parts: Object.fromEntries(systems.flatMap(s => Object.entries(s.stats?.() ?? {}).map(([k, v]) => [`${s.name}.${k}`, v]))) } },
+    teleport: async (o: { lat: number; lon: number; heading?: number; y?: number }) => { land(); { const q = within(toX(o.lon), toZ(o.lat), 5); await terrain.arrive(q.x, q.z) } put(o.lat, o.lon, o.heading ?? 0, o.y); ctx.bus.emit('toast', { text: '' }); stream.plan(true); await stream.settled(quality.p.near) },
     drive: (o: { throttle?: number; brake?: number; steer?: number } | null) => { ctx.input.override = o }, step: (s: number) => { land(); stepping = true; for (let t = 0; t < s; t += 1 / 60) frame(1 / 60, false); frame(1 / 60); stepping = false }, freeze: (b: boolean) => { frozen = b },
     set: (o: { hour?: number; wet?: number; rain?: number; cloud?: number; quality?: number; rate?: number; view?: string; cap?: number; /** free camera, degrees and metres; fov 0 leaves it to the game */ pitch?: number; alt?: number; fov?: number }) => { if (o.pitch !== undefined) pitch = o.pitch; if (o.alt !== undefined) alt = o.alt; if (o.rain !== undefined || o.wet !== undefined || o.cloud !== undefined) weather.hold(); if (o.fov !== undefined && o.fov !== fov) { if (!o.fov) { ctx.camera.fov = 68; ctx.camera.updateProjectionMatrix() } fov = o.fov } if (o.hour !== undefined) env.hour = o.hour; if (o.wet !== undefined) env.wet = o.wet; if (o.rain !== undefined) env.rain = o.rain; if (o.cloud !== undefined) env.cloud = o.cloud; if (o.rate !== undefined) env.rate = o.rate; if (o.cap !== undefined) cap = o.cap; if (o.view) { view = o.view; p.mode = view === 'free' ? 'free' : 'ride'; ctx.bus.emit('view', { mode: view }) } if (o.quality !== undefined) { quality.level = o.quality as any; engine.resize(quality.p.pixelRatio * quality.scale, quality.p.pixelRatio); ctx.bus.emit('quality', { level: o.quality }) } },
   }

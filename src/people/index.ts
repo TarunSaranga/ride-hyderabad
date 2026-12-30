@@ -8,6 +8,7 @@ import { MOVER } from '../core/movers'
 import { joinCrowd } from '../core/join.ts'
 import cityData from './places.json'
 import { beds, cityWorld, type PlaceData } from './world'
+import { WAY } from './character.ts'
 import { ACT, Crowd, CLIP, CLIPS, GEAR, MAXP, SAY, SELLS, ST, VEH, type Rider } from './sim'
 import { THING } from './gear'
 import { Dolls, wraps, type Blow } from './limp'
@@ -64,12 +65,13 @@ function newLook(i: number, d: CrowdDraw) {
   for (let t = 0; t < 7; t++) { if (t === 6) seed = keep; mesh[i] = body(c.role[i], c.fem[i], ((seed >>> 7) % 1009) / 1009); const m = P.meshes[mesh[i]]; dress(pal, i * 64, c.role[i], !!c.fem[i], seed, m.id, m.palettes.length ? P.palettes[m.palettes[(seed >>> 13) % m.palettes.length]] : null); if (t === 6 || /guard|police|delivery|builder|sweeper/.test(m.id)) break
     let same = 0; for (let j = 0; j < c.max; j++) if (j !== i && c.st[j] && dressed[j] === c.serial[j] && (c.lead[j] === c.lead[i] || (c.x[j] - c.x[i]) ** 2 + (c.z[j] - c.z[i]) ** 2 < 50)) { const p = i * 64 + 8, q = j * 64 + 8; if (mesh[j] === mesh[i]) same++; if (pal[p + 3] === pal[q + 3] && Math.abs(pal[p] - pal[q]) + Math.abs(pal[p + 1] - pal[q + 1]) + Math.abs(pal[p + 2] - pal[q + 2]) < 40) same += 2 }
     if (same < best) { best = same; keep = seed } if (!same) break; seed = Math.imul(seed ^ 0x9e3779b9 + t, 0x85ebca6b) >>> 0 }
+  if (/heavy/.test(P.meshes[mesh[i]].id) && (c.way[i] === WAY.PLAIN || c.way[i] === WAY.SWAGGER || c.way[i] === WAY.EASY)) c.way[i] = WAY.HEAVY // the body decides here
   fitted(i, d, seed)
 }
 /** Box, size and steps that go with body mesh[i]. */
 function fitted(i: number, d: CrowdDraw, seed: number) {
   const c = C!, m = P.meshes[mesh[i]], sk = P.skels[m.skel], T = table[m.skel]; d.palDirty = true; box(d.data, i, m, sk.rest); if (c.child[i] && m.scale && m.tags.includes('child')) c.tall[i] = (m.scale[0] + (m.scale[1] - m.scale[0]) * ((seed >>> 3) % 101) / 100) * sk.height / 1.7; size[i] = c.tall[i] * 1.7 / sk.height
-  for (let k = 0, o = i * CLIPS; k < CLIPS; k++, o++) { const q = sk.clips[T[k]]; c.stride[o] = c.clipSpeed[k] > 0 ? (q.speed || c.clipSpeed[k]) * size[i] * q.dur : 0; c.secs[o] = q.dur }
+  for (let k = 0, o = i * CLIPS; k < CLIPS; k++, o++) { const q = sk.clips[T[k]]; c.stride[o] = c.clipSpeed[k] > 0 ? (q.speed || c.clipSpeed[k]) * size[i] * q.dur : 0; c.secs[o] = q.dur; c.laps[o] = q.laps ?? 1; c.foot[o] = q.foot ?? 0 }
   const g = c.child[i] && !m.tags.includes('child8') ? undefined : sk.clips[T[c.child[i] ? CLIP.WALK_HAND : CLIP.WALK_LEAD]].grip; c.palm[i * 2] = g ? g[0] * size[i] : NaN; if (g) c.palm[i * 2 + 1] = g[2] * size[i]
 }
 /** Adds what a person has with them; everything goes into the one shared draw. */
@@ -134,7 +136,7 @@ function features(c: Crowd, i: number, t: number, limp: number) { const what = l
 function footing(c: Crowd, i: number, dist: number, far: number) { const st = c.st[i]; return dist > far || st === ST.FALL || c.rise[i] > 0 || c.floor[i] === c.floor[i] || st === ST.AT && c.act[i] === ACT.SIT || L && L.row(i) >= 0 || beyond(c.x[i], c.z[i]) > -1 ? 0 : Math.min(1, (far - dist) / 6) }
 function draw(ctx: Ctx, dt: number) {
   const c = C!, d = D!, cam = ctx.camera, e = cam.matrixWorld.elements, X = d.data, px = cam.position.x, py = cam.position.y, pz = cam.position.z, th = Math.tan(cam.fov * Math.PI / 360), tw = th * cam.aspect, H = ctx.renderer.domElement.height / (2 * th), q = ctx.quality.level, K = q === 0 ? 0.55 : q === 1 ? 0.8 : q === 3 ? 1.3 : 1; let nb = 0
-  d.begin(); F?.begin(); const casters = near, sure = 36 * K; let nc = 0
+  d.begin(); F?.begin(); const casters = near, sure = 36 * K, still = 26 * K; let nc = 0
   for (let i = 0; i < c.max; i++) {
     if (!c.st[i]) continue; if (dressed[i] !== c.serial[i]) newLook(i, d); if (c.fade[i] <= 0) continue
     const x = c.x[i], y = c.y[i], z = c.z[i], dx = x - px, dy = y + 0.9 - py, dz = z - pz, depth = -(dx * e[8] + dy * e[9] + dz * e[10]), sx = Math.abs(dx * e[0] + dy * e[1] + dz * e[2]), sy = Math.abs(dx * e[4] + dy * e[5] + dz * e[6]), dist = Math.hypot(dx, dy, dz)
@@ -142,7 +144,7 @@ function draw(ctx: Ctx, dt: number) {
     const m = P.meshes[mesh[i]], sk = P.skels[m.skel], T = table[m.skel], a = sk.clips[T[c.ca[i]]], b = sk.clips[T[c.cb[i]]], o = i * 32, ra = sk.row0 + a.row0 + c.pa[i] * (a.loop ? a.n : a.n - 1), rb = sk.row0 + b.row0 + c.pb[i] * (b.loop ? b.n : b.n - 1), t = c.mix[i], pv = Math.round(ra) * 2
     X[o] = x; X[o + 1] = y; X[o + 2] = z; X[o + 3] = c.h[i]; X[o + 4] = ra; X[o + 5] = rb; X[o + 6] = t * t * (3 - 2 * t); X[o + 7] = size[i]; X[o + 8] = c.yaw[i]; X[o + 9] = c.fade[i]; X[o + 10] = pivot[pv]; X[o + 11] = pivot[pv + 1]
     const doll = L ? L.row(i) : -1; if (doll >= 0) { const w = L!.out(i), u = w * w * (3 - 2 * w); X[o + 4] = c.mix[i] > 0.5 || w <= 0 ? ra : rb; X[o + 5] = P.rows + doll; X[o + 6] = u; if (w <= 0) X[o + 4] = X[o + 5]; X[o + 8] *= u }
-    X[o + 15] = 0; if (F) { X[o + 15] = pack(F.step(i, c, sk, a, b, c.pa[i], c.pb[i], ra, rb, X[o + 6], size[i], footing(c, i, dist, sure), dt), F.y - y); X[o + 1] = F.y }
+    X[o + 15] = 0; if (F) { X[o + 15] = pack(F.step(i, c, sk, a, b, c.pa[i], c.pb[i], ra, rb, X[o + 6], size[i], footing(c, i, dist, sure), dt, dist < still ? Math.min(1, (still - dist) / 5) : 0), F.y - y); X[o + 1] = F.y }
     X[o + 28] = c.hurt[i]; X[o + 29] = c.seed[i] % 997 / 997; X[o + 30] = nose[mesh[i] * 2]; X[o + 31] = nose[mesh[i] * 2 + 1]
     const flat = c.st[i] === ST.FALL && c.act[i] > 0 && c.act[i] !== 4; X[o + 12] = dist < 60 ? 1 : 0.7; X[o + 13] = flat ? 0.75 : 0.42 * c.tall[i]; X[o + 14] = flat ? 1.3 : 1
     if (seen) {
@@ -166,7 +168,7 @@ function speak(ctx: Ctx, c: Crowd, dt: number) {
   const p = ctx.player, o = talk.step(c, dt, { speed: R.speed, vehicle: p.mode === 'walk' ? 'walk' : p.vehicle, free: R.free }); if (!o) return; said++; speaker = o.i; until = c.time + Math.max(1.2, Math.min(5, 0.5 + o.line[3].length * 0.07)) // guess: 14 letters a second
   ctx.bus.emit('chat', { x: c.x[o.i], y: c.y[o.i] + 1.85 * c.tall[o.i], z: c.z[o.i], text: o.line[3], roman: o.line[4] || undefined, mean: o.line[5] }); c.look(o.i, R.x, R.z, 3, 1); if (o.line[2] === 'cycle') c.gesture(o.i, 2.4, R.x, R.z)
 }
-let rows: Quarrels | null = null
+let rows: Quarrels | null = null, cards: (() => void) | null = null
 const sys: System = {
   name: 'people', after: ['ground', 'props', 'traffic', 'bike'],
   async init(ctx) {
@@ -177,6 +179,7 @@ const sys: System = {
     { const g = await thePack(ctx); P = g.pack; things = g.things } table = clipTable(P); pivot = pivots(P); nose = noses(P)
     C = new Crowd(cityWorld(ctx, placeData, K.signal), { max: Math.min(MAXP, Math.round(ctx.quality.p.people * 1.35)), radius: RADIUS[ctx.quality.level], seed: 1 + Math.abs(parseInt(ctx.params.get('seed') ?? '1')) })
     const k = P.skels[0], T = table[0]; for (let c = 0; c < CLIPS; c++) { const q = k.clips[T[c]]; C.clipDur[c] = q.dur; C.clipSpeed[c] = q.speed; C.clipLoop[c] = q.loop ? 1 : 0; C.travel[c] = q.path ?? null }
+    if (ctx.params.get('who') === '1') { const m = await import('./who'); cards = m.who(ctx, C) }
     const lamp = await import('../props/lightgrid').then(m => m.lampLight, () => null)
     D = new (drawer(ctx))(ctx, P, 'people', { lamp, wounds: true }); D.start(); lend(D); S = new Spots(C, placeData, ctx.ground); await K.find(ctx, C)
     if (ctx.params.get('beasts') !== '0') { A = new Animals(C, ctx.quality.level === 0 ? 0.5 : 1); A.shore = placeData.shore; B = new BeastDraw(ctx, A, await read(ctx.assets, 'animals').catch(e => (console.warn('[people] plain animals:', e), null)), lamp) }
@@ -199,7 +202,7 @@ const sys: System = {
     }
     for (let i = 0; i < c.max; i++) if (c.st[i] && c.fadeTo[i]) ctx.movers.add(c.x[i], c.y[i], c.z[i], c.h[i], 0.2, 0.26, 1.72 * c.tall[i], c.vx[i], c.vz[i], MOVER.PERSON, 70, i)
     if (A) for (let i = 0; i < MAXA; i++) { const k = A.kind[i]; if ((k === BEAST.DOG || k === BEAST.COW) && A.fadeTo[i]) { const b = BODY[k]; ctx.movers.add(A.x[i], A.y[i], A.z[i], A.h[i], b[0], b[1], b[2], Math.sin(A.h[i]) * A.v[i], -Math.cos(A.h[i]) * A.v[i], MOVER.ANIMAL, b[3], 2000 + i) } }
-    const t1 = performance.now(); draw(ctx, dt); B?.draw(ctx); blood?.update(); const t2 = performance.now(); simMs = simMs * 0.95 + (t1 - t0) * 0.05; drawMs = drawMs * 0.95 + (t2 - t1) * 0.05
+    const t1 = performance.now(); draw(ctx, dt); B?.draw(ctx); blood?.update(); cards?.(); const t2 = performance.now(); simMs = simMs * 0.95 + (t1 - t0) * 0.05; drawMs = drawMs * 0.95 + (t2 - t1) * 0.05
   },
   stats: (): Record<string, number> => C && D ? { n: C.n, want: Math.round(C.wanted), simMs: +simMs.toFixed(3), drawMs: +drawMs.toFixed(3), draws: D.draws + (B?.d.draws ?? 0), tris: Math.round(D.tris + (B?.d.tris ?? 0)), animals: A?.n ?? 0, anchors: C.anchors.length, said, strips: C.net.strips.size, crossings: C.crossings, dodges: C.dodges, hits: C.hits } : { n: 0 },
 }

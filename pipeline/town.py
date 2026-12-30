@@ -11,9 +11,13 @@ import numpy as np
 import shapely
 from shapely import LineString, Point, Polygon, STRtree, box
 
+from PIL import Image, ImageDraw
+from scipy import ndimage as nd
+from scipy.spatial import cKDTree
+
 import geo
 from geo import RAW, ROOT, TILE, TILES, TX0, TX1, TZ0, TZ1, WORLD, heading, ll2xz, way_xz
-import scatter_pack
+import scatter_pack, species
 
 OUT = Path(WORLD) / 'scatter'
 KINDS = Path(ROOT, 'src/core/kinds.ts').read_text()
@@ -26,11 +30,14 @@ MEDIAN, NOTHING = sid('median', 'median_hard'), {0} | sid('water', 'hole')
 FLAT = {'manhole', 'manhole_sq', 'drain_grate', 'leaf_litter', 'litter', 'rangoli_a', 'rangoli_b', 'rangoli_c'}
 MAIN = ('trunk', 'primary', 'secondary', 'tertiary')
 
+WIDE = {p['key']: p['box'][0] / p['H'] for p in json.loads(Path(ROOT, 'public/assets/veg/veg.json').read_text())['plants']}      # half the width of a kind's crown to its height
 NARROW = {'ashoka', 'coconut', 'royalpalm', 'foxtail', 'areca', 'cypress', 'datepalm', 'goldcone'}
 TREE = ('neem', 'neem', 'neem', 'gulmohar', 'copperpod', 'copperpod', 'peepal', 'pongamia', 'fig', 'raintree', 'alstonia', 'mantaly')
 SMALL = ('ashoka', 'foxtail', 'coconut', 'frangipani', 'tecoma', 'areca', 'conocarpus', 'bougpink', 'oleander')
 SHRUB = ('oleander', 'ixora', 'duranta', 'lantana', 'castor', 'bougpink', 'bougwhite', 'areca')
 WILD = ('prosopis', 'lantana', 'castor', 'banyan', 'neem')
+LOW = ('frangipani', 'tecoma', 'areca', 'bougpink', 'bougwhite', 'oleander', 'duranta', 'castor', 'lantana')      # what grows below the height map's trees
+BUSH = ('lantana', 'lantana', 'castor', 'oleander')
 
 
 def raw(path):
@@ -66,6 +73,9 @@ class Town:
         self.stops, self.stalls, self.plants, self.names = [], [], [], [['', '']]
         self.lift = {}       # number in plants: height of what stands on a deck
         self.clear = []      # polygons in which only what is put by hand may stand
+        self.bare = []       # polygons in which not even a tree of the height map may stand
+        self.mapped = False  # True once the trees come from the height map: the rules add none then
+        self.green = None
         self.raised = np.zeros(256)
         for k, r in geo.surfaces().values(): self.raised[k] = r
         self.grid = {}
@@ -152,19 +162,22 @@ class Town:
         self.stalls.append([round(x, 1), round(z, 1), round(h, 1), kind]); return True
 
     def transit(self):
-        """Bus stops of OpenStreetMap on the carriageway whose left edge they stand at; signal arms where the road data has signals."""
-        for n in geo.load_osm('nodes'):
-            t = n.get('tags', {})
-            if t.get('highway') != 'bus_stop': continue
-            q = self.beside(*ll2xz(n['lat'], n['lon']), 24)
+        """Bus stops on the side of the road where they are mapped; signal arms where the road data has signals."""
+        for u, v, name in geo.bus_stops():
+            q = self.beside(u, v, 24)
             if not q: continue
-            line, e, s, _, _ = q; i = self.edges.index(e)
+            line, e, s, side, _ = q; i = self.edges.index(e); side = 1 if e['oneway'] else side
             for ds in (0, 5, -5, 10, -10, 16, -16, 21, -21):
                 if not 4 < s + ds < line.length - 4: continue
-                x, z, h = sample(line, s + ds, e['w'] / 2 + 2.7)
+                x, z, h = sample(line, s + ds, side * (e['w'] / 2 + 2.7)); h = (h if side == 1 else h + 180) % 360
                 if self.add('bus_shelter', x, z, h - 90, 2.42):
-                    self.stops.append(dict(name=t.get('name', ''), kind='bus_shelter', x=round(x, 2), z=round(z, 2), h=round(h, 1), edge=i, s=round(s + ds, 1), dir=1))
-                    a, b, _ = sample(line, s + ds + 3.5, e['w'] / 2 + .55); self.add('bus_pole', a, b, h, .21); break
+                    self.stops.append(dict(name=name, kind='bus_shelter', x=round(x, 2), z=round(z, 2), h=round(h, 1), edge=i, s=round(s + ds, 1), dir=side))
+                    a, b, _ = sample(line, s + ds + 3.5 * side, side * (e['w'] / 2 + .55)); self.add('bus_pole', a, b, h, .21); break
+            else:      # no room for a roof: the pole alone, as at most stops in narrow streets
+                for ds in (0, 4, -4, 8, -8, 13, -13):
+                    if not 4 < s + ds < line.length - 4: continue
+                    x, z, h = sample(line, s + ds, side * (e['w'] / 2 + .55)); h = (h if side == 1 else h + 180) % 360
+                    if self.add('bus_pole', x, z, h, .21): self.stops.append(dict(name=name, kind='bus_pole', x=round(x, 2), z=round(z, 2), h=round(h, 1), edge=i, s=round(s + ds, 1), dir=side)); break
         for i in self.low:
             e = self.edges[i]; line = self.lines[i]
             if e['cls'] not in MAIN: continue
@@ -218,16 +231,76 @@ class Town:
             else: prev = None
 
     # ---- plants
-    def plant(self, name, x, z, k=1., h=None, hand=False):
+    def plant(self, name, x, z, k=1., h=None, hand=False, real=False):
+        """`hand`: seen on the spot. `real`: a tree of the height map, which may stand closer to a wall, to the lane and to the next tree than one drawn by lot."""
         if not self.ours(x, z) or self.surface(x, z) in NOTHING | LANES | sid('kerb', 'kerb_yb', 'kerb_bw', 'path'): return False
-        if not hand and any(shapely.contains_xy(c, x, z) for c in self.clear): return False
+        if not hand and any(shapely.contains_xy(c, x, z) for c in (self.bare if real else self.clear)): return False
         idx, size = PLANTS[name]; tall = size * k > 3.6; narrow = name in NARROW; r = (1.2 if narrow else 2.2) * k if tall else .51 if size > 1.2 else .31
-        if not self.free(x, z, r if not hand else min(r, .8)): return False
+        if not self.free(x, z, min(r, .8) if hand or real else r): return False
         q = Point(x, z)
-        if len(self.houses.query(q, predicate='dwithin', distance=r + .45 if not hand else .5)): return False
-        if len(self.lanes.query(q, predicate='dwithin', distance=(1.7 if tall and not narrow else .72) if size > 1.1 and not hand else .3)): return False
+        if len(self.houses.query(q, predicate='dwithin', distance=.5 if hand else 1.1 if real else r + .45)): return False
+        if len(self.lanes.query(q, predicate='dwithin', distance=(.75 if real else 1.7 if tall and not narrow else .72) if size > 1.1 and not hand else .3)): return False
         if tall and self.covered(x, z, 1.4 if narrow else 3.4): return False
         self.reserve(x, z, r); self.plants.append((x, z, idx, 0 if h is None else h, k, h is None)); return True
+
+    def small(self, name, x, z):
+        """A bush or a young tree, lower than what the height map shows."""
+        size = PLANTS[name][1]; return self.plant(name, x, z, self.rng.uniform(.72, 1.15) * min(1., 2.2 / size))
+
+    def see(self):
+        if self.green is None: a = np.load(f'{RAW}/sat/s2_2026-12-13.npz'); red, ir = a['B04'].astype(float), a['B08'].astype(float); self.green = geo.Grid((ir - red) / np.maximum(ir + red, 1))
+
+    def crowns(self):
+        """Trees where the 1 m height map of crowns shows them (Meta and WRI, tools/assets-veg-chm.py; made from pictures of 2016), if the satellite
+        still saw green there in December 2026. Place and height are measured. The kind is drawn by lot from the shares of docs/research/street/plants.md."""
+        f = Path(RAW, 'chm/chm_v2.npz')
+        if not f.exists(): print('  no height map of crowns: trees are placed by rule'); return
+        self.see(); c = np.load(f); ch, cx, cz = c['h'], c['x'], c['z']; sm = nd.gaussian_filter(ch, .8); J, I = np.nonzero((sm == nd.maximum_filter(sm, 3)) & (ch > 2.2)); o = np.argsort(-sm[J, I], kind='stable'); J, I = J[o], I[o]
+        hh = np.maximum(nd.maximum_filter(ch, 3)[J, I], 2.2); x, z = cx[I], cz[J]; narrow = nd.minimum_filter(sm, footprint=np.hypot(*np.mgrid[-2:3, -2:3]) > 1.7)[J, I] / np.maximum(hh, .1)
+        ok = (x > TX0 + 2) & (x < TX1 - 2) & (z > TZ0 + 2) & (z < TZ1 - 2); J, I, hh, x, z, narrow = (a[ok] for a in (J, I, hh, x, z, narrow)); alive = self.green.at(x, z) > np.where(hh > 6, .13, .17)
+        # The map smears the edges of towers into trees of 18 to 25 m: within 40 m of a building over 35 m a crown is 12 m at most (guess, as in scatter_plants.py)
+        B = json.loads(Path(WORLD, 'buildings/all.json').read_text()); high = STRtree([Polygon(b['p']) for b in B if b['h'] >= 35] or [Point(9e9, 9e9)]); near = np.zeros(len(x), bool)
+        near[high.query(shapely.points(x, z), predicate='dwithin', distance=40)[0]] = True; hh = np.where(near, np.minimum(hh, 12), hh)
+        # Room for a trunk, in cells of half a metre; a crown over a roof or a lane belongs to the nearest one within 5 m
+        W, H = int((TX1 - TX0) * 2), int((TZ1 - TZ0) * 2); bad = np.zeros(256, bool); bad[list(NOTHING | LANES | sid('kerb', 'kerb_yb', 'kerb_bw', 'path'))] = True; room = np.zeros((H, W), bool)
+        for (i, j), a in self.grid.items():
+            u, v = int((i * TILE - TX0) * 2), int((j * TILE - TZ0) * 2); q = ~bad[a].reshape(512, 2, 512, 2).any((1, 3)); m = 512; a0, b0, a1, b1 = max(u, 0), max(v, 0), min(u + m, W), min(v + m, H)
+            if a1 > a0 and b1 > b0: room[b0:b1, a0:a1] = q[b0 - v:b1 - v, a0 - u:a1 - u]
+        im = Image.new('1', (W, H)); d = ImageDraw.Draw(im)
+        for b in B: d.polygon([((p[0] - TX0) * 2, (p[1] - TZ0) * 2) for p in b['p']], fill=1, outline=1)
+        roof = np.asarray(im).copy(); room &= nd.distance_transform_edt(~roof) > 3.2; im = Image.new('1', (W, H)); d = ImageDraw.Draw(im)
+        for i in self.low:
+            if self.edges[i]['cls'] != 'foot': d.line([((q[0] - TX0) * 2, (q[1] - TZ0) * 2) for q in self.lines[i].coords], fill=1, width=int(round(self.edges[i]['w'] * 2 + 4.6)), joint='curve')
+        room &= ~np.asarray(im); u, v = np.meshgrid(TX0 + (np.arange(W) + .5) / 2, TZ0 + (np.arange(H) + .5) / 2); room &= ~shapely.contains_xy(self.others, u, v); d, (b, a) = nd.distance_transform_edt(~room, return_indices=True); n, m = ((z - TZ0) * 2).astype(int), ((x - TX0) * 2).astype(int); d = d[n, m] / 2
+        X = np.where(d > 0, TX0 + (a[n, m] + .5) / 2, x); Z = np.where(d > 0, TZ0 + (b[n, m] + .5) / 2, z)
+        size = shapely.area(self.houses.geometries); HT = cKDTree(shapely.get_coordinates(shapely.centroid(self.houses.geometries))); wet = shapely.union_all([w['poly'] for w in self.level['water']]) if self.level['water'] else Polygon(); shapely.prepare(wet)
+        tally, no = Counter(), Counter(); shade = np.zeros((H, W), bool); yy, xx = np.mgrid[-14:15, -14:15]      # shade: what the crowns of the models cover, in the same cells
+        def put(u, v, h, thin):
+            sf = self.surface(u, v); q = self.beside(u, v, 14.); name = ''
+            if sf in MEDIAN: place = species.MEDIAN
+            elif q: place = species.STREET; name = q[1]['name'] or ''
+            elif not wet.is_empty and wet.dwithin(Point(u, v), 90): place = species.LAKE
+            else:      # guess: large houses with gardens are planted as in Jubilee Hills
+                a = size[HT.query_ball_point((u, v), 50)]; place = species.WILD if len(a) < 3 and sf in sid('scrub', 'rock', 'soil') else species.HILLS if len(a) < 3 or np.median(a) > 200 else species.LANES
+            t = species.table(place, h, thin < .32 and h > 5)
+            if not t: no['no kind so high'] += 1; return
+            # streets are planted in stretches of one kind
+            kind = species.pick(t, species.hsh(len(name) * 3.7 + sum(map(ord, name)), int(v // 240) + int(u // 240)) if place in (species.MEDIAN, species.STREET) and self.rng.random() < .7 else self.rng.random())
+            if not self.plant(kind, u, v, (h + .6) / PLANTS[kind][1] * self.rng.uniform(.93, 1.08), real=True): no['in the way'] += 1; return
+            r = min(7., WIDE[kind] * h) * 2; n, m = int((v - TZ0) * 2), int((u - TX0) * 2); a0, a1, b0, b1 = max(n - 14, 0), min(n + 15, H), max(m - 14, 0), min(m + 15, W)
+            shade[a0:a1, b0:b1] |= (xx ** 2 + yy ** 2 <= r * r)[a0 - n + 14:a1 - n + 14, b0 - m + 14:b1 - m + 14]; tally[place] += 1
+        for k in range(len(x)):      # one tree under every top, the highest first
+            if not alive[k]: no['no green in 2026'] += 1; continue
+            if d[k] > 5: no['no room for a trunk'] += 1; continue
+            if shade[min(int((Z[k] - TZ0) * 2), H - 1), min(int((X[k] - TX0) * 2), W - 1)]: no['part of a larger crown'] += 1; continue
+            put(float(X[k]), float(Z[k]), float(hh[k]), narrow[k])
+        # Crowns that have grown together show few tops: what the map covers and no tree shades yet is filled with trees of the height it has there
+        tops = sum(tally.values()); jx, jz = np.clip(np.searchsorted(cx, u[0]), 0, len(cx) - 1), np.clip(np.searchsorted(cz, v[:, 0]), 0, len(cz) - 1); H2 = nd.median_filter(ch, 5)[np.ix_(jz, jx)]
+        n, m = np.nonzero(room & (H2 > 3.6) & (self.green.at(u, v) > .2)); lot = np.random.default_rng(20261230).permutation(len(n))
+        for q in lot:
+            if not shade[n[q], m[q]]: put(float(u[0, m[q]]), float(v[n[q], 0]), min(float(H2[n[q], m[q]]), 12. if len(high.query(Point(u[0, m[q]], v[n[q], 0]), predicate='dwithin', distance=40)) else 99.), 1.)
+        want = (H2 > 3) & ~roof & (self.green.at(u, v) > .13); print(f'  tops {tops}, filled in {sum(tally.values()) - tops}; the map shows crowns over {want.mean():.0%} of the section, trees shade {(want & shade).sum() / max(want.sum(), 1):.0%} of that')
+        self.mapped = True; names = ('median', 'main street', 'campus', 'lake', 'gardens', 'lanes', 'wild'); print('  trees from the height map:', sum(tally.values()), {names[a]: n for a, n in sorted(tally.items())}, 'left out:', dict(no), flush=True)
 
     def curbs(self, median=('oleander', 'tecoma', 'duranta', 'bougpink'), low='ixora'):
         rng = self.rng
@@ -248,7 +321,10 @@ class Town:
                                 if self.surface(a, b) == SURF['median']: self.plant(low, a, b, 1.2, h + 90)
                         continue
                     x, z, h = sample(line, s, side * (e['w'] / 2 + rng.uniform(1.15, 3.8)))
-                    if rng.random() < (.5 if main else .32): self.plant(rng.choice(TREE if rng.random() < .58 else SMALL), x, z, rng.uniform(.73, 1.12))
+                    if rng.random() < (.5 if main else .32):
+                        tree = rng.random() < .58
+                        if not self.mapped: self.plant(rng.choice(TREE if tree else SMALL), x, z, rng.uniform(.73, 1.12))
+                        elif not tree: self.small(rng.choice(LOW), x, z)
                     if rng.random() < .28:
                         name = rng.choice(SHRUB)
                         for q in (0, 1.35, 2.7): a, b, _ = sample(line, s + q, side * (e['w'] / 2 + 1.7)); self.plant(name, a, b, rng.uniform(.65, 1.1))
@@ -266,13 +342,14 @@ class Town:
 
     def wild(self, seed):
         """The satellite picture of 13 December 2026 (10 m) says how green a spot is, not where a single tree stands: places are drawn by lot within it."""
-        a = np.load(f'{RAW}/sat/s2_2026-12-13.npz'); red, ir = a['B04'].astype(float), a['B08'].astype(float); self.green = geo.Grid((ir - red) / np.maximum(ir + red, 1))
-        rng = np.random.default_rng(seed); x, z = np.meshgrid(np.arange(TX0 + 2, TX1, 4), np.arange(TZ0 + 2, TZ1, 4)); x = x + rng.uniform(-1.8, 1.8, x.shape); z = z + rng.uniform(-1.8, 1.8, z.shape)
+        self.see(); rng = np.random.default_rng(seed); x, z = np.meshgrid(np.arange(TX0 + 2, TX1, 4), np.arange(TZ0 + 2, TZ1, 4)); x = x + rng.uniform(-1.8, 1.8, x.shape); z = z + rng.uniform(-1.8, 1.8, z.shape)
         cover = np.clip((self.green.at(x, z) - .2) / .44, 0, 1); lot = rng.random(x.shape); go = lot <= .06 + .67 * cover
         for u, v, d, q in zip(x[go], z[go], cover[go], lot[go]):
             sf = self.surface(u, v)
             if sf not in SOFT or q > .015 + .35 * d and sf not in sid('grass', 'scrub'): continue
-            self.plant(self.rng.choice(TREE if self.rng.random() < min(.65, .18 + d * .56) else WILD if sf in sid('soil', 'scrub') else (*SMALL, *SHRUB)), u, v, self.rng.uniform(.72, 1.23))
+            tree = self.rng.random() < min(.65, .18 + d * .56)
+            if not self.mapped: self.plant(self.rng.choice(TREE if tree else WILD if sf in sid('soil', 'scrub') else (*SMALL, *SHRUB)), u, v, self.rng.uniform(.72, 1.23))
+            elif not tree and self.rng.random() < .55: self.small(self.rng.choice(BUSH if sf in sid('soil', 'scrub') else LOW), u, v)
 
     # ---- files
     def write_props(self):

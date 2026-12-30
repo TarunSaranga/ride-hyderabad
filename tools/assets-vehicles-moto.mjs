@@ -5,6 +5,8 @@ import * as L from './assets-vehicles-lib.mjs'
 const { C, M, V, rbox, tube, curve, seg, lathe, xform, sheet } = L
 const PI = Math.PI, SIL = { ...C.alu, col: [.42, .43, .44], r: .42 }, ENG = { ...C.alu, col: [.2, .205, .21], r: .5, m: .66 }, BLK = { ...C.black, col: [.022, .022, .023], r: .42 }, PLA = { ...C.matte, col: [.03, .03, .031], r: .72 }, SEAT = { ...C.seat, col: [.021, .021, .022], r: .78 }, RUB = { ...C.rubber, col: [.02, .02, .021] }
 const CHR = { ...C.chrome, col: [.62, .63, .64], r: .14 }, GAP = { ...C.hole }, GREY = { ...C.grey, col: [.11, .112, .116], r: .6 }
+/** Marks parts that turn with the bars. */
+export const turns = l => { for (const p of l.flat(Infinity)) p.w = L.BARS; return l }
 const both = f => [-1, 1].flatMap(s => f(s))
 const cat = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t)
 /** sections made denser by a smooth curve through their numbers */
@@ -40,7 +42,7 @@ const grip = (a, b, s, k) => { const d = V.norm(V.sub(b, a)), n = Math.round(14 
 const holder = (y, z, tilt, w, h) => [xform(rbox([0, 0, -.007], [w + .024, h + .022, .008], PLA, .004), M.mul(M.t(0, y, z), M.rx(tilt)))]
 
 // ---------------------------------------------------------------- commuter motorcycle
-export const MOTO = { r: .309, zf: -.648, zr: .602, plate: { y: .645, z: .905, w: .2, h: .1, tilt: -.22 }, tail: [0, .792, .862] }
+export const MOTO = { r: .309, zf: -.648, zr: .602, /** the bars turn about a line through (y, z), its top leaning back by `rake` */ steer: { y: .93, z: -.372, rake: .377 }, plate: { y: .645, z: .905, w: .2, h: .1, tilt: -.22 }, tail: [0, .792, .862] }
 export function moto(q = 1) {
   DOME = q > .8 ? 3 : 1
   const o = [], k = q > .8 ? .8 : q, N = n => Math.max(q > .5 ? 5 : 4, Math.round(n * k)), add = (...p) => o.push(...p.flat(Infinity)), { r, zf, zr } = MOTO, P = { ...C.paint }, per = q > .8 ? 4 : 2
@@ -62,6 +64,7 @@ export function moto(q = 1) {
   add(loft([[-.452, 0, 1.0, .052, .03, .01, 2.4, 2.4], [-.425, 0, 1.008, .068, .055, .016, 2.4, 2.4], [-.4, 0, 1.012, .066, .07, .02, 2.6, 2.6]], { ...C.gloss, col: [.012, .013, .015] }, { per, seg: N(18), ends: [.012, 0] })) // small dark visor
   add(xform(rbox([0, 0, 0], [.15, .02, .08], BLK, .008), M.mul(M.t(0, 1.045, -.392), M.rx(.62))), both(s => xform(turn(disc(.034, .006, .002), [0, 0, 0], { ...C.white, col: [.32, .33, .34] }, N(16), { dir: [0, 1, 0] }), M.mul(M.t(s * .037, 1.055, -.386), M.rx(.62)))))
   add(both(s => [tube([[s * .09, .88, -.43], [s * .13, .876, -.435]], .006, BLK, 5), amber([s * .15, .875, -.44], false, k, q)]))
+  turns(o)
   // frame
   add(tube(curve([[0, .9, -.35], [0, .7, -.29], [0, .48, -.235], [0, .33, -.2]], 3), .0175, BLK, N(9)), both(s => [tube(curve([[0, .86, -.34], [s * .05, .76, -.12], [s * .085, .7, .1], [s * .095, .73, .42], [s * .085, .775, .74]], 4), .013, BLK, N(7)), tube([[s * .095, .71, .3], [s * .1, .5, .16], [s * .1, .32, .1]], .014, BLK, N(7)), tube([[s * .092, .74, .5], [s * .1, .5, .24]], .011, BLK, N(6)), rbox([s * .1, .36, .11], [.02, .16, .08], BLK, .006)]))
   // tank, seat, side panels, tail
@@ -101,11 +104,11 @@ export function moto(q = 1) {
   // leg guard in front, guard for the pillion's clothes on the left: both usual on Indian commuters
   add(tube(curve([[-.02, .74, -.32], [-.12, .7, -.35], [-.2, .58, -.36], [-.205, .42, -.33], [-.1, .32, -.25], [0, .315, -.22], [.1, .32, -.25], [.205, .42, -.33], [.2, .58, -.36], [.12, .7, -.35], [.02, .74, -.32]], q > .8 ? 4 : 2), .0105, CHR, N(9)))
   add(tube(curve([[-.13, .7, .42], [-.165, .6, .45], [-.168, .47, .52], [-.166, .45, .66], [-.165, .56, .74], [-.135, .7, .7]], 4), .006, CHR, 6), [0, 1, 2].map(i => seg([-.166, .69 - i * .055, .47 + i * .01], [-.166, .7 - i * .07, .7 + i * .012], .0045, CHR, 5)))
-  if (q > .8) add(tube(curve([[.19, 1.0, -.33], [.14, .96, -.43], [.06, .84, -.41], [.03, .75, -.33]], 5), .0045, RUB, 5), tube(curve([[-.19, 1.0, -.33], [-.15, .95, -.44], [-.07, .82, -.41], [-.03, .72, -.31]], 5), .0045, RUB, 5), tube(curve([[-.2, 1.0, -.33], [-.12, .9, -.46], [-.1, .6, -.5], [-.07, .34, zf + .03]], 6), .004, RUB, 5))
+  if (q > .8) add(turns([tube(curve([[.19, 1.0, -.33], [.14, .96, -.43], [.06, .84, -.41], [.03, .75, -.33]], 5), .0045, RUB, 5), tube(curve([[-.19, 1.0, -.33], [-.15, .95, -.44], [-.07, .82, -.41], [-.03, .72, -.31]], 5), .0045, RUB, 5), tube(curve([[-.2, 1.0, -.33], [-.12, .9, -.46], [-.1, .6, -.5], [-.07, .34, zf + .03]], 6), .004, RUB, 5)]))
   return o }
 
 // ---------------------------------------------------------------- family scooter
-export const SCOOT = { r: .218, zf: -.655, zr: .6, plate: { y: .53, z: .905, w: .2, h: .1, tilt: -.2 } }
+export const SCOOT = { r: .218, zf: -.655, zr: .6, steer: { y: .5, z: -.5, rake: .405 }, plate: { y: .53, z: .905, w: .2, h: .1, tilt: -.2 } }
 export function scoot(q = 1) {
   DOME = q > .8 ? 3 : 1
   const o = [], k = q > .8 ? .8 : q, N = n => Math.max(q > .5 ? 5 : 4, Math.round(n * k)), add = (...p) => o.push(...p.flat(Infinity)), { r, zf, zr } = SCOOT, P = { ...C.paint }, per = q > .8 ? 4 : 2, INN = { ...GREY, col: [.055, .056, .058], r: .7 }
@@ -118,6 +121,7 @@ export function scoot(q = 1) {
     for (const s of [-1, 1]) { add(tube([[.045, .86], [.07, .76], [.075, .64], [.06, .52], [.045, .43]].flatMap((p, i, A) => i ? [0, .5].map(t => [A[i - 1][0] + (p[0] - A[i - 1][0]) * (t + .5), A[i - 1][1] + (p[1] - A[i - 1][1]) * (t + .5)]) : [p]).map(([x, y]) => out(F(s * x, y), .001)), [.0022, .0022], GAP, 4)) // seam of the middle panel
       const pts = [[.09, .655], [.16, .68], [.168, .652], [.1, .615]], c = pts.reduce((a, p) => [a[0] + p[0] / 4, a[1] + p[1] / 4], [0, 0]), G = (f, d) => pts.flatMap((p, i) => [0, .5].map(t => { const n = pts[(i + 1) % 4], x = p[0] + (n[0] - p[0]) * t, y = p[1] + (n[1] - p[1]) * t; return out(F(s * (c[0] + (x - c[0]) * f), c[1] + (y - c[1]) * f), d) })), lens = sheet([G(1, .0), G(.96, .007), G(.6, .012), G(.05, .013)], C.ind, { closeV: true, deg: 50 }); add(front(lens), tube([...G(1.05, .001)], .003, BLK, 4, { closed: true })) } // indicators in the shield
     add(tube([-.03, -.015, 0, .015, .03].map(x => out(F(x, .8), .003)), [.004, .011], CHR, 6)) } // plain bright bar, no maker's sign
+  const fixed = o.length // from here on: what turns with the bars
   // front mudguard, fork
   add(fender([r, zf], r + .044, -1.12, 1.28, .07, .05, P, { n: N(20), m: q > .8 ? 11 : 7, end: 1 }), both(s => [tube([[s * .062, .43, -.545], [s * .066, .3, -.61], [s * .068, r, zf]], .015, SIL, N(8)), rbox([s * .07, r, zf + .005], [.02, .05, .07], SIL, .008)]), seg([0, .5, -.5], [0, .36, -.56], .028, BLK, N(10)), seg([-.075, r, zf], [.075, r, zf], .009, CHR, 8))
   // handlebar cowl with lamp and clocks
@@ -126,6 +130,7 @@ export function scoot(q = 1) {
   add(loft([[-.512, 0, .948, .061, .043, .047, 2.8, 2.4], [-.503, 0, .949, .068, .049, .053, 2.8, 2.4]], BLK, { per: 1, seg: N(26), ends: [0, 0] }), loft([[-.52, 0, .947, .054, .037, .04, 2.8, 2.4], [-.511, 0, .947, .059, .041, .045, 2.8, 2.4]], C.bowl, { per: 1, seg: N(26), ends: [.012, 0] }), turn([[.0, .008], [.018, .006], [.025, 0], [.027, -.006]].reverse(), [0, .947, -.53], C.bulb, N(16), { dir: [0, 0, -1] }))
   add(xform(loft([[-.035, 0, 0, .075, .012, .01, 3, 3], [.0, 0, 0, .085, .016, .01, 3, 3], [.035, 0, 0, .07, .012, .01, 3, 3]], BLK, { per: 2, seg: N(18), ends: [.008, .008] }), M.mul(M.t(0, 1.035, -.395), M.rx(.5))), xform(turn(disc(.03, .005, .002), [0, 0, 0], { ...C.white, col: [.32, .33, .34] }, N(16), { dir: [0, 1, 0] }), M.mul(M.t(0, 1.049, -.392), M.rx(.5))))
   const gA = [.195, .972, -.372], gB = [.325, .955, -.335], X = (p, s) => [p[0] * s, p[1], p[2]]; add(both(s => [seg([s * .1, .972, -.395], X(gA, s), .012, BLK, N(8)), grip(X(gA, s), X(gB, s), s, k), mirror([s * .15, .985, -.39], [s * .262, 1.135, -.41], .06, .043, k)]))
+  turns(o.slice(fixed))
   // floor with mat, hook, glove box lid
   add(loft([[-.33, 0, .29, .115, .02, .05, 5, 4], [-.2, 0, .285, .165, .02, .055, 5, 4], [-.05, 0, .285, .17, .02, .055, 5, 4], [.06, 0, .29, .15, .02, .05, 5, 4]], INN, { per: 2, seg: N(22), ends: [.01, .01] }), Array.from({ length: q > .8 ? 9 : 5 }, (_, i, A = q > .8 ? 8 : 4) => rbox([0, .309, -.29 + i * .3 / A], [.25 + .03 * Math.sin(PI * i / A), .006, .014], RUB, .002)))
   add(xform(rbox([0, .68, -.372], [.2, .1, .02], INN, .01), M.t(0, 0, .0)), tube([[0, .77, -.385], [0, .765, -.345], [0, .785, -.338]], .005, CHR, 6))

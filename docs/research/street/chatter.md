@@ -1,6 +1,6 @@
-# Chatter: 120 street lines
+# Chatter: 135 street lines
 
-All lines are invented. 45 Telugu (T), 45 Dakhni, the Hindi-Urdu of Hyderabad (D), 30 Hyderabadi English (E).
+All lines are invented. 51 Telugu (T), 50 Dakhni, the Hindi-Urdu of Hyderabad (D), 34 Hyderabadi English (E).
 Checked by the author only: spelling, grammar, and script against romanised form. **No native speaker has read them.** Ask one before recording voices.
 
 How to use:
@@ -12,6 +12,7 @@ How to use:
 
 Triggers: `horn` `bell` `close` (you passed too near) `footpath` (you ride on it) `fall` `stall` (you hit one) `splash` `rain` `block` (you stand in the way)
 `jam` `signal` `chai` `food` `sell` `auto` `gate` `bridge` `lake` `phone` `cab` `metro` `greet` `cycle` (you ride a bicycle) `ask` `night` `dog` `idle`
+`thanks` (you stopped for somebody who wanted to cross) `again` (you did the same person wrong a second time) `known` (a seller or guard you have met before, or somebody you were kind to)
 
 Forms worth knowing:
 | Form | Means | Note |
@@ -72,6 +73,12 @@ Forms worth knowing:
 | T43 | passer-by | cycle | సైకిల్ మీద ఆఫీసుకా? సూపర్! | cycle meeda aafeesuka? super! | To the office by bicycle? Super! |
 | T44 | chai seller | dog | దానికి బిస్కెట్ అంటే ప్రాణం, ఏమీ చేయదు. | daaniki biscuit ante praanam, emee cheyadu. | It lives for biscuits, it won't harm you. |
 | T45 | sweeper | idle | చెత్త డబ్బాలో వెయ్యండి, ఇప్పుడే ఊడ్చినా. | chetta dabbaalo veyyandi, ippude oodchina. | Rubbish in the bin, please, I've just swept. |
+| T46 | passer-by | thanks | థాంక్స్ అన్నా! | thanks anna! | Thanks, brother! |
+| T47 | passer-by | thanks | ఆగారా? చాలా థాంక్స్! | aagaara? chaala thanks! | You stopped? Many thanks! |
+| T48 | passer-by | again | మళ్ళీ నువ్వేనా అన్నా! కొంచెం మెల్లగా పో! | malli nuvvena anna! konchem mellaga po! | You again, brother! Go a little slower! |
+| T49 | chai seller | again | అన్నా, ఆ గ్లాసులు ఇంకా గుర్తున్నాయి నాకు! | anna, aa glaasulu inka gurtunnaayi naaku! | Brother, I still remember those glasses! |
+| T50 | chai seller | known | అరె అన్నా, మళ్ళీ వచ్చారా! చాయ్ రెడీ! | are anna, malli vachchaara! chaay ready! | Hey brother, back again! Chai is ready! |
+| T51 | passer-by | known | నువ్వే కదా అన్నా ఆగింది? మంచి పని! | nuvve kada anna aagindi? manchi pani! | You are the one who stopped, right? Well done! |
 
 ## Dakhni
 | id | who | when | script | say it like | meaning |
@@ -121,6 +128,11 @@ Forms worth knowing:
 | D43 | passer-by | ask | सीधा जाओ, मेट्रो के खंभे के बाज़ू से मुड़ो। | seedha jao, metro ke khambe ke baazu se mudo. | Go straight, turn beside the metro pillar. |
 | D44 | passer-by | ask | मॉल? पास इच है, पाँच मिनट। | mall? paas ich hai, paanch minute. | The mall? It's very near, five minutes. |
 | D45 | guard | night | आज ठंडी है भाई, एक और चाय बनाओ। | aaj thandi hai bhai, ek aur chaay banao. | It's cold tonight, brother, make one more chai. |
+| D46 | passer-by | thanks | शुक्रिया भाई, रुक गए आप! | shukriya bhai, ruk gaye aap! | Thank you, brother, you stopped! |
+| D47 | passer-by | again | फिर से आप? ज़रा दूर से चलाओ भाई! | phir se aap? zara door se chalao bhai! | You again? Keep a little more distance, brother! |
+| D48 | guard | again | भाई, पिछली बार भी आप इच थे! | bhai, pichhli baar bhi aap ich the! | Brother, last time it was you, too! |
+| D49 | guard | known | सलाम साब, फिर आ गए? अच्छा है! | salaam saab, phir aa gaye? achcha hai! | Salaam, sir, back again? Good! |
+| D50 | stall keeper | known | आओ भाई, आप तो रोज़ के हैं! | aao bhai, aap to roz ke hain! | Come, brother, you are a regular! |
 
 ## Hyderabadi English
 Spoken as written. `only`, `itself` and `no?` at the end of a clause are normal local usage, not mistakes.
@@ -156,6 +168,10 @@ Spoken as written. `only`, `itself` and `no?` at the end of a clause are normal 
 | E28 | parent | idle | Don't run near the road, beta, I'm telling you. | beta = child | Be careful, dear. |
 | E29 | visitor | lake | Five years in Hyderabad, first time I'm seeing the lake properly. | as written | I never had time to come here. |
 | E30 | cab rider | night | Good morning! For me, I mean. For you, good night. | as written | I start work when you go home. |
+| E31 | passer-by | thanks | Arey, somebody stopped! Thank you, boss! | arey = hey | Hardly anybody stops for people on foot. |
+| E32 | IT worker | again | Boss, second time today. I am counting. | as written | You came too close to me again. |
+| E33 | stall keeper | again | You only, no? Slowly today, please. | as written | I know you: you ran into my stall. |
+| E34 | passer-by | known | I know you, boss. You are the one who stops! | as written | You let me cross before. |
 
 ## Sources
 1. Wikipedia, *Hyderabadi Urdu*: nakko, kaiku, -ich, verb endings. https://en.wikipedia.org/wiki/Hyderabadi_Urdu

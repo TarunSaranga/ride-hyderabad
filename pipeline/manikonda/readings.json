@@ -3,7 +3,8 @@
   "The Vue Residences (Raghuram, Puppalaguda): seven towers of 18, 24, 24, 30, 30, 30 and 36 floors (housing.com, December 2026). Four of them stood in the height map of mid 2023; outlines traced from it by hand, good to about 3 m. The third measures 85.3 and 79.2 m by laser on 30 April 2026. guess: which of the published floors belong to the other three.",
   "gone: w1234679493 is the whole building site of Sukhii Ubuntu (1.8 ha) drawn as one building; its three towers of 37 floors are being built (Wikipedia) and nobody has mapped them. The others are small houses and machine-drawn pieces under the towers of The Vue.",
   "w1079930203: glass office block in Divyasree Techridge (commercial land on OpenStreetMap); 60 m by laser. guess: its front.",
-  "s709x2966 is the tomb of Hussain Shah Wali, drawn by its own model (src/landmarks/hussain-shah-wali); vcd2a68acd4 beside it had taken the tomb's name from the map. guess: that it is an ordinary house."
+  "s709x2966 is the tomb of Hussain Shah Wali, drawn by its own model (src/landmarks/hussain-shah-wali); vcd2a68acd4 beside it had taken the tomb's name from the map. guess: that it is an ordinary house.",
+  "Fronts read by eye on Mapillary's street photos of 2019 and 2020 (CC BY-SA 4.0, looked at only), each found by pipeline/section/photos.py: use, style and the nearest paint of the building kit for all houses below without another source; lv only where every storey could be counted. guess: a house looks today as it did then."
  ],
  "buildings": {
   "s-vue1": {
@@ -51,6 +52,340 @@
   "vcd2a68acd4": {
    "use": "house",
    "style": "house"
+  },
+  "w1534518488": {
+   "col": 2,
+   "use": "shop",
+   "style": "mixed_shop"
+  },
+  "w356469738": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w1534518519": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s-794x3472": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w356463563": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6,
+   "look": "shop_paint"
+  },
+  "w1534518546": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "s-379x3421": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 2
+  },
+  "w1188604798": {
+   "lv": 4,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "s-307x3380": {
+   "lv": 3,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356266031": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "s-256x3351": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w896605455": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "va162860363": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356266131": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "v40fb559448": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s-141x3377": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "w356265671": {
+   "lv": 4,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s-103x3373": {
+   "lv": 4,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "v835e467036": {
+   "lv": 3,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "look": "shop_paint"
+  },
+  "w416967776": {
+   "lv": 5,
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "v6bddc58aaa": {
+   "lv": 5,
+   "use": "shop",
+   "style": "office_small",
+   "look": "bands",
+   "col": 0
+  },
+  "s-45x3396": {
+   "lv": 5,
+   "use": "shop",
+   "style": "office_small",
+   "look": "bands",
+   "col": 0
+  },
+  "w356266163": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "s16x3365": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6,
+   "name": "Abhinandana Jewel"
+  },
+  "s29x3382": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "look": "shop_paint"
+  },
+  "w416967796": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "look": "shop_paint"
+  },
+  "w416967999": {
+   "lv": 4,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356265794": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "bands",
+   "col": 6
+  },
+  "w416967895": {
+   "lv": 4,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356265676": {
+   "lv": 5,
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "w356266346": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "v4e97228082": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356265923": {
+   "use": "house",
+   "style": "villa",
+   "col": 0
+  },
+  "v12a5c5d333": {
+   "use": "shed",
+   "style": "tin_shed",
+   "col": 1
+  },
+  "w356562613": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w356562133": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6
+  },
+  "w356562148": {
+   "use": "house",
+   "style": "house",
+   "col": 4
+  },
+  "w356561672": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356562124": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "look": "shop_paint"
+  },
+  "s568x3412": {
+   "lv": 4,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356562634": {
+   "lv": 5,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5,
+   "look": "shop_paint"
+  },
+  "w357043423": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "s619x3420": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356562423": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "vcbc6c359f1": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356562511": {
+   "lv": 4,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4,
+   "look": "shop_paint"
+  },
+  "s710x3435": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356562097": {
+   "lv": 4,
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s757x3407": {
+   "lv": 5,
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w356562508": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6
+  },
+  "w356528365": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 1
+  },
+  "w356528416": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356528409": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 1
+  },
+  "s670x3860": {
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "col": 2
+  },
+  "w763587829": {
+   "col": 4
+  },
+  "w356278860": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "s-114x4783": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w356278949": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w356279680": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "vc0ba8ace2c": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "s384x4864": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
   }
  },
  "outlines": {
