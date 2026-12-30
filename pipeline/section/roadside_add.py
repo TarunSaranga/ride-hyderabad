@@ -69,12 +69,13 @@ def main():
         if not what.startswith(('plant', 'prop')): S.append((LineString([(x, z), (u, v)]) if (x, z) != (u, v) else Point(x, z)).buffer(r + .1, quad_segs=2))
         for s in np.linspace(0, 1, max(1, int(math.hypot(u - x, v - z))) + 1): t.reserve(x + (u - x) * s, z + (v - z) * s, r + .1)
     t.houses = shapely.STRtree([*t.houses.geometries, *S]); px, pz, high, without = plants((OUT / 'plants_all.bin').read_bytes())
-    for x, z, h in zip(px, pz, high):
-        if h > 2.6: t.reserve(x, z, .35)
+    listed = [(q['x'], q['z']) for g in Path(geo.ROOT, 'data/dossier/clear').glob('*.json') for q in json.loads(g.read_text()).get('trees', [])]; own = np.zeros(len(px), bool); own[shapely.STRtree(shapely.points(px, pz)).query(shapely.points(listed), predicate='dwithin', distance=.8)[1]] = True
+    for x, z, h, k in zip(px, pz, high, own):
+        if h > 2.6 or k: t.reserve(x, z, 1.5 if k else .35)      # what a landmark planted stays, however low
     walls = {town.PROPS[k] for k in ('wall_it', 'wall_site', 'wall_precast', 'wall_paint', 'wall_pier')}; t.fences = [Point(r[1], r[3]).buffer(1.5, quad_segs=2) for _, _, L in old for r in L if r[0] in walls]      # a plot with a wall needs no other
     print(geo.AREA, len(solid), 'solids,', sum(len(L) for _, _, L in old), 'things,', len(px), 'plants', flush=True)
     roadside.seen(t); roadside.walls(t); roadside.huts(t)
-    new = [(i, j, r) for (i, j), L in t.items.items() for r in L]; wide = {town.PROPS[k]: 2.5 for k in ('wall_sheet', 'wall_plot', 'sheet_board')}; stall = {town.PROPS[k] for *_, k in t.stalls}; low = np.flatnonzero(high <= 2.6); tree = shapely.STRtree(shapely.points(px[low], pz[low])); gone = np.zeros(len(px), bool)
+    new = [(i, j, r) for (i, j), L in t.items.items() for r in L]; wide = {town.PROPS[k]: 2.5 for k in ('wall_sheet', 'wall_plot', 'sheet_board')}; stall = {town.PROPS[k] for *_, k in t.stalls}; low = np.flatnonzero((high <= 2.6) & ~own); tree = shapely.STRtree(shapely.points(px[low], pz[low])); gone = np.zeros(len(px), bool)
     for _, _, r in new:      # what grows where a wall or a hut stands now
         a = math.radians(r[4]); w = wide.get(r[0]); s = r[7] if len(r) > 7 and r[7] else 1.; g = LineString([(r[1] - w * s * math.cos(a), r[3] - w * s * math.sin(a)), (r[1] + w * s * math.cos(a), r[3] + w * s * math.sin(a))]).buffer(.7) if w else Point(r[1], r[3]).buffer(1.9 if r[0] in stall else .9); gone[low[tree.query(g, predicate='contains')]] = True
     tiles = {(i, j): L for i, j, L in old}
