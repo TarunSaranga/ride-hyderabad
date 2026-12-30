@@ -7,7 +7,7 @@ import mh
 P = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../public/assets/people')); js = json.load(open(P + '/people.json')); A = np.frombuffer(gzip.open(f'{P}/people-anim.bin.gz').read(), '<f2').reshape(-1, 256); want = sys.argv[1:]
 for s in js['skeletons']: np.save(f"{mh.CACHE}/bind_{s['name']}.npy", np.array(s['rest'], float))
 import clips
-for n in ('walk', 'idle'):   # these need recordings that may not be there
+for n in ('walk', 'idle', 'act'):   # these need recordings that may not be there
     f = getattr(clips.Set, n); setattr(clips.Set, n, lambda s, name, *a, _f=f, **k: _f(s, name, *a, **k) if name in want else None)
 rows, r0 = [], 0
 for s in js['skeletons']:

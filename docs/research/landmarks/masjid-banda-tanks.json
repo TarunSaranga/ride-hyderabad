@@ -1,0 +1,13 @@
+{
+  "id": "masjid-banda-tanks",
+  "iouGate": false,
+  "osm": ["node/3684995436", "node/3684995438"],
+  "parts": [],
+  "facts": [
+    { "what": "Places of the two tanks", "value": "(-5485, -5160) and (-5630, -5195)", "evidence": "measured", "source": "OpenStreetMap, man_made=water_tower (nodes 3684995436, 3684995438); middle of the round roofs in Google Open Buildings 2.5D Temporal, mid 2023, up to 7 m away" },
+    { "what": "Top above the ground", "value": "16 m and 20 m", "evidence": "measured", "source": "Google Open Buildings 2.5D Temporal, mid 2023, good to about 2 m" },
+    { "what": "Radius of the bowls", "value": "6.6 m and 7.4 m", "evidence": "estimated", "source": "Google Open Buildings 2.5D Temporal, mid 2023: cells above 10 m" },
+    { "what": "Form, columns, gallery, ladder, colours", "value": "the usual form of the city's water board", "evidence": "guess" },
+    { "what": "Two more water towers on the map, at (-5484, -5186) and (-5786, -4367)", "value": "left out: the height map of 2023 shows nothing there", "evidence": "measured", "source": "OpenStreetMap nodes 3684995437, 3684995439" }
+  ]
+}

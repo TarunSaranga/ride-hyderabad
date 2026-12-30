@@ -1,0 +1,444 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). by: who else has these words: text, a second reader on the same picture; twice, a photo of another day; list, the open list of places. Boards read by a person (boards.json) win.",
+"boards": [
+{
+"id": "s1652x-2477",
+"x": 1654.73,
+"z": -2483.11,
+"name": "Nithya Garments",
+"trade": "clothes",
+"floor": 0,
+"wide": 7.2,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "s1714x-2474",
+"x": 1709.2,
+"z": -2477.99,
+"name": "Vineeth Enterprises",
+"trade": "gifts",
+"floor": 0,
+"wide": 5.4,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "s1769x-2454",
+"x": 1765.83,
+"z": -2446.08,
+"name": "Tarun Photo Studio",
+"trade": "photo",
+"floor": 0,
+"wide": 5.2,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "s734x-3695",
+"x": 721.44,
+"z": -3698.21,
+"name": "Sei Sat Stationary",
+"trade": "books",
+"floor": 0,
+"wide": 1.7,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v1ab8c2e8d7",
+"x": 974.54,
+"z": -3683.23,
+"name": "Butterfly Beauty Studio",
+"trade": "salon",
+"floor": 0,
+"wide": 8.9,
+"seen": "2024-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v64eef89dc6",
+"x": -666.51,
+"z": -2898.13,
+"name": "Madina Chicken Centre",
+"trade": "meat",
+"floor": 0,
+"wide": 3.6,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "ve7b8f51a5d",
+"x": 1772.43,
+"z": -2442.55,
+"name": "Medical & General Stores",
+"trade": "pharmacy",
+"floor": 0,
+"wide": 5.5,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w311388388",
+"x": 655.05,
+"z": -5024.35,
+"name": "Himalaya Wellness Store",
+"trade": "spa",
+"floor": 0,
+"seen": "2019-02",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w311388388",
+"x": 658.05,
+"z": -5034.4,
+"name": "McDonald's",
+"trade": "restaurant",
+"floor": 0,
+"seen": "2018-08",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340062048",
+"x": 791.09,
+"z": -5289.0,
+"name": "Almond House",
+"trade": "sweets",
+"floor": 2,
+"wide": 4.4,
+"seen": "2018-09",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340062514",
+"x": 726.58,
+"z": -5170.24,
+"name": "Solitaire Family Dentistry",
+"trade": "dental",
+"floor": 1,
+"wide": 8.9,
+"seen": "2018-09",
+"by": [
+"text",
+"twice",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340062514",
+"x": 733.0,
+"z": -5167.25,
+"name": "Thomas Cook",
+"trade": "travel",
+"floor": 1,
+"wide": 6.2,
+"seen": "2018-09",
+"by": [
+"text",
+"twice",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340062514",
+"x": 719.86,
+"z": -5173.36,
+"name": "Dauhrida Ayurveda",
+"trade": "clinic",
+"floor": 2,
+"wide": 7.2,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340062514",
+"x": 719.12,
+"z": -5173.71,
+"name": "Victoria Helmets World",
+"trade": "sports",
+"floor": 0,
+"wide": 4.4,
+"seen": "2019-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340062816",
+"x": 674.39,
+"z": -5193.88,
+"name": "Sri Forum Food Court",
+"trade": "tiffin",
+"floor": 0,
+"wide": 5.2,
+"seen": "2020-01",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w340826723",
+"x": 640.99,
+"z": -3733.25,
+"name": "Ice Cream",
+"trade": "icecream",
+"floor": 0,
+"wide": 4.2,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w340826936",
+"x": 650.99,
+"z": -3726.6,
+"name": "Nimal Digital Studio",
+"trade": "photo",
+"floor": 0,
+"wide": 2.8,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w340860266",
+"x": 970.83,
+"z": -3691.42,
+"name": "Ral Store & Clinic",
+"trade": "clinic",
+"floor": 1,
+"wide": 4.5,
+"seen": "2024-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w340860448",
+"x": 982.81,
+"z": -3675.21,
+"name": "Fast Food",
+"trade": "tiffin",
+"floor": 0,
+"wide": 5.8,
+"seen": "2024-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w340860519",
+"x": 984.39,
+"z": -3674.61,
+"name": "Tea & Snacks",
+"trade": "tea",
+"floor": 0,
+"wide": 4.1,
+"seen": "2024-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w340860519",
+"x": 989.63,
+"z": -3672.11,
+"name": "Fast Food",
+"trade": "tiffin",
+"floor": 0,
+"wide": 1.6,
+"seen": "2024-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w343679932",
+"x": 845.66,
+"z": -5317.15,
+"name": "Advaya Dental Care",
+"trade": "dental",
+"floor": 1,
+"wide": 3.6,
+"seen": "2026-04",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356284502",
+"x": 1758.53,
+"z": -2450.17,
+"name": "Good-price Vegetables",
+"trade": "fruit",
+"floor": 0,
+"wide": 5.7,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356285866",
+"x": 1811.95,
+"z": -2405.45,
+"name": "Sri Sai Pooja Samagri Store",
+"trade": "kirana",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356286223",
+"x": 1746.19,
+"z": -2457.09,
+"name": "Crafts & Sports",
+"trade": "sports",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w360285460",
+"x": -640.44,
+"z": -2913.61,
+"name": "Fast Food Centre",
+"trade": "tiffin",
+"floor": 0,
+"wide": 4.4,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w416972830",
+"x": -684.98,
+"z": -2906.25,
+"name": "Sri Bharavan",
+"trade": "pharmacy",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w416972830",
+"x": -687.06,
+"z": -2906.2,
+"name": "Fashion Hub",
+"trade": "clothes",
+"floor": 0,
+"wide": 2.5,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w416976177",
+"x": -704.64,
+"z": -2904.25,
+"name": "Star Chicken Mutton",
+"trade": "meat",
+"floor": 0,
+"wide": 1.9,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w416976177",
+"x": -707.38,
+"z": -2903.87,
+"name": "Sana Hair Stiles",
+"trade": "salon",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w416976243",
+"x": -737.44,
+"z": -2892.83,
+"name": "Captain Cook Restaurant",
+"trade": "biryani",
+"floor": 3,
+"wide": 8.7,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+}
+]
+}

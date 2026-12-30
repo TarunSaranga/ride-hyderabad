@@ -76,7 +76,6 @@ The automatic check leaves it out by name (`.github/workflows/check.yml`). Whoev
 - The mouth of Dallas Centre Road falls 12 %. The depth of its cutting is calculated, not measured.
 - Something solid still stands in a lane at Bhooja, the corner of the IKEA hall, Orion, Avance, the corner of the T-Hub site, Pakwan Grand on CR Rao Road, and the west gate of Cyber Gateway.
 - Roads that something solid closes (`node tests/ride-scan.ts bullet`), each looked at in the game on 30 December 2026:
-  - **Blocked by mistake.** The terrace with ten palms before JPMorgan stands across the lane from Inorbit Mall Road (17.434293, 78.383636). The tennis court of the Pearl Club lies on the road north of it (17.443614, 78.380812). Both places are guesses. Moving them also moves plants, so it needs a bake.
   - **Shut on purpose.** Gates 12 and 9 of Knowledge City lead into the basement (17.433113, 78.379483 and 17.432446, 78.380404). The two north-east gates of Knowledge Park (17.430941, 78.380182 and 17.431050, 78.380124) are private gates in OpenStreetMap as well, but no gate is drawn there: the rider stops at nothing one can see. A photo of them is missing.
   - **The map is older than the building.** At Hafeezpet station a lane of 33 m runs into the hall of 2026 (17.482904, 78.362491).
   - **A house over the lane.** In Miyapur the last 6 m of a private lane lie under an ordinary building (17.501028, 78.365690).

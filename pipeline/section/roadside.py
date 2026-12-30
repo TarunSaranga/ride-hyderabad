@@ -81,7 +81,7 @@ def _own(t, salt):
     keep = t.rng; t.rng = random.Random(zlib.crc32((geo.AREA + salt).encode())); return keep
 
 
-def _roads(t, *more): return [r for r in _runs(t, ('primary', 'secondary', 'tertiary', *more)) if r[1].length > 20]
+def _roads(t, *more): return [r for r in _runs(t, ('primary', 'secondary', 'tertiary', *more)) if r[1].length > 20 and r[0] not in KNOWN.get('green', ())]
 
 
 def seen(t):
