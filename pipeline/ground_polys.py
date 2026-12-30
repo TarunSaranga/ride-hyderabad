@@ -266,6 +266,7 @@ def main():
     elif OWN:                   # the same in every section that came later
         bed = unary_union([LineString(way_xz(w)).buffer(4.2, quad_segs=2) for w in load_osm('roads') if w['tags'].get('railway') == 'rail' and w['tags'].get('tunnel') != 'yes' and len(w.get('geometry') or []) > 1])
         land['scrub'] += [(g.difference(bed), t) for g, t in land['ballast']]; land['ballast'] = [(g, {}) for g in shapely.get_parts(bed)]
+    if hasattr(OWN, 'land'): OWN.land(land)      # what a section knows better than the map
     small = lambda k: U([g for g, t in land[k] if g.area < 2.5e5])
     from terrain_dem import contour
     nd = cover(); gx, gz = np.meshgrid(TX0 + np.arange(NX) * STEP, TZ0 + np.arange(NZ) * STEP); h = Grid(L['h'] / 100.0); sl_ = np.hypot(h.at(gx + 6, gz) - h.at(gx - 6, gz), h.at(gx, gz + 6) - h.at(gx, gz - 6)) / 12

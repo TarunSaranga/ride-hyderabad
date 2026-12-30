@@ -1,0 +1,309 @@
+{
+ "places": [
+  {
+   "id": "hitec-rail",
+   "name": "HITEC City railway station",
+   "te": "హైటెక్ సిటీ రైల్వే స్టేషన్",
+   "kind": "metro",
+   "x": 238,
+   "z": -3520,
+   "r": 70,
+   "src": "n1425916857"
+  },
+  {
+   "id": "hitex",
+   "name": "HITEX Exhibition Centre",
+   "te": "హైటెక్స్ ఎగ్జిబిషన్ సెంటర్",
+   "kind": "culture",
+   "x": -800,
+   "z": -3630,
+   "r": 120,
+   "src": "w1385069790"
+  },
+  {
+   "id": "hicc",
+   "name": "Hyderabad International Convention Centre",
+   "te": "హైదరాబాద్ అంతర్జాతీయ సమావేశ కేంద్రం",
+   "kind": "culture",
+   "x": -985,
+   "z": -3855,
+   "r": 80,
+   "src": "w95971680"
+  },
+  {
+   "id": "novotel",
+   "name": "Novotel Hyderabad Convention Centre",
+   "te": "నోవోటెల్ హైదరాబాద్ కన్వెన్షన్ సెంటర్",
+   "kind": "hotel",
+   "x": -1097,
+   "z": -3828,
+   "r": 40,
+   "src": "w95972653"
+  },
+  {
+   "id": "nexus",
+   "name": "Nexus Hyderabad Mall",
+   "te": "నెక్సస్ హైదరాబాద్ మాల్",
+   "kind": "mall",
+   "x": 624,
+   "z": -5095,
+   "r": 80,
+   "src": "w311388388"
+  },
+  {
+   "id": "nsl",
+   "name": "NSL Mall",
+   "te": "ఎన్‌ఎస్‌ఎల్ మాల్",
+   "kind": "mall",
+   "x": 1129,
+   "z": -5009,
+   "r": 45,
+   "src": "w251805220"
+  },
+  {
+   "id": "lodha",
+   "name": "Lodha Bellezza",
+   "te": "లోధా బెలెజా",
+   "kind": "homes",
+   "x": 1024,
+   "z": -4039,
+   "r": 120,
+   "src": "w374427716"
+  },
+  {
+   "id": "indis",
+   "name": "Indis One City",
+   "te": "ఇండిస్ వన్ సిటీ",
+   "kind": "homes",
+   "x": 812,
+   "z": -4150,
+   "r": 90,
+   "src": "w265630190"
+  },
+  {
+   "id": "kohinoor",
+   "name": "Kohinoor",
+   "te": "కోహినూర్",
+   "kind": "homes",
+   "x": 9,
+   "z": -3031,
+   "r": 110,
+   "src": "w1345395943"
+  },
+  {
+   "id": "indu",
+   "name": "Indu Fortune Fields",
+   "te": "ఇందు ఫార్చ్యూన్ ఫీల్డ్స్",
+   "kind": "homes",
+   "x": -28,
+   "z": -4298,
+   "r": 200,
+   "src": "w339941179"
+  },
+  {
+   "id": "malaysian",
+   "name": "Malaysian Township",
+   "te": "మలేషియన్ టౌన్‌షిప్",
+   "kind": "homes",
+   "x": 899,
+   "z": -4531,
+   "r": 170,
+   "src": "w129532495"
+  },
+  {
+   "id": "meenakshi",
+   "name": "Meenakshi Towers",
+   "te": "మీనాక్షి టవర్స్",
+   "kind": "homes",
+   "x": -999,
+   "z": -2796,
+   "r": 80,
+   "src": "w331359464"
+  },
+  {
+   "id": "yashoda",
+   "name": "Yashoda Hospitals, HITEC City",
+   "te": "యశోద హాస్పిటల్స్, హైటెక్ సిటీ",
+   "kind": "hospital",
+   "x": 101,
+   "z": -2692,
+   "r": 55,
+   "src": "w1122024825"
+  },
+  {
+   "id": "mullakathuva",
+   "name": "Mullakathuva Cheruvu",
+   "te": "ముళ్లకత్తువ చెరువు",
+   "kind": "lake",
+   "x": 541,
+   "z": -3260,
+   "r": 130,
+   "src": "w29050686"
+  },
+  {
+   "id": "kaithalapur-bridge",
+   "name": "Kaithalapur Bridge",
+   "te": "కైతలాపూర్ వంతెన",
+   "kind": "bridge",
+   "x": 1590,
+   "z": -2800,
+   "r": 60,
+   "src": "w1066016622"
+  },
+  {
+   "id": "kphb-flyover",
+   "name": "KPHB Road flyover",
+   "te": "కేపీహెచ్‌బీ రోడ్డు ఫ్లైఓవర్",
+   "kind": "bridge",
+   "x": 404,
+   "z": -3400,
+   "r": 60,
+   "src": "w365066131"
+  },
+  {
+   "id": "hitec-underpass",
+   "name": "HITEC City underpass",
+   "te": "హైటెక్ సిటీ అండర్‌పాస్",
+   "kind": "bridge",
+   "x": 140,
+   "z": -3728,
+   "r": 45,
+   "src": "w826148930"
+  },
+  {
+   "id": "rajiv-circle",
+   "name": "Rajiv Gandhi Circle",
+   "te": "రాజీవ్ గాంధీ సర్కిల్",
+   "kind": "junction",
+   "x": 745,
+   "z": -5127,
+   "r": 45,
+   "src": "w361868488"
+  },
+  {
+   "id": "annamayya",
+   "name": "Annamayya Concert Bhavan",
+   "te": "అన్నమయ్య కాన్సర్ట్ భవన్",
+   "kind": "culture",
+   "x": -722,
+   "z": -2509,
+   "r": 40,
+   "src": "w90337179"
+  },
+  {
+   "id": "krishna-temple",
+   "name": "Lord Krishna temple",
+   "te": "శ్రీకృష్ణ దేవాలయం",
+   "kind": "temple",
+   "x": 473,
+   "z": -4478,
+   "r": 35,
+   "src": "w667116148"
+  },
+  {
+   "id": "mallikarjuna-temple",
+   "name": "Bramarambha Mallikarjuna Swamy temple",
+   "te": "భ్రమరాంబ మల్లికార్జున స్వామి దేవాలయం",
+   "kind": "temple",
+   "x": 676,
+   "z": -3849,
+   "r": 30,
+   "src": "n8386747453"
+  },
+  {
+   "id": "butterfly-park",
+   "name": "Butterfly Theme Park",
+   "te": "బటర్‌ఫ్లై థీమ్ పార్క్",
+   "kind": "park",
+   "x": 1237,
+   "z": -4181,
+   "r": 50,
+   "src": "w1419428231"
+  },
+  {
+   "id": "kphb-park",
+   "name": "KPHB Park",
+   "te": "కేపీహెచ్‌బీ పార్క్",
+   "kind": "park",
+   "x": 246,
+   "z": -3889,
+   "r": 45,
+   "src": "w361880549"
+  }
+ ],
+ "areas": [
+  {
+   "name": "Khanamet",
+   "te": "ఖానామెట్",
+   "x": -440,
+   "z": -3310
+  },
+  {
+   "name": "Izzath Nagar",
+   "te": "ఇజ్జత్ నగర్",
+   "x": -560,
+   "z": -3130
+  },
+  {
+   "name": "KPHB Colony",
+   "te": "కేపీహెచ్‌బీ కాలనీ",
+   "x": 1250,
+   "z": -4720
+  },
+  {
+   "name": "KPHB 9th Phase",
+   "te": "కేపీహెచ్‌బీ 9వ ఫేజ్",
+   "x": 150,
+   "z": -5050
+  },
+  {
+   "name": "Kaithalapur",
+   "te": "కైతలాపూర్",
+   "x": 1640,
+   "z": -3230
+  },
+  {
+   "name": "Adithya Nagar",
+   "te": "ఆదిత్య నగర్",
+   "x": -1010,
+   "z": -4110
+  }
+ ],
+ "streets": {
+  "HITEC City–Kukatpally Main Road": "హైటెక్ సిటీ – కూకట్‌పల్లి ప్రధాన రహదారి",
+  "Hitex Road": "హైటెక్స్ రోడ్డు",
+  "KPHB Road": "కేపీహెచ్‌బీ రోడ్డు",
+  "KPHB 6th Phase Road": "కేపీహెచ్‌బీ 6వ ఫేజ్ రోడ్డు",
+  "Kphb 7th Phase Road": "కేపీహెచ్‌బీ 7వ ఫేజ్ రోడ్డు",
+  "KPHB 9th Phase Road": "కేపీహెచ్‌బీ 9వ ఫేజ్ రోడ్డు",
+  "9th Phase Road": "9వ ఫేజ్ రోడ్డు",
+  "4th Phase Road": "4వ ఫేజ్ రోడ్డు",
+  "13th Phase Road": "13వ ఫేజ్ రోడ్డు",
+  "Khaitalpur Road": "కైతలాపూర్ రోడ్డు",
+  "Allapur Road": "అల్లాపూర్ రోడ్డు",
+  "Hafeezpet Hitec Link Road": "హఫీజ్‌పేట్ – హైటెక్ లింక్ రోడ్డు",
+  "Hafizpet Hitec Link Road": "హఫీజ్‌పేట్ – హైటెక్ లింక్ రోడ్డు",
+  "Hafeezpet To KPHB Road": "హఫీజ్‌పేట్ – కేపీహెచ్‌బీ రోడ్డు",
+  "Kaithalapur Bridge": "కైతలాపూర్ వంతెన",
+  "Ghousia Masjid Line": "గౌసియా మసీదు లైన్",
+  "JNTU Road": "జేఎన్‌టీయూ రోడ్డు",
+  "40 Feet Road": "40 అడుగుల రోడ్డు",
+  "Indu Main Road": "ఇందు మెయిన్ రోడ్డు",
+  "KPHB Colony Road": "కేపీహెచ్‌బీ కాలనీ రోడ్డు",
+  "Lodha Road": "లోధా రోడ్డు",
+  "BSNL Office Road": "బీఎస్‌ఎన్‌ఎల్ ఆఫీస్ రోడ్డు",
+  "Srila Park Link Road": "శ్రీల పార్క్ లింక్ రోడ్డు",
+  "Raintree Park Road": "రెయిన్‌ట్రీ పార్క్ రోడ్డు",
+  "KPHB Road No 1 Road": "కేపీహెచ్‌బీ రోడ్ నం. 1",
+  "JNTU Malaysian Twp Flyover": "జేఎన్‌టీయూ – మలేషియన్ టౌన్‌షిప్ ఫ్లైఓవర్",
+  "Radha Krishna Road": "రాధాకృష్ణ రోడ్డు",
+  "Green Hills Road": "గ్రీన్ హిల్స్ రోడ్డు",
+  "Road No. 2": "రోడ్ నం. 2",
+  "Road No. 3": "రోడ్ నం. 3",
+  "Road No. 5": "రోడ్ నం. 5",
+  "Road No. 6": "రోడ్ నం. 6",
+  "Road No. 7": "రోడ్ నం. 7",
+  "Road No. 8": "రోడ్ నం. 8",
+  "Road No. 25": "రోడ్ నం. 25"
+ }
+}

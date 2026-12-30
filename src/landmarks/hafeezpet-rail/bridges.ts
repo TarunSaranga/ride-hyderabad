@@ -13,7 +13,7 @@ const U = -21.7, HALF = 6, V0 = -26.4, V1 = 26, STRIPE = 1.7, WHITE = 0xe4e0d4, 
 export const rail = (ctx: Ctx) => (edgeAt(ctx, -1, U).y + edgeAt(ctx, 1, U).y) / 2 - .76
 const FLOOR = 7, EAVE = 9.55, TOP = 11.9
 /** Round roof between two lines, striped across. `a`, `b`: middle of its eaves at both ends; w: half its width; rise: height of the arc. */
-function vault(m: Mesher, a: V3, b: V3, w: number, rise: number, n = 8, stripe = STRIPE) {
+export function vault(m: Mesher, a: V3, b: V3, w: number, rise: number, n = 8, stripe = STRIPE) {
   const L = Math.hypot(b[0] - a[0], b[2] - a[2]), dx = (b[0] - a[0]) / L, dz = (b[2] - a[2]) / L, k = Math.max(1, Math.round(L / stripe)), P = (s: number, j: number, d = 0): V3 => { const t = Math.PI * j / n, r = -Math.cos(t) * (w - d), h = Math.sin(t) * (rise - d); return [a[0] + dx * L * s - dz * r, a[1] + (b[1] - a[1]) * s + h, a[2] + dz * L * s + dx * r] }
   for (let i = 0; i < k; i++) { m.look({ tex: TEX.plaster_clean, col: i % 2 ? GREY : WHITE, rough: .55, age: .5 }); for (let j = 0; j < n; j++) m.quad(P((i + 1) / k, j), P(i / k, j), P(i / k, j + 1), P((i + 1) / k, j + 1)) }
   m.look({ tex: TEX.corrugated, col: 0xa9a79f, rough: .8, age: .4 }); for (let j = 0; j < n; j++) m.quad(P(0, j, .06), P(1, j, .06), P(1, j + 1, .06), P(0, j + 1, .06))
