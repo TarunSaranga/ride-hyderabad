@@ -6,6 +6,7 @@
     { "id": "miyapur", "name": "Miyapur", "box": [-3958.452, -7316.076, -502.452, -5300.076], "fetch": [17.478, 78.34, 17.51, 78.383] },
     { "id": "kondapur", "name": "Kondapur and Hafeezpet", "box": [-3070, -5300.076, -1282, -2435], "fetch": [17.455, 78.349, 17.491, 78.376] },
     { "id": "manikonda", "name": "Manikonda and Puppalaguda", "box": [-2230, 2435, 768, 5120], "fetch": [17.3906, 78.3608, 17.4172, 78.3915] },
-    { "id": "gachibowli", "name": "Gachibowli", "box": [-5888, -2435, -2230, 1280], "fetch": [17.4253, 78.3263, 17.4612, 78.3632] }
+    { "id": "gachibowli", "name": "Gachibowli", "box": [-5888, -2435, -2230, 1280], "fetch": [17.4253, 78.3263, 17.4612, 78.3632] },
+    { "id": "chandanagar", "name": "Chandanagar and Madinaguda", "box": [-5888, -7680, -3958.452, -5300.076], "fetch": [17.4847, 78.3263, 17.5086, 78.347] }
   ]
 }
