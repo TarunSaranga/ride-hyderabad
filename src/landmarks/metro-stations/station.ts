@@ -16,7 +16,7 @@ export type Draw = (S: Spec) => (m: Mesher) => void
 export interface Station { site: Site; /** the ways down to the footpath, for lamps */ ways?: readonly Flight[]; spec(f: Frame): Spec; near: Draw[]; close: Draw[]; far: Draw[]; solids(S: Spec, s: Solids): void; /** places of drain pipes on both sides */ drains?: [number[], number[]] }
 const both = (f: (S: Spec, k: number) => (m: Mesher) => void): Draw[] => [S => f(S, 1), S => f(S, -1)]
 const kit = (T: Station): Draw[] => [
-  S => piers(S, 0, 5), S => piers(S, 5, 12), spine, ...[0, 1, 2].flatMap(i => both((S, k) => ribs(S, k, i, 3))), ...both(fascia), soffitLamps, ...both(side), ...both((S, k) => gutter(S, k, T.drains?.[k > 0 ? 1 : 0])), hall, ...both(stairs),
+  S => piers(S, 0, 5), S => piers(S, 5, 99), spine, ...[0, 1, 2].flatMap(i => both((S, k) => ribs(S, k, i, 3))), ...both(fascia), soffitLamps, ...both(side), ...both((S, k) => gutter(S, k, T.drains?.[k > 0 ? 1 : 0])), hall, ...both(stairs),
   ...both(slab), ...both(backRail), ends, ...both(wells), ...[0, 1, 2, 3].map((i): Draw => S => arches(S, Math.floor((S.bays + 1) * i / 4), Math.floor((S.bays + 1) * (i + 1) / 4))), ...both(skin), ...both(purlins), tubes,
 ]
 const kitClose: Draw[] = [fittings, hangings, furniture, overhead, pierSmall, cables]

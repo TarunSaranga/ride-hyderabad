@@ -1,0 +1,9 @@
+"""Ground of single places in Jubilee Hills; what every section shares comes from section/local.py."""
+from section.local import *
+from shapely import box
+
+def land(land):
+    """KBR Park is dry forest with thick undergrowth, no lawn: photos of its walkway and the infrared of the aerial map. In pieces, because the common step takes only small areas as they are drawn."""
+    from geo import load_osm, way_xz
+    g = next(shapely.Polygon(way_xz(e)) for e in load_osm('land') if e['id'] == 28268610); x0, z0, x1, z1 = map(int, g.bounds)
+    land['scrub'] += [(q, {'natural': 'wood'}) for x in range(x0, x1, 400) for z in range(z0, z1, 400) for q in shapely.get_parts(g.intersection(box(x, z, x + 400, z + 400))) if q.area > 1]

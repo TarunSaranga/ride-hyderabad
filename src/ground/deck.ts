@@ -76,7 +76,7 @@ export function simplify(p: V[], tol = 0.02, gap = 24): number[] {
  *  and the Road 45 viaduct beyond it carry the same kind in decks.json but are ordinary girder decks, drawn here. */
 export const SPAN = { x: 745.6, z: 695.25, dx: 0.969, dz: -0.2468, half: 213, side: 30 }
 /** Where src/landmarks/metro-stations carries the line: it brings piers, platform walls and ribs; track, slab and underside stay here. World x, z of both ends: Raidurg, HITEC City, Durgam Cheruvu, Madhapur, Yusufguda. */
-export const STATIONS = [PLATFORM, [-619.1, -536.1, -616.7, -397.1], [-22.6, -1264.2, 64.3, -1157.2], [464.9, -603.4, 517.2, -474.3], [1809.9, 8.8, 1879.8, 127.7], [4681.55, 384.6, 4731.05, 254.85], [5336.25, -2193.05, 5391.75, -2062.4]] // as SITES in src/landmarks/metro-stations/line.ts; HITEC City 1 m short of it: its first pier (C1777) then stands exactly where the skywalk is built round it
+export const STATIONS = [PLATFORM, [-619.1, -536.1, -616.7, -397.1], [-22.6, -1264.2, 64.3, -1157.2], [464.9, -603.4, 517.2, -474.3], [1809.9, 8.8, 1879.8, 127.7], [4681.55, 384.6, 4731.05, 254.85], [5336.25, -2193.05, 5391.75, -2062.4], [2648.75, 783.54, 2765.72, 858.46], [3198.74, 1017, 3325.18, 1150.53], [4195.6, 855.85, 4327.05, 900.25]] // as SITES in src/landmarks/metro-stations/line.ts; HITEC City 1 m short of it: its first pier (C1777) then stands exactly where the skywalk is built round it
 /** A deck whose road does not run down its middle: the approaches of the cable bridge reach further out than in. Lane paint follows the road, as the traffic does. */
 export type DeckLine = Deck & { road?: { pts: V[]; w: number } }
 /** [from metre, surface id] along `pts`, for a deck that changes its surface on the way */
