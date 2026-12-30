@@ -13,6 +13,7 @@ DRY = {122796940}     # pit beside Mindspace junction, outline unchanged since 2
 LASER = {'Durgam Cheruvu': -1.6, 'Khajaguda Talab': -3.3, 'Malakam Cheruvu': -17.1, 'sunnam cheruvu': -.25}      # water levels from ICESat-2 (ATL13 of 2021-11, 2024-03, 2024-10 for Durgam Cheruvu: -1.82, -1.63, -1.40; ATL06 for the others). Copernicus gives -4.5, -1.5, -19.0, -1.0
 LASER |= getattr(own('facts'), 'LAKES', {})      # a new section's own: LAKES in pipeline/<area>/facts.py
 KEEP = ('Durgam Cheruvu',)      # the mapped shore agrees with the satellite (93 % of it is water) and is finer than 10 m pixels
+KEEP += tuple(getattr(own('facts'), 'KEEP', ()))      # lakes of a new section that are full to their mapped shore, though the scene of 2026-12-13 shows them drained or overgrown
 
 def contour(field, level, smooth=0):
     """Smooth polygons where a field on the height grid is above a level."""
