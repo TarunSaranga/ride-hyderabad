@@ -12,7 +12,7 @@ import { dull, fabricTile, FOLD, tilt } from './fabric'
 import { HURT, wound } from './wounds'
 import { scatter } from './scatter'
 import { columns, fold, TALL } from './fold'
-import { look, paint, shade, speak, stir } from './life'
+import { chestOf, eyesOf, glance, look, paint, shade, speak, stir } from './life'
 import { legTable, plant, shift } from './feet-shader'
 import { WEAVES } from './looks'
 
@@ -60,7 +60,7 @@ export class CrowdDraw {
     const zoneRaw = u8(va.y, 2).toVar(), thing = zoneRaw.greaterThan(31.5)
     const p = vec3(u16(va.x, false), u16(va.x, true), u16(va.y, false)).mul(select(thing, vec3(...GEAR_BOX.size), bsize.xyz)).add(select(thing, vec3(...GEAR_BOX.min), bmin.xyz)).toVar(), rest = p.toVar(), n = vec3(i8(vb.x, 0), i8(vb.x, 1), i8(vb.x, 2)).toVar(), zone0 = zoneRaw.sub(select(thing, 32, 0)).toVar(), plumb = thing.and(zone0.mod(16).greaterThan(7.5)).toVar(), zoneIn = zone0.sub(select(plumb, 8, 0)).toVar(), plain = zoneIn.greaterThan(15.5), zone = zoneIn.sub(select(plain, 16, 0)).toVar(), ao = mix(select(zoneIn.lessThan(0.5), 0.45, 0.2), 1, u8(va.y, 3).div(255)), /* baked occlusion is 0 on the throat under a collar, which would be a black hole in the shade: light that bounces off skin and cloth is not in the bake */ tuv = vec2(u16(va.z, false), u16(va.z, true))
     const J = [0, 1, 2, 3].map(k => u8(vb.y, k).toVar()), W = [0, 1, 2, 3].map(k => u8(vb.z, k).div(255).toVar())
-    const own: any = thing.or(plain).not(), loose: any = u8(vb.x, 3).toVar(), eye: any = own.and(zone.greaterThan(6.5)), gum: any = plain.and(thing.not()).and(zone.greaterThan(6.5)).and(loose.greaterThan(0.5)), row19: any = (D(4) as any).w.toVar(); if (this.life.face && exact) speak(p, va.x, uint, row19, select(own, float(1), float(0)))
+    const own: any = thing.or(plain).not(), loose: any = u8(vb.x, 3).toVar(), eye: any = own.and(zone.greaterThan(6.5)), gum: any = plain.and(thing.not()).and(zone.greaterThan(6.5)).and(loose.greaterThan(0.5)), row19: any = (D(4) as any).w.toVar(); if (this.life.face && exact) { speak(p, va.x, uint, row19, select(own, float(1), float(0))); glance(p, eyesOf(d7.y), loose, eye) }
     // rows behind the last one of the pack are bodies that have gone limp (limp.ts): their bones come fresh every frame
     const clip = (r: any): any => { const col = floor(r.div(TALL)).toVar(), v = r.sub(col.mul(TALL)).add(0.5).div(TALL + 1).toVar(), a = vec4(0).toVar(), b = vec4(0).toVar(), blend = (get: (j: any, k: number) => any) => { const re = get(J[0], 0).toVar(); a.assign(re.mul(W[0])); b.assign(get(J[0], 1).mul(W[0]))
       for (let k = 1; k < 4; k++) If(exact || k < 2 ? W[k].greaterThan(0.004) : W[k].greaterThan(0.004).and((this.u.four as any).greaterThan(0.5)), () => { const q = get(J[k], 0).toVar(), s = W[k].mul(select(dot(q, re).lessThan(0), -1, 1)).toVar(); a.addAssign(q.mul(s)); b.addAssign(get(J[k], 1).mul(s)) }) }
@@ -72,8 +72,8 @@ export class CrowdDraw {
     // a bag hangs straight down from the hand: only the point where it is held moves with the bone (gear.ts, plumb)
     const grip = vec3(J[1], J[2], J[3]).div(255).mul(vec3(...GEAR_BOX.size)).add(vec3(...GEAR_BOX.min)).toVar()
     p.assign(select(plumb, turn(grip).add(t).add(p.sub(grip)), turn(p).add(t))); n.assign(select(plumb, n, turn(n)))
-    // the head (and half the neck) looks where the person looks
-    const hw = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, j.equal(4).select(0.45, j.greaterThan(5).and(j.lessThan(9)).and(plain.not()).and((this.u.beast as any).greaterThan(0.5)).select(1, 0))))), float(0)), ya = d2.x.mul(hw).toVar(), cy = cos(ya), sy = sin(ya), q = p.xz.sub(d2.zw)
+    // the head (and half the neck) looks where the person looks, the trunk above the hips and the arms turn after it
+    const hw = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, j.equal(4).select(0.45, j.greaterThan(5).and(j.lessThan(9)).and(plain.not()).and((this.u.beast as any).greaterThan(0.5)).select(1, 0))))), float(0)), trunk = J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.lessThan(20).select(j.greaterThan(2).select(1, j.equal(2).select(0.6, j.equal(1).select(0.25, 0))), 0))), float(0)), ya = d2.x.mul(hw).add(chestOf(d7.y).mul(trunk)).toVar(), cy = cos(ya), sy = sin(ya), q = p.xz.sub(d2.zw)
     p.assign(vec3(q.x.mul(cy).sub(q.y.mul(sy)).add(d2.z), p.y, q.x.mul(sy).add(q.y.mul(cy)).add(d2.w))); n.assign(vec3(n.x.mul(cy).sub(n.z.mul(sy)), n.y, n.x.mul(sy).add(n.z.mul(cy))))
     p.mulAssign(d1.w)
     if (this.life.wind) stir(E, p, n, loose.div(255).mul(select(own.and(zone.greaterThan(0.5)).and(zone.lessThan(3.5)), float(1), float(0))).toVar(), d0.xyz, d0.w)
@@ -87,7 +87,7 @@ export class CrowdDraw {
     const pal = (k: number): any => textureLoad(this.tPal, ivec2(int(zone).mul(2).add(k), row)), main0: any = pal(0).toVar()
     // for woven patterns: the place in the rest pose and whether it is an arm; the rest is done for each pixel, so that sleeve and trunk meet in a clean seam
     const arm = J[0].greaterThan(6.5).and(J[0].lessThan(11.5)).or(J[0].greaterThan(13.5).and(J[0].lessThan(18.5))), cloth = vec4(rest, select(arm, 1, 0)), sleeve = vec3(bmin.w, bsize.w, select(thing.or(plain), 0, float(255).sub(main0.w.mul(255))))
-    return { bend: u8(vb.x, 3).div(255), cloth, sleeve, ink: (textureLoad(this.tPal, ivec2(int(9), row)) as any).xyz, world, nw, tuv, ao: this.life.face && exact ? shade(ao, row19, eye) : ao, zone: zoneIn, fade: d2.y, seed: d7.y, wound: vec4(rest.x, rest.y.sub(d7.z), rest.z.sub(d7.w), select(thing, 0, d7.x)), main: main0.xyz.mul(select(thing, vec3(u8(va.z, 0), u8(va.z, 1), u8(va.z, 2)).div(255), vec3(1))), second: this.life.face && exact ? select(eye, (textureLoad(this.tPal, ivec2(int(0), row)) as any).xyz, pal(1).xyz) : pal(1).xyz, life: this.life.face && exact ? look(row19, loose, eye, gum, J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, 0))), float(0)).mul(select(thing, 0, 1))) : float(0) }
+    return { bend: u8(vb.x, 3).div(255), cloth, sleeve, ink: (textureLoad(this.tPal, ivec2(int(9), row)) as any).xyz, world, nw, tuv, ao: this.life.face && exact ? shade(ao, row19, eye) : ao, zone: zoneIn, fade: d2.y, seed: fract(d7.y), wound: vec4(rest.x, rest.y.sub(d7.z), rest.z.sub(d7.w), select(thing, 0, d7.x)), main: main0.xyz.mul(select(thing, vec3(u8(va.z, 0), u8(va.z, 1), u8(va.z, 2)).div(255), vec3(1))), second: this.life.face && exact ? select(eye, (textureLoad(this.tPal, ivec2(int(0), row)) as any).xyz, pal(1).xyz) : pal(1).xyz, life: this.life.face && exact ? look(row19, loose, eye, gum, J.reduce((s: any, j: any, k) => s.add(W[k].mul(j.equal(5).select(1, 0))), float(0)).mul(select(thing, 0, 1))) : float(0) }
   }
   /** Woven patterns: cover() of looks.ts. Stripes are averaged over the pixel, so that nothing shimmers far away. */
   private cover(p: any, sl: any): any {

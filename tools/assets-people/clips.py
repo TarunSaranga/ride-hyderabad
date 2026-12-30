@@ -64,6 +64,15 @@ class Set:
             turn(m, yaw(out['q'][-fade:, 0]).mean() - yaw(m['q'][:fade, 0]).mean()); m['p'][:, [0, 2]] += (out['p'][-fade:, [0, 2]] - m['p'][:fade, [0, 2]]).mean(0); w = np.linspace(0, 1, fade + 2)[1:-1]; w = w * w * (3 - 2 * w)
             q = np.stack([slerp(out['q'][-fade:, b_], m['q'][:fade, b_], w) for b_ in range(32)], 1); P = out['p'][-fade:] * (1 - w[:, None]) + m['p'][:fade] * w[:, None]; out['q'] = np.concatenate([out['q'][:-fade], q, m['q'][fade:]]); out['p'] = np.concatenate([out['p'][:-fade], P, m['p'][fade:]])
         return s.lift(out)
+    def act(s, name, parts, fps=15, out=8., edit=None):
+        """A gesture, once: recorded pieces, joined. It begins and ends in the actor's quiet stand. The suit holds the arms away from the body: as far as an arm hangs it is
+        turned in until the first pictures have it `out` degrees from the body; a raised arm stays where it was recorded."""
+        m = s.chain(parts); P = fk(m['q'], m['p'], s.J); F = len(P)
+        for h, sg in ((7, -1), (14, 1)):
+            u = P[:, h + 2] - P[:, h]; u /= np.linalg.norm(u, axis=1, keepdims=True); a = np.arctan2(u[:3, 0] * sg, -u[:3, 1]).mean() - np.radians(out); w = ease(-u[:, 1], .2, .85)
+            m['q'][:, h:h + 6] = qmul(qaxis(np.broadcast_to([0, 0, 1.], (F, 3)), -a * sg * w)[:, None], m['q'][:, h:h + 6])
+        if edit: edit(m)
+        s.put(name, m, fps)
     def bend(s, m, a):
         """trunk forward by a radians (per frame), arms and head carried along"""
         F = len(m['p']); P0 = fk(m['q'], m['p'], s.J); a = np.broadcast_to(np.asarray(a, float), (F,))
@@ -144,6 +153,13 @@ def build(sk):
     def rest(m): s.reach(m, 'R', .10, -.30, -.42, (-.4, -.5, -.8), (-.3, -.8, .4)); s.reach(m, 'L', .10, -.32, -.40, (-.4, -.5, -.8), (-.3, -.8, .4))
     def helping(m): F = len(m['p']); t = np.arange(F) / F * 2 * np.pi; s.bend(m, .22); s.reach(m, 'R', .06 + .03 * np.sin(t), -.34 + .02 * np.cos(2 * t), -.46, (-.2, -.75, -.7), (-.2, -.7, .7)); s.reach(m, 'L', .12, -.30, -.44 + .02 * np.sin(t), (-.2, -.7, -.7), (-.2, -.7, .7)); s.nod(m, .18)
     squat('squat', rest); squat('help', helping)
+    # ---- gestures. One actress played them one after the other, each from a quiet stand and back to it. They are kept once, on the men's bones; extra.ts lends them to the women
+    if man:
+        D3, D2 = 'Female1_D3_ConversationGestures', 'Female1_D2_Wait'
+        s.act('shrug', [(D3, 143, 196, 1.)]); s.act('no', [(D3, 212, 284, 1.1)], 20); s.act('nod', [(D3, 308, 354, 1.)], 24); s.act('ask', [(D3, 500, 548, 1.), (D3, 566, 600, 1.)])
+        s.act('tell', [(D3, 628, 666, 1.), (D3, 684, 718, 1.)]); s.act('scold', [(D3, 745, 800, 1.), (D3, 812, 838, 1.)]); s.act('plead', [(D3, 851, 902, 1.), (D3, 924, 960, 1.)]); s.act('vast', [(D3, 990, 1032, 1.), (D3, 1056, 1090, 1.)])
+        s.act('laugh', [(D3, 392, 464, 1.1)]); s.act('there', [(D3, 1112, 1200, 1.15)]); s.act('flick', [(D3, 1232, 1300, 1.)]); s.act('watch', [(D2, 224, 276, 1.), (D2, 290, 332, 1.)]); s.act('yawn', [(D2, 522, 592, 1.)]); s.act('stretch', [(D2, 740, 884, 1.1)]); s.act('pick', [('Male2_A5_PickUpBox', 14, 140, 1.35)])
+        s.idle('hips', 'Akimbo_ID', 240, 780, 100, 160)
     # ---- once only
     gone = lambda m: [float(m['p'][-1, 0] - m['p'][0, 0]), 0., float(m['p'][-1, 2] - m['p'][0, 2])]
     LIE, UP = ('Male1_A8_CrouchToLie', 'Male1_A10_LieToCrouch')

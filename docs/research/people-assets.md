@@ -1,6 +1,6 @@
 # People and animals: asset format and how they are made
 
-Status: format v1, in use by crowd and bike since 2026-12-24: eighteen people, 59 clips (56 on the men's skeleton, 58 on the women's), street dog, cow and the player's rider. Numbers marked (final) in
+Status: format v1, in use by crowd and bike since 2026-12-24: eighteen people, 75 clips (72 on the men's skeleton, 58 on the women's; gestures are kept once, on the men's), street dog, cow and the player's rider. Numbers marked (final) in
 `people.json` win over this text. Reference reader and shader: `tools/assets-people/preview/` (used by `tools/preview-people.mjs`).
 
 ## Conventions
@@ -75,7 +75,7 @@ of the real part, transform. No candy-wrapped wrists, no thinning.
 ## Bones (32)
 `0 hips 1 spine1 2 spine2 3 chest 4 neck 5 head | 6 claviL 7 uparmL 8 uptwistL 9 foreL 10 fortwistL 11 handL 12 fingL | 13..19 the same, R |
 20 thighL 21 shinL 22 footL 23 toeL | 24..27 the same, R | 28 skirtF 29 skirtB 30 skirtL 31 skirtR`
-Skirt bones hang from the hips and are driven by the legs when the clips are baked, so saree, kurta and veshti hems follow the stride.
+Skirt bones hang from the hips and are driven by the legs when the clips are baked, so saree, kurta and veshti hems follow the stride. For clips made while loading `src/people/hem.ts` does the same.
 
 ## `rider.glb` (made by `tools/assets-people/rider.py`)
 glTF 2 with WebP textures (`EXT_texture_webp`) and small number formats (`KHR_mesh_quantization`; three's GLTFLoader reads both), one skin with the 32 bones above (rest rotations identity, faces -z, 1.72 m, feet on y = 0).
