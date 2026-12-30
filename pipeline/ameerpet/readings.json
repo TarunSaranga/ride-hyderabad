@@ -1,0 +1,205 @@
+{
+ "_": "gone: roofs of the platforms, rooms and foot bridge of Begumpet's railway station, and the boxes, stairs and entrances of the metro stations (r9903176 is the strip of rooms along Ameerpet's hall), which are models of their own (src/landmarks/ameerpet-rail, metro-stations); w31549637 is the whole plot of a petrol station, w356565302 and w339879123 are canopies of two others (src/landmarks/petrol-stations); s...: what trace.py took for houses there; w232038383 is the Kanaka Durga Temple (src/landmarks/ameerpet-shrines), whose hall fills only half of the mapped plot. outlines: two houses cut back where the raised road to Balkampet passes them; guess: shops and a shed, so that no garden wall stands in that road. Read on the drive of February 2026: a former hospital, a clinic and a hotel on the maps are rows of shops today (w116397192, w357310764, w356565049); w116397239 is a clothes store with closed walls, w116397241 has grey panels and bands of glass.",
+ "buildings": {
+  "w357648192": {
+   "use": "shop",
+   "style": "mixed_shop"
+  },
+  "vb0587c5c94": {
+   "use": "shed",
+   "style": "tin_shed"
+  },
+  "w31548357": {
+   "name": "Aditya Trade Centre",
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "lv": 14,
+   "h": 50.7
+  },
+  "w357410811": {
+   "name": "Vasavi MPM Grand",
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "lv": 12,
+   "h": 45.8
+  },
+  "w75364518": {
+   "name": "White House",
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "lv": 10,
+   "h": 41.2
+  },
+  "r5381973": {
+   "name": "Maitrivanam",
+   "use": "office",
+   "style": "it_glass_blue",
+   "lv": 10,
+   "h": 37.3
+  },
+  "w41712706": {
+   "name": "Swarna Jayanthi Complex",
+   "use": "office",
+   "style": "it_acp_ribbon",
+   "lv": 8,
+   "h": 34.7
+  },
+  "w680121141": {
+   "lv": 4,
+   "h": 15.2
+  },
+  "w233493254": {
+   "lv": 7
+  },
+  "w233493253": {
+   "lv": 7,
+   "h": 24.0
+  },
+  "w116397192": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 3
+  },
+  "w357310764": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 5
+  },
+  "w356565049": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 4
+  },
+  "w116397239": {
+   "use": "shop",
+   "style": "mall",
+   "lv": 4
+  },
+  "w116397241": {
+   "use": "office",
+   "style": "office_small",
+   "lv": 6
+  },
+  "w357310697": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 2
+  },
+  "vab33534aec": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 4,
+   "h": 13.2,
+   "col": 6
+  },
+  "w900844302": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 3
+  },
+  "w357326900": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "lv": 7,
+   "h": 22
+  }
+ },
+ "gone": [
+  "v9e51493936",
+  "vf91f540677",
+  "v3b06a3d431",
+  "vcbf9bac8c1",
+  "vc6dcab2168",
+  "w232038383",
+  "w31549637",
+  "w356565302",
+  "w339879123",
+  "r9903176",
+  "v45108fecf7",
+  "va1f130856d",
+  "vb9e9c03d72",
+  "v20b4dfec96",
+  "s5884x175",
+  "s5921x150",
+  "s5944x117",
+  "s5947x153",
+  "s5982x101",
+  "s6017x70",
+  "s6030x60",
+  "s6238x-354",
+  "s6519x186",
+  "s7292x1073",
+  "s7813x138",
+  "s7856x52",
+  "s7896x-43",
+  "s7907x-73",
+  "s7913x-90",
+  "s7943x-83",
+  "s7957x-62",
+  "s7968x-82",
+  "s7987x-79",
+  "s7991x-55",
+  "s8007x-72",
+  "s8037x-65",
+  "s8074x-61",
+  "s8076x-41",
+  "s8108x-36",
+  "s8109x-55",
+  "s8144x-48",
+  "s8169x-25",
+  "s8176x-43",
+  "s7778x818",
+  "s7125x862",
+  "s7146x880"
+ ],
+ "outlines": {
+  "w357648192": [
+   [
+    7882.1,
+    -317.0
+   ],
+   [
+    7871.6,
+    -320.7
+   ],
+   [
+    7867.2,
+    -308.2
+   ],
+   [
+    7869.3,
+    -302.3
+   ],
+   [
+    7876.0,
+    -300.0
+   ]
+  ],
+  "vb0587c5c94": [
+   [
+    7895.0,
+    -428.0
+   ],
+   [
+    7892.9,
+    -431.6
+   ],
+   [
+    7888.5,
+    -429.0
+   ],
+   [
+    7894.8,
+    -418.0
+   ],
+   [
+    7906.1,
+    -425.6
+   ],
+   [
+    7902.3,
+    -432.1
+   ]
+  ]
+ }
+}

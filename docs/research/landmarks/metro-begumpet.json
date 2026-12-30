@@ -1,0 +1,41 @@
+{
+ "id": "metro-begumpet",
+ "note": "Model: src/landmarks/metro-stations/begumpet.ts with plain.ts.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Ends of the box: (7826.0, 103.5) to (7885.5, -27.5)",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "solved from the drives of April 2019, June 2020 and July 2020 on Mapillary, +-4 m"
+  },
+  {
+   "what": "Slab under the rails, height above the sea less 560 m",
+   "value": -19.7,
+   "unit": "m",
+   "evidence": "measured",
+   "source": "level with the laser on the viaduct 60 m behind it"
+  },
+  {
+   "what": "Western side: louvres and blue panels",
+   "value": "",
+   "evidence": "counted",
+   "source": "Mapillary 746202184497393, 959862089481623, 747426301012759, 1391052602213845, 2387294498308716, 1488740955838822, CC BY-SA 4.0, looked at only (15 June 2025)"
+  },
+  {
+   "what": "Stairs go down under the box to a gallery and from there to the street",
+   "value": "yes",
+   "evidence": "seen",
+   "source": "Mapillary 156887669707097, 482101756371868, CC BY-SA 4.0, looked at only (6 March 2019)"
+  }
+ ],
+ "guess": [
+  "the eastern side is built like the western one",
+  "stairs from the gallery to the street +-3 m",
+  "posts of the walkway: one pair on each side of the street under it"
+ ],
+ "unknown": [
+  "inside"
+ ]
+}

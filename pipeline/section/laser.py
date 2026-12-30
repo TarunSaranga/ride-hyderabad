@@ -104,13 +104,35 @@ def roofs(r):
     (HERE/'laser.json').write_text(json.dumps({'_': head}, ensure_ascii=False)[:-1]+''.join(f',\n"{k}": {json.dumps(v)}' for k, v in out.items())+'\n}\n')
 
 
+def low():
+    """The lowest level that the photons agree on in every 40 m of a beam -> pipeline/<id>/low_points.csv. Between houses that stand wall to wall there is hardly ever open ground 10 m wide for ground(), but a few photons
+    of nearly every stretch come from a lane or a yard. A single point may be a roof or noise; many together show how far the radar's sheet rides on the roofs (terrain_laser.py sunk())."""
+    import csv, glob, terrain_dem
+    X, Z, z, _ = terrain_dem.raw_dem(); raw = geo.Grid(z, X[0, 0], Z[0, 0], terrain_dem.S); out = []
+    for f in sorted(glob.glob(f'{ice.D}/atl03_*.csv')):
+        B = defaultdict(list)
+        for r in csv.DictReader(open(f)): B[r['beam']].append((float(r['latitude']), float(r['longitude']), float(r['photon height'])))
+        for b, rs in sorted(B.items()):
+            la, lo, h = np.array(rs).T; x, z = geo.ll2xz(la, lo); y = h - ice.geoid(la, lo) - geo.Y0_ASL; d = y - raw.at(x, z); s = np.round(z / 40).astype(int)
+            for q in np.unique(s):
+                m = (s == q) & (np.abs(d) < 40)
+                if m.sum() < 15: continue
+                v = np.sort(y[m]); n = np.searchsorted(v, v + .8) - np.arange(len(v)); noise = ((s == q) & (d > -40) & (d < -15)).sum() / 25 * .8      # photons of the sky, in a band .8 m high
+                i = np.flatnonzero(n >= max(4, 3 * noise + 3, .05 * m.sum()))
+                if len(i): out.append((np.median(x[m]), np.median(z[m]), np.median(v[i[0]:i[0] + n[i[0]]]), n[i[0]], os.path.basename(f)[6:16], b))
+    with open(HERE/'low_points.csv', 'w') as f:
+        f.write('# game metres (x east, z south, y = metres above sea level - 560): lowest level of the laser photons in 40 m of a beam; a hint, not ground for sure. Made by pipeline/section/laser.py from NASA ICESat-2 ATL03 v7 (public domain)\nx,z,y,photons,date,beam\n')
+        for x, z, y, n, day, b in out: f.write(f'{x:.0f},{z:.0f},{y:.2f},{n},{day},{b}\n')
+    print(len(out), 'lowest levels, for the sheet of the radar map')
+
+
 def main():
     if 'fetch' in sys.argv: fetch()
     if 'make' not in sys.argv: return
     import terrain_dem
     HERE.mkdir(exist_ok=True); X, Z, z, _ = terrain_dem.raw_dem(); raw = geo.Grid(z, X[0, 0], Z[0, 0], terrain_dem.S); ice.GEOID = geoid()
     gx, gz = np.meshgrid(geo.TX0+np.arange(geo.NX)*geo.STEP, geo.TZ0+np.arange(geo.NZ)*geo.STEP); load = geo.load; geo.load = lambda n: dict(bare=raw.at(gx, gz)) if n == 'dem' else load(n)      # stands in where a beam saw no ground; such roofs are left out
-    ice.make(); r = load('survey_icesat2'); ground(r, raw); roofs(r)
+    low(); ice.make(); r = load('survey_icesat2'); ground(r, raw); roofs(r)
     for d in sorted(r['decks'], key=lambda d: (d['id'], d['date'])): print('  deck', d['id'], d['name'], d['kind'], d['date'], 'level', round(d['level']-geo.Y0_ASL, 2), 'ground', d['ground'] and round(d['ground']-geo.Y0_ASL, 2), 'at', d['x'], d['z'])
 
 

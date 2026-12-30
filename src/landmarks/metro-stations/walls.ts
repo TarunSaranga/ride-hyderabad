@@ -26,7 +26,7 @@ export const side = (S: Spec, k: number) => (m: Mesher) => {
       // edge beam over the opening, cross beams that end in it, kerb and railing at the floor
       m.look(L); ex(m, k, [[V - 0.35, -1.5], [V, -1.5], [V, TOP]], p.s0, p.s1); ex(m, k, [[V - 0.35, -0.6], [V - 0.35, -1.5]], p.s0, p.s1)
       ex(m, k, [[V, FOOT], [V, -6.45], [V - 0.2, -6.45], [V - 0.2, -7.3]], p.s0, p.s1)
-      if (p.kind === 'blue') { m.look({ col: 0x2d5f94, rough: 0.45, age: 0.2 }); wq(m, k, p.s0, p.s1, -6.45, -1.5, V - 0.3); m.look({ col: 0x24507e, rough: 0.5, age: 0.2 }); for (let s = p.s0 + 1.2; s < p.s1 - 0.3; s += 1.2) wq(m, k, s - 0.012, s + 0.012, -6.45, -1.5, V - 0.29, 1e9) } else railing(m, [[p.s0, k * (V - 0.1), -6.5], [p.s1, k * (V - 0.1), -6.5]])
+      if (p.kind === 'blue') { m.look({ col: S.blue?.[0] ?? 0x2d5f94, rough: 0.45, age: 0.2 }); wq(m, k, p.s0, p.s1, -6.45, -1.5, V - 0.3); m.look({ col: S.blue?.[1] ?? 0x24507e, rough: 0.5, age: 0.2 }); for (let s = p.s0 + 1.2; s < p.s1 - 0.3; s += 1.2) wq(m, k, s - 0.012, s + 0.012, -6.45, -1.5, V - 0.29, 1e9) } else railing(m, [[p.s0, k * (V - 0.1), -6.5], [p.s1, k * (V - 0.1), -6.5]])
     }
   }
 }
