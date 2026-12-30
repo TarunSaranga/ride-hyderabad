@@ -26,7 +26,7 @@ export class Stride {
   private a = STAND; private b = STAND; /** share of the first; a spring takes it to 1, so that a change of mind does not jerk */ private m = 1; private mv = 0; private fade = 1; private pa = 0; private pb = 0; private odd = 0; private still = 0; private stuck = 0; private row = 0
   private vx = 0; private vz = 0; private lx = NaN; private lz = 0; private v = 0; private lean = 0; private bank = 0; private delta = 0; private back = false; private look = 0; private dip = 0; private fell = 0; private ly = 0
   private W = { x: new Float64Array(1), y: new Float64Array(1), z: new Float64Array(1), h: new Float64Array(1), vx: new Float64Array(1), vz: new Float64Array(1), serial: new Float64Array(1) }
-  private A = new Float64Array(6); private F = new Float64Array(16); private K = new Float64Array(6); private T = new Float64Array(SAVED); private far = [0, 0]
+  private A = new Float64Array(6); private F = new Float64Array(16); private K = new Float64Array(6); private T = new Float64Array(SAVED); private far = [0, 0]; /** ground under each foot, seen from the body */ private floor = [0, 0]
 
   /** null if the pack has not what is needed (the plain figures of standin.ts) */
   static from(pack: PackData | null | undefined, ground: Floor, slabs?: readonly Slab[]) { const s = pack?.skels[0]; return pack && s && !s.parents && WANT.every(n => s.clips.some(c => c.name === n)) ? new Stride(pack, s, ground, slabs) : null }
@@ -90,7 +90,7 @@ export class Stride {
     // a drop: the knees take it
     if (o.air) this.fell = Math.max(this.fell, (this.ly - o.y) / dt); else if (this.fell > 0) { this.dip = clamp(this.fell * .05, 0, .3); this.fell = 0 } this.ly = o.y; this.dip *= Math.exp(-dt * 6)
     const W = this.W, F = this.feet; W.x[0] = o.x; W.y[0] = o.y; W.z[0] = o.z; W.h[0] = o.yaw + this.delta; W.vx[0] = this.vx; W.vz[0] = this.vz; F.begin()
-    this.row = F.step(0, W, this.sk, C[this.a], C[this.b], this.pa, this.pb, C[this.a].row0 + this.pa * C[this.a].n, C[this.b].row0 + this.pb * C[this.b].n, this.m, 1, o.air ? 0 : 1, dt, 1); this.dy = F.y - o.y
+    this.row = F.step(0, W, this.sk, C[this.a], C[this.b], this.pa, this.pb, C[this.a].row0 + this.pa * C[this.a].n, C[this.b].row0 + this.pb * C[this.b].n, this.m, 1, o.air ? 0 : 1, dt, 1); this.dy = F.y - o.y; for (let s = 0; s < 2; s++) this.floor[s] = o.air ? -9 : F.under(0, s) - F.y
   }
   private low = 0; private dt = 0
   /** Lays the pose into the rig, in the frame of the body as onfoot.ts has it: it stands at its place and faces its yaw. `nod`: the camera looks up. */
@@ -101,9 +101,8 @@ export class Stride {
     for (let i = 0; i < NB * 4; i += 4) { const l = 1 / (Math.hypot(Q[i], Q[i + 1], Q[i + 2], Q[i + 3]) || 1); Q[i] *= l; Q[i + 1] *= l; Q[i + 2] *= l; Q[i + 3] *= l }
     // the legs as the ground has them: ankle, knee, turn of the foot
     for (let s = 0; s < 2; s++) {
-      const l = s * LEG, h = (B.thigh + l) * 3, f = (B.foot + l) * 3, t = (B.shin + l) * 3; this.far[s] = Math.hypot(P[f] - P[h], P[f + 1] - P[h + 1], P[f + 2] - P[h + 2]); if (!this.row) continue
-      for (let k = 1; k < 4; k++) { const b = B.thigh + l + k, o = (this.row - 1) * 96 + (l + k) * 8, i = b * 4, j = b * 3, x = D[o], y = D[o + 1], z = D[o + 2], e = D[o + 3], X = P[j], Y = P[j + 1], Z = P[j + 2], tx = 2 * (y * Z - z * Y), ty = 2 * (z * X - x * Z), tz = 2 * (x * Y - y * X), a = Q[i], c = Q[i + 1], d = Q[i + 2], q = Q[i + 3]; P[j] = X + e * tx + y * tz - z * ty + D[o + 4]; P[j + 1] = Y + e * ty + z * tx - x * tz + D[o + 5]; P[j + 2] = Z + e * tz + x * ty - y * tx + D[o + 6]; Q[i] = e * a + x * q + y * d - z * c; Q[i + 1] = e * c - x * d + y * q + z * a; Q[i + 2] = e * d + x * c - y * a + z * q; Q[i + 3] = e * q - x * a - y * c - z * d }
-      void t
+      const l = s * LEG, h = (B.thigh + l) * 3, f = (B.foot + l) * 3, t = (B.shin + l) * 3; this.far[s] = Math.hypot(P[f] - P[h], P[f + 1] - P[h + 1], P[f + 2] - P[h + 2]); if (this.row) for (let k = 1; k < 4; k++) { const b = B.thigh + l + k, o = (this.row - 1) * 96 + (l + k) * 8, i = b * 4, j = b * 3, x = D[o], y = D[o + 1], z = D[o + 2], e = D[o + 3], X = P[j], Y = P[j + 1], Z = P[j + 2], tx = 2 * (y * Z - z * Y), ty = 2 * (z * X - x * Z), tz = 2 * (x * Y - y * X), a = Q[i], c = Q[i + 1], d = Q[i + 2], q = Q[i + 3]; P[j] = X + e * tx + y * tz - z * ty + D[o + 4]; P[j + 1] = Y + e * ty + z * tx - x * tz + D[o + 5]; P[j + 2] = Z + e * tz + x * ty - y * tx + D[o + 6]; Q[i] = e * a + x * q + y * d - z * c; Q[i + 1] = e * c - x * d + y * q + z * a; Q[i + 2] = e * d + x * c - y * a + z * q; Q[i + 3] = e * q - x * a - y * c - z * d }
+      const up = this.floor[s] + this.sk.rest[(B.toe + l) * 3 + 1] - P[(B.toe + l) * 3 + 1]; if (up > 0) { P[f + 1] += up; P[t + 1] += up / 2 } // here and there a recorded toe goes into the ground
     }
     for (let i = 1; i < NB * 3; i += 3) P[i] += this.dy; if (this.delta) g.spin(0, 0, 0, 0, 0, this.delta, 0)
     for (let s = 0; s < 2; s++) { const l = s * LEG, h = (B.thigh + l) * 3, k = (B.shin + l) * 3, f = (B.foot + l) * 3, i = s * 3, dx = P[f] - P[h], dy = P[f + 1] - P[h + 1], dz = P[f + 2] - P[h + 2], q = ((P[k] - P[h]) * dx + (P[k + 1] - P[h + 1]) * dy + (P[k + 2] - P[h + 2]) * dz) / (dx * dx + dy * dy + dz * dz || 1); A[i] = P[f]; A[i + 1] = P[f + 1]; A[i + 2] = P[f + 2]; K[i] = P[k] - P[h] - dx * q + Math.sin(this.delta) * .02; K[i + 1] = P[k + 1] - P[h + 1] - dy * q; K[i + 2] = P[k + 2] - P[h + 2] - dz * q - Math.cos(this.delta) * .02 }

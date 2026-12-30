@@ -7,11 +7,12 @@ import { gunzipSync } from 'node:zlib'
 import { BLOW, LAND, OnFoot, type FootWorld, type Wish } from '../src/bike/onfoot.ts'
 import { ARM, B, LEG, Rig } from '../src/bike/rig.ts'
 import { Stride } from '../src/bike/stride.ts'
+import { extra } from '../src/people/extra.ts'
 import { read } from '../src/people/pack.ts'
 
 const file = (p: string) => readFileSync(new URL('../public/' + p, import.meta.url)), buf = (b: Buffer) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)
 const assets: any = { json: async (p: string) => JSON.parse(file(p).toString()), bin: async (p: string) => { const b = file(p); return buf(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b) }, image: async () => null }
-const pack = await read(assets, 'people'), rest = Float64Array.from(pack.skels[0].rest), TOE = rest[B.toe * 3 + 1], DT = 1 / 60
+const pack = extra(await read(assets, 'people')) /* as the game has it */, rest = Float64Array.from(pack.skels[0].rest), TOE = rest[B.toe * 3 + 1], DT = 1 / 60
 type Keys = readonly [number, Partial<Wish>]
 /** level ground, with a kerb of `up` metres beyond z = -4 */
 const world = (up = 0) => ({ ground: { at: (_x: number, z: number) => ({ y: z < -4 ? up : 0, nx: 0, ny: 1, nz: 0, surface: 0, deck: 0 }), surfaceAt: () => 0 }, solids: { data: new Float32Array(0), query: () => ({ n: 0, idx: new Int32Array(0) }) }, movers: { d: new Float32Array(0), n: 0, stride: 12 } }) as unknown as FootWorld

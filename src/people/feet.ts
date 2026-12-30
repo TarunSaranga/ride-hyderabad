@@ -78,6 +78,8 @@ export class Feet {
   }
   /** How much foot s of the last person carries: 1 on the ground, less as long as it is in the air. */
   carries(s: number) { return this.to[s] }
+  /** Height of the ground that foot s of person i stands on or comes down to. */
+  under(i: number, s: number) { return this.line[i * 2 + s] }
   /** Before the first person of a picture. */
   begin() { this.n = 0; this.frame++ }
 
