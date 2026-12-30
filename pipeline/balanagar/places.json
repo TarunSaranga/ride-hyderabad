@@ -1,0 +1,145 @@
+{
+ "_": "Names of the map screen. Places and names: OpenStreetMap (src), NIPER from Overture, A2A Homeland from its builder. Telugu written from the English name; not checked by a reader.",
+ "places": [
+  {
+   "id": "idpl",
+   "name": "IDPL",
+   "te": "ఐడీపీఎల్",
+   "kind": "landmark",
+   "x": 5600,
+   "z": -4050,
+   "r": 150,
+   "src": "w176772112"
+  },
+  {
+   "id": "niper",
+   "name": "NIPER Hyderabad",
+   "te": "నైపర్ హైదరాబాద్",
+   "kind": "school",
+   "x": 5983,
+   "z": -3661,
+   "r": 80,
+   "src": "Overture"
+  },
+  {
+   "id": "idpl-crossing",
+   "name": "IDPL crossing",
+   "te": "ఐడీపీఎల్ చౌరస్తా",
+   "kind": "junction",
+   "x": 7146,
+   "z": -5540,
+   "r": 60,
+   "src": "n7465741949"
+  },
+  {
+   "id": "a2a-central",
+   "name": "A2A Central",
+   "te": "ఏటూఏ సెంట్రల్",
+   "kind": "mall",
+   "x": 6975,
+   "z": -4900,
+   "r": 60,
+   "src": "n8389405333"
+  },
+  {
+   "id": "a2a-homeland",
+   "name": "A2A Homeland",
+   "te": "ఏటూఏ హోమ్‌ల్యాండ్",
+   "kind": "homes",
+   "x": 6565,
+   "z": -4748,
+   "r": 130,
+   "src": "builder"
+  },
+  {
+   "id": "sha-shahensha",
+   "name": "Asian Sha Shahensha",
+   "te": "ఏషియన్ షా షహెన్‌షా",
+   "kind": "culture",
+   "x": 7306,
+   "z": -6003,
+   "r": 40,
+   "src": "n6822126629"
+  },
+  {
+   "id": "sai-baba-idpl",
+   "name": "Sai Baba Temple",
+   "te": "సాయిబాబా దేవాలయం",
+   "kind": "temple",
+   "x": 7162.6,
+   "z": -5444.4,
+   "r": 40,
+   "src": "w356236357"
+  },
+  {
+   "id": "kalki-temple",
+   "name": "Kalki Bhagavan Temple",
+   "te": "కల్కి భగవాన్ దేవాలయం",
+   "kind": "temple",
+   "x": 7668.7,
+   "z": -5811.4,
+   "r": 40,
+   "src": "n7174074866"
+  },
+  {
+   "id": "venkateswara-temple",
+   "name": "Venkateswara Swamy Temple",
+   "te": "వేంకటేశ్వర స్వామి దేవాలయం",
+   "kind": "temple",
+   "x": 7967.5,
+   "z": -5664.7,
+   "r": 40,
+   "src": "n7173863619"
+  },
+  {
+   "id": "mpr",
+   "name": "MPR Convention",
+   "te": "ఎంపీఆర్ కన్వెన్షన్",
+   "kind": "culture",
+   "x": 7118,
+   "z": -5650,
+   "r": 50,
+   "src": "w1136615346"
+  },
+  {
+   "id": "pulse-hospital",
+   "name": "Pulse Hospital",
+   "te": "పల్స్ హాస్పిటల్",
+   "kind": "hospital",
+   "x": 6924.9,
+   "z": -5765.2,
+   "r": 40,
+   "src": "n6512526669"
+  },
+  {
+   "id": "idpl-high-school",
+   "name": "IDPL High School",
+   "te": "ఐడీపీఎల్ హైస్కూల్",
+   "kind": "school",
+   "x": 7402.6,
+   "z": -5265.7,
+   "r": 60,
+   "src": "w1082252972"
+  },
+  {
+   "id": "netaji-school",
+   "name": "Netaji High School",
+   "te": "నేతాజీ హైస్కూల్",
+   "kind": "school",
+   "x": 8149.1,
+   "z": -6056.2,
+   "r": 40,
+   "src": "n7465741954"
+  },
+  {
+   "id": "exhibition-grounds",
+   "name": "IDPL Exhibition Grounds",
+   "te": "ఐడీపీఎల్ ఎగ్జిబిషన్ గ్రౌండ్స్",
+   "kind": "park",
+   "x": 7030,
+   "z": -5500,
+   "r": 70,
+   "src": "w1257374561"
+  }
+ ]
+}
