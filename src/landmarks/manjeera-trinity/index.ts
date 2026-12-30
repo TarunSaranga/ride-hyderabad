@@ -44,7 +44,7 @@ function tower(m: Mesher, ctx: Ctx, fine: boolean) {
   const other = [[1, 2.6], [10, 11.6], [19, 20.6], [28, 29.6], [37, 38.6], [46, 47.6], [55, 56.6], [64, 65.6], [73, 74.6], [83, 84.6]] as [number, number][]
   side(m, 'n', N - .6, () => { m.push().move(-86, 0, 0); m.look(ROCK).box(43.4, base, -1, 86.8, FOOT - base, 3.4, 'nb'); grid(m, other, 1, 84.6, fine, 81); m.pop() }); side(m, 'e', BACK, () => { m.push().move(-71.5, 0, 0); m.look(ROCK).box(29, base, -1, 58, FOOT - base, 3, 'nb'); grid(m, [[1, 2.6], [10, 11.6], [19, 20.6], [28, 29.6], [37, 38.6], [46, 47.6], [55, 56.6]], 1, 56.6, fine, 91); m.pop() })
   // Roof of the grid, crown, flat roof that stands out.
-  m.look({ tex: TEX.concrete, col: 0x9c988f, rough: .9, age: .5 }).cap(rect(N, 0, S, BACK), CROWN); const deck = [rect(N, 1.4, -50, BACK), rect(-50, 1.4, S - 1.4, BACK)]; for (const p of deck) m.cap(p, FOOT - .05)
+  m.look({ tex: TEX.concrete, col: 0x9c988f, rough: .9, age: .5 }).cap(rect(N, 0, S, BACK), CROWN - .06); const deck = [rect(N, 1.4, -50, BACK), rect(-50, 1.4, S - 1.4, BACK)]; for (const p of deck) m.cap(p, FOOT - .05)
   for (const [s, plane, x0, x1] of [['w', -2, 17, 50], ['s', S + 1.4, 29, 83], ['n', N - 3, -83, -2], ['e', -83, S + 1.4, N - 3]] as const) side(m, s, plane, () => { grey(m, 101 + x1).quad([x0, CROWN, 0], [x1, CROWN, 0], [x1, TOP, 0], [x0, TOP, 0], 0, 0, Math.round((x1 - x0) / 1.4), floors(CROWN, TOP)) })
   const roof = rect(N + 1, 1, S - 1.8, BACK - 1); m.look({ ...GREY, col: 0x666b70 }).prism(roof, TOP, TOP + .7); m.cap(roof, TOP, false); m.look({ tex: TEX.plaster_clean, col: 0xc9c4b6, rough: .85, age: .5 }).prism(rect(-30, -20, -52, -50), TOP + .7, TOP + 4.2)
 }

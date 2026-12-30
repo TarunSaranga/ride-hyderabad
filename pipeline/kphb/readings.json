@@ -1,8 +1,491 @@
 {
- "_": "gone: what trace.py took for a house: the end of KPHB Colony station's western foot bridge.",
- "buildings": {},
+ "_": [
+  "gone: what trace.py took for houses: the end of KPHB Colony station's western foot bridge, the south end of Lulu Mall, the south end of Manjeera Majestic (all three are models).",
+  "Fronts read by eye on Mapillary's street photos of 2018 to 2026 (CC BY-SA 4.0, looked at only), each put on its house by pipeline/section/photos.py, only where the place of the photo is sure (fit .08 or more): use, style and the nearest paint of the building kit; lv only where every storey could be counted. guess: a house photographed years ago looks today as it did then."
+ ],
+ "buildings": {
+  "vdf4266df17": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v491b92edea": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 6,
+   "lv": 4
+  },
+  "v6d7487a9bc": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w343688241": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w343688239": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w343690915": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7
+  },
+  "w343690914": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7
+  },
+  "w343680519": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 7
+  },
+  "w341123373": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 4
+  },
+  "s138x-7578": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w343687698": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w343688106": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 6
+  },
+  "w343687725": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w343687724": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 4
+  },
+  "s579x-6282": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w341121597": {
+   "use": "shop",
+   "style": "office_small",
+   "col": 2
+  },
+  "w341110129": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w417179722": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w341121871": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w340062016": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 6
+  },
+  "w340061738": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 6
+  },
+  "w340061735": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7
+  },
+  "v1e45f94441": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "bands",
+   "col": 0,
+   "name": "J. B. Shashi Arcade"
+  },
+  "w340058038": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 1,
+   "lv": 5
+  },
+  "w340058096": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "s880x-5520": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7
+  },
+  "w343679953": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w343679954": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w340058374": {
+   "use": "school",
+   "style": "institute",
+   "col": 2
+  },
+  "w854212872": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w343600324": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w251804751": {
+   "use": "hospital",
+   "style": "hospital",
+   "col": 0,
+   "lv": 5
+  },
+  "w251804591": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 5,
+   "name": "Anu Plaza"
+  },
+  "w341190344": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w341190351": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 0
+  },
+  "w341190341": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w341190338": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w341186459": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w341186457": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 5
+  },
+  "w341182546": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w341186513": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w341185727": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w341189877": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 1
+  },
+  "w1382230892": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 5
+  },
+  "w341191145": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 4
+  },
+  "w341191262": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7
+  },
+  "w341372464": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w355678176": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 4
+  },
+  "w355678305": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5,
+   "lv": 4
+  },
+  "w680394487": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 0
+  },
+  "w341192658": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 1
+  },
+  "s1599x-6406": {
+   "use": "shop",
+   "style": "it_glass_blue",
+   "col": 2
+  },
+  "s1618x-6400": {
+   "use": "shop",
+   "style": "it_acp_ribbon",
+   "look": "squares",
+   "col": 0
+  },
+  "w343428714": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w341191875": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w343894093": {
+   "use": "hospital",
+   "style": "hospital",
+   "col": 0,
+   "name": "Endoviz Hospital"
+  },
+  "w343428713": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 5
+  },
+  "w596477529": {
+   "use": "hospital",
+   "style": "hospital",
+   "col": 0,
+   "name": "Avis Hospitals"
+  },
+  "w343435592": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w343434569": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w343427342": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 0
+  },
+  "s1695x-7269": {
+   "use": "house",
+   "style": "villa",
+   "col": 0
+  },
+  "w355912417": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w616517295": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w343442084": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 6
+  },
+  "v8a48a84e15": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w355912878": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w343427471": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 5
+  },
+  "s1729x-7373": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w343427475": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 1
+  },
+  "w343435837": {
+   "use": "hotel",
+   "style": "hospital",
+   "col": 0,
+   "name": "Hotel Swagath Residency"
+  },
+  "w343435838": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w343450360": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w343449252": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w343449259": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w343449258": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w343458724": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w343448566": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s1893x-6052": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w343457037": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w343447118": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w343447117": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w343447637": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 6
+  },
+  "w343445885": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7
+  },
+  "w343456734": {
+   "use": "shop",
+   "style": "office_small",
+   "look": "clad",
+   "col": 1
+  },
+  "w343607128": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  }
+ },
  "gone": [
-  "s1911x-6185",
-  "s1050x-5714"
+  "s1050x-5714",
+  "s1114x-5916",
+  "s1911x-6185"
  ]
 }

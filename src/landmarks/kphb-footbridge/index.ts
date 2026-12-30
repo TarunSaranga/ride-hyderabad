@@ -23,7 +23,7 @@ function shaft(m: Mesher, c: number, wa: number, wc: number, y0: number, y1: num
 }
 function deck(m: Mesher, y: number, far: boolean) {
   const n = NORTH + T, s = SOUTH - T, L = s - n, mid = (n + s) / 2, k = Math.round(L / 2.6); m.look(FLOORS).box(0, y - .2, mid, HALF * 2, .2, L, 'ns'); m.look(SHEET).box(0, y + HIGH, mid, HALF * 2 + .3, .08, L, 'ns')
-  for (const e of [-HALF, HALF]) { m.look(STEEL).box(e, y - .62, mid, .18, .62, L, 'ns').box(e, y + HIGH - .2, mid, .16, .2, L, 'ns'); if (far) { m.look({ ...STEEL, col: 0x68717a }); m.box(e, y + .1, mid, .05, 1, L, 'nstb') }
+  for (const e of [-HALF, HALF]) { m.look(STEEL).box(e, y - .62, mid, .18, .6, L, 'ns').box(e, y + HIGH - .2, mid, .16, .2, L, 'ns'); if (far) { m.look({ ...STEEL, col: 0x68717a }); m.box(e, y + .1, mid, .05, 1, L, 'nstb') }
     for (let i = 0; i <= k; i += far ? 3 : 1) { const z = n + L * i / k; m.look(STEEL).box(e, y, z, .12, HIGH, .12, 'tb'); if (!far && i < k) m.bar([e, y + (i % 2 ? HIGH - .15 : .1), z], [e, y + (i % 2 ? .1 : HIGH - .15), n + L * (i + 1) / k], .055, .055, 4) }
     if (!far) { const x = e * .93; m.look({ tex: PATTERN.bars, pitch: .13, fill: .2, col: 0x59636c, rough: .5, metal: .4 }, BUCKET.CUT).quad([x, y + .1, n], [x, y + .1, s], [x, y + 1.15, s], [x, y + 1.15, n], 0, 0, L, 1.05); m.look(STEEL).bar([x, y + 1.17, n], [x, y + 1.17, s], .03, .03, 5) } }
   if (!far) { m.look({ col: 0xfff3dc, glow: .9, age: 0 }); for (let i = 1; i < k; i += 3) m.box(0, y + HIGH - .06, n + L * i / k, .12, .05, 1.2, 't') }
