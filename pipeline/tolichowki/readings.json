@@ -1,0 +1,785 @@
+{
+"_": "gone: outlines of the police command centre, the Jagannath Temple and a small roof in its yard, which are models of their own (src/landmarks); a mapped outline over the temple's yard. outlines: the curved main house of the Film Nagar Cultural Center, by hand from the open height map of 2023 (+-2 m), without its north end, which belongs to the model of the temple. | buildings: kind of front, colour (nearest of the kit's) and storeys, read by eye on fronts cut out of Mapillary's street photos (CC BY-SA 4.0, looked at only) by pipeline/section/photos.py, mostly of June and July 2020, some of December 2019, 2024 and 2025; storeys only where all of them were in the picture.",
+"buildings": {
+"s-fncc": {
+"lv": 5,
+"h": 17.5,
+"use": "hall",
+"style": "office_small",
+"name": "Film Nagar Cultural Center"
+},
+"v6433032980": {
+"use": "office",
+"style": "office_small",
+"name": ""
+},
+"s3176x4115": {
+"use": "office",
+"style": "office_small",
+"col": 0,
+"look": "bands",
+"lv": 6
+},
+"s3204x4146": {
+"use": "hospital",
+"style": "office_small",
+"col": 2
+},
+"w357384350": {
+"use": "shop",
+"style": "office_small",
+"col": 0,
+"look": "bands",
+"lv": 5
+},
+"s3254x4098": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0
+},
+"s3282x4133": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "clad"
+},
+"w356543135": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "clad"
+},
+"v88367367d4": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0
+},
+"w356543055": {
+"use": "shop",
+"style": "office_small",
+"col": 0,
+"look": "bands",
+"lv": 5
+},
+"w356543182": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 3,
+"lv": 3
+},
+"w356543283": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"lv": 4
+},
+"w356543382": {
+"use": "shop",
+"style": "office_small",
+"col": 6,
+"look": "bands"
+},
+"w356543406": {
+"use": "shop",
+"style": "office_small",
+"col": 0,
+"look": "clad",
+"lv": 4
+},
+"w357181387": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 7,
+"look": "shop_paint"
+},
+"w357181304": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 7,
+"look": "shop_paint"
+},
+"w357384525": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 5,
+"lv": 4
+},
+"w358001931": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 3
+},
+"w358002040": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 3
+},
+"s2829x3817": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 4,
+"lv": 5
+},
+"s3001x4005": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint",
+"lv": 4
+},
+"s3080x3946": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 3
+},
+"s3115x4045": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0,
+"look": "shop_paint"
+},
+"s3307x4148": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint",
+"lv": 5
+},
+"s3382x4179": {
+"use": "shop",
+"style": "office_small",
+"col": 2,
+"look": "clad"
+},
+"s3613x4442": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 6,
+"look": "shop_paint"
+},
+"s3677x4516": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 6,
+"look": "shop_paint"
+},
+"s3764x4344": {
+"use": "school",
+"style": "office_small",
+"col": 0,
+"look": "clad",
+"lv": 5
+},
+"v233c295adc": {
+"use": "office",
+"style": "institute",
+"col": 0
+},
+"s3974x4470": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "bands"
+},
+"v07597d9a60": {
+"use": "shop",
+"style": "office_small",
+"col": 7,
+"look": "clad",
+"lv": 2
+},
+"v3445ebead2": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint",
+"lv": 4
+},
+"v516fe5959d": {
+"use": "shop",
+"style": "office_small",
+"col": 3,
+"look": "clad"
+},
+"v5c6a632b75": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 5
+},
+"v6e78e5dad5": {
+"use": "shop",
+"style": "office_small",
+"col": 5,
+"look": "clad",
+"lv": 2
+},
+"w357131292": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "clad"
+},
+"v828c8b797c": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0
+},
+"vc513951eb7": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "clad"
+},
+"vfd74e45748": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint"
+},
+"veb830fc587": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint"
+},
+"vffae193cde": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 2
+},
+"ve64e89a660": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0
+},
+"w186438288": {
+"use": "shop",
+"style": "office_small",
+"col": 4,
+"look": "bands"
+},
+"w356542857": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint",
+"lv": 5
+},
+"w356542871": {
+"use": "shop",
+"style": "office_small",
+"col": 7,
+"look": "clad",
+"lv": 5
+},
+"w356542940": {
+"use": "shop",
+"style": "office_small",
+"col": 0,
+"look": "bands",
+"lv": 5
+},
+"w356542955": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 5
+},
+"w356543008": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0
+},
+"w356543305": {
+"use": "school",
+"style": "institute",
+"col": 0,
+"lv": 4
+},
+"w356543317": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "bands"
+},
+"w356543421": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 3
+},
+"w357130978": {
+"use": "shop",
+"style": "office_small",
+"col": 5,
+"look": "clad"
+},
+"w357130982": {
+"use": "shop",
+"style": "office_small",
+"col": 0,
+"look": "clad"
+},
+"w357131181": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "clad"
+},
+"w357181319": {
+"use": "shop",
+"style": "office_small",
+"col": 4,
+"look": "bands"
+},
+"w357349539": {
+"use": "shop",
+"style": "office_small",
+"col": 3,
+"look": "clad",
+"lv": 5
+},
+"w357349547": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint"
+},
+"w357349634": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "clad"
+},
+"w357349882": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 3
+},
+"w357350023": {
+"use": "shop",
+"style": "office_small",
+"col": 2,
+"look": "clad",
+"lv": 4
+},
+"w357383826": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 4,
+"lv": 4
+},
+"w357384828": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0,
+"lv": 3
+},
+"w357384901": {
+"use": "apartments",
+"style": "apt_balcony",
+"col": 0,
+"lv": 5
+},
+"w357415605": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 2
+},
+"w357415639": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1
+},
+"w357415651": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1
+},
+"w357415885": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint",
+"lv": 3
+},
+"w357439356": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint"
+},
+"w357439595": {
+"use": "shop",
+"style": "office_small",
+"col": 0,
+"look": "bands"
+},
+"w357439674": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "clad",
+"lv": 6
+},
+"w357602047": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 6
+},
+"w357602214": {
+"use": "hospital",
+"style": "office_small",
+"col": 5,
+"look": "clad"
+},
+"w357602241": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0
+},
+"w357998284": {
+"use": "shop",
+"style": "office_small",
+"col": 6,
+"look": "bands",
+"lv": 5
+},
+"w357998405": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0,
+"look": "shop_paint",
+"lv": 3
+},
+"w357998465": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 2,
+"look": "shop_paint",
+"lv": 6
+},
+"w357998497": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0
+},
+"w357998505": {
+"use": "shop",
+"style": "office_small",
+"col": 3,
+"look": "bands",
+"lv": 5
+},
+"w357998570": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 2,
+"lv": 5
+},
+"w357998597": {
+"use": "hospital",
+"style": "office_small",
+"col": 3,
+"look": "bands",
+"lv": 4
+},
+"w357998653": {
+"use": "shop",
+"style": "office_small",
+"col": 5,
+"look": "clad",
+"lv": 2
+},
+"w357998683": {
+"use": "shop",
+"style": "office_small",
+"col": 7,
+"look": "clad",
+"lv": 5
+},
+"w357998713": {
+"use": "shop",
+"style": "office_small",
+"col": 3,
+"look": "bands",
+"lv": 4
+},
+"w357998718": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint"
+},
+"w357998757": {
+"use": "hospital",
+"style": "office_small",
+"col": 5,
+"look": "clad"
+},
+"w358001832": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0
+},
+"w361538212": {
+"use": "office",
+"style": "it_acp_ribbon",
+"col": 0,
+"look": "squares",
+"lv": 4
+},
+"w358001938": {
+"use": "office",
+"style": "it_acp_ribbon",
+"col": 0,
+"look": "squares",
+"lv": 3
+},
+"w358002108": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1
+},
+"w358033054": {
+"use": "shop",
+"style": "office_small",
+"col": 2,
+"look": "clad",
+"lv": 6
+},
+"w764576496": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 2
+},
+"w782385843": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0
+},
+"w942538631": {
+"use": "office",
+"style": "it_glass_blue",
+"col": 2,
+"lv": 5
+},
+"s5138x2835": {
+"use": "apartments",
+"style": "apt_balcony",
+"col": 6
+},
+"v21c438ca7f": {
+"use": "hospital",
+"style": "office_small",
+"col": 6,
+"look": "bands"
+},
+"w357149533": {
+"use": "shop",
+"style": "office_small",
+"col": 4,
+"look": "clad"
+},
+"w357149569": {
+"use": "shop",
+"style": "office_small",
+"col": 0,
+"look": "clad"
+},
+"v98ef540cd7": {
+"use": "shop",
+"style": "office_small",
+"col": 4,
+"look": "clad"
+},
+"w357149718": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "clad"
+},
+"w357149513": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "clad"
+},
+"w357149369": {
+"use": "shop",
+"style": "office_small",
+"col": 3,
+"look": "clad"
+},
+"s4200x4597": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint"
+},
+"w357131119": {
+"use": "shop",
+"style": "office_small",
+"col": 7,
+"look": "clad"
+},
+"w357131269": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 4
+},
+"r5374263": {
+"use": "apartments",
+"style": "apt_balcony",
+"col": 6,
+"name": "Mughal Residency"
+},
+"w357415716": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint"
+},
+"v8f24976c19": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint"
+},
+"w357415599": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 2
+},
+"v0d82852225": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 2
+},
+"w357973358": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 0
+},
+"s3566x4403": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 4
+},
+"v96233f1f79": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 1,
+"look": "shop_paint"
+},
+"w357415658": {
+"use": "shop",
+"style": "office_small",
+"col": 4,
+"look": "bands"
+},
+"s3490x4380": {
+"use": "shop",
+"style": "office_small",
+"col": 7,
+"look": "clad"
+},
+"v6e2c75e8ba": {
+"use": "shop",
+"style": "office_small",
+"col": 1,
+"look": "bands"
+},
+"vf7d2ca810b": {
+"use": "shop",
+"style": "mixed_shop",
+"col": 5
+},
+"va9d00e441c": {
+"use": "school",
+"style": "institute",
+"col": 2
+},
+"v09c9d09c07": {
+"use": "school",
+"style": "institute",
+"col": 2
+}
+},
+"outlines": {
+"s-fncc": [
+[
+2838.5,
+2534.5
+],
+[
+2851,
+2533
+],
+[
+2849.5,
+2553
+],
+[
+2854,
+2560.5
+],
+[
+2862,
+2566.5
+],
+[
+2874,
+2567.5
+],
+[
+2880,
+2562
+],
+[
+2886,
+2546
+],
+[
+2888,
+2541.5
+],
+[
+2899.5,
+2545.5
+],
+[
+2893.5,
+2566
+],
+[
+2884.5,
+2577
+],
+[
+2876,
+2581.5
+],
+[
+2856,
+2580
+],
+[
+2846,
+2573
+],
+[
+2838.5,
+2562
+],
+[
+2836,
+2550
+]
+]
+},
+"gone": [
+"s4737x2576",
+"s4581x2526",
+"va5d02a1212",
+"va1c8095d3e"
+]
+}
