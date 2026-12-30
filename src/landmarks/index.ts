@@ -6,6 +6,9 @@ import type { Solids } from '../core/solids'
 import { HAND, trim } from './hand'
 import { LIMIT, covers, next, owed as owes, plan, rises, spot, type Eye, type Spot } from './plan'
 import { Massings } from './massing'
+import { census, lotsOf, within, type Bundle } from './census.ts'
+import { SIGHT } from './plan.ts'
+import type { MeshoptSimplifier } from 'meshoptimizer'
 import { veil } from '../core/veil.ts'
 /**
  * A hand-modelled place. Lives in src/landmarks/<id>/index.ts as the default export and is picked up by itself.
@@ -28,7 +31,7 @@ export interface Landmark {
 }
 export type Part = (m: Mesher, ctx: Ctx, y: number) => void
 const found = import.meta.glob<{ default: Landmark; /** several places from one folder, each loaded for itself, instead of the default */ each?: Landmark[] }>('./*/index.ts')
-interface Live { l: Landmark; /** near(), then its parts; the same for close */ pieces: Part[]; more: Part[]; y: number; far: Group; near: Group | null; close: Group | null; level: number; busy: boolean; ms: number; tris: [number, number, number]; /** plan.ts */ cells: number[]; tall: number }
+interface Live { l: Landmark; /** near(), then its parts; the same for close */ pieces: Part[]; more: Part[]; y: number; far: Group; near: Group | null; close: Group | null; level: number; busy: boolean; ms: number; tris: [number, number, number]; /** plan.ts */ cells: number[]; tall: number; /** the massings its far view is one of */ m: Massings | null }
 const all: Live[] = []
 const group = (ctx: Ctx, l: Landmark, y: number, f: (m: Mesher) => void, name: string, shadow: number) => { const m = new Mesher(); f(m); return grouped(ctx, l, y, m, name, shadow) }
 const grouped = (ctx: Ctx, l: Landmark, y: number, m: Mesher, name: string, shadow: number) => {
@@ -46,11 +49,11 @@ const slowly = async (ctx: Ctx, v: Live, pieces: Part[], name: string, ready = a
  * One place at a time, the best to see first, and a limit on the triangles of all places together, 400,000 at quality 2 (plan.ts); the massings of all places are drawn together (massing.ts). ?lmplan=470 sets
  * another limit, in thousands; ?lmplan=0 is the way back: everything within its reach stands, each place for itself.
  */
-const spots: Spot[] = [], live = new Map<Spot, Live>(), eye: Eye = { x: 0, z: 0, dx: 0, dz: -1, half: 0.9, vx: 0, vz: 0 }; let building = false, sum = 0, most = 0, massings: Massings | null = null
+const spots: Spot[] = [], live = new Map<Spot, Live>(), eye: Eye = { x: 0, z: 0, dx: 0, dz: -1, half: 0.9, vx: 0, vz: 0 }; let building = false, sum = 0, most = 0
 /** What was built goes to the GPU mesh by mesh, a frame for each: one place is up to 4 MB, the most for one mesh. */
 const upload = async (g: Group) => { for (const k of g.children) { await running.engine?.prepare(k); await frame() } }
 const steer = (dt: number, ctx: Ctx) => {
-  const p = ctx.player, C = ctx.camera, ride = riding(), E = running.engine, show = (v: Live, on: boolean, step = 0) => { massings!.show(v.far, on, step) }; if (!spots.length) for (const v of all) { const s = spot(v.l.id, v.l.at[0], v.l.at[1], v.l.r, v.l.reach, v.l.closeReach, v.more.length > 0, v.tris[0], v.cells, v.tall); if (massings!.changes(v.far)) s.form = k => massings!.form(v.far, k); spots.push(s); live.set(s, v) }
+  const p = ctx.player, C = ctx.camera, ride = riding(), E = running.engine, show = (v: Live, on: boolean, step = 0) => { v.m!.show(v.far, on, step) }
   if (!ride || ctx.frame % 8 === 0) {
     for (const s of spots) { const v = live.get(s)!; s.level = v.close ? 2 : v.near ? 1 : 0 }
     const M = C.matrixWorld.elements, l = Math.hypot(M[8], M[10]) || 1, q = ctx.quality.level; eye.x = p.x; eye.z = p.z; eye.dx = -M[8] / l; eye.dz = -M[10] / l; eye.half = Math.atan(Math.tan(C.fov * Math.PI / 360) * C.aspect); eye.vx = p.vx; eye.vz = p.vz
@@ -83,23 +86,42 @@ const extra = async (ctx: Ctx, v: Live) => { if (!v.l.extra) return; const g = a
 const FIRST = 60; let owed = false
 const drop = (ctx: Ctx, g: Group | null) => { if (!g) return; ctx.scene.remove(g); g.traverse(o => (o as Mesh).geometry?.dispose()) }
 const firm = (ctx: Ctx, l: Landmark, y: number) => { ctx.solids.begin('lm:' + l.id); try { l.solids?.(ctx.solids, ctx, y) } finally { ctx.solids.end() } }
+interface Lot extends Bundle { paths: string[]; come: Promise<void> | null; /** somebody waits for it */ hurry: boolean }
+const folder = (p: string) => p.split('/').at(-2)!
+const lots: Lot[] = []; let thin: typeof MeshoptSimplifier | null = null
+/** Nothing is shown beyond SIGHT. So many metres before that a place is loaded: at 160 km/h 22 seconds. */
+const EARLY = 1000
+/** Loads the landmarks of all areas that have one within `reach` metres. What has come stays. */
+const come = async (ctx: Ctx, reach: number, hurry: boolean) => {
+  const p = ctx.player, near = lots.filter(q => within(q, p.x, p.z, reach)); if (hurry) for (const q of near) q.hurry = true
+  await Promise.all(near.map(q => q.come ??= bring(ctx, q)))
+}
+async function bring(ctx: Ctx, q: Lot) {
+  const ride = riding(), mine: Live[] = [], far: Group[] = [], mods = q.paths.map(p => found[p]().catch(e => { console.error(`[landmark ${p.split('/').at(-2)}]`, e); return null })); let end = performance.now() + SLICE
+  const pause = async () => { if (ride && !q.hurry && performance.now() > end) { await frame(); end = performance.now() + SLICE } }
+  for (const [k, p] of q.paths.entries()) {
+    const id = p.split('/').at(-2)!, mod = await mods[k]; if (!mod) continue
+    for (const l of mod.each ?? [mod.default]) { await pause(); try { const y = ctx.ground.base(l.at[0], l.at[1]), f = group(ctx, l, y, m => l.far(m, ctx, y), l.id + ':far', LAYER.SHADOW_FAR); ctx.scene.add(f.g); if (most) { f.g.visible = false; far.push(f.g) } firm(ctx, l, y); const parts = (f.g.children as Mesh[]).map(k => ({ pos: k.geometry.attributes.position.array, index: k.geometry.index!.array })), v: Live = { l, pieces: [l.near.bind(l), ...l.parts ?? []], more: [...l.close ? [l.close.bind(l)] : [], ...l.closeParts ?? []], y, far: f.g, near: null, close: null, level: 0, busy: false, ms: 0, tris: [f.tris, 0, 0], cells: most ? covers(parts, l.at[0], l.at[1]) : [], tall: rises(parts), m: null }; all.push(v); mine.push(v) } catch (e) { ctx.solids.end(); console.error(`[landmark ${l?.id ?? id}]`, e) } }
+  }
+  if (!most || !far.length) return; await pause()
+  const m = new Massings(ctx, far, thin); m.veil(ctx) // hidden until here, so nothing was sent to the GPU yet; the cable bridge finds its massing in the scene and paints it a moment after it was made
+  for (const v of mine) { v.m = m; const s = spot(v.l.id, v.l.at[0], v.l.at[1], v.l.r, v.l.reach, v.l.closeReach, v.more.length > 0, v.tris[0], v.cells, v.tall); if (m.changes(v.far)) s.form = k => m.form(v.far, k); if (ride) { s.out = true; m.show(v.far, false) } spots.push(s); live.set(s, v) }
+}
 /** The exact ground of an area has come (core/terrain.ts): from here on its places are built on that. The massing stays as it is, half of them within a few centimetres, all within a metre or so. */
 const settle = (ctx: Ctx, b: readonly number[]) => { for (const v of all) { const [x, z] = v.l.at; if (x < b[0] - v.l.r || x > b[2] + v.l.r || z < b[1] - v.l.r || z > b[3] + v.l.r || v.near) continue; v.y = ctx.ground.base(x, z); ctx.solids.remove('lm:' + v.l.id); try { firm(ctx, v.l, v.y) } catch (e) { console.error(`[landmark ${v.l.id}]`, e) } } }
 const sys: System = {
   name: 'landmarks', first: true,
   async init(ctx) {
     const flag = ctx.params.get('lmplan') ?? '400', far: Group[] = []; most = 1e3 * (+flag === 1 ? 400 : +flag || 0)
-    const want = (ctx.params.get('lm') ?? '').split(',').filter(Boolean)
-    for (const p of Object.keys(found)) {
-      const id = p.split('/').at(-2)!; if (want.length && !want.includes(id)) continue
-      let mod; try { mod = await found[p]() } catch (e) { console.error(`[landmark ${id}]`, e); continue }
-      for (const l of mod.each ?? [mod.default]) try { const y = ctx.ground.base(l.at[0], l.at[1]), f = group(ctx, l, y, m => l.far(m, ctx, y), l.id + ':far', LAYER.SHADOW_FAR); ctx.scene.add(f.g); if (most) { f.g.visible = false; far.push(f.g) } firm(ctx, l, y); const parts = (f.g.children as Mesh[]).map(k => ({ pos: k.geometry.attributes.position.array, index: k.geometry.index!.array })); all.push({ l, pieces: [l.near.bind(l), ...l.parts ?? []], more: [...l.close ? [l.close.bind(l)] : [], ...l.closeParts ?? []], y, far: f.g, near: null, close: null, level: 0, busy: false, ms: 0, tris: [f.tris, 0, 0], cells: most ? covers(parts, l.at[0], l.at[1]) : [], tall: rises(parts) }) } catch (e) { ctx.solids.end(); console.error(`[landmark ${l?.id ?? id}]`, e) }
-    }
-    ctx.ground.given.push(b => settle(ctx, b))
-    if (most) { const S = ctx.params.get('thin-far') === '0' ? null : await import('meshoptimizer').then(async m => { await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier }).catch(e => { console.warn('[landmarks] far places keep all their triangles', e); return null }); massings = new Massings(ctx, far, S); massings.veil(ctx) } // hidden until here, so nothing was sent to the GPU yet; the cable bridge finds its massing in the scene and paints it a moment after it was made
+    if (most) thin = ctx.params.get('thin-far') === '0' ? null : await import('meshoptimizer').then(async m => { await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier }).catch(e => { console.warn('[landmarks] far places keep all their triangles', e); return null })
+    const want = (ctx.params.get('lm') ?? '').split(',').filter(Boolean), c = await census(ctx.params), paths = Object.keys(found).filter(p => !want.length || want.includes(folder(p)))
+    lots.push(...lotsOf(paths.map(folder), c).map(q => ({ ...q, paths: q.folders.map(id => paths.find(p => folder(p) === id)!), come: null, hurry: false }))); ctx.ground.given.push(b => settle(ctx, b)); await come(ctx, SIGHT + EARLY, true)
   },
+  /** After a jump the picture must be complete before the ride goes on. On the way everything here is long done. */
+  async tile(_t, on, ctx) { if (on) await come(ctx, SIGHT, true) },
   update(dt, ctx) {
-    if (massings) return steer(dt, ctx)
+    if (ctx.frame % 30 === 0) void come(ctx, SIGHT + EARLY, false)
+    if (most) return steer(dt, ctx)
     const p = ctx.player, away = (v: Live) => Math.hypot(p.x - v.l.at[0], p.z - v.l.at[1]) - v.l.r; let work = false
     const lacks = !riding() && all.some(v => away(v) < Math.min(FIRST, v.l.closeReach ?? 120) && (!v.near || v.busy || v.more.length > 0 && !v.close)); if (running.engine && lacks !== owed) { owed = lacks; running.engine.pending += lacks ? 1 : -1 }
     for (const v of all) {
@@ -120,6 +142,6 @@ const sys: System = {
       if (v.near && v.l.update) try { v.l.update(dt, ctx) } catch (e) { if (ctx.frame % 600 === 0) console.error(`[landmark ${v.l.id}] update`, e) }
     }
   },
-  stats: () => Object.fromEntries([...spots.length ? [['planned', Math.round(sum)]] : [], ...all.flatMap(v => [[v.l.id + '.tris', v.near ? v.tris[1] + (v.close ? v.tris[2] : 0) : v.tris[0]], [v.l.id + '.buildMs', Math.round(v.ms)]])]),
+  stats: () => Object.fromEntries([['areas', lots.filter(q => q.come).length], ...spots.length ? [['planned', Math.round(sum)]] : [], ...all.flatMap(v => [[v.l.id + '.tris', v.near ? v.tris[1] + (v.close ? v.tris[2] : 0) : v.tris[0]], [v.l.id + '.buildMs', Math.round(v.ms)]])]),
 }
 export default sys

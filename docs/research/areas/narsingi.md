@@ -11,6 +11,8 @@ The Outer Ring Road with its ramps and service roads from the Financial District
 | Heights of buildings | Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), corrected as in HITEC City; 19 roofs by the laser |
 | Buildings on no map | 581 outlines traced from the height map (`traced.json`, 18 ha of roofs), 15 drawn by hand on Sentinel-2 pictures of 13 December 2026 (`towers.py`) |
 | Fronts, signs, kerbs, hedges, the cycle track's roof | KartaView (CC BY-SA 4.0), looked at only: drives 10069929 (October 2024), 2080658 and 2079814 (February 2020). No picture is in the repository |
+| Trees | crowns of Meta and WRI's canopy height map at 1 m, where the satellite picture of 2026 still shows green |
+| Bus stops | timetable of TGSRTC, February 2026 |
 | Floors of the high-rises | named one by one at the top of `pipeline/narsingi/towers.py` |
 
 ## What was measured, counted, estimated
@@ -30,7 +32,8 @@ The Outer Ring Road with its ramps and service roads from the Financial District
 - Fronts of the high-rises that no photograph shows (marked `guess` in `towers.json`), and the plan of the 15 outlines drawn by hand.
 - Sri Aditya Vantage: four shells under nets and cranes, as high as their shadows were on 13 December 2026.
 - Level of the Musi: three still pools at 511, 509 and 507 m above the sea, read from the height of its banks. The river is a line on the map; its width of 9 to 14 m is from the satellite picture.
-- Colours of houses in the villages, all shop names, and the Telugu spelling of names, which were written by sound.
+- Bare earth beside the roads without a footpath and posts with cables along them: drawn with the shares read in Manikonda and Yousufguda (`pipeline/section/edges.py`). Not along the Ring Road and its service roads, where photographs show hedges and grass (`edges.json`).
+- Colours of houses in the villages, the shop names but for 82 that open lists of places give, and the Telugu spelling of names, which were written by sound.
 
 ## Known faults
 - One road has no partner behind the border, at (-2230, 5122): Neknampur is not built yet. The same goes for the borders to Kokapet and the Financial District, where the Ring Road simply ends.
