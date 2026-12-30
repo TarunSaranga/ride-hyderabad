@@ -1,0 +1,293 @@
+{
+ "places": [
+  {
+   "id": "griet",
+   "name": "GRIET",
+   "te": "గ్రియెట్",
+   "kind": "school",
+   "x": -1722,
+   "z": -9213,
+   "r": 220,
+   "src": "w1043474630"
+  },
+  {
+   "id": "bvrit",
+   "name": "BVRIT Hyderabad College of Engineering for Women",
+   "te": "బీవీఆర్‌ఐటీ మహిళా ఇంజనీరింగ్ కాలేజ్",
+   "kind": "school",
+   "x": -1392,
+   "z": -9776,
+   "r": 70,
+   "src": "w355696636"
+  },
+  {
+   "id": "slg-hospitals",
+   "name": "SLG Hospitals",
+   "te": "ఎస్‌ఎల్‌జీ హాస్పిటల్స్",
+   "kind": "hospital",
+   "x": -2168,
+   "z": -9960,
+   "r": 60,
+   "src": "w946724653"
+  },
+  {
+   "id": "lotus-hospital-miyapur",
+   "name": "Lotus Hospital",
+   "te": "లోటస్ హాస్పిటల్",
+   "kind": "hospital",
+   "x": -2233,
+   "z": -7531,
+   "r": 35,
+   "src": "w1597428213"
+  },
+  {
+   "id": "kandi-kunta",
+   "name": "Kandi Kunta",
+   "te": "కండి కుంట",
+   "kind": "lake",
+   "x": -3387,
+   "z": -8675,
+   "r": 150,
+   "src": "w271680422"
+  },
+  {
+   "id": "achari-kunta",
+   "name": "Achari Kunta Lake",
+   "te": "ఆచారి కుంట",
+   "kind": "lake",
+   "x": -685,
+   "z": -8883,
+   "r": 50,
+   "src": "w1001141822"
+  },
+  {
+   "id": "rajiv-pond",
+   "name": "Rajivgandhi Nagar Pond",
+   "te": "రాజీవ్‌గాంధీ నగర్ చెరువు",
+   "kind": "lake",
+   "x": -1676,
+   "z": -10117,
+   "r": 120,
+   "src": "w1082288768"
+  },
+  {
+   "id": "miyapur-depot-1",
+   "name": "Miyapur 1 bus depot",
+   "te": "మియాపూర్-1 బస్ డిపో",
+   "kind": "bus",
+   "x": -2455,
+   "z": -8354,
+   "r": 70,
+   "src": "w1497374194"
+  },
+  {
+   "id": "miyapur-depot-2",
+   "name": "Miyapur 2 bus depot",
+   "te": "మియాపూర్-2 బస్ డిపో",
+   "kind": "bus",
+   "x": -2452,
+   "z": -8243,
+   "r": 60,
+   "src": "w1497374193"
+  },
+  {
+   "id": "bus-works",
+   "name": "TGSRTC bus body works",
+   "te": "టీజీఎస్‌ఆర్టీసీ బస్ బాడీ యూనిట్",
+   "kind": "culture",
+   "x": -2366,
+   "z": -8059,
+   "r": 90,
+   "src": "w265365148"
+  },
+  {
+   "id": "abhaya-anjaneya",
+   "name": "Sri Abhaya Anjaneya Swamy Temple",
+   "te": "శ్రీ అభయ ఆంజనేయ స్వామి దేవాలయం",
+   "kind": "temple",
+   "x": -1996,
+   "z": -7791,
+   "r": 20,
+   "src": "board on Mapillary 1716078445666029"
+  },
+  {
+   "id": "hmt-saibaba",
+   "name": "HMT Swarnapuri Sai Baba Temple",
+   "te": "సాయిబాబా ఆలయం",
+   "kind": "temple",
+   "x": -3950,
+   "z": -8618,
+   "r": 15,
+   "src": "w355610791"
+  },
+  {
+   "id": "bachupally-saibaba",
+   "name": "Sai Baba Temple",
+   "te": "సాయిబాబా ఆలయం",
+   "kind": "temple",
+   "x": -2478,
+   "z": -9314,
+   "r": 25,
+   "src": "w355657579"
+  },
+  {
+   "id": "ht-crossing",
+   "name": "High Tension Line Road crossing",
+   "te": "హై టెన్షన్ లైన్ రోడ్డు కూడలి",
+   "kind": "junction",
+   "x": -2203,
+   "z": -7520,
+   "r": 40,
+   "src": "crossing on the map"
+  },
+  {
+   "id": "jp-nagar-park",
+   "name": "JP Nagar Park",
+   "te": "జేపీ నగర్ పార్క్",
+   "kind": "park",
+   "x": -2655,
+   "z": -7485,
+   "r": 40,
+   "src": "w884663226"
+  },
+  {
+   "id": "mayuri-park",
+   "name": "Mayuri Nagar Park",
+   "te": "మయూరి నగర్ పార్క్",
+   "kind": "park",
+   "x": -753,
+   "z": -7826,
+   "r": 60,
+   "src": "w884648756"
+  },
+  {
+   "id": "sriven-mall",
+   "name": "Sriven Mall",
+   "te": "శ్రీవెన్ మాల్",
+   "kind": "mall",
+   "x": -2246,
+   "z": -7567,
+   "r": 40,
+   "src": "w1446756507"
+  },
+  {
+   "id": "dmart-nizampet",
+   "name": "D-Mart Nizampet",
+   "te": "డీ-మార్ట్ నిజాంపేట్",
+   "kind": "mall",
+   "x": -911,
+   "z": -9362,
+   "r": 35,
+   "src": "w1376727414"
+  },
+  {
+   "id": "vignan",
+   "name": "Vignan School",
+   "te": "విజ్ఞాన్ స్కూల్",
+   "kind": "school",
+   "x": -918,
+   "z": -8792,
+   "r": 110,
+   "src": "w332098758"
+  },
+  {
+   "id": "coca-cola",
+   "name": "Hindustan Coca-Cola plant",
+   "te": "హిందుస్తాన్ కోకా-కోలా",
+   "kind": "office",
+   "x": -3740,
+   "z": -9780,
+   "r": 90,
+   "src": "w355654811, name from the Overture places"
+  }
+ ],
+ "areas": [
+  {
+   "name": "Miyapur",
+   "te": "మియాపూర్",
+   "x": -2350,
+   "z": -7640
+  },
+  {
+   "name": "Mayuri Nagar",
+   "te": "మయూరి నగర్",
+   "x": -1250,
+   "z": -8330
+  },
+  {
+   "name": "HMT Swarnapuri Colony",
+   "te": "హెచ్‌ఎంటీ స్వర్ణపురి కాలనీ",
+   "x": -3680,
+   "z": -8560
+  },
+  {
+   "name": "JP Nagar",
+   "te": "జేపీ నగర్",
+   "x": -3000,
+   "z": -7600
+  },
+  {
+   "name": "Nizampet",
+   "te": "నిజాంపేట్",
+   "x": -1000,
+   "z": -9560
+  },
+  {
+   "name": "Bachupally",
+   "te": "బాచుపల్లి",
+   "x": -2480,
+   "z": -9700
+  },
+  {
+   "name": "Bachupally Industrial Area",
+   "te": "బాచుపల్లి పారిశ్రామిక వాడ",
+   "x": -3480,
+   "z": -9480
+  },
+  {
+   "name": "Nadigada Tanda",
+   "te": "నడిగడ్డ తండా",
+   "x": -1040,
+   "z": -7480
+  }
+ ],
+ "streets": {
+  "Bollaram Road": "బొల్లారం రోడ్డు",
+  "Bachupally Road": "బాచుపల్లి రోడ్డు",
+  "Nizampet Road": "నిజాంపేట్ రోడ్డు",
+  "High Tension Line Road": "హై టెన్షన్ లైన్ రోడ్డు",
+  "Miyapur - Janapriya West City Road": "మియాపూర్ - జనప్రియ వెస్ట్ సిటీ రోడ్డు",
+  "GRIET College Road": "గ్రియెట్ కాలేజ్ రోడ్డు",
+  "Mayuri Nagar Main Road": "మయూరి నగర్ మెయిన్ రోడ్డు",
+  "Dr. Reddy Colony Road": "డా. రెడ్డి కాలనీ రోడ్డు",
+  "KNR Green Valley Road": "కేఎన్‌ఆర్ గ్రీన్ వ్యాలీ రోడ్డు",
+  "HMT Swarnapuri Colony Main Road": "హెచ్‌ఎంటీ స్వర్ణపురి కాలనీ మెయిన్ రోడ్డు",
+  "SLG Road": "ఎస్‌ఎల్‌జీ రోడ్డు",
+  "Nadigada Tanda Road": "నడిగడ్డ తండా రోడ్డు",
+  "Sri Balaji Gulmohar Township Road": "శ్రీ బాలాజీ గుల్‌మొహర్ టౌన్‌షిప్ రోడ్డు",
+  "Maa Villas Road": "మా విల్లాస్ రోడ్డు",
+  "Vikas Road": "వికాస్ రోడ్డు",
+  "Satyam Heights Road": "సత్యం హైట్స్ రోడ్డు",
+  "Jaya Deepika Estates Road": "జయ దీపిక ఎస్టేట్స్ రోడ్డు",
+  "Jaya Deepika Estates Road No.1": "జయ దీపిక ఎస్టేట్స్ రోడ్ నం. 1",
+  "Vignan School Road": "విజ్ఞాన్ స్కూల్ రోడ్డు",
+  "Vignan School Main Road": "విజ్ఞాన్ స్కూల్ మెయిన్ రోడ్డు",
+  "Surya School Road": "సూర్య స్కూల్ రోడ్డు",
+  "Gulmohar Road": "గుల్‌మొహర్ రోడ్డు",
+  "College Road": "కాలేజ్ రోడ్డు",
+  "KNR Factory Road": "కేఎన్‌ఆర్ ఫ్యాక్టరీ రోడ్డు",
+  "Road No. 13": "రోడ్ నం. 13",
+  "Road No. 28B": "రోడ్ నం. 28బి",
+  "Road No. 2": "రోడ్ నం. 2",
+  "Road No. 7": "రోడ్ నం. 7",
+  "KTR Colony Road No. 5": "కేటీఆర్ కాలనీ రోడ్ నం. 5",
+  "KTR Colony Road No. 2": "కేటీఆర్ కాలనీ రోడ్ నం. 2",
+  "BK Enclave Road No. 1": "బీకే ఎన్‌క్లేవ్ రోడ్ నం. 1",
+  "Katla Road": "కట్ల రోడ్డు",
+  "NRI Road": "ఎన్‌ఆర్‌ఐ రోడ్డు",
+  "Market Road": "మార్కెట్ రోడ్డు",
+  "Mandapam Road": "మండపం రోడ్డు",
+  "Sri Vinayak Nagar Road": "శ్రీ వినాయక్ నగర్ రోడ్డు",
+  "JP Nagar Road": "జేపీ నగర్ రోడ్డు"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "dhivya-shakthi-gate",
+ "iouGate": false,
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Letters DHIVYA @ SHAKTHI on the front beam",
+   "value": 1,
+   "evidence": "counted",
+   "source": "Mapillary 1643726766722690, 19 July 2026, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Pergola of white beams with maroon slats, dark stone posts, two slanted blue ones, one upright blue one at the far end; guard room with a white roof",
+   "value": "as drawn",
+   "evidence": "counted",
+   "source": "Mapillary 1643726766722690, 19 July 2026, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Length along the road, height of the beam, height of the letters",
+   "value": [
+    15.9,
+    5.75,
+    0.62
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same picture, eye at 1.6 m, field of view 62 degrees, 9 m from the middle of the lane"
+  },
+  {
+   "what": "Place: over the way in that OpenStreetMap has here",
+   "value": [
+    -1626.9,
+    -8373.2
+   ],
+   "unit": "m",
+   "evidence": "estimated",
+   "source": "the same picture; +-2 m along the road"
+  },
+  {
+   "what": "Depth, back of the guard room",
+   "value": "3.4 m, plain",
+   "evidence": "guess"
+  }
+ ],
+ "unknown": [
+  "the second gate, if there is one"
+ ]
+}

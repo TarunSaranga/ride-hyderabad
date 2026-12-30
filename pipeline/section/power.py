@@ -2,7 +2,8 @@
 
 Run it after the first `bake`, then `bake from buildings` (it keeps plants, street furniture and traced houses off the feet of the towers: data/dossier/clear/<id>-power.json). Everything is OpenStreetMap's: power=line, power=tower,
 power=substation. A bend of a line without a tower of its own counts as one when the next tower is more than 60 m away. A tower belongs to the section it stands in, a stretch of wire to the section
-that has its first tower, or its second if nobody has drawn it yet. guess: which outline is a yard with gantries (one of more than 400 m2)."""
+that has its first tower, or its second if nobody has drawn it yet. guess: which outline is a yard with gantries (one of more than 400 m2).
+Lines that the map lacks and street photos show: "pylons" in pipeline/<id>/streets.json, a list of places [x, z] one after the other. Those with a size, {"p": [...], "k": .75}, are smaller ones that streets.py sets up."""
 import json, os, sys
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -12,15 +13,17 @@ from shapely import LineString, Point, Polygon, box
 import geo
 
 ROOT = Path(geo.ROOT); AREA = os.environ['HYD_AREA']; HOME = ROOT / f'src/landmarks/{AREA}-power'
-SIDE, FOOT = 2.7, .45      # half the distance of the feet, and their radius, as in power.ts
+SIDE, FOOT, SLIM = 2.7, .45, (.95, .3)      # half the distance of the feet, and their radius, as in power.ts; the same of a tower with a narrow foot
 
 
 def beside(lines, seen):
     """The map has towers in the middle of a lane, for its places are a few metres off and a lane's width is a guess. A tower with a foot on a road moves to the nearest place where all four stand
-    beside it (a lane may pass between them), at most 14 m, and into no house that it did not touch before. Needs the roads of the first bake."""
+    beside it (a lane may pass between them), at most 14 m, and into no house that it did not touch before. One in the divider of a road stays there if a narrow foot
+    has room within 3 m: street photos of High Tension Line Road in Miyapur show them so. Needs the roads of the first bake. -> {old place: new place}, places of the narrow ones"""
     f = Path(geo.WORLD, 'roads.json')
-    if not f.exists(): print('no roads yet: run it again after the bake'); return {}
-    road = shapely.union_all([LineString(np.array(e['pts'])[:, [0, 2]]).buffer(e['w'] / 2 + FOOT + .3) for e in json.loads(f.read_text())['edges'] if e['cls'] != 'foot' and len(e['pts']) > 1 and not e['bridge']])
+    if not f.exists(): print('no roads yet: run it again after the bake'); return {}, []
+    ways = [(LineString(np.array(e['pts'])[:, [0, 2]]), e['w'] / 2) for e in json.loads(f.read_text())['edges'] if e['cls'] != 'foot' and len(e['pts']) > 1 and not e['bridge']]
+    road, tight = (shapely.union_all([l.buffer(w + r) for l, w in ways]) for r in (FOOT + .3, SLIM[1] + .15)); slim = []
     house = shapely.union_all([Polygon(geo.way_xz(w)).buffer(FOOT) for w in geo.load_osm('buildings') if w['type'] == 'way' and len(w.get('geometry') or []) > 3]); out = {}
     for q in seen:
         l, i = next((l, i) for l in lines for i, p in enumerate(l['p']) if p == q); P = np.array(l['p']); u = P[i] - P[i - 1] if i else P[1] - P[0]; v = P[i + 1] - P[i] if i + 1 < len(P) else u
@@ -28,13 +31,18 @@ def beside(lines, seen):
         def cost(c): F = shapely.points([c + a * n * SIDE + b * d * SIDE for a in (-1, 1) for b in (-1, 1)]); return 10 * int(shapely.intersects(road, F).sum()) + int(shapely.intersects(house, F).sum())
         c0 = cost(np.array(q)); best = (c0, 0., q)
         if c0 < 10: continue
+        pair = [l for l, w in ways if l.distance(Point(q)) < w + 5]      # a divider: roads on both sides of the line
+        side = {np.sign(np.dot(n, np.subtract(l.interpolate(l.project(Point(q))).coords[0], q))) for l in pair}
+        narrow = next((c for r in np.arange(0, 3.1, .25) for w in (np.arange(0, 2 * np.pi, np.pi / 12) if r else (0,)) for c in [np.array(q) + r * np.array([np.cos(w), np.sin(w)])]
+                       if not shapely.intersects(tight, shapely.points([c + a * n * SLIM[0] + b * d * SLIM[0] for a in (-1, 1) for b in (-1, 1)])).any()), None) if len(side) > 1 else None
+        if narrow is not None: out[tuple(q)] = [round(float(e), 1) for e in narrow]; slim.append(out[tuple(q)]); print(f'  tower at {q[0]:.0f}, {q[1]:.0f} stands in the divider'); continue
         for r in np.arange(1, 14.5, .5):
             for w in np.arange(0, 2 * np.pi, np.pi / 12):
                 c = np.array(q) + r * np.array([np.cos(w), np.sin(w)]); k = max(cost(c), c0 % 10)
                 if k < best[0]: best = (k, r, [round(float(e), 1) for e in c])
             if best[0] <= c0 % 10: break
         out[tuple(q)] = best[2]; print(f'  tower at {q[0]:.0f}, {q[1]:.0f} stood on a road: {best[1]:.0f} m aside' + (', still on one' if best[0] >= 10 else ''))
-    return out
+    return out, slim
 
 
 def main():
@@ -58,6 +66,9 @@ def main():
             lines.append(dict(way=w['id'], kv=int(t.get('voltage', '132000').split(';')[0]) // 1000, from_=lo, p=[[round(float(v), 1) for v in q] for q in p[lo:hi]], towers=[i for i, m in enumerate(mine) if m], spans=spans))
         elif t.get('power') == 'substation' and len(p) > 3 and zone.contains(Polygon(p).centroid) and Polygon(p).area > 400:
             yards.append(dict(way=w['id'], name=t.get('name', ''), kv=int(t.get('voltage', '33000').split(';')[0]) // 1000, ring=[[round(float(v), 1) for v in q] for q in p[:-1]]))
+    f = ROOT / 'pipeline' / AREA / 'streets.json'
+    for n, p in enumerate(q for q in (json.loads(f.read_text()).get('pylons', []) if f.exists() else []) if isinstance(q, list)):
+        lines.append(dict(way=-1 - n, kv=132, from_=0, p=[[round(float(v), 1) for v in q] for q in p], towers=[i for i, q in enumerate(p) if zone.contains(Point(q))], spans=list(range(len(p) - 1))))
     # two lines that meet at one tower have it once
     seen = []
     for l in lines:
@@ -67,8 +78,10 @@ def main():
             if any(np.hypot(q[0] - s[0], q[1] - s[1]) < 1 for s in seen): continue
             seen.append(q); own.append(i)
         l['towers'] = own
-    move = beside(lines, seen)
-    for l in lines: l['p'] = [move.get(tuple(q), q) for q in l['p']]
+    move, slim = beside(lines, seen)
+    for l in lines:
+        l['p'] = [move.get(tuple(q), q) for q in l['p']]; narrow = [i for i in l['towers'] if l['p'][i - l['from']] in slim]
+        if narrow: l['slim'] = narrow
     seen = [move.get(tuple(q), q) for q in seen]
     HOME.mkdir(exist_ok=True); (HOME / 'lines.json').write_text(json.dumps(dict(lines=lines, yards=yards), separators=(',', ':')) + '\n')
     ring = lambda q, r: [[round(q[0] + a * r, 1), round(q[1] + b * r, 1)] for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]

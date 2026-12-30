@@ -98,6 +98,16 @@ B['w1376727414'] = dict(use='mall', style='mall', col=1, name='D-Mart'); B['w946
 B['w355676685'] = B['w355676692'] = B['r5311037'] = B['r5311038'] = B['w355676691'] = dict(use='school', style='institute', col=2); B['w355696636'] = dict(use='school', style='institute', col=2); B['vcc0c420f4f'] = dict(use='school', style='institute', col=0)      # guess: colours of the college blocks
 B['w1446745384'] = dict(use='apartments', style='apt_tower', col=1, name='Sky Heaven')
 
+# Works of the industrial estate along Coca Cola Road and other large flat roofs: long, plain, white, grey or blue on Sentinel-2 of 13 December 2026, companies by name in the map of places. Halls are one floor under sheet iron, laboratories and offices
+# have windows. guess: which is which, and all fronts, for no street photograph shows them
+hall = lambda col, ids: say(('industrial', 'tin_shed'), col, 1, ids)
+hall(1, 'w355654811 w355610737 w355610875 w355611399 w355611247 w355611411 w355610740 w355610897 w355611138 s-3662x-9433 s-3654x-9466 w355611486 w355610920 w355636355 s-3185x-9332 v1aa928f61e w355636352 s-3607x-9836 s-3637x-9729 v16303b1cf9 w355611526 w355635079 v14fdefe1e4 w355654741 s-3627x-9800 v00300012c7 w355891500'); hall(0, 'w355611366')
+work = ('office', 'office_small'); say(work, 1, None, 'w355611270 w355610993 w355610727 w355611064 w359150998 w355636309'); say(work, 4, None, 'w355654815 w355635543 w355611114 w355610868')
+# The depots and the works for bus bodies: six bays of sheds side by side on the satellite picture, cream blocks of two floors with flat roofs behind the wall on Mapillary 192581145930344 and 377295910259840, 4 September 2018
+hall(1, 'v82cccb2670 v0cff1eb211 v8bdd94ac7b v737ac5b8c2 ve9c35368e0 vd77ada45b3 v62f432fed6 v970a4fecf2'); say(('office', 'institute'), 2, 2, 's-2402x-8237 s-2422x-8341 ve31d67f905 s-2372x-8204 vb3730975fc'); say(('office', 'institute'), 0, 3, 'vb74ffd38ea v980165c92c'); say(work, 1, None, 'v6d97bab73a')
+# What models in src/landmarks stand for: canopies, temple with its shed, water tanks
+GONE += 'v2682abe69d w355726363 vc118c79c4c v489c33a916 s-3846x-8701 v0863358225 vf5c3a70d87 vb71afd49c5 s-3359x-8117 s-2700x-10236 v96108dd449'.split()
+
 # Shop boards: rough place, the words on it, Telugu (read where marked, else written by sound), kind, floor, metres wide, ground and letters, month
 BOARDS = [
     (-2166, -7516, 'HDFC Bank', 'హెచ్‌డీఎఫ్‌సీ బ్యాంక్', 'amenity=bank', 0, 9, 'blue white', '2025-06'), (-2135, -7533, 'Apollo Pharmacy', 'అపోలో ఫార్మసీ', 'amenity=pharmacy', 0, 5, 'teal white', '2025-06'),
@@ -110,7 +120,7 @@ BOARDS = [
     (-1009, -8210, 'Intellitots Preschool', 'ఇంటెల్లిటాట్స్ ప్రీస్కూల్', 'amenity=school', 0, 6, 'yellow blue', '2026-07'), (-539, -7602, 'Dental Clinic', 'డెంటల్ క్లినిక్', 'amenity=dentist', 0, 5, 'pink white', '2026-07'),
     (-541, -7604, 'MK Design Place', 'ఎంకే డిజైన్ ప్లేస్', 'shop=tailor', 1, 5, 'black white', '2026-07'), (-570, -7624, 'Andhra Home', 'ఆంధ్ర హోమ్', 'amenity=restaurant', 0, 6, 'yellow red', '2026-07'),
     (-1095, -7679, 'Nayan Marketing Plywood', 'నయన్ మార్కెటింగ్ ప్లైవుడ్', 'shop=hardware', 0, 7, 'white blue', '2026-07'), (-2806, -9350, 'Ambha Bhavani Hotel', 'అంబా భవానీ హోటల్', 'amenity=restaurant', 0, 8, 'yellow red', '2018-09'),
-    (-2850, -9268, 'Rocks Tiles', 'రాక్స్ టైల్స్', 'shop=hardware', 1, 14, 'black white', '2025-06'), (-2821, -8833, 'Car Wash', 'కార్ వాష్', 'shop=car_repair', 0, 5, 'white red', '2025-06')]
+    (-2850, -9268, 'Rocks Tiles', 'రాక్స్ టైల్స్', 'shop=hardware', 1, 14, 'black white', '2025-06'), (-2378, -8364, 'NEXA Service', 'నెక్సా సర్వీస్', 'shop=car_repair', 0, 12, 'black white', '2025-06'), (-2821, -8833, 'Car Wash', 'కార్ వాష్', 'shop=car_repair', 0, 5, 'white red', '2025-06')]
 
 
 def boards():
