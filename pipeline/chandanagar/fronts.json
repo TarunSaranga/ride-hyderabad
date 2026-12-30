@@ -1,0 +1,78 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). wall: colour in the reader's words, col and look the nearest paint of the building kit; seen: month of the newest photo; cuts: photos that showed the house. What a person read (readings.json) wins. struck: houses that a person took out, because their photos show something else; add ids by hand, they stay.",
+"struck": [
+"v14cf06bd28",
+"w355951362",
+"w355951560",
+"w355970046",
+"w356221172"
+],
+"buildings": {
+"g-5141_-5891": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "yellow",
+"seen": "2018-12",
+"cuts": 1,
+"col": 2
+},
+"g-5437_-6028": {
+"use": "apartments",
+"style": "apt_balcony",
+"wall": "white",
+"seen": "2019-01",
+"cuts": 1,
+"col": 6
+},
+"v5dcb71d454": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "pink and white",
+"seen": "2019-12",
+"cuts": 2,
+"col": 1,
+"look": "shop_paint"
+},
+"vf55799a810": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "gray",
+"seen": "2018-12",
+"cuts": 1,
+"col": 2,
+"look": "shop_paint"
+},
+"w355969968": {
+"use": "shop",
+"style": "mixed_shop",
+"seen": "2019-12",
+"cuts": 1
+},
+"w355988983": {
+"use": "office",
+"style": "office_small",
+"wall": "white",
+"seen": "2019-01",
+"cuts": 2,
+"col": 4
+},
+"w357362762": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "blue",
+"seen": "2019-12",
+"cuts": 1,
+"col": 6,
+"look": "shop_paint"
+},
+"w416991199": {
+"use": "shop",
+"style": "mixed_shop",
+"wall": "blue and white",
+"seen": "2019-12",
+"cuts": 1,
+"col": 1,
+"look": "shop_paint"
+}
+}
+}
