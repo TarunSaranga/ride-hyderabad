@@ -37,7 +37,7 @@ function windows(m: Mesher, f: number, low: number, x0: number, x1: number, z: n
 }
 /** The square block in the south. */
 function block(m: Mesher, ctx: Ctx, f: number, low: number, fine: boolean) {
-  const x0 = H - BLOCK, mid = (x0 + H) / 2; m.look({ tex: TEX.concrete, col: 0xa9a59c, rough: .9, age: .4 }).box(mid, f + SILL, -DEEP / 2, BLOCK, TOP - .9 - SILL, DEEP, 'nsewb')
+  edge(m, NW, SW, () => m.look({ tex: TEX.concrete, col: 0xa9a59c, rough: .9, age: .4 }).box(H - BLOCK / 2, f + SILL, -DEEP / 2, BLOCK, TOP - .9 - SILL, DEEP, 'nsewb'))
   for (const [a, b] of [[NW, SW], [SW, SE], [SE, NE]] as const) edge(m, a, b, w => {
     const west = a === NW, east = a === SE, l = west ? H - BLOCK : -w / 2, r = east ? -w / 2 + BLOCK : w / 2, c = (l + r) / 2; m.look(clad); panel(m, c, f + SILL, 0, r - l, TOP - SILL); m.look({ ...clad, col: 0x9a9184 }).box(c, f + TOP - .15, -.2, r - l, .2, .5, 'b'); m.look({ col: 0xb4b0a7, rough: .9 }).quad([r, f + TOP - .9, -.4], [l, f + TOP - .9, -.4], [l, f + TOP, -.4], [r, f + TOP, -.4])
     if (fine) { m.look({ col: 0x5f574d, rough: .8 }); for (let y = SILL + 1.1; y < TOP - .4; y += 1.1) panel(m, c, f + y, .02, r - l, .05); m.box(c, f + SILL - .12, .05, r - l, .24, .3, 'n') }

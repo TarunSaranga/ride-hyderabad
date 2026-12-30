@@ -1,0 +1,4 @@
+[
+  { "id": "nallagandla-lake", "name": "Nallagandla Lake", "te": "నల్లగండ్ల చెరువు", "kind": "lake", "x": -6838, "z": -3478, "r": 60, "src": "r13111438", "fact": "Only rain fills this lake. Its bed covers about 90 acres, with a marsh in the south-west that never dries." },
+  { "id": "life-sciences", "name": "School of Life Sciences", "te": "స్కూల్ ఆఫ్ లైఫ్ సైన్సెస్", "kind": "school", "x": -7214, "z": -1965, "r": 60, "src": "r11965602", "fact": "The University founded this school in 1977. It began with a master's course in biochemistry." }
+]
