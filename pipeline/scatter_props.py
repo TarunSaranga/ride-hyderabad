@@ -1,5 +1,6 @@
 """Street furniture: where every lamp, pole, sign, stall, wall and boulder stands. Writes public/world/scatter/props_<i>_<j>.json and
 props_names.json. Run: node tools/heavy.mjs cpu -- data/.venv/bin/python pipeline/scatter_props.py   (about a minute; same input, same result)
+Afterwards HYD_AREA=hitec data/.venv/bin/python pipeline/section/roadside_add.py puts down the huts under tarpaulins, the carts and the walls before empty plots (pipeline/hitec/edges.json).
 
 Exact, from OpenStreetMap (ODbL): traffic signals, bus stops, benches, power towers, gates, lift gates, letter box, cash machines, walls.
 Exact to a few metres, from positioned photographs (data/raw/photos/street/sources.json): see PHOTO below.
