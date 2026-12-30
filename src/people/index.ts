@@ -8,6 +8,7 @@ import { MOVER } from '../core/movers'
 import { joinCrowd } from '../core/join.ts'
 import cityData from './places.json'
 import { beds, cityWorld, type PlaceData } from './world'
+import { WAY } from './character.ts'
 import { ACT, Crowd, CLIP, CLIPS, GEAR, MAXP, SAY, SELLS, ST, VEH, type Rider } from './sim'
 import { THING } from './gear'
 import { Dolls, wraps, type Blow } from './limp'
@@ -64,6 +65,7 @@ function newLook(i: number, d: CrowdDraw) {
   for (let t = 0; t < 7; t++) { if (t === 6) seed = keep; mesh[i] = body(c.role[i], c.fem[i], ((seed >>> 7) % 1009) / 1009); const m = P.meshes[mesh[i]]; dress(pal, i * 64, c.role[i], !!c.fem[i], seed, m.id, m.palettes.length ? P.palettes[m.palettes[(seed >>> 13) % m.palettes.length]] : null); if (t === 6 || /guard|police|delivery|builder|sweeper/.test(m.id)) break
     let same = 0; for (let j = 0; j < c.max; j++) if (j !== i && c.st[j] && dressed[j] === c.serial[j] && (c.lead[j] === c.lead[i] || (c.x[j] - c.x[i]) ** 2 + (c.z[j] - c.z[i]) ** 2 < 50)) { const p = i * 64 + 8, q = j * 64 + 8; if (mesh[j] === mesh[i]) same++; if (pal[p + 3] === pal[q + 3] && Math.abs(pal[p] - pal[q]) + Math.abs(pal[p + 1] - pal[q + 1]) + Math.abs(pal[p + 2] - pal[q + 2]) < 40) same += 2 }
     if (same < best) { best = same; keep = seed } if (!same) break; seed = Math.imul(seed ^ 0x9e3779b9 + t, 0x85ebca6b) >>> 0 }
+  if (/heavy/.test(P.meshes[mesh[i]].id) && (c.way[i] === WAY.PLAIN || c.way[i] === WAY.SWAGGER || c.way[i] === WAY.EASY)) c.way[i] = WAY.HEAVY // the body decides here
   fitted(i, d, seed)
 }
 /** Box, size and steps that go with body mesh[i]. */
@@ -166,7 +168,7 @@ function speak(ctx: Ctx, c: Crowd, dt: number) {
   const p = ctx.player, o = talk.step(c, dt, { speed: R.speed, vehicle: p.mode === 'walk' ? 'walk' : p.vehicle, free: R.free }); if (!o) return; said++; speaker = o.i; until = c.time + Math.max(1.2, Math.min(5, 0.5 + o.line[3].length * 0.07)) // guess: 14 letters a second
   ctx.bus.emit('chat', { x: c.x[o.i], y: c.y[o.i] + 1.85 * c.tall[o.i], z: c.z[o.i], text: o.line[3], roman: o.line[4] || undefined, mean: o.line[5] }); c.look(o.i, R.x, R.z, 3, 1); if (o.line[2] === 'cycle') c.gesture(o.i, 2.4, R.x, R.z)
 }
-let rows: Quarrels | null = null
+let rows: Quarrels | null = null, cards: (() => void) | null = null
 const sys: System = {
   name: 'people', after: ['ground', 'props', 'traffic', 'bike'],
   async init(ctx) {
@@ -177,6 +179,7 @@ const sys: System = {
     { const g = await thePack(ctx); P = g.pack; things = g.things } table = clipTable(P); pivot = pivots(P); nose = noses(P)
     C = new Crowd(cityWorld(ctx, placeData, K.signal), { max: Math.min(MAXP, Math.round(ctx.quality.p.people * 1.35)), radius: RADIUS[ctx.quality.level], seed: 1 + Math.abs(parseInt(ctx.params.get('seed') ?? '1')) })
     const k = P.skels[0], T = table[0]; for (let c = 0; c < CLIPS; c++) { const q = k.clips[T[c]]; C.clipDur[c] = q.dur; C.clipSpeed[c] = q.speed; C.clipLoop[c] = q.loop ? 1 : 0; C.travel[c] = q.path ?? null }
+    if (ctx.params.get('who') === '1') { const m = await import('./who'); cards = m.who(ctx, C) }
     const lamp = await import('../props/lightgrid').then(m => m.lampLight, () => null)
     D = new (drawer(ctx))(ctx, P, 'people', { lamp, wounds: true }); D.start(); lend(D); S = new Spots(C, placeData, ctx.ground); await K.find(ctx, C)
     if (ctx.params.get('beasts') !== '0') { A = new Animals(C, ctx.quality.level === 0 ? 0.5 : 1); A.shore = placeData.shore; B = new BeastDraw(ctx, A, await read(ctx.assets, 'animals').catch(e => (console.warn('[people] plain animals:', e), null)), lamp) }
@@ -199,7 +202,7 @@ const sys: System = {
     }
     for (let i = 0; i < c.max; i++) if (c.st[i] && c.fadeTo[i]) ctx.movers.add(c.x[i], c.y[i], c.z[i], c.h[i], 0.2, 0.26, 1.72 * c.tall[i], c.vx[i], c.vz[i], MOVER.PERSON, 70, i)
     if (A) for (let i = 0; i < MAXA; i++) { const k = A.kind[i]; if ((k === BEAST.DOG || k === BEAST.COW) && A.fadeTo[i]) { const b = BODY[k]; ctx.movers.add(A.x[i], A.y[i], A.z[i], A.h[i], b[0], b[1], b[2], Math.sin(A.h[i]) * A.v[i], -Math.cos(A.h[i]) * A.v[i], MOVER.ANIMAL, b[3], 2000 + i) } }
-    const t1 = performance.now(); draw(ctx, dt); B?.draw(ctx); blood?.update(); const t2 = performance.now(); simMs = simMs * 0.95 + (t1 - t0) * 0.05; drawMs = drawMs * 0.95 + (t2 - t1) * 0.05
+    const t1 = performance.now(); draw(ctx, dt); B?.draw(ctx); blood?.update(); cards?.(); const t2 = performance.now(); simMs = simMs * 0.95 + (t1 - t0) * 0.05; drawMs = drawMs * 0.95 + (t2 - t1) * 0.05
   },
   stats: (): Record<string, number> => C && D ? { n: C.n, want: Math.round(C.wanted), simMs: +simMs.toFixed(3), drawMs: +drawMs.toFixed(3), draws: D.draws + (B?.d.draws ?? 0), tris: Math.round(D.tris + (B?.d.tris ?? 0)), animals: A?.n ?? 0, anchors: C.anchors.length, said, strips: C.net.strips.size, crossings: C.crossings, dodges: C.dodges, hits: C.hits } : { n: 0 },
 }

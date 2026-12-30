@@ -8,6 +8,8 @@ game uses them, which numbers are guesses, and how to connect to it.
 |---|---|
 | `sim.ts` | the people: states, groups, crossing, reactions, anchors. Pure, typed arrays, tested in node |
 | `net.ts`, `world.ts` | footpath strips and crossings from the surf raster and the road graph; the crowd's view of ground, solids and lights |
+| `character.ts` | who somebody is: traits, walk, errand, all from the person's seed. Pure |
+| `who.ts` | `?who=1`: cards over the people near by that show it |
 | `day.ts` | who is out at which hour (table of `street/people.md`), sizes of groups |
 | `spots.ts` | invented gathering places from the map (bus stops, gates, shops, stations, viewpoints, shelter under decks, sweepers) |
 | `links.ts` | the real things of other systems: stalls, booms, benches, shelters (`src/props/api`), lights and trains (`src/traffic/api`), marks of landmarks |
@@ -18,7 +20,7 @@ game uses them, which numbers are guesses, and how to connect to it.
 | `render.ts`, `index.ts`, `riders.ts` | GPU skinning, level of detail, shadows; the System; bodies for the riders of the traffic |
 | `gait.ts` | where in each walk the left foot is in front, so that the legs keep in step when somebody changes to another one |
 | `feet.ts`, `feet-shader.ts` | feet on slopes and kerbs, and feet near by that stay where they were put down: the numbers (tested in node), and the few lines of shader that use them |
-| `talk.ts`, `lines.json` | what they say (120 lines of `chatter.md`, made by `bake/lines.mjs`) |
+| `talk.ts`, `lines.json` | what they say (135 lines of `chatter.md`, made by `bake/lines.mjs`) |
 | `standin.ts` | plain figures, only when the pack cannot be read |
 
 ## Where things are
@@ -61,10 +63,30 @@ game uses them, which numbers are guesses, and how to connect to it.
   wait walk to the door and in, as long as the time until it leaves is enough (guess: 45 % of them a second start to walk). Nobody appears or fades out outside the body
   (test in `people-sim.test.ts`). Up to nine wait at a shelter, under the roof and beside it: 36 of 47 shelters have all nine places, one has none (215, -908: road and bed in
   front), there they stand where `spots.ts` finds a place.
-- **After a fall** the two nearest with a free way within 32 m come over, one bends down, both talk, then go on. Vehicles never crash into each other, so there is nothing else to come to.
+- **After a fall** the two nearest with a free way within 32 m come over, one bends down, both talk, then go on; others look on (below). Vehicles never crash into each other, so there is nothing else to come to.
 - **Autos and cabs** that wait at a stand get a passenger: whoever waits for a cab there, else a walker or a pair from at most 16 m. guess: a third of a minute until somebody comes.
   They get in through its rear left door; `boarded(id, n)` tells the traffic.
 - **Rain**: umbrellas, the rest hurry; shelter under flyovers. **Splash**: who stands beside the puddle jumps back and complains.
+
+## Who they are
+Everybody has a seed, and `character.ts` works out who that is. The same seed is the same person every time. All means and shares below are guesses, set so that a street
+shows all kinds and nobody is a caricature.
+- **Six traits**, 0 to 1, spread around a mean for the role: nerve, temper, heart, curiosity, talk, haste. They set how soon somebody jumps aside (on a footpath, at 7 m/s: the timid at 12.5 m,
+  the bold at 9.8 m, medians of 24 made-up crowds), the gap they cross in, whether they complain, help, look on, greet or thank, and how fast they walk.
+- **A walk of their own**: plain, bent, tired, heavy, swagger, upright, arms folded, limping, or easy (men with their hands in the pockets, women with light arms). Role, traits and the hour decide:
+  swaggering takes nerve and temper, after five in the afternoon more office people are tired. Three ways of standing go with them. Whoever was hurt limps for a while.
+- **An errand**: work, train, bus, cab, tea, food, shop, a seat, the view, home, or just a stroll, by role and hour. They look for the nearest place that serves it within the crowd's window, turn at corners towards it,
+  stop there, and then want something else. Who wants something else passes most stalls by. Where the window has no such place they walk on as before. Some are late: they walk a fifth faster, cross in smaller gaps and stop for nobody.
+- **Memory**: every horn in the back, near miss and knock adds to a grudge, stopping for somebody on the road takes some away. Whoever holds one steps aside sooner, turns round or says so, by temper.
+  A walker is forgotten when they leave the window. **Sellers and guards belong to their place**: they are the same person each time you come back. After ten minutes two thirds of a grudge are gone.
+- **People who know each other** (about one pair in eight, a guess) wave when they meet, or stop for up to half a minute if both like to talk: about 2.5 times a minute within 60 m in the test town.
+- **After a fall** up to six of the curious come to look, from the footpath, beside the two who help. **A rider who stops** for somebody on the road gets a hand, a look or a word.
+- **Small children** walk at the hand of whoever leads them. The simulation knew this before, but its two clips were missing in the pack.
+
+Two old faults came to light with this and are gone. Somebody who turned round within three seconds, or stood still for a moment, was taken for stuck and gave up where they were going: 11 to 14 times in
+28 minutes round one queue, now never. And whoever walked past a kneeling helper pushed them against the bike.
+
+Checked in the real city for two minutes at two places: as many people as before (144 to 147, and 160 to 164), and the simulation costs the same (0.15 ms a frame in node). `tests/people-character.test.ts` keeps watch.
 
 ## Numbers
 | What | Value | Source |
@@ -153,7 +175,7 @@ bones to the finished pose, from a small table (96 people); who needs none keeps
 - A sleeping dog that hears something lifts its head (`wake()` in `extra.ts`, 13 cm) before it turns it, so the head does not go through the body.
 
 ## Debug
-`?people=lineup` puts bodies and clips in rows. `?beasts=0` leaves the animals out. `?feet=0` leaves the feet as the clip has them. `?skip=people` turns the system off.
+`?who=1` shows for the six people near by who they are, what they are out for, their traits, and what they hold against you or like you for. `?people=lineup` puts bodies and clips in rows. `?beasts=0` leaves the animals out. `?feet=0` leaves the feet as the clip has them. `?skip=people` turns the system off.
 In the console: `(await import('/src/people/index.ts')).crowd`, `.animals`, `.spots`.
 
 ## Measured (24 December 2026, `npm run perf -- --ab skip=people`, exclusive slot, other agents' work on the machine)
