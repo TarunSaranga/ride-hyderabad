@@ -18,6 +18,7 @@
 - **Erragadda metro station**, **Borabanda railway station**, **29 towers of the power lines**, **two switchyards** and **three water towers** are models: `metro-erragadda`, `borabanda-rail`, `borabanda-power` and `borabanda-tanks` in `docs/research/landmarks/`, each with its sources, guesses and unknowns.
 - **Ten shop boards** with their words as painted and **eleven house fronts** in the nearest colour of the building kit (`boards.json`, `readings.json`), on Moti Nagar Main Road, Sriram Nagar Road and beside Erragadda station. Nearly all were photographed in January and February 2019; only houses that still stand in the height map of 2023 have them.
 - **Street signs and map names in Telugu** (`streets.json`, `places.json`): only Erragadda is written on OpenStreetMap, the others follow the English name and need a look by somebody who reads Telugu. Two misspelt roads were set right (Allapur, Siddhartha Nagar).
+- 30 December 2026: where the Moosapet Flyover and Madhapur–Borabanda Road come down, two tiles of ground (20_-10, 8_-6) were baked again with the flyover's full width of 14.3 m, and 56 shrubs that stood in its lanes or under it were taken out.
 
 ## Guesses
 - Height of the metro viaduct: 15 m over the street, as at the stations of the Blue Line.
