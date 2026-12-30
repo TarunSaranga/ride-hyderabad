@@ -39,6 +39,7 @@ def _theirs():
 def hold(E, goal, wr, near):
     h, own_, d = _theirs(); t = np.clip(1 - d / BLEND, 0, 1); w = np.where(np.isnan(h), 0, 400 * t ** 3 * (near > 5.7)); m = (w > wr) & ~own_
     goal[m], wr[m] = h[m], w[m]; goal[own_], wr[own_] = h[own_], 1e7
+    if hasattr(FACTS, 'RAIL'): from .rail import bed; bed(E, goal, wr, near)
     if hasattr(FACTS, 'hold'): FACTS.hold(E, goal, wr, near)      # levels of this section's own ground, such as a railway's bed
 
 def force(h):
@@ -75,9 +76,10 @@ def survey(): return FACTS.survey() if hasattr(FACTS, 'survey') else []
 def below(under, g):
     """Railway tracks count as something to pass over: 6.5 m free height (guess: electrified line, 6.25 m is the least the railway asks for)."""
     if hasattr(FACTS, 'below'): return FACTS.below(under, g)
+    from .rail import given; R = given()
     for e in load_osm('roads'):
         if e['tags'].get('railway') != 'rail' or len(e.get('geometry', [])) < 2 or e['tags'].get('bridge') or e['tags'].get('tunnel'): continue
         p = resample(way_xz(e), 8.); k = np.flatnonzero((p[:, 0] > TX0) & (p[:, 0] < TX1) & (p[:, 1] > TZ0) & (p[:, 1] < TZ1))
         if len(k) < 2: continue
-        p = p[k[0]:k[-1] + 1]; under.items.append((LineString(p), p, g.at(p[:, 0], p[:, 1]) + 1.0, 3.2, {'cls': 'rail', 'w': 3.2, 'a': None, 'b': None}, 0.0))
+        p = p[k[0]:k[-1] + 1]; under.items.append((LineString(p), p, R.height(p[:, 0], p[:, 1]) if R else g.at(p[:, 0], p[:, 1]) + 1.0, 3.2, {'cls': 'rail', 'w': 3.2, 'a': None, 'b': None}, 0.0))
     under.t = None

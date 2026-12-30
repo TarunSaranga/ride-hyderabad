@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Borabanda and Moti Nagar: streets, buildings, parks, railway, metro tracks, power lines and names",
+  "author": "OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "changes": "Projected into local metres, reconciled with other sources and adapted for play. Derived database in public/world/areas/borabanda and the area's tiles in public/world under ODbL 1.0."
+ },
+ {
+  "title": "Open Buildings 2.5D Temporal v1, building height, mid 2023",
+  "author": "Google Research",
+  "source": "https://sites.research.google/gr/open-buildings/temporal/",
+  "licence": "CC BY 4.0 (offered as CC BY 4.0 or ODbL; we use CC BY 4.0)",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Percentiles inside each outline; outlines of 1,633 buildings that no map has; roofs of the railway station"
+ },
+ {
+  "title": "ICESat-2 ATL03 v7 Global Geolocated Photon Data over Borabanda",
+  "author": "NASA ICESat-2 Science Team, NSIDC DAAC; served by OpenAltimetry",
+  "source": "https://openaltimetry.earthdatacloud.nasa.gov/",
+  "licence": "Public domain (NASA open data)",
+  "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance",
+  "changes": "Heights of the ground, of the rails and of 14 roofs derived; photons themselves are not shipped"
+ },
+ {
+  "title": "Street photos of Borabanda, Moti Nagar and Erragadda, August 2018 to July 2025 (among them 138948968206068, 263479685480255, 1078606032663587, 501359614346853, 961990721285320, 1382930875420159)",
+  "author": "Mapillary contributors",
+  "source": "https://www.mapillary.com/app/?pKey=1078606032663587",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Looked at for facts only: form and sizes of the metro station, power line towers and a water tower, words on boards, colours of fronts. No photo or part of one is in the game"
+ },
+ {
+  "title": "Noto Sans Telugu, Noto Sans Devanagari, Noto Nastaliq Urdu, Overpass",
+  "author": "The Noto Project Authors; Red Hat, Inc.",
+  "source": "https://github.com/google/fonts",
+  "licence": "SIL Open Font License 1.1",
+  "licenceUrl": "https://openfontlicense.org/open-font-license-official-text/",
+  "changes": "The names of Erragadda metro station and of Borabanda railway station as outlines (tools/metro-names.py, pipeline/borabanda/words.py); the font files themselves are not shipped"
+ }
+]

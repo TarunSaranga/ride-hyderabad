@@ -1,5 +1,6 @@
 import type { Look, Mesher, V3 } from '../../core/mesh'
 import type { Solids } from '../../core/solids'
+import { inside } from '../../core/geo'
 import type { Spec } from './spec'
 import { arcSheet, bx, ex, face, LOOK, p3, q4, railing, wa, wq, type P2 } from './shape'
 /** The ways up: foot bridges at the height of the hall, stairs with landings, barrel and stepped roofs, lift towers. All in the frame of the station. */
@@ -94,7 +95,7 @@ export const tower = (S: Spec, T: Tower) => (m: Mesher) => {
 /** Column of a bridge or arm, from below the ground to a level. */
 export const column = (S: Spec, k: number, s: number, v: number, l: number, w: number, top: number, look: Look = LOOK.grey) => (m: Mesher) => { m.look(look); bx(m, k, s - l / 2, s + l / 2, v - w / 2, v + w / 2, S.f.low(s, k * v) - 0.6, top, 'tb') }
 // ---- walls for the rider
-export const wallTo = (S: Spec, s: Solids, a: P2, b: P2, lo: number, hi: number) => { const p = S.f.at(...a as [number, number]), q = S.f.at(...b as [number, number]); s.addWall(p[0], p[1], q[0], q[1], lo, hi) }
+export const wallTo = (S: Spec, s: Solids, a: P2, b: P2, lo: number, hi: number) => { const p = S.f.at(...a as [number, number]), q = S.f.at(...b as [number, number]); if (inside(p[0], p[1]) && inside(q[0], q[1])) /* a station at the edge of the map stands partly beyond it */ s.addWall(p[0], p[1], q[0], q[1], lo, hi) }
 export const boxSolid = (S: Spec, s: Solids, k: number, s0: number, s1: number, v0: number, v1: number, hi: number) => { const lo = Math.min(S.f.ground0(s0, k * v0), S.f.ground0(s1, k * v1)) - 1, P: P2[] = [[s0, k * v0], [s1, k * v0], [s1, k * v1], [s0, k * v1]]; for (let i = 0; i < 4; i++) wallTo(S, s, P[i], P[(i + 1) % 4], lo, hi) }
 /** The stair is a body up to where one can walk under it; its foot is closed by the first steps. */
 export const stairSolid = (S: Spec, s: Solids, F: Flight) => { const pts = run(S, F), e = pts[pts.length - 1][0], t = pts[0][0], d = Math.sign(e - t); let a = t; while ((e - a) * d > 1 && S.f.y(a, level(pts, a) - 0.42) - S.f.ground0(a, F.k * F.v0) > 2.3) a += d * 0.5; boxSolid(S, s, F.k, Math.min(a, e), Math.max(a, e), F.v0, F.v1, S.f.y(a, level(pts, a)) + 1); for (const p of posts(S, F)) if ((a - p[0]) * d > 0) boxSolid(S, s, F.k, p[0] - 0.3, p[0] + 0.3, (F.v0 + F.v1) / 2 - 0.5, (F.v0 + F.v1) / 2 + 0.5, S.f.y(p[0], p[1])) }

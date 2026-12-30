@@ -110,6 +110,9 @@ export const face = (lid: number, open: number) => Math.round(clamp(lid) * 63) +
 /** How far the chest is turned (radians, 1.2 at most) and where the eyes look (-1 .. 1), as a whole number that travels in front of the point of the person's seed; 0: neither, as for riders and animals. */
 export const turned = (chest: number, eyes: number) => Math.abs(chest) < 0.003 && Math.abs(eyes) < 0.04 ? 0 : 16 * Math.round(256 + Math.max(-1, Math.min(1, chest / 1.2)) * 250) + Math.round(8 + Math.max(-1, Math.min(1, eyes)) * 7)
 
+/** How far the trunk leans forward (radians, a quarter at most, less than 0: back), as a whole number in front of the point of how badly somebody is hurt (0..1). 0: upright, as for riders and animals. */
+export const leant = (hurt: number, lean: number) => (Math.abs(lean) < 0.002 ? 0 : 512 + Math.round(Math.max(-0.25, Math.min(0.25, lean)) * 2000)) + Math.min(0.999, hurt)
+
 // ---- in the shader --------------------------------------------------------------------------------------------------------------------
 /** Metres a free end is blown aside at most, and how far ripples stand off. guess */ const SWING = 0.3, RIPPLE = 0.05
 /**
@@ -130,6 +133,14 @@ export const stir = (env: N, p: N, n: N, loose: N, foot: N, heading: N) => If(lo
 export const speak = (p: N, word: N, uintOf: (v: number) => N, row19: N, body: N) => { const open: N = row19.div(64).floor().div(63), w: N = float(word.bitAnd(uintOf(7)).add(word.shiftRight(uintOf(16)).bitAnd(uintOf(7)).mul(uintOf(8)))).div(63); p.addAssign(vec3(0, -0.0115, 0.0028).mul(w.mul(open).mul(body))) }
 /** The two numbers of `turned()`. */
 export const chestOf = (v: N): N => { const c: N = floor(floor(v).div(16)); return select(c.greaterThan(0.5), c.sub(256).div(250).mul(1.2), float(0)) }, eyesOf = (v: N): N => { const c: N = floor(v), e: N = c.sub(floor(c.div(16)).mul(16)); return select(c.greaterThan(0.5), e.sub(8).div(7), float(0)) }
+/** The share of `leant()` behind the point. */ export const hurtOf = (v: N): N => v.sub(floor(v))
+/** Leans the trunk about the hips, `v`: `leant()`. The head comes along, but turns back by most of the angle: people keep their eyes level. trunk, head: how much of the point belongs to them; arm: height of
+ * the shoulder at rest, from which the heights of hips and neck follow (0.68 and 1.16 of it on both skeletons); z: how far back the neck is. In metres, before size counts. */
+export const leaned = (p: N, n: N, v: N, trunk: N, head: N, arm: N, z: N) => If(v.greaterThan(1).and(trunk.greaterThan(0.01)), () => {
+  const all: N = floor(v).sub(512).div(2000).toVar(), a: N = all.mul(trunk).toVar(), c: N = cos(a), s: N = sin(a), hip: N = arm.mul(0.68), y: N = p.y.sub(hip).toVar(), q: N = p.z.sub(z).toVar(), b: N = all.mul(head).mul(-0.7).toVar(), cb: N = cos(b), sb: N = sin(b), up: N = arm.mul(0.48).toVar()
+  // first the head about the neck, then all of it about the hips
+  const h: N = y.sub(up).toVar(), y2: N = up.add(h.mul(cb)).add(q.mul(sb)).toVar(), z2: N = q.mul(cb).sub(h.mul(sb)).toVar(); p.assign(vec3(p.x, hip.add(y2.mul(c)).add(z2.mul(s)), z.add(z2.mul(c)).sub(y2.mul(s)))); const t: N = a.add(b), ct: N = cos(t), st: N = sin(t); n.assign(vec3(n.x, n.y.mul(ct).add(n.z.mul(st)), n.z.mul(ct).sub(n.y.mul(st))))
+})
 /** Where the eyes look, in the pose at rest: the iris slides over the front of the eyeball, its rim stays behind the lids. All bodies have their eyes 28 to 30 mm from the middle, and 10 mm of each side of an
  * eyeball are there. `to`: -1 left .. 1 right, as far as eyes go without effort (4.4 mm, 17 degrees); `byte`: height between the lids, as in `look`. */
 export const glance = (p: N, to: N, byte: N, eye: N) => { const x: N = abs(p.x).sub(0.0288).div(0.0115), y: N = byte.sub(1).mul(SPAN / 254).add(LOW).sub(0.5).mul(0.9), w: N = float(1).sub(x.mul(x)).sub(y.mul(y)).max(0); p.x.addAssign(to.mul(w).mul(0.0044).mul(select(eye.and(byte.greaterThan(0.5)), float(1), float(0)))) }
