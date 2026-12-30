@@ -3,6 +3,7 @@
 streets.py calls seen(), walls() and huts() for every section. What was seen on street photos goes into pipeline/<id>/edges.json, all optional:
   "walls"  [[kind, [x, z], [x, z]]]      along the road from one point to the other, as far from it as they lie: "sheet", "board" (sheets with the builder's boards on top), "plot" (cement blocks), "open" (nothing)
   "huts"   [[kind, x, z]]                a hut, cart or stall by its name in src/core/kinds.ts
+  "clean"  [[[x, z], ...]]               lines along a road where photos show no huts and carts: none stands by lot within 30 m
   "empty"  {"sheet": s, "plot": s}       shares of the other stretches without a house (default: SHARE)
   "trade"  {class of road: number}       huts and carts to the 100 m elsewhere (default: HUTS); give a small number in office and villa quarters
 
@@ -120,7 +121,7 @@ def walls(t):
 def huts(t):
     """Huts under tarpaulins and carts, in twos and threes, first before empty ground."""
     from town import sample
-    keep = _own(t, 'huts'); rng = t.rng; n = 0; near = shapely.STRtree(t.known)
+    keep = _own(t, 'huts'); rng = t.rng; n = 0; near = shapely.STRtree([*t.known, *map(LineString, KNOWN.get('clean', []))])
     for k, (name, line, hw, sides) in enumerate(_roads(t)):
         cls = t.edges[min(t.tree.query_nearest(line.interpolate(.5, normalized=True)))]['cls']; want = HUTS.get(cls, 0) * line.length / 100; want = int(want + rng.random())
         for _ in range(40):

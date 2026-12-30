@@ -9,8 +9,8 @@ import { PLATFORM } from '../../areas/miyapur/transit.ts'
 import { SITES, track } from '../metro-stations/line.ts'
 
 export const BLUE = 'Hyderabad Metro Blue Line'
-/** The Red Line's piece in Borabanda, a deck of its own until Moosapet and Kukatpally close the gap to Miyapur. */
-export const RED_SOUTH = 'Red Line, Borabanda'
+/** The Red Line from Kukatpally station to Erragadda, a deck of its own until the section `kukatpally` closes the gap of 1.2 km to KPHB Colony. */
+export const RED_SOUTH = 'Red Line, Kukatpally to Erragadda'
 /** Its piece from S.R. Nagar over Ameerpet to Punjagutta, until Sanathnagar and Khairatabad go on with it. */
 export const RED_INNER = 'Red Line, Ameerpet'
 /** Metres over the line of the deck: rail (src/ground/deck.ts), contact wire 5.0 m over it (WIRE in src/traffic/train.ts), the wire that carries it, the wire along the mast heads, top of the masts, top of the parapet. */

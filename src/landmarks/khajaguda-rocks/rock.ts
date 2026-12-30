@@ -1,5 +1,5 @@
-import type { Mesher } from '../../core/mesh'
-import { TEX } from '../../core/texindex'
+import type { Mesher } from '../../core/mesh.ts'
+import { TEX } from '../../core/texindex.ts'
 /** One weathered boulder of Deccan granite: a block that joints have cut free and rain has worn round, as they lie in the photo. */
 const mix = (a: number, b: number, t: number) => { const c = (s: number) => Math.round((a >> s & 255) + ((b >> s & 255) - (a >> s & 255)) * t); return c(16) << 16 | c(8) << 8 | c(0) }
 const rnd = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s) }

@@ -1,11 +1,12 @@
 // Which plain buildings does a landmark take over?  node tests/build-claims.ts [id ...]     a few seconds, no browser, no slot
+//   HYD_AREA=golconda node tests/build-claims.ts golconda-tombs     the same in another area than HITEC City
 // The game does the same sum at every start (src/build/claims.ts). Without an id: every landmark, and what changed against "the folder has an index.ts" (the rule until 25 December).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { Mesher } from '../src/core/mesh.ts'
 import { loadWorld } from './ride-world.ts'
 import { askLandmarks as ask, leftOut, SETTLED } from '../src/build/claims.ts'
 import { covered, names, tops } from '../src/towers/claims.ts'
-const dir = new URL('../src/landmarks/', import.meta.url), json = (f: string) => JSON.parse(readFileSync(new URL('../public/world/' + f, import.meta.url), 'utf8')), all = json('buildings/all.json') as any[], T = new Set(json('towers.json').towers.map((t: any) => t.id)), only = process.argv.slice(2)
+const dir = new URL('../src/landmarks/', import.meta.url), json = (f: string) => JSON.parse(readFileSync(new URL('../public/world/' + f, import.meta.url), 'utf8')), own = process.env.HYD_AREA, all = json(`${own ? `areas/${own}/` : ''}buildings/all.json`) as any[], T = new Set(json(`${own ? `areas/${own}/` : ''}towers.json`).towers.map((t: any) => t.id)), only = process.argv.slice(2)
 const { ground, roads, solids } = await loadWorld({ solids: false }), rng = (s: number) => { let a = s || 1; const n = () => (a = Math.imul(a, 48271) >>> 0) / 4294967296; return { next: n, range: (x: number, y: number) => x + (y - x) * n(), int: (k: number) => Math.floor(n() * k), pick: (l: any[]) => l[Math.floor(n() * l.length)], chance: (p: number) => n() < p, weighted: () => 0 } }
 const ctx: any = { ground, roads, solids, env: { hour: 16, night: 0 }, quality: { level: 2, p: {} }, params: new URLSearchParams(), rng }
 const folders = readdirSync(dir).filter(id => existsSync(new URL(`${id}/index.ts`, dir))), files = (f: string) => Object.fromEntries(folders.filter(id => (!only.length || only.includes(id)) && existsSync(new URL(`${id}/${f}`, dir))).map(id => [`../landmarks/${id}/${f}`, () => import(new URL(`${id}/${f}`, dir).href)]))

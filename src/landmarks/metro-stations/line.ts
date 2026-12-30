@@ -8,7 +8,7 @@ import type { Ctx } from '../../core/types'
  */
 export interface Site { id: string; name: string; /** the two ends of the box, x and z, along the middle of the road */ a: [number, number]; b: [number, number]; /** measured height of the platform floor, m above 560 */ platform: number; /** the spine sits this much shallower on its piers than at the measured stations, m */ lift?: number; /** name of its line, where two lines run side by side */ line?: string; /** the box stands on columns of its own, not on a spine: nothing below the platform is ever pressed together */ box?: true
   /** everything left of the line from 4.4 m on is drawn narrower, so that the edge of the platform lies here: the next line is that near */ narrow?: number }
-export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddamma' | 'checkpost' | 'road5' | 'yusufguda' | 'jntu' | 'kphb' | 'madhura' | 'ameerpetBlue' | 'begumpet' | 'erragadda' | 'srnagar' | 'ameerpet' | 'punjagutta', Site> = {
+export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddamma' | 'checkpost' | 'road5' | 'yusufguda' | 'jntu' | 'kphb' | 'madhura' | 'ameerpetBlue' | 'begumpet' | 'kukatpally' | 'balanagar' | 'moosapet' | 'bharat' | 'erragadda' | 'srnagar' | 'ameerpet' | 'punjagutta', Site> = {
   raidurg: { id: 'metro-raidurg', name: 'Raidurg metro station', a: [-619.1, -536.1], b: [-616.7, -397.1], platform: 50.0 },
   hitec: { id: 'metro-hitec', name: 'HITEC City metro station', a: [-20.9, -1265.5], b: [65.4, -1157.6], platform: 37.4 },
   durgam: { id: 'metro-durgam', name: 'Durgam Cheruvu metro station', a: [464.9, -603.4], b: [517.2, -474.3], platform: 27.0 },
@@ -20,6 +20,11 @@ export const SITES: Record<'raidurg' | 'hitec' | 'durgam' | 'madhapur' | 'peddam
   // Red Line, east of Miyapur. Boxes: OpenStreetMap ways 635386173 and 635386174. Levels: NASA's laser on the viaduct 80 and 160 m east of JNTU College and between the roof halves of KPHB Colony (pipeline/kphb/facts.py).
   jntu: { id: 'metro-jntu', name: 'JNTU College metro station', a: [557.55, -6721.35], b: [695.35, -6702.45], platform: 49.92, lift: 1.4 },
   kphb: { id: 'metro-kphb', name: 'KPHB Colony metro station', a: [1931.15, -6203.8], b: [2056.2, -6142.4], platform: 38.04, lift: 1.4 },
+  // Boxes: OpenStreetMap ways 635386175 to 635386179. Levels: laser beside Balanagar; Bharat Nagar from the flyover next to it on photos; guess: 15 m over the street at the other two (pipeline/moosapet/facts.py).
+  kukatpally: { id: 'metro-kukatpally', name: 'Kukatpally metro station', a: [2999.98, -5271.57], b: [3080.18, -5156.25], platform: 22.3, lift: 1.4 },
+  balanagar: { id: 'metro-balanagar', name: 'Dr. B.R. Ambedkar Balanagar metro station', a: [4083.94, -4335.55], b: [4198.68, -4258.4], platform: 0.7, lift: 1.4 },
+  moosapet: { id: 'metro-moosapet', name: 'Moosapet metro station', a: [4525.38, -3828.66], b: [4602.92, -3712.41], platform: -0.3, lift: 1.4 },
+  bharat: { id: 'metro-bharat', name: 'Bharat Nagar metro station', a: [4969.28, -2941.96], b: [5026.54, -2814.25], platform: -2.6, lift: 1.4 },
   /** on the Red Line; level not measured either */ erragadda: { id: 'metro-erragadda', name: 'Erragadda metro station', a: [5336.25, -2193.05], b: [5391.75, -2062.4], platform: 5.6 },
   // Ameerpet's section; heights and places: pipeline/ameerpet/facts.py. Madhura Nagar and Punjagutta: the crown of their roofs by laser. Ameerpet: two lines on two floors of one box, solved on street photos of 2018 to 2020; the level itself +-1.5 m
   madhura: { id: 'metro-madhura', name: 'Madhura Nagar metro station', a: [5898.9, 165.1], b: [6006.1, 76.35], platform: -8.38 },

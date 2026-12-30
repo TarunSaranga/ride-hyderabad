@@ -1,0 +1,5 @@
+[
+  {"id": "bus-works", "name": "TGSRTC bus body works", "te": "టీజీఎస్‌ఆర్టీసీ బస్ బాడీ యూనిట్", "kind": "bus", "x": -2322.0, "z": -8216.0, "r": 60, "src": "w265365148", "fact": "The state bus company runs 98 depots, but only one works that builds the bodies of its buses."},
+  {"id": "griet", "name": "GRIET", "te": "గ్రియెట్", "kind": "school", "x": -1719.0, "z": -9213.0, "r": 60, "src": "w1043474630", "fact": "This engineering college was established in 1997."},
+  {"id": "bvrit", "name": "BVRIT Hyderabad", "te": "బీవీఆర్‌ఐటీ హైదరాబాద్", "kind": "school", "x": -1329.0, "z": -9761.0, "r": 60, "src": "w355696636 n9887289844", "fact": "This engineering college for women was established in 2012."}
+]
