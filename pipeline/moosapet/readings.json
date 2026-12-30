@@ -1,0 +1,1968 @@
+{
+ "_": [
+  "gone: the roof of the Bharat Petroleum station and its shop, which src/landmarks/petrol-stations draws.",
+  "Fronts read by eye on Mapillary's street photos of 2018 to 2026 (CC BY-SA 4.0, looked at only), each put on its house by pipeline/section/photos.py (fit .05 or more): use, style and the nearest paint of the building kit. guess: a house photographed years ago looks today as it did then."
+ ],
+ "buildings": {
+  "w355925378": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w355924957": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w355924704": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "w355924902": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 5
+  },
+  "w355925453": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w355924874": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w355953172": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w1136416066": {
+   "use": "office",
+   "style": "office_small",
+   "col": 7,
+   "look": "clad"
+  },
+  "w355954236": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w355953384": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w355953799": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7
+  },
+  "w355953433": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w355954040": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 7
+  },
+  "w360993924": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 4
+  },
+  "w360993927": {
+   "use": "office",
+   "style": "office_small",
+   "col": 7,
+   "look": "clad"
+  },
+  "w360993936": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w360993937": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w355914450": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w355915059": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w355913253": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w364063336": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1,
+   "look": "clad"
+  },
+  "w1136412802": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1,
+   "look": "clad"
+  },
+  "w361003232": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "w361008014": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "w361007999": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 3
+  },
+  "w361014896": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w361008016": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 3
+  },
+  "w355964450": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w355964213": {
+   "use": "office",
+   "style": "office_small",
+   "col": 7,
+   "look": "clad"
+  },
+  "w355964366": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4
+  },
+  "w361014892": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w355964263": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 7
+  },
+  "w355964344": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "w355964433": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w355964313": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w355964217": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w361014877": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w361016625": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w361016649": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w361512520": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356198834": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w361509940": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w356284968": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356415575": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 3
+  },
+  "w356491149": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 3
+  },
+  "w356285014": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w417167645": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w417156284": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356491525": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "vbfa703ea92": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w356453746": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w417167503": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356453610": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w356453673": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w417167878": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356453716": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 4
+  },
+  "w356453831": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356499807": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w417167651": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5
+  },
+  "w356453824": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w417167325": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "w356453543": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356453472": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w417167457": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w361512525": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 7
+  },
+  "w361512492": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 2
+  },
+  "w356453758": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 7
+  },
+  "w356453483": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w356453544": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 0
+  },
+  "w356453597": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w361506635": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "vc2462e178a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w356453713": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w361529773": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w356491989": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w356453789": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w356453801": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 4
+  },
+  "w356431531": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356285515": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356453487": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w356453688": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "v874bd467a9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 6
+  },
+  "v71296f4444": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 5
+  },
+  "w356453616": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "v5b11bedb22": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w417484048": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7
+  },
+  "w356498441": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w361529806": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 3
+  },
+  "w361506638": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "w361529784": {
+   "use": "apartments",
+   "style": "apt_balcony",
+   "col": 6
+  },
+  "w356270255": {
+   "use": "office",
+   "style": "office_small",
+   "col": 4,
+   "lv": 5
+  },
+  "w356270271": {
+   "use": "office",
+   "style": "office_small",
+   "col": 5,
+   "lv": 5
+  },
+  "w356270364": {
+   "use": "office",
+   "style": "office_small",
+   "col": 5,
+   "lv": 5
+  },
+  "w361506625": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2
+  },
+  "w356270256": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7
+  },
+  "w356270299": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w356431489": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 1
+  },
+  "v39b1ae2d7b": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 2
+  },
+  "w417197054": {
+   "use": "office",
+   "style": "office_small",
+   "col": 1,
+   "look": "clad"
+  },
+  "v3c05812f80": {
+   "use": "office",
+   "style": "office_small",
+   "look": "clad",
+   "col": 7,
+   "name": "Cybercity Builders"
+  },
+  "v3576a6f8f2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "look": "shop_paint",
+   "col": 7,
+   "lv": 1
+  },
+  "w626185054": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185058": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185061": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185063": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185066": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185068": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185070": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185073": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185075": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185078": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185080": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w1096504868": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w1096504869": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w1212172826": {
+   "use": "shop",
+   "style": "mall",
+   "lv": 7,
+   "h": 35.5,
+   "name": "Ashoka One Mall"
+  },
+  "s-marina1": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 34,
+   "h": 112.8,
+   "name": "Marina Skies"
+  },
+  "s-marina2": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 34,
+   "h": 112.8,
+   "name": "Marina Skies"
+  },
+  "s-swan1": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 16,
+   "h": 50.5,
+   "name": "Emami Swanlake"
+  },
+  "s-swan2": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 16,
+   "h": 50.5,
+   "name": "Emami Swanlake"
+  },
+  "s-white1": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 30,
+   "h": 92
+  },
+  "s-white2": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 30,
+   "h": 92
+  },
+  "s-white3": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 30,
+   "h": 92
+  },
+  "s-honer1": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 26,
+   "h": 82,
+   "name": "Honer Signatis"
+  },
+  "s-honer2": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 26,
+   "h": 82,
+   "name": "Honer Signatis"
+  },
+  "s-honer3": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 26,
+   "h": 82,
+   "name": "Honer Signatis"
+  },
+  "s-honer4": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 26,
+   "h": 82,
+   "name": "Honer Signatis"
+  },
+  "s-honer5": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 26,
+   "h": 82,
+   "name": "Honer Signatis"
+  },
+  "s-honer6": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 26,
+   "h": 82,
+   "name": "Honer Signatis"
+  },
+  "s-honer7": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 26,
+   "h": 82,
+   "name": "Honer Signatis"
+  },
+  "s-honer-hall1": {
+   "use": "office",
+   "style": "office_small",
+   "look": "clad",
+   "col": 5,
+   "lv": 3,
+   "h": 12
+  },
+  "s-honer-hall2": {
+   "use": "office",
+   "style": "office_small",
+   "look": "clad",
+   "col": 5,
+   "lv": 3,
+   "h": 12
+  },
+  "s-honer-shell1": {
+   "name": "Honer Signatis",
+   "use": "site",
+   "style": "site_net",
+   "lv": 15,
+   "h": 46
+  },
+  "s-honer-shell2": {
+   "name": "Honer Signatis",
+   "use": "site",
+   "style": "site_net",
+   "lv": 17,
+   "h": 52
+  },
+  "s-honer-shell3": {
+   "name": "Honer Signatis",
+   "use": "site",
+   "style": "site_net",
+   "lv": 12,
+   "h": 38
+  },
+  "s-honer-shell4": {
+   "name": "Honer Signatis",
+   "use": "site",
+   "style": "site_net",
+   "lv": 10,
+   "h": 30
+  },
+  "s-lake1": {
+   "use": "shop",
+   "style": "mall",
+   "lv": 6,
+   "h": 31,
+   "name": "Lakeshore Mall"
+  },
+  "s-lake2": {
+   "use": "shop",
+   "style": "mall",
+   "lv": 8,
+   "h": 43,
+   "name": "Lakeshore Mall"
+  },
+  "s-lake3": {
+   "use": "shop",
+   "style": "mall",
+   "lv": 6,
+   "h": 31,
+   "name": "Lakeshore Mall"
+  }
+ },
+ "gone": [
+  "s2506x-3204",
+  "s2577x-3350",
+  "s2718x-3338",
+  "s3736x-4541",
+  "s4163x-4257",
+  "s4440x-3891",
+  "s4575x-3718",
+  "s4610x-3732",
+  "s4677x-3664",
+  "s4924x-2666",
+  "s4925x-2681",
+  "s5032x-2796",
+  "v00714d55bd",
+  "v0182d74348",
+  "v03687847fe",
+  "v0419e4c7bd",
+  "v041a6608a0",
+  "v0684ae7942",
+  "v06b9db3632",
+  "v07e5b50242",
+  "v09e35dd67a",
+  "v0b346fdf04",
+  "v0d8df6d0db",
+  "v12d8099b69",
+  "v13fa41d9a9",
+  "v157504d7af",
+  "v180645450d",
+  "v1a39ab13ec",
+  "v1a6e2fda5e",
+  "v1fa6ce8702",
+  "v215bdfa285",
+  "v22e73363c9",
+  "v2591622657",
+  "v26226a097b",
+  "v2740768a4b",
+  "v2943b5cb9a",
+  "v296d9a4573",
+  "v29f9cca8d7",
+  "v2afc6f731a",
+  "v2fc86afdc7",
+  "v309f2c9437",
+  "v319c815b6d",
+  "v36ba3cabae",
+  "v36eab2fcf6",
+  "v3999e885b6",
+  "v39c7aded8b",
+  "v3d65bc0cdc",
+  "v3dc7ea8825",
+  "v41b49d0f3a",
+  "v440cbe2c3f",
+  "v445ddb5976",
+  "v45b8b8c197",
+  "v465dfb82eb",
+  "v466b74ac59",
+  "v472a69d726",
+  "v487b8d353c",
+  "v4a2fb6c144",
+  "v4acea26b92",
+  "v4d85fe8813",
+  "v4dd6d6c54f",
+  "v508c6e0439",
+  "v509a8bbbc3",
+  "v50e2e82f9c",
+  "v5103b58fb3",
+  "v523232b4ca",
+  "v53021e7f33",
+  "v5573c37346",
+  "v55fefa3bbf",
+  "v5621763c01",
+  "v57c2ac5f6c",
+  "v586ebc993f",
+  "v588cc771bf",
+  "v58f9a8e053",
+  "v5991d9ba8c",
+  "v5abe7ffed6",
+  "v5cc29c66bb",
+  "v5d395f4222",
+  "v6075f6a391",
+  "v613764b987",
+  "v615fae6928",
+  "v627083e45c",
+  "v6604cdea08",
+  "v6639a68100",
+  "v68853b6e4f",
+  "v6af0697164",
+  "v6c1c796f3e",
+  "v6c6fc96930",
+  "v6cdc582361",
+  "v6ce67883de",
+  "v6e3dda932a",
+  "v70b083ac9b",
+  "v72d3acdddd",
+  "v73a4c9e821",
+  "v7438a73f06",
+  "v74bed172eb",
+  "v74e4772220",
+  "v75564686ba",
+  "v7d650e279e",
+  "v8164517741",
+  "v8274c64ec9",
+  "v8532fd3e1d",
+  "v85aa3f5ed9",
+  "v85f4492be6",
+  "v8b5d4761ef",
+  "v8dfbefa62e",
+  "v8f5b30a449",
+  "v923b0916ba",
+  "v930394f499",
+  "v9362eed6d9",
+  "v98567df573",
+  "v99da7f1c9f",
+  "v9a7501c44f",
+  "v9c840907c3",
+  "v9f95f15262",
+  "va06891c2f1",
+  "va17dada6f4",
+  "va1b5a3e4f8",
+  "va1bdf27e5a",
+  "va1fafad307",
+  "va2ebd38545",
+  "va2edd5cf4c",
+  "va4357e9845",
+  "va75714938f",
+  "vaa017c265d",
+  "vaaafa8595c",
+  "vac1cb87328",
+  "vac8639d016",
+  "vaec5253850",
+  "vaef4ae8044",
+  "vaf383bfd90",
+  "vaf7dc8e2d9",
+  "vaff041c6b4",
+  "vb017989571",
+  "vb207213e5d",
+  "vb68fee2678",
+  "vb809b85e86",
+  "vb82327f007",
+  "vbba3588fce",
+  "vbd55e4bda6",
+  "vbfb2acc6bf",
+  "vc0a26362ed",
+  "vc120544d23",
+  "vc1e390560e",
+  "vc52cfac522",
+  "vc60621c76e",
+  "vc922ca3f2d",
+  "vccc3227f46",
+  "vd00b99e29a",
+  "vd022e87bbb",
+  "vd2d55c6b9c",
+  "vd3dd57323d",
+  "vd4c864b692",
+  "vd6c1683f91",
+  "vd8d4c6213b",
+  "vd9e9c11a34",
+  "vdc4a70f9bd",
+  "vdd541e4f89",
+  "ve0a0ab1fba",
+  "ve2aaac2b11",
+  "ve2af5d5983",
+  "ve4f5e2f0ac",
+  "ve68e0256fc",
+  "ve8cd0c2996",
+  "ve938ff4469",
+  "veb9421ee68",
+  "veda4c13188",
+  "vf1cee53344",
+  "vf2b37cafe1",
+  "vf6ca47e6b2",
+  "vf9975c59da",
+  "vfa799c2a87",
+  "vfaff2cd1a2",
+  "vfb159befe4",
+  "w356176890",
+  "w356247016",
+  "w356247377",
+  "w356247516",
+  "w356270269",
+  "w356270325",
+  "w356270326",
+  "w356270327",
+  "w356270350",
+  "w356270374",
+  "w356270406",
+  "w356270411",
+  "w356270455",
+  "w356453711",
+  "w635386175",
+  "w635386176",
+  "w635386177",
+  "w635386179"
+ ],
+ "outlines": {
+  "s-marina1": [
+   [
+    2564,
+    -3109
+   ],
+   [
+    2622.5,
+    -3100
+   ],
+   [
+    2618,
+    -3072
+   ],
+   [
+    2589.5,
+    -3076
+   ],
+   [
+    2583,
+    -3037
+   ],
+   [
+    2626.5,
+    -3030.5
+   ],
+   [
+    2622,
+    -3001
+   ],
+   [
+    2561.5,
+    -3009.5
+   ],
+   [
+    2557,
+    -3034
+   ]
+  ],
+  "s-marina2": [
+   [
+    2650,
+    -3046
+   ],
+   [
+    2746,
+    -3031
+   ],
+   [
+    2741.5,
+    -3001
+   ],
+   [
+    2680,
+    -3010
+   ],
+   [
+    2683,
+    -2963
+   ],
+   [
+    2646,
+    -2969
+   ]
+  ],
+  "s-swan1": [
+   [
+    3664,
+    -4484
+   ],
+   [
+    3692,
+    -4475
+   ],
+   [
+    3659,
+    -4382
+   ],
+   [
+    3618,
+    -4396
+   ],
+   [
+    3623,
+    -4417
+   ],
+   [
+    3641,
+    -4412
+   ]
+  ],
+  "s-swan2": [
+   [
+    3600,
+    -4387
+   ],
+   [
+    3652,
+    -4367
+   ],
+   [
+    3694,
+    -4351
+   ],
+   [
+    3686,
+    -4327
+   ],
+   [
+    3643,
+    -4332
+   ],
+   [
+    3611,
+    -4347
+   ],
+   [
+    3592,
+    -4362
+   ]
+  ],
+  "s-white1": [
+   [
+    3100.8,
+    -3291.5
+   ],
+   [
+    3129.5,
+    -3288.0
+   ],
+   [
+    3126.1,
+    -3260.3
+   ],
+   [
+    3123.2,
+    -3260.7
+   ],
+   [
+    3121.7,
+    -3248.5
+   ],
+   [
+    3124.6,
+    -3248.2
+   ],
+   [
+    3121.2,
+    -3220.5
+   ],
+   [
+    3092.5,
+    -3224.0
+   ],
+   [
+    3095.9,
+    -3251.7
+   ],
+   [
+    3098.8,
+    -3251.3
+   ],
+   [
+    3100.3,
+    -3263.5
+   ],
+   [
+    3097.4,
+    -3263.8
+   ]
+  ],
+  "s-white2": [
+   [
+    3008.1,
+    -3203.5
+   ],
+   [
+    3041.0,
+    -3200.1
+   ],
+   [
+    3038.0,
+    -3172.4
+   ],
+   [
+    3035.1,
+    -3172.7
+   ],
+   [
+    3033.8,
+    -3160.5
+   ],
+   [
+    3036.8,
+    -3160.2
+   ],
+   [
+    3033.9,
+    -3132.5
+   ],
+   [
+    3001.0,
+    -3135.9
+   ],
+   [
+    3004.0,
+    -3163.6
+   ],
+   [
+    3006.9,
+    -3163.3
+   ],
+   [
+    3008.2,
+    -3175.5
+   ],
+   [
+    3005.2,
+    -3175.8
+   ]
+  ],
+  "s-white3": [
+   [
+    3018.4,
+    -3307.4
+   ],
+   [
+    3050.2,
+    -3304.1
+   ],
+   [
+    3046.7,
+    -3270.7
+   ],
+   [
+    3043.7,
+    -3271.0
+   ],
+   [
+    3042.2,
+    -3256.3
+   ],
+   [
+    3045.1,
+    -3256.0
+   ],
+   [
+    3041.6,
+    -3222.6
+   ],
+   [
+    3009.8,
+    -3225.9
+   ],
+   [
+    3013.3,
+    -3259.3
+   ],
+   [
+    3016.3,
+    -3259.0
+   ],
+   [
+    3017.8,
+    -3273.7
+   ],
+   [
+    3014.9,
+    -3274.0
+   ]
+  ],
+  "s-honer1": [
+   [
+    3201.8,
+    -3846.1
+   ],
+   [
+    3235.4,
+    -3841.0
+   ],
+   [
+    3230.8,
+    -3811.0
+   ],
+   [
+    3226.9,
+    -3811.6
+   ],
+   [
+    3224.8,
+    -3798.5
+   ],
+   [
+    3228.8,
+    -3797.8
+   ],
+   [
+    3224.2,
+    -3767.9
+   ],
+   [
+    3190.6,
+    -3773.0
+   ],
+   [
+    3195.2,
+    -3803.0
+   ],
+   [
+    3199.1,
+    -3802.4
+   ],
+   [
+    3201.2,
+    -3815.5
+   ],
+   [
+    3197.2,
+    -3816.2
+   ]
+  ],
+  "s-honer2": [
+   [
+    3253.8,
+    -3838.1
+   ],
+   [
+    3287.4,
+    -3833.0
+   ],
+   [
+    3282.8,
+    -3803.0
+   ],
+   [
+    3278.9,
+    -3803.6
+   ],
+   [
+    3276.8,
+    -3790.5
+   ],
+   [
+    3280.8,
+    -3789.8
+   ],
+   [
+    3276.2,
+    -3759.9
+   ],
+   [
+    3242.6,
+    -3765.0
+   ],
+   [
+    3247.2,
+    -3795.0
+   ],
+   [
+    3251.1,
+    -3794.4
+   ],
+   [
+    3253.2,
+    -3807.5
+   ],
+   [
+    3249.2,
+    -3808.2
+   ]
+  ],
+  "s-honer3": [
+   [
+    3305.8,
+    -3830.1
+   ],
+   [
+    3339.4,
+    -3825.0
+   ],
+   [
+    3334.8,
+    -3795.0
+   ],
+   [
+    3330.9,
+    -3795.6
+   ],
+   [
+    3328.8,
+    -3782.5
+   ],
+   [
+    3332.8,
+    -3781.8
+   ],
+   [
+    3328.2,
+    -3751.9
+   ],
+   [
+    3294.6,
+    -3757.0
+   ],
+   [
+    3299.2,
+    -3787.0
+   ],
+   [
+    3303.1,
+    -3786.4
+   ],
+   [
+    3305.2,
+    -3799.5
+   ],
+   [
+    3301.2,
+    -3800.2
+   ]
+  ],
+  "s-honer4": [
+   [
+    3357.8,
+    -3822.1
+   ],
+   [
+    3391.4,
+    -3817.0
+   ],
+   [
+    3386.8,
+    -3787.0
+   ],
+   [
+    3382.9,
+    -3787.6
+   ],
+   [
+    3380.8,
+    -3774.5
+   ],
+   [
+    3384.8,
+    -3773.8
+   ],
+   [
+    3380.2,
+    -3743.9
+   ],
+   [
+    3346.6,
+    -3749.0
+   ],
+   [
+    3351.2,
+    -3779.0
+   ],
+   [
+    3355.1,
+    -3778.4
+   ],
+   [
+    3357.2,
+    -3791.5
+   ],
+   [
+    3353.2,
+    -3792.2
+   ]
+  ],
+  "s-honer5": [
+   [
+    3409.8,
+    -3814.1
+   ],
+   [
+    3443.4,
+    -3809.0
+   ],
+   [
+    3438.8,
+    -3779.0
+   ],
+   [
+    3434.9,
+    -3779.6
+   ],
+   [
+    3432.8,
+    -3766.5
+   ],
+   [
+    3436.8,
+    -3765.8
+   ],
+   [
+    3432.2,
+    -3735.9
+   ],
+   [
+    3398.6,
+    -3741.0
+   ],
+   [
+    3403.2,
+    -3771.0
+   ],
+   [
+    3407.1,
+    -3770.4
+   ],
+   [
+    3409.2,
+    -3783.5
+   ],
+   [
+    3405.2,
+    -3784.2
+   ]
+  ],
+  "s-honer6": [
+   [
+    3461.8,
+    -3806.1
+   ],
+   [
+    3495.4,
+    -3801.0
+   ],
+   [
+    3490.8,
+    -3771.0
+   ],
+   [
+    3486.9,
+    -3771.6
+   ],
+   [
+    3484.8,
+    -3758.5
+   ],
+   [
+    3488.8,
+    -3757.8
+   ],
+   [
+    3484.2,
+    -3727.9
+   ],
+   [
+    3450.6,
+    -3733.0
+   ],
+   [
+    3455.2,
+    -3763.0
+   ],
+   [
+    3459.1,
+    -3762.4
+   ],
+   [
+    3461.2,
+    -3775.5
+   ],
+   [
+    3457.2,
+    -3776.2
+   ]
+  ],
+  "s-honer7": [
+   [
+    3513.8,
+    -3798.1
+   ],
+   [
+    3547.4,
+    -3793.0
+   ],
+   [
+    3542.8,
+    -3763.0
+   ],
+   [
+    3538.9,
+    -3763.6
+   ],
+   [
+    3536.8,
+    -3750.5
+   ],
+   [
+    3540.8,
+    -3749.8
+   ],
+   [
+    3536.2,
+    -3719.9
+   ],
+   [
+    3502.6,
+    -3725.0
+   ],
+   [
+    3507.2,
+    -3755.0
+   ],
+   [
+    3511.1,
+    -3754.4
+   ],
+   [
+    3513.2,
+    -3767.5
+   ],
+   [
+    3509.2,
+    -3768.2
+   ]
+  ],
+  "s-honer-hall1": [
+   [
+    3239.3,
+    -3888.6
+   ],
+   [
+    3288.7,
+    -3881.1
+   ],
+   [
+    3284.7,
+    -3855.4
+   ],
+   [
+    3235.3,
+    -3862.9
+   ]
+  ],
+  "s-honer-hall2": [
+   [
+    3360.4,
+    -3871.6
+   ],
+   [
+    3409.8,
+    -3864.1
+   ],
+   [
+    3405.6,
+    -3836.4
+   ],
+   [
+    3356.2,
+    -3843.9
+   ]
+  ],
+  "s-honer-shell1": [
+   [
+    3305.9,
+    -4017.9
+   ],
+   [
+    3335.5,
+    -4013.4
+   ],
+   [
+    3326.1,
+    -3952.1
+   ],
+   [
+    3296.5,
+    -3956.6
+   ]
+  ],
+  "s-honer-shell2": [
+   [
+    3351.9,
+    -4010.9
+   ],
+   [
+    3381.5,
+    -4006.4
+   ],
+   [
+    3372.1,
+    -3945.1
+   ],
+   [
+    3342.5,
+    -3949.6
+   ]
+  ],
+  "s-honer-shell3": [
+   [
+    3397.9,
+    -3982.9
+   ],
+   [
+    3427.5,
+    -3978.4
+   ],
+   [
+    3418.1,
+    -3917.1
+   ],
+   [
+    3388.5,
+    -3921.6
+   ]
+  ],
+  "s-honer-shell4": [
+   [
+    3444.9,
+    -3975.9
+   ],
+   [
+    3474.5,
+    -3971.4
+   ],
+   [
+    3465.1,
+    -3910.1
+   ],
+   [
+    3435.5,
+    -3914.6
+   ]
+  ],
+  "w626185058": [
+   [
+    2726.2,
+    -3370.0
+   ],
+   [
+    2724.4,
+    -3357.2
+   ],
+   [
+    2718.5,
+    -3358.0
+   ],
+   [
+    2714.7,
+    -3329.6
+   ],
+   [
+    2709.2,
+    -3330.3
+   ],
+   [
+    2705.1,
+    -3299.7
+   ],
+   [
+    2728.5,
+    -3296.6
+   ],
+   [
+    2730.5,
+    -3311.3
+   ],
+   [
+    2737.4,
+    -3310.4
+   ],
+   [
+    2741.2,
+    -3338.5
+   ],
+   [
+    2744.7,
+    -3338.1
+   ],
+   [
+    2748.6,
+    -3367.0
+   ]
+  ],
+  "w626185066": [
+   [
+    2587.6,
+    -3305.6
+   ],
+   [
+    2589.6,
+    -3321.6
+   ],
+   [
+    2594.7,
+    -3321.0
+   ],
+   [
+    2598.1,
+    -3348.7
+   ],
+   [
+    2603.1,
+    -3348.1
+   ],
+   [
+    2606.5,
+    -3376.4
+   ],
+   [
+    2584.9,
+    -3379.0
+   ],
+   [
+    2583.2,
+    -3364.8
+   ],
+   [
+    2575.6,
+    -3365.7
+   ],
+   [
+    2572.5,
+    -3339.7
+   ],
+   [
+    2566.8,
+    -3340.4
+   ],
+   [
+    2563.0,
+    -3308.5
+   ]
+  ],
+  "w1096504868": [
+   [
+    2513.6,
+    -3237.3
+   ],
+   [
+    2534.6,
+    -3235.7
+   ],
+   [
+    2533.1,
+    -3217.5
+   ],
+   [
+    2532.4,
+    -3211.7
+   ],
+   [
+    2531.6,
+    -3200.0
+   ],
+   [
+    2528.1,
+    -3200.2
+   ],
+   [
+    2525.6,
+    -3186.4
+   ],
+   [
+    2528.2,
+    -3186.2
+   ],
+   [
+    2524.7,
+    -3154.3
+   ],
+   [
+    2493.1,
+    -3159.0
+   ],
+   [
+    2497.9,
+    -3190.2
+   ],
+   [
+    2503.0,
+    -3191.4
+   ],
+   [
+    2504.8,
+    -3203.5
+   ],
+   [
+    2501.2,
+    -3205.7
+   ],
+   [
+    2503.8,
+    -3216.6
+   ],
+   [
+    2509.5,
+    -3217.2
+   ]
+  ],
+  "s-lake1": [
+   [
+    4175.0,
+    -4323.0
+   ],
+   [
+    4206.1,
+    -4304.9
+   ],
+   [
+    4240.9,
+    -4393.4
+   ],
+   [
+    4209.8,
+    -4411.4
+   ]
+  ],
+  "s-lake2": [
+   [
+    4206.2,
+    -4304.9
+   ],
+   [
+    4233.8,
+    -4288.9
+   ],
+   [
+    4268.6,
+    -4377.3
+   ],
+   [
+    4241.0,
+    -4393.3
+   ]
+  ],
+  "s-lake3": [
+   [
+    4233.9,
+    -4288.8
+   ],
+   [
+    4271.4,
+    -4267.1
+   ],
+   [
+    4288,
+    -4283
+   ],
+   [
+    4343.7,
+    -4253
+   ],
+   [
+    4381,
+    -4335.5
+   ],
+   [
+    4268.7,
+    -4377.3
+   ]
+  ],
+  "w361403591": [
+   [
+    4955.1,
+    -2909.2
+   ],
+   [
+    4963.8,
+    -2914.2
+   ],
+   [
+    4952.8,
+    -2938.9
+   ],
+   [
+    4941.8,
+    -2932.6
+   ]
+  ]
+ }
+}

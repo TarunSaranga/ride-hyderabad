@@ -1,0 +1,41 @@
+{
+ "id": "metro-kukatpally",
+ "note": "Model: src/landmarks/metro-stations/kukatpally.ts with red.ts and rooms.ts.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Middle line of the box: (2999.98, -5271.57) to (3080.18, -5156.25)",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/635386175"
+  },
+  {
+   "what": "Slab under the rails, height above the sea less 560 m",
+   "value": 20.98,
+   "unit": "m",
+   "evidence": "guess",
+   "source": "15 m over the street, as at the end wall solved on Mapillary 1842794615901749"
+  },
+  {
+   "what": "Piers A799 to A808",
+   "value": 10,
+   "evidence": "counted",
+   "source": "Mapillary 1842794615901749, 307758234339443, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Frame of the stairs at 38.8 m and low halls at 57 to 70 m from the middle of the station",
+   "value": "",
+   "evidence": "counted",
+   "source": "Mapillary 1842794615901749, 307758234339443, CC BY-SA 4.0, looked at only"
+  }
+ ],
+ "guess": [
+  "columns under the two walkways on the northern side",
+  "lengths of the other stairs +-2 m"
+ ],
+ "unknown": [
+  "inside of the walkways",
+  "lifts"
+ ]
+}

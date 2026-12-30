@@ -6,7 +6,8 @@ export interface Roof { k: number; from: number; long: number; w: number }
 export interface Spot { k: number; s: number }
 export interface Floor { x: number; z: number; y: number; /** the way back from the tracks */ dx: number; dz: number; /** turn of a model that looks along the tracks */ turn: number }
 /** Foot bridge between the two platforms: its landings, the height of its floor, width, and how far its stairs reach along the platforms; `dir` 1 leads them east. */
-export interface Bridge { ends: readonly [{ k: number; s: number; w: number }, { k: number; s: number; w: number }]; y: number; wide: number; run: number; dir: 1 | -1 }
+export interface Bridge { ends: readonly [{ k: number; s: number; w: number }, { k: number; s: number; w: number }]; y: number; wide: number; run: number; dir: 1 | -1; /** the bridge goes on `w` metres beyond its first or second landing to a ramp down to the street: how long, which way, how deep */ out?: readonly [Ramp?, Ramp?] }
+export interface Ramp { w: number; run: number; dir: 1 | -1; drop: number }
 export interface Site { place: [number, number]; P: readonly Rows[]; /** a row runs from the edge at the tracks to the back; south of the tracks the back lies to the right */ south: boolean[]; at(k: number, s: number): Floor; length(k: number): number; roofs: readonly Roof[]; boards: readonly Spot[]; lamps: readonly Spot[]; bridge?: Bridge }
 /** `lamps`: a post with two lamps every so many metres where there is no roof, and none beside a place. */
 export function site(place: [number, number], platforms: unknown, roofs: readonly Roof[], ends: readonly [number, number][], o: { every?: number; free?: number; bridge?: Bridge } = {}): Site {

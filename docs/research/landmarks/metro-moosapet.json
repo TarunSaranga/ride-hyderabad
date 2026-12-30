@@ -1,0 +1,40 @@
+{
+ "id": "metro-moosapet",
+ "note": "Model: src/landmarks/metro-stations/moosapet.ts with red.ts and rooms.ts.",
+ "osm": [],
+ "parts": [],
+ "facts": [
+  {
+   "what": "Middle line of the box: (4525.38, -3828.66) to (4602.92, -3712.41)",
+   "value": "plan",
+   "evidence": "measured",
+   "source": "https://www.openstreetmap.org/way/635386177"
+  },
+  {
+   "what": "Slab under the rails, height above the sea less 560 m",
+   "value": -1.62,
+   "unit": "m",
+   "evidence": "guess",
+   "source": "15 m over the street"
+  },
+  {
+   "what": "Piers A880 to A889",
+   "value": 10,
+   "evidence": "counted",
+   "source": "Mapillary 804131016900869, 501252087665737, 2699947036967016, 2560504010913081, 1451941385138843, CC BY-SA 4.0, looked at only"
+  },
+  {
+   "what": "Stairs with an escalator under one broad barrel on both sides in the south-east, walkway over the southern carriageway in the north-west",
+   "value": "",
+   "evidence": "counted",
+   "source": "Mapillary 804131016900869, 501252087665737, 2699947036967016, 2560504010913081, 1451941385138843, CC BY-SA 4.0, looked at only"
+  }
+ ],
+ "guess": [
+  "lengths of the stairs +-2 m"
+ ],
+ "unknown": [
+  "inside of the walkways",
+  "lifts"
+ ]
+}

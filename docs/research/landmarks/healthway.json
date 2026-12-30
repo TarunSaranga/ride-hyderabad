@@ -4,7 +4,7 @@
   "iouGate": false,
   "parts": [],
   "facts": [
-    {"what": "Line of the track and which stretches have a roof (3.2 km in Narsingi, 1.6 km in the Financial District)", "value": "covered=yes", "evidence": "measured", "source": "https://www.openstreetmap.org/way/1289068999, https://www.openstreetmap.org/way/1289069001, https://www.openstreetmap.org/way/1289069010, https://www.openstreetmap.org/way/1289069013, https://www.openstreetmap.org/way/1289072309"},
+    {"what": "Line of the track and which stretches have a roof (3.2 km in Narsingi, 1.6 km in the Financial District, 1.1 km in Kokapet)", "value": "covered=yes", "evidence": "measured", "source": "https://www.openstreetmap.org/way/1289068999, https://www.openstreetmap.org/way/1289069001, https://www.openstreetmap.org/way/1289069010, https://www.openstreetmap.org/way/1289069013, https://www.openstreetmap.org/way/1289072309"},
     {"what": "Width: three lanes, with one metre of green on either side", "value": 4.5, "unit": "m", "evidence": "measured", "source": "https://telanganatoday.com/indias-first-solar-roof-cycling-track-inaugurated-in-hyderabad; OpenStreetMap"},
     {"what": "Opened", "value": "1 October 2023", "evidence": "counted", "source": "https://telanganatoday.com/indias-first-solar-roof-cycling-track-inaugurated-in-hyderabad"},
     {"what": "Whole track 23 km with 16,000 solar panels, sheets of galvanised iron under them, V-shaped steel columns, golden LED lamps", "value": 23, "unit": "km", "evidence": "counted", "source": "https://telanganatoday.com/indias-first-solar-roof-cycling-track-inaugurated-in-hyderabad (length, panels); https://thesouthfirst.com/telangana/indias-first-solar-cycle-track-open-on-hyderabads-orr/ (columns, sheets, lamps)"},
@@ -13,5 +13,5 @@
     {"what": "Clipped hedge, green and dark red, between kerb and track; shrubs with yellow flowers behind", "value": 0.9, "unit": "m", "evidence": "estimated", "source": "KartaView drive 10069929, October 2024, looked at only"},
     {"what": "Triangular signs with a bicycle and GO SLOW on posts painted black and white", "value": 1, "evidence": "counted", "source": "KartaView drive 10069929, October 2024, looked at only"}
   ],
-  "guess": ["height of the roof (3.6 to 5.1 m) and its overhang", "size and number of the panels in a bay", "stretches of dark red and of green hedge", "dashes of the white lines", "in the Financial District: the same posts, roof and hedges as in Narsingi, no photograph of the track north of the border was found"]
+  "guess": ["height of the roof (3.6 to 5.1 m) and its overhang", "size and number of the panels in a bay", "stretches of dark red and of green hedge", "dashes of the white lines", "in the Financial District and Kokapet: the same posts, roof and hedges as in Narsingi, no photograph of the track there was found"]
 }
