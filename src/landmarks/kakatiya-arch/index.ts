@@ -24,24 +24,24 @@ function pillar(m: Mesher, x: number, w: number, top: number, fine: boolean) {
   for (const d of [-1, 1]) for (let i = 0; i < 3; i++) m.look(dark).box(x + (i - 1) * w * .3, 1.95, d * w * .53, w * .2, .3, .05, '')      // small niches
 }
 function arch(m: Mesher, ctx: Ctx, y: number, fine: boolean) {
-  const n = fine ? 12 : 6; m.push().turn(ARCH.turn); m.look(base).box(0, -.8, 0, 6.6, 1.05, 2.4); m.box(0, .25, 0, 6.1, .2, 1.9); m.push().move(0, .45, 0)
+  const n = fine ? 12 : 5; m.push().turn(ARCH.turn); m.look(base).box(0, -.8, 0, 6.6, 1.05, 2.4); m.box(0, .25, 0, 6.1, .2, 1.9); m.push().move(0, .45, 0)
   for (const s of [-1, 1]) { pillar(m, s * 1.5, .5, 4.1, fine); pillar(m, s * 2.45, .42, 3.5, fine)
     m.look(stone); m.box(s * 1.98, 2.7, 0, .5, .22, .3, ''); m.box(s * 2.0, 3.5, 0, 1.5, .24, .5, '')      // ties between the two pillars of a side
     // Bracket that rises from the pillar to the middle of the beam, in three steps.
-    const P: [number, number][] = [[1.28, 2.55], [.98, 3.0], [.78, 3.5], [.72, 4.1]]; for (let i = 0; i < 3; i++) m.bar([s * P[i][0], P[i][1], 0], [s * P[i + 1][0], P[i + 1][1], 0], .16 - i * .015, .16 - i * .02, fine ? 8 : 4)
+    const P: [number, number][] = [[1.28, 2.55], [.98, 3.0], [.78, 3.5], [.72, 4.1]]; for (let i = 0; i < 3; i++) m.bar([s * P[i][0], P[i][1], 0], [s * P[i + 1][0], P[i + 1][1], 0], .16 - i * .015, .16 - i * .02, fine ? 8 : 3)
     if (fine) { m.look(dark); m.bar([s * 1.28, 2.45, 0], [s * 1.12, 2.62, 0], .2, .2, 8, true); bud(m, s * .98, 2.72, .1, 8) } }
   m.look(stone); m.box(0, 4.1, 0, 5.6, .42, .62, ''); m.look(dark).box(0, 4.52, 0, 6, .12, .8, ''); m.look(stone).box(0, 4.64, 0, 4.9, .34, .5, ''); m.box(0, 4.98, 0, 5.3, .1, .66, '')
   if (fine) for (const d of [-1, 1]) for (let i = 0; i < 17; i++) { m.look(dark); m.box(-2.4 + i * .3, 4.18, d * .32, .17, .24, .05, ''); if (i % 2) m.box(-2.4 + i * .3, 4.72, d * .26, .2, .18, .05, '') }
   // Ends of the beam: a goose on each, and buds along the top with a taller one in the middle.
   for (const s of [-1, 1]) { m.look(stone); m.bar([s * 2.8, 4.3, 0], [s * 3.05, 4.05, 0], .17, .1, n); if (fine) { egg(m, s * 2.62, 5.28, 0, .3, .19, .15); m.bar([s * 2.8, 5.32, 0], [s * 2.94, 5.66, 0], .07, .05, 8); egg(m, s * 2.98, 5.7, 0, .1, .07, .06, 8, 5); m.look(dark).bar([s * 2.4, 5.34, 0], [s * 2.2, 5.6, 0], .1, .02, 6) } else m.box(s * 2.65, 5.08, 0, .6, .5, .25, '') }
-  m.look(stone).box(0, 5.08, 0, 1.5, .2, .44, ''); m.box(0, 5.28, 0, .9, .16, .36, ''); bud(m, 0, 5.44, .24, n); for (const x of [-1.55, -.62, .62, 1.55]) bud(m, x, x * x > 1 ? 5.08 : 5.28, .14, n); m.pop(); m.pop()
+  m.look(stone).box(0, 5.08, 0, 1.5, .2, .44, ''); m.box(0, 5.28, 0, .9, .16, .36, ''); bud(m, 0, 5.44, .24, n); if (fine) for (const x of [-1.55, -.62, .62, 1.55]) bud(m, x, x * x > 1 ? 5.08 : 5.28, .14, n); m.pop(); m.pop()
 }
 function bull(m: Mesher, ctx: Ctx, y: number, fine: boolean) {
-  const n = fine ? 16 : 7, k = fine ? 10 : 5; m.push().turn(BULL.turn); m.look(base).box(0, -.5, 0, 2.3, 1.3, 3.7); m.look({ ...base, col: 0x6d6862 }).box(0, .8, 0, 2.6, .14, 4, ''); m.box(0, .94, 0, 1.9, .16, 3.3, ''); m.push().move(0, 1.1, 0)
+  const n = fine ? 16 : 6, k = fine ? 10 : 4; m.push().turn(BULL.turn); m.look(base).box(0, -.5, 0, 2.3, 1.3, 3.7); m.look({ ...base, col: 0x6d6862 }).box(0, .8, 0, 2.6, .14, 4, ''); m.box(0, .94, 0, 1.9, .16, 3.3, ''); m.push().move(0, 1.1, 0)
   // Lying with its head to the front (-z), the near foreleg stretched out.
   m.look(black); egg(m, 0, .62, .2, .7, .66, 1.25, n, k); egg(m, 0, .6, .95, .72, .62, .66, n, k); egg(m, 0, .72, -.62, .52, .66, .6, n, k); egg(m, 0, 1.3, -.5, .3, .3, .42, n, k)
   m.bar([0, .9, -.72], [0, 1.52, -1.16], .52, .27, n); egg(m, 0, 1.66, -1.26, .24, .25, .3, n, k); m.bar([0, 1.62, -1.35], [0, 1.44, -1.72], .19, .13, n); egg(m, 0, 1.43, -1.72, .14, .12, .1, n, k)
-  for (const s of [-1, 1]) { m.bar([s * .15, 1.84, -1.2], [s * .34, 1.95, -1.2], .065, .055, 8); m.bar([s * .34, 1.95, -1.2], [s * .39, 2.12, -1.24], .055, .02, 8, true); egg(m, s * .4, 1.68, -1.12, .2, .08, .06, 8, 5)
+  if (fine) for (const s of [-1, 1]) { m.bar([s * .15, 1.84, -1.2], [s * .34, 1.95, -1.2], .065, .055, 8); m.bar([s * .34, 1.95, -1.2], [s * .39, 2.12, -1.24], .055, .02, 8, true); egg(m, s * .4, 1.68, -1.12, .2, .08, .06, 8, 5)
     m.bar([s * .5, .35, -.75], [s * .52, .14, -1.35], .17, .11, 8, true); m.bar([s * .52, .14, -1.35], [s * .46, .1, s > 0 ? -1.62 : -.95], .11, .09, 8, true); egg(m, s * .58, .36, 1.05, .26, .36, .5, n, k); m.bar([s * .66, .14, 1.2], [s * .7, .1, .45], .13, .08, 8, true) }
   if (fine) { m.look(trim); for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; egg(m, Math.sin(a) * .43, 1.1 + Math.cos(a) * .32, -.88 - Math.cos(a) * .22, .05, .05, .05, 6, 4) } m.bar([0, .72, -1.18], [0, .56, -1.2], .09, .11, 8, true)
     for (const x of [-.45, -.15, .15, .45]) m.bar([x, 1.27 - x * x * .9, .1], [x * 1.45, .75 - x * x * .6, .1 + .001], .02, .02, 5); m.look(black).bar([.1, .9, 1.55], [.42, .2, 1.5], .05, .03, 8); egg(m, .45, .16, 1.42, .08, .1, .12, 8, 5) }

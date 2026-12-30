@@ -42,11 +42,11 @@ def main():
                         a, b = q.length * k / n, q.length * (k + 1) / n; m = max(1, round((b - a) / (BAY if covered else 6.))); p = [q.interpolate(a + (b - a) * i / m) for i in range(m + 1)]
                         mid = q.interpolate((a + b) / 2); t = q.interpolate((a + b) / 2 + .5); u = np.array([t.x - mid.x, t.y - mid.y]); r = shapely.shortest_line(mid, roads).coords[1]; v = np.array(r) - [mid.x, mid.y]
                         out.append(dict(roof=covered, side=1 if u[0] * v[1] - u[1] * v[0] > 0 else -1, end=int(k == n - 1), p=[[round(c.x, 1), round(c.y, 1)] for c in p]))
-                        for i in range(0, m, 2 if covered else 4):      # the hedge follows the road's kerb, 45 cm behind it
+                        for i in range(0, m, 2 if covered else 4):      # the hedge follows the road's kerb, its middle 85 cm behind the edge of the lane
                             c = [np.array([w.x, w.y]) for w in (p[i], p[min(i + (2 if covered else 4), m)])]; d = [Point(w).distance(wide) for w in c]
                             if max(d) > 8 or min(d) < 2.6: continue
                             e = (c[1] - c[0]) / np.hypot(*(c[1] - c[0])); s = np.array([-e[1], e[0]]) * out[-1]['side']; f = lambda j, o: [round(float(q), 1) for q in c[j] + s * o]
-                            rows.append(['ixora' if hash_(c[0]) < .3 else 'hedge', f(0, d[0] - .5), f(1, d[1] - .5), .95, .9])
+                            rows.append(['ixora' if hash_(c[0]) < .3 else 'hedge', f(0, d[0] - .85), f(1, d[1] - .85), .95, .9])
                             if covered: rows.append(['tecoma', f(0, -4.4), f(1, -4.4), 3.2, .5])
                     if covered: keep.append(q.buffer(6.6, cap_style='flat').difference(wide))
     # The median of the service roads: one clipped low hedge, on a wider one two, and a young tree now and then (same drive, pictures 130 to 322). guess: which trees and where.
@@ -60,7 +60,7 @@ def main():
             hit = [(ray.project(Point(g.coords[0])), ray.project(Point(g.coords[-1])), i) for i in T.query(ray, predicate='intersects') for g in getattr(ray.intersection(med[i]), 'geoms', [ray.intersection(med[i])]) if g.geom_type == 'LineString']; now = None
             if hit:
                 lo, hi, i = min(hit); lo, hi = min(lo, hi), max(lo, hi)
-                if hi - lo < 4: bare.add(int(i)); at = e['w'] / 2 + (lo + hi) / 2; o = 0 if hi - lo < 1.7 else (hi - lo) / 2 - .6; now = (i, [c + v * (at + q) for q in ((0,) if not o else (-o, o))])
+                if hi - lo < 4: bare.add(int(i)); at = e['w'] / 2 + (lo + hi) / 2; o = 0 if hi - lo < 2.2 else (hi - lo) / 2 - .6; now = (i, [c + v * (at + q) for q in ((0,) if not o else (-o, o))])
             if last and now and last[0] == now[0] and len(last[1]) == len(now[1]):
                 for p, q in zip(last[1], now[1]): rows.append(['hedge', *[[round(float(w), 1) for w in r] for r in (p, q)], .95, .62])
                 m += 1

@@ -6,7 +6,7 @@
   {"id": "kakatiya-arch", "name": "Kakatiya Kala Thoranam", "te": "కాకతీయ కళా తోరణం", "kind": "culture", "x": -3316, "z": 5676, "r": 12, "src": "n10722816683"},
   {"id": "healthway-smartbike", "name": "Healthway cycle hire", "te": "హెల్త్‌వే సైకిల్ స్టేషన్", "kind": "culture", "x": -3264, "z": 4772, "r": 14, "src": "w1474129569"},
   {"id": "timber-lake", "name": "Timber Lake", "te": "టింబర్ లేక్", "kind": "lake", "x": -3132, "z": 7378, "r": 90, "src": "w790538808"},
-  {"id": "musi-river", "name": "Musi River", "te": "మూసీ నది", "kind": "lake", "x": -3462, "z": 6586, "r": 40, "src": "w27935408"},
+  {"id": "musi-river", "name": "Musi River", "te": "మూసీ నది", "kind": "lake", "x": -3402, "z": 5965, "r": 40, "src": "w27935408"},
   {"id": "venu-gopala", "name": "Venu Gopala Swamy Temple", "te": "వేణుగోపాల స్వామి ఆలయం", "kind": "temple", "x": -3753, "z": 7445, "r": 18, "src": "n13108193490"},
   {"id": "narsingi-jama-masjid", "name": "Jama Masjid", "te": "జామా మసీదు", "kind": "mosque", "x": -3027, "z": 5563, "r": 16, "src": "Overture"},
   {"id": "holy-family", "name": "Holy Family Church", "te": "హోలీ ఫ్యామిలీ చర్చి", "kind": "church", "x": -2667, "z": 5812, "r": 18, "src": "Overture"},

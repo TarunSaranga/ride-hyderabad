@@ -11,7 +11,7 @@ import { PIECES, type Piece } from './line.ts'
 
 // Metres from the middle of the track, plus is towards the service road. guess: heights and overhang, from photographs taken on a scooter (height of the roof beside the road 5.1 m +-.5).
 const WIDE = 2.25, ROAD = 2.6, BACK = -2.6, EAVE = 3.15, REAR = -3.45, HIGH = 5.1, LOW = 3.6, LIFT = .035, SPLAY = .34
-const steel: Look = { col: 0xa3acb6, metal: .35, rough: .5, age: .45 }, beam: Look = { col: 0x6c7176, metal: .3, rough: .55, age: .5 }, sheet: Look = { tex: TEX.corrugated, col: 0x5b5e63, rough: .6, metal: .3, age: .5 }, cell: Look = { col: 0x141d30, rough: .16, metal: .35, age: .35 }, frame: Look = { col: 0xb3b7ba, rough: .45, metal: .4, age: .4 }
+const steel: Look = { col: 0xa3acb6, metal: .35, rough: .5, age: .45 }, beam: Look = { col: 0x4a4e53, metal: .3, rough: .55, age: .5 }, sheet: Look = { tex: TEX.corrugated, col: 0x34363b, rough: .7, metal: .3, age: .5 }, cell: Look = { col: 0x141d30, rough: .16, metal: .35, age: .35 }, frame: Look = { col: 0xb3b7ba, rough: .45, metal: .4, age: .4 }
 const red: Look = { tex: TEX.asphalt_worn, col: 0x7d4339, rough: .9, age: .75 }, white: Look = { col: 0xd9d6cc, rough: .7, age: .5 }, foot: Look = { tex: TEX.concrete, col: 0x9d9a92, rough: .9, age: .6 }
 const roofAt = (v: number) => LOW + (HIGH - LOW) * (v - REAR) / (EAVE - REAR)
 
@@ -28,7 +28,7 @@ function strip(m: Mesher, ctx: Ctx, side: number, a: Post, b: Post, v0: number, 
   for (let i = 0; i < n; i++) for (let k = 0; k < cut; k++) { const p = mix(a, b, i / n), q = mix(a, b, (i + 1) / n), l = v0 + (v1 - v0) * k / cut, r = v0 + (v1 - v0) * (k + 1) / cut; if (side > 0) m.quad(on(p, l), on(p, r), on(q, r), on(q, l)); else m.quad(on(p, r), on(p, l), on(q, l), on(q, r)) }
 }
 function lanes(m: Mesher, ctx: Ctx, s: number, a: Post, b: Post, far: boolean) {
-  const l = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.round(l / 2.5)); m.look(red); strip(m, ctx, s, a, b, -WIDE, WIDE, far ? .06 : LIFT, far ? Math.max(1, Math.round(l / 10)) : n, far ? 1 : 2); if (far) return
+  const l = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.round(l / 2.5)); m.look(red); strip(m, ctx, s, a, b, -WIDE, WIDE, far ? .12 : LIFT, far ? 1 : n, far ? 1 : 2); if (far) return
   m.look(white); for (const v of [-WIDE + .12, WIDE - .22]) strip(m, ctx, s, a, b, v, v + .1, LIFT + .008, n)
   const d = Math.max(1, Math.round(l / 5)); for (let i = 0; i < d; i++) for (const v of [-.8, .7]) strip(m, ctx, s, mix(a, b, (i + .2) / d), mix(a, b, (i + .7) / d), v, v + .1, LIFT + .008, 1)
 }
@@ -44,9 +44,9 @@ function bay(m: Mesher, s: number, a: Post, b: Post, far: boolean) {
   m.look({ col: 0xffd9a0, rough: .5, glow: .75 }).bar(P(.38, 0, -.2), P(.62, 0, -.2), .045, .045, 4)                          // the golden lamps of the night pictures
 }
 /** One frame: a pair of posts that part towards the top beside the road, one post behind, a beam over the lanes. */
-function stand(m: Mesher, ctx: Ctx, q: Post, far: boolean) {
+function stand(m: Mesher, ctx: Ctx, q: Post) {
   const g = (v: number) => { const p = at(q, v, 0); return Math.min(q.y, ctx.ground.base(p[0], p[2])) }, n = 4, top = (v: number) => q.y + roofAt(v) - .22, r = .1, y = g(ROAD)
-  m.look(steel); for (const d of [-1, 1]) m.bar(at(q, ROAD, y - .1, d * .1), at(q, ROAD, top(ROAD), d * SPLAY), r, r, n); for (const d of far ? [0] : [-1, 1]) m.bar(at(q, BACK, g(BACK) - .1, d * .1), at(q, BACK, top(BACK), d * SPLAY), r * .85, r * .85, n); if (far) return
+  m.look(steel); for (const d of [-1, 1]) m.bar(at(q, ROAD, y - .1, d * .1), at(q, ROAD, top(ROAD), d * SPLAY), r, r, n); for (const d of [-1, 1]) m.bar(at(q, BACK, g(BACK) - .1, d * .1), at(q, BACK, top(BACK), d * SPLAY), r * .85, r * .85, n)
   m.look(beam); m.bar(at(q, REAR + .1, top(REAR + .1)), at(q, EAVE - .1, top(EAVE - .1)), .13, .13, 4); for (const v of [ROAD, BACK]) m.bar(at(q, v, top(v), -SPLAY - .2), at(q, v, top(v), SPLAY + .2), .09, .09, 4)
   m.look(foot); for (const v of [ROAD, BACK]) { const p = at(q, v, g(v) - .3); m.box(p[0], p[1], p[2], .5, .42, .5) }
 }
@@ -64,10 +64,13 @@ const inland = (p: number[]) => p[1] > 3590 && p[1] < 7674
 export const each: Landmark[] = PIECES.map((p, i) => {
   const c = p.p[p.p.length >> 1], a: [number, number] = [Math.round(c[0]), Math.round(c[1])], r = Math.ceil(Math.max(...p.p.map(q => Math.hypot(q[0] - a[0], q[1] - a[1]))) + 5), N = p.p.length - 1
   const first = p.roof > 0 && !PIECES.some(q => q !== p && q.roof && q.p[q.p.length - 1][0] === p.p[0][0] && q.p[q.p.length - 1][1] === p.p[0][1])
-  const some = (from: number, to: number, far: boolean) => world(a, (m, ctx) => { const Q = posts(ctx, p); for (let k = from; k < to; k++) { lanes(m, ctx, p.side, Q[k], Q[k + 1], far); if (p.roof) { bay(m, p.side, Q[k], Q[k + 1], far); stand(m, ctx, Q[k], far) } } if (to === N && p.roof && p.end) stand(m, ctx, Q[N], far); if (!far && p.roof) { if (!from && first && inland(p.p[0])) sign(m, ctx, Q[0], -1); if (to === N && p.end && inland(p.p[N])) sign(m, ctx, Q[N], 1) } })
-  const STEP = 4, near = Array.from({ length: Math.ceil(N / STEP) }, (_, k) => some(k * STEP, Math.min(N, (k + 1) * STEP), false))
+  // From afar: the roof and the lanes in lengths of four bays, every post one leaf seen from both sides. This stands in the picture from everywhere, so it is kept to about 80 triangles.
+  const afar = world(a, (m, ctx) => { const Q = posts(ctx, p); for (let k = 0; k < N; k += 4) { const e = Math.min(N, k + 4); lanes(m, ctx, p.side, Q[k], Q[e], true); if (p.roof) bay(m, p.side, Q[k], Q[e], true) }
+    if (p.roof) { m.look(steel); Q.forEach((q, k) => { if (k < N || p.end) { const A = at(q, ROAD, q.y - .3, -.2), B = at(q, ROAD, q.y - .3, .2), C = at(q, ROAD, q.y + roofAt(ROAD), .3), D = at(q, ROAD, q.y + roofAt(ROAD), -.3); m.quad(A, B, C, D); m.quad(B, A, D, C) } }) } })
+  const some = (from: number, to: number) => world(a, (m, ctx) => { const Q = posts(ctx, p); for (let k = from; k < to; k++) { lanes(m, ctx, p.side, Q[k], Q[k + 1], false); if (p.roof) { bay(m, p.side, Q[k], Q[k + 1], false); stand(m, ctx, Q[k]) } } if (to === N && p.roof && p.end) stand(m, ctx, Q[N]); if (p.roof) { if (!from && first && inland(p.p[0])) sign(m, ctx, Q[0], -1); if (to === N && p.end && inland(p.p[N])) sign(m, ctx, Q[N], 1) } })
+  const STEP = 4, near = Array.from({ length: Math.ceil(N / STEP) }, (_, k) => some(k * STEP, Math.min(N, (k + 1) * STEP)))
   return {
-    id: `healthway-${i + 1}`, name: 'Healthway, the solar cycle track', at: a, r, reach: 260, far: some(0, N, true), near: near[0], parts: near.slice(1),
+    id: `healthway-${i + 1}`, name: 'Healthway, the solar cycle track', at: a, r, reach: 260, far: afar, near: near[0], parts: near.slice(1),
     solids(s: Solids, ctx: Ctx) { if (p.roof) posts(ctx, p).forEach((q, k) => { if ((k < N || p.end) && inland(p.p[k])) for (const v of [ROAD, BACK]) { const t = at(q, v, 0); s.addCircle(t[0], t[2], .16, q.y - .4, q.y + 3.4) } }) },
   }
 })
