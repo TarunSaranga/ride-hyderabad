@@ -12,6 +12,8 @@ TRACK = [(1745, 5702, -12.5), (1742, 5730, -8.), (1740, 5755, -3.), (1738, 5775,
 # pavilion reaches as far as the temple wall; the way up from the gate at the wall passes the store house just below its floor
 MORE = [(1745, 5940, 50.5), (1765, 5945, 49.), (1700, 5960, 50.), (1760, 5985, 48.), (1740, 6000, 46.5), (1700, 6000, 45.), (1780, 5990, 43.), (1735, 6065, 43.3), (1745, 6085, 43.2), (1725, 6050, 43.5), (1690, 6060, 43.), (1688, 6100, 42.), (1725, 6115, 42.), (1750, 6103, 40.5), (1765, 6060, 41.8), (1745, 6040, 45.),
         (1775, 6100, 33.), (1770, 6120, 27.), (1745, 6130, 31.), (1722, 6135, 37.), (1833, 6030, 25.5), (1855, 6020, 17.5), (1872, 6010, 11.5), (1893, 5995, 3.5), (1906, 5976, 0.), (1915, 5950, -1.5), (1905, 5924, -1.)]
+# The man-made mount of Deccan Park, "50 feet high" in the press of 2015. The radar map shows grass 10 m above the dry basin of the boats east of it. guess: round and smooth, its foot at the drive, its top 15 m above the basin
+MOUNT = dict(at=(1536., 4786.), reach=(35., 47.), foot=-18.8, top=-9.4)
 CENTRE, IN, OUT = (1770., 5990.), 300., 470.      # inside IN metres the radar map as it is, from OUT on the common sheet
 
 
@@ -24,4 +26,5 @@ def ground(X, Z, bare, raw):
     at = RegularGridInterpolator((Z[:, 0], X[0]), base); P = np.array(TRACK + MORE, float); r = P[:, 2] - at(P[:, 1::-1]); S, L, N = 5., 42., np.r_[np.full(len(TRACK), .5), np.full(len(MORE), 1.2)]
     k = lambda a, b: S * S * (lambda q: (1 + 3 ** .5 * q) * np.exp(-3 ** .5 * q))(np.hypot(a[:, None, 0] - b[None, :, 0], a[:, None, 1] - b[None, :, 1]) / L)
     w = np.linalg.solve(k(P, P) + np.diag(N ** 2), r); near = np.hypot(X - CENTRE[0], Z - CENTRE[1]) < 480; Q = np.stack([X[near], Z[near]], 1); out = base.copy(); out[near] += k(Q, P) @ w
-    v = P[:, 2] - RegularGridInterpolator((Z[:, 0], X[0]), out)(P[:, 1::-1]); print(f'    hill: {len(TRACK)} laser heights, off by {np.abs(r[:len(TRACK)]).mean():.1f} m before and {np.abs(v[:len(TRACK)]).mean():.2f} m after; top {out[near].max():.1f}'); return out
+    v = P[:, 2] - RegularGridInterpolator((Z[:, 0], X[0]), out)(P[:, 1::-1]); print(f'    hill: {len(TRACK)} laser heights, off by {np.abs(r[:len(TRACK)]).mean():.1f} m before and {np.abs(v[:len(TRACK)]).mean():.2f} m after; top {out[near].max():.1f}')
+    M = MOUNT; q = np.clip(np.hypot((X - M['at'][0]) / M['reach'][0], (Z - M['at'][1]) / M['reach'][1]), 0, 1); return np.where(q < 1, np.maximum(out, M['foot'] + (M['top'] - M['foot']) * (.5 + .5 * np.cos(np.pi * q))), out)

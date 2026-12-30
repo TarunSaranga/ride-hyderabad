@@ -2,11 +2,60 @@
  "_": [
   "Read by eye on 28 photos of Mapillary spread over the section (CC BY-SA 4.0, looked at only; Chevella Road June 2020, lanes in the fort January 2017 and May 2019).",
   "Chevella Road: divided, yellow and black kerbs, planters and young trees in the divider, a low red wall or a hedge of the military land right behind the kerb on most of its length, so no bare earth and no posts with cables.",
-  "Lanes inside the outer wall: shops from the edge of the tarmac on, bare earth, posts with bundles of cable, old tarmac without lines; few empty plots with a wall of blocks. guess: the numbers in trade and empty."
+  "Lanes inside the outer wall: shops from the edge of the tarmac on, bare earth, posts with bundles of cable, old tarmac without lines; few empty plots with a wall of blocks. guess: the numbers in trade and empty.",
+  "seen: the footpath before the fence of Deccan Park, on fourteen photos of January 2017."
  ],
- "green": ["Chavella road"],
- "old": ["Golconda Fort Road", "Qutub shahi tomb rd", "akbar road"],
- "share": {"secondary": 0.25, "tertiary": 0.08},
- "trade": {"tertiary": 2.4, "secondary": 1.6, "primary": 0.4, "trunk": 0},
- "empty": {"sheet": 0.1, "plot": 0.3}
+ "green": [
+  "Chavella road"
+ ],
+ "old": [
+  "Golconda Fort Road",
+  "Qutub shahi tomb rd",
+  "akbar road"
+ ],
+ "share": {
+  "secondary": 0.25,
+  "tertiary": 0.08
+ },
+ "trade": {
+  "tertiary": 2.4,
+  "secondary": 1.6,
+  "primary": 0.4,
+  "trunk": 0
+ },
+ "empty": {
+  "sheet": 0.1,
+  "plot": 0.3
+ },
+ "seen": [
+  {
+   "line": [
+    [
+     1862,
+     4493
+    ],
+    [
+     1850.5,
+     4623.7
+    ],
+    [
+     1848.1,
+     4652.1
+    ],
+    [
+     1838.2,
+     4734.7
+    ],
+    [
+     1826.7,
+     4828.7
+    ],
+    [
+     1805.8,
+     4965.3
+    ]
+   ],
+   "right": 2.2
+  }
+ ]
 }

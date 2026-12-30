@@ -3,7 +3,7 @@
 What was seen on the spot goes into pipeline/<area>/streets.json, all optional: "names" {road: [Telugu, English]} for the street signs, "places" [[Telugu, English, x, z]] (a road without
 a name gets the nearest one within a kilometre), "seen" [[kind, x, z, room in metres]], "trees" [[kind, x, z, size]], "rows" [[kind, [x, z], [x, z], step, size]],
 "along" [[kind, road, metres from its kerb (below 0: in the divider), step, size, [x0, z0, x1, z1]]] for trees all along a road, "pylons" [[[x, z], ...]] for a power line that the map lacks.
-"bare" [[[x, z], ...]] ground where no tree or bush stands but those of "trees" and "rows".
+"bare" [[[x, z], ...]] ground where no tree or bush stands but those of "trees" and "rows", "lawns" [[[x, z], ...]] kept ground, such as a park round a monument: only trees of the height map stand there, none drawn by lot.
 What a landmark keeps free stands in data/dossier/clear/<landmark>.json: rings "plants" and "props" (nothing grows or stands there), "paved" (no grass either)."""
 import json, os, sys, zlib
 from pathlib import Path
@@ -82,6 +82,7 @@ def main():
     t.clear += [Polygon(way_xz(w)).buffer(-4) for w in load_osm('land') if w['type'] == 'way' and w.get('tags', {}).get('natural') == 'water' and len(w.get('geometry') or []) > 3]      # no trees in the bed of a lake, also where it is dry today
     weeds, paved = kept('plants'), kept('paved'); t.clear += [Polygon(r).buffer(0) for r in weeds + paved + kept('props')]
     t.bare += t.clear[yards:]      # in the yards the trees of the height map stand, on these grounds not even those
+    t.clear += [Polygon(p) for p in KNOWN.get('lawns', [])]
     for kind, x, z, r in KNOWN.get('seen', []): t.seen(kind, x, z, r)
     power(t)
     t.transit(); edges.poles(t); t.streets(name_of(t)); t.write_props(); c('furniture')
