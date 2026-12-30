@@ -198,7 +198,7 @@ export class Postcards implements Layer {
     window.removeEventListener('resize',this.detail)
     this.ctx.still=undefined
     const q=this.ctx.quality
-    running.engine?.resize(q.p.pixelRatio*q.scale)
+    running.engine?.resize(q.p.pixelRatio*q.scale,q.p.pixelRatio)
     const c=this.ctx.camera
     c.fov=this.was
     c.updateProjectionMatrix()

@@ -2,8 +2,9 @@
 // quaternions read from the animation texture, two clips blended per person. All people far off share one draw, and so do all shadows:
 // there the triangles are cut into packets of the same size and the vertex shader fetches the mesh itself.
 import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, DataTexture, DoubleSide, FloatType, HalfFloatType, InterleavedBuffer, InterleavedBufferAttribute, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, NearestFilter, NoColorSpace, RGBAFormat, RGIntegerFormat, RedIntegerFormat, SRGBColorSpace, Sphere, Texture, UnsignedByteType, UnsignedIntType, Vector3 } from 'three/webgpu'
-import { Fn, If, abs, attribute, cos, cross, dot, float, floor, fract, instanceIndex, int, ivec2, length, mix, positionLocal, positionViewDirection, screenCoordinate, select, sin, smoothstep, texture, textureLoad, transformNormalToView, faceDirection, uint, uniform, uv, varying, vec2, vec3, vec4, vertexIndex } from 'three/tsl'
+import { Fn, If, abs, attribute, cos, cross, dot, float, floor, instanceIndex, int, ivec2, length, mix, positionLocal, positionViewDirection, select, sin, smoothstep, texture, textureLoad, transformNormalToView, faceDirection, uint, uniform, uv, varying, vec2, vec3, vec4, vertexIndex } from 'three/tsl'
 import { LAYER, type Ctx } from '../core/types'
+import { dither } from '../core/dither'
 import type { MeshInfo, PackData } from './pack'
 import { GEAR_BOX } from './gear'
 import { dull, fabricTile, FOLD, tilt } from './fabric'
@@ -106,7 +107,7 @@ export class CrowdDraw {
     dull(m, mix(select(cloth, float(0.018), select(hair, mix(0.022, 0.03, smoothstep(0.02, 0.3, grey)), select(skin, float(0.028), float(0.04)))), float(0.04), wet), mix(select(cloth.or(hair), float(0.3), float(0.8)), float(1), wet))
     if (!(ctx.params.get('cut') ?? '').split(',').includes('skin')) scatter(m, select(skin, float(1), float(0)), pos4.w)
     if (this.lamp) m.emissiveNode = alb.mul(this.lamp(pos, out, E.night)).mul(c0.w)
-    const drawn = tu.z.greaterThan(0.995).or(fract(float(52.9829189).mul(fract(dot(floor(screenCoordinate.xy), vec2(0.06711056, 0.00583715))))).lessThan(tu.z)); m.maskNode = (this.pack.color ? drawn.and(hair.not().or(tex.a.greaterThan(0.45))) : drawn) as any
+    const drawn = tu.z.greaterThan(0.995).or(dither().lessThan(tu.z)); m.maskNode = (this.pack.color ? drawn.and(hair.not().or(tex.a.greaterThan(0.45))) : drawn) as any
     return m
   }
   /** A soft dark patch under everyone: grounds them in shade, at night and beyond the shadow maps. */
