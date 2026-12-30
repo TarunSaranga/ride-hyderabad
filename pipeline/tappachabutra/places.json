@@ -1,0 +1,96 @@
+{
+ "_": "Names of the map screen. Places: OpenStreetMap (src) and Overture Maps. Telugu: written from the English name, not checked by a reader.",
+ "places": [
+  {
+   "id": "toli-masjid",
+   "name": "Toli Masjid",
+   "te": "టోలి మసీదు",
+   "kind": "seen",
+   "x": 5945,
+   "z": 7007,
+   "r": 30,
+   "src": "Overture v48c53fab"
+  },
+  {
+   "id": "maisamma-temple",
+   "name": "Darbar Maisamma Temple",
+   "te": "దర్బార్ మైసమ్మ దేవాలయం",
+   "kind": "temple",
+   "x": 6442,
+   "z": 6996,
+   "r": 20,
+   "src": "w1122033441"
+  },
+  {
+   "id": "mekala-mandi",
+   "name": "Mekala Mandi",
+   "te": "మేకల మండి",
+   "kind": "seen",
+   "x": 6578,
+   "z": 7775,
+   "r": 90,
+   "src": "w274477840"
+  },
+  {
+   "id": "dadawadi",
+   "name": "Dadawadi Jain Temple",
+   "te": "దాదావాడి జైన దేవాలయం",
+   "kind": "temple",
+   "x": 6281,
+   "z": 6191,
+   "r": 60,
+   "src": "w281802017"
+  },
+  {
+   "id": "kesari-hanuman",
+   "name": "Kesari Hanuman Temple",
+   "te": "కేసరి హనుమాన్ దేవాలయం",
+   "kind": "temple",
+   "x": 6181,
+   "z": 7469,
+   "r": 30,
+   "src": "Overture"
+  },
+  {
+   "id": "jama-masjid-qutub-shahi",
+   "name": "Jama Masjid Qutub Shahi",
+   "te": "జామా మసీదు కుతుబ్ షాహీ",
+   "kind": "seen",
+   "x": 5955,
+   "z": 8476,
+   "r": 30,
+   "src": "Overture"
+  },
+  {
+   "id": "mahboob-hall",
+   "name": "Mahboob Function Hall",
+   "te": "మహబూబ్ ఫంక్షన్ హాల్",
+   "kind": "seen",
+   "x": 5516,
+   "z": 6796,
+   "r": 30,
+   "src": "w1593556594; sign on the roof by the gate (Mapillary)"
+  },
+  {
+   "id": "sba-garden",
+   "name": "S.B.A. Garden",
+   "te": "ఎస్. బి. ఎ. గార్డెన్",
+   "kind": "seen",
+   "x": 6112,
+   "z": 7308,
+   "r": 30,
+   "src": "Overture"
+  },
+  {
+   "id": "mahek-garden",
+   "name": "Mahek Garden Function Hall",
+   "te": "మహెక్ గార్డెన్ ఫంక్షన్ హాల్",
+   "kind": "seen",
+   "x": 5986,
+   "z": 8543,
+   "r": 30,
+   "src": "w1574935237"
+  }
+ ],
+ "areas": []
+}

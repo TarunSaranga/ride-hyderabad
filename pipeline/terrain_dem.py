@@ -112,6 +112,7 @@ def main():
     if hasattr(F, 'hill'): bare = F.hill(gx, gz, bare, rawg.at(gx, gz))      # a section's own shape of the land, such as a steep hill that the sheet cuts off (pipeline/golconda/hill.py)
     from shapely import contains_xy
     for name, g in W:
+        if name in getattr(F, 'POOLED', ()): continue      # a river that falls within the section: water() below gives its pools (pipeline/tappachabutra/facts.py)
         x0, z0, x1, z1 = g.bounds; a, b = np.meshgrid(np.arange(x0, x1, 6), np.arange(z0, z1, 6)); k = contains_xy(g.buffer(-12) if g.area > 9000 else g, a, b)
         if not k.any(): k = contains_xy(g, a, b)
         v = rawg.at(a[k], b[k]); rim = np.array([p for q in getattr(g, 'geoms', [g]) for p in q.exterior.segmentize(8).coords])

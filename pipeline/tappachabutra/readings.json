@@ -1,0 +1,428 @@
+{
+ "_": "gone: roofs of what is a model of its own (src/landmarks/toli-masjid, maisamma-temple, petrol-stations). outlines: the wedding halls of Golconda Road, the Mohini hall and the Annapurna Temple stand in grounds that OpenStreetMap has as one building each; their real shapes come from the height map of 2023 (Open Buildings, CC BY 4.0), +-3 m, heights +-2 m. buildings: halls by their signs (Mapillary, KartaView) and names (OpenStreetMap, Overture); shops with a board in boards.json, their paint by eye on KartaView's photos of June 2020 (CC BY-SA 4.0, looked at only); low open roofs of the goat market. guess: fronts and colours of the halls behind their walls.",
+ "buildings": {
+  "w1584129823": {
+   "use": "hall",
+   "style": "institute",
+   "lv": 4,
+   "h": 16.0,
+   "col": 2,
+   "name": "Vintage Palace"
+  },
+  "w1593556594": {
+   "use": "hall",
+   "style": "institute",
+   "lv": 2,
+   "h": 8.8,
+   "col": 2,
+   "name": "Mahboob Function Hall"
+  },
+  "w1593556593": {
+   "use": "hall",
+   "style": "institute",
+   "lv": 2,
+   "h": 9.5,
+   "col": 0,
+   "name": "Mehaboob Palace"
+  },
+  "w1593556592": {
+   "use": "hall",
+   "style": "institute",
+   "lv": 2,
+   "h": 9.5,
+   "col": 0,
+   "name": "Crown Palace"
+  },
+  "w1593556599": {
+   "use": "hall",
+   "style": "institute",
+   "lv": 2,
+   "h": 7.5,
+   "col": 0
+  },
+  "w1593556600": {
+   "use": "hall",
+   "style": "institute",
+   "lv": 2,
+   "h": 8.0,
+   "col": 0
+  },
+  "w888332258": {
+   "use": "hall",
+   "style": "institute",
+   "lv": 2,
+   "h": 8.6,
+   "col": 0,
+   "name": "Mohini Function Hall"
+  },
+  "w1574935237": {
+   "use": "hall",
+   "style": "institute",
+   "lv": 2,
+   "h": 7.3,
+   "col": 0,
+   "name": "Mahek Garden Function Hall"
+  },
+  "v0ce0ab8ca0": {
+   "use": "hall",
+   "style": "institute",
+   "lv": 2,
+   "h": 9.0,
+   "col": 2,
+   "name": "S.B.A. Garden"
+  },
+  "s5583x6914": {
+   "use": "hall",
+   "style": "institute",
+   "lv": 2,
+   "h": 9.1,
+   "col": 0,
+   "name": "K.S. Palace"
+  },
+  "w1122038425": {
+   "use": "worship",
+   "style": "temple",
+   "lv": 1,
+   "name": "Annapurna Temple"
+  },
+  "vcc2e1775d5": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "vb9908b9220": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "v9752b8c240": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "vafd85b1d81": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "vd79e834a85": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "vd9aa41dcae": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "vd061a9beac": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "v5d1a7e4850": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "v609b5edd4c": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "v3b4ebbc7bd": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "vfb922cc3fe": {
+   "use": "shed",
+   "style": "tin_shed",
+   "lv": 1
+  },
+  "w358108367": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 3
+  },
+  "w358108344": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "s5510x8404": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "w358068998": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 3
+  },
+  "v2812aadf1a": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "lv": 2
+  },
+  "w357987985": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 1
+  },
+  "w358108487": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "w358069010": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "lv": 2
+  },
+  "w358069144": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0
+  },
+  "vafe5253ec2": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s5745x8431": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 3
+  },
+  "v29128b9ab7": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "lv": 1
+  },
+  "s5802x8434": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "v23fd1e9364": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "lv": 3
+  },
+  "v94f7eb90a4": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "v0ae22c6082": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "s5888x8489": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "ve95e593c44": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 6,
+   "lv": 3
+  },
+  "v5601d8a37d": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2,
+   "look": "shop_paint"
+  },
+  "vd1b5ecb430": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 2,
+   "lv": 1
+  },
+  "w1124063180": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3
+  },
+  "s6186x8572": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "v100f606927": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "lv": 2
+  },
+  "v2bb0d68cd9": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "vdd9e3a85cd": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 5,
+   "lv": 2
+  },
+  "v0c4926d9ae": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "lv": 2
+  },
+  "v6d5b21de19": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 2
+  },
+  "vd9c77bb7b0": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 7,
+   "lv": 3
+  },
+  "vafdaf49460": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 3
+  },
+  "v59fdf72429": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 3,
+   "lv": 3
+  },
+  "s6041x7252": {
+   "use": "shop",
+   "style": "mixed_shop",
+   "col": 0,
+   "lv": 2
+  },
+  "vc3f1a644e3": {
+   "use": "shop",
+   "style": "office_small",
+   "col": 4,
+   "lv": 2
+  }
+ },
+ "outlines": {
+  "w1584129823": [
+   [
+    5384,
+    6878
+   ],
+   [
+    5411.5,
+    6884
+   ],
+   [
+    5404.5,
+    6917
+   ],
+   [
+    5425,
+    6920.5
+   ],
+   [
+    5431.5,
+    6888
+   ],
+   [
+    5465,
+    6895
+   ],
+   [
+    5456,
+    6936.5
+   ],
+   [
+    5376,
+    6919.5
+   ]
+  ],
+  "w1593556600": [
+   [
+    5459,
+    6793
+   ],
+   [
+    5481,
+    6798
+   ],
+   [
+    5475.5,
+    6819.5
+   ],
+   [
+    5454,
+    6814.5
+   ]
+  ],
+  "w888332258": [
+   [
+    5719,
+    6552
+   ],
+   [
+    5748,
+    6557.5
+   ],
+   [
+    5740,
+    6590
+   ],
+   [
+    5712,
+    6584
+   ]
+  ],
+  "w1122038425": [
+   [
+    5955,
+    6640
+   ],
+   [
+    5970,
+    6641
+   ],
+   [
+    5969,
+    6661
+   ],
+   [
+    5953.5,
+    6660
+   ]
+  ]
+ },
+ "gone": [
+  "v48c53fab35",
+  "vcbd2dc96f1",
+  "vdbdc724e5a",
+  "w1122033441",
+  "s5969x6280",
+  "vcade6fa067"
+ ]
+}

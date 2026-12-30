@@ -49,7 +49,7 @@ for (let seed = +first; seed < +first + +runs; seed++) {
       if (o.x < BOUNDS.x0 - 3 || o.x > BOUNDS.x1 + 3 || o.z < BOUNDS.z0 - 3 || o.z > BOUNDS.z1 + 3) { if (!gone++) w.add('leaves the world', '-', e0, `${scene} ${seed}: ground ${G.surfaceAt(o.x, o.z)}, ${o.speed.toFixed(0)} m/s`); if (o.x < BOUNDS.x0 - 60 || o.x > BOUNDS.x1 + 60 || o.z < BOUNDS.z0 - 60 || o.z > BOUNDS.z1 + 60) break }
       const q = indoors(o.x, o.z, o.y); if (q) w.add('in a building', `${q.r.use} ${q.r.id}`, e0, `${scene} ${seed}: ${q.r.name ?? ''} floor ${o.y.toFixed(1)}, building ${q.pl.foot.toFixed(1)} to ${q.pl.top.toFixed(1)}`)
       if (scene === 'under' && onDeck && last >= 0 && last !== o.deck && W.decks[o.deck] === onDeck) onDeck = null // over from the deck beside it (Inorbit's two car ramps touch), not from below
-      if (scene === 'under' && onDeck && last < 0 && W.decks[o.deck] === onDeck && Math.abs(o.y - G.base(o.x, o.z)) < 0.3) onDeck = null // onto its end, where it lies on the ground: a way like any other (the Ring Road at Narsingi)
+      if (scene === 'under' && onDeck && last < 0 && W.decks[o.deck] === onDeck && Math.min(Math.abs(o.y - G.base(o.x, o.z)), Math.abs(G.at(o.x, o.z, o.y + 0.3).y - G.base(o.x, o.z))) < 0.3) onDeck = null // onto its end, where it lies on the ground: a way like any other (the Ring Road at Narsingi), also in a jump from the bank beside it (at the Financial District)
       if (scene === 'under' && o.deck >= 0 && W.decks[o.deck] === onDeck && onDeck.level > 0 && o.y > G.base(o.x, o.z) + 1.2 && ++ms > 0) { w.add('onto a deck from below', onDeck.id, e0, `${scene} ${seed}`); onDeck = null }
       last = o.deck
       if (scene === 'deck' && onDeck && o.y < alongDeck(onDeck, 0).y - 30) onDeck = null

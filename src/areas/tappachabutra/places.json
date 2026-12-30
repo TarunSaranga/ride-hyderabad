@@ -1,0 +1,24 @@
+[
+ {
+  "id": "toli-masjid",
+  "name": "Toli Masjid",
+  "te": "టోలి మసీదు",
+  "kind": "culture",
+  "x": 5972,
+  "z": 7004,
+  "r": 40,
+  "src": "w826348963",
+  "fact": "Musa Khan built it in 1671 from his fee of one damri in every rupee spent on Mecca Masjid. It is also called Damri Masjid."
+ },
+ {
+  "id": "musi-jiyaguda",
+  "name": "100 Feet Road, Jiyaguda",
+  "te": "వంద అడుగుల రోడ్డు జియాగూడ",
+  "kind": "landmark",
+  "x": 6440,
+  "z": 7717,
+  "r": 45,
+  "src": "w400707867",
+  "fact": "The road runs along the Musi. When heavy rain swells the river, the police close it."
+ }
+]
