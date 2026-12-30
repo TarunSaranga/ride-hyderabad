@@ -74,9 +74,10 @@ def along(t):
 
 
 def floating(t):
-    """Beds of water hyacinth, with reeds in patches and at the shore, where MATS in facts.py has green ground on a lake (level.py)."""
-    n = 0
-    F = own('facts'); far, thin = getattr(F, 'REEDS_FAR', (1e9, 1.))      # REEDS: where they grow, if not on all of MATS; REEDS_FAR = (metres from the shore, share of the plants that stand further out), for a lake that nobody sees into the middle of
+    """Beds of water hyacinth, with reeds in patches and at the shore, where MATS in facts.py has green ground on a lake (level.py), or REEDS, if they grow only on a part of that. On large beds MATS_NEAR = metres thins them out where
+    no road and no shore is so near: there they are farther from every rider than plants of this size are drawn, and only the tall patches of reed stay. REEDS_FAR = (metres from the shore, share of the plants that stand further out)
+    keeps some of all kinds there, for a bed that is seen from a flyover or a dam."""
+    n = 0; F = own('facts'); far, thin = getattr(F, 'REEDS_FAR', (1e9, 1.)); close = getattr(F, 'MATS_NEAR', None); roads = shapely.STRtree([t.lines[i] for i in t.low]) if close else None
     for p in getattr(F, 'REEDS', getattr(F, 'MATS', {})).values():
         shapely.prepare(p); x0, z0, x1, z1 = p.bounds; edge = p.boundary
         for x in np.arange(x0, x1, 3.6):
@@ -84,6 +85,7 @@ def floating(t):
                 u, v = x + t.rng.uniform(-1.7, 1.7), z + t.rng.uniform(-1.7, 1.7)
                 if not shapely.contains_xy(p, u, v) or far < 1e9 and t.rng.random() > thin and edge.distance(Point(u, v)) > far: continue
                 k = np.sin(u * .043 + 1.3) * np.sin(v * .057) + .5 * np.sin(u * .11 - v * .09); tall = k > .8 or edge.distance(Point(u, v)) < 9 and t.rng.random() < .3
+                if close and not (tall and t.rng.random() < .25) and not len(roads.query(Point(u, v), predicate='dwithin', distance=close)): continue
                 if (tall or t.rng.random() < .8) and t.plant('reeds' if tall else 'hyacinth', u, v, t.rng.uniform(.4, .75) if tall else t.rng.uniform(.9, 1.7), hand=True): n += 1
     if n: print(n, 'floating plants and reeds', flush=True)
 

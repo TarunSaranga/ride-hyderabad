@@ -6,7 +6,7 @@ streets.py calls seen(), walls() and huts() for every section. What was seen on 
   "clean"  [[[x, z], ...]]               lines along a road where photos show no huts and carts: none stands by lot within 30 m
   "empty"  {"sheet": s, "plot": s}       shares of the other stretches without a house (default: SHARE)
                                          "heaps" in it: how much of the sand, rubble and refuse of Manikonda lies there (default: all of it)
-  "trade"  {class of road: number}       huts and carts to the 100 m elsewhere (default: HUTS); give a small number in office and villa quarters
+  "trade"  {class of road: number}       huts and carts to the 100 m elsewhere (default: HUTS), or {name of a road: number} for one road; give a small number in office and villa quarters
 
 Counted on 18 forward views of Manikonda's main road, 900 m, one every 50 m (Mapillary, June 2020; looked at only): of 17 stretches without a house 7 have sheets, 7 a wall of blocks, 3 are open. 2 to 3 huts, carts and
 stalls stand on 100 m of road, most of them in twos and threes before the empty ground and at crossings.
@@ -129,7 +129,7 @@ def huts(t):
     from town import sample
     keep = _own(t, 'huts'); rng = t.rng; n = 0; near = shapely.STRtree([*t.known, *map(LineString, KNOWN.get('clean', []))])
     for k, (name, line, hw, sides) in enumerate(_roads(t)):
-        cls = t.edges[min(t.tree.query_nearest(line.interpolate(.5, normalized=True)))]['cls']; want = HUTS.get(cls, 0) * line.length / 100; want = int(want + rng.random())
+        cls = t.edges[min(t.tree.query_nearest(line.interpolate(.5, normalized=True)))]['cls']; want = HUTS.get(name, HUTS.get(cls, 0)) * line.length / 100; want = int(want + rng.random())
         for _ in range(40):
             if want <= 0: break
             side = rng.choice(sides); s = rng.uniform(6, line.length - 6); e = t.empty.get((k, side), {}); free = any(v and abs(q - s) < 5 for q, v in e.items())

@@ -1,0 +1,21 @@
+{
+ "id": "nizampet-power",
+ "osm": [],
+ "iouGate": false,
+ "parts": [],
+ "facts": [
+  {
+   "what": "Outlines of two substations in Pragathi Nagar",
+   "value": 2,
+   "evidence": "measured",
+   "source": "OpenStreetMap ways 845714172 and 872846585"
+  }
+ ],
+ "guess": [
+  "33 kV",
+  "everything inside the yards"
+ ],
+ "unknown": [
+  "no tower of a high line stands in the section"
+ ]
+}
