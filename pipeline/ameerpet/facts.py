@@ -100,6 +100,8 @@ def deck_more(o):
         else: o.update(paint=1, rail='beams-grey', bars='left' if p[2] < CROSS[1] and q[2] < CROSS[1] else 'none')      # the crossing itself: a railing on its northern side only
     """Both flyovers have a kerb of yellow and black blocks, a plain parapet above it and a thick dark pipe on top (street photos of June 2020 and June 2025)."""
     if o['name'] in ('Begumpet Railway Flyover', 'Punjagutta Flyover', SLIP): o['paint'] = 3
+    if o['name'] == 'Punjagutta Flyover': o['wall'] = 'ribs'      # ramps between ribbed panels (2571160456510921)
+    elif o.get('paint') == 3: o.update(wall='blocks', tone='sand')      # cast blocks under a sand-coloured band (1229427905260890, 2479995179018500)
 
 
 STATION = {1480581787, 1480581788, 1349022851, *range(1545718014, 1545718022)}      # foot bridges and stairs that belong to stations: src/landmarks/metro-stations and ameerpet-rail draw them
