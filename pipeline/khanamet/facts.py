@@ -87,7 +87,7 @@ def _middle(E):
 # Places where the ground of the radar map (30 m to a point) cannot be right: a road that dives under the rails begins to fall before the crossing in front of it. x, z, height, radius.
 # guess: every height, the highest that lets the road pass with FREE and no slope over 6 %
 LOW = [((49., -3695.), 6.1, 22.), ((33., -3689.), 6.2, 14.), ((-131.5, -3991.5), 7.1, 10.), ((-94., -4065.), 7.1, 12.), ((-141., -3985.), 7.6, 9.),
-       (DRIVE_END, 7.9, 9.)]      # the forecourt of the old booking hall
+       (DRIVE_END, 7.9, 9.), (tuple(rail.world(-12, 13)), 10.85, 5.)]      # the forecourts of the old booking hall and of the new hall
 
 
 def known(E):
@@ -132,7 +132,7 @@ def hold(E, goal, wr, near):
     # The old booking hall stands 0.85 m over its forecourt on Kukatpally's side (steps in the picture of its front)
     top = rail.height(*rail.world(66, -30))[0] + .86; slope = np.where((u > 51) & (u < 80), v < -38, np.clip((-31 - v) / 9, 0, 1))      # beside the hall the ground falls gently
     m = (u > 40) & (u < 92) & (v < -31) & (v > -66) & (slope > 0) & free; goal[m], wr[m] = (top - .81 * slope)[m], 5e3
-    t = np.clip((-8 - u) / 14, 0, 1); m = (t > 0) & (t < 1) & (v > 6) & (v < 54) & free; goal[m], wr[m] = ((rail.height(*rail.world(38, 0))[0] + .86) * (1 - t) + goal * t)[m], np.maximum(wr[m], 4e2)      # so does the new forecourt towards the north-west
+    t = np.clip((-8 - u) / 14, 0, 1); m = (t > 0) & (t < 1) & (v > 6) & (v < 54) & free; goal[m], wr[m] = (rail.height(*rail.world(38, 0))[0] + .86) * (1 - t[m]) + Grid(load('dem')['bare']).at(X[m], Z[m]) * t[m], np.maximum(wr[m], 4e2)      # so does the new forecourt towards the north-west
     # The pond at the foot of the hill of rubble (way 1199771915): its banks rise no steeper than loose stones lie. The radar map gives a wall of 5 m. guess: 1 in 2
     for w in load('dem')['water']:
         if not w['poly'].dwithin(Point(POND), 1): continue
