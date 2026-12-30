@@ -7,7 +7,7 @@ import { KIND } from './glb'
 import { MOVER } from '../core/movers'
 import type { AudioApi, EngineKind } from '../audio/api'
 import { TrafficDraw, FXK, PLATES, plateShapes } from './draw'
-import { loadLibrary, type Library } from './library'
+import { loadLibrary, type Library, type Shape } from './library'
 import { crewOf, dressBox, dressPerson, dressPlate, dressVehicle, foodPaint, foodSeed, paintAt } from './looks'
 import { mark } from './mark'
 import { CAR, GOING, Metro, metroShapes, Rolling, SETS } from './metro'
@@ -88,22 +88,25 @@ function pool(d: TrafficDraw, i: number, t: (typeof TYPES)[number]) {
   for (let q = 0; q < N; q++) { const a = a0 + st * (q + 1), yb = G0.at(x + sn * a, z - cs * a, ya + 0.5).y, m = a - st / 2; w[0] = x + sn * m; w[1] = (ya + yb) / 2; w[2] = z - cs * m; w[7] = (yb - ya) / st; w[12] = -1 + 2 * q / N; w[13] = -1 + 2 * (q + 1) / N; d.strip(FXK.POOL); ya = yb }
 }
 /** One glowing lamp; size and colour are in d.w. `mid`: far away the pair melts into one in the middle. */
-function glow(d: TrafficDraw, l: { x: number; y: number; z: number }, mid: boolean) { const v = d.v, w = d.w, h = v[3], sn = Math.sin(h), cs = Math.cos(h), lx = mid ? 0 : l.x; w[0] = v[0] + lx * cs - l.z * sn; w[1] = v[1] + v[11] + l.y - Math.tan(v[4] + v[6]) * l.z; w[2] = v[2] + lx * sn + l.z * cs; d.quad(FXK.GLOW) }
+/** how far the bars of the vehicle in hand are turned */ let bent = 0
+function glow(d: TrafficDraw, l: { x: number; y: number; z: number }, mid: boolean, bars: Shape['steer'] = undefined) {
+  const v = d.v, w = d.w, h = v[3], sn = Math.sin(h), cs = Math.cos(h); let lx = mid ? 0 : l.x, lz = l.z; if (bars) { const a = bent, q = lz - bars.z - (l.y - bars.y) * Math.tan(bars.rake); lz += q * (Math.cos(a) - 1) + lx * Math.sin(a); lx = lx * Math.cos(a) - q * Math.sin(a) } // it turns with the bars
+  w[0] = v[0] + lx * cs - lz * sn; w[1] = v[1] + v[11] + l.y - Math.tan(v[4] + v[6]) * lz; w[2] = v[2] + lx * sn + lz * cs; d.quad(FXK.GLOW) }
 /** Glow round lamps and the light they throw on the road. By day only brake lights and indicators glow, faintly. */
 function lights(d: TrafficDraw, i: number, sh: number, seen: boolean, ind: number) {
-  const q = L.shapes[sh], t = TYPES[sh], v = d.v, w = d.w, dist = P[pDIST], fade = P[pFADE], night = nightF, brk = brake[i], dim = 0.18 + 0.82 * night; if (night > 0.3 && dist < 75 && t.key !== 'cycle') pool(d, i, t); if (!seen || dist > 260) return
+  const q = L.shapes[sh], t = TYPES[sh], v = d.v, w = d.w, dist = P[pDIST], fade = P[pFADE], night = nightF, brk = brake[i]; bent = steer[i]; const dim = 0.18 + 0.82 * night; if (night > 0.3 && dist < 75 && t.key !== 'cycle') pool(d, i, t); if (!seen || dist > 260) return
   // How far the camera stands to the front: lamps shine that way.
   const face = ((cam.px - v[0]) * Math.sin(v[3]) - (cam.pz - v[2]) * Math.cos(v[3])) / Math.max(1, dist), one = dist > 45, mid = one && !t.two; w[5] = w[6] = w[7] = w[11] = 0
-  if (face > 0.05 && night > 0.15 && t.key !== 'cycle') { const k = 0.85 * night * fade * face * face, cold = S!.seed[i] * 5 % 1 > 0.55, l = q.head; w[4] = (t.two ? 0.17 : 0.21) + Math.min(dist, 12) * 0.014 + dist * 0.006; w[8] = (cold ? 0.88 : 1) * k; w[9] = (cold ? 0.95 : 0.83) * k; w[10] = (cold ? 1 : 0.58) * k; for (let n = 0; n < l.length; n++) { if (l[n].y > 1.6 || harm.dark(hurtOf[i], l[n].x, l[n].y, l[n].z)) continue; glow(d, l[n], mid); if (one) break } }
+  if (face > 0.05 && night > 0.15 && t.key !== 'cycle') { const k = 0.85 * night * fade * face * face, cold = S!.seed[i] * 5 % 1 > 0.55, l = q.head; w[4] = (t.two ? 0.17 : 0.21) + Math.min(dist, 12) * 0.014 + dist * 0.006; w[8] = (cold ? 0.88 : 1) * k; w[9] = (cold ? 0.95 : 0.83) * k; w[10] = (cold ? 1 : 0.58) * k; for (let n = 0; n < l.length; n++) { if (l[n].y > 1.6 || harm.dark(hurtOf[i], l[n].x, l[n].y, l[n].z)) continue; glow(d, l[n], mid, q.steer); if (one) break } }
   if (face < 0.1) { const k = (0.22 * night + 0.6 * brk * dim) * fade * Math.min(1, 0.35 - face); if (k > 0.02) { const l = q.tail; w[4] = (t.two ? 0.13 : 0.19) + 0.03 * brk + dist * 0.005; /* not further than a hand's breadth round the lamp */ w[8] = k; w[9] = 0.05 * k; w[10] = 0.02 * k; for (let n = 0; n < l.length; n++) { if (harm.dark(hurtOf[i], l[n].x, l[n].y, l[n].z)) continue; glow(d, l[n], mid); if (one) break } } }
-  if (P[pON]) { const k = 0.5 * dim * fade, l = q.ind; w[4] = 0.17 + dist * 0.004; w[8] = k; w[9] = 0.42 * k; w[10] = 0.03 * k; for (let n = 0; n < l.length; n++) if ((ind === 2 || (ind < 0 ? l[n].x < 0 : l[n].x > 0)) && l[n].z < 0 === face > 0) glow(d, l[n], false) }
+  if (P[pON]) { const k = 0.5 * dim * fade, l = q.ind; w[4] = 0.17 + dist * 0.004; w[8] = k; w[9] = 0.42 * k; w[10] = 0.03 * k; for (let n = 0; n < l.length; n++) if ((ind === 2 || (ind < 0 ? l[n].x < 0 : l[n].x > 0)) && l[n].z < 0 === face > 0) glow(d, l[n], false, l[n].z < 0 ? q.steer : undefined) }
 }
 /** Body movement: eased, so that thinking every other frame does not show. */
 function sway(i: number, t: (typeof TYPES)[number]) {
   const s = S!, dt = dtF, v = s.v[i], e2 = 1 - Math.exp(-dt * 11), rate = Math.max(-1.6, Math.min(1.6, P[pDH] / dt)); turn[i] += (rate - turn[i]) * e2; rolled[i] += v * dt; const lat = turn[i] * v
-  const lock = t.two ? 0.12 + Math.min(v, 3) * 0.08 : 0.6 /* the hands of a rider do not follow the bars: 4 cm off at 0.12 */
-  steer[i] += (Math.max(-lock, Math.min(lock, Math.atan2(t.wb * turn[i], Math.max(v, 0.7)))) - steer[i]) * e2
-  sp.step(i, s.type[i], s, Math.hypot(s.x[i] - cam.px, s.y[i] - cam.py, s.z[i] - cam.pz), Math.max(-0.07, Math.min(0.07, -lat * (t.key === 'auto' ? 0.02 : 0.013))))
+  const off = Math.hypot(s.x[i] - cam.px, s.y[i] - cam.py, s.z[i] - cam.pz), lock = t.two ? (off < OWN_POSE - 8 ? 0.42 : 0.12 + Math.min(v, 3) * 0.08) /* far away the hands of a rider do not follow the bars: 4 cm off at 0.12 */ : 0.6, idle = t.two && v < 0.25
+  steer[i] += (Math.max(-lock, Math.min(lock, idle ? hold.rest[i] : Math.atan2(t.wb * turn[i], Math.max(v, 0.7)))) - steer[i]) * (t.two ? 1 - Math.exp(-dt * Math.min(11, 3 + v * 4)) : e2)
+  sp.step(i, s.type[i], s, off, Math.max(-0.07, Math.min(0.07, -lat * (t.key === 'auto' ? 0.02 : 0.013))))
   if (t.two) lean[i] += (Math.max(-0.6, Math.min(0.6, Math.atan(lat / 9.8))) + hold.prop[i] - lean[i]) * (1 - Math.exp(-dt * 7)); else lean[i] = Math.atan(s.bank[i] + sp.cant[i])
   brake[i] += ((s.acc[i] < -0.35 || v < 0.15 && (s.seed[i] * 7 % 1) < 0.6 ? 1 : 0) - brake[i]) * Math.min(1, dt * 14)
 }
@@ -111,7 +114,7 @@ function caster(row: number, shape: number, lod: number) { if (nCast < CAST) { c
 /** A real body on seat c, if one is free. */
 function rider(i: number, o: number, sh: number, c: { x: number; y: number; z: number }, t: (typeof TYPES)[number], seen: boolean, shade: boolean) {
   const b = body(o, S!.seed[i]), v = D!.v; if (b < 0) return false; if (clip[who[o]] === 'sit_chair') { CHAIR.x = c.x; CHAIR.y = c.y - 0.385; CHAIR.z = c.z; c = CHAIR } place(v, c)
-  const k = o - i * SEATS, name = clip[who[o]], w = Math.min(1, (OWN_POSE - P[pDIST]) / 8); let sit = null; if (w > 0) { sit = hold.sit(i, k, G, t.two ? k ? SEAT.BEHIND : SEAT.RIDER : k ? SEAT.FARE : SEAT.DRIVER, name, w); sit.road = -(c.y + v[11]); sit.slope = Math.tan(lean[i] + br[i] - Math.atan(S!.bank[i])) }
+  const k = o - i * SEATS, name = clip[who[o]], w = Math.min(1, (OWN_POSE - P[pDIST]) / 8); let sit = null; if (w > 0) { sit = hold.sit(i, k, G, t.two ? k ? SEAT.BEHIND : SEAT.RIDER : k ? SEAT.FARE : SEAT.DRIVER, name, w); sit.road = -(c.y + v[11]); const q = L.shapes[sh].steer; if (q) { sit.axisY = q.y - c.y; sit.axisZ = q.z - c.z; sit.rake = q.rake } sit.slope = Math.tan(lean[i] + br[i] - Math.atan(S!.bank[i])) }
   bodies!.put(b, at.x, at.y, at.z, v[3], v[4] + bp[i], lean[i] + br[i], name, t.key === 'cycle' ? rolled[i] / 5.2 : (S!.time * 0.21 + S!.seed[i] * 9) % 1, Math.max(-0.7, Math.min(0.7, turn[i] * 0.8)), seen ? 1.3 * HF / Math.max(1, P[pDIST]) : 0, shade && t.two && nightF < 0.97, sit, hold.says[i] === k + 1 ? MOUTH.TALK : 0); return true
 }
 /** Riders, pillions, drivers and passengers of vehicle i. */
@@ -153,7 +156,7 @@ function shell(d: TrafficDraw, row: number, sh: number, l: number, px: number, h
 /** What the people on vehicle i go by now, into G; and where their feet are. */
 function going(i: number, h: number) {
   const s = S!, o = i * SEATS; if (who[o] < 0) return; const me = s.me, dx = me.x - s.x[i], dz = me.z - s.z[i]; let a = Math.atan2(dx, -dz) - h; a -= Math.round(a / TWO_PI) * TWO_PI
-  G.t = s.time; G.dt = dtF; G.v = s.v[i]; G.acc = s.acc[i]; G.turn = turn[i]; G.lean = lean[i]; G.bars = 0; G.ind = s.ind[i]; G.seed = s.seed[i]; G.way = a; G.near = me.state === 1 ? Math.hypot(dx, dz) : 99; hold.go(i, G, clip[who[o]], who[o + 1] >= 0)
+  G.t = s.time; G.dt = dtF; G.v = s.v[i]; G.acc = s.acc[i]; G.turn = turn[i]; G.lean = lean[i]; G.bars = L.shapes[s.type[i]].steer ? steer[i] : 0; G.ind = s.ind[i]; G.seed = s.seed[i]; G.way = a; G.near = me.state === 1 ? Math.hypot(dx, dz) : 99; hold.go(i, G, clip[who[o]], who[o + 1] >= 0)
 }
 function vehicle(i: number) {
   const s = S!, d = D!, sh = s.type[i], t = TYPES[sh], x = s.x[i], z = s.z[i], h = Math.atan2(s.hx[i], -s.hz[i]); let dh = h - head[i]; if (dh > Math.PI) dh -= TWO_PI; else if (dh < -Math.PI) dh += TWO_PI; head[i] = h; if (dtF > 0) { P[pDH] = dh; sway(i, t) } going(i, h)

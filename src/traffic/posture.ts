@@ -16,18 +16,19 @@ export interface Going { /** time and seconds since the last picture */ t: numbe
 
 export class Posture {
   /** how far each foot is down (left, right), 0..1 */ readonly foot: Float32Array; /** seconds it has stood */ readonly stood: Float32Array; /** how far the machine leans on the foot, rad to the right */ readonly prop: Float32Array; readonly lap: Float32Array
+  /** how far the bars are turned while it stands, rad to the right */ readonly rest: Float32Array
   /** who talks now: 0 nobody, 1 rider, 2 who sits behind */ readonly says: Uint8Array
   private side: Int8Array; private stops: Uint8Array; private hang: Float32Array; private lurch: Float32Array; private was: Int8Array; private seats: number
   private look: Float32Array; private nod: Float32Array; private toLook: Float32Array; private toNod: Float32Array; private next: Float32Array; private count: Uint16Array
   /** the answer of sit() */ readonly s: Sit = still()
-  constructor(cap: number, seats: number) { const f = (n = cap) => new Float32Array(n), q = cap * seats; this.seats = seats; this.foot = f(cap * 2); this.stood = f(); this.prop = f(); this.lap = f(); this.says = new Uint8Array(cap); this.side = new Int8Array(cap); this.stops = new Uint8Array(cap); this.hang = f(); this.lurch = f(); this.was = new Int8Array(cap); this.look = f(q); this.nod = f(q); this.toLook = f(q); this.toNod = f(q); this.next = f(q); this.count = new Uint16Array(q) }
+  constructor(cap: number, seats: number) { const f = (n = cap) => new Float32Array(n), q = cap * seats; this.seats = seats; this.foot = f(cap * 2); this.stood = f(); this.prop = f(); this.lap = f(); this.rest = f(); this.says = new Uint8Array(cap); this.side = new Int8Array(cap); this.stops = new Uint8Array(cap); this.hang = f(); this.lurch = f(); this.was = new Int8Array(cap); this.look = f(q); this.nod = f(q); this.toLook = f(q); this.toNod = f(q); this.next = f(q); this.count = new Uint16Array(q) }
   /** Somebody new in place i. */
-  forget(i: number) { this.foot[i * 2] = this.foot[i * 2 + 1] = this.stood[i] = this.prop[i] = this.lap[i] = this.hang[i] = this.lurch[i] = 0; this.says[i] = this.stops[i] = 0; this.was[i] = this.side[i] = 0; const o = i * this.seats; for (const a of [this.look, this.nod, this.toLook, this.toNod, this.next]) a.fill(0, o, o + this.seats) }
+  forget(i: number) { this.foot[i * 2] = this.foot[i * 2 + 1] = this.stood[i] = this.prop[i] = this.lap[i] = this.rest[i] = this.hang[i] = this.lurch[i] = 0; this.says[i] = this.stops[i] = 0; this.was[i] = this.side[i] = 0; const o = i * this.seats; for (const a of [this.look, this.nod, this.toLook, this.toNod, this.next]) a.fill(0, o, o + this.seats) }
 
   /** Once a picture for every vehicle that is drawn. `clip`: how its rider sits; pair: somebody sits behind (or in the back of an auto). */
   go(i: number, g: Going, clip: string, pair: boolean) {
     const q = STANCE[clip], dt = g.dt, u = g.seed; if (q) {
-      const new_ = this.stood[i] === 0 && this.foot[i * 2] + this.foot[i * 2 + 1] === 0, slow = g.v < (this.stood[i] > 0 ? 0.9 : g.acc < -0.6 ? 1.1 : 0.4); if (slow) { if (this.stood[i] === 0 && new_) { this.stops[i]++; const r = hash(u * 91, this.stops[i]); this.side[i] = r < q.both ? 0 : r < q.both + (1 - q.both) * 0.82 ? -1 : 1 } this.stood[i] += dt || 1e-4 } else this.stood[i] = 0
+      const new_ = this.stood[i] === 0 && this.foot[i * 2] + this.foot[i * 2 + 1] === 0, slow = g.v < (this.stood[i] > 0 ? 0.9 : g.acc < -0.6 ? 1.1 : 0.4); if (slow) { if (this.stood[i] === 0 && new_) { this.stops[i]++; const r = hash(u * 91, this.stops[i]); this.side[i] = r < q.both ? 0 : r < q.both + (1 - q.both) * 0.82 ? -1 : 1; const a = hash(u * 13, this.stops[i]) * 2 - 1; this.rest[i] = a * Math.abs(a) * 0.38 /* most keep them straight, a few let them drop to one side */ } this.stood[i] += dt || 1e-4 } else this.stood[i] = 0
       for (const k of [0, 1]) { const o = i * 2 + k, want = slow && this.side[i] !== (k ? -1 : 1) ? 1 : 0; this.foot[o] += clamp(want - this.foot[o], -dt * 2.4, dt * 3) }
       this.hang[i] += (clamp((g.v - 0.12) * 0.12, 0, 0.07) - this.hang[i]) * Math.min(1, dt * 8); this.prop[i] += ((slow ? this.side[i] * q.lean : 0) - this.prop[i]) * (1 - Math.exp(-dt * 5))
       const rest = slow && g.v < 0.2 && this.stood[i] > 1.2 + 3 * hash(u, 5) && hash(u * 37, this.stops[i]) < q.lap; this.lap[i] = clamp(this.lap[i] + (rest ? dt * 1.5 : -dt * 3), 0, 1)
