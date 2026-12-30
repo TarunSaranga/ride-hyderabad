@@ -5,6 +5,11 @@ HITEC City's does: the next section begins at that end. The game makes one line 
 
 pipeline/<area>/facts.py may hold
     METRO = {'name': 'Hyderabad Metro Blue Line', 'stations': [((x, z), (x, z), level or None)]}
+Where two lines run through a section (Ameerpet): no `name`; a station then says whose it is, ((x, z), (x, z), level, 'Miyapur Red Line').
+    'over': {line: [((x, z), metres)]}   the deck's height over the street, read from clouds of street photos; between two places it changes evenly, before the first and after the last it stays
+    'at': {line: [((x, z), y)]}   the deck's own height at a place, for instance where one line crosses over another
+    'grade': steepest slope, else .03      'leave': names of tracks that a landmark draws, not we
+    'turn': lines whose pieces are written the other way round. All pieces of a line should run the same way, because the trains' stations and signs in src/traffic/places.ts count along it
 `stations`: the two ends of a station's box along the middle of the road. The line runs straight and level there. `level`: the deck's height (y) if it was measured, else it lies 15 m over the street."""
 from geo import *
 import shapely
@@ -43,6 +48,8 @@ def _straight(p, a, b):
     a, b = np.array(a, float), np.array(b, float); L = np.hypot(*(b - a)); u = (b - a) / L; s = (p - a) @ u; d = np.abs((p - a) @ np.array([-u[1], u[0]])); t = np.clip(1 - np.maximum(np.maximum(-s, s - L), 0) / 40, 0, 1) * (d < 20); t = (t * t * (3 - 2 * t))[:, None]
     return p * (1 - t) + (a + u * s[:, None]) * t
 
+def _stations(M, name): return [(a, b, y) for a, b, y, *whose in M.get('stations', []) if not whose or whose[0] == name]
+
 def _join(p, given):
     """What the neighbours have not built yet of a line: one piece for each gap, bent into the ends of their viaducts. Returns [(points, {0 or -1: (height, slope)})]."""
     l = LineString(p); L = l.length; ends, theirs = [], []
@@ -73,20 +80,24 @@ def build(g, under, given, c):
     M = getattr(FACTS, 'METRO', {}); out = []; win = shapely.box(PX0 - PAST, PZ0 - PAST, PX1 + PAST, PZ1 + PAST); given = [d for d in given if d['kind'] == 'metro']
     for name, p in _tracks():
         name = M.get('name', name)
-        for a, b, *_ in M.get('stations', []): p = _straight(p, a, b)
+        if name in M.get('leave', ()): continue
+        for a, b, _ in _stations(M, name): p = _straight(p, a, b)
         cut, todo = LineString(p).intersection(win), []
         for part in getattr(cut, 'geoms', [cut]):
             if part.geom_type != 'LineString' or part.length < 30: continue
             todo += _join(resample(shapely.get_coordinates(part), STEP_M), [d for d in given if d['name'] == name])
         for q, held in todo:
-            gy = g.at(q[:, 0], q[:, 1]); X = under.crossing(q, 9.0, set()); tgt, tw, grade, mid = gy + OVER, np.full(len(q), 1.), np.full(len(q) - 1, .03), (q[1:] + q[:-1]) / 2
-            for a, b, y in M.get('stations', []):
+            gy = g.at(q[:, 0], q[:, 1]); X = under.crossing(q, 9.0, set()); tgt, tw, grade, mid = gy + OVER, np.full(len(q), 1.), np.full(len(q) - 1, M.get('grade', .03)), (q[1:] + q[:-1]) / 2
+            if name in M.get('over', {}):
+                w = LineString(q); o = sorted((w.project(Point(at)), h) for at, h in M['over'][name] if w.distance(Point(at)) < 15); tgt = gy + np.interp(cum(q), *zip(*o)); tw[:] = 1.5
+            for a, b, y in _stations(M, name):
                 a, b = np.array(a, float), np.array(b, float); L = np.hypot(*(b - a)); u = (b - a) / L; at = lambda v: ((v - a) @ u > -6) & ((v - a) @ u < L + 6) & (np.abs((v - a) @ np.array([-u[1], u[0]])) < 15); k = at(q)
                 if not k.any(): continue
                 tgt[k], tw[k] = np.median(gy[k]) + OVER if y is None else y, 12.; grade[at(mid)] = .0002
-            pins = pin(survey(), 'Hyderabad Metro', q, 9.); fixed = {}
+            pins = pin(survey(), 'Hyderabad Metro', q, 9.) + pin([('Metro', *at, y, 9000.) for at, y in M.get('at', {}).get(name, ())], 'Metro', q, 9.); fixed = {}
             for e, (y, slope) in held.items():
                 fixed['m0' if e == 0 else 'm1'] = y; pins += [(i if e == 0 else len(q) - 2 - i, 1. if e == 0 else 0., y + slope * STEP_M * (i + 1), 8000.) for i in range(2)]
             y = lp([dict(p=q, a='m0', b='m1', w=9., target=tgt, tw=tw, grade=grade, R=2200., lo=[(k, v + (3. if f['cls'] == 'foot' else CLEAR) + THICK['metro']) for k, v, f in X] + [(k, gy[k] + 7.2) for k in range(len(q))], hi=[], pins=pins)], 'metro', c, name, fixed)[0]
+            if name in M.get('turn', ()): q, y, gy = q[::-1].copy(), y[::-1].copy(), gy[::-1].copy()
             out.append(dict(kind='metro', name=name, e=None, i=-1, p=q, y=y, gy=gy, w=9., cover=[], level=2)); print(f'    {name}: {LineString(q).length:.0f} m from {q[0].round(1).tolist()} to {q[-1].round(1).tolist()}, {np.min(y - gy):.1f} to {np.max(y - gy):.1f} m over the street, {len(held)} ends at a neighbour\'s')
     return out

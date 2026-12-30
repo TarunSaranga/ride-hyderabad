@@ -4,9 +4,11 @@ import { run, type Flight } from './access'
 import { arc, GAP } from './roof'
 import { bx, ex, face, LOOK, p3, q4, wa, wq, type P2 } from './shape'
 import { pierAt } from './under'
+/** Sheet inside the girder between the platforms. Nobody sees it; it closes the plan from above, so that a house of the map with the outline of the station gives way (src/build/claims.ts). */
+export const bed = (S: Spec) => (m: Mesher) => { const H = S.f.L / 2; m.look(LOOK.under); m.quad(p3(-H, 3.6, -1.7), p3(H, 3.6, -1.7), p3(H, -3.6, -1.7), p3(-H, -3.6, -1.7)) }
 /** The station from far off: box, piers, roof halves, end walls; under 3,000 triangles with the arms. */
 export const farBody = (S: Spec) => (m: Mesher) => {
-  const H = S.f.L / 2, L = S.wall ?? LOOK.wall, V = [GAP, 4.5, 6.9, 9.2, 11.35], P = pierAt(S)
+  const H = S.f.L / 2, L = S.wall ?? LOOK.wall, V = [GAP, 4.5, 6.9, 9.2, 11.35], P = pierAt(S); bed(S)(m)
   P.forEach((s, i) => { const g = S.f.low(s, 0) - 0.5; m.look(S.pier?.(i) ?? LOOK.grey); bx(m, 1, s - 1.45, s + 1.45, -1, 1, g, -11, 'tb'); m.look(S.head?.(i) ?? LOOK.grey); bx(m, 1, s - 1.45, s + 1.45, -2.05, 2.05, -11, -9.9, 't') })
   m.look(LOOK.under); const E = S.ribTo ?? H; for (const k of [1, -1]) { ex(m, k, [[0, -10.3], [2.4, -10.02], [4.25, -9.0], [6.6, -8.1], [9.98, -7.9], [9.98, -7.0]], -H, E); for (const d of [-1, 1] as const) face(m, k, [[0, -10.3], [2.4, -10.02], [4.25, -9.0], [6.6, -8.1], [9.98, -7.9], [9.98, -7.0], [0, -7]], d < 0 ? -H : E, d) }
   for (const k of [1, -1]) { for (const p of S.sides[k > 0 ? 1 : 0]) { m.look(p.kind === 'wall' ? L : p.kind === 'blue' ? { col: 0x2d5f94, rough: 0.5 } : { col: 0x4a4b4c, rough: 0.9, glow: 0.16 }); wq(m, k, p.s0, p.s1, p.kind === 'wall' ? -6.52 : -6.45, p.kind === 'wall' ? 0.1 : -1.5, p.kind === 'wall' ? 10 : 9.8); if (p.kind !== 'wall') { m.look(L); wq(m, k, p.s0, p.s1, -1.5, 0.1, 10); wq(m, k, p.s0, p.s1, -6.52, -6.3, 10) } }

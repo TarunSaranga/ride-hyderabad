@@ -98,6 +98,8 @@ def main():
     bare = map_coordinates(h, [(gz - TZ0 + M) / S, (gx - TX0 + M) / S], order=3)
     rawg = Grid(z, TX0 - M, TZ0 - M, S)
     import terrain_laser as TL
+    over = TL.sunk(Grid(bare), gx, gz)
+    if over is not None: bare = bare - over; c(f'sheet taken down where the laser found lanes below it: {np.percentile(over, 5):.1f} to {np.percentile(over, 95):.1f} m')
     seen = getattr(own('facts'), 'ground', None)      # x, z, height of streets where the radar saw a viaduct or roofs in place of the ground (pipeline/jubilee-hills/facts.py); fades out within 190 m
     if seen is not None:
         P_ = np.array(seen(), float); P_ = np.c_[P_[:, :3], np.full(len(P_), .3), np.arange(len(P_))]; r_ = P_[:, 2] - Grid(bare).at(P_[:, 0], P_[:, 1]); bare = bare + TL.correction(P_, r_, gx, gz, sig=6., reach=75., nug=.4)
