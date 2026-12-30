@@ -1,0 +1,1795 @@
+{
+"_": "Read by pipeline/section/fronts.py on Mapillary's street photos (CC BY-SA 4.0, looked at only). by: who else has these words: text, a second reader on the same picture; twice, a photo of another day; list, the open list of places. Boards read by a person (boards.json) win.",
+"boards": [
+{
+"id": "s5631x1382",
+"x": 5637.33,
+"z": 1372.58,
+"name": "Secrets Of Hair",
+"trade": "salon",
+"floor": 1,
+"wide": 4.6,
+"seen": "2018-09",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s5631x1382",
+"x": 5636.64,
+"z": 1372.75,
+"name": "Balaji Hosiery",
+"trade": "clothes",
+"floor": 0,
+"wide": 9,
+"seen": "2018-09",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s5872x845",
+"x": 5874.64,
+"z": 850.0,
+"name": "Masterclass Art Academy",
+"trade": "tutor",
+"floor": 2,
+"wide": 3.7,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s5983x1007",
+"x": 5991.24,
+"z": 1009.68,
+"name": "Partha Dental",
+"trade": "salon",
+"floor": 1,
+"wide": 4.2,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s6722x445",
+"x": 6720.77,
+"z": 439.76,
+"name": "Anand Bazar",
+"trade": "gifts",
+"floor": 1,
+"wide": 1.6,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "s6753x397",
+"x": 6753.65,
+"z": 404.1,
+"name": "Gayathri Hosiery and Night Wear",
+"trade": "clothes",
+"floor": 0,
+"seen": "2020-01",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s6806x649",
+"x": 6811.1,
+"z": 646.34,
+"name": "Asoka Boys Hostel",
+"trade": "hostel",
+"floor": 1,
+"wide": 3.3,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "s6806x649",
+"x": 6811.1,
+"z": 644.93,
+"name": "Family Restaurant",
+"trade": "biryani",
+"floor": 1,
+"wide": 1.9,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "s6947x38",
+"x": 6946.75,
+"z": 28.6,
+"name": "Bar One",
+"trade": "restaurant",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s7009x-699",
+"x": 7008.53,
+"z": -704.02,
+"name": "AV's Happydent Dental & Orthodontic Care",
+"trade": "dental",
+"floor": 0,
+"wide": 1.9,
+"seen": "2020-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s7009x-699",
+"x": 7013.0,
+"z": -702.37,
+"name": "Andhra Bank",
+"trade": "bank",
+"floor": 0,
+"wide": 2.0,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "s7123x331",
+"x": 7125.15,
+"z": 338.1,
+"name": "Jay Durga Furnishing",
+"trade": "furniture",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s7208x1327",
+"x": 7205.53,
+"z": 1311.45,
+"name": "Raichandani Constructions",
+"trade": "estate",
+"floor": 2,
+"wide": 3.3,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "s7208x1327",
+"x": 7202.81,
+"z": 1312.74,
+"name": "Trends Footwear",
+"trade": "shoes",
+"floor": 0,
+"wide": 3.4,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s7208x1327",
+"x": 7201.3,
+"z": 1313.45,
+"name": "Bata",
+"trade": "shoes",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "s7443x1160",
+"x": 7448.85,
+"z": 1154.04,
+"name": "S 916 Hallmark Gold",
+"trade": "jewellery",
+"floor": 2,
+"wide": 6.0,
+"seen": "2016-09",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "s7443x1160",
+"x": 7445.56,
+"z": 1152.9,
+"name": "Woman's World",
+"trade": "gifts",
+"floor": 0,
+"wide": 3.5,
+"seen": "2016-09",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v052e1714d8",
+"x": 7146.13,
+"z": 322.75,
+"name": "Carpets Mattress",
+"trade": "furniture",
+"floor": 1,
+"wide": 5.5,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v2107af5446",
+"x": 6744.13,
+"z": 563.72,
+"name": "Kites Academy",
+"trade": "tutor",
+"floor": 0,
+"wide": 6.8,
+"seen": "2025-08",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v28923ad53d",
+"x": 7293.75,
+"z": 1275.71,
+"name": "Mochi Shoes",
+"trade": "shoes",
+"floor": 0,
+"wide": 3.5,
+"seen": "2020-01",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v3a73bef086",
+"x": 6727.91,
+"z": 436.63,
+"name": "Digital Marketing Campus",
+"trade": "computer",
+"floor": 0,
+"wide": 4.0,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "v41a12a944d",
+"x": 6980.43,
+"z": -695.39,
+"name": "Hero",
+"trade": "bikes",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "v62548d14a7",
+"x": 6338.06,
+"z": -125.3,
+"name": "Nethra Eye Institute",
+"trade": "tutor",
+"floor": 0,
+"wide": 4.6,
+"seen": "2019-12",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "va3948e7e9a",
+"x": 7642.49,
+"z": 1479.69,
+"name": "Modern Chicken Centre",
+"trade": "meat",
+"floor": 0,
+"wide": 2.3,
+"seen": "2025-08",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "vb2656c028d",
+"x": 7116.24,
+"z": 341.28,
+"name": "Kurl-On Mattresses",
+"trade": "furniture",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "vc9c4e11f52",
+"x": 5794.25,
+"z": 1321.48,
+"name": "Mountain Bakery",
+"trade": "bakery",
+"floor": 2,
+"wide": 4.5,
+"seen": "2022-05",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "vcee5b63ecd",
+"x": 5648.95,
+"z": 850.2,
+"name": "State Bank of India",
+"trade": "bank",
+"floor": 0,
+"wide": 2.6,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "vde6a0fd910",
+"x": 6080.0,
+"z": -643.5,
+"name": "Prime Restaurant",
+"trade": "biryani",
+"floor": 0,
+"wide": 2.6,
+"seen": "2018-09",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "veeeb6608c2",
+"x": 7171.04,
+"z": 357.35,
+"name": "Sri Rahul Medical and Surgicals",
+"trade": "pharmacy",
+"floor": 0,
+"wide": 6.8,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w233501887",
+"x": 6351.06,
+"z": -491.12,
+"name": "Australian Retail College",
+"trade": "gym",
+"floor": 2,
+"wide": 4.9,
+"seen": "2024-10",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w331357069",
+"x": 6922.66,
+"z": 263.23,
+"name": "Naveen Jewellers",
+"trade": "jewellery",
+"floor": 1,
+"wide": 7.2,
+"seen": "2026-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w339691720",
+"x": 6532.09,
+"z": 886.18,
+"name": "Needs Hair Studio",
+"trade": "salon",
+"floor": 1,
+"wide": 5.8,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w339691900",
+"x": 6541.29,
+"z": 885.7,
+"name": "Venki's Hair & Beauty Family Salon",
+"trade": "salon",
+"floor": 0,
+"wide": 2.7,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w339694562",
+"x": 6715.04,
+"z": 909.38,
+"name": "Reddy Pan Shop",
+"trade": "kirana",
+"floor": 0,
+"wide": 2.3,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w339697891",
+"x": 6825.58,
+"z": 917.57,
+"name": "Bharath Dental",
+"trade": "dental",
+"floor": 1,
+"wide": 3.9,
+"seen": "2026-11",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w339704498",
+"x": 5986.92,
+"z": 1034.81,
+"name": "Karnataka Bank ATM",
+"trade": "atm",
+"floor": 0,
+"wide": 2.8,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w339711813",
+"x": 5710.03,
+"z": 875.42,
+"name": "Preethi Skin Clinics",
+"trade": "clinic",
+"floor": 2,
+"wide": 9,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w339711813",
+"x": 5708.17,
+"z": 875.44,
+"name": "Scintilla Kreations",
+"trade": "office",
+"floor": 0,
+"wide": 4.1,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w339711813",
+"x": 5706.05,
+"z": 875.45,
+"name": "Lakme Salon",
+"trade": "salon",
+"floor": 0,
+"seen": "2026-11",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w339865031",
+"x": 5648.8,
+"z": 869.14,
+"name": "Fabindia",
+"trade": "salon",
+"floor": 0,
+"wide": 3.5,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340053404",
+"x": 6671.45,
+"z": 1200.84,
+"name": "Tata Capital",
+"trade": "office",
+"floor": 0,
+"wide": 2.9,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340062550",
+"x": 7118.56,
+"z": 1288.14,
+"name": "ICICI Bank",
+"trade": "bank",
+"floor": 3,
+"wide": 9,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w340062703",
+"x": 7024.06,
+"z": 1324.96,
+"name": "CAP Career Advice Point",
+"trade": "tutor",
+"floor": 1,
+"wide": 3.6,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340062703",
+"x": 7021.5,
+"z": 1325.0,
+"name": "F Studio",
+"trade": "clothes",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340082311",
+"x": 6754.1,
+"z": 1242.07,
+"name": "Maayas",
+"trade": "furniture",
+"floor": 0,
+"wide": 4.2,
+"seen": "2018-04",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340235880",
+"x": 6725.38,
+"z": 882.7,
+"name": "Axis Bank",
+"trade": "bank",
+"floor": 0,
+"wide": 2.6,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340236020",
+"x": 6650.51,
+"z": 874.34,
+"name": "Chopsticks",
+"trade": "tiffin",
+"floor": 0,
+"wide": 3.9,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340245486",
+"x": 6249.16,
+"z": 861.2,
+"name": "Century Mattresses",
+"trade": "furniture",
+"floor": 1,
+"wide": 3.8,
+"seen": "2026-11",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w340245486",
+"x": 6253.56,
+"z": 861.2,
+"name": "Noodles King",
+"trade": "restaurant",
+"floor": 0,
+"wide": 3.3,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340800630",
+"x": 5863.87,
+"z": 850.38,
+"name": "Country Oven",
+"trade": "bakery",
+"floor": 0,
+"wide": 7.5,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w340800645",
+"x": 5818.11,
+"z": 853.69,
+"name": "Srinath Super Bazar",
+"trade": "gifts",
+"floor": 0,
+"wide": 4.8,
+"seen": "2026-11",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w340800751",
+"x": 5718.82,
+"z": 850.3,
+"name": "Elite Fertility And Women Care",
+"trade": "clinic",
+"floor": 1,
+"wide": 4.4,
+"seen": "2026-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356269944",
+"x": 7856.81,
+"z": 1382.36,
+"name": "Sachdev Sports Co",
+"trade": "sports",
+"floor": 0,
+"wide": 8.0,
+"seen": "2025-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356269966",
+"x": 6284.8,
+"z": -222.54,
+"name": "IDBI Bank",
+"trade": "bank",
+"floor": 1,
+"wide": 2.1,
+"seen": "2020-11",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356269966",
+"x": 6284.8,
+"z": -225.02,
+"name": "Gold Loans",
+"trade": "jewellery",
+"floor": 0,
+"wide": 3.1,
+"seen": "2020-11",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356270022",
+"x": 7859.9,
+"z": 1400.15,
+"name": "Ratnadeep Supermarket",
+"trade": "kirana",
+"floor": 0,
+"seen": "2025-06",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356270076",
+"x": 6307.4,
+"z": -193.95,
+"name": "Vivo Healthcare Institute",
+"trade": "tutor",
+"floor": 0,
+"seen": "2020-11",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356270188",
+"x": 7868.18,
+"z": 1419.71,
+"name": "Apollo Pharmacy",
+"trade": "pharmacy",
+"floor": 0,
+"wide": 5.9,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356288627",
+"x": 6039.28,
+"z": 169.08,
+"name": "Medical And Surgicals Centre",
+"trade": "pharmacy",
+"floor": 1,
+"wide": 2.1,
+"seen": "2020-11",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356288693",
+"x": 6076.36,
+"z": 9.47,
+"name": "Metro Wines",
+"trade": "wine",
+"floor": 1,
+"wide": 9,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356288693",
+"x": 6078.03,
+"z": 1.46,
+"name": "Dental Hospital",
+"trade": "dental",
+"floor": 0,
+"wide": 3.6,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356288856",
+"x": 6228.98,
+"z": 55.54,
+"name": "Cafe Coffee Day",
+"trade": "cafe",
+"floor": 0,
+"wide": 2.2,
+"seen": "2019-12",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356436455",
+"x": 5423.11,
+"z": 178.07,
+"name": "Baby Toys & Sports",
+"trade": "sports",
+"floor": 0,
+"wide": 1.6,
+"seen": "2021-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356436829",
+"x": 5712.1,
+"z": 1354.91,
+"name": "Anu Wines",
+"trade": "wine",
+"floor": 0,
+"wide": 9,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356465094",
+"x": 6485.95,
+"z": -452.51,
+"name": "Virgou Tiffins",
+"trade": "tiffin",
+"floor": 0,
+"wide": 5.1,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356465141",
+"x": 6973.58,
+"z": -517.8,
+"name": "Electric Dry Cleaners",
+"trade": "laundry",
+"floor": 0,
+"wide": 3.6,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356465410",
+"x": 6976.77,
+"z": -538.03,
+"name": "Sarovar Restaurant and Bar",
+"trade": "restaurant",
+"floor": 0,
+"wide": 3.5,
+"seen": "2020-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356465515",
+"x": 6332.07,
+"z": -466.88,
+"name": "Amul Parlour",
+"trade": "salon",
+"floor": 0,
+"wide": 3.5,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356465515",
+"x": 6330.3,
+"z": -470.15,
+"name": "Veerji De Punjabi Parathe",
+"trade": "biryani",
+"floor": 0,
+"seen": "2020-02",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356480622",
+"x": 7747.3,
+"z": 947.65,
+"name": "Edwise International",
+"trade": "tutor",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356480622",
+"x": 7747.3,
+"z": 947.65,
+"name": "Digital Mojo",
+"trade": "electronics",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356480755",
+"x": 7863.14,
+"z": 1286.89,
+"name": "Pratul Honda",
+"trade": "bikes",
+"floor": 0,
+"wide": 2.6,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356501552",
+"x": 7561.5,
+"z": 238.71,
+"name": "Continental Coffee",
+"trade": "cafe",
+"floor": 5,
+"wide": 2.4,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356534682",
+"x": 7428.47,
+"z": 1193.72,
+"name": "Ezone Hometown",
+"trade": "electronics",
+"floor": 3,
+"wide": 9,
+"seen": "2020-01",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356534964",
+"x": 7505.3,
+"z": 248.8,
+"name": "LOT Mobiles",
+"trade": "mobile",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356534965",
+"x": 7569.97,
+"z": 278.39,
+"name": "Gateway Visas",
+"trade": "travel",
+"floor": 2,
+"wide": 3.2,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356535175",
+"x": 7593.86,
+"z": 287.11,
+"name": "The Deccan Pen Stores",
+"trade": "print",
+"floor": 0,
+"wide": 8.9,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356535201",
+"x": 7169.4,
+"z": -50.59,
+"name": "IndusInd Bank",
+"trade": "bank",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356535201",
+"x": 7168.73,
+"z": -44.6,
+"name": "HDFC Bank",
+"trade": "bank",
+"floor": 0,
+"wide": 1.6,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356535230",
+"x": 7122.35,
+"z": -52.22,
+"name": "Brown Bear Bakers",
+"trade": "bakery",
+"floor": 0,
+"wide": 6.0,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356565049",
+"x": 6775.69,
+"z": 605.59,
+"name": "Fitness Court Gym",
+"trade": "gym",
+"floor": 3,
+"wide": 5.2,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356565059",
+"x": 6803.08,
+"z": 639.61,
+"name": "Family Restaurant",
+"trade": "biryani",
+"floor": 1,
+"wide": 6.2,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356565059",
+"x": 6803.95,
+"z": 640.65,
+"name": "New Andhra Watch Co",
+"trade": "jewellery",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356565069",
+"x": 7242.3,
+"z": 1309.35,
+"name": "Himalaya Book World",
+"trade": "books",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356565145",
+"x": 6794.33,
+"z": 627.6,
+"name": "American Dental Hospital",
+"trade": "dental",
+"floor": 1,
+"wide": 2.8,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w356565287",
+"x": 6764.21,
+"z": 594.92,
+"name": "Mataam Al Jazirah Mandi",
+"trade": "restaurant",
+"floor": 1,
+"wide": 3.9,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356568145",
+"x": 7226.51,
+"z": 349.48,
+"name": "Vijay Textiles",
+"trade": "clothes",
+"floor": 1,
+"wide": 9,
+"seen": "2025-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356568149",
+"x": 7211.65,
+"z": 351.2,
+"name": "Balaji Santosh Family Dhaba",
+"trade": "biryani",
+"floor": 0,
+"seen": "2025-06",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w356568151",
+"x": 7197.2,
+"z": 349.65,
+"name": "Indian Bank",
+"trade": "bank",
+"floor": 0,
+"seen": "2025-06",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357098253",
+"x": 6993.86,
+"z": -639.0,
+"name": "Salasar Santosh Dhaba",
+"trade": "biryani",
+"floor": 1,
+"wide": 5.3,
+"seen": "2020-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357098253",
+"x": 6994.53,
+"z": -643.75,
+"name": "Om Prakash Sanitary Ware",
+"trade": "hardware",
+"floor": 0,
+"wide": 2.0,
+"seen": "2020-02",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357098429",
+"x": 6998.64,
+"z": -665.46,
+"name": "Krishna Enterprises",
+"trade": "gifts",
+"floor": 0,
+"wide": 2.7,
+"seen": "2020-02",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357310764",
+"x": 6720.61,
+"z": 547.5,
+"name": "Spark IAS Institute",
+"trade": "tutor",
+"floor": 3,
+"wide": 9,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357326944",
+"x": 7606.74,
+"z": 1044.07,
+"name": "Karni Jewellers",
+"trade": "jewellery",
+"floor": 1,
+"wide": 7.8,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357326983",
+"x": 7584.75,
+"z": 1045.33,
+"name": "Amaravati Jewellers",
+"trade": "jewellery",
+"floor": 1,
+"wide": 4.4,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357326983",
+"x": 7585.01,
+"z": 1045.28,
+"name": "BlueStone Jewellery",
+"trade": "jewellery",
+"floor": 0,
+"wide": 3.7,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357326983",
+"x": 7574.5,
+"z": 1047.3,
+"name": "Valmiki Group",
+"trade": "office",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357327020",
+"x": 7797.73,
+"z": 718.25,
+"name": "Mainland China",
+"trade": "restaurant",
+"floor": 1,
+"wide": 9,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357327310",
+"x": 7631.78,
+"z": 1037.73,
+"name": "CMR Jewellers",
+"trade": "jewellery",
+"floor": 2,
+"wide": 9,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357342355",
+"x": 6580.96,
+"z": 110.41,
+"name": "Suresh IT Academy",
+"trade": "tutor",
+"floor": 3,
+"wide": 2.4,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357342522",
+"x": 6627.95,
+"z": 98.36,
+"name": "Emax Technologies",
+"trade": "tutor",
+"floor": 0,
+"wide": 2.6,
+"seen": "2025-08",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357401539",
+"x": 7678.5,
+"z": 1035.98,
+"name": "JD Institute of Fashion Technology",
+"trade": "clothes",
+"floor": 5,
+"wide": 9,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357401539",
+"x": 7655.35,
+"z": 1034.95,
+"name": "Azent Overseas Education",
+"trade": "tutor",
+"floor": 4,
+"wide": 3.7,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357401539",
+"x": 7662.28,
+"z": 1035.26,
+"name": "HDFC Mutual Fund",
+"trade": "bank",
+"floor": 2,
+"wide": 3.0,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357401539",
+"x": 7678.34,
+"z": 1035.98,
+"name": "Helios The Watch Store",
+"trade": "jewellery",
+"floor": 0,
+"wide": 4.5,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357444368",
+"x": 6962.62,
+"z": 1579.08,
+"name": "Mebaz",
+"trade": "clothes",
+"floor": 2,
+"wide": 9,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357464080",
+"x": 6906.68,
+"z": 282.1,
+"name": "Choudhary Jewellery",
+"trade": "jewellery",
+"floor": 1,
+"wide": 2.5,
+"seen": "2026-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357464080",
+"x": 6905.76,
+"z": 293.16,
+"name": "Mahaya Jewellers",
+"trade": "jewellery",
+"floor": 0,
+"wide": 2.1,
+"seen": "2026-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w357464126",
+"x": 6849.25,
+"z": 90.42,
+"name": "Food Court",
+"trade": "tiffin",
+"floor": 2,
+"wide": 6.1,
+"seen": "2024-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357464128",
+"x": 7012.53,
+"z": 360.19,
+"name": "Duroflex Store",
+"trade": "gifts",
+"floor": 1,
+"wide": 9,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357464128",
+"x": 7012.77,
+"z": 363.23,
+"name": "Shri Amba Interiors",
+"trade": "interior",
+"floor": 1,
+"wide": 2.5,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w357464248",
+"x": 7766.38,
+"z": 890.19,
+"name": "Landmark Stationery",
+"trade": "books",
+"floor": 2,
+"wide": 7.6,
+"seen": "2020-01",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w361405941",
+"x": 6304.57,
+"z": -473.05,
+"name": "Educational Academy World",
+"trade": "tutor",
+"floor": 0,
+"wide": 3.8,
+"seen": "2024-10",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w361502207",
+"x": 5878.93,
+"z": 1301.36,
+"name": "Southern Mirchi",
+"trade": "biryani",
+"floor": 0,
+"wide": 1.9,
+"seen": "2023-05",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w361506572",
+"x": 7729.23,
+"z": 977.13,
+"name": "Cuban Boutique",
+"trade": "tailor",
+"floor": 1,
+"wide": 4.4,
+"seen": "2020-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w382432592",
+"x": 5779.11,
+"z": 175.41,
+"name": "Amaron",
+"trade": "electronics",
+"floor": 2,
+"wide": 3.9,
+"seen": "2026-06",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w382432592",
+"x": 5778.5,
+"z": 177.31,
+"name": "Motilal Oswal Financial Services",
+"trade": "office",
+"floor": 1,
+"wide": 2.1,
+"seen": "2026-06",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w417238291",
+"x": 6951.69,
+"z": 1490.89,
+"name": "Samsung Experience Store",
+"trade": "mobile",
+"floor": 1,
+"wide": 1.6,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w417238291",
+"x": 6952.36,
+"z": 1489.23,
+"name": "Master Communications",
+"trade": "office",
+"floor": 1,
+"wide": 2.7,
+"seen": "2020-07",
+"by": [
+"text",
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w417238701",
+"x": 6840.98,
+"z": 919.95,
+"name": "Shakath Dental",
+"trade": "dental",
+"floor": 1,
+"wide": 4.7,
+"seen": "2026-11",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w417793059",
+"x": 5579.77,
+"z": 1390.51,
+"name": "Mobile Servicing Point",
+"trade": "garage",
+"floor": 0,
+"wide": 2.6,
+"seen": "2018-09",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w646826665",
+"x": 7443.35,
+"z": 1399.5,
+"name": "Victory fitness club",
+"trade": "gym",
+"floor": 0,
+"seen": "2025-08",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w712371892",
+"x": 6648.83,
+"z": 403.08,
+"name": "Gupta Glass and Plywood Centre",
+"trade": "hardware",
+"floor": 0,
+"wide": 4.7,
+"seen": "2025-07",
+"by": [
+"text"
+],
+"sure": "yes"
+},
+{
+"id": "w733460027",
+"x": 7785.8,
+"z": 800.35,
+"name": "Tanishq Jewellery",
+"trade": "jewellery",
+"floor": 0,
+"seen": "2020-07",
+"by": [
+"list"
+],
+"sure": "yes"
+},
+{
+"id": "w776433535",
+"x": 6955.19,
+"z": 139.53,
+"name": "Asian Builders & Developers",
+"trade": "estate",
+"floor": 1,
+"wide": 8.1,
+"seen": "2026-06",
+"by": [
+"text"
+],
+"sure": "yes"
+}
+]
+}

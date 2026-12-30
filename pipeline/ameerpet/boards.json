@@ -1,5 +1,103 @@
 {
 "_": "Written by enclave.py, which says where every board comes from. `photo`: number of the Mapillary photo (CC BY-SA 4.0, looked at only) on which it was read; `source`: from the open list of places.",
+"struck": {
+"s7443x1160": [
+"On Of Fine Jewellery"
+],
+"w356534762": [
+"A Tradition Of Fine Jewellery"
+],
+"w356465410": [
+"Sandyar Ras Murant & Bar"
+],
+"w356270076": [
+"Sbi RRB"
+],
+"w712371892": [
+"Bank SSC RRB"
+],
+"w356270188": [
+"Emergency Medical & Serv"
+],
+"v76e487b2bb": [
+"Sarees By Rhima & Brother Jewellers"
+],
+"w727998857": [
+"Sony Metro Wines",
+"Dental Hospital"
+],
+"s7229x1299": [
+"Himalaya Book World"
+],
+"w340245447": [
+"Hyderabad- Sri Nagar Colony Branch ATM"
+],
+"vb2656c028d": [
+"Jay Durga Furnishing"
+],
+"w357098282": [
+"Salasar Santosh Dhaba"
+],
+"w356270233": [
+"Vivo Healthcare Institute"
+],
+"w1136400461": [
+"Ram Fashion World"
+],
+"w356565049": [
+"Maraheb Arabian Restaurant"
+]
+},
+"right": {
+"s5631x1382": {
+"Balaji Hosiery XLu": "Balaji Hosiery"
+},
+"w339711813": {
+"preethiskinclinics": "Preethi Skin Clinics"
+},
+"w356535201": {
+"Hofc Bank": "HDFC Bank"
+},
+"w340062550": {
+"Icici Bank": "ICICI Bank"
+},
+"w356480755": {
+"Honda Pratul Honda": "Pratul Honda"
+},
+"w357464080": {
+"Chou Dhary Jewellery": "Choudhary Jewellery"
+},
+"w356465515": {
+"Money's Parlour Amul": "Amul Parlour"
+},
+"w356534964": {
+"Lot Mobiles": "LOT Mobiles"
+},
+"s6806x649": {
+"Boys Hostel asoka": "Asoka Boys Hostel"
+},
+"w357327020": {
+"Main land china": "Mainland China"
+},
+"vb2656c028d": {
+"Kurl On Mattresses": "Kurl-On Mattresses"
+},
+"w356270188": {
+"Apollo Pharmacy Somajiguda 2": "Apollo Pharmacy"
+},
+"s7208x1327": {
+"Raichandam Constructions": "Raichandani Constructions"
+},
+"w357310764": {
+"Spark Ias Institute": "Spark IAS Institute"
+},
+"s5983x1007": {
+"Partha Dental Hair": "Partha Dental"
+},
+"w357464128": {
+"duroflex Store": "Duroflex Store"
+}
+},
 "boards": [
 {
 "id": "w357342522",

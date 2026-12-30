@@ -117,6 +117,13 @@ def upstairs(address):
     """(floor, flat) from 'Flat 412, 4th Floor'; None without either."""
     f = re.search(r'\b([1-6])\s*(?:st|nd|rd|th)[ ,]*fl', address, re.I); q = re.search(r'\b([1-6])(\d\d)\b(?!\d)', re.sub(r'5000\d\d|7-1-\d+\S*|pillar\S* no\S*\s*\w?\d+', '', address, flags=re.I)); g = re.search(r'ground|\bGF\b', address, re.I)
     return (int(q[1]), int(q[2])) if q and (not f or f[1] == q[1]) else (int(f[1]), 50) if f else (0, 0) if g else None
+# Boards of boards_read.json (section/fronts.py) looked at again: what is no name of a shop, or the same board on a second house, goes; spellings are put right.
+STRUCK = {'s7443x1160': ['On Of Fine Jewellery'], 'w356534762': ['A Tradition Of Fine Jewellery'], 'w356465410': ['Sandyar Ras Murant & Bar'], 'w356270076': ['Sbi RRB'], 'w712371892': ['Bank SSC RRB'], 'w356270188': ['Emergency Medical & Serv'], 'v76e487b2bb': ['Sarees By Rhima & Brother Jewellers'],
+          'w727998857': ['Sony Metro Wines', 'Dental Hospital'], 's7229x1299': ['Himalaya Book World'], 'w340245447': ['Hyderabad- Sri Nagar Colony Branch ATM'], 'vb2656c028d': ['Jay Durga Furnishing'], 'w357098282': ['Salasar Santosh Dhaba'], 'w356270233': ['Vivo Healthcare Institute'], 'w1136400461': ['Ram Fashion World'],
+          'w356565049': ['Maraheb Arabian Restaurant']}
+RIGHT = {'s5631x1382': {'Balaji Hosiery XLu': 'Balaji Hosiery'}, 'w339711813': {'preethiskinclinics': 'Preethi Skin Clinics'}, 'w356535201': {'Hofc Bank': 'HDFC Bank'}, 'w340062550': {'Icici Bank': 'ICICI Bank'}, 'w356480755': {'Honda Pratul Honda': 'Pratul Honda'}, 'w357464080': {'Chou Dhary Jewellery': 'Choudhary Jewellery'},
+         'w356465515': {"Money's Parlour Amul": 'Amul Parlour'}, 'w356534964': {'Lot Mobiles': 'LOT Mobiles'}, 's6806x649': {'Boys Hostel asoka': 'Asoka Boys Hostel'}, 'w357327020': {'Main land china': 'Mainland China'}, 'vb2656c028d': {'Kurl On Mattresses': 'Kurl-On Mattresses'},
+         'w356270188': {'Apollo Pharmacy Somajiguda 2': 'Apollo Pharmacy'}, 's7208x1327': {'Raichandam Constructions': 'Raichandani Constructions'}, 'w357310764': {'Spark Ias Institute': 'Spark IAS Institute'}, 's5983x1007': {'Partha Dental Hair': 'Partha Dental'}, 'w357464128': {'duroflex Store': 'Duroflex Store'}}
 def along(w, d):
     (a, b), (c, e) = w; n = ((c - a) ** 2 + (e - b) ** 2) ** .5; t = min(max(d / n, .02), .98); return round(a + (c - a) * t, 1), round(b + (e - b) * t, 1)
 def main():
@@ -138,5 +145,5 @@ def main():
             for i, (_, n) in enumerate(names):
                 d = (i + .5) * total / len(names); w = 0 if d < size[0] else 1; x, z = along(walls[w], d - w * size[0]); q = zlib.crc32(n.encode()); out.append(dict(id=house, x=x, z=z, name=n, kind=kind(n), floor=floor, wide=round(min(9, max(5, total / len(names) * .8, 2.2 + len(n) * .22)), 1), colors=list(PAINT[q % len(PAINT)]), source='Overture Maps, address', sure='yes'))
         print(block, {k: len(v) for k, v in sorted(L.items())}, [n for v in L.values() for _, n in v])
-    (HERE / 'boards.json').write_text(json.dumps({'_': 'Written by enclave.py, which says where every board comes from. `photo`: number of the Mapillary photo (CC BY-SA 4.0, looked at only) on which it was read; `source`: from the open list of places.', 'boards': out}, ensure_ascii=False, indent=0) + '\n'); print(len(out), 'boards')
+    (HERE / 'boards.json').write_text(json.dumps({'_': 'Written by enclave.py, which says where every board comes from. `photo`: number of the Mapillary photo (CC BY-SA 4.0, looked at only) on which it was read; `source`: from the open list of places.', 'struck': STRUCK, 'right': RIGHT, 'boards': out}, ensure_ascii=False, indent=0) + '\n'); print(len(out), 'boards')
 if __name__ == '__main__': main()
