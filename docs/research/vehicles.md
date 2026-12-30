@@ -24,6 +24,9 @@ The stage also keeps `one/<id>.glb` with all levels in one file, for pictures on
   3 headlight, 4 taillight, 5 indicator, 8 shirt, z = roughness (0..1 in 16 steps), w = ambient occlusion alone.
   On `bus_city` x·255 = 9 and 10 are the leaves of the front door, modelled shut in `lod0` and `near`; `doors` in the manifest gives for each the
   foot of its hinge (x, y, z) and `open`, the angle in radians about +y. The rear door does not move.
+  On the two-wheelers of the traffic x·255 = 11 is whatever turns with the bars: fork, mudguard, bars, mirrors, lamp. `steer` in the manifest gives the line it turns about: a point (y, z) and how far
+  its top leans back (`rake`, radians); the front wheel turns about the same line. The own models bring the marks from their maker, `bicycle` and `bike_classic` get them from
+  `tools/assets-vehicles-steer.mjs`, to be run again after baking one of the two. guess: the line of those two, read off the models.
 - Normals are 8 bit, in `near/*.glb` 16 bit filled with 12: with 8 a calm bonnet shows ripples under strong contrast.
 
 ## Lamps and shading
@@ -85,7 +88,7 @@ All primitives of a level share the same attributes, so they can be merged and d
 
 ```ts
 const part = attribute('_part', 'vec4'), wheel = part.x.mul(255).round(), kind = part.y.mul(255).round()   // three.js lowercases the name
-// position: for wheel > 0 turn about x by distance / r around wheels[wheel - 1], front ones also about y by the steering angle
+// position: for wheel > 0 turn about x by distance / r around wheels[wheel - 1], front ones also about y, or the line `steer`, by the steering angle
 const base = select(kind.equal(1), paint.mul(part.w), vertexColor().rgb)
 const glow = select(kind.equal(3), head, select(kind.equal(4), tail, select(kind.equal(5), blink, 0)))
 ```
