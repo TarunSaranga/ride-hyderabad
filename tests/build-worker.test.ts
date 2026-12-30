@@ -12,7 +12,7 @@ test('the worker makes a block far and whole, and leaves out what landmarks take
   G.postMessage = (m: any) => { const i = wait.findIndex(w => w[0] === m.t); if (i >= 0) wait.splice(i, 1)[0][1](m); else got.push(m) }; G.onmessage = null
   await import('../src/build/worker.ts'); const send = (data: any) => G.onmessage({ data })
   const recs = every('buildings/all.json').flat() as any[], { readIndex, blockAt, blockKey } = await import('../src/build/blocks.ts'), { clean } = await import('../src/build/plan.ts'), town = await readIndex(async f => JSON.parse(readFileSync(new URL(f, root), 'utf8')))
-  const failed = Promise.race([next('failed'), next('lost')]).then(m => { throw new Error(m.error) }), come = (k: string) => Promise.race([next(k), failed]); send({ t: 'init', base: 'x/', special: town.special, h: null, letters: 0 })
+  const failed = Promise.race([next('failed'), next('lost')]).then(m => { throw new Error(m.error) }), come = (k: string) => Promise.race([next(k), failed]); send({ t: 'init', base: 'x/', special: town.special, letters: 0 })
   const ikea = recs.filter(r => r.lm === 'ikea'), west = recs.filter(r => r.lm === 'westin'), towers = new Set(every('towers.json').flatMap((q: any) => q.towers.map((w: any) => w.id))); assert(west.length > 1 && ikea.length === 1)
   // IKEA covered whole; of the Westin only the first of its buildings.
   const cells = (r: any) => { const X = r.p.map((q: any) => q[0]), Z = r.p.map((q: any) => q[1]), o: number[] = []; for (let u = Math.floor(Math.min(...X) / 3); u * 3 <= Math.max(...X); u++) for (let v = Math.floor(Math.min(...Z) / 3); v * 3 <= Math.max(...Z); v++) o.push(u, v, r.y + r.h); return o }

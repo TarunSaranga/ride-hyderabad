@@ -1,7 +1,8 @@
 // A stroke of lightning one can see: a jagged channel with a few branches, drawn while the flash of sky/index.ts lasts. About every second
 // stroke stays inside the cloud and only lights it. One draw, and only while it flashes.
-import { BufferAttribute, BufferGeometry, DoubleSide, DynamicDrawUsage, Mesh, MeshBasicNodeMaterial, AdditiveBlending } from 'three/webgpu'
-import { smoothstep, uniform, uv, vec3 } from 'three/tsl'
+import { BufferAttribute, BufferGeometry, DoubleSide, DynamicDrawUsage, Mesh, MeshBasicNodeMaterial } from 'three/webgpu'
+import { float, smoothstep, uniform, uv, vec3 } from 'three/tsl'
+import { shining } from '../core/fleeting'
 import type { Ctx } from '../core/types'
 const MAIN = 34, ARMS = 5, ARM = 9, SEG = MAIN + ARMS * ARM
 export class Bolt {
@@ -10,8 +11,8 @@ export class Bolt {
     const g = new BufferGeometry(), p = new BufferAttribute(this.pos, 3), t = new Float32Array(SEG * 8), ix = new Uint16Array(SEG * 6); p.setUsage(DynamicDrawUsage)
     for (let i = 0; i < SEG; i++) { t.set([0, 0, 1, 0, 1, 1, 0, 1], i * 8); ix.set([0, 1, 2, 0, 2, 3].map(k => k + i * 4), i * 6) }
     g.setAttribute('position', p); g.setAttribute('uv', new BufferAttribute(t, 2)); g.setIndex(new BufferAttribute(ix, 1))
-    const m = new MeshBasicNodeMaterial(), x = (uv() as any).x.mul(2).sub(1).abs(); m.name = 'rain bolt'; m.transparent = true; m.depthWrite = false; m.fog = false; m.side = DoubleSide; m.blending = AdditiveBlending
-    m.colorNode = vec3(0.82, 0.86, 1).mul(smoothstep(0.4, 0.12, x).mul(5).add(smoothstep(1, 0, x).pow(3).mul(0.6))).mul(this.lit as any); this.mesh = new Mesh(g, m); this.mesh.name = m.name; this.mesh.frustumCulled = false; this.mesh.matrixAutoUpdate = false; this.mesh.visible = false; this.mesh.renderOrder = 1001; ctx.scene.add(this.mesh)
+    const m = new MeshBasicNodeMaterial(), x = (uv() as any).x.mul(2).sub(1).abs(); m.name = 'rain bolt'; m.fog = false; m.side = DoubleSide; shining(m); m.opacityNode = float(0.5) /* a flash is gone in a moment: this marks it for the upscaling */
+    m.colorNode = vec3(0.82, 0.86, 1).mul(smoothstep(0.4, 0.12, x).mul(5).add(smoothstep(1, 0, x).pow(3).mul(0.6))).mul((this.lit as any).mul(2)); this.mesh = new Mesh(g, m); this.mesh.name = m.name; this.mesh.frustumCulled = false; this.mesh.matrixAutoUpdate = false; this.mesh.visible = false; this.mesh.renderOrder = 1001; ctx.scene.add(this.mesh)
   }
   private r() { this.turn = this.turn * 48271 % 2147483647; return this.turn / 2147483647 }
   /** One piece from a to b, `w` wide, seen from the rider at bearing `az`. */

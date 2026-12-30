@@ -1,0 +1,258 @@
+{
+ "_": [
+  "Road names are OpenStreetMap's; the Telugu words follow te.wikipedia.org for Manikonda, Puppalaguda, Khajaguda, Shaikpet and Chitrapuri Colony and are written by ear for the rest.",
+  "The banyan is node 2803543809, 'Marri Chettu' (banyan tree). guess: its size."
+ ],
+ "names": {
+  "Lanco Hills Rd": [
+   "ల్యాంకో హిల్స్ రోడ్డు",
+   "Lanco Hills Road"
+  ],
+  "Lanco Hills Road": [
+   "ల్యాంకో హిల్స్ రోడ్డు",
+   "Lanco Hills Road"
+  ],
+  "Manikonda To Lanco Hills": [
+   "ల్యాంకో హిల్స్ రోడ్డు",
+   "Lanco Hills Road"
+  ],
+  "Neknampur Road": [
+   "నెక్నాంపూర్ రోడ్డు",
+   "Neknampur Road"
+  ],
+  "Puppalaguda - Narsingi Road": [
+   "పుప్పాలగూడ - నార్సింగి రోడ్డు",
+   "Puppalaguda - Narsingi Road"
+  ],
+  "Golden Temple Road": [
+   "గోల్డెన్ టెంపుల్ రోడ్డు",
+   "Golden Temple Road"
+  ],
+  "Manikonda Rd": [
+   "మణికొండ రోడ్డు",
+   "Manikonda Road"
+  ],
+  "Puppalaguda - Manikonda": [
+   "పుప్పాలగూడ - మణికొండ రోడ్డు",
+   "Puppalaguda - Manikonda Road"
+  ],
+  "Puppalaguda - Dargha RD": [
+   "పుప్పాలగూడ - దర్గా రోడ్డు",
+   "Puppalaguda - Dargah Road"
+  ],
+  "Pupplaguda-Shaikpet Road": [
+   "పుప్పాలగూడ - షేక్‌పేట రోడ్డు",
+   "Puppalaguda - Shaikpet Road"
+  ],
+  "Huda Colony Main Road": [
+   "హుడా కాలనీ మెయిన్ రోడ్డు",
+   "HUDA Colony Main Road"
+  ],
+  "Manikonda Village": [
+   "మణికొండ గ్రామం",
+   "Manikonda Village"
+  ],
+  "Chitrapuri Villas Road": [
+   "చిత్రపురి కాలనీ",
+   "Chitrapuri Colony"
+  ],
+  "Hig Chitrapuri Road": [
+   "చిత్రపురి కాలనీ",
+   "Chitrapuri Colony"
+  ],
+  "Ibrahim Bagh Road": [
+   "ఇబ్రహీం బాగ్ రోడ్డు",
+   "Ibrahim Bagh Road"
+  ],
+  "Hanuman Temple Road": [
+   "హనుమాన్ ఆలయం రోడ్డు",
+   "Hanuman Temple Road"
+  ],
+  "Hanuman Nagar Rd": [
+   "హనుమాన్ నగర్ రోడ్డు",
+   "Hanuman Nagar Road"
+  ],
+  "Sri Ram Nagar Colony Road": [
+   "శ్రీరాంనగర్ కాలనీ",
+   "Sri Ram Nagar Colony"
+  ],
+  "Shivalayam Temple Road": [
+   "శివాలయం రోడ్డు",
+   "Shivalayam Temple Road"
+  ],
+  "Chaitanya Colony Road": [
+   "చైతన్య కాలనీ",
+   "Chaitanya Colony"
+  ],
+  "Chaitanya Colony": [
+   "చైతన్య కాలనీ",
+   "Chaitanya Colony"
+  ],
+  "Santosh Nagar Colony": [
+   "సంతోష్ నగర్ కాలనీ",
+   "Santosh Nagar Colony"
+  ],
+  "Road No. 1": [
+   "రోడ్డు నం. 1",
+   "Road No. 1"
+  ],
+  "Road No. 2": [
+   "రోడ్డు నం. 2",
+   "Road No. 2"
+  ],
+  "Road No. 3": [
+   "రోడ్డు నం. 3",
+   "Road No. 3"
+  ],
+  "Road No. 4": [
+   "రోడ్డు నం. 4",
+   "Road No. 4"
+  ],
+  "Road No. 5": [
+   "రోడ్డు నం. 5",
+   "Road No. 5"
+  ],
+  "Road No. 6": [
+   "రోడ్డు నం. 6",
+   "Road No. 6"
+  ],
+  "Road No. 7": [
+   "రోడ్డు నం. 7",
+   "Road No. 7"
+  ],
+  "Road No. 8": [
+   "రోడ్డు నం. 8",
+   "Road No. 8"
+  ],
+  "Road No. 9": [
+   "రోడ్డు నం. 9",
+   "Road No. 9"
+  ],
+  "Road No. 10": [
+   "రోడ్డు నం. 10",
+   "Road No. 10"
+  ],
+  "Road No. 13": [
+   "రోడ్డు నం. 13",
+   "Road No. 13"
+  ],
+  "Road No. 14": [
+   "రోడ్డు నం. 14",
+   "Road No. 14"
+  ],
+  "Road No. 16": [
+   "రోడ్డు నం. 16",
+   "Road No. 16"
+  ],
+  "Road No. 17": [
+   "రోడ్డు నం. 17",
+   "Road No. 17"
+  ],
+  "Road No. 23": [
+   "రోడ్డు నం. 23",
+   "Road No. 23"
+  ],
+  "Road No. 5E": [
+   "రోడ్డు నం. 5E",
+   "Road No. 5E"
+  ],
+  "Road No. 5I": [
+   "రోడ్డు నం. 5I",
+   "Road No. 5I"
+  ],
+  "Road No. 5J": [
+   "రోడ్డు నం. 5J",
+   "Road No. 5J"
+  ],
+  "Road No. 32C": [
+   "రోడ్డు నం. 32C",
+   "Road No. 32C"
+  ],
+  "Street No. 1": [
+   "వీధి నం. 1",
+   "Street No. 1"
+  ],
+  "Street No. 2": [
+   "వీధి నం. 2",
+   "Street No. 2"
+  ],
+  "Street No. 3": [
+   "వీధి నం. 3",
+   "Street No. 3"
+  ],
+  "Street No. 4": [
+   "వీధి నం. 4",
+   "Street No. 4"
+  ]
+ },
+ "places": [
+  [
+   "మణికొండ",
+   "Manikonda",
+   -642,
+   3700
+  ],
+  [
+   "పుప్పాలగూడ",
+   "Puppalaguda",
+   352,
+   4153
+  ],
+  [
+   "ల్యాంకో హిల్స్",
+   "Lanco Hills",
+   -750,
+   3080
+  ],
+  [
+   "చిత్రపురి కాలనీ",
+   "Chitrapuri Colony",
+   -345,
+   2597
+  ],
+  [
+   "అల్కాపూర్ టౌన్‌షిప్",
+   "Alkapoor Township",
+   -1150,
+   4700
+  ],
+  [
+   "దర్గా",
+   "Dargah",
+   708,
+   2990
+  ],
+  [
+   "ఖాజాగూడ",
+   "Khajaguda",
+   -2150,
+   2750
+  ],
+  [
+   "పుప్పాలగూడ",
+   "Puppalaguda",
+   -1700,
+   4100
+  ],
+  [
+   "అల్కాపూర్ టౌన్‌షిప్",
+   "Alkapoor Township",
+   -600,
+   4950
+  ],
+  [
+   "మణికొండ",
+   "Manikonda",
+   400,
+   3500
+  ]
+ ],
+ "trees": [
+  [
+   "banyan",
+   -718,
+   3521,
+   1.15
+  ]
+ ]
+}

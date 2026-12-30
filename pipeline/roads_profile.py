@@ -54,7 +54,7 @@ def at_grade(E, nodes, bare, water, c):
         if len(a) > 2:
             d1, d2 = d[:-1], d[1:]; h = (d1 + d2) / 2
             add(np.stack([a[:-2], a[1:-1], a[2:]], 1), np.stack([1 / d1, -1 / d1 - 1 / d2, 1 / d2], 1) / np.sqrt(h)[:, None], 0., ell ** 4 * hold)      # where a lane climbs a hill off a main road, the lane gives way
-        g = GRADE[e['cls']] if not e['steps'] else .5
+        g = e.get('grade') or GRADE[e['cls']] if not e['steps'] else .5      # `grade`: a lane known to be steeper (WAYS in facts.py)
         seg.append(np.stack([a[:-1], a[1:], d, np.full(len(d), g)], 1))
     # straight-through continuity at nodes
     at = defaultdict(list)

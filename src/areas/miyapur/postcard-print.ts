@@ -34,8 +34,7 @@ export function printView(ctx:Ctx,id:string,title:string,position:string) {
   const longSide=Math.max(innerWidth,innerHeight)
   const ratio=Math.min(3,(q.lean ? 1170 : q.device ? 1620 : 2304)/longSide)
   try {
-    e.resize(ratio)
-    e.render(ctx)
+    e.picture(ctx,ratio)
     const w=e.canvas.width, h=e.canvas.height
     const unit=Math.min(w,h)/1000
     const rim=Math.round(unit*25), label=Math.round(unit*(w<h?164:126))
@@ -55,7 +54,7 @@ export function printView(ctx:Ctx,id:string,title:string,position:string) {
     g.fillText('Miyapur    /    Hyderabad    /    '+clock(ctx.env.hour)+'    /    '+position,9,mid+42,right-214)
     postmark(g,id,right-65,mid,w<h?64:51)
   } finally {
-    e.resize(ctx.still ?? q.p.pixelRatio*q.scale)
+    e.resize(ctx.still ?? q.p.pixelRatio*q.scale, ctx.still ?? q.p.pixelRatio)
   }
   return new Promise<Blob>((resolve,reject) => print.toBlob(blob=>{
     print.width=print.height=1

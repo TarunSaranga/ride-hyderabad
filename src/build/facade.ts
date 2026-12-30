@@ -4,8 +4,9 @@
 import { aoOn } from '../core/ao.ts'
 import { lampLight } from '../props/lightgrid.ts'
 import { DataTexture, DataUtils, DoubleSide, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, MeshStandardNodeMaterial, NearestFilter, NoColorSpace, RepeatWrapping, RGBAFormat, UnsignedByteType, Vector4, type Material, type Texture } from 'three/webgpu'
-import { Fn, If, abs, attribute, bool, cameraPosition, clamp, cross, dFdx, dFdy, dot, float, floor, fract, frontFacing, fwidth, int, ivec2, log2, max, min, mix, modelScale, modelWorldMatrix, normalLocal, normalWorldGeometry, normalize, positionLocal, positionWorld, property, reflect, screenCoordinate, select, sign, sin, smoothstep, step, texture, textureLoad, transformNormalToView, uint, uniform, varying, vec2, vec3, vec4 } from 'three/tsl'
+import { Fn, If, abs, attribute, bool, cameraPosition, clamp, cross, dFdx, dFdy, dot, float, floor, fract, frontFacing, fwidth, int, ivec2, log2, max, min, mix, modelScale, modelWorldMatrix, normalLocal, normalWorldGeometry, normalize, positionLocal, positionWorld, property, reflect, select, sign, sin, smoothstep, step, texture, textureLoad, transformNormalToView, uint, uniform, varying, vec2, vec3, vec4 } from 'three/tsl'
 import type { Ctx } from '../core/types.ts'
+import { dither as pixelNoise } from '../core/dither.ts'
 import { BAL_K, BLANK_K, CELLS, FADE, PAT, RECESS, VENT_K } from './plan.ts'
 import { MODE } from './skin.ts'
 import { BOARD } from './signs.ts'
@@ -56,7 +57,7 @@ export function makeMaterials(ctx: Ctx, fade: CellFade, signs: Texture) {
   const c2: any = attribute<'vec2'>('cell2', 'vec2'), code = c2.y.mul(65535).add(0.5).toUint()
   const weight = (off = false) => { const id = code.bitAnd(uint(8191)), t: any = textureLoad(fade.tex, ivec2(id.mod(uint(FADE)).toInt(), id.div(uint(FADE)).toInt())), l = code.shiftRight(uint(13)); void off; return select(l.equal(uint(0)), t.x, select(l.equal(uint(1)), t.y, select(l.equal(uint(2)), t.z, select(l.equal(uint(3)), t.w, float(1))))) as any }
   const inv = code.shiftRight(uint(13)).equal(uint(0)).or(code.shiftRight(uint(13)).greaterThanEqual(uint(3)))
-  const dither: any = fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715)))))
+  const dither: any = pixelNoise()
   /** Hides cells that another level draws. */
   const shown = (pos: any, soft: boolean) => select(weight().lessThan(soft ? 0.002 : 0.5), vec3(0), pos)
   const vw: any = varying(weight()), vi: any = varying(select(inv, float(1), float(0)))

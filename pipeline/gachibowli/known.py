@@ -3,7 +3,7 @@
     python pipeline/gachibowli/known.py
 
 Sources. "street": KartaView photos (CC BY-SA 4.0), looked at only, number of the photo beside it. "raster": Google Open Buildings 2.5D Temporal, mid 2023 (CC BY 4.0), see
-section/mass.py for how outlines are taken from it. "laser": ICESat-2 (laser.json). "map": OpenStreetMap. "guess": nobody has seen it.
+mass.py for how outlines are taken from it. "laser": ICESat-2 (laser.json). "map": OpenStreetMap. "guess": nobody has seen it.
 All lengths in metres, all places in metres of the map: x east, z south. Along a wall one counts from its left end as seen from outside; storeys from 0, the ground."""
 import json
 import math
@@ -160,13 +160,25 @@ B['r4853123'] = dict(h=12.5, use='school', style='institute', name='Indian Schoo
 GONE += ['w1180138146', 'v9f78ef9b21']
 GONE += ['ve9e13cac0d', 'v6785c7d607', 'v53ecd0a031', 've4e1abf5da']      # pieces of the four foot bridges of the indoor stadium, taken for houses; the model has the bridges
 
+GONE += ['s-2288x-1304', 's-5777x714']      # traced from the height map (section/trace.py) over towers that OpenStreetMap has with a better outline
+
+
+def add_mass():
+    """What the height map shows and no map has (mass.py); an outline set by hand wins."""
+    from shapely import Polygon
+    hand = [Polygon(p) for p in OUT.values()]
+    for i, p in json.loads((HERE/'mass.json').read_text())['outlines'].items():
+        q = Polygon(p)
+        if i not in GONE and i not in OUT and not any(q.intersection(o).area > .25*min(q.area, o.area) for o in hand): OUT[i] = p; hand.append(q)
+
 
 def main():
+    n = len(OUT); add_mass()
     row = lambda d: '{\n'+',\n'.join(f'{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in d.items())+'\n}'
     note = 'Made by pipeline/gachibowli/known.py, where the sources stand. Do not edit here.'
     (HERE/'readings.json').write_text(f'{{"_": {json.dumps(note)},\n"buildings": {row(B)},\n"outlines": {row(OUT)},\n"gone": {json.dumps(GONE)}}}\n')
     (HERE/'towers.json').write_text(row(T)+'\n')
-    print(f'  {len(B)} buildings read, {len(OUT)} outlines set, {len(T)} with a front of their own')
+    print(f'  {len(B)} buildings read, {n} outlines set, {len(OUT)-n} from the height map, {len(T)} with a front of their own')
 
 
 if __name__ == '__main__': main()

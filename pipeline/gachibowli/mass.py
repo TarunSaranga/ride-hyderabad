@@ -1,6 +1,7 @@
-"""Buildings that the open height map of mid 2023 shows but no map has an outline for.
+"""Large buildings of Gachibowli that the open height map of mid 2023 shows but no map has an outline for. Made before pipeline/section/trace.py was there, which does this for
+every section and finds small houses too: use that one elsewhere. Here these outlines stay, because the readings and fronts in known.py were made on them; trace.py finds the rest.
 
-    HYD_AREA=<id> python pipeline/section/mass.py        reads data/raw/<id>, writes pipeline/<id>/mass.json; then bake from `buildings`
+    HYD_AREA=gachibowli python pipeline/gachibowli/mass.py        writes mass.json, which known.py puts into readings.json; then bake from `buildings`
 
 OpenStreetMap misses new buildings, and the outlines that Overture takes from satellite pictures break tall ones into crumbs. The height map (Google Open Buildings 2.5D Temporal,
 CC BY 4.0, 4 m sharp on a 1 m grid) shows their mass. Its half-height line is taken as the wall and squared. On 128 buildings of Gachibowli that OpenStreetMap has too, that line lies
@@ -90,7 +91,7 @@ def main():
             if q.area < SMALL or not q.is_valid: continue
             g = q.representative_point(); i = f'm{round(g.x)}_{round(g.y)}'.replace('-', 'n'); out[i] = [[round(x, 1), round(z, 1)] for x, z in q.exterior.coords[:-1]]; tops[i] = round(top, 1)
     f = Path(geo.ROOT)/'pipeline'/geo.AREA/'mass.json'
-    f.write_text(json.dumps({'_': 'Made by pipeline/section/mass.py from Google Open Buildings 2.5D Temporal, mid 2023, CC BY 4.0. Do not edit; corrections go into readings.json.'})[:-1]+',\n"outlines": {\n'+',\n'.join(f'{json.dumps(i)}: {json.dumps(r)}' for i, r in out.items())+'\n}}\n')
+    f.write_text(json.dumps({'_': 'Made by pipeline/gachibowli/mass.py from Google Open Buildings 2.5D Temporal, mid 2023, CC BY 4.0. Do not edit; corrections go into known.py.'})[:-1]+',\n"outlines": {\n'+',\n'.join(f'{json.dumps(i)}: {json.dumps(r)}' for i, r in out.items())+'\n}}\n')
     log(len(out), 'buildings without an outline;', sum(v > 30 for v in tops.values()), 'over 30 m')
     for i in sorted(out, key=lambda i: -tops[i]*Polygon(out[i]).area**.5)[:40]: log(i, f'{tops[i]} m', f'{Polygon(out[i]).area:.0f} m2', len(out[i]), 'corners')
 

@@ -3,6 +3,7 @@
 // One draw. A particle is written once, at birth; the vertex shader flies it.
 import { DynamicDrawUsage, BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, MeshBasicNodeMaterial, Sphere, Vector3 } from 'three/webgpu'
 import { Fn, attribute, cameraWorldMatrix, dot, exp, float, floor, fract, mix, select, sin, smoothstep, uniform, varying, vec2, vec3, vec4 } from 'three/tsl'
+import { fleeting } from '../core/fleeting'
 import { LAYER, type Ctx } from '../core/types'
 import { MOVER } from '../core/movers'
 import { SURF } from '../core/surfaces'
@@ -16,7 +17,7 @@ export class Spray {
   constructor(ctx: Ctx, noise: Uint8Array) {
     this.puddles = new Puddles(ctx, noise); puddleAt = (x, z, wet, y) => this.puddles.at(x, y ?? ctx.ground.base(x, z), z, wet); ctx.bus.on('splash', e => { if (!this.mine) this.burst(ctx.time, e.x, e.y, e.z, Math.min(1.6, e.force)) }) // a fall into the lake
     const g = new InstancedBufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); this.a.fill(-99); this.A.setUsage(DynamicDrawUsage); this.B.setUsage(DynamicDrawUsage); g.setAttribute('born', this.A); g.setAttribute('fly', this.B); g.instanceCount = N; g.boundingSphere = new Sphere(new Vector3(), 1e9); g.userData.keep = true
-    const m = new MeshBasicNodeMaterial(); m.name = 'road-spray'; m.transparent = true; m.depthWrite = false; const e = ctx.env.u as any, fade = T(varying(vec4(0), 'vSpF')), quad = T(varying(vec3(0), 'vSpQ'))
+    const m = new MeshBasicNodeMaterial(); m.name = 'road-spray'; fleeting(m, 0.01); const e = ctx.env.u as any, fade = T(varying(vec4(0), 'vSpF')), quad = T(varying(vec3(0), 'vSpQ'))
     m.positionNode = Fn(() => {
       const o = T(attribute('born', 'vec4')), f = T(attribute('fly', 'vec4')), kind = f.w.floor(), power = f.w.fract(), age = T(this.now).sub(o.w).max(0).toVar(), drop = kind.equal(DROP), life = select(drop, float(0.75), select(kind.equal(MIST), float(0.85), float(3.2))), t = age.div(life).toVar(), drag = select(drop, float(0.7), float(2.2)), go = float(1).sub(exp(age.mul(drag).negate())).div(drag)
       const wind = vec3(T(e.wind).x, 0, T(e.wind).y).mul(age.mul(select(drop, float(0.05), float(0.45)))), fall = select(drop, age.mul(age).mul(-4.9), age.mul(select(kind.equal(MIST), float(0.05), float(0.12)))), size = select(drop, mix(float(0.12), float(0.55), t), mix(select(kind.equal(MIST), float(0.16), float(0.22)), select(kind.equal(MIST), float(0.52), float(1.7)), t.sqrt())).mul(power.mul(0.7).add(0.5))

@@ -1,4 +1,4 @@
-{"_": "Made by pipeline/section/mass.py from Google Open Buildings 2.5D Temporal, mid 2023, CC BY 4.0. Do not edit; corrections go into readings.json.",
+{"_": "Made by pipeline/gachibowli/mass.py from Google Open Buildings 2.5D Temporal, mid 2023, CC BY 4.0. Do not edit; corrections go into known.py.",
 "outlines": {
 "mn5828_n271": [[-5843.1, -272.9], [-5816.1, -263.4], [-5813.9, -269.8], [-5840.9, -279.3]],
 "mn5884_n257": [[-5891.5, -250.8], [-5878.8, -248.3], [-5875.9, -262.7], [-5888.6, -265.2]],

@@ -6,6 +6,7 @@
 import { STYLES, type StyleId } from '../build/styles.ts'
 import { GLASS } from './mesh.ts'
 import { AREAS, areaAt, BOUNDS } from './geo.ts'
+import { heightIn, type Relief } from './relief.ts'
 import { PLANTS } from './kinds.ts'
 
 /** metres a texel */ export const STEP = 2
@@ -24,7 +25,7 @@ export const STACK = { step: 4, w: MAP.w / 2, h: MAP.h / 2, n: 8, per: 2, base: 
 export const rung = (k: number) => k < 1 ? HIGH.lo : STACK.base + (2 ** ((k - 1) / 3) - 1) / STACK.grow
 export const LOOKS = 256
 export interface House { id: string; p: [number, number][]; holes?: [number, number][][]; y: number; h: number; lv: number; use: string; style: StyleId; seed: number; col: number }
-export interface Heights { x0: number; z0: number; nx: number; nz: number; step: number; /** centimetres */ h: Int16Array }
+export type Heights = Relief
 /** Far twin of a landmark as core/mesh.ts packs it: what is drawn there may stand metres beside the outline of the map makers. */
 export interface Model { id: string; at: [number, number, number]; glass: boolean; pos: Float32Array; att: Int8Array; index: Uint16Array | Uint32Array }
 /** A piece of the map, w x h texels from texel (i, j) of the world on: `map` four bytes a texel, `stack` STACK.n layers of w/2 x h/2, `roofs` the highest roof in each square of COARSE metres. */
@@ -70,15 +71,13 @@ export function lookOf(b: House, r?: any): Look {
   return look(side.sys, hex(side.col ?? P.wall), hex(side.trim ?? P.trim), hex(side.tint ?? G[0]), floor, Math.max(1, side.bay ?? S.bay), win, side.mirror ?? G[1], r.night?.lit ?? lit)
 }
 
-/** Trees and tall shrubs out of the packed plant list (format: pack() in pipeline/scatter_plants.py). */
-export function plants(raw: ArrayBuffer, put: (x: number, y: number, z: number, h: number, r: number) => void) {
-  const v = new DataView(raw); if (v.getUint32(0, true) !== 0x33544c50) return
-  const n = v.getUint32(4, true), x0 = v.getFloat32(8, true), z0 = v.getFloat32(12, true), nx = Math.round(v.getFloat32(16, true) / 32), nz = Math.round(v.getFloat32(20, true) / 32), many = new Uint16Array(raw, 24, nx * nz), P = (k: number) => new Uint8Array(raw, 24 + 2 * nx * nz + k * n, n), px = P(0), pz = P(1), lo = P(2), hi = P(3), kind = P(4), sc = P(6)
+/** Height and half width of the crown of a tree or tall shrub (kind: core/kinds.ts, scale as in src/veg/plot.ts); null: too low to be mirrored. */
+export const crown = (() => {
   // guess: crowns as wide as the usual shape of the species; the maker of the models may know better
   const slim: Record<string, number> = { ashoka: 0.13, royalpalm: 0.24, coconut: 0.26, foxtail: 0.24, mantaly: 0.3, alstonia: 0.27, conocarpus: 0.28, raintree: 0.62, gulmohar: 0.6, banyan: 0.6 }, H = new Float32Array(256), R = new Float32Array(256)
   for (const k of PLANTS) { H[k.id] = k.h; R[k.id] = k.h * (slim[k.key] ?? (k.tree ? 0.42 : 0.5)) }
-  let i = 0, y = 0; for (let c = 0; c < nx * nz; c++) for (const end = i + many[c]; i < end; i++) { const d = lo[i] | hi[i] << 8, s = (sc[i] & 127) / 25; y += d & 1 ? -(d + 1 >> 1) : d >> 1; if (H[kind[i]] * s > 1.8) put(x0 + (c % nx) * 32 + (px[i] + 0.5) / 8, y / 50, z0 + Math.floor(c / nx) * 32 + (pz[i] + 0.5) / 8, H[kind[i]] * s, R[kind[i]] * s) }
-}
+  return (kind: number, scale: number): [number, number] | null => H[kind] * scale > 1.8 ? [H[kind] * scale, Math.max(1.5, R[kind] * scale)] : null
+})()
 
 interface Wall { ax: number; az: number; bx: number; bz: number; top: number; look: Look }
 /** Walls of a landmark out of its triangles: those in one plane belong together; along the wall they are looked at every 3 m, up and down as one mean storey. */
@@ -114,7 +113,7 @@ function wallsOf(parts: Model[], natural: number[][], street: (x: number, z: num
 /** The two pylons of the cable bridge (src/landmarks/cable-bridge/frame.ts), as blocks 4.4 x 3.4 m that rise 38 m above a road at about y 22. */
 const PYLONS: House[] = [[632.3, 724.1], [858.9, 666.4]].map(([x, z], i) => { const u = [0.969, -0.247], at = (s: number, t: number): [number, number] => [x + u[0] * s - u[1] * t, z + u[1] * s + u[0] * t]; return { id: 'pylon' + i, p: [at(-2.2, -1.7), at(2.2, -1.7), at(2.2, 1.7), at(-2.2, 1.7)], y: 0, h: 60, lv: 1, use: 'bridge', style: 'canopy' as StyleId, seed: 0, col: 0 } })
 
-/** Metres from a wall at which the map stops counting. */ const FAR = 255 / DIST.per + DIST.lo
+/** Metres from a wall at which the map stops counting. */ const FAR = 255 / DIST.per + DIST.lo; /** and how far round a landmark the ground is asked for */ export const BESIDE = FAR + 2 * STEP
 /** Texels round a piece that are looked at as well: the stack knows of houses up to 142 m away. */ const RIM = 144 / STEP
 const high = (v: number) => { const q = Math.round((v - HIGH.lo) * HIGH.per); return q < 0 ? 0 : q > 255 ? 255 : q }
 /** A list in 512 m squares, by the middle or the box of each thing. */
@@ -130,9 +129,9 @@ interface Print { i: number; j: number; w: number; h: number; d: Float32Array; t
  * fill the table of looks, one for each look is enough, and the houses that stand there come and go in lots: `add` and `drop`. */
 export class CityPlan {
   looks: Uint8Array; nLooks = 0; ms: Record<string, number> = {}
-  private g: Heights; private homes: Home[] = []; private lots = new Map<string, number[]>(); private number!: (b: House) => number; private put!: (b: House, look: (o: Home) => void) => number; private by = new Squares(); private prints: Print[] = []; private byPrint = new Squares(); private trees: { x: Float64Array; y: Float64Array; z: Float64Array; h: Float64Array; r: Float64Array }; private byTree = new Squares(); private at: { x: number; z: number }
-  constructor(houses: House[], towers: { id: string; r: any }[], veg: ArrayBuffer | null, g: Heights, models: Model[] = [], natural: number[][] = [], now = () => performance.now(), at = { x: 0, z: 0 }, looksOnly = false) {
-    this.g = g; this.at = at; let t = now(); const lap = (k: string) => { const q = now(); this.ms[k] = Math.round(q - t); t = q }
+  private g: Heights = { x0: 0, z0: 0, nx: 0, nz: 0, step: 4, h: new Int16Array(0) }; private homes: Home[] = []; private lots = new Map<string, number[]>(); private number!: (b: House) => number; private put!: (b: House, look: (o: Home) => void) => number; private by = new Squares(); private prints: Print[] = []; private byPrint = new Squares(); private trees!: { x: Float64Array; y: Float64Array; z: Float64Array; h: Float64Array; r: Float64Array }; private byTree = new Squares(); private at: { x: number; z: number }
+  constructor(houses: House[], towers: { id: string; r: any }[], /** as `plant` takes them */ trees: readonly number[][] | null, /** the ground; or only its height round the landmarks, then `piece` is given the ground below it */ g: Heights | ((x: number, z: number) => number), models: Model[] = [], natural: number[][] = [], now = () => performance.now(), at = { x: 0, z: 0 }, looksOnly = false) {
+    if (typeof g !== 'function') this.g = g; this.at = at; let t = now(); const lap = (k: string) => { const q = now(); this.ms[k] = Math.round(q - t); t = q }
     // Looks: the same few hundred again and again. When all 255 numbers are taken the nearest one has to do. Numbered here for the whole city, so every piece reads the same table,
     // and area by area, first what landmarks show and then the houses, so that an area that is added leaves the looks of those before it as they were.
     const recipe = new Map(towers.map(q => [q.id, q.r])), made: Look[] = [], byKey = new Map<string, number>(), key = (l: Look) => [...l.wall, ...l.glass].map(v => Math.round(Math.sqrt(v) * 24)).join() + `|${l.floor.toFixed(1)}|${l.bay.toFixed(1)}|${l.w.toFixed(1)}|${l.h.toFixed(1)}|${Math.round(l.mirror * 4)}`
@@ -141,7 +140,7 @@ export class CityPlan {
     const number = (l: Look) => { const k = key(l); let n = byKey.get(k); if (n === undefined) { if (!full && made.length < LOOKS - 1) { made.push(l); n = made.length } else { let best = 1e9; made.forEach((m, i) => { const d = gap(l, m); if (d < best) { best = d; n = i + 1 } }) } byKey.set(k, n!) } return n! }
     const turn: (() => void)[][] = AREAS.map(() => []), later = (x: number, z: number, f: () => void) => { const a = areaAt(x, z), k = a ? AREAS.indexOf(a) : 0; turn[k].push(f) }
     // Landmarks as they are drawn: the plan of their roofs says what is inside, their upright faces where the walls stand and what they look like.
-    const street = (x: number, z: number) => this.street(x, z), lmOf = (b: House) => (b as { lm?: string }).lm, names = [...new Set(models.map(m => m.id))], ids = names.filter(id => houses.some(b => { const l = lmOf(b); return !!l && (l === id || id.startsWith(l + '-')) })), taken = new Set<string>()
+    const street = typeof g === 'function' ? g : g.h.length ? (x: number, z: number) => heightIn(g, x, z) : () => 0, lmOf = (b: House) => (b as { lm?: string }).lm, names = [...new Set(models.map(m => m.id))], ids = names.filter(id => houses.some(b => { const l = lmOf(b); return !!l && (l === id || id.startsWith(l + '-')) })), taken = new Set<string>()
     for (const id of ids) {
       const parts = models.filter(m => m.id === id), walls = wallsOf(parts, natural, street); if (!walls.length) continue; taken.add(id); let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const w of walls) { x0 = Math.min(x0, w.ax, w.bx); x1 = Math.max(x1, w.ax, w.bx); z0 = Math.min(z0, w.az, w.bz); z1 = Math.max(z1, w.az, w.bz) }
       const I0 = Math.floor((x0 - FAR - at.x) / STEP), J0 = Math.floor((z0 - FAR - at.z) / STEP), w = Math.ceil((x1 + FAR - at.x) / STEP) - I0, h = Math.ceil((z1 + FAR - at.z) / STEP) - J0, roof = new Float32Array(w * h).fill(-99), q = new Float32Array(w * h).fill(FAR * FAR), who = new Int32Array(w * h).fill(-1), ox = at.x + (I0 + 0.5) * STEP, oz = at.z + (J0 + 0.5) * STEP
@@ -172,17 +171,18 @@ export class CityPlan {
     for (const b of looksOnly ? PYLONS : [...houses, ...PYLONS]) this.put(b, o => later((o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2, () => { o.look = lookNo(b) }))
     for (const l of turn) for (const f of l) f()
     lap('houses')
-    const T: number[][] = [[], [], [], [], []]; if (veg) plants(veg, (x, y, z, h, r) => { r = Math.max(r, 1.5); this.byTree.put(T[0].length, x - r, z - r, x + r, z + r); T[0].push(x); T[1].push(y); T[2].push(z); T[3].push(h); T[4].push(r) }); const [x, y, z, h, r] = T.map(l => Float64Array.from(l)); this.trees = { x, y, z, h, r }
+    this.plant(trees ?? [])
     lap('trees')
     const looks = new Uint8Array(LOOKS * 4 * 3), c8 = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 255); made.forEach((l, k) => { const o = (k + 1) * 4; for (let i = 0; i < 3; i++) { looks[o + i] = c8(Math.sqrt(l.wall[i])); looks[LOOKS * 4 + o + i] = c8(Math.sqrt(l.glass[i])) } looks[o + 3] = c8(l.floor / 8); looks[LOOKS * 4 + o + 3] = c8(l.bay / 8); looks.set([l.w, l.h, l.mirror, l.lit].map(c8), LOOKS * 8 + o) }); this.looks = looks; this.nLooks = made.length; full = true
   }
+  /** The trees for the next piece, in place of those there were: x, y, z, height and half width of each. */
+  plant(l: readonly number[][]) { this.byTree = new Squares(); const n = l.length, [x, y, z, h, r] = Array.from({ length: 5 }, (_, k) => Float64Array.from({ length: n }, (_, i) => l[i][k])); this.trees = { x, y, z, h, r }; for (let i = 0; i < n; i++) this.byTree.put(i, x[i] - r[i], z[i] - r[i], x[i] + r[i], z[i] + r[i]) }
   /** Houses that stand together, under a name by which they go again. */
   add(lot: string, houses: readonly House[]) { this.drop(lot); this.lots.set(lot, houses.map(b => this.put(b, o => { o.look = this.number(b) })).filter(n => n >= 0)) }
   drop(lot: string) { const l = this.lots.get(lot); if (!l) return; this.lots.delete(lot); this.by.out(new Set(l)); for (const n of l) delete this.homes[n] }
-  private street(x: number, z: number) { const g = this.g; if (!g.h.length) return 0; const gx = (x - g.x0) / g.step, gz = (z - g.z0) / g.step, a = Math.min(g.nx - 2, Math.max(0, Math.floor(gx))), b = Math.min(g.nz - 2, Math.max(0, Math.floor(gz))), u = gx - a, v = gz - b, s = b * g.nx + a; return ((g.h[s] * (1 - u) + g.h[s + 1] * u) * (1 - v) + (g.h[s + g.nx] * (1 - u) + g.h[s + g.nx + 1] * u) * v) / 100 }
 
   /** w x h texels from texel (i0, j0) on, all even numbers. Baked with a rim, so that pieces fit together as if the whole city had been baked at once. */
-  piece(i0: number, j0: number, w: number, h: number): Piece {
+  piece(i0: number, j0: number, w: number, h: number, g = this.g): Piece {
     const { x: ax, z: az } = this.at, I = i0 - RIM, J = j0 - RIM, W = w + 2 * RIM, H = h + 2 * RIM, X0 = ax + I * STEP, Z0 = az + J * STEP, X1 = X0 + W * STEP, Z1 = Z0 + H * STEP, D = new Float32Array(W * H).fill(FAR), top = new Uint8Array(W * H), no = new Uint8Array(W * H)
     // Metres to the nearest wall. The height and look of the nearest house reach out beyond its walls, so a reading beside a wall already knows them. In the rim only the inside of the houses counts.
     for (const n of this.byPrint.in(X0, Z0, X1, Z1)) { const p = this.prints[n]; for (let j = Math.max(J, p.j); j < Math.min(J + H, p.j + p.h); j++) for (let i = Math.max(I, p.i); i < Math.min(I + W, p.i + p.w); i++) { const a = (j - p.j) * p.w + i - p.i, d = p.d[a], k = (j - J) * W + i - I; if (d < D[k]) { D[k] = d; top[k] = p.top[a]; no[k] = p.look[a] } } }
@@ -198,7 +198,7 @@ export class CityPlan {
       const c0 = Math.max(0, Math.floor((x0 - X0) / STEP)), c1 = Math.min(W - 1, Math.floor((x1 - X0) / STEP)), d0 = Math.max(0, Math.floor((z0 - Z0) / STEP)), d1 = Math.min(H - 1, Math.floor((z1 - Z0) / STEP)); if (c0 >= cx0 && c1 <= cx1 && d0 >= cz0 && d1 <= cz1) continue
       for (let j = d0; j <= d1; j++) if (j < cz0 || j > cz1) row(j, c0, c1); else { row(j, c0, Math.min(c1, cx0 - 1)); row(j, Math.max(c0, cx1 + 1), c1) }
     }
-    const map = new Uint8Array(w * h * 4), per = COARSE / STEP, RW = Math.ceil(w / per), roofs = new Uint8Array(RW * Math.ceil(h / per)), g = this.g, G = g.h
+    const map = new Uint8Array(w * h * 4), per = COARSE / STEP, RW = Math.ceil(w / per), roofs = new Uint8Array(RW * Math.ceil(h / per)), G = g.h
     for (let j = 0; j < h; j++) { const gz = (az + (j0 + j + 0.5) * STEP - g.z0) / g.step, b = Math.min(g.nz - 2, Math.max(0, Math.floor(gz))), v = gz - b; for (let i = 0; i < w; i++) {
       const k = (j + RIM) * W + i + RIM, o = (j * w + i) * 4, d = D[k], q = (d - DIST.lo) * DIST.per + 0.5; map[o] = q < 0 ? 0 : q > 255 ? 255 : q; map[o + 2] = d >= FAR ? 0 : top[k]; map[o + 3] = no[k]
       if (d < 0) { const c = Math.floor(j / per) * RW + Math.floor(i / per); if (roofs[c] < top[k]) roofs[c] = top[k] }
