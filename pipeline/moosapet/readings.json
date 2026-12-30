@@ -550,6 +550,91 @@
    "col": 7,
    "lv": 1
   },
+  "w626185054": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185058": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185061": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185063": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185066": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185068": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185070": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185073": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185075": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185078": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w626185080": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w1096504868": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w1096504869": {
+   "use": "apartments",
+   "style": "apt_tower",
+   "lv": 20,
+   "h": 62
+  },
+  "w1212172826": {
+   "use": "shop",
+   "style": "mall",
+   "lv": 7,
+   "h": 35.5,
+   "name": "Ashoka One Mall"
+  },
   "s-marina1": {
    "use": "apartments",
    "style": "apt_tower",
@@ -645,84 +730,6 @@
    "h": 82,
    "name": "Honer Signatis"
   },
-  "w626185054": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w626185058": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w626185061": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w626185063": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w626185066": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w626185068": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w626185070": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w626185073": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w626185075": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w626185078": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w626185080": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w1096504868": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
-  "w1096504869": {
-   "use": "apartments",
-   "style": "apt_tower",
-   "lv": 20,
-   "h": 62
-  },
   "s-honer-hall1": {
    "use": "office",
    "style": "office_small",
@@ -787,16 +794,18 @@
    "lv": 6,
    "h": 31,
    "name": "Lakeshore Mall"
-  },
-  "w1212172826": {
-   "use": "shop",
-   "style": "mall",
-   "lv": 7,
-   "h": 35.5,
-   "name": "Ashoka One Mall"
   }
  },
  "gone": [
+  "s3736x-4541",
+  "s4163x-4257",
+  "s4440x-3891",
+  "s4575x-3718",
+  "s4610x-3732",
+  "s4677x-3664",
+  "s4924x-2666",
+  "s4925x-2681",
+  "s5032x-2796",
   "v00714d55bd",
   "v0182d74348",
   "v03687847fe",
@@ -877,6 +886,7 @@
   "v6e3dda932a",
   "v70b083ac9b",
   "v72d3acdddd",
+  "v73a4c9e821",
   "v7438a73f06",
   "v74bed172eb",
   "v74e4772220",
@@ -925,6 +935,7 @@
   "vbd55e4bda6",
   "vbfb2acc6bf",
   "vc0a26362ed",
+  "vc120544d23",
   "vc1e390560e",
   "vc52cfac522",
   "vc60621c76e",
@@ -947,12 +958,14 @@
   "ve68e0256fc",
   "ve8cd0c2996",
   "ve938ff4469",
+  "veb9421ee68",
   "veda4c13188",
   "vf1cee53344",
   "vf2b37cafe1",
   "vf6ca47e6b2",
   "vf9975c59da",
   "vfa799c2a87",
+  "vfaff2cd1a2",
   "vfb159befe4",
   "w356176890",
   "w356247016",
@@ -967,45 +980,49 @@
   "w356270406",
   "w356270411",
   "w356270455",
-  "w356453711"
+  "w356453711",
+  "w635386175",
+  "w635386176",
+  "w635386177",
+  "w635386179"
  ],
  "outlines": {
   "s-marina1": [
    [
-    2567,
-    -3116
+    2564,
+    -3109
    ],
    [
-    2625.5,
-    -3107
+    2622.5,
+    -3100
    ],
    [
-    2621,
-    -3079
+    2618,
+    -3072
    ],
    [
-    2592.5,
-    -3083
+    2589.5,
+    -3076
    ],
    [
-    2586,
-    -3044
+    2583,
+    -3037
    ],
    [
-    2629.5,
-    -3037.5
+    2626.5,
+    -3030.5
    ],
    [
-    2625,
-    -3008
+    2622,
+    -3001
    ],
    [
-    2564.5,
-    -3016.5
+    2561.5,
+    -3009.5
    ],
    [
-    2560,
-    -3041
+    2557,
+    -3034
    ]
   ],
   "s-marina2": [
@@ -1758,6 +1775,24 @@
    [
     4268.7,
     -4377.3
+   ]
+  ],
+  "w361403591": [
+   [
+    4955.1,
+    -2909.2
+   ],
+   [
+    4963.8,
+    -2914.2
+   ],
+   [
+    4952.8,
+    -2938.9
+   ],
+   [
+    4941.8,
+    -2932.6
    ]
   ]
  }

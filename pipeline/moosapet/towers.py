@@ -21,7 +21,7 @@ def plan(x, z, w, d, turn=0., notch=0.):
     c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn)); return [[round(x + u * c - v * s, 1), round(z + u * s + v * c, 1)] for u, v in P]
 
 SLAB, ROW = 8.7, [(3213 + 52 * k, -3807 + 8 * k) for k in range(7)]
-OUTLINES = {'s-marina1': [[2567, -3116], [2625.5, -3107], [2621, -3079], [2592.5, -3083], [2586, -3044], [2629.5, -3037.5], [2625, -3008], [2564.5, -3016.5], [2560, -3041]], 's-marina2': [[2650, -3046], [2746, -3031], [2741.5, -3001], [2680, -3010], [2683, -2963], [2646, -2969]],
+OUTLINES = {'s-marina1': [[2564, -3109], [2622.5, -3100], [2618, -3072], [2589.5, -3076], [2583, -3037], [2626.5, -3030.5], [2622, -3001], [2561.5, -3009.5], [2557, -3034]], 's-marina2': [[2650, -3046], [2746, -3031], [2741.5, -3001], [2680, -3010], [2683, -2963], [2646, -2969]],
             's-swan1': [[3664, -4484], [3692, -4475], [3659, -4382], [3618, -4396], [3623, -4417], [3641, -4412]], 's-swan2': [[3600, -4387], [3652, -4367], [3694, -4351], [3686, -4327], [3643, -4332], [3611, -4347], [3592, -4362]],
             's-white1': plan(3111, -3256, 29, 68, 7, 3), 's-white2': plan(3021, -3168, 33, 68, 6, 3), 's-white3': plan(3030, -3265, 32, 82, 6, 3),
             **{f's-honer{k + 1}': plan(x, z, 34, 74, SLAB, 4) for k, (x, z) in enumerate(ROW)}, 's-honer-hall1': plan(3262, -3872, 50, 26, SLAB), 's-honer-hall2': plan(3383, -3854, 50, 28, SLAB),
@@ -70,8 +70,13 @@ T['w1212172826'] = mall('Ashoka One Mall', 7, 35.5, dict(all=CREAMY, north=_G, e
 R['w1212172826'] = dict(use='shop', style='mall', lv=7, h=35.5, name='Ashoka One Mall')
 PLACES.append((4176, -4412, 4380, -4256))
 
+#: Roofs that the maps and the height raster have as houses and that src/landmarks draws: the metro stations with their stairs and walkways, the canopies of three petrol stations, the platforms of the railway station
+ROOFS = ['w635386175', 'w635386176', 'w635386177', 'w635386179', 'veb9421ee68', 's4163x-4257', 's4575x-3718', 's4610x-3732', 's5032x-2796', 's3736x-4541', 's4440x-3891', 's4677x-3664', 's4925x-2681', 's4924x-2666', 'v73a4c9e821', 'vfaff2cd1a2', 'vc120544d23']
+#: The temple beside Bharat Nagar's western stairs, cut back to the wall towards them
+OUTLINES['w361403591'] = [[4955.1, -2909.2], [4963.8, -2914.2], [4952.8, -2938.9], [4941.8, -2932.6]]
+
 if __name__ == '__main__':
     f = HERE / 'readings.json'; S = json.loads(f.read_text()); sys.path.insert(0, str(HERE.parent)); import buildings_lib as lib
     gone = {q['id'] for q in lib.load(set(), lambda *a: None) for c in [q['poly'].centroid] for a in PLACES if a[0] < c.x < a[2] and a[1] < c.y < a[3]} - set(OUTLINES)      # from the maps themselves, not from the last bake, which has them no more
-    S['outlines'] = OUTLINES; S['buildings'] = {**{k: v for k, v in S['buildings'].items() if not k.startswith('s-')}, **R}; S['gone'] = sorted({*S['gone'], *gone}); f.write_text(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
+    S['outlines'] = OUTLINES; S['buildings'] = {**{k: v for k, v in S['buildings'].items() if not k.startswith('s-')}, **R}; S['gone'] = sorted({*S['gone'], *gone, *ROOFS}); f.write_text(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
     (HERE / 'towers.json').write_text(json.dumps(T, ensure_ascii=False, separators=(',', ':')) + '\n'); print(len(T), 'towers,', len(OUTLINES), 'outlines by hand,', len(S['gone']), 'gone')
