@@ -1,5 +1,5 @@
 {
- "_": "Read by eye on Mapillary's street photos (CC BY-SA 4.0, looked at only), each put on its house by pipeline/section/photos.py (fit .08 or more). x, z: the point on the wall behind the board, good to 1 to 3 m. Only boards whose name could be read. Telugu: read on Sri Srinivasa Steel Traders, Blouse World, Sai Disha Diagnostics, Sri Bhavani Kirana, Ruchi Curries and Vasireddy Swagruha Foods, otherwise written from the English name. guess: shops change; those of 2018 to 2021 may have gone.",
+ "_": "Read by eye on Mapillary's street photos (CC BY-SA 4.0, looked at only), each put on its house by pipeline/section/photos.py (fit .08 or more; .05 and up on drives that others confirm). x, z: the point on the wall behind the board, good to 1 to 3 m. Only boards whose name could be read. Telugu: read on Sri Srinivasa Steel Traders, Blouse World, Sai Disha Diagnostics, Sri Bhavani Kirana, Ruchi Curries, Union Bank and Vasireddy Swagruha Foods, otherwise written from the English name. guess: shops change; those of 2018 to 2021 may have gone.",
  "boards": [
   {
    "id": "v491b92edea",
@@ -703,6 +703,166 @@
     "red"
    ],
    "seen": "2025-05",
+   "sure": "yes"
+  },
+  {
+   "id": "w341192615",
+   "x": 1514.4,
+   "z": -6347.6,
+   "name": "S. S. Residency",
+   "te": "ఎస్. ఎస్. రెసిడెన్సీ",
+   "kind": "tourism=hotel",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w700241357",
+   "x": 1565.8,
+   "z": -6044.3,
+   "name": "MCS Neuro Hospital",
+   "te": "ఎంసీఎస్ న్యూరో హాస్పిటల్",
+   "kind": "amenity=hospital",
+   "floor": 1,
+   "wide": 6,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w341191864",
+   "x": 1578.1,
+   "z": -6099.8,
+   "name": "Union Bank of India",
+   "te": "యూనియన్ బ్యాంక్ ఆఫ్ ఇండియా",
+   "kind": "amenity=bank",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w341191865",
+   "x": 1583.2,
+   "z": -6111.0,
+   "name": "Elite Skin & Hair Centre",
+   "te": "ఎలైట్ స్కిన్ & హెయిర్ సెంటర్",
+   "kind": "amenity=clinic",
+   "floor": 0,
+   "wide": 7,
+   "colors": [
+    "dark green",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w341191945",
+   "x": 1581.5,
+   "z": -6314.8,
+   "name": "Mebaz",
+   "te": "మెబాజ్",
+   "kind": "shop=clothes",
+   "floor": 3,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "w343894092",
+   "x": 1603.5,
+   "z": -6107.9,
+   "name": "LN Dental",
+   "te": "ఎల్ఎన్ డెంటల్",
+   "kind": "amenity=dentist",
+   "floor": 2,
+   "wide": 5,
+   "colors": [
+    "white",
+    "green"
+   ],
+   "seen": "2025-08",
+   "sure": "yes"
+  },
+  {
+   "id": "s926x-5503",
+   "x": 921.2,
+   "z": -5504.9,
+   "name": "Sravanthi Dental Care",
+   "te": "స్రవంతి డెంటల్ కేర్",
+   "kind": "amenity=dentist",
+   "floor": 0,
+   "wide": 5,
+   "colors": [
+    "purple",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w343681333",
+   "x": 917.8,
+   "z": -5492.6,
+   "name": "iAcademy Hub",
+   "te": "ఐ అకాడమీ హబ్",
+   "kind": "office=educational_institution",
+   "floor": 1,
+   "wide": 5,
+   "colors": [
+    "black",
+    "white"
+   ],
+   "seen": "2025-06",
+   "sure": "yes"
+  },
+  {
+   "id": "w331633241",
+   "x": 1464.0,
+   "z": -6443.0,
+   "name": "Joyalukkas",
+   "te": "జోయాలుక్కాస్",
+   "kind": "shop=jewelry",
+   "floor": 2,
+   "wide": 9,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "seen": "2019-02",
+   "sure": "yes"
+  },
+  {
+   "id": "w331633241",
+   "x": 1458.0,
+   "z": -6444.7,
+   "name": "Chutneys",
+   "te": "చట్నీస్",
+   "kind": "amenity=restaurant",
+   "floor": 3,
+   "wide": 8,
+   "colors": [
+    "white",
+    "orange"
+   ],
+   "seen": "2019-02",
    "sure": "yes"
   }
  ]

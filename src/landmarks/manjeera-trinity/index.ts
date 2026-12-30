@@ -1,6 +1,6 @@
 // Manjeera Trinity Corporate, an office tower of 75 m beside Lulu Mall: a stone grid over two floors a cell, a glass corner with balconies towards the flyover, a glass crown set back under a flat roof. West and south side are
 // measured from two street photos of 24 October 2024 in the frame of lulu-mall/site.ts (+-0.5 m, crown +-1 m). Facts, photos and guesses: docs/research/landmarks/manjeera-trinity.json
-// guess: north and east side, drawn with the same grid; everything lower than the flyover's parapet; the plant on the roof.
+// guess: north and east side, drawn with the same grid; everything lower than the flyover's parapet, the low block in the south with it; the plant on the roof.
 import type { Landmark } from '../index.ts'
 import type { Look, Mesher } from '../../core/mesh.ts'
 import type { Ctx } from '../../core/types.ts'
@@ -48,5 +48,9 @@ function tower(m: Mesher, ctx: Ctx, fine: boolean) {
   for (const [s, plane, x0, x1] of [['w', -2, 17, 50], ['s', S + 1.4, 29, 83], ['n', N - 3, -83, -2], ['e', -83, S + 1.4, N - 3]] as const) side(m, s, plane, () => { grey(m, 101 + x1).quad([x0, CROWN, 0], [x1, CROWN, 0], [x1, TOP, 0], [x0, TOP, 0], 0, 0, Math.round((x1 - x0) / 1.4), floors(CROWN, TOP)) })
   const roof = rect(N + 1, 1, S - 1.8, BACK - 1); m.look({ ...GREY, col: 0x666b70 }).prism(roof, TOP, TOP + .7); m.cap(roof, TOP, false); m.look({ tex: TEX.plaster_clean, col: 0xc9c4b6, rough: .85, age: .5 }).prism(rect(-30, -20, -52, -50), TOP + .7, TOP + 4.2)
 }
-const corners = rect(-12.7, .9, S - .9, BACK), trinity: Landmark = { id: 'manjeera-trinity', name: 'Manjeera Trinity Corporate', at: AT, r: Math.max(...corners.map(q => Math.hypot(q[0] - AT[0], q[1] - AT[1]))) + 4, reach: 300, far: inWorld(AT, (m, ctx) => tower(m, ctx, false)), near: inWorld(AT, (m, ctx) => tower(m, ctx, true)), solids: (s, ctx) => walls(s, corners, low(ctx, corners), TOP) }
+/** Low block between the tower and the lane in the south: 5 m on the height map of 2023, on the mapped outline. guess: its look, for the flyover's parapet hides it. */
+const ANNEX = rect(S - 2, -1, -88.6, BACK - 1), LOW = 5.2
+const annex = (m: Mesher, ctx: Ctx, fine: boolean) => { const y = low(ctx, ANNEX), top = y + .6 + LOW; m.look({ ...ROCK, bump: .3 }).prism(ANNEX, y, top); m.look({ tex: TEX.concrete, col: 0x9c988f, rough: .9, age: .6 }).cap(ANNEX, top - (fine ? .02 : 0)); if (!fine) return
+  side(m, 's', -88.6, () => { m.look(DARK); for (let x = 6; x < 84; x += 7) panel(m, x, y + 1.2, .03, 5.2, 3) }); side(m, 'w', -1, () => { m.look(DARK); for (const x of [77, 84]) panel(m, x, y + 1.2, .03, 5, 3) }) }
+const corners = rect(-12.7, .9, S - .9, BACK), trinity: Landmark = { id: 'manjeera-trinity', name: 'Manjeera Trinity Corporate', at: AT, r: Math.max(...[...corners, ...ANNEX].map(q => Math.hypot(q[0] - AT[0], q[1] - AT[1]))) + 4, reach: 300, far: inWorld(AT, (m, ctx) => { tower(m, ctx, false); annex(m, ctx, false) }), near: inWorld(AT, (m, ctx) => { tower(m, ctx, true); annex(m, ctx, true) }), solids: (s, ctx) => { walls(s, corners, low(ctx, corners), TOP); walls(s, ANNEX, low(ctx, ANNEX), low(ctx, ANNEX) + LOW) } }
 export default trinity

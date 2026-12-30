@@ -18,6 +18,9 @@
 - **Black and white kerbs** of the highway's median and the paved strip round both stations (`local.py`).
 - **Four signals** with real places, at Nizampet X Roads and JNTU X Roads (`SIGNALS`).
 - **Flyover**: three lanes each way on one deck with a low painted kerb between them, opened in April 2019.
+- **House fronts** (`readings.json`, 102 houses) and **shop boards** (`boards.json`, 54) were read by eye on street photos that `pipeline/section/photos.py` cut out and put on their houses: Vijay Textiles, JC Brothers, Joyalukkas, Chutneys, Adishwar and the streets of small shops in Phases 1 and 6. Each board has the month of its photo.
+- **Two petrol stations** on NH 65 (`src/landmarks/petrol-stations/stations.ts`, group `fuel-kphb`): IndianOil at JNTU, its canopy measured on three photos, and Bharat Petroleum on the north side.
+- **Bare earth** round the two stations and the row of foxtail palms in front of Manjeera Majestic (`streets.json`), as on the photos.
 - **Six models**: `metro-jntu`, `metro-kphb`, `kphb-footbridge`, `lulu-mall`, `manjeera-trinity`, `manjeera-majestic` in `docs/research/landmarks/`. The cameras of the photos were solved on numbered piers of the viaduct and on known corners; the fronts were then measured on the straightened pictures, to about half a metre.
 
 ## Guesses
@@ -25,7 +28,9 @@
 - What changed at JNTU College station since March 2020: no later photo by daylight was found.
 - North and east side of the mall and the two towers.
 - Telugu names on street signs follow the sound of the English ones; the state's signs were not seen.
-- Fronts and colours away from the photographed roads.
+- Manjeera Trinity's north end stands 5 m further out than its outline in OpenStreetMap; the photos show it.
+- A front photographed years ago looks today as it did then; shops change.
+- Fronts, colours and names of shops away from the photographed roads.
 
 ## Still missing or out of date
 - **Shiva Parvathi Theatre** burnt out on 3 January 2022 ([The News Minute](https://www.thenewsminute.com/article/hyderabads-shiva-parvathi-cinema-hall-gutted-fire-no-casualties-159414)). It stands in the game as a plain house of its outline.
