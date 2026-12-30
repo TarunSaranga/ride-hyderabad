@@ -56,6 +56,7 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 | `facts.py`, `LAKES` | `{name of the lake in OpenStreetMap: water level}` in game metres (metres above sea less 560), where the radar map of 2011 to 2015 saw it dry or at another level. `laser.py make` prints the level of every lake by day. `known` can then lift roads beside it, `hold` can build a dam (Ameenpur does both) | `dem` |
 | `local.py`, beginning with `from section.local import *` | Paving, kerbs and footpaths of single places; `land(land)` changes the kinds of ground themselves | `polys` |
 | `readings.json`, `boards.json`, `laser.json`, `towers.json` | Floors, colours and shops of single buildings; shop boards; measured roofs; the shape of towers (`pipeline/section/buildings.py`) | `buildings` |
+| `fronts.json`, `boards_read.json` | The same colours, kinds of front and shop boards, read by a small open picture model instead of by you (`pipeline/section/fronts.py`, below). What stands in `readings.json` and `boards.json` wins | `buildings` |
 | `traced.json` | Outlines of buildings that no map has, traced from the height map; see below | `buildings` |
 | `streets.json` | Street signs in Telugu, trees and things seen on the spot (`pipeline/section/streets.py`) | `streets` |
 | `places.json` | Names on the map screen (`pipeline/section/maps.py`) | `maps` |
@@ -74,6 +75,8 @@ Everything a section knows of itself goes into its own folder `pipeline/<id>/`. 
 Things that cost time in Chandanagar: a lane that the map calls a tunnel under a railway usually runs level through a high bank (`WAYS[...] = dict(tunnel=False, layer=0)`); mapped stairs of a foot bridge need `dict(bridge=True, layer=1, keep=True)` and a height for their foot in `pins`; outlines of Overture beside a highway can be the stairs of a foot bridge (`gone` in `readings.json`).
 
 A height in OpenStreetMap that cannot belong to its own number of storeys is left out when the height map knows the house: one mapper in Yousufguda had written 90 m at houses of five floors.
+
+**Fronts from street photos.** `pipeline/section/photos.py` cuts the house fronts of a section out of Mapillary's photos. Then `pipeline/section/fronts.py <id>` turns them into facts: `read` asks a small open picture model (Qwen3-VL-4B, about 14 s a picture on four cores) for the kind of front, the colour of the wall and the words on the boards; `words` lets a plain text reader look at the same pictures; `make` and `boards` write the two files of the table above. A board counts only if somebody else has its words too: the text reader, a photo of another day, or the open list of places. Storeys are not taken from photos, because the height map knows them better (in Yousufguda right in 15 of 21 houses, the model in 4 of 15). `check` compares all of it with what a person read. Houses without a photo take after the read houses round about.
 
 The street photos of [KartaView](https://kartaview.org) (CC BY-SA 4.0, looked at only) cover most main roads and are the best source for floors, colours and signs. Its interface is `api.kartaview.org`, pictures come from `cdn.kartaview.org`.
 
