@@ -62,7 +62,7 @@ No deep knowledge of the code needed.
 ## Tests that fail
 
 - `tests/build-detail.test.ts`, "every 7th building of the real city": ordinary buildings average more than 900 triangles near by.
-- `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s": 484,000 triangles at 17.434825, 78.383517; the limit is 480,000. Which streets it rides changes with every section that is added. Since 30 December 2026 the plan looks ahead to the sides too (`TURN` in `src/landmarks/plan.ts`), and the rides of today pass. Riding from every third main street within 1.8 km of the tube bridge still shows 19 changes nearer than 150 m on 602 rides (29 before), most of them at 25 m/s after a turn, so another section can bring the failure back.
+- `tests/landmark-plan.test.ts`, "riding at 14 and 25 m/s": 489,000 triangles at 17.435066, 78.383368 by the tube bridge (with Khanamet, 30 December 2026); the limit is 480,000. Which streets it rides changes with every section that is added, so it passes with some sets of sections and fails with others. Since 30 December 2026 the plan looks ahead to the sides too (`TURN` in `src/landmarks/plan.ts`), which does not change the triangles. Riding from every third main street within 1.8 km of the tube bridge still shows 19 changes nearer than 150 m on 602 rides (29 before), most of them at 25 m/s after a turn, so that part can fail too with another section.
 
 The automatic check leaves out these two by name (`.github/workflows/check.yml`). Whoever repairs one takes its name out there.
 
