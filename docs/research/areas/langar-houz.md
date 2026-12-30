@@ -49,6 +49,7 @@ No photo is in the game.
 - Fronts and colours away from the main roads.
 
 ## Still missing or out of date
+- Below the western ramp of Laxmi Nagar a side street joins the Inner Ring Road at (4922, 6071) with only 3 m of free height. The laser gives the ramp's height near by, the map the street; which of them is off is not known.
 - Two petrol stations east of Rethibowli, (5157, 4770) and (5217, 4948): no open photo shows them, so they stand as houses.
 - Jham Singh Balaji Temple: no open photo exists. Its layout follows a text of the MIT Libraries and the height map; every front and colour is a guess.
 - Bapu Ghat, the memorial for Mahatma Gandhi, lies some 80 m west of our border at (3247, 7239).

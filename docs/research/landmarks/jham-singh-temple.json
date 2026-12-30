@@ -1,7 +1,9 @@
 {
  "id": "jham-singh-temple",
  "osm": ["way/357691681"],
- "parts": [{ "name": "Court", "osm": "way/357691681" }],
+ "iouGate": false,
+ "note": "The mapped outline is the wall of the court. More than half of the court is open ground, so the model cannot fill it; its walls follow the outline.",
+ "parts": [{ "name": "Court", "osm": "way/357691681", "outline": false }],
  "facts": [
   { "what": "Outline of the court", "value": "As mapped, 46 by 35 m, square to the compass within 4 degrees.", "evidence": "measured", "source": "https://www.openstreetmap.org/way/357691681" },
   { "what": "Year", "value": 1810, "evidence": "measured", "source": "MIT Libraries, Dome, https://dome.mit.edu/handle/1721.3/20243 (its text only; the photo there is not free and was not used)" },
