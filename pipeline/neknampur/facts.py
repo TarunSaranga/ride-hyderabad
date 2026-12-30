@@ -42,7 +42,7 @@ def water():
 
 
 # The two rocks with the monuments. Radar maps smooth such hills and hold the walls and the shrubs for ground, so each gets a lid: the ground outside the terraces, whose walls the landmarks draw.
-# Taramati Baradari: the floor of the pavilion lies at -28.8 (street photos of June 2020 solved together: src/landmarks/taramati-baradari), the rubble wall under it is about 4 m high.
+# Taramati Baradari: the floor of the pavilion lies at -29.4 (street photos of June 2020 solved together: src/landmarks/taramati-baradari), the rubble wall under it is about 4 m high.
 # Premamati Mosque: radar and one photo of March 2026 (Wikimedia Commons, looked at only) agree best with a terrace at -30.6 whose arcade stands on -35.3. guess: both to 3 m
 TARA, PREMA = (-513.4, 6848.0, 4.3), (-341.2, 6464.6, 4.6)      # middle and turn of the terraces, 44.5 and 43.6 m square
 

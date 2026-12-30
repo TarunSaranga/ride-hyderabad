@@ -2,7 +2,7 @@
  "id": "premamati-mosque",
  "iouGate": false,
  "osm": ["way/356512769"],
- "parts": [],
+ "parts": [ {"name": "hall", "osm": "way/356512769", "height": 15.4, "roofY": -18, "evidence": "estimated", "source": "11.3 m over the terrace on one photo of Wikimedia Commons solved with its camera (published: 38 feet); the terrace stands 4 m over the ground of the map, good to 3 m"} ],
  "facts": [
   { "what": "Place and outline of the hall, 29.6 by 14.9 m", "value": [29.6, 14.9], "unit": "m", "evidence": "measured", "source": "https://www.openstreetmap.org/way/356512769" },
   { "what": "Half length, half depth, wall up to the cornice, height of the cornice, how far it stands out", "value": [14.7, 6.9, 9.0, 2.27, 1.2], "unit": "m", "evidence": "measured", "source": "one photo on Wikimedia Commons (Ibrahim_Bagh_Pema_Mati_Mosque.jpg, looked at only), solved with its camera from marked corners; 1 pixel left over" },

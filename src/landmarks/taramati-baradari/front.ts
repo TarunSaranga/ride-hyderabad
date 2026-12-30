@@ -60,7 +60,7 @@ export function gate(m: Mesher, put: Put, fine: boolean) {
   plaster(m, 0xeee4c8); m.box(x + 9.6, y + 2.95, z + .75, 4.7, .16, 2.7, '').box(x + 9.6, y + 3.1, z + .8, 4, .5, 2); win(8.6, .9, .8, 1.2); win(10.6, .9, .8, 1.2)
   // the stall, with a black plinth, three pointed windows and the boards of the dairy
   m.look({ col: 0x26262a, rough: .4 }); m.box(x - 9.4, y - .5, z + .8, 5.06, 1.2, 2.06); for (const u of [-11, -9.4, -7.8]) win(u, .85, .85, 1.25)
-  board(m, x - 9.4, y + 2.35, z - .32, 4.9, .5, 0x2a5fa8, [['KARIMNAGAR DAIRY', .27, 0xf2f2ee]]); board(m, x - 9.4, y + 2.95, z - .3, 5, .75, 0x24211f, [['TARAMATI CULTURAL CENTRE', .24, 0xe7d9a6]])
+  board(m, x - 9.4, y + 2.35, z - .32, 4.9, .5, 0x2a5fa8, [['KARIMNAGAR DAIRY', .27, 0xf2f2ee]]); board(m, x - 9.4, y + 2.95, z - .3, 5, .75, 0x24211f, [['TARAMATI CULTURAL CENTRE', .215, 0xe7d9a6]])
 }
 /** Boards, feather flags and the guyed mast. */
 export function signs(m: Mesher, put: Put) {

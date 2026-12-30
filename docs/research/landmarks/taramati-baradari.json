@@ -2,7 +2,7 @@
  "id": "taramati-baradari",
  "iouGate": false,
  "osm": ["way/356488495"],
- "parts": [],
+ "parts": [ {"name": "restaurant", "by": "taramati-front", "osm": "way/356488495", "height": 5.5, "evidence": "estimated", "source": "Mapillary, 13 June 2020: arcade and parapet about 5.5 m over the drive"} ],
  "facts": [
   { "what": "Place and size of the terrace, 44.5 m square, turned 4.3 degrees", "value": 44.5, "unit": "m", "evidence": "measured", "source": "https://www.openstreetmap.org/way/356488341" },
   { "what": "Pavilion, east to west and north to south", "value": [17.2, 15.2], "unit": "m", "evidence": "measured", "source": "four Mapillary photos of 13 June 2020 solved together with their cameras (CC BY-SA 4.0, looked at only); good to .5 m, its place on the terrace to 3 m" },
