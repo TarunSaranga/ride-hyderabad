@@ -9,8 +9,9 @@ import json, os, sys, zlib
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
+import shapely
 from shapely import LineString, Polygon
-from geo import AREA, ROOT, TX0, TX1, TZ0, TZ1, Clock, heading, load_osm, way_xz
+from geo import AREA, ROOT, TX0, TX1, TZ0, TZ1, Clock, heading, load, load_osm, way_xz
 from town import MEDIAN, Town, pillars, sample
 from section import edges, roadside
 
@@ -31,10 +32,10 @@ def kept(key):
 def power(t):
     """Lattice towers and wires of the overhead power lines: OpenStreetMap's lines (a tower at every corner of the line) and those of "pylons". The model is one of 24 m with three pairs of arms;
     guess: towers of 220,000 volts and more are 1.35 times as large. A line that goes on next door ends at its last tower here.
-    A section whose towers are models of their own (`power.py`, src/landmarks/<id>-power) gets none from here."""
-    if Path(ROOT, 'src/landmarks', f'{AREA}-power', 'lines.json').exists(): return
-    L = [(way_xz(w), 1.35 if any(v.isdigit() and int(v) >= 200000 for v in w['tags'].get('voltage', '').split(';')) else 1.) for w in load_osm('lines') if w['type'] == 'way' and w.get('tags', {}).get('power') == 'line' and len(w.get('geometry') or []) > 1]
-    L += [(np.array(p, float), 1.) for p in KNOWN.get('pylons', [])]; n = 0
+    A section whose towers are models of their own (`power.py`, src/landmarks/<id>-power) gets only the smaller ones of 33,000 volts from here: {"p": [[x, z], ...], "k": size} in "pylons"."""
+    models = Path(ROOT, 'src/landmarks', f'{AREA}-power', 'lines.json').exists(); known = KNOWN.get('pylons', [])
+    L = [] if models else [(way_xz(w), 1.35 if any(v.isdigit() and int(v) >= 200000 for v in w['tags'].get('voltage', '').split(';')) else 1.) for w in load_osm('lines') if w['type'] == 'way' and w.get('tags', {}).get('power') == 'line' and len(w.get('geometry') or []) > 1]
+    L += [(np.array(p['p'] if isinstance(p, dict) else p, float), p['k'] if isinstance(p, dict) else 1.) for p in known if isinstance(p, dict) or not models]; n = 0
     for p, k in L:
         last = None
         for i, (x, z) in enumerate(p):
@@ -55,12 +56,13 @@ def power(t):
 
 
 def along(t):
-    """Trees seen all along a road, one row on each side of it or in its divider."""
+    """Trees seen all along a road (its name, or OpenStreetMap's number for one without a name), one row on each side of it or in its divider."""
     for kind, road, off, step, size, *where in KNOWN.get('along', []):
         n, done, low = 0, [], kind in ('hedge', 'ixora', 'duranta')      # clipped hedges stand in line and turn with the road
+        way = shapely.union_all([LineString(e['p']) for e in load('graph')['edges'] if road in e['ways']]).buffer(.5) if isinstance(road, int) else None
         for i in t.low:
             e, line = t.edges[i], t.lines[i]
-            if e['name'] != road or off < 0 and not e['oneway']: continue
+            if (e['name'] != road if way is None else not way.contains(line.interpolate(.5, normalized=True))) or off < 0 and not e['oneway']: continue
             for d in np.arange(t.rng.uniform(2, step), line.length - 3, step):
                 for side in ((-1,) if off < 0 else (1,) if e['oneway'] else (1, -1)):
                     x, z, h = sample(line, d + (0 if low else t.rng.uniform(-1, 1)), side * (e['w'] / 2 + abs(off)))
