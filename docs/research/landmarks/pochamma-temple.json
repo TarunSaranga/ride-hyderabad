@@ -1,0 +1,14 @@
+{
+  "id": "pochamma-temple",
+  "osm": [],
+  "parts": [],
+  "facts": [
+    { "what": "Place: the gateway stands on the west side of Yousufguda Main Road beside pier C1535, face 10 m from the middle of the viaduct, 20 m of front between Sairam Textiles and the fence of the stadium", "value": "+-0.7 m along the road", "evidence": "measured", "source": "KartaView 2080250, pictures 229 to 231, 11 February 2020 (CC BY-SA 4.0); the camera's distance from the size of the station's name sign" },
+    { "what": "Underside of the roof over the gate", "value": 5.3, "unit": "m", "evidence": "estimated", "source": "KartaView 2080250, picture 229" },
+    { "what": "Top of the small tower in the middle of the roof", "value": 8.1, "unit": "m", "evidence": "estimated", "source": "KartaView 2080250, picture 229" },
+    { "what": "Low walls: striped foot, tiled panels, a row of round arches with seated figures, 3.6 m high in all", "value": 3.6, "unit": "m", "evidence": "estimated", "source": "KartaView 2080250, pictures 229 and 230" },
+    { "what": "Two square blue and red columns, each with an upright yellow lion and a green snake; a gate of wrought iron between them", "value": 2, "evidence": "counted", "source": "KartaView 2080250, pictures 229 and 230" },
+    { "what": "Words on the roof edge", "value": "SRI SRI SRI POCHAMMA THALLI TEMPLE", "evidence": "counted", "source": "KartaView 2080250, picture 230" }
+  ],
+  "guess": ["number, pose and dress of the figures", "depth of the gateway", "place of the southern column +-1 m", "the shrine behind it, which is an ordinary temple of the building kit on an outline from the height map"]
+}
