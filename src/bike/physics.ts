@@ -429,23 +429,29 @@ export class Bike {
     if (this.foot !== 0) leanT = this.foot * (P.rigid ? 0.13 : 0.07) * this.footB
     if (flying) leanT = 0
     // reference lean: critically damped, roll rate limited
-    const ag = clamp(Math.sqrt(I.agile), 0.5, 1.2), wr = P.wRef * ag, p0 = this.ppr, quick = clamp(room / 0.62, 0.35, 1) * clamp(1.4 - 5 * Math.abs(this.ph - this.pr), 0.4, 1), pm = P.pMax * quick * ag, am = P.aMax * quick * ag * ag; this.ppr = clamp(p0 + clamp(wr * wr * (leanT - this.pr) - 2 * wr * p0, -am, am) * h, -pm, pm); this.pr += this.ppr * h
+    // `agile` is the slider for steering, 0.5 to 2. `lend`: how much of the lean the rider's body does instead of the handlebar, none at 0.5, all from 1 on
+    const lend = help * clamp(2 * I.agile - 1, 0, 1), ag = clamp(Math.sqrt(Math.min(1, I.agile)) + 0.1 * lend + 0.4 * Math.max(0, I.agile - 1), 0.5, 1.5), wr = P.wRef * ag, p0 = this.ppr, quick = clamp(room / 0.62, 0.35, 1) * clamp(1.4 - 5 * Math.abs(this.ph - this.pr), 0.4, 1), pm = P.pMax * quick * ag, am = P.aMax * quick * ag * ag; this.ppr = clamp(p0 + clamp(wr * wr * (leanT - this.pr) - 2 * wr * p0, -am, am) * h, -pm, pm); this.pr += this.ppr * h
+    // Play before realism: the turn begins when the key goes down. By itself a machine first has to steer the other way to fall into the bend, 5 to 17 degrees off its
+    // heading, and only comes round half a second later. While the wanted lean changes (`act`) the rider's body leans the machine and the handlebar goes straight into the bend.
+    const act = flying ? 0 : lend * Math.min(1, Math.abs(this.ppr) / 0.4 + Math.abs(this.ppr - p0) / h / 4)
     this.kap += (kapT - this.kap) * Math.min(1, h * 9)
     const kw = P.wCtl, pdd = (this.ppr - p0) / h + kw * kw * (this.pr - this.ph) + 1.9 * kw * (this.ppr - this.p)
     // Sideways acceleration of the wheel line that rolls the machine that way, then the yaw rate and steer that give it.
     // To roll right the wheels must first move left: countersteer comes out of this by itself.
     const need = clamp((m * G * hs - Itot * pdd - H * this.r * cp) / (m * hc) + this.p * this.p * hs, -1.25 * mu * G, 1.25 * mu * G)
     this.rdyn += (need - u * this.rdyn) * h / b; const rl = Math.min(1.3 * mu * G / Math.max(au, 1), 3.5); this.rdyn = body > 0.95 ? u * this.kap : clamp(this.rdyn, -rl, rl)
-    const kmax = Math.tan(P.steerStop) / P.L, kd = this.rdyn / Math.max(au, 1.5) * (u < 0 ? -1 : 1), kc = clamp(kd + (this.kap - kd) * body, -kmax, kmax); let turn = Math.atan(kc * P.L)
+    const kmax = Math.tan(P.steerStop) / P.L, kd = this.rdyn / Math.max(au, 1.5) * (u < 0 ? -1 : 1), kc = clamp(kd + (this.kap - kd) * Math.max(body, act), -kmax, kmax); let turn = Math.atan(kc * P.L)
     // At speed the tyres lag behind the handlebar. There the rider knows the machine: gains from riderGains(), scheduled by
     // speed, act on the difference to the steady bend that belongs to the reference lean.
-    const fast = smooth(2.6, 4, u)
+    const fast = smooth(2.6, 4, u); let nose = 0
     if (fast > 0) {
       const K = this.K, gi = clamp((u - V0) / DV, 0, NV - 1.001), i0 = Math.floor(gi), f = gi - i0, o = i0 * NS, tr = Math.tan(this.pr), rr = m * P.h * G * tr / (m * P.h * u + H), ty = u * rr / G
       const lin = mu * CT * Math.tan(Math.asin(clamp(ty / mu, -0.96, 0.96)) / CT), al = (lin - P.Cg * tr) / P.Ca, wr0 = b * rr - u * al, dr = al + (wr0 + a * rr) / u, kk = 1 / P.relax, V = w + this.p * hc, dgv = this.sv * Math.cos(P.caster) / Math.max(0.35, cp)
       const e0 = sp / Math.max(0.3, cp) - tr, e1 = this.p / Math.max(0.1, cp * cp) - this.ppr * (1 + tr * tr), e2 = V - wr0 - this.ppr * hc, e3 = this.r - rr, e4 = -F.dz * kk - al, e5 = -R.dz * kk - al, e6 = dg - dr, e7 = dgv
       const d0 = K[o] * e0 + K[o + 1] * e1 + K[o + 2] * e2 + K[o + 3] * e3 + K[o + 4] * e4 + K[o + 5] * e5 + K[o + 6] * e6 + K[o + 7] * e7, q = o + NS, d1 = K[q] * e0 + K[q + 1] * e1 + K[q + 2] * e2 + K[q + 3] * e3 + K[q + 4] * e4 + K[q + 5] * e5 + K[q + 6] * e6 + K[q + 7] * e7
-      turn += (dr - clamp(d0 + (d1 - d0) * f, -0.5, 0.5) - turn) * fast
+      turn += (dr - clamp((d0 + (d1 - d0) * f) * (1 - act) + 0.5 * act * e3 * P.L / u, -0.5, 0.5) - turn) * fast
+      // with the throttle open the front wheel is light and lets the nose lag: the body swings it round, 0.14 s ahead of the lean
+      nose = 14 * act * fast * (m * P.h * G * Math.tan(clamp(this.pr + 0.14 * this.ppr, -0.7, 0.7)) / (m * P.h * u + H) - this.r)
     }
     // turning the bar past the peak of the front tyre only makes it slide: feel for the peak and stay there
     if (u > 3) { const dir = Math.atan(wf / u), cam = P.Cg * Math.tan(clamp(this.ph + F.sc, -1.2, 1.2)), top = 2.1 * F.mu, k = smooth(3, 4.5, u); turn += (clamp(turn, dir + (-top - cam) / P.Ca, dir + (top - cam) / P.Ca) - turn) * k * help }
@@ -477,11 +483,13 @@ export class Bike {
     const Fyf = fx * sd + fy * cd, Fx = fx * cd - fy * sd + gx + push, Fy = Fyf + gz
     const wx = this.vx - (this.world.windX ?? 0), wz = this.vz - (this.world.windZ ?? 0), kD = 0.5 * RHO * P.CdA * Math.sqrt(wx * wx + wz * wz) / m
     this.vx += ((Fx * sh + Fy * ch) / m - kD * wx) * h; this.vz += ((-Fx * ch + Fy * sh) / m - kD * wz) * h
-    this.r += (a * Fyf - b * gz + hs * Fx + H * this.p * cp) / (P.Iz * cp * cp + P.Iy * sp * sp) * h
+    this.r += (a * Fyf - b * gz + hs * Fx + H * this.p * cp) / (P.Iz * cp * cp + P.Iy * sp * sp) * h + nose * h
     // body weight moved sideways; with help on, a foot or knee saves what is about to fall
     // Beyond the lean where metal touches, or 14 degrees more than wanted (a kerb taken in a bend), knee and foot hold the machine up (owner's wish: falling is rare). Spring 180 1/s2, damping 14 1/s on machine and rider together: some 5 degrees further at most
     const past = Math.abs(this.ph) - Math.min(P.leanStrike, 0.24 + Math.abs(this.pr)), side = Math.sign(this.ph), save = past > 0 && this.air < 0.3 ? help * side * Itot / P.Ix * (180 * past + 14 * Math.max(0, this.p * side)) : 0
-    const Mr = N * hs - Fy * hc - H * this.r * cp, err = Math.abs(this.ph - this.pr), top = P.body * (1 + 3 * help * smooth(0.12, 0.3, err)), lazy = clamp(P.body * (9 * (this.pr - this.ph) + 1.5 * (this.ppr - this.p)), -top, top), pd = (Mr + (flying ? P.Ix * (-20 * this.ph - 7 * this.p) : body * (P.Ix * pdd - Mr) + (1 - body) * lazy)) / P.Ix - save; this.p += pd * h
+    const Mr = N * hs - Fy * hc - H * this.r * cp, err = Math.abs(this.ph - this.pr), top = P.body * (1 + 3 * help * smooth(0.12, 0.3, err)), held = Math.max(body, act), lazy = clamp(P.body * (9 * (this.pr - this.ph) + 1.5 * (this.ppr - this.p)), -top, top), pd = (Mr + (flying ? P.Ix * (-20 * this.ph - 7 * this.p) : held * (P.Ix * pdd - Mr) + (1 - held) * lazy)) / P.Ix - save; this.p += pd * h
+    // what the body puts in while it leans the machine is taken from the ride, or weaving would replace pedalling
+    const paid = Math.max(0, (held - body) * (P.Ix * pdd - Mr - lazy) * this.p) / (m * Math.max(au, 1.5)) * h * Math.sign(u); this.vx -= paid * sh; this.vz += paid * ch
     this.vy += ((F.fs + R.fs) / this.ms - G + clamp(P.h * (sp * pd + cp * this.p * this.p), -12, 12)) * h
     // pitch: springs, forces at road level, wheels speeding up or slowing down; in the air the rider levels the machine
     let Mq = F.fs * (as * cT + P.h * sT) + R.fs * (-bs * cT + P.h * sT) + (Fx - push) * hc + dH
